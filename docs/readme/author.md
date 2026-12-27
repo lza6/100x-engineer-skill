@@ -1,5 +1,5 @@
-# Author’s account
+# 作者自述
 
-I spent 18 months on engineering research and development for 100x at Cursor/SpaceXSI. I built it to end the back-and-forth with coding agents and help finish the last 10% of complex engineering work.
+我在 Cursor/SpaceXSI 为 100x 做了 18 个月的工程研发。我构建它是为了终结与编码 agent 之间的反复拉锯，并帮助完成复杂工程工作最后的 10%。
 
-The last 10% describes the finishing work. Both figures come from the author’s account.
+最后的 10% 指的是收尾工作。这两个数字都来自作者本人的说法。

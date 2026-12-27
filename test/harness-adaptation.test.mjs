@@ -50,14 +50,14 @@ test('no call form is printed without the page that states it', () => {
     assert.ok(PAGE.includes(callSource(id)), id + ' links its source page on the harness page');
   }
   for (const id of unstated) assert.ok(!PAGE.includes('| ' + APPS[id].name + ' (`' + id + '`) | [`'), id + ' is printed as unstated');
-  assert.ok(PAGE.includes('not stated by a source'), 'the page says so where a source is silent');
+  assert.ok(PAGE.includes('没有出处说明'), 'the page says so where a source is silent');
 });
 
 test('the page and the README section are what the table renders, so a new app cannot land without them', () => {
   assert.deepEqual(check(), []);
-  assert.match(PAGE, new RegExp('lists the ' + total() + ' apps'));
-  assert.match(PAGE, new RegExp(sharedCount() + ' read '));
-  assert.match(README, new RegExp('knows ' + total() + ' apps'));
+  assert.match(PAGE, new RegExp('可安装的 ' + total() + ' 个应用'));
+  assert.match(PAGE, new RegExp(sharedCount() + ' 个读取 '));
+  assert.match(README, new RegExp('认识 ' + total() + ' 个应用'));
   assert.equal(total(), installable().length);
   assert.equal(ownCount() + sharedCount(), total());
 });
@@ -69,7 +69,7 @@ test('a count written by hand in the prose fails when the table moves, so a sent
     'docs/install.md': fs.readFileSync(path.join(ROOT, 'docs', 'install.md'), 'utf8'),
     'lib/skill-meta.mjs': fs.readFileSync(path.join(ROOT, 'lib', 'skill-meta.mjs'), 'utf8'),
   };
-  const wrong = countProblems((file) => files[file].replace(/(\d+) apps read/, (all, n) => Number(n) + 1 + ' apps read'));
+  const wrong = countProblems((file) => files[file].replace(/(\d+) 个应用(会?读取)/, (all, n, rest) => Number(n) + 1 + ' 个应用' + rest));
   const bumped = String(sharedCount() + 1);
   assert.ok(wrong.some((problem) => problem.includes('docs/install.md says ' + bumped)), 'a wrong count is named with the file: ' + wrong.join('; '));
   const missing = countProblems(() => 'no number here');
@@ -85,7 +85,7 @@ test('every row on the page is a row in the table, with the folder the table giv
     const row = rows.find((line) => line.includes('(`' + id + '`)'));
     assert.ok(row, id + ' has a row');
     assert.ok(row.includes(readsAgents(id) ? '`~/.agents/skills`' : '`' + shownDir(id) + '`'), id + ' shows the folder the table gives');
-    assert.ok(row.includes(callText(id) ?? 'not stated'), id + ' shows the call form the table gives');
+    assert.ok(row.includes(callText(id) ?? '没有出处说明'), id + ' shows the call form the table gives');
   }
 });
 
@@ -280,7 +280,7 @@ test('the page names the front matter an app would ignore, so a new key is a dec
     assert.match(page, new RegExp('\\\\| ' + '`' + row.key + '`'), 'the page has a row for ' + row.key);
     assert.match(row.source, /^https:\/\//, row.key + ' names the page that states it');
   }
-  assert.match(page, /Front matter that does not travel/, 'the section is on the page');
+  assert.match(page, /不能跨应用使用的前置字段/, 'the section is on the page');
 });
 test('a project copy carries the pinned skill too, and does not end by saying no app was found', () => {
   const box = sandbox();

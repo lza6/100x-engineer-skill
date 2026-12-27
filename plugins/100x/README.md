@@ -1,73 +1,73 @@
 # 100x Engineer
 
-Give your coding agent one brief and get back a prototype worth keeping. 100x writes the prompt you would have written with an hour to spare. Then it builds the thing and polishes the look. It checks the one part that must not break, and a second model reviews it in rounds. You get a report with screenshots, test results and anything still open.
+交给你的编码 agent 一份简报，就能拿回一个值得留下的原型。100x 会写出你如果有富余一小时就会写出的提示词。随后它把东西造出来，并把外观打磨好。它会检查那个绝不能出问题的部分，再由第二个模型分轮评审。你会得到一份报告，包含截图、测试结果以及所有仍然待定的事项。
 
-This plugin is the skills. They call the `100x` command line tool, which keeps the clock, takes the screenshots, runs the checks and writes the report. Install the tool as well, or the skills have nothing to call. The tool and the skills live in one open-source repository: [DeadInternetStudios/100x-engineer-skill](https://github.com/DeadInternetStudios/100x-engineer-skill).
+这个插件就是技能本身。它们调用 `100x` 命令行工具，由该工具负责计时、截图、执行检查并撰写报告。请一并安装这个工具，否则技能就没有可调用的东西。工具和技能位于同一个开源仓库：[DeadInternetStudios/100x-engineer-skill](https://github.com/DeadInternetStudios/100x-engineer-skill)。
 
-## Install
+## 安装
 
-You need Claude Code, Node.js 22 or newer, and git. The skills also load in Claude's other apps. A run needs a shell with the tool installed, so Claude Code is where it is used and tested.
+你需要 Claude Code、Node.js 22 或更高版本，以及 git。这些技能也能加载到 Claude 的其他应用中。一次运行需要一个已安装该工具的 shell，因此实际使用和测试它的是 Claude Code。
 
-1. Add this plugin. On claude.ai, open the plugins page, add the marketplace `DeadInternetStudios/100x-engineer-skill` and install **100x Engineer**. In Claude Code, run:
+1. 添加这个插件。在 claude.ai 上打开插件页面，添加市场 `DeadInternetStudios/100x-engineer-skill` 并安装 **100x Engineer**。在 Claude Code 中运行：
 
    ```text
    /plugin install 100x-engineer --marketplace DeadInternetStudios/100x-engineer-skill
    ```
-2. Install the tool, once, by following its own install instructions: [install 100x](https://github.com/DeadInternetStudios/100x-engineer-skill/blob/main/docs/install.md#install-a-pinned-release).
-3. In Claude Code, run `/100x-engineer:100x-setup`. It asks which plan you are on and picks which model builds and which one judges.
-4. Give it a job:
+2. 按照工具自己的安装说明安装一次该工具：[安装 100x](https://github.com/DeadInternetStudios/100x-engineer-skill/blob/main/docs/install.md#install-a-pinned-release)。
+3. 在 Claude Code 中运行 `/100x-engineer:100x-setup`。它会询问你用的是哪个套餐，并选择由哪个模型构建、由哪个模型评审。
+4. 给它一个任务：
 
    ```text
    /100x-engineer:100x Let me compare any stock with the S&P 500 in my stock market research app
    ```
 
-`100x install` sets up `~/.100x`, puts a link to `100x` in `~/.local/bin`, and links the skills into `~/.agents/skills` for agents that read that folder. It writes nothing into `~/.claude`, so the plugin's skills are the only copies Claude Code sees. `100x doctor` checks the result.
+`100x install` 会创建 `~/.100x`，在 `~/.local/bin` 中放一个指向 `100x` 的链接，并把技能链接进 `~/.agents/skills`，供读取该文件夹的 agent 使用。它不会向 `~/.claude` 写入任何内容，因此插件自带的技能是 Claude Code 能看到的唯一副本。`100x doctor` 用于检查结果。
 
-## Modes
+## 模式
 
-Each mode is a skill of its own. A word inside your brief never picks a mode, so `/100x-engineer:100x an overnight oats app` builds an oats app.
+每个模式都是一个独立的技能。你简报里的某个词绝不会决定模式，因此 `/100x-engineer:100x an overnight oats app` 会构建一个燕麦应用。
 
-| Skill | What it does |
+| 技能 | 作用 |
 |---|---|
-| `100x` | A fix, a feature or an app. It works out the size of the job and shows proof at the end. |
-| `100x-cook` | One sentence in, a finished product out. Keeps fixing until a fresh judge says it is ready to ship. |
-| `100x-mockup` | A first look in about 15 minutes. No review, and it says so. |
-| `100x-overnight` | For when you are leaving. Runs one brief or several for a set time. |
-| `100x-wrapup` | For a deadline. Makes the main path work and hides the rest. |
-| `100x-solo` | The whole run in one chat, with no helpers and no second model. |
-| `100x-judge`, `100x-grind` | Rounds of review on what exists. Grind keeps fixing until a judge says ready. |
-| `100x-continue`, `100x-status`, `100x-report` | Pick up an unfinished run, say where it stands, or list what finished. |
-| `100x-setup`, `100x-adhd`, `100x-bakeoff` | Choose models, talk an idea into a brief, or test the skill against no skill. |
+| `100x` | 一个修复、一个功能或一个应用。它会判断任务规模，并在最后给出证明。 |
+| `100x-cook` | 输入一句话，输出一个成品。持续修复，直到一位全新的评审表示可以发布。 |
+| `100x-mockup` | 大约 15 分钟内给出第一版样子。没有评审，并且它会明确说明这一点。 |
+| `100x-overnight` | 适用于你准备离开时。在设定时间内运行一份或多份简报。 |
+| `100x-wrapup` | 适用于有截止期限时。让主路径可用，其余部分先隐藏。 |
+| `100x-solo` | 全程在一个对话中完成，没有助手，也没有第二个模型。 |
+| `100x-judge`, `100x-grind` | 对已有成果进行多轮评审。Grind 会持续修复，直到评审表示可以。 |
+| `100x-continue`, `100x-status`, `100x-report` | 接续未完成的运行，说明当前进展，或列出已完成的运行。 |
+| `100x-setup`, `100x-adhd`, `100x-bakeoff` | 选择模型，把想法聊成简报，或拿技能与不使用技能做对比测试。 |
 
-## What it runs, sends and fetches
+## 它运行、发送和获取什么
 
-The plugin has no hooks, no commands, no agents and no MCP servers. It sends nothing itself. It is Markdown guides plus six small test templates in `skills/100x/assets/`. The directory takes no script files, so each template is a Markdown file that holds its code. Claude saves the code as a script in your project and runs it there.
+这个插件没有 hooks，没有 commands，没有 agents，也没有 MCP servers。它自身不发送任何内容。它是 Markdown 指南，加上 `skills/100x/assets/` 里的六个小型测试模板。该目录不接受脚本文件，因此每个模板都是内含代码的 Markdown 文件。Claude 会把代码保存为你项目中的脚本，并在那里运行它。
 
-What the skills tell Claude to do, all on your computer:
+技能会让 Claude 做以下事情，全部在你的计算机上完成：
 
-- Run `100x` commands, your project's own build and tests, and a local dev server.
-- Take screenshots of the pages it builds with Playwright, with the browser muted.
-- Write a `.100x/` folder in your project, kept out of git. Write a `verify/` folder with the ledger of checked properties, which git tracks. Commit in your repo. It never pushes to a remote or opens a pull request.
-- Start helpers for the review and for overnight children, with Claude's own subagent tool. A helper reads and writes your project with your permissions.
+- 运行 `100x` 命令、你项目自己的构建和测试，以及本地开发服务器。
+- 用 Playwright 对它构建的页面截图，浏览器处于静音状态。
+- 在你项目中写入一个不纳入 git 的 `.100x/` 文件夹。写入一个由 git 跟踪的 `verify/` 文件夹，其中包含已检查属性的记录。在你的仓库中提交。它从不推送到远端（remote），也不会打开 pull request。
+- 使用 Claude 自己的 subagent 工具，为评审和隔夜子任务启动助手。助手在你的权限下读写你的项目。
 
-Only these reach the network, and only when you ask for them:
+只有以下这些会访问网络，而且只有你要求时才会发生：
 
-- Your model host sees the brief and the files Claude reads, as in any Claude session.
-- `100x browsers` downloads Playwright 1.65.1 and the Chromium build it names into `~/.100x`, from npm and Playwright's download servers. The version is fixed in the tool, and so is the npm integrity hash (SHA-512) of each package. The tool installs with package scripts off, so nothing from a package runs during the install. It checks the hash right after, and before it runs the browser download. If it differs, the tool deletes the package, including its entries in the prefix's manifest and lockfiles, and stops.
-- The live-data template `fresh-data-check.mjs` makes one GET request to the URL you give it, to read a timestamp. It sends no headers or body of yours, reads no credentials and runs only against the source your brief names.
-- A run deploys a **preview** when your project already has a deploy setup (Vercel, Netlify, Cloudflare Pages, Firebase or Fly). It uses the login that is already on your machine and never the production flag, unless your brief says "deploy to production" in words. It does not create accounts or paste tokens.
-- On Cursor only, `100x helper setup`, `login` and `run` install `@cursor/sdk` 1.4.2 from npm, with every package it needs pinned the same way, and start helpers on your own Cursor account. You sign in once in the browser, or set `CURSOR_API_KEY` yourself. 100x never prints the key. The helper's task and what it reads go to Cursor. Claude Code users never need these.
+- 你的模型服务商能看到简报和 Claude 读取的文件，与任何 Claude 会话一样。
+- `100x browsers` 会从 npm 和 Playwright 的下载服务器，把 Playwright 1.65.1 及其指定的 Chromium 构建下载到 `~/.100x`。版本固定在工具中，每个包的 npm 完整性哈希（SHA-512）也固定在其中。工具安装时关闭了 package scripts，因此安装期间不会运行包中的任何内容。安装完成后立即校验哈希，并在执行浏览器下载前再校验一次。如果哈希不一致，工具会删除该包，包括它在前缀的 manifest 和 lockfiles 中的条目，然后停止。
+- 实时数据模板 `fresh-data-check.mjs` 会向你提供的 URL 发起一次 GET 请求以读取时间戳。它不发送你的任何 headers 或 body，不读取凭据，并且只针对简报中指定的来源运行。
+- 当你的项目已经有部署配置（Vercel、Netlify、Cloudflare Pages、Firebase 或 Fly）时，一次运行会部署一个 **preview**（预览）。它使用你机器上已经登录的账号，并且绝不使用生产标志，除非你的简报明确写了 "deploy to production"。它不会创建账号，也不会粘贴令牌。
+- 仅在 Cursor 上，`100x helper setup`、`login` 和 `run` 会从 npm 安装 `@cursor/sdk` 1.4.2，它需要的每个包都以同样的方式固定版本，并在你自己的 Cursor 账号上启动助手。你在浏览器中登录一次，或自行设置 `CURSOR_API_KEY`。100x 从不打印密钥。助手的任务及其读取的内容会发送给 Cursor。Claude Code 用户永远不需要这些。
 
-The `100x` tool has no analytics and no server of its own.
+`100x` 工具没有分析统计，也没有自己的服务器。
 
-## Data
+## 数据
 
-- `~/.100x/` holds your settings (`config.json`), a profile file you can edit (`profile.md`) and a list of finished runs. `<project>/.100x/` holds the brief, decisions, screenshots and report of one project. Both stay on your computer until you delete them.
-- `100x install --uninstall` removes what the installer made.
+- `~/.100x/` 存放你的设置（`config.json`）、一个你可以编辑的配置文件（`profile.md`），以及已完成运行的列表。`<project>/.100x/` 存放单个项目的简报、决策、截图和报告。两者都留在你的计算机上，直到你删除它们。
+- `100x install --uninstall` 会移除安装器创建的内容。
 
-## More
+## 更多
 
-- Docs and source: [github.com/DeadInternetStudios/100x-engineer-skill](https://github.com/DeadInternetStudios/100x-engineer-skill)
-- Bugs and questions: [open an issue](https://github.com/DeadInternetStudios/100x-engineer-skill/issues/new)
-- Security: [how to report a problem, and what the tool touches on your machine](https://github.com/DeadInternetStudios/100x-engineer-skill/blob/main/SECURITY.md)
-- License: MIT. Parts adapt [pstack](https://github.com/cursor/plugins/tree/main/pstack), also MIT. See `NOTICE.md`.
+- 文档与源码：[github.com/DeadInternetStudios/100x-engineer-skill](https://github.com/DeadInternetStudios/100x-engineer-skill)
+- 缺陷与问题：[提交 issue](https://github.com/DeadInternetStudios/100x-engineer-skill/issues/new)
+- 安全：[如何报告问题，以及工具会接触你机器上的哪些内容](https://github.com/DeadInternetStudios/100x-engineer-skill/blob/main/SECURITY.md)
+- 许可证：MIT。部分内容改编自 [pstack](https://github.com/cursor/plugins/tree/main/pstack)，同样为 MIT。见 `NOTICE.md`。

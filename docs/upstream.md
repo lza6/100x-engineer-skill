@@ -1,25 +1,25 @@
-# Upstream
+# 上游
 
-100x was built from [pstack](https://github.com/cursor/plugins/tree/main/pstack), which is MIT licensed. See `NOTICE.md` for the credit and the license text.
+100x 基于 [pstack](https://github.com/cursor/plugins/tree/main/pstack) 构建，后者采用 MIT 许可证。署名与许可证文本见 `NOTICE.md`。
 
-Pinned commit: `bf0c7cd80abdbf7fe47b634978a7d1b4071f71a7`. The same pin lives in `lib/upstream.json`, which is what `100x upstream` reads.
+固定的提交：`bf0c7cd80abdbf7fe47b634978a7d1b4071f71a7`。同一个固定值也保存在 `lib/upstream.json` 中，`100x upstream` 读取的就是它。
 
-## Check for newer work
+## 检查更新
 
 ```bash
 100x upstream
 ```
 
-It lists pstack commits newer than the pin, or says the pin is current. It needs network access to GitHub through `gh`. Set `X100_GH` to use another command.
+它会列出比固定提交更新的 pstack 提交，或说明固定提交已是最新。它需要通过 `gh` 访问 GitHub。设置 `X100_GH` 可使用其他命令。
 
-## Take something from upstream
+## 从上游采纳内容
 
-1. Read the new commits. Decide what a one-thread prototype run gains from them.
-2. Port the idea in your own words into the skill or reference it belongs to. Keep the wording short and the stage's done-when line first.
-3. Add a line to `NOTICE.md` under what was adapted.
-4. Note the commit in the pull request or the commit message.
-5. Move the pin in `lib/upstream.json` and in this file, then run `npm test` and `100x validate --prose`.
+1. 阅读新提交。判断单线程原型运行能从中获得什么。
+2. 用自己的话把这个想法移植到所属的技能或参考文件中。措辞保持简短，并把该阶段的完成条件行放在最前面。
+3. 在 `NOTICE.md` 的改编内容部分增加一行。
+4. 在 pull request 或提交信息中注明该提交。
+5. 更新 `lib/upstream.json` 和本文件中的固定值，然后运行 `npm test` 和 `100x validate --prose`。
 
-## What stays out
+## 不采纳的内容
 
-Delegated implementation, swarm and arena panels, per-role subagent models and pull request endings. They serve a different way of working. The owner wants one thread and one second model for the review.
+委托实现、swarm 与 arena 面板、按角色设置子智能体模型，以及拉取请求收尾。它们服务于另一种工作方式。所有者要的是一个线程，以及一个用于评审的第二模型。

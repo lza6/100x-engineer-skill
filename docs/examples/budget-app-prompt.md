@@ -1,8 +1,8 @@
-# What 100x does with a very bad prompt
+# 100x 面对一条很糟的提示词会怎么做
 
-The prompt was four words: `make me a budget app`. Below is the whole prompt 100x writes from it, saved as `.100x/project.md`. It was written by following the 100x skill and it passes `100x prompt check` ("13 written, 1 marked none, 9 asks"). Back to the [README](../../README.md).
+这条提示词只有四个词：`make me a budget app`。下面是 100x 由此写出的完整提示词，保存为 `.100x/project.md`。它是照着 100x 技能写出来的，能通过 `100x prompt check`（"13 written, 1 marked none, 9 asks"）。返回 [README](../../README.md)。
 
-Each part changes something the builder does. The rules say what to trade off. The asks carry a proof for each claim the stages cannot see for themselves. The hard test and the judge questions are the ones the second model presses on.
+每一部分都改变了构建者的行为。规则说明要权衡什么。要求为每个阶段自己看不到的主张附带证明。硬测试和评审问题则由第二个模型来追问。
 
 ```markdown
 # budget-app

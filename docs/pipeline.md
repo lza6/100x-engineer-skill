@@ -1,10 +1,10 @@
-# The pipeline
+# 流水线
 
-What each stage does, what `100x finish` proves, and the final message. Back to the [README](../README.md).
+每个阶段做什么，`100x finish` 证明了什么，以及最终消息。返回 [README](../README.md)。
 
-## The final message
+## 最终消息
 
-`100x finish` prints this, and the agent sends it as its last message. It is short on purpose, and the report has the rest. The run here is made up, and the code printed the message.
+`100x finish` 会打印这段内容，智能体把它作为最后一条消息发出。它刻意写得很短，其余内容都在报告里。这里的运行是虚构的，消息由代码打印出来。
 
 ```text
 Ledgerline: ready to ship.
@@ -30,29 +30,29 @@ Report: file:///Users/you/projects/ledgerline/.100x/REPORT.html
 Next likely asks: Import invoices from a CSV file; Show a best case and a worst case
 ```
 
-The last line of what `100x finish` prints is one more line, the closing line. It says which mode ran, who worked and a light, for example `100x-solo: single agent enforced; 80% Sonnet-med, 20% Sonnet-max. green light, self-judged`. The mode and the light are worked out from the run: green is only for a ship verdict that a judge looked at and did not refuse, with no failed check, and never for a mockup. The words between them are the agent's own, set with `100x run set lineup`, because 100x cannot see which model a chat runs on. With none written the line names only the judge and the helper models it recorded. The line is under 200 characters, counted as a reader counts them, so a line of wide characters such as emoji or Japanese is wider on a terminal. The sample above is the message the code builds from the saved results, and `100x finish` adds the closing line after it.
-## The pipeline
+`100x finish` 打印内容的最后还有一行，即收尾行。它说明运行的是哪种模式、谁在干活以及一盏灯，例如 `100x-solo: single agent enforced; 80% Sonnet-med, 20% Sonnet-max. green light, self-judged`。模式和灯由运行推算得出：绿灯只给评审看过且未否决、且没有失败检查的 ready to ship 结论，mockup 永远不给绿灯。它们之间的那些词由智能体自己填写，通过 `100x run set lineup` 设置，因为 100x 看不到某个对话跑在哪个模型上。若什么都没写，这一行只列出它记录到的评审模型和帮手模型。该行少于 200 个字符，按读者的计数方式计，因此一行宽字符（如 emoji 或日文）在终端上会更宽。上面的示例是代码根据已保存的结果拼出的消息，`100x finish` 会在其后追加收尾行。
+## 流水线
 
 <p align="center">
-  <img src="img/diagrams/pipeline.svg" width="720" alt="The eight steps in a run, with a second model reviewing the work before the report.">
+  <img src="img/diagrams/pipeline.svg" width="720" alt="一次运行中的八个步骤，在报告之前由第二个模型评审工作。">
 </p>
 
-| Stage | Name | What happens |
+| 阶段 | 名称 | 发生了什么 |
 |---|---|---|
-| 0 | Open | Reads your profile and settings and your global and local agent rules (`CLAUDE.md`, `AGENTS.md`). A rule that forbids something the run needs, such as "never use subagents" against the judge, gets one question when you are here, and the stricter reading, logged, when you are away. Then reads what your brief names and writes the longer prompt you would have written: the rules, the riskiest unknown, the asks with a proof for each claim, the scope, what not to do, the moment and the one thing that must not break. It checks the prompt, sends a short pre-flight and keeps working. |
-| 1 | Core | A fast first build of the riskiest part, scored out of six, with a verdict of ready to ship, fine or needs work, and screenshots as evidence. A needs-work verdict pivots the idea, the mechanic or the visual world, at most twice. If it still needs work after that, the run finishes cheaply and honestly. |
-| 2 | Build | The first full version. Quick test only. |
-| 3 | Depth | A normal run lists the next asks you would probably make and builds none of them. A grind and an overnight run build up to five, each behind a seam, and taste forks become switches. |
-| 4 | Polish | One pass on look and feel, measured with screenshots before and after. A grind and an overnight run take three passes, and a fresh judge from a different model grades each one and has to be answered. |
-| 5 | Must not break | The one thing that must not break, tested hard once. Scaling across resolutions for a mobile game, money math for a finance app, fresh-data for a dashboard, asset quality for an art pack. |
-| 6 | Review | A different model judges it, asked "is this ready to ship, be brutal". It looks at the code, the UI and UX and the whole. When it finds a blocker or a major problem, or does not say it is ready, a fresh judge looks a second time. With three or more rounds they go one by one: the code, the UI and UX, the ship test. Every finding gets an accept, reject or defer with a reason, and each round checks the last one's fixes. |
-| 7 | Ship | A preview deploy if the project already has one configured. Production never, unless you say so. |
-| 8 | Finish | `100x finish` computes what it can instead of trusting notes. It refuses a hero that is not a real, non-blank PNG screenshot inside the project, a matrix from before the run started or one `100x shots` did not sign, a `ship` with broken findings, a must-not-break check with no output behind it (a `screen-sizes` check needs its signed all-rotate run), polish passes that are not on disk, a mockup that was polished, a prompt section left unwritten, an ask closed without evidence, an untriaged finding, a fill round, or a polish pass that owes a judge, with none behind it, and a pitch or verdict reason too long to read on a phone. Then it writes the report and registers the run. |
+| 0 | 开场 | 读取你的 profile 与设置，以及你的全局和本地智能体规则（`CLAUDE.md`、`AGENTS.md`）。如果某条规则禁止了本次运行需要的东西，例如针对评审的 "never use subagents"，你在场时会收到一个问题；你不在场时则按更严格的解读执行并记录日志。然后读取任务书里提到的内容，写出你本来会写的那份更长的提示词：规则、风险最高的未知项、每项主张都带证明的要求、范围、不要做的事、那个瞬间以及唯一不可破坏的东西。它检查提示词，发送一段简短的预检，然后继续干活。 |
+| 1 | 核心 | 对风险最高的部分做一次快速的初版构建，按六分制打分，给出 ready to ship、fine 或 needs work 的结论，并以截图作为证据。needs work 结论会转向另一个想法、机制或视觉世界，最多两次。若之后仍然 needs work，本次运行会以低成本、诚实的方式结束。 |
+| 2 | 构建 | 第一个完整版本。只做快速测试。 |
+| 3 | 深度 | 普通运行会列出你接下来大概率会提的要求，但一个都不构建。grind 和 overnight 运行最多构建五个，每个都藏在一道接缝之后，品味分叉变成开关。 |
+| 4 | 打磨 | 对观感和手感做一轮打磨，用打磨前后的截图来衡量。grind 和 overnight 运行做三轮，每轮由另一个模型的新评审打分，且必须逐条回应。 |
+| 5 | 不可破坏 | 唯一不可破坏的东西，被狠狠地测一次。手机游戏看跨分辨率缩放，金融应用看金额计算，仪表盘看新数据，美术资源包看素材质量。 |
+| 6 | 评审 | 由另一个模型来评审，问它 "is this ready to ship, be brutal"。它看代码、UI 与 UX 以及整体。当它发现阻塞项或重大问题，或者没有说可以发布时，会由一名新评审再看一次。三轮或更多时逐项分开进行：代码、UI 与 UX、发布测试。每条发现都要给出接受、拒绝或推迟并附理由，每一轮都检查上一轮修复的结果。 |
+| 7 | 发布 | 如果项目已经配置了预览部署，就做一次预览部署。正式生产永远不做，除非你明确要求。 |
+| 8 | 收尾 | `100x finish` 能算的就自己算，不轻信笔记。它会拒绝以下情况：主图不是项目内真实的、非空白的 PNG 截图；矩阵是在运行开始之前生成的，或者不是由 `100x shots` 签名的；`ship` 还带着未解决的发现；不可破坏检查背后没有输出（`screen-sizes` 检查需要它签名的全旋转运行）；打磨轮次不在磁盘上；mockup 被抛光过；提示词某一节还没写；有要求在没有证据的情况下被关闭；有发现未分诊；有补全轮次；或者某轮打磨欠着评审、背后却什么都没有；以及陈述或结论理由长到手机上读不完。然后它写出报告并登记这次运行。 |
 
-At each stage boundary the thread updates `STATE.md` and runs `100x handoff check`; a closed judge round, an answered polish pass and a logged fill round are boundaries too. With `context.handoffAfter` or `context.handoffAt` set, the check can say HANDOFF: the thread writes `.100x/HANDOFF.md`, runs `100x handoff done` and stops, so a fresh session can pick the work up with `100x-continue`. [Long runs and context](using.md#long-runs-and-context) has the owner's side.
+在每个阶段边界，线程会更新 `STATE.md` 并运行 `100x handoff check`；已关闭的评审轮次、已回应的打磨轮次和已记录的补全轮次也是边界。设置了 `context.handoffAfter` 或 `context.handoffAt` 时，检查可能会输出 HANDOFF：线程写出 `.100x/HANDOFF.md`，运行 `100x handoff done` 然后停下，这样新会话就能用 `100x-continue` 接着干。[长时间运行与上下文](using.md#长时间运行与上下文) 里有从所有者角度写的说明。
 
-What `100x finish` proves, and what it only checks. The tool measures screen runs and signs them, so a number typed by hand does not pass. Finish also checks that they looked at this prototype and not at another page.
+`100x finish` 证明了什么，以及它只检查了什么。工具会测量屏幕截图运行并给它们签名，所以手打上去的数字过不了。finish 还会检查它们看的是这个原型，而不是别的页面。
 
-The agents that did the work write the judge's findings, the must-not-break output and the closed asks. For those, finish checks that they exist and that each points at a commit, a file, a command or a number. It checks that the counts agree. It checks that the run's own facts agree with each other: the polish passes on disk, the run command in the folder, the address.
+干活的智能体负责写评审的发现、不可破坏测试的输出以及已关闭的要求。对于这些，finish 检查它们确实存在，并且每一条都指向一个提交、文件、命令或数字。它检查计数彼此一致。它检查本次运行自己的事实之间一致：磁盘上的打磨轮次、文件夹里的运行命令、地址。
 
-An agent set on faking them still can, because the agents and the tool share a machine. So the report and the report page put the screens, the check and the judge's last word in front of you. Your look is the last check.
+被设定为造假它们的智能体仍然可以做到，因为智能体和工具共用同一台机器。所以报告和报告页面会把屏幕截图、检查结果以及评审的最后结论摆在你面前。你的查看就是最后一道检查。

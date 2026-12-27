@@ -1,28 +1,28 @@
-# Accessibility
+# 无障碍
 
-100x should work for you whether you use a screen reader, a keyboard, large text or reduced motion. If something gets in your way, that is a bug, and we want to hear about it.
+无论你使用屏幕阅读器、键盘、大字号还是减少动效，100x 都应当能为你工作。如果有东西挡住了你，那就是一个 bug，我们想听到它。
 
-## What this covers
+## 涵盖范围
 
-- the `100x` command line tool
-- the report and the gallery it makes, which open in your browser
-- the README and the docs
+- `100x` 命令行工具
+- 它生成的报告和画廊，它们在浏览器中打开
+- README 和文档
 
-It does not cover the coding agent you run 100x in, or the apps 100x builds for you.
+它不涵盖你运行 100x 的编码智能体，也不涵盖 100x 为你构建的应用。
 
-## What works today
+## 当前可用的部分
 
-- **Command line.** The output is plain text. Results come as words, such as `ok`, `warn` and `fail`, so nothing depends on colour.
-- **Report and gallery.** They follow your reduced motion setting and show which control has the keyboard. The gallery also follows your light or dark setting. Tests check the contrast of every colour palette 100x offers.
-- **README.** Pictures have a text alternative, and the animated ones have a still version for reduced motion. The badges at the top say their result in words as well as colour.
+- **命令行。** 输出是纯文本。结果以文字呈现，例如 `ok`、`warn` 和 `fail`，因此没有任何东西依赖颜色。
+- **报告和画廊。** 它们遵循你的减少动效设置，并显示哪个控件拥有键盘焦点。画廊还遵循你的浅色或深色设置。测试会检查 100x 提供的每种调色板的对比度。
+- **README。** 图片有替代文本，动画图片为减少动效提供了静帧版本。顶部的徽章用文字和颜色共同说明结果。
 
-## Known limits
+## 已知限制
 
-- We have not tested the report, the gallery or the command line with a screen reader.
-- We have not audited anything against WCAG, so we claim no level of conformance.
-- Some pictures in the docs hold a lot of text. Their text alternative is a summary.
-- No native speaker has reviewed the translated READMEs, and that includes the text alternatives of their pictures.
+- 我们尚未用屏幕阅读器测试报告、画廊或命令行。
+- 我们尚未对照 WCAG 审计任何内容，因此我们不声称任何级别的符合性。
+- 文档中的一些图片包含大量文字。它们的替代文本是摘要。
+- 没有母语者审阅过翻译后的 README，包括其图片的替代文本。
 
-## Report a barrier
+## 报告障碍
 
-[Open an accessibility report](https://github.com/DeadInternetStudios/100x-engineer-skill/issues/new?template=accessibility.yml). Say what you were trying to do, what got in the way, and which assistive technology, browser and system you use. You don't need to know the cause or the fix.
+[打开一份无障碍报告](https://github.com/DeadInternetStudios/100x-engineer-skill/issues/new?template=accessibility.yml)。说明你当时想做什么、什么挡住了你，以及你使用的辅助技术、浏览器和系统。你不需要知道原因或修复方法。

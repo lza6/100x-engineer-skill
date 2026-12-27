@@ -1046,7 +1046,7 @@ test('the guides name only flags, checks and options that exist, and the line ra
   const section = (text, heading) => { const at = text.indexOf('\n## ' + heading); assert.ok(at >= 0, heading); const end = text.indexOf('\n## ', at + 4); return text.slice(at, end === -1 ? undefined : end); };
 
   // Every flag that the sections about the measure put in backticks is in the command's own help.
-  const about = section(guide, 'Write the model so that a defect cannot hide') + section(doc, 'What a pass can hide');
+  const about = section(guide, 'Write the model so that a defect cannot hide') + section(doc, '一次通过能掩盖什么');
   const flags = new Set([...ticks(about), ...about.matchAll(/\$ (100x verify mutate .*)/g)].flatMap((tick) => [...String(Array.isArray(tick) ? tick[1] : tick).matchAll(/--[a-z][a-z-]*/g)].map((hit) => hit[0])));
   assert.ok(flags.size >= 5, 'the guides name the flags of mutate: ' + [...flags].join(' '));
   for (const flag of flags) assert.ok(help.includes(flag + ' ') || help.includes(flag + '\n'), `${flag} is in 100x verify --help`);
@@ -1067,6 +1067,6 @@ test('the guides name only flags, checks and options that exist, and the line ra
   assert.ok(doc.includes(`--lines ${from}-${to}`), `docs/verification.md runs mutate on --lines ${from}-${to}, the implementation block of the example. Update it when the block moves`);
   assert.ok(doc.includes(`(lines ${from} to ${to})`), 'and its sample report names the same lines');
   assert.ok(help.includes(`mutate order --lines ${from}-${to} `), `the example in 100x verify --help uses the same lines, ${from}-${to}`);
-  assert.ok(doc.includes('| as 0.1.4 shipped it | 95 | 77 | 18,'), 'the first row of the table is the planted test');
+  assert.ok(doc.includes('| as 0.1.4 shipped it | 95 | 77 | 18'), 'the first row of the table is the planted test');
   assert.ok(doc.includes('| this version | 95 | 95 | 0 |'), 'and so is the second');
 });

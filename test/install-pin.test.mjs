@@ -23,7 +23,7 @@ test('the install step in the plugin README points to the install page and carri
   assert.deepEqual(readme.match(SHA256) ?? [], [], 'the plugin README holds no 64-hex string');
   assert.ok(!readme.includes(URL), 'the plugin README names no release download');
   assert.doesNotMatch(readme, /\bcurl\b|\bnpm (install|i|add) -g|releases\/download/, 'no download or global install in the plugin README');
-  assert.match(read(INSTALL_PAGE), /^### Install a pinned release$/m, 'and that link lands on a heading');
+  assert.match(read(INSTALL_PAGE), /^### 安装固定版本的发布包$/m, 'and that link lands on a heading');
 });
 
 test('the install page carries one checksum, in the shape of SHA-256', () => {
@@ -38,18 +38,18 @@ test('the root README holds no command that downloads or installs the tool, and 
   const readme = read('README.md');
   assert.deepEqual(readme.match(SHA256) ?? [], [], 'no 64-hex string in the packed README');
   assert.doesNotMatch(readme, /\bcurl\b|npm (install|i|add) -g|releases\/download/, 'no download or global install in the README');
-  assert.ok(readme.includes('docs/install.md#install-a-pinned-release'), 'it links to the page that has the checksum');
-  assert.match(read(INSTALL_PAGE), /^### Install a pinned release$/m, 'and that link lands on a heading');
+  assert.ok(readme.includes('docs/install.md#安装固定版本的发布包'), 'it links to the page that has the checksum');
+  assert.match(read(INSTALL_PAGE), /^### 安装固定版本的发布包$/m, 'and that link lands on a heading');
 });
 
 test('no translated README installs the tool from the main branch, and each links to the install page that checks the release', () => {
   const dir = path.join(ROOT, 'docs', 'i18n');
   const names = fs.readdirSync(dir).filter((name) => /^README\.[a-z-]+\.md$/.test(name));
-  assert.ok(names.length >= 19, 'the translations are there');
+  assert.equal(names.length, 1, 'the English archive is there');
   for (const name of names) {
     const text = read(`docs/i18n/${name}`);
     assert.doesNotMatch(text, /npm (install|i|add) [^\n]*github:/, `docs/i18n/${name} installs from a branch`);
-    assert.ok(text.includes('../install.md#install-a-pinned-release'), `docs/i18n/${name} links to the page that has the checksum`);
+    assert.ok(text.includes('../install.md#安装固定版本的发布包'), `docs/i18n/${name} links to the page that has the checksum`);
   }
 });
 

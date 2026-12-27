@@ -1,33 +1,33 @@
-# Built with 100x
+# 用 100x 构建
 
-Back to the [README](../README.md#built-with-100x).
+回到 [README](../README.md#用-100x-做出来的项目)。
 
 ## Gold Trader Desk
 
-Gold trading app, built entirely with 100x. [goldtraderdesk.com](https://goldtraderdesk.com/)
+黄金交易应用，完全用 100x 构建。[goldtraderdesk.com](https://goldtraderdesk.com/)
 
-<img src="readme/pictures/shot-goldtraderdesk.jpg" width="640" alt="Gold Trader Desk screenshot">
+<img src="readme/pictures/shot-goldtraderdesk.jpg" width="640" alt="Gold Trader Desk 截图">
 
 ## Phantom
 
-Forensic handwriting analysis, built in part with 100x
+法医笔迹分析，部分用 100x 构建
 
-<img src="readme/pictures/shot-phantom.jpg" width="640" alt="Phantom screenshot">
+<img src="readme/pictures/shot-phantom.jpg" width="640" alt="Phantom 截图">
 
 ## OptionsFlow
 
-Real-time options chain, built in part with 100x
+实时期权链，部分用 100x 构建
 
-<img src="readme/pictures/shot-optionsflow.jpg" width="640" alt="OptionsFlow screenshot">
+<img src="readme/pictures/shot-optionsflow.jpg" width="640" alt="OptionsFlow 截图">
 
 ## Skynet
 
-Project management, built in part with 100x
+项目管理，部分用 100x 构建
 
-<img src="readme/pictures/shot-skynet.jpg" width="640" alt="Skynet screenshot">
+<img src="readme/pictures/shot-skynet.jpg" width="640" alt="Skynet 截图">
 
 ## Boneworks
 
-Text-to-3D characters, built in part with 100x
+文本生成 3D 角色，部分用 100x 构建
 
-<img src="readme/pictures/shot-boneworks.jpg" width="640" alt="Boneworks screenshot">
+<img src="readme/pictures/shot-boneworks.jpg" width="640" alt="Boneworks 截图">

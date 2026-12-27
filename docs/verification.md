@@ -1,97 +1,97 @@
-# Formal verification
+# 形式化验证
 
-How 100x pulls checkable properties out of software, checks them, and keeps them true. Back to the [README](../README.md).
+100x 如何从软件中提炼出可检查的性质、检查它们，并让它们一直成立。返回 [README](../README.md)。
 
-## The idea
+## 思路
 
-You cannot formally verify an arbitrary program as a whole. You can pull formally checkable properties out of almost any software that is well defined enough to describe. So 100x does not try to prove the whole app. It cuts the work into small blocks, states six kinds of property for each block, checks them, then checks the blocks together.
+你没法把一个任意程序整体上做形式化验证。但几乎任何描述得足够清楚的软件，你都能从中提炼出可形式化检查的性质。所以 100x 不去证明整个应用。它把工作切成小块，为每块陈述六类性质，逐一检查，再把各块合起来检查。
 
-## The six properties
+## 六类性质
 
-For a tip splitter, one block:
+以一个小费分摊器为例，取其中一块：
 
-| Ask | Example |
+| 要问的 | 例子 |
 |---|---|
-| State | a bill in cents, a number of people, a tip percent, and either no result yet or one share per person |
-| Transitions | set the bill, set the people, set the tip, compute |
-| Preconditions | compute needs a bill of at least one cent and at least one person |
-| Postconditions | after compute, the shares add up to the bill plus the tip, one share per person |
-| Invariants | no share is negative, and two shares never differ by more than one cent |
-| Liveness | from any state with a valid bill and people, a result is eventually computed, if the caller keeps asking |
+| 状态 | 以分为单位的账单金额、人数、小费百分比，以及要么还没有结果、要么每人一份份额 |
+| 迁移 | 设置账单、设置人数、设置小费、计算 |
+| 前置条件 | compute 需要账单至少一分钱且至少一个人 |
+| 后置条件 | compute 之后，各份额之和等于账单加小费，每人一份 |
+| 不变量 | 没有份额为负，且任意两份份额相差不超过一分钱 |
+| 活性 | 从任何账单和人数都有效的状态出发，只要调用方持续请求，最终会算出结果 |
 
-Each one has to be something that can be false. "Money is handled correctly" is not a property. "Shares add up to the bill plus the tip, to the cent" is.
+每一条都必须是能够为假的东西。"钱被正确处理了"不是性质。"各份额之和精确到分等于账单加小费"才是。
 
-## The checker
+## 检查器
 
-`skills/100x/assets/property-checker.mjs` is a small explicit-state checker with no dependencies. You give it a model: the start state, the steps with their preconditions and postconditions, the invariants and the liveness lines. Each step calls your project's own function. The checker then:
+`skills/100x/assets/property-checker.mjs` 是一个无依赖的小型显式状态检查器。你给它一个模型：起始状态、带前置条件和后置条件的步骤、不变量以及活性条目。每个步骤调用你项目自己的函数。检查器随后：
 
-- visits every reachable state and checks the invariants on each
-- runs the real function on every allowed case and every refused case. It fails when the code and the spec disagree about when a step may run (the `guard` lines). The model says how a refusal looks: an error (`refuses: 'throw'`), the state back as it was (`'unchanged'`), or either
-- checks each postcondition on every step it finds. A postcondition is one function or a list of clauses
-- asks two questions about the model itself:
-  - `values:<step>` fails when the values a step is tried with leave out a zero, a negative, a fraction or a value past a limit. A value counts in the states where the step can run, because a refusal in a state where nothing is allowed says nothing about the value. A null, an undefined or a word that the model refuses is a probe of the type test: it does not count, and it does not switch the question off, so the numbers of the list are still asked about. A step that the model lets take a word is not a step on numbers, and these questions are not asked of it
-  - `pinned:<step>` fails when a step changes a field and every check would still pass with another value in it. It asks about a sample, not about every value: up to eight others for each field, the neighbours of the one the step made and the numbers and words that the postconditions and the invariants write out. So its pass is `sampled`, and the result says how many values it was asked against
-- reports a deadlock, and any step that was never possible
-- decides each liveness line under a named fairness: every step that stays possible is eventually taken
-- prints the shortest steps to a failure
+- 访问每个可达状态，并在每个状态上检查不变量
+- 在每个允许的用例和每个被拒绝的用例上运行真实函数。当代码与规约对"某一步何时可以运行"意见不一致时（即 `guard` 条目），它就失败。模型说明拒绝长什么样：抛错（`refuses: 'throw'`）、状态原样退回（`'unchanged'`），或者两者皆可
+- 在它找到的每个步骤上检查每条后置条件。一条后置条件是一个函数或一组条款
+- 就模型本身问两个问题：
+  - `values:<step>` 失败的情形是：试过某一步的值里漏了零、负数、分数或超出上限的值。一个值只在步骤可以运行的状态里计数，因为在不允许任何操作的状态里被拒绝并不能说明这个值怎样。null、undefined 或模型拒绝的词是对类型测试的探测：它不计入，也不会让这个问题因此关闭，所以列表里的数字仍然会被问到。模型允许接受词的步骤不是作用于数字的步骤，不会向它问这些问题
+  - `pinned:<step>` 失败的情形是：某一步改动了一个字段，而换另一个值进去所有检查仍然通过。它问的是样本，不是每个值：每个字段至多八个其他值，包括该步骤产出的那个值的邻居，以及后置条件和不变量里写明的数字和词。所以它的通过标为 `sampled`，结果会说明被问过多少个值
+- 报告死锁，以及任何从未可能执行的步骤
+- 在一条具名公平性假设下判定每条活性条目：凡持续可能的步骤最终都会被采取
+- 打印通向失败的最短步骤
 
-If the search stops at a limit, it says BOUNDED and decides no liveness line.
+如果搜索在某个上限处停下，它会报 BOUNDED，并且不判定任何活性条目。
 
-To watch it work, run the example the file ships with: `node skills/100x/assets/property-checker.mjs`. It checks a small order workflow, prints one line per check and exits 0. Copy the file, take the `Number.isInteger` test out of the function `pay` in the copy and run the copy. It exits 1 with `FAIL guard:pay`, naming `pay(1.5)`. That was issue 26: the old example never tried a fraction, so it passed.
+要亲眼看它工作，运行文件自带的示例：`node skills/100x/assets/property-checker.mjs`。它检查一个小订单工作流，每项检查打印一行，并以 0 退出。复制该文件，把副本里函数 `pay` 中的 `Number.isInteger` 测试去掉，再运行副本。它会以 1 退出并输出 `FAIL guard:pay`，点名 `pay(1.5)`。这就是 issue 26：旧示例从不尝试分数，所以它通过了。
 
-The checker follows a step that the code accepts against the model, and marks it with a `!`. The invariants then judge what the code really does. A missing guard can open an endless set of those states, such as a payment that may be negative. The checker follows 2000 of them (`MAX_OFF_MODEL`), says BOUNDED, and still fails `guard:<step>` with the value that got through. A long run prints a progress line on stderr every 15 seconds. `PROGRESS_SECONDS` changes that, and 0 turns it off. A limit that is not a number stops the run with exit 2 and says which one, so a typo in `MAX_STATES` cannot turn into a run with no limit.
+检查器会跟随代码接受、但模型不接受的步骤，并用 `!` 标出。接着由不变量评判代码的真实行为。缺失的守卫可能打开无穷多个这类状态，例如一笔可能为负的支付。检查器会跟随其中 2000 个（`MAX_OFF_MODEL`），报 BOUNDED，但仍以漏过去的那个值使 `guard:<step>` 失败。长时间运行时每 15 秒在 stderr 打印一行进度。`PROGRESS_SECONDS` 可以更改这个间隔，0 表示关闭。不是数字的上限会让运行以退出码 2 停下并说明是哪一个，因此 `MAX_STATES` 里的笔误不会变成一次无上限的运行。
 
-A postcondition or an invariant that throws is a failed check, and its message names the error. A `pre`, `params`, `init`, `terminal` or liveness test that throws, or a model of the wrong shape, stops the run with exit 2 and says where, since nothing after it could be trusted.
+抛出异常的后置条件或不变量算作失败检查，其消息会写明该错误。`pre`、`params`、`init`、`terminal` 或活性测试抛出异常，或者模型结构不对，会以退出码 2 停止运行并说明位置，因为其后的任何东西都无法再被信任。
 
-The two questions about the model fail by default, because a gap that nobody sees is the expensive kind. Each has a way out that costs one sentence, and the run prints that sentence with the result as an assumption. The three ways out:
+关于模型的两个问题默认算失败，因为没人看见的缺口才是最贵的。每个问题都有一条只需一句话的出路，运行会把那句话连同结果作为假设打印出来。三条出路：
 
-- `leavesOut` on a step, for the values
-- `free`, for a field the invariants judge
-- `pinned` on a step or on the model, when its steps only build input
+- 在某个步骤上写 `leavesOut`，用于 values 问题
+- `free`，用于由不变量评判的字段
+- 在步骤或模型上写 `pinned`，适用于其步骤只构造输入的模型
 
-A bare `true` or `false` in place of the sentence stops the run with exit 2.
+用光秃秃的 `true` 或 `false` 代替那句话，会让运行以退出码 2 停下。
 
-## What a pass can hide
+## 一次通过能掩盖什么
 
-A check that passes says little until you have seen it fail. [Plain Reckoner](https://plainreckoner.com/blog/100x-engineer-skill-formal-verification-test/) tested this skill from outside. Its report planted 92 single-edit defects in a run of 100x, and the checks caught 85 and missed 7. It also traced one miss to the shipped example. That example let a fractional payment through and never tried one, so removing its `Number.isInteger` test still passed ([issue 26](https://github.com/DeadInternetStudios/100x-engineer-skill/issues/26)). The seven came in three shapes.
+一项检查通过了，在你亲眼见它失败之前说明不了什么。[Plain Reckoner](https://plainreckoner.com/blog/100x-engineer-skill-formal-verification-test/) 从外部测试了本技能。它的报告在一次 100x 运行里植入 92 个单处编辑缺陷，检查抓住 85 个，漏掉 7 个。它还追查到一个漏网案例来自随附的示例。那个示例放过了小数支付且从不尝试小数，所以去掉它的 `Number.isInteger` 测试照样通过（[issue 26](https://github.com/DeadInternetStudios/100x-engineer-skill/issues/26)）。这七个漏网案例分三种形态。
 
 <p align="center">
   <picture>
     <source media="(prefers-reduced-motion: reduce)" srcset="img/readme/payment.still.svg">
-    <img src="img/readme/payment.svg" width="400" align="top" alt="A fractional payment. Without the whole-number check, the order accepts pay(1.5). With the check restored, the order refuses it">
+    <img src="img/readme/payment.svg" width="400" align="top" alt="小数支付。没有整数检查时，订单接受 pay(1.5)。恢复检查后，订单拒绝它">
   </picture>
-  <img src="img/readme/defects.svg" width="400" align="top" alt="Planted defects caught. Original checker 77 / 95. Revised checker 95 / 95. Same order example, same set of edits">
+  <img src="img/readme/defects.svg" width="400" align="top" alt="抓到的植入缺陷。原始检查器 77 / 95。修订后检查器 95 / 95。同一个订单示例，同一组编辑">
 </p>
 
-| What passed | Why | What now catches it |
+| 通过的 | 原因 | 现在由什么抓住 |
 |---|---|---|
-| Two defects | the values that expose them were never tried | `values:<step>` names the kinds a list is missing |
-| One defect | no postcondition named the status that a step changes | `pinned:<step>` names the field and a value that would pass, and the example has one clause per field |
-| Four defects | a silent no-op counted as a refusal | `refuses: 'throw'`, which the example now says |
+| 两个缺陷 | 暴露它们的值从未被尝试 | `values:<step>` 点名列表缺少的类别 |
+| 一个缺陷 | 没有后置条件点名某步骤改动的状态 | `pinned:<step>` 点名字段和一个仍会通过的值，且示例对每个字段都有一条条款 |
+| 四个缺陷 | 静默的空操作被算作拒绝 | `refuses: 'throw'`，示例现在已写明 |
 
-The measure is a command anyone can rerun. Keep a copy of the example in a project as `verify/check.mjs`, with a row called `order` that runs `node verify/check.mjs`. Then `100x verify mutate order --file verify/check.mjs --lines <from>-<to>` plants every single edit it can make between the line `The implementation under test` and the line `The model`, and runs the row's command on each:
+这个度量是一条任何人都能重跑的命令。把示例的副本放进项目作为 `verify/check.mjs`，并设一行名为 `order` 的记录，运行 `node verify/check.mjs`。然后 `100x verify mutate order --file verify/check.mjs --lines <from>-<to>` 会在 `The implementation under test` 这一行和 `The model` 这一行之间，植入它能做的每一处单点编辑，并在每个副本上运行该行的命令：
 
-| Checker | Planted | Caught | Alive |
+| 检查器 | 植入 | 抓到 | 存活 |
 |---|---|---|---|
-| as 0.1.4 shipped it | 95 | 77 | 18, among them the whole-number test of issue 26, a part payment that cancels the order, and the refusals turned into a quiet return |
+| as 0.1.4 shipped it | 95 | 77 | 18，其中包括 issue 26 的整数测试、一笔会取消订单的部分支付，以及被变成静默返回的拒绝 |
 | this version | 95 | 95 | 0 |
 
-`test/property-checker-strength.test.mjs` holds both rows. The first row runs a frozen copy of the 0.1.4 file from `test/fixtures/`. Read the second row with care. The example's author knew its 18 survivors first, so 95 of 95 shows that those holes are closed and says nothing about the holes nobody has found. Measure the checker of a project you did not write.
+`test/property-checker-strength.test.mjs` 里放着这两行。第一行运行来自 `test/fixtures/` 的 0.1.4 文件的冻结副本。读第二行时要留神。示例的作者事先知道它的 18 个存活缺陷，所以 95/95 只说明那些洞补上了，对还没人发现的洞什么也没说。去度量一个不是你写的项目的检查器。
 
-### Six steps
+### 六步
 
-1. **Read the values you try.** A guard is checked only against a value somebody listed.
-2. **Write one postcondition for each field a step changes.**
-3. **Say how a refusal fails.** A model that says nothing accepts a function that quietly hands the state back.
-4. **Keep a few whole-result tests.** A model proves the code against the model. A test that compares a whole result with a literal catches the field nobody modelled.
-5. **Read the evidence files.** A failing run typed by hand is as easy to write as a real one.
-6. **Run the measure and read every survivor.**
+1. **读你尝试的值。** 守卫只对照有人列出来的值检查。
+2. **为步骤改动的每个字段写一条后置条件。**
+3. **说明拒绝如何失败。** 什么都不说的模型会接受一个悄悄原样退回状态的函数。
+4. **保留几个整体结果测试。** 模型证明的是代码相对于模型成立。把整体结果与字面量比较的测试，能抓住没人建模的字段。
+5. **读证据文件。** 手打一份失败运行记录，与写一份真的一样容易。
+6. **运行度量并读完每个存活缺陷。**
 
-The option names and the command for each step are in [the skill's guide](../skills/100x/references/properties.md).
+每一步的选项名和命令都在[技能指南](../skills/100x/references/properties.md)里。
 
-A project keeps the checker it copied. It meets `values:` and `pinned:` only when you replace everything below the `// ---- ENGINE.` line of its copy with the same part of `skills/100x/assets/property-checker.mjs`. Its old model then fails until each field has a clause, or a sentence that says why not.
+项目保留它自己复制的检查器。只有当项目里那份副本的 `// ---- ENGINE.` 行以下的内容全部替换为 `skills/100x/assets/property-checker.mjs` 的同一部分时，它才会遇到 `values:` 和 `pinned:` 这两个问题。届时它的旧模型会一直失败，直到每个字段都有一条条款，或一句说明为什么不需要的话。
 
-`100x verify status` names each check file that carries an older engine than the skill ships. It lists the rows that run on that file and says what the newer engine adds. It is a note and not a failure, because an old copy keeps checking what it checked.
+`100x verify status` 会点名每个所带引擎比技能随附版本更旧的检查文件。它会列出在该文件上运行的行，并说明新引擎增加了什么。这是提示而不是失败，因为旧副本仍然在检查它一直在检查的东西。
 
 ### `100x verify mutate`
 
@@ -106,97 +106,97 @@ invalid   0. The edit left code that does not parse, so it was not run.
 score     95 of 95 caught of the defects that ran, 100%.
 ```
 
-It copies the project into the temp folder, once for each of `--jobs`, and plants one edit at a time in a copy. The tool does not touch the project's own files. A copy holds the files git lists (the tracked ones and the untracked ones that git does not ignore), with `node_modules` linked. A check that reads a file that git ignores is red in the copy and green in the project, and the refusal names the ignored files that the copy lacks. `--keep` leaves the copies in place and the report says where, so that one defect can be run by hand. Delete that folder afterwards.
+它把项目复制到临时文件夹，按 `--jobs` 复制那么多次，每次在一个副本里植入一处编辑。工具不碰项目自己的文件。副本包含 git 列出的文件（已跟踪的，以及未被 git 忽略的未跟踪文件），并链接 `node_modules`。读取 git 忽略文件的检查会在副本里变红而在项目里变绿，拒绝时会点名副本缺少哪些被忽略的文件。`--keep` 把副本留在原处，报告会说明位置，以便手动运行某一个缺陷。之后删掉那个文件夹。
 
-The edits are the ones a person makes by hand:
+编辑都是人会手工做的那些：
 
-- a comparison turned over
-- `&&` for `||`
-- a number off by one
-- a test dropped from a chain
-- an `if` that is always true or false
-- a `throw` deleted or turned into a quiet `return`
-- a quoted word swapped for another that the same lines use
+- 比较方向翻转
+- 用 `&&` 替换 `||`
+- 数字差一
+- 从条件链里删掉一个测试
+- 恒真或恒假的 `if`
+- 删掉 `throw`，或把它变成静默的 `return`
+- 把引号里的词换成同几行里用到的另一个词
 
-It runs the row's command on each copy with a time limit: three times the clean run plus five seconds, and `--timeout` changes it to any whole number of seconds from 1 to 600. A defect counts as killed when the command exits non-zero, times out, prints a `FAIL` line, or reports BOUNDED against an `exhaustive` row. A defect that was caught only by the timeout counts as caught, as it does in other mutation tools, and the report prints the score without those defects beside the score. `--min` goes by the lower one. It refuses to measure when the command is red on the code as it is.
+它在每个副本上以时间上限运行该行的命令：干净运行的三倍加五秒，`--timeout` 可把它改成 1 到 600 之间的任意整数秒。当命令以非零退出、超时、打印 `FAIL` 行，或对 `exhaustive` 行报 BOUNDED 时，该缺陷算被杀死。仅因超时被抓住的缺陷也算抓住，这与其他变异工具一致；报告会在分数旁边打印不含这些缺陷的分数。`--min` 按较低的那个判定。如果命令在当前代码上就是红的，它拒绝测量。
 
-It prints a line on stderr about every five seconds: the defects run so far, how many are alive, and the seconds since it started. A report with survivors ends with a `next.` line that says what to do with them. The exit code is 0 until you pass `--min`, because only a reader can tell a gap from an equivalent edit.
+它大约每五秒在 stderr 打印一行：目前跑了多少缺陷、多少还活着，以及从开始到现在的秒数。带存活缺陷的报告末尾会有一条 `next.` 行，说明如何处理它们。退出码是 0，直到你传 `--min`，因为只有读者才能分辨缺口与等价编辑。
 
-It writes three things in the project, and only these.
+它在项目里只写三样东西。
 
-- The report of every defect goes to `verify/mutation/<id>.txt`.
-- The first defect the check caught becomes `verify/red/<id>.txt`. A header holds the command, the defect, the exit code and a digest of the output. `status` refuses the file when it names another command, or when someone edited the output.
-- A line goes to `verify/history.tsv`.
+- 每个缺陷的报告写入 `verify/mutation/<id>.txt`。
+- 检查抓到的第一个缺陷成为 `verify/red/<id>.txt`。文件头记录命令、缺陷、退出码和输出的摘要。如果文件写的是另一条命令，或有人改过输出，`status` 会拒绝该文件。
+- 向 `verify/history.tsv` 追加一行。
 
-A failing run that someone typed stays in place unless you pass `--replace-red`.
+有人手打的失败运行记录会保留原样，除非你传 `--replace-red`。
 
-The output in `verify/red/<id>.txt` is the end of the run: 200 lines at most, 20 KB at most. The tool writes the places it puts in a check's way as words before it cuts. The copy and the project that its `node_modules` links to are `<project>`, the folder above the copy and the system's temp folder are `<tmp>`, and the home folder is `~`. The file then reads the same on every machine and names none of those folders. Whatever else a check prints, such as the name of the machine or the folder of the node binary, is kept as printed.
+`verify/red/<id>.txt` 里的输出是运行的结尾：至多 200 行、至多 20 KB。工具在截断前，会先把它放进检查路径里的位置写成词。副本以及它的 `node_modules` 所链接的项目写作 `<project>`，副本的上一级文件夹和系统临时文件夹写作 `<tmp>`，主目录写作 `~`。这样文件在每台机器上读起来都一样，且不点名这些文件夹。检查还可能打印的其他内容，例如机器名或 node 二进制所在文件夹，则按原样保留。
 
-`100x verify mutate --all` measures every row of the ledger and writes one more report, `verify/mutation/_all.txt`. The report holds:
+`100x verify mutate --all` 度量台账的每一行，并多写一份报告 `verify/mutation/_all.txt`。报告包含：
 
-- a table from the weakest check to the strongest
-- every survivor of every run
-- the rows it could not measure, and why: waived, no JavaScript or TypeScript to edit, or a red check
+- 一张从最弱检查到最强检查的表
+- 每次运行的所有存活缺陷
+- 它没能度量的行及原因：已豁免、没有可编辑的 JavaScript 或 TypeScript，或检查为红
 
-Rows with the same command, the same covered code and the same level are one run. Each of them still gets its own report, history line and failing run, so no row rests on a file made for another. It takes `--max`, `--seed`, `--jobs`, `--timeout`, `--min` and `--replace-red` as one row does. It runs the command of every row on copies, so a long ledger takes the sum of those runs, and `--max` and `--jobs` shorten it. The exit code is 1 when a check is red as it stands or a run scores under `--min`.
+命令相同、覆盖代码相同且级别相同的行属于同一次运行。每一行仍各自得到自己的报告、历史行和失败运行，所以没有哪一行是靠为别的行生成的文件撑着的。它像单行一样接受 `--max`、`--seed`、`--jobs`、`--timeout`、`--min` 和 `--replace-red`。它在副本上运行每一行的命令，所以长台账耗时是这些运行之和，`--max` 和 `--jobs` 能缩短它。当某个检查当前就是红的，或某次运行的分数低于 `--min` 时，退出码为 1。
 
-What it cannot show:
+它展示不了的东西：
 
-- **Equivalent defects.** An edit that changes nothing a person could see, such as `>=` for `>` where the two never differ, survives for a good reason. Only a reader can tell a gap from an equivalent, so the report lists every survivor and counts none as a miss.
-- **A sample.** The tool plants at most 300 edits, chosen by `--seed`, and the same seed picks the same ones. A count is about the defects planted and nothing else.
-- **Single edits.** The tool does not measure a defect that needs two edits at once.
-- **A busy machine.** A defect that runs past the time limit counts as caught. On a busy machine that can add to the count, so the report names how many were caught by a timeout and what the score is without them, and `--min` goes by that score. `--timeout` raises the limit.
-- **Other languages.** The automatic edits read JavaScript and TypeScript. For any other language, `--edits <file>` takes a list of `{ "file", "find", "replace", "why" }` that you wrote, and the tool runs and counts those.
-- **Whether the model says the right thing.** The measure shows what the check misses in the code. A model that states the wrong promise passes it.
+- **等价缺陷。** 人眼看不到变化的编辑，例如在两者永不产生差异处用 `>=` 替换 `>`，存活是有正当理由的。只有读者才能分辨缺口与等价，因此报告列出每个存活缺陷，但不把任何一个算作漏网。
+- **样本。** 工具至多植入 300 处编辑，由 `--seed` 挑选，同一个种子选出同样的编辑。计数只关于被植入的缺陷，不涉及其他。
+- **单点编辑。** 工具不度量需要同时两处编辑才能形成的缺陷。
+- **忙碌的机器。** 超出时间上限的缺陷算作被抓住。在忙碌的机器上这会使计数增加，所以报告会写明有多少个因超时被抓、不含它们时分数是多少，`--min` 按那个分数判定。`--timeout` 可提高上限。
+- **其他语言。** 自动编辑只读 JavaScript 和 TypeScript。对于其他语言，`--edits <file>` 接受你自己写的 `{ "file", "find", "replace", "why" }` 列表，工具会运行并计数这些编辑。
+- **模型说的是不是对的事。** 该度量展示检查在代码里漏掉了什么。一个陈述了错误承诺的模型照样能通过它。
 
-## Blocks and the system
+## 块与系统
 
-A block is a small piece of software with a clear contract: what it needs, and what it guarantees. 100x gives each block its own ledger row and its own failing run on a planted bug. Then it checks the whole:
+块是一小片有明确契约的软件：它需要什么，它保证什么。100x 给每个块自己的台账行和自己的一份植入缺陷失败运行。然后检查整体：
 
-1. **The seams.** Where block A hands a value to block B, A's guarantee has to meet B's precondition. In the system model this is B's `pre` and a guard line, so a disagreement fails as a named property.
-2. **The system model.** One model whose steps call the real functions of several blocks in the order the product uses them. The checker visits every state of that model, so a bad interaction between blocks shows up as a short list of steps.
-3. **A row for the system.** The system model is one more ledger row that covers every block it calls, so a change to any of them makes it stale.
+1. **接缝。** 在块 A 把值交给块 B 的地方，A 的保证必须满足 B 的前置条件。在系统模型里，这就是 B 的 `pre` 和一行守卫，因此不一致会作为一个具名性质失败。
+2. **系统模型。** 一个模型，其步骤按产品使用它们的顺序调用若干块的真实函数。检查器访问该模型的每个状态，因此块之间的不良交互会以一小串步骤的形式显现。
+3. **系统的一行。** 系统模型是多出来的一行台账，覆盖它调用的每个块，因此其中任何一块改动都会让它变旧。
 
-What this does not do: it does not prove properties you never wrote down, and a system model leaves out what it does not model, such as concurrent callers, the clock or the network. The assumptions are printed with every result.
+它做不到的：它不证明你没写下来的性质，而且系统模型会略去它未建模的东西，例如并发调用方、时钟或网络。假设会随每个结果一起打印。
 
-## The ledger
+## 台账
 
-`verify/ledger.tsv` and `verify/history.tsv` live in the project, tracked by git, so they travel with every branch.
+`verify/ledger.tsv` 和 `verify/history.tsv` 放在项目里，由 git 跟踪，所以随每个分支一起走。
 
-| Column | What it holds |
+| 列 | 内容 |
 |---|---|
-| id, kind, property | the name, which of the six, and one plain sentence |
-| covers, covers_hash | the files or folders the property is about, and a hash of their contents |
-| command, level | how to check it, and what the check really does: exhaustive, bounded or sampled |
-| red | the failing run on a planted bug, which must hold a FAIL line. `100x verify mutate` writes it with a header that binds it to the command, and a file typed by hand is accepted and named as typed by hand |
-| status, checked_at, commit | the last result, when, and at which commit |
+| id, kind, property | 名称、六类中的哪一类，以及一句平实的话 |
+| covers, covers_hash | 该性质涉及的文件或文件夹，及其内容的哈希 |
+| command, level | 如何检查它，以及该检查实际做到什么：exhaustive、bounded 或 sampled |
+| red | 植入缺陷时的失败运行，其中必须包含一条 FAIL 行。`100x verify mutate` 写入时会带一个文件头，把它绑定到命令；手打的文件也会被接受，并标为手打 |
+| status, checked_at, commit | 最近一次结果、时间，以及在哪个提交上 |
 
-A row is **holds** (green, current, and it has failed once on a planted bug), **stale** (the covered code changed after the last sync), **broken** (the last run failed), **unproven** (green but never seen failing) or **unchecked** (never run). A green run does not move the sync. Only `100x verify sync` does, and only after a green run on the code as it is now and a written note.
+一行是 **holds**（绿、当前，且曾在植入缺陷上失败过一次）、**stale**（上次同步之后覆盖的代码有改动）、**broken**（最近一次运行失败）、**unproven**（绿但从未见其失败）或 **unchecked**（从未运行）。绿色运行不推进同步。只有 `100x verify sync` 才推进，且必须在当前代码上有一次绿色运行并写下一条说明之后。
 
-| Command | What it does |
+| 命令 | 作用 |
 |---|---|
-| `100x verify status` | state of every row, exit 1 unless all hold. It also names a check file with an older engine than the skill ships |
-| `100x verify cover <path>` | which rule covers this code, or NO RULE |
-| `100x verify gaps` | every code file with no rule and no waiver |
-| `100x verify add`, `run`, `sync` | record a property, run it, move its sync forward |
-| `100x verify mutate` | plant single-edit defects in copies of the covered code, run the property's command on each, and say how many the check noticed. `--all` does it for every row. See above |
-| `100x verify amend`, `retire` | change a promise on purpose, or drop it, with the reason in the log |
-| `100x verify waive` | record that some code has nothing to state, with the reason |
+| `100x verify status` | 每一行的状态，除非全部 holds 否则退出码 1。它还会点名所带引擎比技能随附版本更旧的检查文件 |
+| `100x verify cover <path>` | 哪条规则覆盖这段代码，或 NO RULE |
+| `100x verify gaps` | 每个既无规则也无豁免的代码文件 |
+| `100x verify add`、`run`、`sync` | 记录一条性质、运行它、推进它的同步 |
+| `100x verify mutate` | 在覆盖代码的副本里植入单点编辑缺陷，在每个副本上运行该性质的命令，并说明检查注意到了多少个。`--all` 对每一行执行。见上文 |
+| `100x verify amend`、`retire` | 有意修改一项承诺或将其撤销，理由记入日志 |
+| `100x verify waive` | 记录某些代码没有什么可陈述的，并写明理由 |
 
-`run` executes the command of each row, like `npm test` runs a script of package.json. `mutate` executes the same command many times on copies. Read the ledger of a project you did not write before you run either. `status`, `cover` and `gaps` run nothing.
+`run` 执行每一行的命令，就像 `npm test` 运行 package.json 里的脚本。`mutate` 在副本上多次执行同一条命令。在运行二者之一前，先读一读不是你写的项目的台账。`status`、`cover` 和 `gaps` 不运行任何东西。
 
-`status` names the rows that hold on a failing run typed by hand, and `100x finish` repeats it as a warning. Such a run still counts, because most rows of most projects rest on one and nothing can tell it from a real one. Replace it with `100x verify mutate <id> --replace-red`.
+`status` 会点名那些靠手打失败运行记录撑着的 holds 行，`100x finish` 会作为警告再提一次。这样的运行仍被计入，因为大多数项目的大多数行都依赖这样一份记录，而且没有任何东西能把它与真实的区分开。用 `100x verify mutate <id> --replace-red` 替换它。
 
-The digest in a file the tool made shows an edit. It proves nothing about the person who made the file, so the ledger is evidence for a reader and not a signature.
+工具生成的文件里的摘要能显示出一处编辑。它对制作文件的人什么也证明不了，所以台账是给读者的证据，不是签名。
 
-## When there is no rule
+## 当没有规则时
 
-Before an agent builds or changes code that carries logic, it runs `100x verify cover`. NO RULE starts the procedure. Write the six properties and check them with the checker or a tool that fits. Record each one, then show it fail on planted bugs with `100x verify mutate`. Code with nothing to state, such as layout or copy, gets a waiver and a reason. `100x finish` refuses an empty, stale, broken or never-failed ledger, and names the code each waiver excuses.
+在智能体构建或修改带有逻辑的代码之前，它运行 `100x verify cover`。NO RULE 会启动这套流程。写出六类性质，并用检查器或合适的工具检查它们。逐一记录，然后用 `100x verify mutate` 展示它们在植入缺陷上失败。没有什么可陈述的代码，例如布局或文案，获得豁免并写明理由。`100x finish` 会拒绝空、stale、broken 或从未失败过的台账，并点名每个豁免所开脱的代码。
 
-## Turning it off
+## 关闭它
 
-It is on by default. Say `no verification` in the brief for one run, run `100x config set verify.enabled false --local` for one project, or `--global` for all of them. The `100x-mockup` mode skips it. When it is off, the report says nothing was verified.
+它默认开启。在任务书里写 `no verification` 可只对一次运行关闭，运行 `100x config set verify.enabled false --local` 对一个项目关闭，或用 `--global` 对所有项目关闭。`100x-mockup` 模式跳过它。关闭时，报告会说明没有任何东西被验证。
 
-## Other tools
+## 其他工具
 
-The checker is the cheapest tool that can fail. When events can happen in a bad order across several actors, a model checker such as TLA+ fits better, and when a property must hold at every size, a prover does. The ledger takes any command, so those checks are recorded the same way. The procedure and the choice between them are in [the skill's guide](../skills/100x/references/properties.md).
+检查器是能失败的最便宜的工具。当事件可能在多个参与者之间以糟糕的顺序发生时，像 TLA+ 这样的模型检查器更合适；当一项性质必须在所有规模上都成立时，用证明器。台账接受任何命令，所以那些检查也以同样方式记录。流程以及它们之间的选择在[技能指南](../skills/100x/references/properties.md)里。

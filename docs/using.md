@@ -1,8 +1,8 @@
-# Using 100x
+# 使用 100x
 
-More on a normal run, a night away and the report page. Back to the [README](../README.md).
+关于普通运行、通宵运行和报告页的更多内容。返回 [README](../README.md)。
 
-## Try it
+## 试一试
 
 ```text
 /100x the coupon on the cart page adds money instead of taking it off
@@ -16,50 +16,50 @@ More on a normal run, a night away and the report page. Back to the [README](../
 /100x-status
 ```
 
-`/100x` sizes the job first.
+`/100x` 会先评估工作量。
 
-- **A fix.** It shows the bug on the old code, fixes the cause, and shows the same steps working. No judge and no pipeline.
-- **A feature.** It builds one thing the way your project already does things, uses it like a user would, and gets one look from a second model.
-- **An app.** The full run: a prompt, the riskiest part first, polish, one careful test, the judge and a report page.
+- **修复。** 它会在旧代码上展示该 bug，修复根因，再展示同样的步骤正常工作。没有评审，也没有流水线。
+- **功能。** 它按你项目现有的方式构建一项功能，像用户那样使用它，并让第二个模型看一遍。
+- **应用。** 完整运行：一段提示词，先做风险最高的部分，打磨，一次仔细的测试，评审以及报告页。
 
-A fix and a feature end with a receipt you can paste into a pull request. `100x proof` ran each command in it, so "works" is something that happened. Pictures are the agent's own, and the receipt says so. It also lists what was not checked. The files are in `.100x/proof/`, which git ignores.
+修复和功能都以一份可以粘贴进 pull request 的回执结束。`100x proof` 运行了回执中的每条命令，所以“能工作”是实际发生过的事。图片是智能体自己拍摄的，回执中会说明这一点。它还会列出未检查的内容。文件位于 `.100x/proof/`，该目录被 git 忽略。
 
-`/100x-cook` is for the finished product. It takes one sentence, writes down what a product of that kind needs ([the list](../skills/100x/references/product.md)), builds that, tries it from an empty folder, and keeps fixing until a fresh judge says it is ready to ship. It stops when it is done. It also stops after three ship tests in a row that bring nothing better, at 15 rounds, or at a time limit you gave, and then it says what is missing. Nothing goes live unless you say so. It can take hours and a good part of a plan, and it has not been timed or compared with anything yet.
+`/100x-cook` 面向成品。它接收一句话，写下该类产品所需的内容（[清单](../skills/100x/references/product.md)），据此构建，从一个空文件夹开始试用，并不断修复，直到新的评审认为它可以交付。完成后它会停止。连续三次交付测试都没有变得更好、达到 15 轮，或到你给定的时限时，它也会停止，并说明还缺什么。除非你同意，否则不会上线任何东西。它可能耗时数小时，消耗掉计划中很大一部分，且尚未被计时或与任何东西比较过。
 
-A full run can take hours. Most of it is building and checking, with one or two looks by another model at the end. A grind and an overnight run add polish passes and judge rounds, each another model at work. `/100x-mockup` is the fast way: about fifteen minutes, and no judge looks at it. `100x helper run` writes each helper's tokens to `.100x/helpers.jsonl`, and `100x status` adds them up and says when a helper reported none. A helper started another way is not counted. The caps are time (`for 10 hours`), polish passes (`polish.passes`), parallel helpers (`max 3 subagents`) and, when you set it, tokens (`budget.tokens`). Past those, the limit is your app's own, so set it before a long run.
+一次完整运行可能耗时数小时。大部分时间花在构建和检查上，最后再由另一个模型看一两次。grind 运行和通宵运行会额外增加打磨轮次和评审轮次，每一轮都是另一个模型在工作。`/100x-mockup` 是快捷方式：大约十五分钟，没有评审看它。`100x helper run` 会把每个帮手的 token 写入 `.100x/helpers.jsonl`，`100x status` 会把它们汇总，并在某个帮手没有报告数据时说明。以其他方式启动的帮手不会被计入。上限包括时间（`for 10 hours`）、打磨轮次（`polish.passes`）、并行帮手（`max 3 subagents`），以及你设置时的 token（`budget.tokens`）。超出这些之后，限制来自你自己的应用，所以在长时间运行之前先设好。
 
-For a run where nobody else may touch the work, call `/100x-solo`. It is the same pipeline in one chat: no subagents, no helpers, no second model. Every look another model would give, the model in this chat gives its own work instead, in writing and from another chair. It writes down what could be wrong before it checks, names the command or screenshot that shows each one, and looks again when it finds nothing. `100x finish` refuses a solo run with a missing challenge, a round or loop without its list, or any helper in the log. It is weaker than a second model, because a model cannot see all of its own blind spots, so the report and the card say "solo run, no other model looked". `100x solo check` lists what a run still owes.
+如果一次运行不允许任何其他人碰这项工作，就调用 `/100x-solo`。它是在同一个对话中执行的同一条流水线：没有子智能体，没有帮手，也没有第二个模型。另一个模型本该给出的每一眼检查，改由本对话中的模型自己来做，以书面形式、换一把椅子来看。它会在检查之前写下可能出错的地方，指出能显示每一个问题的命令或截图，并在没发现问题时再看一遍。`100x finish` 会拒绝这样的 solo 运行：缺少挑战、某轮或循环没有列出清单，或日志中出现任何帮手。它弱于第二个模型，因为模型看不到自身全部盲点，因此报告和卡片会写明 "solo run, no other model looked"。`100x solo check` 会列出一次运行还欠什么。
 
-For a night, call `/100x-overnight`. One brief runs unattended in this thread. Several briefs run as children, at most as many at once as `max N subagents` allows, 1 by default. The rest queue.
+通宵运行请调用 `/100x-overnight`。一份任务书在本线程中无人值守地运行。多份任务书会作为子任务运行，同时最多运行的份数由 `max N subagents` 决定，默认为 1。其余的排队等待。
 
-To make it work for a set time, say so: "work for 10 hours", "work for 2 days", "until 6am". The run then uses all of it. `100x finish` refuses until the work time is over, and the time goes to rounds of testing and polish, each with one question and a before and after, and a judge in every round. The watchdog nudges the thread if it stops early. `100x clock stop "<reason>"` is the only way out, and the report shows it.
+如果要让它工作一段固定时间，就这么说："work for 10 hours"、"work for 2 days"、"until 6am"。运行会把这段时间全部用上。在工作时间结束之前，`100x finish` 会拒绝，这段时间用于测试轮次和打磨轮次，每轮围绕一个问题并给出前后对比，且有评审参与每一轮。如果线程提前停下，看门狗会催促它。`100x clock stop "<reason>"` 是唯一的退出方式，报告中会显示这一点。
 
-When you come back, call `/100x-report`. The agent prints the ranking and opens the report page. Each run gets a line on what it is, and a run the judge held back lists the judge's reasons, with what became of each. Runs that have begun and not finished are listed under the ranking, with where each stands and the line that picks it up, and one nobody has touched for 90 minutes is marked idle. A page opened from a file cannot start anything, so there a card copies the command that runs its prototype. The page the agent serves has a Run button. It starts a prototype's dev server, opens it, and has a Stop button. A command line tool has no address to open, so its card still copies the command and says so. If an older gallery server is still running, the same command restarts it so you get the new page, and says what to stop first when a prototype is running in it. If something else already answers at a prototype's address, the card says it did not start the run and opens nothing, and a link opens that address anyway for when you know it is the one. A run whose record is damaged is left out, and the page says how many.
+回来后调用 `/100x-report`。智能体会打印排名并打开报告页。每次运行都会有一行说明它是什么，被评审拦下的运行会列出评审的理由，以及各条理由的结果。已经开始但尚未完成的运行列在排名之下，标出各自所处阶段和接续它的那一行；超过 90 分钟无人触碰的运行会标记为 idle。从文件打开的页面无法启动任何东西，因此那里的卡片会复制运行其原型的命令。智能体提供的页面带有 Run 按钮，它会启动原型的开发服务器并打开它，还有一个 Stop 按钮。命令行工具没有可打开的地址，所以它的卡片仍然复制命令并说明这一点。如果旧的 gallery 服务器仍在运行，同一条命令会重启它，让你拿到新页面；当其中有原型正在运行时，它会说明先停掉什么。如果原型地址上已有其他东西在应答，卡片会说明它没有启动该运行且不打开任何东西；另有一个链接仍会打开该地址，适用于你确定它就是目标时。记录损坏的运行会被跳过，页面会说明跳过了多少个。
 
-## Long runs and context
+## 长时间运行与上下文
 
-A run that fills its context window gets slower and worse before it stops. 100x hands off at a safe point: the end of a stage, a closed judge round, an answered polish pass or a logged fill round. At every such boundary the thread runs `100x handoff check`. With nothing set, it prints one line and the run carries on.
+一次运行填满上下文窗口后，在停止之前会变慢、变差。100x 会在安全点交接：一个阶段结束、一个评审轮次闭合、一个打磨轮次完成，或一个填充轮次被记录。在每个这样的边界处，线程都会运行 `100x handoff check`。什么都没设置时，它打印一行，运行继续。
 
-Two settings or one phrase can stop the run at the next boundary:
+两项设置或一句话可以在下一个边界处停止运行：
 
-- `100x config set context.handoffAfter 4 --local` hands off after four boundaries. It needs no reading of the context window.
-- `100x config set context.handoffAt 300000 --local` hands off when the thread passes a real context reading at or above that many tokens. Most apps do not give their model a usable reading, so in most apps this setting cannot fire; what is known per app is in the app reference. Passing no number is normal.
-- Saying "hand off", "fresh session" or "context is full" to the agent runs `100x handoff request` and stops at the next boundary, even mid-stage the thread finishes the current step first. `--cancel` removes the request.
+- `100x config set context.handoffAfter 4 --local` 在四个边界之后交接。它无需读取上下文窗口。
+- `100x config set context.handoffAt 300000 --local` 在线程通过一次真实的上下文读数、且该读数达到或超过这么多 token 时交接。多数应用不会向模型提供可用的读数，所以多数应用中该设置不会生效；每个应用已知的情况见应用参考。不传数字是正常情况。
+- 对智能体说 "hand off"、"fresh session" 或 "context is full"，会运行 `100x handoff request` 并在下一个边界处停止，即使正处于阶段中间，线程也会先完成当前步骤。`--cancel` 会移除该请求。
 
-When a handoff fires, the thread writes `.100x/HANDOFF.md` (what changed, the first action, what failed), closes the boundary with `100x handoff done`, and stops. That is a clean stop, not a reset of the thread: open a new session in the same folder and call `/100x-continue` there. Its first step runs `100x handoff resume`, which prints the note, archives it and logs the resume. A night with a night parent opens the fresh child itself. An attended run with a running clock and no night parent does not hand off on a threshold, so overnight work is not stranded; an explicit request still hands off.
+交接触发时，线程会写入 `.100x/HANDOFF.md`（改了什么、第一步动作、什么失败了），用 `100x handoff done` 关闭边界，然后停止。这是干净的停止，而不是重置线程：在同一文件夹中打开新会话，并在那里调用 `/100x-continue`。它的第一步运行 `100x handoff resume`，打印该记录、将其归档并记下恢复日志。带有 night parent 的夜间运行会自己打开新的子任务。有看守、时钟正在运行且没有 night parent 的运行不会因阈值而交接，因此通宵工作不会被搁置；显式请求仍然会交接。
 
-At the window, `/100x-report` lists a stopped run as waiting for a fresh session, not as still being built.
+窗口用尽时，`/100x-report` 会把已停止的运行列为等待新会话，而不是仍在构建。
 
-## How 100x talks
+## 100x 如何表达
 
-Every mode answers in the same short shape: the result on line 1, one idea per line, and one question last with a guess attached. Nothing is dropped to get there. Errors, numbers and commands stay, and anything risky is written out in full. Say `more` and the agent gives that answer in full, or `shorter` and the next ones come at half the length. The final message that `100x finish` prints has the same shape, with the verdict alone on its first line. It ends with one closing line that says which mode ran, who worked and a light, such as `100x-solo: single agent enforced; 80% Sonnet-med, 20% Sonnet-max. green light, self-judged`. The agent writes the middle words, and `100x finish` works out the mode and the light from the run. For a slower talk, one question at a time, call `/100x-adhd`. The rules are in [`skills/100x/references/voice.md`](../skills/100x/references/voice.md).
+每个模式都用同样简短的形式作答：第 1 行是结果，每行一个要点，最后是一个附带猜测的问题。为了达到这种形式不会丢弃任何内容。错误、数字和命令都会保留，任何有风险的内容都会完整写出。说 `more`，智能体就会完整给出那个回答；说 `shorter`，接下来的回答会缩短一半。`100x finish` 打印的最终消息形式相同，第一行单独是裁决。它以一行收尾，说明运行了哪个模式、谁在工作以及一个信号灯，例如 `100x-solo: single agent enforced; 80% Sonnet-med, 20% Sonnet-max. green light, self-judged`。中间的文字由智能体撰写，模式和信号灯由 `100x finish` 根据运行算出。想要更慢节奏、一次只问一个问题的交流，就调用 `/100x-adhd`。规则见 [`skills/100x/references/voice.md`](../skills/100x/references/voice.md)。
 
-## The helper skill
+## 帮手技能
 
-`unslop-text` is part of the workflow, not an extra. It keeps its own repository, docs and tests. 100x ships a pinned copy in `vendor/`, unchanged, so a fresh install works with no network, and runs it as `100x text`.
+`unslop-text` 是工作流的一部分，而非附加项。它有自己独立的仓库、文档和测试。100x 在 `vendor/` 中附带一份未改动的固定版本副本，因此全新安装无需网络即可工作，并以 `100x text` 运行它。
 
-- `100x text lint` checks the words. `100x shots` saves every string a screen showed, so the polish passes and the fill rounds lint what a person reads and not the source code. `100x validate --prose` runs the same lint over this skill's own files.
+- `100x text lint` 检查用词。`100x shots` 保存屏幕显示过的每个字符串，这样打磨轮次和填充轮次检查的是人读到的东西，而不是源代码。`100x validate --prose` 对技能自身的文件运行同样的检查。
 
-`unslop-design` is a separate skill in [its own repository](https://github.com/DeadInternetStudios/unslop-design). 100x does not ship it or run it. Install it from there if you want it.
+`unslop-design` 是另一个独立技能，位于[它自己的仓库](https://github.com/DeadInternetStudios/unslop-design)。100x 不附带它也不运行它。如果你需要，就从那里安装。
 
-After the helper skill changes, run `node scripts/vendor-companions.mjs` to pin its new commit. `--check` says whether `vendor/` still matches `vendor/companions.json`.
+帮手技能变更后，运行 `node scripts/vendor-companions.mjs` 来固定它的新提交。`--check` 会说明 `vendor/` 是否仍与 `vendor/companions.json` 一致。

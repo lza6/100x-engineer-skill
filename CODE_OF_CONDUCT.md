@@ -1,89 +1,89 @@
-# Contributor Covenant 3.0 Code of Conduct
+# 贡献者公约 3.0 行为准则
 
-## Our Pledge
+## 我们的承诺
 
-We pledge to make our community welcoming, safe, and equitable for all.
+我们承诺让我们的社区对所有人而言都是欢迎、安全且公平的。
 
-We are committed to fostering an environment that respects and promotes the dignity, rights, and contributions of all individuals, regardless of characteristics including race, ethnicity, caste, color, age, physical characteristics, neurodiversity, disability, sex or gender, gender identity or expression, sexual orientation, language, philosophy or religion, national or social origin, socio-economic position, level of education, or other status. The same privileges of participation are extended to everyone who participates in good faith and in accordance with this Covenant.
-
-
-## Encouraged Behaviors
-
-While acknowledging differences in social norms, we all strive to meet our community's expectations for positive behavior. We also understand that our words and actions may be interpreted differently than we intend based on culture, background, or native language.
-
-With these considerations in mind, we agree to behave mindfully toward each other and act in ways that center our shared values, including:
-
-1. Respecting the **purpose of our community**, our activities, and our ways of gathering.
-2. Engaging **kindly and honestly** with others.
-3. Respecting **different viewpoints** and experiences.
-4. **Taking responsibility** for our actions and contributions.
-5. Gracefully giving and accepting **constructive feedback**.
-6. Committing to **repairing harm** when it occurs.
-7. Behaving in other ways that promote and sustain the **well-being of our community**.
+我们致力于营造一个尊重并促进所有个人尊严、权利和贡献的环境，无论其种族、民族、种姓、肤色、年龄、身体特征、神经多样性、残疾、性别或性别认同或表达、性取向、语言、哲学或宗教、国籍或社会出身、社会经济地位、教育水平或其他身份等特征如何。同样的参与特权延伸给每一个善意参与并遵守本公约的人。
 
 
-## Restricted Behaviors
+## 鼓励行为
 
-We agree to restrict the following behaviors in our community. Instances, threats, and promotion of these behaviors are violations of this Code of Conduct.
+在承认社会规范存在差异的同时，我们都努力达到社区对积极行为的期望。我们也理解，由于文化、背景或母语的不同，我们的言语和行为被理解的方式可能与我们本意不同。
 
-1. **Harassment.** Violating explicitly expressed boundaries or engaging in unnecessary personal attention after any clear request to stop.
-2. **Character attacks.** Making insulting, demeaning, or pejorative comments directed at a community member or group of people.
-3. **Stereotyping or discrimination.** Characterizing anyone’s personality or behavior on the basis of immutable identities or traits.
-4. **Sexualization.** Behaving in a way that would generally be considered inappropriately intimate in the context or purpose of the community.
-5. **Violating confidentiality**. Sharing or acting on someone's personal or private information without their permission.
-6. **Endangerment.** Causing, encouraging, or threatening violence or other harm toward any person or group.
-7. Behaving in other ways that **threaten the well-being** of our community.
+考虑到这些，我们同意彼此体贴行事，以聚焦共同价值观的方式行动，包括：
 
-### Other Restrictions
-
-1. **Misleading identity.** Impersonating someone else for any reason, or pretending to be someone else to evade enforcement actions.
-2. **Failing to credit sources.** Not properly crediting the sources of content you contribute.
-3. **Promotional materials**. Sharing marketing or other commercial content in a way that is outside the norms of the community.
-4. **Irresponsible communication.** Failing to responsibly present content which includes, links or describes any other restricted behaviors.
+1. 尊重**我们社区的宗旨**、我们的活动以及我们的聚会方式。
+2. **友善而真诚**地与他人交往。
+3. 尊重**不同的观点**和经历。
+4. 对**我们的行为和贡献承担责任**。
+5. 得体地给予和接受**建设性反馈**。
+6. 出现问题后承诺**修复伤害**。
+7. 以其他促进并维持**社区福祉**的方式行事。
 
 
-## Reporting an Issue
+## 受限行为
 
-Tensions can occur between community members even when they are trying their best to collaborate. Not every conflict represents a code of conduct violation, and this Code of Conduct reinforces encouraged behaviors and norms that can help avoid conflicts and minimize harm.
+我们同意在社区中限制以下行为。这些行为的实例、威胁和宣扬都是对本行为准则的违反。
 
-When an incident does occur, it is important to report it promptly. To report a possible violation, open a [private report](https://github.com/DeadInternetStudios/100x-engineer-skill/security/advisories/new) and start its title with "Code of conduct". It is the same private form we use for security reports, and only the maintainers can read it. If the report is about a maintainer, or you would rather not write to us, [report it to GitHub](https://docs.github.com/en/communities/maintaining-your-safety-on-github/reporting-abuse-or-spam).
+1. **骚扰。** 违反明确表达出的边界，或在对方明确要求停止后仍进行不必要的个人关注。
+2. **人身攻击。** 对社区成员或群体发表侮辱性、贬低性或贬损性言论。
+3. **刻板印象或歧视。** 基于不可改变的身份或特征来描述任何人的性格或行为。
+4. **性化。** 以在社区语境或宗旨下通常会被视为不当亲密的方式行事。
+5. **侵犯保密性。** 未经许可分享或利用他人的个人或私密信息。
+6. **危害。** 对任何个人或群体造成、鼓励或威胁暴力或其他伤害。
+7. 以其他**威胁社区福祉**的方式行事。
 
-Community Moderators take reports of violations seriously and will make every effort to respond in a timely manner. They will investigate all reports of code of conduct violations, reviewing messages, logs, and recordings, or interviewing witnesses and other participants. Community Moderators will keep investigation and enforcement actions as transparent as possible while prioritizing safety and confidentiality. In order to honor these values, enforcement actions are carried out in private with the involved parties, but communicating to the whole community may be part of a mutually agreed upon resolution.
+### 其他限制
 
-
-## Addressing and Repairing Harm
-
-If an investigation by the Community Moderators finds that this Code of Conduct has been violated, the following enforcement ladder may be used to determine how best to repair harm, based on the incident's impact on the individuals involved and the community as a whole. Depending on the severity of a violation, lower rungs on the ladder may be skipped.
-
-1) Warning
-   1) Event: A violation involving a single incident or series of incidents.
-   2) Consequence: A private, written warning from the Community Moderators.
-   3) Repair: Examples of repair include a private written apology, acknowledgement of responsibility, and seeking clarification on expectations.
-2) Temporarily Limited Activities
-   1) Event: A repeated incidence of a violation that previously resulted in a warning, or the first incidence of a more serious violation.
-   2) Consequence: A private, written warning with a time-limited cooldown period designed to underscore the seriousness of the situation and give the community members involved time to process the incident. The cooldown period may be limited to particular communication channels or interactions with particular community members.
-   3) Repair: Examples of repair may include making an apology, using the cooldown period to reflect on actions and impact, and being thoughtful about re-entering community spaces after the period is over.
-3) Temporary Suspension
-   1) Event: A pattern of repeated violation which the Community Moderators have tried to address with warnings, or a single serious violation.
-   2) Consequence: A private written warning with conditions for return from suspension. In general, temporary suspensions give the person being suspended time to reflect upon their behavior and possible corrective actions.
-   3) Repair: Examples of repair include respecting the spirit of the suspension, meeting the specified conditions for return, and being thoughtful about how to reintegrate with the community when the suspension is lifted.
-4) Permanent Ban
-   1) Event: A pattern of repeated code of conduct violations that other steps on the ladder have failed to resolve, or a violation so serious that the Community Moderators determine there is no way to keep the community safe with this person as a member.
-   2) Consequence: Access to all community spaces, tools, and communication channels is removed. In general, permanent bans should be rarely used, should have strong reasoning behind them, and should only be resorted to if working through other remedies has failed to change the behavior.
-   3) Repair: There is no possible repair in cases of this severity.
-
-This enforcement ladder is intended as a guideline. It does not limit the ability of Community Managers to use their discretion and judgment, in keeping with the best interests of our community.
+1. **误导性身份。** 以任何理由冒充他人，或假装成他人以逃避执行措施。
+2. **未注明来源。** 未恰当注明你所贡献内容的来源。
+3. **推广材料。** 以超出社区规范的方式分享营销或其他商业内容。
+4. **不负责任的沟通。** 未能负责任地呈现包含、链接或描述任何其他受限行为的内容。
 
 
-## Scope
+## 报告问题
 
-This Code of Conduct applies within all community spaces, and also applies when an individual is officially representing the community in public or other spaces. Examples of representing our community include using an official email address, posting via an official social media account, or acting as an appointed representative at an online or offline event.
+即使社区成员都在尽力协作，紧张关系也可能在彼此之间发生。并非每一场冲突都构成行为准则违反，本行为准则强化了有助于避免冲突和减少伤害的鼓励行为与规范。
+
+当事件确实发生时，及时报告很重要。要报告可能的违规行为，请打开一个[私下报告](https://github.com/DeadInternetStudios/100x-engineer-skill/security/advisories/new)，并在标题开头写上 "Code of conduct"。它与我们用于安全报告的私下表单相同，只有维护者可以阅读。如果报告涉及维护者，或者你更愿意不直接给我们写信，[向 GitHub 报告](https://docs.github.com/en/communities/maintaining-your-safety-on-github/reporting-abuse-or-spam)。
+
+社区版主认真对待违规报告，并会尽一切努力及时回应。他们会调查所有行为准则违规报告，审查消息、日志和录音，或访谈目击者和其他参与者。社区版主会尽可能保持调查和执行行动的透明，同时优先考虑安全和保密。为了尊重这些价值，执行行动在私下与相关方进行，但向整个社区沟通可能是双方同意的解决方案的一部分。
 
 
-## Attribution
+## 处理与修复伤害
 
-This Code of Conduct is adapted from the Contributor Covenant, version 3.0, permanently available at [https://www.contributor-covenant.org/version/3/0/](https://www.contributor-covenant.org/version/3/0/).
+如果社区版主的调查发现本行为准则已被违反，以下执行阶梯可用于确定如何最好地修复伤害，依据是事件对相关个人和整个社区的影响。根据违规的严重程度，可能跳过阶梯上较低的层级。
 
-Contributor Covenant is stewarded by the Organization for Ethical Source and licensed under CC BY-SA 4.0. To view a copy of this license, visit [https://creativecommons.org/licenses/by-sa/4.0/](https://creativecommons.org/licenses/by-sa/4.0/)
+1) 警告
+   1) 事件：涉及单一事件或一系列事件的违规。
+   2) 后果：社区版主发出的私下书面警告。
+   3) 修复：修复的例子包括私下书面道歉、承认责任，以及就期望寻求澄清。
+2) 暂时限制活动
+   1) 事件：此前导致警告的违规再次发生，或更严重违规首次发生。
+   2) 后果：一份私下书面警告，附有有时间限制的冷静期，旨在强调情况的严重性，并给相关社区成员时间处理该事件。冷静期可能限于特定沟通渠道或与特定社区成员的互动。
+   3) 修复：修复的例子可能包括道歉、利用冷静期反思行为和影响，并在冷静期结束后认真考虑如何重新进入社区空间。
+3) 暂时停权
+   1) 事件：社区版主已尝试通过警告处理的重复违规模式，或单次严重违规。
+   2) 后果：一份私下书面警告，附带解除停权的条件。一般而言，暂时停权让被停权者有时间反思其行为及可能的纠正措施。
+   3) 修复：修复的例子包括尊重停权的精神、满足指定的回归条件，并在停权解除后认真考虑如何重新融入社区。
+4) 永久封禁
+   1) 事件：其他阶梯步骤未能解决的重复行为准则违规模式，或严重到社区版主认定无法在保留该成员的情况下保障社区安全的违规。
+   2) 后果：对所有社区空间、工具和沟通渠道的访问被移除。一般而言，永久封禁应极少使用，应有充分理由，且只有在通过其他补救措施仍未能改变行为时才应诉诸。
+   3) 修复：在此严重程度下不存在可能的修复。
 
-For answers to common questions about Contributor Covenant, see the FAQ at [https://www.contributor-covenant.org/faq](https://www.contributor-covenant.org/faq). Translations are provided at [https://www.contributor-covenant.org/translations](https://www.contributor-covenant.org/translations). Additional enforcement and community guideline resources can be found at [https://www.contributor-covenant.org/resources](https://www.contributor-covenant.org/resources). The enforcement ladder was inspired by the work of [Mozilla’s code of conduct team](https://github.com/mozilla/inclusion).
+本执行阶梯旨在作为指南。它不限制社区管理者依据社区最佳利益行使其自由裁量与判断的能力。
+
+
+## 适用范围
+
+本行为准则适用于所有社区空间，也适用于个人在公共或其他空间正式代表社区时。代表社区的例子包括使用官方电子邮件地址、通过官方社交媒体账号发帖，或在线上或线下活动中作为指定代表行事。
+
+
+## 署名
+
+本行为准则改编自 Contributor Covenant 3.0 版，永久提供于 [https://www.contributor-covenant.org/version/3/0/](https://www.contributor-covenant.org/version/3/0/)。
+
+Contributor Covenant 由 Organization for Ethical Source 管理，并以 CC BY-SA 4.0 许可授权。要查看本许可副本，请访问 [https://creativecommons.org/licenses/by-sa/4.0/](https://creativecommons.org/licenses/by-sa/4.0/)
+
+有关 Contributor Covenant 常见问题的答案，请参阅 [https://www.contributor-covenant.org/faq](https://www.contributor-covenant.org/faq) 上的 FAQ。翻译提供于 [https://www.contributor-covenant.org/translations](https://www.contributor-covenant.org/translations)。更多执行和社区指南资源可在 [https://www.contributor-covenant.org/resources](https://www.contributor-covenant.org/resources) 找到。执行阶梯受到 [Mozilla 行为准则团队](https://github.com/mozilla/inclusion) 工作的启发。

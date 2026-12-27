@@ -1,23 +1,23 @@
-# Notices
+# 声明
 
-100x reuses ideas, structure and some wording from pstack under the MIT License. This file lists what came from where, and carries the upstream license text.
+100x 在 MIT 许可证下复用了 pstack 的想法、结构和部分措辞。本文件列出各部分来自何处，并附带上游许可证文本。
 
 ## pstack
 
-- Source: https://github.com/cursor/plugins/tree/main/pstack
-- Pinned commit: `bf0c7cd80abdbf7fe47b634978a7d1b4071f71a7` (version 0.15.42)
-- Copyright (c) 2026 Lauren Tan
+- 来源：https://github.com/cursor/plugins/tree/main/pstack
+- 固定提交：`bf0c7cd80abdbf7fe47b634978a7d1b4071f71a7`（版本 0.15.42）
+- 版权 (c) 2026 Lauren Tan
 
-Adapted from pstack.
+改编自 pstack。
 
-- The decisions log columns and writing rules, from the `show-me-your-work` skill. See `skills/100x/references/decisions.md` and `lib/decisions.mjs`.
-- The unattended run skeleton (exit predicate first, one row per iteration), from the `autonomous-run` playbook. See `skills/100x/references/unattended.md`.
-- The working rules in the router (restate the goal, label claims, never block on the human, run it instead of asking), from `poteto-mode`. See `skills/100x/SKILL.md`.
-- The principle summaries in `skills/100x/references/principles.md`, condensed from the principle skills.
+- 决策日志的列和写作规则，来自 `show-me-your-work` 技能。见 `skills/100x/references/decisions.md` 和 `lib/decisions.mjs`。
+- 无人值守运行的骨架（退出谓词在前，每次迭代一行），来自 `autonomous-run` 手册。见 `skills/100x/references/unattended.md`。
+- 路由器中的工作规则（重述目标、标注声明、绝不阻塞等待人类、去运行而不是去问），来自 `poteto-mode`。见 `skills/100x/SKILL.md`。
+- `skills/100x/references/principles.md` 中的原则摘要，浓缩自各原则技能。
 
-Not taken from pstack. Delegated implementation, swarm and arena panels, per-role subagent models, pull request endings.
+未取自 pstack 的部分：委托实现、swarm 与 arena 面板、按角色设置子智能体模型、pull request 结尾。
 
-### pstack license
+### pstack 许可证
 
 ```
 MIT License
@@ -45,4 +45,4 @@ SOFTWARE.
 
 ## unslop-text
 
-It is the owner's own project (MIT), in its own repository. A pinned copy of the folder it publishes as a skill ships in `vendor/`, unmodified, and `vendor/companions.json` records the commit. The pinned folder holds the skill only, so it carries no license file of its own. The MIT License of that project covers its folder here, as the MIT License of this repository covers the rest. Change it in its own repository, then run `node scripts/vendor-companions.mjs`.
+它是所有者自己的项目（MIT），位于其自己的仓库中。它作为技能发布的那份文件夹的固定副本原样随 `vendor/` 分发，`vendor/companions.json` 记录了该提交。固定文件夹只包含技能，因此它本身不带许可证文件。该项目的 MIT 许可证涵盖它在这里的文件夹，正如本仓库的 MIT 许可证涵盖其余部分。请在它自己的仓库中修改，然后运行 `node scripts/vendor-companions.mjs`。

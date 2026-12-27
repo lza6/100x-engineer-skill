@@ -8,7 +8,7 @@ const read = (file) => fs.readFileSync(path.join(ROOT, file), 'utf8');
 const FILES = ['README.md', ...fs.readdirSync(path.join(ROOT, 'docs/i18n')).filter((name) => /^README\.[a-z]{2}\.md$/.test(name)).sort().map((name) => `docs/i18n/${name}`)];
 
 test('the title is written with a plain x, in the README and in each translation', () => {
-  assert.equal(FILES.length, 20, 'the README and the 19 translations');
+  assert.equal(FILES.length, 2, 'the README and its English archive');
   for (const file of FILES) {
     const text = read(file);
     assert.equal(text.split('\n').find((line) => line.startsWith('# ')), '# 100x ENGINEER SKILL', `${file}: the title`);

@@ -1,15 +1,15 @@
-## What changes
+## 改动内容
 
-<!-- One change, in plain words. Link the issue if there is one: Fixes #123 -->
+<!-- 用平实的语言说明这一处改动。如果有对应 issue，请链接：Fixes #123 -->
 
-## How you checked it
+## 你如何检查的
 
-<!-- What you ran or tried, and what happened. A screenshot helps when something looks different -->
+<!-- 你运行或尝试了什么，结果如何。如果外观有所不同，截图会有帮助 -->
 
-## Before you ask for a review
+## 在请求评审之前
 
-- [ ] `npm test` passes
-- [ ] `npm run lint` and `node bin/100x.mjs validate --prose` pass
-- [ ] New behaviour has a test
-- [ ] I ran `npm run plugin` if I changed a skill
-- [ ] Nothing private is in here, such as keys, client names or paths
+- [ ] `npm test` 通过
+- [ ] `npm run lint` 和 `node bin/100x.mjs validate --prose` 通过
+- [ ] 新行为有测试
+- [ ] 如果我改动了技能，我已经运行 `npm run plugin`
+- [ ] 这里没有任何私密内容，例如密钥、客户名称或路径

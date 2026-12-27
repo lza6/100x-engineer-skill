@@ -1,25 +1,25 @@
-name: Idea
-description: Something 100x should do, or do differently
+name: 想法
+description: 100x 应该做的某事，或以不同方式做的某事
 labels: [enhancement]
 body:
   - type: textarea
     id: problem
     attributes:
-      label: What problem would it solve?
-      description: What you were trying to do, and where 100x fell short
+      label: 它能解决什么问题？
+      description: 你当时想做什么，以及 100x 在哪些地方做得不够
     validations:
       required: true
   - type: textarea
     id: idea
     attributes:
-      label: What should happen instead?
-      description: Rough is fine. An example of what you would type helps
+      label: 改成什么样才合适？
+      description: 粗略描述即可。给出一个你会输入的例子会有帮助
     validations:
       required: true
   - type: textarea
     id: else
     attributes:
-      label: Anything else?
-      description: What you do today to get around it, links or screenshots
+      label: 还有其他补充吗？
+      description: 你目前如何绕过它，链接或截图
     validations:
       required: false

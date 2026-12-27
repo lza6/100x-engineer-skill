@@ -16,9 +16,9 @@ export const SLUG = 'DeadInternetStudios/100x-engineer-skill';
 
 export const USAGE = `Usage: node scripts/trust-badges.mjs [--check]
 
-Checks the English badges and refreshes the generated translations and artwork.
-With --check it changes nothing and prints the files that differ.
-Exit 0: English matches and translations match or were updated. Exit 1: English differs or --check found a stale translation.`;
+Checks the studio badge block and report links in README.md against docs/readme/checks.md.
+With --check it changes nothing and prints the same result.
+Exit 0: the badges match. Exit 1: they differ.`;
 
 // The line the badges go under, the same line in every copy. A copy without it is a README this script does not know.
 export const ANCHOR = '[![ci](';
@@ -104,22 +104,22 @@ const live = (kind, alt, href) => pin(alt, href, ...['lg', 'sm'].map((row) => 'h
 export const TRENDSHIFT = '<a href="https://trendshift.io/repositories/378317?utm_source=trendshift-badge&amp;utm_medium=badge&amp;utm_campaign=badge-trendshift-378317" target="_blank" rel="noopener noreferrer"><img src="docs/img/badges/trendshift.webp" alt="DeadInternetStudios/100x-engineer-skill | Trendshift" width="250" height="55"/></a>';
 export const STUDIO_ROWS = [
   [
-    live('build', 'Build status of the main branch', 'https://github.com/DeadInternetStudios/100x-engineer-skill/actions/workflows/ci.yml?query=branch%3Amain'),
-    live('sponsor', 'Sponsor 100x on GitHub', 'https://github.com/sponsors/DeadInternetStudios'),
+    live('build', 'main 分支的构建状态', 'https://github.com/DeadInternetStudios/100x-engineer-skill/actions/workflows/ci.yml?query=branch%3Amain'),
+    live('sponsor', '在 GitHub 上赞助 100x', 'https://github.com/sponsors/DeadInternetStudios'),
   ],
   [
-    pin('release: ' + pkg.version + ' · beta', 'https://github.com/DeadInternetStudios/100x-engineer-skill/releases',
+    pin('版本: ' + pkg.version + ' · beta', 'https://github.com/DeadInternetStudios/100x-engineer-skill/releases',
       'https://deadinternet.com/badges/100x-engineer-skill/release.svg?row=lg&v=2', 'https://deadinternet.com/badges/100x-engineer-skill/release.svg?row=sm', 'docs/img/badges/release.svg'),
     pin('node: ' + pkg.engines.node.replace(/^>=\s*/, '≥ '), 'https://nodejs.org/',
       'https://deadinternet.com/badges/100x-engineer-skill/node.svg?row=lg&v=2', 'https://deadinternet.com/badges/100x-engineer-skill/node.svg?row=sm', 'docs/img/badges/node.svg'),
-    pin('license: ' + pkg.license, 'LICENSE', 'https://deadinternet.com/badges/100x-engineer-skill/license.svg?row=lg&v=2', 'https://deadinternet.com/badges/100x-engineer-skill/license.svg?row=sm', 'docs/img/badges/license.svg'),
-    pin('GitHub stars', 'https://github.com/DeadInternetStudios/100x-engineer-skill',
+    pin('许可证: ' + pkg.license, 'LICENSE', 'https://deadinternet.com/badges/100x-engineer-skill/license.svg?row=lg&v=2', 'https://deadinternet.com/badges/100x-engineer-skill/license.svg?row=sm', 'docs/img/badges/license.svg'),
+    pin('GitHub 星标数', 'https://github.com/DeadInternetStudios/100x-engineer-skill',
       'https://deadinternet.com/badges/100x-engineer-skill/stars.svg?row=lg&v=2', 'https://deadinternet.com/badges/100x-engineer-skill/stars.svg?row=sm'),
   ],
   [
-    pin('CodeRabbit reviews', 'https://coderabbit.ai',
+    pin('CodeRabbit 代码评审次数', 'https://coderabbit.ai',
       'https://deadinternet.com/badges/100x-engineer-skill/reviews.svg?row=lg&v=2', 'https://deadinternet.com/badges/100x-engineer-skill/reviews.svg?row=sm'),
-    pin('Security audits by Trust Hub and Socket', 'docs/readme/checks.md',
+    pin('Trust Hub 和 Socket 的安全审核', 'docs/readme/checks.md',
       'https://deadinternet.com/badges/100x-engineer-skill/security.svg?row=lg&v=2', 'https://deadinternet.com/badges/100x-engineer-skill/security.svg?row=sm'),
     pin('OpenSSF Scorecard', 'https://scorecard.dev/viewer/?uri=github.com/DeadInternetStudios/100x-engineer-skill',
       'https://deadinternet.com/badges/100x-engineer-skill/scorecard.svg?row=lg&v=2', 'https://deadinternet.com/badges/100x-engineer-skill/scorecard.svg?row=sm'),
@@ -198,14 +198,6 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
       console.error('The English studio badges differ. Check docs/readme/readme.spec.json and rebuild the README.');
       process.exitCode = 1;
     }
-    if (!process.exitCode) {
-      const { build } = await import('./readme-locales.mjs');
-      const check = args.includes('--check');
-      const changed = build(check);
-      if (check && changed.length) {
-        console.error(changed.join('\n') + '\nRun node scripts/readme-locales.mjs');
-        process.exitCode = 1;
-      } else if (!check) console.log(changed.length + ' translation files refreshed');
-    }
+    if (!process.exitCode) console.log('The studio badges match docs/readme/checks.md.');
   }
 }

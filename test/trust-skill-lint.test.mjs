@@ -91,7 +91,7 @@ test('the guard keeps the finding that Snyk reported on the flagship from coming
   const shipped = fs.readFileSync(path.join(ROOT, 'skills', '100x', 'references', 'apps.md'), 'utf8');
   assert.doesNotMatch(shipped, /--allowedTools|Bash\(|\bclaude -p\b|\bcodex exec\b/, 'the shipped app guide names no command that starts another agent with a tool list');
   assert.doesNotMatch(apps, /--setting-sources/);
-  assert.match(apps, /the owner's own hooks and deny rules stay in force for the judge/);
+  assert.match(apps, /所有者自己的 hook 和拒绝规则对评审依然有效/);
 });
 
 test('the flagship does not tell the agent to install the tool itself, because trust.md keeps installs for the owner', () => {

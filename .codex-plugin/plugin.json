@@ -1,7 +1,7 @@
 {
   "name": "100x-engineer-skill",
   "version": "0.2.0",
-  "description": "Skills that plan the work before coding and verify it with tests and formal checks before calling it done, for Claude Code, Cursor, Codex and every other app that loads a SKILL.md skill.",
+  "description": "先规划后动手、用测试和形式化验证确认做完才收工的技能，适用于 Claude Code、Cursor、Codex 以及一切能加载 SKILL.md 技能的应用。",
   "author": {
     "name": "DeadInternetStudios",
     "url": "https://github.com/DeadInternetStudios"
@@ -20,8 +20,8 @@
   "skills": "./skills/",
   "interface": {
     "displayName": "100x Engineer Skill",
-    "shortDescription": "Plan-first skills that verify before calling it done.",
-    "longDescription": "A suite of skills for coding agents: plan the work first, keep state in files, and count work as done only after tests and formal checks on the stated model pass. The skills state their limits plainly; an optional free CLI adds a clock, screenshots, a second-model judge and reports.",
+    "shortDescription": "先规划、验证通过才算做完的技能。",
+    "longDescription": "面向编程智能体的一套技能：先做计划，把状态写进文件，只有测试和针对所声明模型的形式化检查都通过才算做完。这些技能会坦率说明自己的限度；可选的免费 CLI 另外提供计时、截图、第二模型评审和报告。",
     "developerName": "DeadInternetStudios",
     "category": "Productivity",
     "capabilities": [
@@ -29,8 +29,8 @@
       "Write"
     ],
     "defaultPrompt": [
-      "100x: build this brief into a finished, verified prototype",
-      "prove-it: check this change before I commit it"
+      "100x：把这份需求做成完成并验证过的原型",
+      "prove-it：提交前检查这处改动"
     ],
     "websiteURL": "https://github.com/DeadInternetStudios/100x-engineer-skill"
   }

@@ -203,10 +203,10 @@ test('the router and the README list exactly the skills in skills/, and the numb
   const folders = skillFolders().filter((name) => /^100x(-|$)/.test(name));
   assert.ok(folders.length >= 9, `the router and each mode are skills: ${folders.join(', ')}`);
   assert.deepEqual(called(routerFile), folders, 'the router lists every skill, and only skills that exist');
-  assert.deepEqual(called(path.join(ROOT, 'README.md'), '| Type this |'), folders, 'the README lists every skill, and only skills that exist');
+  assert.deepEqual(called(path.join(ROOT, 'README.md'), '| 输入这个 |'), folders, 'the README lists every skill, and only skills that exist');
   // The phrases are the same in both. The README says what each does in its own plain words.
-  const phrases = (file) => table(file, '| You write |').slice(2).map((row) => row.split('|')[1].trim());
-  assert.deepEqual(phrases(routerFile), phrases(path.join(ROOT, 'README.md')));
+  const phrases = (file, head = '| You write |') => table(file, head).slice(2).map((row) => row.split('|')[1].trim().replace(/`、`/g, '`, `'));
+  assert.deepEqual(phrases(routerFile), phrases(path.join(ROOT, 'README.md'), '| 你写的 |'));
 });
 
 test('no skill keeps a table of trigger words: the owner picks a mode by calling the skill, and no word in a brief does', () => {
@@ -274,10 +274,14 @@ test('the grind skill, the router and the README name the words the command prin
   assert.ok(skill.includes('"Not green yet."'), 'the skill knows how triage says another round is planned');
   const stall = { 3: 'three', 4: 'four', 5: 'five' }[GRIND_STALL];
   // The README says it in plain words, "reviews", where the skills say "ship tests".
-  for (const [name, text, said] of [['skill', skill, 'ship tests'], ['router', read('skills', '100x', 'SKILL.md'), 'ship tests'], ['README', read('README.md'), 'reviews']]) {
+  for (const [name, text, said] of [['skill', skill, 'ship tests'], ['router', read('skills', '100x', 'SKILL.md'), 'ship tests']]) {
     assert.ok(text.includes(`${stall} ${said} in a row`), `${name} says a stall is ${stall} ${said} in a row, as the code counts them`);
     assert.ok(text.includes(`${GRIND_LIMIT} rounds`), `${name} says the round limit is ${GRIND_LIMIT}, as the code counts it`);
   }
+  const stallZh = { 3: '三', 4: '四', 5: '五' }[GRIND_STALL];
+  const readme = read('README.md');
+  assert.ok(readme.includes(`${stallZh}次审查`), `README says a stall is ${stallZh}次审查, as the code counts them`);
+  assert.ok(readme.includes(`${GRIND_LIMIT} 轮`), `README says the round limit is ${GRIND_LIMIT}, as the code counts it`);
 });
 
 test('the router and the adhd skill give a turn and a long answer the same limits, and the README and the router name the skill', () => {
@@ -296,9 +300,9 @@ test('every line of prose that lists the mode skills lists all of them', () => {
   const modes = fs.readdirSync(path.join(ROOT, 'skills'), { withFileTypes: true }).filter((d) => d.isDirectory() && d.name.startsWith('100x-')).map((d) => d.name);
   assert.ok(modes.length >= 10, 'the skills folder holds the mode skills');
   const places = [
-    ['docs/install.md', 'One link for each skill in'],
-    ['docs/contributing.md', 'Each other mode is a folder next to it'],
-    ['docs/design.md', 'Each other mode is a skill of its own'],
+    ['docs/install.md', '为每个技能创建一个链接'],
+    ['docs/contributing.md', '其余每个模式都是紧邻它的文件夹'],
+    ['docs/design.md', '其余每个模式都是紧邻它的独立技能'],
     ['skills/100x/SKILL.md', 'The other modes are skills of their own'],
   ];
   for (const [file, anchor] of places) {

@@ -1,48 +1,48 @@
-# The CLI and where things live
+# CLI 与文件位置
 
-Back to the [README](../README.md).
+回到 [README](../README.md)。
 
-## The CLI
+## CLI
 
-`100x help <command>` lists the flags.
+`100x help <command>` 会列出各命令的旗标。
 
-| Command | Does |
+| 命令 | 作用 |
 |---|---|
-| `init` | Scaffold `.100x/` in a project, keep it out of git, detect the stack. |
-| `prompt` | Check the prompt in `project.md`, or print it as one text to paste into another chat. |
-| `proof` | Show that one fix or feature works, and write the receipt. It runs each command itself, compares before and after, and refuses while something failed, a file changed since the last try, or a feature had no second look. |
-| `verify` | Keep the verified properties of the code in a ledger in the project (`verify/ledger.tsv`, tracked by git), run their checks, and say which rule covers a piece of code. |
-| `ref` | Print one of the suite's shared references by name, such as `100x ref apps`. A skill installed on its own reads them this way. Words from a heading print only that part, and `contents` lists the headings. |
-| `install` | Link the skills and bootstrap `~/.100x`, or undo it. `--also <id>` for an app's own folder, `--also all` for every app here, `--project` for a checkout. |
-| `config` | Show or change settings. `config preset lite`, `medium` or `full` sets how much polish and judging a run gets, `config preset standard` takes it back, and `--keep-mine` leaves the numbers you set. |
-| `log` | Append a decision row, or show recent ones. |
-| `status` | Where the run stands, and whether it is finished. Only `100x finish` marks a run finished. |
-| `handoff` | Record a boundary and an optional context reading, write and gate the handoff note, or resume it in a fresh session. `check [used]`, `request [--note] [--cancel]`, `done`, `resume`, `status`. Off by default; see the `context.handoffAt` and `context.handoffAfter` settings. |
-| `run` | Set and push the run facts in `run.json` without hand editing JSON. |
-| `shots` | Screenshot and check a page across resolutions and states. |
-| `port` | Print a free local port for a dev server. |
-| `brief` | Open the next judge round and write its brief from the project's own files and the earlier rounds. |
-| `clock` | Keep a deadline and say how much time is left. `--fill` uses all of it, `finish` refuses until the work time is over. |
-| `night` | Plan, feed and read a night of several briefs. |
-| `review-call` | Say how the reviewer starts, as a command, through the app's subagent tool, or not chosen yet. |
-| `review-run` | Start, check or stop the reviewer as a shell command, in the background. |
-| `review-verify` | Say which model the app really ran for a helper, from the app's own log, and exit 1 when it is not the model you asked for. |
-| `helper` | Start a helper (a judge, a bake-off arm, a child) on a Cursor model through the Cursor SDK, the only way a helper starts in Cursor. `helper models` lists the account's models with their parameters, `helper login` signs this machine in, and `helper run` prints the model asked for and the model the SDK reports, exit 3 when they differ. |
-| `eval` | Two evals from plain files. `eval triggers` stages and scores a routing test: does a model that reads only the skill names and descriptions pick the right skill. `eval bakeoff` runs a blind skill-off against skill-on comparison and says "ahead" only when an exact sign test and a control check allow it. `eval bakeoff score` and `gallery` exit 2 when they withhold the verdict, so a shell chain stops. |
-| `solo` | For a `100x-solo` run: write the challenge file of a stage from its template, and check that every challenge the run owes passes. Starts no model. |
-| `triage` | Check that every finding has a decision and a reason. A passing triage closes the judge round. |
-| `report` | Rebuild the report from the run facts. |
-| `finish` | Validate and close a run, write the report, register it. |
-| `registry` | List or prune finished runs. |
-| `morning` | Write the gallery page (cards copy the run command), or serve it so Run and Stop start the prototypes. |
-| `watchdog` | The text of the scheduled message, and the record of the task that posts it. |
-| `upstream` | List pstack commits newer than the one 100x was built from. |
-| `browsers` | Install Playwright and Chromium if missing. |
-| `text` | Lint and check copy with `unslop-text`, the pinned copy in `vendor/`. |
-| `doctor` | Check the install. |
-| `validate` | Check the skill files. `--prose` also runs the `unslop-text` lint. |
+| `init` | 在项目中生成 `.100x/` 脚手架，使其不进入 git，并检测技术栈。 |
+| `prompt` | 检查 `project.md` 中的提示词，或将其作为一段文本打印出来，以便粘贴到另一个对话中。 |
+| `proof` | 证明某一项修复或功能确实有效，并写入回执。它会亲自运行每条命令，对比修改前后，并在以下情况拒绝通过：某项检查失败、自上次尝试后文件有变化，或某项功能没有经过第二人查看。 |
+| `verify` | 把代码已验证的性质保存在项目内的台账（`verify/ledger.tsv`，由 git 跟踪）中，运行这些检查，并说明哪条规则覆盖某段代码。 |
+| `ref` | 按名称打印套件中一份共享参考文件，例如 `100x ref apps`。单独安装的技能通过这种方式读取它们。用标题中的词时只打印该部分，`contents` 会列出所有标题。 |
+| `install` | 链接技能并初始化 `~/.100x`，或撤销这些操作。`--also <id>` 用于某个应用自己的目录，`--also all` 用于本机的每个应用，`--project` 用于某个代码检出。 |
+| `config` | 查看或修改设置。`config preset lite`、`medium` 或 `full` 设定一次运行获得多少打磨和评审，`config preset standard` 恢复标准值，`--keep-mine` 保留你设定的数值。 |
+| `log` | 追加一行决策记录，或显示最近的记录。 |
+| `status` | 本次运行所处的状态，以及是否已结束。只有 `100x finish` 才会结束一次运行。 |
+| `handoff` | 记录一个边界和可选的上下文读数，写入交接说明并对其做门禁检查，或在全新会话中恢复。`check [used]`、`request [--note] [--cancel]`、`done`、`resume`、`status`。默认关闭；见 `context.handoffAt` 和 `context.handoffAfter` 设置。 |
+| `run` | 设置并推送 `run.json` 中的运行事实，无需手动编辑 JSON。 |
+| `shots` | 对不同分辨率和状态下的页面截图并检查。 |
+| `port` | 为开发服务器打印一个空闲的本地端口。 |
+| `brief` | 开启下一轮评审，并根据项目自身文件和之前的轮次撰写其任务书。 |
+| `clock` | 维护一个截止时间并说明还剩多少时间。`--fill` 会用满全部时间，`finish` 在工作时间结束前会拒绝通过。 |
+| `night` | 规划、投喂并读取一个包含多份任务书的夜晚。 |
+| `review-call` | 说明评审者如何启动：作为命令、通过应用的子智能体工具，或尚未选择。 |
+| `review-run` | 以 shell 命令的形式在后台启动、检查或停止评审者。 |
+| `review-verify` | 根据应用自身的日志，说明应用实际为某个帮手运行了哪个模型，若不是你要求的模型则以 1 退出。 |
+| `helper` | 通过 Cursor SDK 在 Cursor 模型上启动帮手（评审、bake-off 分支或子智能体），这是 Cursor 中启动帮手的唯一方式。`helper models` 列出该账号的模型及其参数，`helper login` 让本机登录，`helper run` 打印请求的模型和 SDK 报告的模型，两者不同时以 3 退出。 |
+| `eval` | 基于纯文件的两项评估。`eval triggers` 编排并给路由测试打分：只读技能名称和描述的模型能否选对技能。`eval bakeoff` 运行盲测的技能关闭对技能开启对比，只有当精确符号检验和对照检查允许时才说“领先”。`eval bakeoff score` 和 `gallery` 在暂不给出判定时以 2 退出，使 shell 命令链停下。 |
+| `solo` | 用于 `100x-solo` 运行：按模板写出某阶段的挑战文件，并检查本次运行应交付的每项挑战是否都通过。不启动任何模型。 |
+| `triage` | 检查每条发现是否都有决定和理由。通过的 triage 会关闭评审轮次。 |
+| `report` | 根据运行事实重建报告。 |
+| `finish` | 校验并结束一次运行，写出报告并登记。 |
+| `registry` | 列出或清理已结束的运行。 |
+| `morning` | 写出画廊页面（卡片会复制运行命令），或为其提供服务，让 Run 和 Stop 能启动原型。 |
+| `watchdog` | 定时消息的文本，以及发布该消息的任务记录。 |
+| `upstream` | 列出比 100x 构建所基于的提交更新的 pstack 提交。 |
+| `browsers` | 若缺少 Playwright 和 Chromium 则安装。 |
+| `text` | 用 `vendor/` 中固定版本的 `unslop-text` 对文案做 lint 和检查。 |
+| `doctor` | 检查安装情况。 |
+| `validate` | 检查技能文件。`--prose` 还会运行 `unslop-text` lint。 |
 
-## Where things live
+## 文件位置
 
 ```text
 ~/.100x/                 global: bin/100x, repo, config.json, profile.md, runs.jsonl, morning/, install.json

@@ -1,8 +1,8 @@
-# What 100x writes from a one-line request
+# 100x 从一句请求写出什么
 
-The request was one line: `Let me compare any stock with the S&P 500 in my stock market research app` Below is the prompt 100x writes from it before it builds anything, saved as `.100x/project.md`. It is an illustrated example for a research app we made up, and it passes `100x prompt check` ("14 written, 0 marked none, 9 asks"). Back to the [README](../../README.md).
+请求只有一句：`Let me compare any stock with the S&P 500 in my stock market research app`。下面是 100x 在开始构建前由此写出的提示词，保存为 `.100x/project.md`。它是为我们虚构的一个研究应用所做的示例，能通过 `100x prompt check`（"14 written, 0 marked none, 9 asks"）。返回 [README](../../README.md)。
 
-Each part changes what the builder does. The rules settle the trade-offs. The asks end in something you can open or run, and two of them are tests that must first be shown to fail. The judge questions are what the second model presses on.
+每一部分都改变了构建者的行为。规则定下权衡取舍。要求以你能打开或运行的东西收尾，其中两条是必须先被证明会失败的测试。评审问题则由第二个模型来追问。
 
 ```markdown
 # compare-with-index

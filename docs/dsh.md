@@ -1,54 +1,54 @@
 # DeepSeek Harness
 
-100x is a DSH plugin bundle for [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness). It brings all 14 skills and the `100x` command into DSH. It adapts the skills to DSH's own subagent and model tools instead of pointing the model at Cursor's.
+100x 是面向 [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) 的 DSH 插件包。它把全部 14 个技能和 `100x` 命令带入 DSH。它把技能适配到 DSH 自己的子智能体和模型工具，而不是让模型使用 Cursor 的工具。
 
-The bundle is made for DSH `>=0.3.0-rc.4 <0.4.0`. It was tested on DSH `0.3.0-rc.4` with the desktop profile.
+该插件包面向 DSH `>=0.3.0-rc.4 <0.4.0`。已在 desktop 配置下的 DSH `0.3.0-rc.4` 上测试。
 
-## Install
+## 安装
 
-Open **Plugins** in DSH and add `100x-engineer-skill` (once the marketplace lists it), or install it from a terminal:
+在 DSH 中打开 **Plugins** 并添加 `100x-engineer-skill`（待市场列出后），或从终端安装：
 
 ```bash
 dsh plugin --profile desktop add github:DeadInternetStudios/100x-engineer-skill
 ```
 
-Use your own profile name in place of `desktop` if you run DSH in another one. Restart DSH, then start a 100x brief in a chat. For example, type `100x` and ask for a small status page for this project.
+如果你在其他配置下运行 DSH，请用你自己的配置名替换 `desktop`。重启 DSH，然后在对话中开始一份 100x 任务书。例如输入 `100x`，为该项目建设一个小型状态页。
 
-Do not run `100x install` for DSH. The bundle puts its own `100x` command on the PATH DSH tools use, and loads the skills itself. Running the installer as well would add a second copy under `~/.agents/skills`. The bundle's copy still wins there, but there is no reason to make it.
+在 DSH 中不要运行 `100x install`。插件包会把自己的 `100x` 命令放到 DSH 工具使用的 PATH 上，并自行加载技能。再运行安装程序会在 `~/.agents/skills` 下增加第二份副本。插件包的副本在那里仍然优先，但没有理由制造重复。
 
-To remove it:
+卸载方法：
 
 ```bash
 dsh plugin --profile desktop remove 100x-engineer-skill
 ```
 
-## What DSH gets
+## DSH 获得的内容
 
-- **14 skills, adapted when loaded.** The bundle registers a read-only `100x-dsh` skill provider at rank 350. The checked-in `SKILL.md` files are not changed on disk. At load time the provider puts a DeepSeek Harness adapter before each skill's body. It maps a 100x `delegateTask` to DSH's `subagent` tool, maps the requested provider, model and reasoning effort, and tells `100x-setup` to list models with DSH's `list_subagent_models` tool. DSH's subagent takes only a provider/model pair and a reasoning effort; when 100x asks for a route or option DSH cannot reproduce exactly, the adapter follows 100x's fallback rules instead of silently launching on DSH's defaults. A project's own skills and skills in custom skill directories still take precedence.
-- **The `100x` command.** On startup the bundle makes a small temporary bin directory and prepends it to the plugin process's PATH. Its `100x` launcher runs the bundled CLI with DSH's Node runtime, so no global `npm install` is needed. The launcher also points `X100_CURSOR_LOGS` at an empty folder inside that directory, so `100x review-verify` cannot read a local Cursor log and report it as a DSH helper's provenance. The directory is removed when the plugin stops.
-- **No installer side effects.** Installing the bundle does not write a `.100x` project file, a `~/.100x` settings file, or a link under `~/.agents`, `~/.dsh`, or an app folder. Those come from 100x itself the first time you configure or run a project.
+- **14 个技能，加载时适配。** 插件包注册一个只读的 `100x-dsh` 技能提供方，排名 350。磁盘上已签入的 `SKILL.md` 文件不会被改动。加载时，提供方会在每个技能正文之前放入 DeepSeek Harness 适配器。它把 100x 的 `delegateTask` 映射到 DSH 的 `subagent` 工具，映射所请求的提供方、模型和推理强度，并告诉 `100x-setup` 用 DSH 的 `list_subagent_models` 工具列出模型。DSH 的子智能体只接受提供方/模型对和推理强度；当 100x 要求的路线或选项无法被 DSH 精确复现时，适配器会遵循 100x 的回退规则，而不是悄悄用 DSH 的默认值启动。项目自身的技能和自定义技能目录中的技能仍然优先。
+- **`100x` 命令。** 启动时，插件包会创建一个小的临时 bin 目录，并将其前置到插件进程的 PATH。它的 `100x` 启动器使用 DSH 的 Node 运行时运行内置 CLI，因此不需要全局 `npm install`。启动器还会把 `X100_CURSOR_LOGS` 指向该目录内的一个空文件夹，使 `100x review-verify` 无法读取本地 Cursor 日志并把它报告为 DSH 帮手的来源。插件停止时该目录会被删除。
+- **没有安装器副作用。** 安装插件包不会写入 `.100x` 项目文件、`~/.100x` 设置文件，也不会在 `~/.agents`、`~/.dsh` 或应用目录下创建链接。这些都由 100x 自身在你首次配置或运行项目时创建。
 
-## Using 100x in DSH
+## 在 DSH 中使用 100x
 
-- Start a run with `100x` and your job. The modes are called by name, for example `100x-setup`, `100x-judge`, and `100x-status`.
-- `100x-setup` reads DSH's available subagent routes with `list_subagent_models`. For a role it saves a provider id, a model id, and, when offered, a reasoning effort with the normal `100x config role` command. The fallback role shares the review role's provider, so it is saved without `--provider`.
-- When a 100x skill asks for a subagent, DSH's `subagent` tool starts it. Its returned name is the child's task id for `100x night record`. DSH wakes the parent chat when the child finishes, so a run can wait for that notice instead of polling.
-- Child credentials and tool permissions are DSH's. Model providers come from routes already configured and authorised in DSH; the bundle adds no credentials and makes no network request by itself.
+- 用 `100x` 加你的任务启动一次运行。各模式按名称调用，例如 `100x-setup`、`100x-judge` 和 `100x-status`。
+- `100x-setup` 用 `list_subagent_models` 读取 DSH 可用的子智能体路线。对每个角色，它通过常规的 `100x config role` 命令保存提供方 id、模型 id，以及（若提供）推理强度。fallback 角色与 review 角色共用提供方，因此保存时不带 `--provider`。
+- 当 100x 技能要求子智能体时，由 DSH 的 `subagent` 工具启动它。它返回的名称就是子智能体在 `100x night record` 中的任务 id。子智能体完成时 DSH 会唤醒父对话，因此运行可以等待该通知而不是轮询。
+- 子智能体的凭据和工具权限归 DSH 管理。模型提供方来自 DSH 中已配置并授权的路线；插件包不添加任何凭据，也不自行发起网络请求。
 
-## Limits
+## 限制
 
-DSH does not expose another app's subagent log format, so `100x review-verify` cannot tell which model DSH actually ran. The bundle isolates the check from local Cursor logs and therefore gets unknown. The review note records the route that was requested and that the app did not verify it. A run should not report a verified model for a DSH child.
+DSH 不暴露其他应用的子智能体日志格式，因此 `100x review-verify` 无法判断 DSH 实际运行了哪个模型。插件包将该检查与本地 Cursor 日志隔离，所以得到 unknown。评审记录会记下所请求的路线，以及应用未验证它。一次运行不应为 DSH 子智能体报告已核实的模型。
 
-A context window lock is not one of the options a DSH subagent route can take. The adapter refuses it rather than launch with a weaker lock. 100x then follows its normal fallback path; when no compatible reviewer is available, the run records itself as unreviewed.
+上下文窗口锁定不是 DSH 子智能体路线能接受的选项之一。适配器会拒绝它，而不是以更弱的锁启动。随后 100x 走正常的回退路径；没有兼容的评审者时，运行会把自己记录为未评审。
 
-The skill adapter uses DSH's public tools and skill-provider interface as they were in `0.3.0-rc.4`. Those interfaces can change in a later DSH release. The package declares only the `0.3.x` line as supported.
+技能适配器使用的是 `0.3.0-rc.4` 时的 DSH 公共工具和技能提供方接口。这些接口可能在后续 DSH 版本中变化。该包只声明支持 `0.3.x` 系列。
 
-## For maintainers
+## 维护者须知
 
-The plugin entry is `dsh/index.mjs`, declared in `package.json` under `dsh.bundle.patch`. Its tests are in `test/dsh-plugin.test.mjs` and run with:
+插件入口是 `dsh/index.mjs`，在 `package.json` 的 `dsh.bundle.patch` 下声明。其测试位于 `test/dsh-plugin.test.mjs`，运行方式：
 
 ```bash
 node --test test/dsh-plugin.test.mjs
 ```
 
-They check the manifest and patch, the exact 14-skill catalog, the DSH adapter, malformed-skill failures, the temporary `100x` launcher including its script escaping, Cursor-log isolation, PATH cleanup and an unset PATH, and registration through a fake DSH context. A release that changes the skills needs `npm run stamp` and `npm run plugin`, as for the other plugin manifests.
+它们检查清单和补丁、精确的 14 技能目录、DSH 适配器、格式错误的技能失败情况、临时 `100x` 启动器（包括其脚本转义）、Cursor 日志隔离、PATH 清理和 PATH 未设置的情况，以及通过模拟 DSH 上下文的注册。更改技能的发布版本需要运行 `npm run stamp` 和 `npm run plugin`，与其他插件清单一样。

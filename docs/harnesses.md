@@ -1,149 +1,149 @@
-# Harnesses
+# 支持的应用
 
-100x is skill folders plus one command line tool, so it runs in any app that loads `SKILL.md` folders and can run shell commands.
-This page lists the 72 apps this repo installs into. It is generated from `lib/apps.mjs`, so a row cannot say one thing while the table says another.
+100x 就是技能文件夹加一个命令行工具，所以凡是能加载 `SKILL.md` 文件夹、能执行 shell 命令的应用都能运行它。
+本页列出本仓库可安装的 72 个应用。它由 `lib/apps.mjs` 生成，所以不会出现某一行和表格说法不一致的情况。
 
-Every one of them is reached by `100x install`: 23 read `~/.agents/skills`, which every install writes, and the other 49 take a link in their own folder with `--also <id>` or `--also all`.
+这些应用全部通过 `100x install` 触达：23 个读取 `~/.agents/skills`，每次安装都会写这个文件夹；其余 49 个用自己的文件夹，用 `--also <id>` 或 `--also all` 建链接。
 
-## What compatibility means here
+## 这里的兼容指什么
 
-- **The folder.** A skill is a folder with a `SKILL.md` in it. The app either reads the shared `~/.agents/skills` folder or its own, and the tables below say which.
-- **The call.** A skill starts with a slash (`/100x`), a dollar sign (`$100x`), an at sign (`@100x`) or the `/skill:` prefix that Pi uses. The Call column links the page that states the form, which is the app's own page where it states one and a published guide where it does not; where no source states one, the row says so instead of guessing.
-- **The format.** Every skill here is plain `SKILL.md`: `name` and `description` in the front matter, a body under 500 lines, and the first 200 characters of the description carrying the words that make it fire. No harness-specific key, and no `allowed-tools`, whose tool names differ from app to app and which some apps do not read.
-- **The tool.** The skills call `100x`, which needs Node 22 or newer and git, and nothing an app injects. A judge or a helper is a separate process, so an app that cannot run commands cannot run 100x.
+- **文件夹。** 技能就是一个含 `SKILL.md` 的文件夹。应用要么读取共享的 `~/.agents/skills` 文件夹，要么读取自己的文件夹，下面的表格写明是哪一种。
+- **调用。** 技能用斜杠（`/100x`）、美元符（`$100x`）、@ 符（`@100x`）或 Pi 使用的 `/skill:` 前缀启动。调用一列链接到说明调用形式的那一页：应用自己的页面有写就用它，没写就用公开指南；没有任何来源说明时，行里直接这么写，不做猜测。
+- **格式。** 这里每个技能都是纯 `SKILL.md`：front matter 里有 `name` 和 `description`，正文少于 500 行，description 的前 200 个字符里带着触发它的词。不用任何应用专属的键，也不用 `allowed-tools`（它的工具名各应用不同，还有的应用根本不读它）。
+- **工具。** 技能调用 `100x`，它需要 Node 22 或更新版本以及 git，不依赖任何应用注入的东西。评审或帮手是独立进程，所以跑不了命令的应用也就跑不了 100x。
 
-### Front matter that does not travel
+### 不能跨应用使用的前置字段
 
-A skill folder can carry keys that only some apps read. None of the skills here carries one, because a key an app ignores is a promise the skill breaks silently:
+技能文件夹可以带一些只有部分应用才会读的键。这里的技能一个都不带，因为应用忽略的键等于一个被悄悄打破的承诺：
 
-| Key | Who reads it | Why it is not used here |
+| 键 | 谁来读 | 为什么这里不用 |
 |---|---|---|
-| `allowed-tools` | every app except Kiro CLI and Zencoder | The tool names differ from app to app (Bash, run_shell_command, terminal), so a list written for one app is wrong in another. |
-| `model` | Claude Code, for a local skill but not one an MCP server supplies; the open standard does not define it | A model name is one vendor id, so a value written for one app names nothing in another. 100x picks its models with the 100x-setup skill, not in front matter. |
-| `context: fork` | Claude Code only | A skill that needs its own context window is a skill that only runs in one app. |
-| `hooks` | Claude Code, Cline and Kiro CLI only | A hook is a behaviour the skill depends on, and the apps that ignore it run the skill anyway, without the hook. |
+| `allowed-tools` | 除 Kiro CLI 和 Zencoder 之外的所有应用 | 工具名各应用不同（Bash、run_shell_command、terminal），为某个应用写的列表换个应用就是错的。 |
+| `model` | Claude Code，且仅限本地技能，MCP 服务器提供的技能不读；开放标准没有定义它 | 模型名是一个厂商的 id，为某个应用写的值在别的应用里什么也不是。100x 用 100x-setup 技能来选模型，不写在 front matter 里。 |
+| `context: fork` | 仅 Claude Code | 需要独立上下文窗口的技能，就是只能在一种应用里跑的技能。 |
+| `hooks` | 仅 Claude Code、Cline 和 Kiro CLI | hook 是技能依赖的行为，忽略它的应用照样会跑这个技能，只是没有 hook。 |
 
-The front matter these skills do carry is `name`, `description`, `license`, `compatibility`, `metadata`, which every app in the tables reads.
+这些技能实际带的 front matter 是 `name`、`description`、`license`、`compatibility`、`metadata`，表格里的每个应用都读它们。
 
-## How the install reaches an app
+## 安装如何触达一个应用
 
-| Route | What it does | For |
+| 途径 | 做什么 | 适用 |
 |---|---|---|
-| `100x install` | Links every skill into `~/.agents/skills` | an app that reads the shared folder |
-| `100x install --also <id>` | Links them into that app's own folder too | an app that reads its own folder |
-| `100x install --also all` | Every app whose folder is on this machine | a machine with several apps |
-| `100x install --also-dir <folder>` | Any folder an app reads, by path | an app this table does not list |
-| `100x install --project [<dir>]` | Copies them into `<dir>/.agents/skills` | a cloud or sandboxed agent that reads the repository |
-| `100x install --project --project-apps <id,...>` | Copies them into the folder that app reads inside a repository, such as `.claude/skills` | an app opened on a checkout, whose repository folder is not the shared one |
+| `100x install` | 把每个技能链接进 `~/.agents/skills` | 读取共享文件夹的应用 |
+| `100x install --also <id>` | 同时链接进该应用自己的文件夹 | 读取自己文件夹的应用 |
+| `100x install --also all` | 本机上存在其文件夹的每个应用 | 装了多个应用的机器 |
+| `100x install --also-dir <folder>` | 按路径处理该应用读取的任意文件夹 | 本表未收录的应用 |
+| `100x install --project [<dir>]` | 把它们复制到 `<dir>/.agents/skills` | 读取仓库的云端或沙箱智能体 |
+| `100x install --project --project-apps <id,...>` | 复制到该应用在仓库内读取的文件夹，例如 `.claude/skills` | 打开在检出目录上、其仓库文件夹不是共享文件夹的应用 |
 
-The ids are the ones in the tables below. `100x install --dry-run` prints what it would link where, and a machine with thirty app folders gets a closing line that names three and counts the rest.
+id 就是下面表格里的那些。`100x install --dry-run` 会打印它打算在哪里建什么链接；一台有三十个应用文件夹的机器，结尾只点名三个，其余给个数量。
 
-## Apps with their own skills folder
+## 有自己的技能文件夹的应用
 
-| App | Call | Skills folder | Folder from |
+| 应用 | 调用 | 技能文件夹 | 文件夹出处 |
 |---|---|---|---|
-| Adal (`adal`) | not stated by a source | `~/.adal/skills` | the shared table |
-| AiderDesk (`aider`) | not stated by a source | `~/.aider-desk/skills` | the shared table |
-| Amp, Replit and Universal (`amp`) | not stated by a source | `~/.config/agents/skills` | the shared table |
-| Antigravity (`antigravity`) | not stated by a source | `~/.gemini/config/skills` | the shared table |
-| AstrBot (`astrbot`) | not stated by a source | `~/.astrbot/data/skills` | the shared table |
-| Autohand Code (`autohand`) | not stated by a source | `~/.autohand/skills` | the shared table |
-| Bob (`bob`) | not stated by a source | `~/.bob/skills` | the shared table |
-| Claude Code (`claude`) | [`/100x`](https://code.claude.com/docs/en/skills) | `~/.claude/skills` | its own docs |
-| Code Studio (`codestudio`) | not stated by a source | `~/.codestudio/skills` | the shared table |
-| CodeArts Agent (`codearts`) | not stated by a source | `~/.codeartsdoer/skills` | the shared table |
-| CodeBuddy (`codebuddy`) | not stated by a source | `~/.codebuddy/skills` | the shared table |
-| Codemaker (`codemaker`) | not stated by a source | `~/.codemaker/skills` | the shared table |
-| Command Code (`commandcode`) | not stated by a source | `~/.commandcode/skills` | the shared table |
-| Continue (`continue`) | not stated by a source | `~/.continue/skills` | the shared table |
-| Cortex (`cortex`) | not stated by a source | `~/.snowflake/cortex/skills` | the shared table |
-| Crush (`crush`) | not stated by a source | `~/.config/crush/skills` | the shared table |
-| Deep Agents (`deepagents`) | not stated by a source | `~/.deepagents/agent/skills` | the shared table |
-| Firebender (`firebender`) | not stated by a source | `~/.firebender/skills` | the shared table |
-| ForgeCode (`forge`) | not stated by a source | `~/.forge/skills` | the shared table |
-| Hermes Agent (`hermes`) | not stated by a source | `~/.hermes/skills` | the shared table |
-| iFlow CLI (`iflow`) | not stated by a source | `~/.iflow/skills` | the shared table |
-| inference.sh (`inferencesh`) | not stated by a source | `~/.inferencesh/skills` | the shared table |
-| Jazz (`jazz`) | not stated by a source | `~/.jazz/skills` | the shared table |
-| Junie (`junie`) | not stated by a source | `~/.junie/skills` | the shared table |
-| Kimchi (`kimchi`) | not stated by a source | `~/.config/kimchi/harness/skills` | the shared table |
-| Kode (`kode`) | not stated by a source | `~/.kode/skills` | the shared table |
-| Lingma (`lingma`) | not stated by a source | `~/.lingma/skills` | the shared table |
-| MCPJam (`mcpjam`) | not stated by a source | `~/.mcpjam/skills` | the shared table |
-| MiniMax Code (`minimax`) | not stated by a source | `~/.minimax/skills` | the shared table |
-| Mistral Vibe (`vibe`) | not stated by a source | `~/.vibe/skills` | the shared table |
-| Moxby (`moxby`) | not stated by a source | `~/.moxby/skills` | the shared table |
-| Mux (`mux`) | not stated by a source | `~/.mux/skills` | the shared table |
-| Neovate (`neovate`) | not stated by a source | `~/.neovate/skills` | the shared table |
-| Ona (`ona`) | not stated by a source | `~/.ona/skills` | the shared table |
-| OpenClaw (`openclaw`) | not stated by a source | `~/.openclaw/skills` | the shared table |
-| OpenHands (`openhands`) | not stated by a source | `~/.openhands/skills` | the shared table |
-| Pochi (`pochi`) | not stated by a source | `~/.pochi/skills` | the shared table |
-| Posit Assistant (`posit`) | not stated by a source | `~/.posit/assistant/skills` | the shared table |
-| Qoder (`qoder`) | not stated by a source | `~/.qoder/skills` | the shared table |
-| Qoder CN (`qodercn`) | not stated by a source | `~/.qoder-cn/skills` | the shared table |
-| Reasonix (`reasonix`) | not stated by a source | `~/.reasonix/skills` | the shared table |
-| Roo Code (`roo`) | not stated by a source | `~/.roo/skills` | the shared table |
-| Rovo CLI (`rovodev`) | not stated by a source | `~/.rovo/skills` | its own docs |
-| Tabnine CLI (`tabnine`) | not stated by a source | `~/.tabnine/agent/skills` | the shared table |
-| Terramind (`terramind`) | not stated by a source | `~/.terramind/skills` | the shared table |
-| Tinycloud (`tinycloud`) | not stated by a source | `~/.tinycloud/skills` | the shared table |
-| Trae (`trae`) | not stated by a source | `~/.trae/skills` | the shared table |
-| Trae CN (`traecn`) | not stated by a source | `~/.trae-cn/skills` | the shared table |
-| ZCode (`zcode`) | not stated by a source | `~/.zcode/skills` | the shared table |
+| Adal (`adal`) | 没有出处说明 | `~/.adal/skills` | 共享表 |
+| AiderDesk (`aider`) | 没有出处说明 | `~/.aider-desk/skills` | 共享表 |
+| Amp, Replit and Universal (`amp`) | 没有出处说明 | `~/.config/agents/skills` | 共享表 |
+| Antigravity (`antigravity`) | 没有出处说明 | `~/.gemini/config/skills` | 共享表 |
+| AstrBot (`astrbot`) | 没有出处说明 | `~/.astrbot/data/skills` | 共享表 |
+| Autohand Code (`autohand`) | 没有出处说明 | `~/.autohand/skills` | 共享表 |
+| Bob (`bob`) | 没有出处说明 | `~/.bob/skills` | 共享表 |
+| Claude Code (`claude`) | [`/100x`](https://code.claude.com/docs/en/skills) | `~/.claude/skills` | 其自身的文档 |
+| Code Studio (`codestudio`) | 没有出处说明 | `~/.codestudio/skills` | 共享表 |
+| CodeArts Agent (`codearts`) | 没有出处说明 | `~/.codeartsdoer/skills` | 共享表 |
+| CodeBuddy (`codebuddy`) | 没有出处说明 | `~/.codebuddy/skills` | 共享表 |
+| Codemaker (`codemaker`) | 没有出处说明 | `~/.codemaker/skills` | 共享表 |
+| Command Code (`commandcode`) | 没有出处说明 | `~/.commandcode/skills` | 共享表 |
+| Continue (`continue`) | 没有出处说明 | `~/.continue/skills` | 共享表 |
+| Cortex (`cortex`) | 没有出处说明 | `~/.snowflake/cortex/skills` | 共享表 |
+| Crush (`crush`) | 没有出处说明 | `~/.config/crush/skills` | 共享表 |
+| Deep Agents (`deepagents`) | 没有出处说明 | `~/.deepagents/agent/skills` | 共享表 |
+| Firebender (`firebender`) | 没有出处说明 | `~/.firebender/skills` | 共享表 |
+| ForgeCode (`forge`) | 没有出处说明 | `~/.forge/skills` | 共享表 |
+| Hermes Agent (`hermes`) | 没有出处说明 | `~/.hermes/skills` | 共享表 |
+| iFlow CLI (`iflow`) | 没有出处说明 | `~/.iflow/skills` | 共享表 |
+| inference.sh (`inferencesh`) | 没有出处说明 | `~/.inferencesh/skills` | 共享表 |
+| Jazz (`jazz`) | 没有出处说明 | `~/.jazz/skills` | 共享表 |
+| Junie (`junie`) | 没有出处说明 | `~/.junie/skills` | 共享表 |
+| Kimchi (`kimchi`) | 没有出处说明 | `~/.config/kimchi/harness/skills` | 共享表 |
+| Kode (`kode`) | 没有出处说明 | `~/.kode/skills` | 共享表 |
+| Lingma (`lingma`) | 没有出处说明 | `~/.lingma/skills` | 共享表 |
+| MCPJam (`mcpjam`) | 没有出处说明 | `~/.mcpjam/skills` | 共享表 |
+| MiniMax Code (`minimax`) | 没有出处说明 | `~/.minimax/skills` | 共享表 |
+| Mistral Vibe (`vibe`) | 没有出处说明 | `~/.vibe/skills` | 共享表 |
+| Moxby (`moxby`) | 没有出处说明 | `~/.moxby/skills` | 共享表 |
+| Mux (`mux`) | 没有出处说明 | `~/.mux/skills` | 共享表 |
+| Neovate (`neovate`) | 没有出处说明 | `~/.neovate/skills` | 共享表 |
+| Ona (`ona`) | 没有出处说明 | `~/.ona/skills` | 共享表 |
+| OpenClaw (`openclaw`) | 没有出处说明 | `~/.openclaw/skills` | 共享表 |
+| OpenHands (`openhands`) | 没有出处说明 | `~/.openhands/skills` | 共享表 |
+| Pochi (`pochi`) | 没有出处说明 | `~/.pochi/skills` | 共享表 |
+| Posit Assistant (`posit`) | 没有出处说明 | `~/.posit/assistant/skills` | 共享表 |
+| Qoder (`qoder`) | 没有出处说明 | `~/.qoder/skills` | 共享表 |
+| Qoder CN (`qodercn`) | 没有出处说明 | `~/.qoder-cn/skills` | 共享表 |
+| Reasonix (`reasonix`) | 没有出处说明 | `~/.reasonix/skills` | 共享表 |
+| Roo Code (`roo`) | 没有出处说明 | `~/.roo/skills` | 共享表 |
+| Rovo CLI (`rovodev`) | 没有出处说明 | `~/.rovo/skills` | 其自身的文档 |
+| Tabnine CLI (`tabnine`) | 没有出处说明 | `~/.tabnine/agent/skills` | 共享表 |
+| Terramind (`terramind`) | 没有出处说明 | `~/.terramind/skills` | 共享表 |
+| Tinycloud (`tinycloud`) | 没有出处说明 | `~/.tinycloud/skills` | 共享表 |
+| Trae (`trae`) | 没有出处说明 | `~/.trae/skills` | 共享表 |
+| Trae CN (`traecn`) | 没有出处说明 | `~/.trae-cn/skills` | 共享表 |
+| ZCode (`zcode`) | 没有出处说明 | `~/.zcode/skills` | 共享表 |
 
-## Apps that read `~/.agents/skills`
+## 读取 `~/.agents/skills` 的应用
 
-These need no flag: every install writes that folder, and the tool says at the end that it reaches them already.
+这些不需要任何旗标：每次安装都会写那个文件夹，工具最后也会说它已经触达了它们。
 
-| App | Call | Skills folder | Folder from |
+| 应用 | 调用 | 技能文件夹 | 文件夹出处 |
 |---|---|---|---|
-| Augment (`augment`) | [`/skill:100x`](https://docs.augmentcode.com/cli/skills) | `~/.agents/skills` | its own docs |
-| Cline (`cline`) | [`/100x`](https://docs.cline.bot/customization/skills) | `~/.agents/skills` | the shared table |
-| Codex (`codex`) | [`$100x`](https://learn.chatgpt.com/docs/build-skills) | `~/.agents/skills` | its own docs |
-| Cursor (`cursor`) | [`/100x`](https://cubic.dev/blog/cursor-skills) | `~/.agents/skills` | its own docs |
-| Devin Desktop and CLI (`devin`) | [`/100x`](https://docs.devin.ai/desktop/devin-local/customizations) | `~/.agents/skills` | its own docs |
-| Dexto (`dexto`) | not stated by a source | `~/.agents/skills` | the shared table |
-| Droid (`droid`) | not stated by a source | `~/.agents/skills` | the shared table |
-| fx (`fx`) | not stated by a source | `~/.agents/skills` | the shared table |
-| Gemini CLI (`gemini`) | [`/100x`](https://github.com/google-gemini/gemini-cli/blob/main/docs/cli/skills.md) | `~/.agents/skills` | its own docs |
-| GitHub Copilot (`copilot`) | [`/100x`](https://github.com/github/awesome-copilot/blob/main/website/src/content/docs/learning-hub/creating-effective-skills.md) | `~/.agents/skills` | its own docs |
-| Goose (`goose`) | [`100x`](https://github.com/block/goose/blob/main/documentation/docs/guides/context-engineering/using-skills.md) | `~/.agents/skills` | the shared table |
-| Grok (`grok`) | [`/100x`](https://docs.grok.com/build/features/skills-plugins-marketplaces) | `~/.agents/skills` | the shared table |
-| Kilo Code (`kilo`) | not stated by a source | `~/.agents/skills` | the shared table |
-| Kimi Code CLI (`kimi`) | not stated by a source | `~/.agents/skills` | the shared table |
-| Kiro CLI (`kiro`) | [`/100x`](https://kiro.dev/docs/skills/) | `~/.agents/skills` | the shared table |
-| Loaf (`loaf`) | not stated by a source | `~/.agents/skills` | the shared table |
-| OpenCode (`opencode`) | [`@100x`](https://opencode.ai/docs/skills/) | `~/.agents/skills` | its own docs |
-| Pi (`pi`) | [`/skill:100x`](https://github.com/badlogic/pi-mono/blob/main/packages/coding-agent/docs/skills.md) | `~/.agents/skills` | the shared table |
-| Qwen Code (`qwen`) | [`/100x`](https://github.com/QwenLM/qwen-code/blob/main/docs/users/features/skills.md) | `~/.agents/skills` | the shared table |
-| Sarvam Code (`sarvam`) | not stated by a source | `~/.agents/skills` | the shared table |
-| Warp (`warp`) | not stated by a source | `~/.agents/skills` | the shared table |
-| Zed (`zed`) | [`/100x`](https://github.com/zed-industries/zed/blob/main/docs/src/ai/skills.md) | `~/.agents/skills` | the shared table |
-| Zencoder and Zenflow (`zencoder`) | not stated by a source | `~/.agents/skills` | the shared table |
+| Augment (`augment`) | [`/skill:100x`](https://docs.augmentcode.com/cli/skills) | `~/.agents/skills` | 其自身的文档 |
+| Cline (`cline`) | [`/100x`](https://docs.cline.bot/customization/skills) | `~/.agents/skills` | 共享表 |
+| Codex (`codex`) | [`$100x`](https://learn.chatgpt.com/docs/build-skills) | `~/.agents/skills` | 其自身的文档 |
+| Cursor (`cursor`) | [`/100x`](https://cubic.dev/blog/cursor-skills) | `~/.agents/skills` | 其自身的文档 |
+| Devin Desktop and CLI (`devin`) | [`/100x`](https://docs.devin.ai/desktop/devin-local/customizations) | `~/.agents/skills` | 其自身的文档 |
+| Dexto (`dexto`) | 没有出处说明 | `~/.agents/skills` | 共享表 |
+| Droid (`droid`) | 没有出处说明 | `~/.agents/skills` | 共享表 |
+| fx (`fx`) | 没有出处说明 | `~/.agents/skills` | 共享表 |
+| Gemini CLI (`gemini`) | [`/100x`](https://github.com/google-gemini/gemini-cli/blob/main/docs/cli/skills.md) | `~/.agents/skills` | 其自身的文档 |
+| GitHub Copilot (`copilot`) | [`/100x`](https://github.com/github/awesome-copilot/blob/main/website/src/content/docs/learning-hub/creating-effective-skills.md) | `~/.agents/skills` | 其自身的文档 |
+| Goose (`goose`) | [`100x`](https://github.com/block/goose/blob/main/documentation/docs/guides/context-engineering/using-skills.md) | `~/.agents/skills` | 共享表 |
+| Grok (`grok`) | [`/100x`](https://docs.grok.com/build/features/skills-plugins-marketplaces) | `~/.agents/skills` | 共享表 |
+| Kilo Code (`kilo`) | 没有出处说明 | `~/.agents/skills` | 共享表 |
+| Kimi Code CLI (`kimi`) | 没有出处说明 | `~/.agents/skills` | 共享表 |
+| Kiro CLI (`kiro`) | [`/100x`](https://kiro.dev/docs/skills/) | `~/.agents/skills` | 共享表 |
+| Loaf (`loaf`) | 没有出处说明 | `~/.agents/skills` | 共享表 |
+| OpenCode (`opencode`) | [`@100x`](https://opencode.ai/docs/skills/) | `~/.agents/skills` | 其自身的文档 |
+| Pi (`pi`) | [`/skill:100x`](https://github.com/badlogic/pi-mono/blob/main/packages/coding-agent/docs/skills.md) | `~/.agents/skills` | 共享表 |
+| Qwen Code (`qwen`) | [`/100x`](https://github.com/QwenLM/qwen-code/blob/main/docs/users/features/skills.md) | `~/.agents/skills` | 共享表 |
+| Sarvam Code (`sarvam`) | 没有出处说明 | `~/.agents/skills` | 共享表 |
+| Warp (`warp`) | 没有出处说明 | `~/.agents/skills` | 共享表 |
+| Zed (`zed`) | [`/100x`](https://github.com/zed-industries/zed/blob/main/docs/src/ai/skills.md) | `~/.agents/skills` | 共享表 |
+| Zencoder and Zenflow (`zencoder`) | 没有出处说明 | `~/.agents/skills` | 共享表 |
 
-## Project and cloud agents
+## 项目级与云端智能体
 
-A cloud agent, a CI job or a container usually reads the repository and not the home folder. `100x install --project [<dir>]` copies every skill into `<dir>/.agents/skills`, the folder the shared-agents standard names, and records each copy it made. `100x install --uninstall` removes the whole install, these copies with it, and leaves a copy you edited and a folder it did not make. A copy and not a link, because a repository is opened on other machines.
+云端智能体、CI 任务或容器通常读仓库而不是主目录。`100x install --project [<dir>]` 把每个技能复制到 `<dir>/.agents/skills`，这是共享智能体标准指定的文件夹，并记录自己做的每一份复制。`100x install --uninstall` 会移除整个安装，包括这些副本，但留下你改过的副本和不是它创建的文件夹。之所以复制而不链接，是因为仓库会在别的机器上打开。
 
-Eve and PromptScript are project-only. Their row in the shared table has no global folder at all, so a project copy is the only way in: PromptScript reads `.agents/skills`, which `--project` writes, and Eve reads `agent/skills`, which `--project --project-apps eve` writes.
+Eve 和 PromptScript 只支持项目级。它们在共享表里根本没有全局文件夹，所以项目副本是唯一的进入方式：PromptScript 读 `.agents/skills`，由 `--project` 写入；Eve 读 `agent/skills`，由 `--project --project-apps eve` 写入。
 
-The skills CLI names some of these apps differently from this table. `--also` takes either spelling, so `--also claude-code` and `--also claude` link the same folder. When a page you found names an app by its skills CLI id, one of these is the row: `claude-code` for Claude Code, `gemini-cli` for Gemini CLI, `github-copilot` for GitHub Copilot, `qwen-code` for Qwen Code, `kiro-cli` for Kiro CLI, `mistral-vibe` for Mistral Vibe, `aider-desk` for AiderDesk, `tabnine-cli` for Tabnine CLI, `minimax-code` for MiniMax Code, `posit-assistant` for Posit Assistant, and the rest are in `lib/apps.mjs`.
+skills CLI 对其中一些应用的命名与本表不同。`--also` 两种拼法都接受，所以 `--also claude-code` 和 `--also claude` 链接的是同一个文件夹。你找到的页面用 skills CLI 的 id 称呼某个应用时，下面就是对应行：`claude-code` 对应 Claude Code、`gemini-cli` 对应 Gemini CLI、`github-copilot` 对应 GitHub Copilot、`qwen-code` 对应 Qwen Code、`kiro-cli` 对应 Kiro CLI、`mistral-vibe` 对应 Mistral Vibe、`aider-desk` 对应 AiderDesk、`tabnine-cli` 对应 Tabnine CLI、`minimax-code` 对应 MiniMax Code、`posit-assistant` 对应 Posit Assistant，其余的在 `lib/apps.mjs` 里。
 
-A repository folder is the shared one for 13 of them. The other 53 read a folder of their own inside a checkout, and 8 name no repository folder at all. `--project` writes the shared folder; `--project --project-apps <id,...>` writes the folder that app reads as well, and `--project-apps all` writes every folder that is not the shared one.
+其中 13 个的仓库文件夹就是共享文件夹。其余 53 个在检出里读取自己的文件夹，还有 8 个压根不写仓库文件夹。`--project` 写共享文件夹；`--project --project-apps <id,...>` 还会写那个应用读取的文件夹，`--project-apps all` 则写出共享文件夹以外的每一个。
 
-## What is not claimed
+## 这里不声称什么
 
-- **Run here.** Cursor and Claude Code have had full 100x runs by the author. A folder on this machine proves the installer writes the right path, not that 100x was used inside the app. Where the folder comes from a document, the last column says which document.
-- **Every app version.** A folder can move between releases. This page was checked against the sources below on 9 December 2026. When a row looks wrong, that app's own page is the one to read.
-- **Windows and Linux.** Every path here is relative to the home folder, so the same path holds on each system. The link itself is the only app-specific part, and it already becomes a junction on Windows.
+- **在这里跑过。** 作者在 Cursor 和 Claude Code 里跑过完整的 100x 流程。本机上有某个文件夹只能证明安装器写对了路径，不能证明 100x 在那个应用里用过。文件夹出处来自文档的，最后一列会写明是哪份文档。
+- **每个应用版本。** 文件夹会在版本之间搬家。本页于 2026 年 12 月 9 日对照下面的来源核对过。某一行看起来不对时，以该应用自己的页面为准。
+- **Windows 和 Linux。** 这里所有路径都相对主目录，所以各系统上路径一致。只有链接本身是应用相关的部分，而它在 Windows 上本来就会变成 junction。
 
-## Sources
+## 来源
 
-The 9 rows marked "its own docs" were read from that app's own page. The rest come from the shared table, checked against the compatibility matrix where it has a row. All of them were read on 9 December 2026:
+标为「其自身的文档」的 9 行读自该应用自己的页面。其余来自共享表，有对应行时对照过兼容矩阵。它们全部在 2026 年 12 月 9 日读取：
 
-- https://raw.githubusercontent.com/vercel-labs/skills/main/docs/agents.md, the per-app folder table: every row not marked "its own docs"
-- https://agentskills.io/specification, the `SKILL.md` contract every row depends on
-- https://codylindley.github.io/ai-harness-engineering-compatibility-matrix/, which of the listed products read `.agents/skills`, `.claude/skills`, `.cursor/skills` and `.codex/skills`
-- https://raw.githubusercontent.com/google-gemini/gemini-cli/main/docs/cli/creating-skills.md, Gemini CLI and its `.agents/skills` alias
-- https://opencode.ai/docs/skills/, OpenCode and its compatibility folders
+- https://raw.githubusercontent.com/vercel-labs/skills/main/docs/agents.md：各应用的文件夹表，凡未标「其自身的文档」的行都出自这里
+- https://agentskills.io/specification：每一行都依赖的 `SKILL.md` 约定
+- https://codylindley.github.io/ai-harness-engineering-compatibility-matrix/：所列产品中哪些读取 `.agents/skills`、`.claude/skills`、`.cursor/skills` 和 `.codex/skills`
+- https://raw.githubusercontent.com/google-gemini/gemini-cli/main/docs/cli/creating-skills.md：Gemini CLI 及其 `.agents/skills` 别名
+- https://opencode.ai/docs/skills/：OpenCode 及其兼容文件夹

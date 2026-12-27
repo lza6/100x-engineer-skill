@@ -1,35 +1,35 @@
-# Inside the skills, and verifying the repo
+# 技能内部与仓库验证
 
-Back to the [README](../README.md).
+返回 [README](../README.md)。
 
-## Inside the skills
+## 技能内部
 
-`skills/100x/` holds the router and the pipeline. `SKILL.md` is the router, `references/` holds the stage guides and the two helpers every run shares, `must-not-break.md` and `watchdog.md`, and `assets/` holds runnable test templates. Each other mode is a folder next to it with its own `SKILL.md`: `100x-cook`, `100x-mockup`, `100x-wrapup`, `100x-overnight`, `100x-report`, `100x-setup`, `100x-continue`, `100x-judge`, `100x-grind`, `100x-solo`, `100x-status`, `100x-adhd` and `100x-bakeoff`. They read what they share with `100x ref <name>`. You never open these. The agent does.
+`skills/100x/` 放着路由器与流水线。`SKILL.md` 是路由器，`references/` 存放各阶段指南以及每次运行共享的两个帮手 `must-not-break.md` 与 `watchdog.md`，`assets/` 存放可运行的测试模板。其余每个模式都是紧邻它的文件夹，各自带有 `SKILL.md`：`100x-cook`、`100x-mockup`、`100x-wrapup`、`100x-overnight`、`100x-report`、`100x-setup`、`100x-continue`、`100x-judge`、`100x-grind`、`100x-solo`、`100x-status`、`100x-adhd` 和 `100x-bakeoff`。它们通过 `100x ref <name>` 读取共享内容。你从不打开这些，智能体才会。
 
-Every skill follows the [Agent Skills specification](https://agentskills.io/specification), the `SKILL.md` format that Claude Code, Codex, Cursor, Pi and the `skills` tool load: a `SKILL.md` with `name` and `description`, then `license`, `compatibility` and `metadata`, with the long guides in `references/` and the runnable files in `assets/`. The license, the compatibility sentence and the metadata come from `package.json`: `node scripts/stamp-skills.mjs` writes them into the thirteen files, and `100x validate` fails when one disagrees.
-## The Claude plugin
+每个技能都遵循 [Agent Skills 规范](https://agentskills.io/specification)，即 Claude Code、Codex、Cursor、Pi 和 `skills` 工具加载的 `SKILL.md` 格式：一个包含 `name` 和 `description` 的 `SKILL.md`，之后是 `license`、`compatibility` 和 `metadata`，长指南放在 `references/`，可运行文件放在 `assets/`。license、compatibility 语句和 metadata 来自 `package.json`：`node scripts/stamp-skills.mjs` 把它们写入十三个文件，当有一个不一致时 `100x validate` 会失败。
+## Claude 插件
 
-Anthropic's plugin directory reads one folder of a repository, the one that holds `.claude-plugin/plugin.json`, and installs only that folder. This repository holds the CLI, the tests and the benchmarks too, so the plugin is `plugins/100x/`: the thirteen skills, a manifest, a README, an icon and the two notices. The directory refuses symbolic links, so the skills are real copies, and `node scripts/build-claude-plugin.mjs` writes them. Run it after you change a skill, the version, `LICENSE` or `NOTICE.md`. `--check` says whether the folder is current, and CI runs it. The README and the icon are the only files written by hand. The README is the listing text, and `test/claude-plugin.test.mjs` fails when a skill mentions something that leaves the machine and the README does not.
+Anthropic 的插件目录只读取仓库中的一个文件夹，即包含 `.claude-plugin/plugin.json` 的那个，并且只安装该文件夹。本仓库还包含 CLI、测试和基准测试，因此插件是 `plugins/100x/`：十三个技能、一个清单、一个 README、一个图标以及两份声明。该目录不接受符号链接，所以技能是真实副本，由 `node scripts/build-claude-plugin.mjs` 写入。在你改动技能、版本、`LICENSE` 或 `NOTICE.md` 之后运行它。`--check` 会说明该文件夹是否为最新，CI 也会运行它。README 和图标是唯一手工编写的文件。README 是列表文案，当某个技能提到会离开本机的内容而 README 没有提到时，`test/claude-plugin.test.mjs` 会失败。
 
-The plugin carries the skills and not the tool. A plugin install copies one folder, and the skills call `100x` on PATH, so the README tells people to install the tool from npm as well. The directory's checklist is at <https://claude.com/docs/plugins/pre-submission-checklist>. `claude plugin validate ./plugins/100x` runs the part of it that Claude Code can.
+插件携带技能而不携带工具。插件安装只复制一个文件夹，而技能会调用 PATH 上的 `100x`，因此 README 告知人们还要从 npm 安装该工具。该目录的检查清单位于 <https://claude.com/docs/plugins/pre-submission-checklist>。`claude plugin validate ./plugins/100x` 运行其中 Claude Code 能做到的部分。
 
-### The marketplace lists plugins/100x and nothing else
+### 插件市场只列出 plugins/100x，别无他物
 
-`.claude-plugin/marketplace.json` is what people add on claude.ai and in Claude Code. Its one entry must stay `"name": "100x-engineer"`, `"source": "./plugins/100x"`.
+`.claude-plugin/marketplace.json` 是人们在 claude.ai 和 Claude Code 中添加的内容。它唯一的一条目必须保持 `"name": "100x-engineer"`、`"source": "./plugins/100x"`。
 
-- **Never point it at the repository root (`"source": "./"`).** The root holds the CLI in `bin/`. claude.ai and Cowork refuse a plugin with a top-level `bin/`, `hooks/`, `commands/` or `agents/`, and adding the marketplace then says only "1 plugin failed validation". That happened until 0.1.8 ([issue 101](https://github.com/DeadInternetStudios/100x-engineer-skill/issues/101), fixed in pull request 102).
-- **`claude plugin validate .` does not catch it.** For `bin/` it prints a note and still says `✔ Validation passed`. The root still prints that note, because the root `.claude-plugin/plugin.json` (name `100x-engineer-skill`) makes the root look like a plugin. The note is expected. The root manifest is not listed anywhere and is not what claude.ai installs.
-- **The entry name equals the `name` in `plugins/100x/.claude-plugin/plugin.json`.** The entry name is the install id (`100x-engineer@100x-engineer-skill`) and the prefix of every call (`/100x-engineer:100x`), which the skills and both READMEs use. The old entry was named `100x-engineer-skill`, so Claude Code gave `/100x-engineer-skill:` and the documented commands did not match. Anyone who installed that entry reinstalls under the new id.
-- **The name is permanent once the directory lists it.** It is not `100x`, because the directory refuses a name that looks like another (`lib/claude-plugin.mjs` says why). The plugin was submitted to the directory from `plugins/100x` on 2026-12-16. The directory takes the icon from the first submission only.
+- **绝不要把它指向仓库根目录（`"source": "./"`）。** 根目录的 `bin/` 中放着 CLI。claude.ai 和 Cowork 会拒绝带有顶层 `bin/`、`hooks/`、`commands/` 或 `agents/` 的插件，此时添加市场只会提示 "1 plugin failed validation"。这种情况一直持续到 0.1.8（[issue 101](https://github.com/DeadInternetStudios/100x-engineer-skill/issues/101)，在 pull request 102 中修复）。
+- **`claude plugin validate .` 抓不到这一点。** 对于 `bin/`，它会打印一条提示，却仍然显示 `✔ Validation passed`。根目录仍会打印那条提示，因为根目录的 `.claude-plugin/plugin.json`（名称为 `100x-engineer-skill`）让根目录看起来像一个插件。这条提示是预料之中的。根清单未被任何地方列出，也不是 claude.ai 安装的内容。
+- **条目名称等于 `plugins/100x/.claude-plugin/plugin.json` 中的 `name`。** 条目名称是安装 id（`100x-engineer@100x-engineer-skill`），也是每次调用的前缀（`/100x-engineer:100x`），技能和两份 README 都使用它。旧条目的名称是 `100x-engineer-skill`，因此 Claude Code 给出 `/100x-engineer-skill:`，与文档中记录的命令不匹配。凡安装过该条目的人都要在新 id 下重新安装。
+- **名称一旦被该目录列出即为永久。** 它不叫 `100x`，因为该目录拒绝与另一个名称相似的名字（`lib/claude-plugin.mjs` 说明了原因）。插件于 2026-12-16 从 `plugins/100x` 提交到该目录。该目录只采用首次提交时的图标。
 
-`test/manifest-versions.test.mjs` enforces the first and third rules: every entry is a folder of its own, holds a manifest of the same name, and has no `bin/`, `hooks/`, `commands/` or `agents/`. If you change the marketplace, the plugin folder or the plugin name:
+`test/manifest-versions.test.mjs` 强制执行第一条和第三条规则：每个条目都是自己的文件夹，含有同名清单，且没有 `bin/`、`hooks/`、`commands/` 或 `agents/`。如果你改动了市场、插件文件夹或插件名称：
 
-1. Run `npm test` and `node scripts/build-claude-plugin.mjs --check`.
-2. Run `claude plugin validate --profile directory --strict plugins/100x`. It should find nothing to report.
-3. In a clean config (`CLAUDE_CONFIG_DIR=$(mktemp -d)`), run `claude plugin marketplace add <clone path>`, then `claude plugin install 100x-engineer@100x-engineer-skill`. It should install from `plugins/100x`.
-4. After merging, add the marketplace `DeadInternetStudios/100x-engineer-skill` on claude.ai (on the plugins page). Only claude.ai runs its own validator, so this is the only real check that it installs there.
+1. 运行 `npm test` 和 `node scripts/build-claude-plugin.mjs --check`。
+2. 运行 `claude plugin validate --profile directory --strict plugins/100x`。它应当没有任何可报告的问题。
+3. 在干净配置下（`CLAUDE_CONFIG_DIR=$(mktemp -d)`），运行 `claude plugin marketplace add <clone path>`，然后运行 `claude plugin install 100x-engineer@100x-engineer-skill`。它应当从 `plugins/100x` 安装。
+4. 合并之后，在 claude.ai 上（插件页面）添加市场 `DeadInternetStudios/100x-engineer-skill`。只有 claude.ai 会运行它自己的校验器，因此这是它能安装到那里的唯一真实检验。
 
-## Verify the repository
+## 验证仓库
 
 ```bash
 npm test                      # every test, including the ones that drive a real browser and seeded defects the matrix must catch
@@ -39,32 +39,32 @@ npm run validate:spec         # the same thirteen skills through `skills-ref`, t
 100x doctor --deep            # the install on this machine, including a real browser launch
 ```
 
-The card GitHub shows when a link to this repository is unfurled is `docs/img/brand/social-preview.png`, drawn by `node scripts/social-card.mjs`. GitHub takes 1280 by 640 and no more than 1 MB, and has no API for it, so the upload is by hand in Settings; `test/social-card.test.mjs` holds the file to that size and to the words on it, so a rebuild that drifts fails in `npm test`.
+当本仓库的链接被展开时 GitHub 显示的卡片是 `docs/img/brand/social-preview.png`，由 `node scripts/social-card.mjs` 绘制。GitHub 要求 1280 乘 640 且不超过 1 MB，并且没有对应 API，因此在 Settings 中手工上传；`test/social-card.test.mjs` 把该文件约束在这个尺寸以及其上的文字上，所以发生偏移的重新构建会在 `npm test` 中失败。
 
-The picture of the report page at the top of this file is stamped with the page it was drawn from. `npm test` fails when the page changes and the picture does not. `node scripts/readme-picture.mjs <page.html>` redraws it from a page the command in the `morning` row above wrote, and stamps it.
+本文件顶部的报告页图片带有其所绘制自页面的戳记。当页面变化而图片未变时，`npm test` 会失败。`node scripts/readme-picture.mjs <page.html>` 会根据上表 `morning` 行中的命令写出的页面重绘它，并打上戳记。
 
-## The trust checks
+## 信任检查
 
-`ci-green` in `.github/workflows/ci.yml` is the one check to require in branch protection, and the `shield` ruleset on `main` requires it, together with one approving review. There is one maintainer, who can bypass the ruleset and does, so the approval rule is a record that a merge went around review, not a second pair of eyes. `ci-green` waits for `test`, `lint`, `skill-lint`, `scorecard` and `coderabbit`, and fails when one failed, was cancelled or was skipped (`scripts/ci-green.mjs`). What each one proves, and what it does not:
+`.github/workflows/ci.yml` 中的 `ci-green` 是分支保护中唯一需要要求的检查，`main` 上的 `shield` 规则集要求它，以及一次批准评审。维护者只有一人，他可以绕过该规则集并且确实会绕过，因此批准规则只是记录一次合并绕过了评审，而非第二双眼睛。`ci-green` 等待 `test`、`lint`、`skill-lint`、`scorecard` 和 `coderabbit`，当其中一个失败、被取消或被跳过时即失败（`scripts/ci-green.mjs`）。每个检查证明什么、不证明什么：
 
-| Check | Proves | Does not prove |
+| 检查 | 证明 | 不证明 |
 |---|---|---|
-| `lint` | the JavaScript obeys the rules in `eslint.config.mjs`, including the unused name and the useless assignment that a test written for behaviour never reaches | that the rule set is the right one, or that code a rule accepts is correct. It is a linter, not review |
-| `skill-lint` | the skills hold none of a short list of findings scanners named before: a switch that drops the owner's settings, a switch that turns approvals off, a download piped into a shell, hidden characters, injection phrases, credentials | that Snyk, Socket or Gen Agent Trust Hub pass. It is a guard, not a scanner |
-| `scorecard` | OpenSSF Scorecard in local mode, on a clean export of the commit, meets the floors in `.github/scorecard-policy.json` | the checks that need GitHub's API (branch protection, code review, SAST). The published result is judged by `audit-status` |
-| `coderabbit` | the CodeRabbit app finished reviewing the head commit, and has no open "changes requested" review | that its comments were read or fixed. `.coderabbit.yaml` sets `fail_commit_status` so an error fails the check. The one exception is a dependabot pull request that touches only dependency files, and the check says when it takes it |
+| `lint` | JavaScript 遵守 `eslint.config.mjs` 中的规则，包括为行为编写的测试永远不会触达的未使用名称和无用赋值 | 规则集是否正确，或规则接受的代码是否正确。它是 linter，不是评审 |
+| `skill-lint` | 技能不包含此前扫描器点名的一份简短发现清单中的任何一条：丢弃所有者设置的开关、关闭审批的开关、把下载内容通过管道送入 shell、隐藏字符、注入短语、凭据 | Snyk、Socket 或 Gen Agent Trust Hub 通过。它是守卫，不是扫描器 |
+| `scorecard` | 在提交的干净导出上以本地模式运行的 OpenSSF Scorecard 达到 `.github/scorecard-policy.json` 中的下限 | 需要 GitHub API 的检查（分支保护、代码评审、SAST）。已发布的结果由 `audit-status` 判定 |
+| `coderabbit` | CodeRabbit 应用已完成对 head 提交的评审，且没有未关闭的 "changes requested" 评审 | 其评论已被阅读或修复。`.coderabbit.yaml` 设置了 `fail_commit_status`，因此错误会使检查失败。唯一的例外是只改动依赖文件的 dependabot pull request，检查会在采用该例外时说明 |
 
-The `fuzz` workflow (`.github/workflows/fuzz.yml`) is not one of those five, on purpose: its build image comes from `gcr.io` and moves, so a red run asks to be looked at and does not stop a merge. It runs the targets in `test/fuzz/` with [ClusterFuzzLite](https://google.github.io/clusterfuzzlite/): each one feeds a parser that reads text this repository did not write (a `SKILL.md`, a reviewer's findings, a skills.sh answer, a deadline typed by the owner) with whatever bytes the fuzzer makes. A target fails on a throw or on an answer that breaks what the tool relies on. A pull request that touches `lib/`, `scripts/` or `test/fuzz/` gets two minutes, and every Monday gets ten. The build image gets only the files the targets load, named one by one in `.clusterfuzzlite/Dockerfile`, and `npm ci --ignore-scripts` installs Jazzer.js from its lock file; `test/fuzz-targets.test.mjs` runs every target from exactly those files, so a target that starts to read one more file fails in `npm test` first. Before the workflow was merged, a throwaway pull request put the front matter bug back, and the job went red on it, with the input, about 14 seconds into the run. It proves those parsers survive the inputs it tried. It does not prove they are correct for every input, and the targets run on the Node of the build image, not on the Node the tool asks for. Running the targets by hand before the workflow existed found three bugs, each now fixed and tested where the code lives: a front matter key named `constructor` was called a duplicate, a deadline of `99999999999999999999 days` came back as a date that is not a date, and a triage line that wrote `f2` in lowercase did not count for finding `F2`.
+`fuzz` 工作流（`.github/workflows/fuzz.yml`）故意不属于那五项之一：它的构建镜像来自 `gcr.io` 且会变动，因此一次红色运行只是请求有人查看，并不阻止合并。它用 [ClusterFuzzLite](https://google.github.io/clusterfuzzlite/) 运行 `test/fuzz/` 中的目标：每个目标喂给一个解析器，该解析器读取本仓库之外的文本（`SKILL.md`、评审者的发现、skills.sh 的答复、所有者键入的期限），输入是模糊测试器生成的任意字节。目标在抛出异常，或返回破坏工具所依赖内容的答案时失败。触及 `lib/`、`scripts/` 或 `test/fuzz/` 的 pull request 获得两分钟，每周一获得十分钟。构建镜像只包含目标所加载的文件，这些文件在 `.clusterfuzzlite/Dockerfile` 中逐个列出，`npm ci --ignore-scripts` 从其锁文件安装 Jazzer.js；`test/fuzz-targets.test.mjs` 恰好用这些文件运行每个目标，因此某个目标一旦开始读取更多文件，就会先在 `npm test` 中失败。在该工作流合并之前，一个一次性 pull request 把 front matter 缺陷重新引入，任务随即变红，并带上了输入，大约在运行 14 秒时。它证明那些解析器能在其尝试过的输入下存活。它不证明它们对每个输入都正确，而且目标运行在构建镜像的 Node 上，而非工具所要求的 Node 上。在工作流存在之前手工运行目标发现了三个缺陷，如今都在代码所在处修复并测试：名为 `constructor` 的 front matter 键被判定为重复，`99999999999999999999 days` 的期限返回了一个并非日期的日期，以及把 `f2` 写成小写的分拣行没有计入发现 `F2`。
 
-When a check is red, open this first:
+当某个检查变红时，先打开这里：
 
-- `lint`: run `npm run lint` on your checkout (once `npm install` has put ESLint in `node_modules`). Each line is `file:line  message  rule`.
-- `skill-lint`: run `node scripts/skill-lint.mjs`. Each line is `file:line rule: message`, and `why` says which scanner finding the rule guards.
-- `scorecard`: run `node scripts/trust.mjs --only scorecard`. The first line says which floor was missed.
-- `coderabbit`: open the CodeRabbit review on the pull request. The check ends red for an open "changes requested" review, a review that errored, or no review within 25 minutes. When the app is down or rate limited, there is no finished review, and the gate says so and fails: that is not a pass. Comment `@coderabbitai review` on the pull request to ask again, and re-run the job when the review is done. Do not take the job out of `ci-green` to get past an outage. A failure that says the bot has no seat is the next paragraph.
-- `test`: open the failing leg of the matrix, and run `npm run test:fast` on your checkout.
-- `ci-green`: it is red because one of the five above is not green. Its first lines list each job and its result.
-- `fuzz` (a separate workflow): a crash is reported with the input that caused it. To run a target by hand, work on a copy, because Jazzer.js cannot load a file that starts with `#!` and the build removes that line from `scripts/*.mjs` in its copy:
+- `lint`：在你的检出上运行 `npm run lint`（在 `npm install` 把 ESLint 放入 `node_modules` 之后）。每行是 `file:line  message  rule`。
+- `skill-lint`：运行 `node scripts/skill-lint.mjs`。每行是 `file:line rule: message`，`why` 说明该规则守卫哪条扫描器发现。
+- `scorecard`：运行 `node scripts/trust.mjs --only scorecard`。第一行说明错过了哪个下限。
+- `coderabbit`：打开该 pull request 上的 CodeRabbit 评审。检查在存在未关闭的 "changes requested" 评审、评审出错，或 25 分钟内没有评审时以红色结束。当应用宕机或被限流时，没有已完成的评审，门禁会如实说明并失败：那不算通过。在该 pull request 上评论 `@coderabbitai review` 再次请求，评审完成后重新运行该任务。不要为了绕过宕机而把该任务从 `ci-green` 中移除。说机器人没有席位的失败见下一段。
+- `test`：打开矩阵中失败的那条分支，并在你的检出上运行 `npm run test:fast`。
+- `ci-green`：它变红是因为上述五项之一未变绿。它的前几行列出每个任务及其结果。
+- `fuzz`（独立的工作流）：崩溃会连同触发它的输入一起报告。要手工运行某个目标，请在副本上操作，因为 Jazzer.js 无法加载以 `#!` 开头的文件，而构建会在其副本中从 `scripts/*.mjs` 删除该行：
 
   ```bash
   copy="$(mktemp -d)" && cp -R . "$copy" && cd "$copy"
@@ -73,44 +73,44 @@ When a check is red, open this first:
   node .clusterfuzzlite/node_modules/@jazzer.js/core/dist/cli.js test/fuzz/fuzz_deadline.js --sync -- -max_total_time=30
   ```
 
-  Add a file of the failing input as the last argument to run just that input. `npm test` also calls every target on its seeds and on the inputs that once broke one (`test/fuzz-targets.test.mjs`).
-- `audit-status` (a separate workflow): run `node scripts/audit-status.mjs`. The first line says PASS, NOT VERIFIED or FAIL, and the table shows each skill and partner.
-  When the failure is a Scorecard floor in the remote result, look at `SAST` first. SonarCloud is the SAST tool, it is not part of `ci-green`, and nothing stops a merge over a red `SonarCloud Code Analysis` check. On 2026-12-01 a pull request was merged with that check red, Scorecard did not count its commit (`SAST` 9, "29 commits out of 30"), and this workflow stayed red on `main`. Scorecard looks at the last 30 commits, so the score recovers only once that commit is older than the 30 newest on `main`, every commit in the window had a successful SonarCloud check, and Scorecard has published a new result. Fix the SonarCloud finding, or accept it in SonarCloud with the reason, before you merge. A check that never appears counts the same as a red one: on 2026-12-03 SonarCloud skipped the head commit of two pull requests, and `SAST` fell to 8 ("25 commits out of 30"). So look for `SonarCloud Code Analysis` on the pull request before you merge it. When a merged pull request lacks it, open a draft pull request from the same head commit against a temporary branch at its parent. SonarCloud then analyses that commit, and once the `scorecard` workflow has run again on `main` (`gh workflow run scorecard.yml`) the score is back at 10, as it was within minutes that day. Close the draft unmerged and delete the temporary branch. `.sonarcloud.properties` holds the one exception: `.clusterfuzzlite/Dockerfile`, the CI-only fuzz build image, carries docker:S6471 ("might run with root"), which has no fix in the file, so that one file is left out of SonarCloud's scope and the reason is written in that properties file.
-  `CI-Tests` fails the same way for the same reason, one window further on. Scorecard counts a merged pull request as tested only when a check run on its head commit finished successfully under a CI app, so a head that never got a `test` leg green counts against the floor: on 2026-12-07 two contributor pull requests were merged from heads whose matrix jobs had been cancelled by macOS runner capacity, `CI-Tests` fell to 7 ("6 out of 8 merged PRs checked by a CI test"), and `audit-status` stayed red on `main`. The same draft-pull-request trick brings CI back: push the bare head commit as its own branch, open a draft pull request against a temporary branch at its parent, and let the matrix run. Once `gh workflow run scorecard.yml --ref main` has run, the score is back. So before merging a pull request, look for a green `test` leg on its head commit and not only on an earlier commit of the same pull request: after `gh api -X PUT .../pulls/<n>/update-branch` the new head starts its own run, and a fork pull request sits at `action_required` until a maintainer approves the run.
+  把装有失败输入的文件作为最后一个参数加入，即可只运行该输入。`npm test` 还会在每个目标的种子以及曾破坏过某个目标的输入上调用它（`test/fuzz-targets.test.mjs`）。
+- `audit-status`（独立的工作流）：运行 `node scripts/audit-status.mjs`。第一行显示 PASS、NOT VERIFIED 或 FAIL，表格显示每个技能和合作方。
+  当失败是远端结果中的 Scorecard 下限时，先看 `SAST`。SonarCloud 是 SAST 工具，它不属于 `ci-green`，而没有任何东西会在 `SonarCloud Code Analysis` 检查变红时阻止合并。2026-12-01，一个 pull request 在该检查变红的情况下被合并，Scorecard 未计入其提交（`SAST` 9，"30 个提交中的 29 个"），该工作流在 `main` 上保持红色。Scorecard 查看最近 30 个提交，因此只有当该提交比 `main` 上最新的 30 个更旧、窗口中的每个提交都有成功的 SonarCloud 检查，并且 Scorecard 已发布新结果时，分数才会恢复。在合并前修复 SonarCloud 的发现，或在 SonarCloud 中带着理由接受它。从未出现的检查与红色检查同等对待：2026-12-03，SonarCloud 跳过了两个 pull request 的 head 提交，`SAST` 降到 8（"30 个提交中的 25 个"）。因此在合并前检查 pull request 上是否有 `SonarCloud Code Analysis`。当已合并的 pull request 缺少它时，从相同的 head 提交向位于其父提交的临时分支开一个 draft pull request。SonarCloud 随后会分析该提交，一旦 `scorecard` 工作流在 `main` 上再次运行（`gh workflow run scorecard.yml`），分数便回到 10，正如当天几分钟内那样。关闭该 draft 且不合并，并删除临时分支。`.sonarcloud.properties` 包含唯一的例外：仅用于 CI 的 fuzz 构建镜像 `.clusterfuzzlite/Dockerfile` 带有 docker:S6471（"might run with root"），该文件内没有修复方法，因此这一个文件被排除在 SonarCloud 范围之外，原因写在该属性文件中。
+  `CI-Tests` 以相同方式、相同原因失败，只是窗口再往后一档。Scorecard 只有在某个已合并 pull request 的 head 提交上的检查运行在 CI 应用下成功完成时，才将其计为已测试，因此从未让 `test` 分支变绿的 head 会计入下限缺口：2026-12-07，两个贡献者的 pull request 从 head 被合并，其矩阵任务因 macOS runner 容量被取消，`CI-Tests` 降到 7（"8 个已合并 PR 中 6 个经过 CI 测试"），`audit-status` 在 `main` 上保持红色。同样的 draft pull request 技巧能把 CI 找回来：把裸 head 提交作为独立分支推送，向其父提交所在的临时分支开一个 draft pull request，并让矩阵运行。一旦 `gh workflow run scorecard.yml --ref main` 运行过，分数便恢复。因此在合并 pull request 之前，要查看其 head 提交上是否有绿色的 `test` 分支，而不仅是同一 pull request 较早提交上的：在 `gh api -X PUT .../pulls/<n>/update-branch` 之后，新 head 会开始各自的运行，而来自 fork 的 pull request 会停留在 `action_required`，直到维护者批准该运行。
 
-Every one of these scripts answers `--help`.
+这些脚本每一个都响应 `--help`。
 
-A draft pull request is not reviewed (`drafts: false` in `.coderabbit.yaml`), so `coderabbit` prints SKIPPED for it, says that this is not a pass, and finishes green. A draft cannot be merged, and marking it ready for review starts `ci` again, which then waits for the review. A newer push to a pull request cancels the `ci` run of the older commit.
+draft pull request 不会被评审（`.coderabbit.yaml` 中的 `drafts: false`），因此 `coderabbit` 对它打印 SKIPPED，说明这不算通过，并以绿色结束。draft 无法合并，而将其标记为准备评审会重新启动 `ci`，后者随后会等待评审。对 pull request 的较新推送会取消较旧提交的 `ci` 运行。
 
-On a push to `main` there is no pull request to read, so `coderabbit` prints SKIPPED, says that this is not a pass, and finishes green. The review of a change happened on its pull request.
+推送到 `main` 时没有 pull request 可读，因此 `coderabbit` 打印 SKIPPED，说明这不算通过，并以绿色结束。改动的评审发生在其 pull request 上。
 
-CodeRabbit reviews a pull request only when the account that wrote it has a review seat, and it says so: the check ends `skipped`, with the title `Review skipped: bot user not eligible for review`. The CodeRabbit settings page says that seat assignment is not available on the plan this repository has, so a maintainer cannot give the bot a seat, and dependabot's pull requests can never be reviewed, and a gate that fails every skip would fail every one of them. `scripts/coderabbit-gate.mjs` therefore takes the skip for one case only: the author is `dependabot[bot]`, and every changed file is a dependency file: `package.json`, `package-lock.json`, `.github/dependabot.yml`, a workflow in `.github/workflows`, or `.clusterfuzzlite/Dockerfile`. Both wordings it has used name the seat: `bot user not eligible for review`, and `without an assigned CodeRabbit review seat`. It then prints `PASS (not reviewed)`, says in the line that no review happened, and lists the files, so the run itself records that nobody read the change. Branch protection still asks for one approving review, so a person opens the diff before it merges. Any other author, any other skip (a rate limit, a pause, an error) and any other file still fails. A pull request runs the gate in its own head commit, so a dependabot pull request opened before this change keeps the older gate until its branch moves: `gh pr update-branch <number>`.
+CodeRabbit 只有在编写 pull request 的账号拥有评审席位时才会评审该 pull request，并且会说明这一点：检查以 `skipped` 结束，标题为 `Review skipped: bot user not eligible for review`。CodeRabbit 设置页说明，本仓库所用套餐不提供席位分配，因此维护者无法给机器人一个席位，dependabot 的 pull request 也永远无法被评审，而一个对每次跳过都失败的关卡会让它们全部失败。因此 `scripts/coderabbit-gate.mjs` 只在一种情况下接受跳过：作者是 `dependabot[bot]`，且每个改动的文件都是依赖文件：`package.json`、`package-lock.json`、`.github/dependabot.yml`、`.github/workflows` 中的一个工作流，或 `.clusterfuzzlite/Dockerfile`。它用过的两种措辞都提到了席位：`bot user not eligible for review` 和 `without an assigned CodeRabbit review seat`。随后它打印 `PASS (not reviewed)`，在该行说明没有发生评审，并列出文件，因此运行本身记录了没有人阅读该改动。分支保护仍然要求一次批准评审，所以会有人先看 diff 再合并。任何其他作者、任何其他跳过（限流、暂停、错误）以及任何其他文件仍然失败。pull request 在其自身 head 提交上运行关卡，因此在此改动之前开启的 dependabot pull request 会保留较旧的关卡，直到其分支移动：`gh pr update-branch <number>`。
 
-GitHub stops a scheduled workflow after 60 days without activity in the repository, and a push to `main` or a run by hand starts `audit-status` again.
+GitHub 在仓库 60 天无活动后停止定时工作流，而向 `main` 的推送或手工运行会重新启动 `audit-status`。
 
-`.github/workflows/audit-status.yml` is separate and never runs on a pull request, so a scan that skills.sh owes does not fail a push. Each day and on every push to main it reads the audits skills.sh published for Gen Agent Trust Hub and Socket, judges them against `.github/skills-audit-policy.json` (`100x` must pass Gen Agent Trust Hub and Socket, every other skill must be no worse than its recorded ceiling), reads the Scorecard result published for main, and writes the badge files to the `badges` branch: the two skills.sh verdicts, and the sponsors count, which is the number GitHub reports plus the three sponsors who pay away from GitHub (`scripts/sponsors-status.mjs`). A run that cannot read that number writes no sponsors file, and then nothing is published and the branch keeps the badges it has, because a publish replaces the whole folder with the files it is given. An audit older than the last change to its skill is "pending", a warning for 7 days and a failure after. Socket is judged by its alert count, because its `risk` field does not match the page. A Socket Fail can only be seen on the page. The workflow `.github/workflows/scorecard.yml` publishes the Scorecard result, and follows the rules Scorecard sets for that.
+`.github/workflows/audit-status.yml` 是独立的，从不在 pull request 上运行，因此 skills.sh 欠下的扫描不会导致推送失败。每天以及每次推送到 main 时，它读取 skills.sh 为 Gen Agent Trust Hub 和 Socket 发布的审计，按 `.github/skills-audit-policy.json` 判定它们（`100x` 必须通过 Gen Agent Trust Hub 和 Socket，其余每个技能必须不差于其记录的上限），读取为 main 发布的 Scorecard 结果，并把徽章文件写入 `badges` 分支：两项 skills.sh 结论，以及赞助者计数，即 GitHub 报告的数字加上三位在 GitHub 之外付费的赞助者（`scripts/sponsors-status.mjs`）。无法读取该数字的运行不会写赞助者文件，随后什么也不发布，分支保持已有的徽章，因为发布时会用给定的文件替换整个文件夹。早于其技能最后一次改动的审计为 "pending"，7 天内为警告，之后为失败。Socket 按告警计数判定，因为其 `risk` 字段与页面不一致。Socket Fail 只能在页面上看到。工作流 `.github/workflows/scorecard.yml` 发布 Scorecard 结果，并遵循 Scorecard 为此设定的规则。
 
-`npm run trust` runs `skill-lint`, the live audit read and the Scorecard local check on your checkout, each with the script CI runs (`scripts/trust.mjs`). Scorecard needs its `scorecard` command on your PATH, or `SCORECARD_BIN`. A check that cannot run, or an audit read that says NOT VERIFIED, is reported as not confirmed, and the headline then says NOT COMPLETE, never PASS. `npm run trust -- --only audit-status` prints one check in full. CodeRabbit is not in it, because it reviews a pull request. The exit code is 1 only when a check failed, so read the first line: NOT COMPLETE exits 0 on purpose, since a skill you just changed shows NOT VERIFIED until skills.sh scans it again, and that is not your failure.
+`npm run trust` 在你的检出上运行 `skill-lint`、实时审计读取和 Scorecard 本地检查，每个都用 CI 运行的脚本（`scripts/trust.mjs`）。Scorecard 需要 PATH 上有其 `scorecard` 命令，或设置 `SCORECARD_BIN`。无法运行的检查，或显示 NOT VERIFIED 的审计读取，会被报告为未确认，此时标题显示 NOT COMPLETE，绝不会显示 PASS。`npm run trust -- --only audit-status` 会完整打印单个检查。CodeRabbit 不在其中，因为它评审 pull request。退出码仅在有检查失败时为 1，所以要读第一行：NOT COMPLETE 故意以 0 退出，因为你刚改动的技能在 skills.sh 再次扫描前会显示 NOT VERIFIED，那不是你的失败。
 
-All 20 README pages put the Trendshift award picture above the two rows of badges hosted at deadinternet.com. The award is a local picture that links to the live Trendshift page. The Security count covers Trust Hub and Socket. See the [audit links](readme/checks.md) for what each report measures. Run `node scripts/trust-badges.mjs --check` to check the English badges and all localized pages. [Translation instructions](../CONTRIBUTING.md#translate-the-readme) explain how to refresh the files.
+`README.md` 与英文归档 `docs/i18n/README.en.md` 都把 Trendshift 奖项图片放在托管于 deadinternet.com 的两行徽章之上。该奖项是一个本地图片，链接到实时 Trendshift 页面。Security 计数涵盖 Trust Hub 和 Socket。各报告衡量什么，见[审计链接](readme/checks.md)。运行 `node scripts/trust-badges.mjs --check` 检查徽章。[翻译说明](../CONTRIBUTING.md#翻译-readme) 说明了如何同步这两份文件。
 
-## Make a release
+## 发布版本
 
-A release is one file, `100x-engineer-skill-<version>.tgz`, built by `.github/workflows/release.yml` when a tag `v<version>` is pushed.
+一次发布是一个文件 `100x-engineer-skill-<version>.tgz`，在推送标签 `v<version>` 时由 `.github/workflows/release.yml` 构建。
 
-1. Change `version` in `package.json` and in the README badge, then run `npm run stamp` and `npm run plugin`. The root README is inside the release file, so it has to be final before step 2.
-2. Take the checksum of the file the workflow will build. Run the workflow by hand from the Actions tab on the release branch (`gh workflow run release.yml --ref <branch>`): a run started by hand builds the file, prints the checksum and publishes nothing. Take the checksum from that run. `npm pack --ignore-scripts` on your own machine packs the same files but can compress them to other bytes, because the compression library comes with Node. For 0.1.4 a local pack under Node 26 and the workflow under Node 22 gave the same files and two different SHA-256 values. For 0.1.3, a pack on a clean export of the tag gave the same SHA-256 as the published file.
-3. Name the version and the checksum on `docs/install.md`. Neither is inside the release file. `test/install-pin.test.mjs` lists every place. The plugin README points to that page and holds no download command, npm install or checksum of its own: the plugin folder is read by the directory, and its policy allows no step that fetches code.
-4. Merge to `main`, then push the tag. The workflow builds the file, compares its SHA-256 with the one on the install page and stops when they differ, attests the file and `SHA256SUMS`, and publishes both on the release with the attestation as `100x-engineer-skill-<version>.intoto.jsonl`.
-5. Check the result with `gh attestation verify`, as [docs/install.md](install.md#check-where-a-release-was-built) says.
+1. 改动 `package.json` 和 README 徽章中的 `version`，然后运行 `npm run stamp` 和 `npm run plugin`。根 README 位于发布文件内部，因此它必须在第 2 步之前定稿。
+2. 取得工作流将构建的文件的校验和。从 Actions 标签页在发布分支上手工运行工作流（`gh workflow run release.yml --ref <branch>`）：手工启动的运行会构建文件、打印校验和，但不发布任何内容。从那次运行中取得校验和。你自己机器上的 `npm pack --ignore-scripts` 打包相同的文件，但可能压缩成不同的字节，因为压缩库随 Node 提供。对于 0.1.4，Node 26 下的本地打包与 Node 22 下的工作流给出相同的文件，却得到两个不同的 SHA-256 值。对于 0.1.3，在标签的干净导出上打包得到的 SHA-256 与发布文件相同。
+3. 在 `docs/install.md` 中写明版本和校验和。二者都不在发布文件内部。`test/install-pin.test.mjs` 列出了每一处。插件 README 指向该页面，自身不包含下载命令、npm install 或校验和：插件文件夹会被该目录读取，而其政策不允许任何获取代码的步骤。
+4. 合并到 `main`，然后推送标签。工作流构建文件，将其 SHA-256 与安装页面上的值比对，不同则停止，为文件和 `SHA256SUMS` 做证明，并把二者连同证明一起发布到 release，证明文件名为 `100x-engineer-skill-<version>.intoto.jsonl`。
+5. 按 [docs/install.md](install.md#检查发布包的构建来源) 所述，用 `gh attestation verify` 检查结果。
 
-### Publish to npm too
+### 同时发布到 npm
 
-The `npm` job in the same workflow publishes the checked file to npm, with provenance, once the repository variable `NPM_PUBLISH` is `true`. A tag with a hyphen (`v0.2.0-beta.1`) goes to the `next` tag on npm, every other one to `latest`. npm can set a trusted publisher only on a package that exists, so the first version goes up by hand, once:
+同一工作流中的 `npm` 任务在仓库变量 `NPM_PUBLISH` 为 `true` 时，把已检查的文件带来源发布到 npm。带连字符的标签（`v0.2.0-beta.1`）发到 npm 上的 `next` 标签，其他标签都发到 `latest`。npm 只能在已存在的包上设置受信任发布者，因此首个版本要手工上传一次：
 
-1. After a release, download its `.tgz` from the GitHub release and check its SHA-256 against `docs/install.md`.
-2. Sign in to npm with two-factor authentication on and run `npm publish ./100x-engineer-skill-<version>.tgz --access public`. For a prerelease version (one with a hyphen) add `--tag next`, as the workflow does; npm refuses a prerelease without a tag. That one version has no provenance.
-3. On npmjs.com, open the package's settings and add a trusted publisher: GitHub Actions, owner `DeadInternetStudios`, repository `100x-engineer-skill`, workflow `release.yml`. Then set publishing access to require two-factor authentication and disallow tokens. That stops publishing with a token; a maintainer can still publish by hand with two-factor authentication, and such a version skips the checksum check and has no provenance, so do not.
-4. Set the repository variable `NPM_PUBLISH` to `true` (`gh variable set NPM_PUBLISH --body true`). From the next tag on, the workflow publishes to npm by itself.
+1. 在一次发布之后，从 GitHub release 下载其 `.tgz`，并对照 `docs/install.md` 检查其 SHA-256。
+2. 开启双因素认证登录 npm，运行 `npm publish ./100x-engineer-skill-<version>.tgz --access public`。对于预发布版本（带连字符的），像工作流那样加上 `--tag next`；npm 拒绝没有标签的预发布版本。那一个版本没有来源证明。
+3. 在 npmjs.com 上打开该包的设置并添加受信任发布者：GitHub Actions，所有者 `DeadInternetStudios`，仓库 `100x-engineer-skill`，工作流 `release.yml`。然后把发布访问权限设置为要求双因素认证并禁止令牌。这会阻止用令牌发布；维护者仍可经双因素认证手工发布，但这样的版本会跳过校验和检查且没有来源证明，所以不要这样做。
+4. 将仓库变量 `NPM_PUBLISH` 设为 `true`（`gh variable set NPM_PUBLISH --body true`）。从下一个标签起，工作流会自行发布到 npm。
 
-The workflow asks for write access only in the job that publishes. Every action it uses is pinned to a commit, and Dependabot opens one pull request a week at most to move them.
+工作流只在负责发布的任务中请求写权限。它使用的每个 action 都固定到一个提交，Dependabot 每周最多开一个 pull request 来更新它们。

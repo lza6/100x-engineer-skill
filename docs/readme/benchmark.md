@@ -1,16 +1,16 @@
-# The benchmark section
+# 基准测试部分
 
-The README has a hidden marker under "Let it cook" for the owner's comparison: three apps, each built twice from the same prompt, once with 100x and once with the same agent without it.
+README 在 "Let it cook" 下方有一个隐藏标记，用于所有者进行对比：三个应用，每个都用同一句提示词构建两次，一次使用 100x，一次使用同一个 agent 但不使用 100x。
 
-To fill it in:
+要填写它：
 
-1. Put the pictures in `docs/readme/pictures/`, 800 px wide or less, WebP or JPEG, about 20 KB each. The page and everything it links may weigh 600 KB.
-2. Paste the section below into the `markdown` of the block named `benchmark` in `docs/readme/readme.spec.json`, in place of the marker, with the real words and numbers.
-3. Build the README, then add a key for each new line to `scripts/readme-locales.mjs`.
+1. 把图片放入 `docs/readme/pictures/`，宽度不超过 800 px，格式为 WebP 或 JPEG，每张约 20 KB。页面及其链接的所有内容总大小可以为 600 KB。
+2. 将下面的小节粘贴到 `docs/readme/readme.spec.json` 中名为 `benchmark` 的块的 `markdown` 里，替换掉该标记，并填入真实的文字和数字。
+3. 构建 README，并在英文归档 `docs/i18n/README.en.md` 里同步这一节。
 
-Say what was the same (model, effort, prompt, app), what each run cost, and where 100x was not better. A table with one honest loss is believed more than a clean sweep.
+说明哪些条件相同（模型、effort、提示词、应用）、每次运行花费多少，以及 100x 在哪些方面并不更好。一张坦诚列出一处失利的表格，比一边倒的全胜更可信。
 
-## The section to paste
+## 要粘贴的小节
 
 ```markdown
 ## Same prompt, with and without

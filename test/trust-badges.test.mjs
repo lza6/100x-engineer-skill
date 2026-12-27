@@ -49,7 +49,7 @@ test('all localized badge links, image sources and row breaks match English', ()
       .replace(/ (?:title|alt)="[^"]+"/g, '');
   };
   const canonical = pins('README.md');
-  assert.equal(COPIES.length, 20);
+  assert.equal(COPIES.length, 2);
   for (const file of COPIES) assert.equal(pins(file), canonical, file);
 });
 

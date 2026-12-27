@@ -1,54 +1,54 @@
-name: Bug report
-description: Something in 100x went wrong
+name: 缺陷报告
+description: 100x 中出了某种问题
 labels: [bug]
 body:
   - type: markdown
     attributes:
       value: |
-        Take out anything private first, such as keys, client names or paths.
-        Found a security problem? Don't open an issue. [Report it in private](https://github.com/DeadInternetStudios/100x-engineer-skill/security/advisories/new).
+        请先移除任何私密内容，例如密钥、客户名称或路径。
+        发现安全问题？不要打开 issue。[私下报告](https://github.com/DeadInternetStudios/100x-engineer-skill/security/advisories/new).
   - type: input
     id: typed
     attributes:
-      label: What did you type?
-      description: The line you gave your agent, or the command you ran
-      placeholder: /100x-cook a booking app for my barbershop
+      label: 你输入了什么？
+      description: 你给 agent 的那一行内容，或你运行的命令
+      placeholder: /100x-cook 为我的理发店做一个预约应用
     validations:
       required: true
   - type: textarea
     id: expected
     attributes:
-      label: What did you expect?
-      description: One or two sentences is enough
+      label: 你期望发生什么？
+      description: 一两句话就够了
     validations:
       required: true
   - type: textarea
     id: happened
     attributes:
-      label: What happened instead?
-      description: Paste the error or the final message if there was one
+      label: 实际发生了什么？
+      description: 如果有错误信息或最终消息，请粘贴出来
     validations:
       required: true
   - type: input
     id: agent
     attributes:
-      label: Agent and model
-      description: For example Claude Code with Opus, Cursor, Codex, Pi or OpenCode
+      label: Agent 与模型
+      description: 例如 Claude Code 搭配 Opus，或 Cursor、Codex、Pi、OpenCode
     validations:
       required: true
   - type: textarea
     id: doctor
     attributes:
-      label: Output of 100x doctor
-      description: It names your version and what is missing
+      label: 100x doctor 的输出
+      description: 它会列出你的版本以及缺少的内容
       render: text
     validations:
       required: true
   - type: textarea
     id: state
     attributes:
-      label: For a run that went wrong
-      description: The contents of .100x/STATE.md in that project
+      label: 针对出错的运行
+      description: 该项目中 .100x/STATE.md 的内容
       render: text
     validations:
       required: false

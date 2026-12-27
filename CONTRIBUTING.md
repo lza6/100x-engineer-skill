@@ -1,26 +1,26 @@
-# Contributing to 100x
+# 为 100x 做贡献
 
-Thanks for helping. Bug reports, fixes, new checks, clearer docs and translation fixes are all welcome. You don't need to ask before sending a small fix.
+感谢你的帮助。问题报告、修复、新检查、更清晰的文档和翻译修正都欢迎。发送小修复前，你不需要先问。
 
-## Report a bug
+## 报告问题
 
-A security problem is not a bug report. Do not open a public issue for it. [SECURITY.md](SECURITY.md) says how to report it privately.
+安全问题不是问题报告。不要为此开公开 issue。[SECURITY.md](SECURITY.md) 说明了如何私下报告。
 
-[Open an issue](https://github.com/DeadInternetStudios/100x-engineer-skill/issues/new/choose) and include:
+[开一个 issue](https://github.com/DeadInternetStudios/100x-engineer-skill/issues/new/choose) 并包含：
 
-- the line you typed, for example `/100x Let me compare any stock with the S&P 500`
-- your agent and model (Claude Code, Cursor, Codex, Pi, OpenCode, Grok or any other app in [docs/harnesses.md](docs/harnesses.md))
-- the output of `100x doctor`
-- what you expected, and what happened instead
-- for a run that went wrong: the final message and `.100x/STATE.md` from the project
+- 你输入的这行内容，例如 `/100x Let me compare any stock with the S&P 500`
+- 你的智能体和模型（Claude Code、Cursor、Codex、Pi、OpenCode、Grok 或 [docs/harnesses.md](docs/harnesses.md) 中的任何其他应用）
+- `100x doctor` 的输出
+- 你期望什么，以及实际发生了什么
+- 对于出了问题的运行：项目中的最终消息和 `.100x/STATE.md`
 
-Take out anything private first, such as keys, client names or paths you don't want public.
+先删掉任何私密内容，例如密钥、客户名称或你不想公开的路径。
 
-## Suggest a change
+## 建议修改
 
-For anything bigger than a fix, like a new mode, a new stage or a change to how judging works, open an issue first. Say what problem it solves. That way we agree on the idea before you spend time on the code.
+对于比修复更大的任何改动，比如新模式、新阶段或改变评审方式，先开一个 issue。说明它解决什么问题。这样在你在代码上花时间之前，我们先就想法达成一致。
 
-## Make a change
+## 做出修改
 
 ```bash
 git clone https://github.com/DeadInternetStudios/100x-engineer-skill
@@ -29,16 +29,16 @@ cd 100x-engineer-skill
 100x browsers                      # once, for the screenshot and browser tests
 ```
 
-While you work:
+在你工作期间：
 
 ```bash
 npm run test:fast                  # after every change
 npm run lint                       # after every change, once npm install has put the linter in node_modules
 ```
 
-The linter is development only: nothing 100x runs at any time needs it, and the install page's commands work on a clone with no `node_modules`.
+linter 仅用于开发：100x 在任何时候运行都不需要它，安装页面上的命令在没有 `node_modules` 的克隆上也能工作。
 
-Before you open a pull request:
+在你开 pull request 之前：
 
 ```bash
 npm test                           # every test, including the browser ones
@@ -46,47 +46,47 @@ npm run lint                       # the JavaScript against eslint.config.mjs
 node bin/100x.mjs validate --prose # skill structure, links, command names, prose
 ```
 
-Then open a pull request. Keep it to one change and say how you checked it. CI runs the fast tests and the validator on Ubuntu and macOS with Node 22 and 24, and the linter on Ubuntu with Node 22.
+然后开一个 pull request。保持只改一件事，并说明你如何检查的。CI 在 Ubuntu 和 macOS 上用 Node 22 和 24 运行快速测试和验证器，并在 Ubuntu 上用 Node 22 运行 linter。
 
-## Where things live
+## 各部分的位置
 
-| Folder | What is in it |
+| 文件夹 | 里面有什么 |
 |---|---|
-| `skills/` | What the agent reads. One folder per mode, each with a `SKILL.md`. Most changes to how a run behaves happen here. |
-| `lib/`, `bin/100x.mjs` | The `100x` command line tool: clock, screenshots, judge, proof checks, report. |
-| `test/` | Tests, run with `node --test`. New behaviour needs a test. |
-| `docs/` | The longer docs the README links to. |
-| `plugins/100x/` | The Claude plugin, as listed in Anthropic's plugin directory. A copy of `skills/` with a manifest, written by `npm run plugin`. Only its `README.md` and icon are edited by hand. |
-| `vendor/` | A pinned copy of `unslop-text`. Don't edit it here. |
+| `skills/` | 智能体读取的内容。每个模式一个文件夹，每个都有一个 `SKILL.md`。大多数影响运行行为的改动都在这里。 |
+| `lib/`、`bin/100x.mjs` | `100x` 命令行工具：时钟、截图、评审、证明检查、报告。 |
+| `test/` | 测试，用 `node --test` 运行。新行为需要测试。 |
+| `docs/` | README 链接到的较长文档。 |
+| `plugins/100x/` | Claude 插件，按 Anthropic 插件目录所列。是 `skills/` 的副本加一个清单，由 `npm run plugin` 写出。只有它的 `README.md` 和图标是手工编辑的。 |
+| `vendor/` | `unslop-text` 的固定副本。不要在这里编辑它。 |
 
-More detail: [inside the skills, and verifying the repo](docs/contributing.md), [CLI and file layout](docs/cli.md), [design notes](docs/design.md).
+更多细节：[技能内部与验证仓库](docs/contributing.md)、[CLI 与文件布局](docs/cli.md)、[设计说明](docs/design.md)。
 
-## Things the tests check for you
+## 测试替你检查的内容
 
-- The README's mode table and number phrases match the skills. Add or rename a mode and the tests tell you what else to update.
-- The final message shown in the README is the one the code prints.
-- Each skill's license and metadata come from `package.json`. After you change them, run `npm run stamp`.
-- `plugins/100x/` matches `skills/`, `package.json`, `LICENSE` and `NOTICE.md`, and keeps to the plugin directory's limits. After you change any of them, run `npm run plugin`.
-- The report picture in the README is drawn from the current report page. If you change the report, the test failure tells you how to redraw it.
+- README 的模式表和数字短语与技能一致。添加或重命名模式后，测试会告诉你还需要更新什么。
+- README 中显示的最终消息就是代码打印的那一条。
+- 每个技能的许可证和元数据来自 `package.json`。改动它们之后，运行 `npm run stamp`。
+- `plugins/100x/` 与 `skills/`、`package.json`、`LICENSE` 和 `NOTICE.md` 一致，并遵守插件目录的限制。改动其中任何一个之后，运行 `npm run plugin`。
+- README 中的报告图片取自当前报告页面。如果你改了报告，测试失败会告诉你如何重绘它。
 
-- `skill-lint`, the Scorecard floors, the CodeRabbit gate and the `ci-green` job each have tests with planted failures. What each check proves is in [Inside the skills, and verifying the repo](docs/contributing.md#the-trust-checks). Require `ci-green` in branch protection, and nothing else.
+- `skill-lint`、Scorecard 下限、CodeRabbit 门禁和 `ci-green` 任务各自都有带预埋失败的测试。每项检查证明什么，见[技能内部与验证仓库](docs/contributing.md#信任检查)。在分支保护中只要求 `ci-green`，不要要求其他任何东西。
 
-Two rules no test checks:
+两条没有测试检查的规则：
 
-- **Square corners.** Use square corners in 100x reports, galleries and diagrams. README artwork follows the shared studio theme.
-- **Plain words.** Short sentences, no hype. Write for someone who codes with an agent and knows some things.
+- **方角。** 在 100x 报告、画廊和图表中使用方角。README 的图稿遵循共享工作室主题。
+- **平实措辞。** 短句，不炒作。写给一个用智能体写代码、懂一些东西的人。
 
-## Be decent
+## 友善行事
 
-Be kind, stay on the work, and assume good intent. The [code of conduct](CODE_OF_CONDUCT.md) says what that means and how to report a problem in private. Maintainers may close issues or pull requests that don't follow it.
+善良、专注于工作、假设对方善意。[行为准则](CODE_OF_CONDUCT.md) 说明了这意味着什么，以及如何私下报告问题。维护者可能会关闭不遵守它的 issue 或 pull request。
 
-## License
+## 许可证
 
-By contributing, you agree that your work is released under the [MIT license](LICENSE), like the rest of the project.
+通过做贡献，你同意你的工作按 [MIT 许可证](LICENSE) 发布，与项目其余部分一样。
 
-## Change the English README
+## 修改英文 README
 
-Edit [readme.spec.json](docs/readme/readme.spec.json). The English README, three local fallback badges, the Trendshift award picture `docs/img/badges/trendshift.webp` and the SVGs in `docs/img/readme` are generated. All three sizes of the two buttons and the eight tiles come from deadinternet.com. Readers without picture support see the checked-in release, Node and license badges. Use a separate local checkout of the studio's `github-readmes-system` project beside this repository. The generator is not distributed through a package registry.
+编辑 [readme.spec.json](docs/readme/readme.spec.json)。英文 README、三个本地回退徽章、Trendshift 奖图片 `docs/img/badges/trendshift.webp` 和 `docs/img/readme` 中的 SVG 都是生成的。两个按钮的三种尺寸和八个图块都来自 deadinternet.com。没有图片支持的读者会看到检入的发布、Node 和许可证徽章。在本仓库旁边使用该工作室 `github-readmes-system` 项目的单独本地检出。生成器不通过包注册表分发。
 
 ```sh
 node ../github-readmes-system/scripts/studio-build.mjs .
@@ -95,14 +95,13 @@ node ../github-readmes-system/bin/github-readmes.mjs claims docs/readme/readme.s
 node --test test/readme*.test.mjs
 ```
 
-Check the small and wide pictures, including reduced motion. Leave final periods off display lines. Keep evidence, commands and direct quotes verbatim. Keep the sponsor banner together with the language links. Sponsorship inquiries go to [numbers@deadinternet.com](mailto:numbers@deadinternet.com), the address checked in `test/sponsors.test.mjs`.
+检查小尺寸和宽幅图片，包括减少动效模式。显示行末尾不要加句号。证据、命令和直接引语逐字保留。赞助横幅与语言链接放在一起。赞助咨询请发至 [numbers@deadinternet.com](mailto:numbers@deadinternet.com)，该地址在 `test/sponsors.test.mjs` 中检查。
 
-## Translate the README
+## 翻译 README
 
-Edit the matching JSON file in [docs/readme/locales](docs/readme/locales). Run `node scripts/readme-locales.mjs --source` to see the English text, the words on the cards (`artwork`) and the revision. After reviewing changes, translate the affected entries and update the source hash. Keep command names, inline code and link targets intact. Use repository-relative links and English anchors in the JSON. The build adjusts both for the destination page. The translated pages use the English SVG layouts and localize the lettering, including the still frames.
+`README.md` 是中文正文，英文原版归档在 [docs/i18n/README.en.md](docs/i18n/README.en.md)。改文案时两份一起改：中文页用 `docs/img/readme/zh/` 和 `docs/img/banners/zh/` 的图，英文归档用 `docs/img/readme/` 和 `docs/img/banners/` 的图；两份的链接目标各按所在文件夹的相对路径写，锚点指向该文件里真实的标题。
 
-    node scripts/readme-locales.mjs
     node scripts/trust-badges.mjs --check
     node --test test/readme*.test.mjs
 
-Check the rendered text in both banner sizes. Commit the locale file, its generated README and the matching artwork together. The translation build runs locally with Node.js. It never calls a translation service.
+检查两种横幅尺寸下的渲染文字。把改动的 README、英文归档和匹配的图稿一起提交。

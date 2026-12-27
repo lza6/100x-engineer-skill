@@ -3,7 +3,7 @@
   "displayName": "100x Engineer",
   "icon": "./.claude-plugin/icon.png",
   "version": "0.2.0",
-  "description": "Makes your agent finish the job and show proof: a fix with the bug shown before and after, a feature that was used and reviewed, or one sentence cooked into a finished product. Needs the separate 100x command line tool.",
+  "description": "让你的智能体把活干完并拿出证据：一个修复附上修前修后的 bug 复现，一个用过也评审过的功能，或把一句话做成的成品。需要另外安装 100x 命令行工具。",
   "author": {
     "name": "Dead Internet Studios",
     "url": "https://github.com/DeadInternetStudios"

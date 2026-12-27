@@ -15,10 +15,10 @@ test('every mode skill is in the README table, the router table, the router desc
   const router = read('skills', '100x', 'SKILL.md');
   const description = /^description: "(.*)"$/m.exec(router)[1];
   const design = read('docs', 'design.md');
-  const installLine = read('docs', 'install.md').split('\n').find((line) => line.startsWith('- One link for each skill in `~/.agents/skills`'));
-  const layoutLine = read('docs', 'contributing.md').split('\n').find((line) => line.startsWith('`skills/100x/` holds the router and the pipeline.'));
+  const installLine = read('docs', 'install.md').split('\n').find((line) => line.startsWith('- 在 `~/.agents/skills` 中为每个技能创建一个链接：'));
+  const layoutLine = read('docs', 'contributing.md').split('\n').find((line) => line.startsWith('`skills/100x/` 放着路由器与流水线。'));
   assert.ok(installLine && layoutLine, 'the two lines that list the modes, in docs/install.md and docs/contributing.md, are still there');
-  const designLine = design.split('\n').find((line) => line.startsWith('- One skill, `100x`, is the router and the pipeline.'));
+  const designLine = design.split('\n').find((line) => line.startsWith('- 一个技能 `100x` 是路由器与流水线。'));
   assert.ok(designLine);
   assert.ok(modes.length >= 11, `found ${modes.length} modes`);
   for (const name of modes) {
@@ -45,11 +45,11 @@ test('the protocol and the skill state the same rule as the code: 6 decisive pai
   const skill = read('skills', '100x-bakeoff', 'SKILL.md');
   assert.equal(MIN_DECISIVE, 6);
   assert.equal(ALPHA, 0.05);
-  assert.match(protocol, /At least 6 decisive pairs\./);
-  assert.match(protocol, /gives p below 0\.05/);
-  assert.match(protocol, /With 5 decisive pairs even a clean sweep gives p = 0\.0625/);
+  assert.match(protocol, /至少 6 对决定性结果。/);
+  assert.match(protocol, /p 低于 0\.05/);
+  assert.match(protocol, /只有 5 对时，即使全部一边倒，p = 0\.0625/);
   assert.equal(signTest(5, 0), 0.0625);
-  assert.match(protocol, /The limit is 20 minutes by this machine's clock\./);
+  assert.match(protocol, /时限按本机时钟为 20 分钟。/);
   assert.match(skill, /at least 6 decisive pairs, an exact sign test under 0\.05/);
   assert.match(skill, /the same 20 minutes/);
 });

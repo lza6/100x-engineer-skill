@@ -1,12 +1,12 @@
-# Setup and plans
+# 设置与套餐
 
-Recommended Claude Code setup, the lite preset and the standard setups for each plan. Back to the [README](../README.md).
+推荐的 Claude Code 设置、lite 预设以及各套餐对应的标准设置。返回 [README](../README.md)。
 
-## Recommended setup for Claude Code
+## Claude Code 的推荐设置
 
-This is the author's own setup, and none of it is needed to run 100x. It does not change your model, reasoning effort or sign-in, and it enables no paid API service. Paste the prompt below into Claude Code and let it work through the steps. It checks before it changes anything and tells you what failed.
+这是作者自己的设置，跑 100x 并不需要其中任何一项。它不改你的模型、推理力度或登录方式，也不启用任何付费 API 服务。把下面这段提示词粘进 Claude Code，让它逐步执行。它会在改动任何东西之前先检查，并告诉你什么失败了。
 
-What it sets up: [TokenEconomizer](https://github.com/microsoft/TokenEconomizer) with tool pruning on propose-only, [RTK](https://github.com/rtk-ai/rtk) to shrink command output before the agent reads it, `playwright-cli` for end-to-end tests instead of the Playwright MCP, a global `~/.claude/CLAUDE.md` of working preferences, and the experimental Code Mode. Code Mode turns off Claude in Chrome and computer use while it is on, and works in the terminal `claude` only. RTK never blocks a command and passes its exit code through, and its hook sees every shell command Claude Code runs. TokenEconomizer and Code Mode are young, so read what each step does before you accept it.
+它会设置：[TokenEconomizer](https://github.com/microsoft/TokenEconomizer)（工具裁剪设为 propose-only）、[RTK](https://github.com/rtk-ai/rtk)（在智能体读到命令输出之前先压缩它）、`playwright-cli`（用于端到端测试，替代 Playwright MCP）、一份放置工作偏好的全局 `~/.claude/CLAUDE.md`，以及实验性的 Code Mode。Code Mode 开启期间会关闭 Claude in Chrome 和 computer use，且只在终端的 `claude` 里可用。RTK 从不拦截命令并会把退出码透传，它的 hook 能看到 Claude Code 运行的每条 shell 命令。TokenEconomizer 和 Code Mode 都很新，所以接受前先读每一步做什么。
 
 ```text
 Set up my Claude Code environment. Do each step in order, check before changing anything, and report what you did and anything that failed. Do not change my model, reasoning effort, or auth method. Do not enable paid API services.
@@ -85,83 +85,83 @@ Set up my Claude Code environment. Do each step in order, check before changing 
 7. Finish with a short summary: what was installed or changed, what failed, and the manual steps left for me (trust the folder, restart Claude Code for RTK, /tokeneconomizer:status, refresh-catalog, claude auth login, confirm "Yes, turn on Code Mode").
 ```
 
-## On a small plan
+## 小套餐下
 
-A normal run is light by default: one polish pass, then one judge who looks at everything. A second look comes only when the first one was not clean. Nothing is built that you did not ask for.
+普通运行默认是轻量的：一遍打磨，然后一位评审把所有东西看一遍。只有第一遍不干净时才有第二眼。你没要求的东西不会建。
 
-A grind and an overnight run do more, because you gave them the time: three polish passes with a judge in each, up to five judge rounds and up to five features built ahead. The lite preset keeps those light too:
+grind 和 overnight 运行做得更多，因为你给了它们时间：三遍打磨且每遍配一位评审、至多五轮评审、至多五个提前构建的功能。lite 预设也把那些保持轻量：
 
 ```bash
 100x config preset lite --global     # every project. Use --local for one project
 100x config preset standard --global # back to the usual
 ```
 
-| | Usual, and lite | Medium | Full |
+| | 常规与 lite | Medium | Full |
 |---|---|---|---|
-| **Made for** | Most work | A plan with some room | A night away, or work that has to be great |
-| **Polish passes** | 1 | 2, each with a judge | 3, each with a judge |
-| **Judge rounds**, at most | 2, each over everything | 3: the code, UI and UX, the ship test | 5: the code, UI and UX, the ship test |
-| **Features built ahead**, at most | 0, the likely next asks are listed | 3 | 5 |
-| **Fresh judge looks in a run**, at most | 2 | 5 | 8 |
-| **The one careful test** of the one thing that must not break | yes | yes | yes |
-| **`100x finish` proof checks** | all | all | all |
-| **Tokens** | not measured | not measured | not measured |
-| **Set with** | `100x config preset standard` or `lite` | `100x config preset medium` | `100x config preset full` |
+| **适合** | 大多数工作 | 有一点余量的套餐 | 离开一整晚，或必须做得极好的工作 |
+| **打磨遍数** | 1 | 2，每遍配一位评审 | 3，每遍配一位评审 |
+| **评审轮数**（至多） | 2，每轮看全部 | 3：代码、UI 与 UX、交付测试 | 5：代码、UI 与 UX、交付测试 |
+| **提前构建的功能**（至多） | 0，只列出可能的后续需求 | 3 | 5 |
+| **一次运行里新评审的查看次数**（至多） | 2 | 5 | 8 |
+| **那个必须不出问题的东西的慎重测试** | 有 | 有 | 有 |
+| **`100x finish` 的证明检查** | 全部 | 全部 | 全部 |
+| **Token** | 未测量 | 未测量 | 未测量 |
+| **设置方式** | `100x config preset standard` 或 `lite` | `100x config preset medium` | `100x config preset full` |
 
-A preset does not touch your models, the one careful test or the checks `100x finish` makes. A grind and an overnight run move to full by themselves and keep any of these numbers you set. A grind then adds rounds until a judge says yes, and a fill clock ("for 10 hours") adds rounds with a judge in each, whatever the preset.
+预设不碰你的模型、那一个慎重测试，也不碰 `100x finish` 做的检查。grind 和 overnight 运行会自行切到 full，并保留你设置的这些数字。grind 随后会一直加轮次直到评审说行；填充时钟（"for 10 hours"）会加轮次且每轮配一位评审，不论预设是什么。
 
-What to know:
+要知道的：
 
-- **Tokens are not counted for the thread.** 2 judge looks against 8 is a count of looks, not of tokens. `budget.tokens` only adds up helpers started with `100x helper run`, which is Cursor. In Claude Code and Codex the thread's own use is not measured, and nobody has measured the presets against each other yet.
-- **The quick mode is not the cheap one.** `100x-mockup` is fast and runs no judge, but in the bake-off it used about 6 times the tokens of a plain agent. Use it for a first look, and a plain agent when you only want a page.
-- **A usage limit mid-run is not a failed run.** The state is in `.100x/STATE.md`. When the window resets, call `100x-continue` in the same folder and it picks up at the last true stage.
-- **The judge has to be a different model from the builder.** On one plan, pick the smaller model of the same vendor as judge. With both a Claude and a Codex plan, the other vendor's command line can judge through `review.command`. That route has not come back with a review yet, so run `100x doctor` first. `100x-setup` sorts the models into jobs.
-- **Say lite to `100x-setup`.** Call it and answer that you are on a small plan, and it turns lite on for you. On a Claude plan, name it instead (see the next section).
+- **线程不统计 Token。** 2 次评审查看对 8 次是查看次数，不是 token。`budget.tokens` 只累计用 `100x helper run` 启动的帮手，那只适用于 Cursor。在 Claude Code 和 Codex 里，线程自身的用量不被测量，而且还没人把这些预设互相比较过。
+- **快捷模式不是便宜的那个。** `100x-mockup` 快且不运行评审，但在对比测试中它用的 token 约为普通智能体的 6 倍。用它做第一眼看，只想要一个页面时用普通智能体。
+- **运行中途遇到用量上限不算运行失败。** 状态在 `.100x/STATE.md` 里。窗口重置后，在同一文件夹调用 `100x-continue`，它会从最后一个真实阶段继续。
+- **评审必须是与构建者不同的模型。** 只有一个套餐时，挑同一家厂商里较小的模型当评审。同时有 Claude 和 Codex 套餐时，另一家厂商的命令行可以通过 `review.command` 当评审。这条路线还没回来过一份评审，所以先运行 `100x doctor`。`100x-setup` 会把模型分配到各个岗位。
+- **对 `100x-setup` 说 lite。** 调用它并回答你在小套餐上，它就会为你打开 lite。在 Claude 套餐上，改为直接说出套餐名（见下一节）。
 
-## Standard setups for Claude plans
+## Claude 套餐的标准设置
 
-In Claude Code or the Claude desktop app, `100x-setup` asks which plan you are on and shows the three standards, and you can write whatever you want instead. Say which one: **Pro**, **Max** (formerly 5x) or **Ultra** (formerly 20x). It applies that plan's standard, and anything you name yourself wins job by job. Nothing is detected: you say the plan, and with no plan said there is no standard. These are starting points, not limits. Which models your plan includes and how much it allows are yours to check, and nobody has measured the tokens of any of them.
+在 Claude Code 或 Claude 桌面应用里，`100x-setup` 会问你在哪个套餐上并展示三套标准，你也可以直接写你想要任何配置。说出是哪一个：**Pro**、**Max**（原 5x）或 **Ultra**（原 20x）。它会套用那个套餐的标准，而你自己点名的任何设置逐个岗位优先。不检测任何东西：你说套餐，不说套餐就没有标准。这些是起点，不是限制。你的套餐包含哪些模型、允许多少用量由你自己核对，而且还没人测量过其中任何一个的 token。
 
 | | Pro | Max | Ultra |
 |---|---|---|---|
-| Usage preset | `lite` | `standard` | `standard` |
-| Polish passes, judge rounds, features built ahead | 1, up to 2, 0 | 1, up to 2, 0 | 1, up to 2, 0 |
-| Fresh judge looks in a run, at most | 2 | 2 | 2 |
-| The same overnight, and in a grind before its extra rounds | 2 | 8 | 8 |
-| Builds | Sonnet, high | Opus, high | Opus, max |
-| Judge, a different model | Opus, medium | Fable, high | Fable, high |
-| Backup judge | none | Sonnet, high | Sonnet, high |
-| Quick jobs | Haiku | Haiku | Sonnet |
-| Overnight children | the builder's model | the builder's model | Opus, high |
-| Helpers at once | 1 | 2 | 3 |
-| Parallel versions | off | off | on |
+| 用量预设 | `lite` | `standard` | `standard` |
+| 打磨遍数、评审轮数、提前构建的功能 | 1、至多 2、0 | 1、至多 2、0 | 1、至多 2、0 |
+| 一次运行里新评审的查看次数（至多） | 2 | 2 | 2 |
+| 同样在 overnight，以及 grind 的额外轮次之前 | 2 | 8 | 8 |
+| 构建 | Sonnet, high | Opus, high | Opus, max |
+| 评审（不同模型） | Opus, medium | Fable, high | Fable, high |
+| 备份评审 | 无 | Sonnet, high | Sonnet, high |
+| 快速任务 | Haiku | Haiku | Sonnet |
+| overnight 子任务 | 构建者的模型 | 构建者的模型 | Opus, high |
+| 同时帮手数 | 1 | 2 | 3 |
+| 并行版本 | 关 | 关 | 开 |
 
-- **Never Fable at max.** It is overkill for a prototype. Setup uses high for Fable on every plan.
-- **Deploys are not in a plan.** Putting something online stays your call, so the preview and live deploy settings are left as they are.
-- **Pro and the judge.** A judge on Opus uses a lot of the allowance. If a window runs out mid-run, call `100x-continue` after the reset.
-- **Same vendor.** Every judge here is another model from the same vendor. A judge from another vendor is stronger, and needs `review.command`, which has not been proven.
-- **By hand.** `100x config preset lite|medium|full|standard` sets just the usage part. The table is `100x ref plans`.
+- **Fable 永不用 max。** 对原型来说那是杀鸡用牛刀。设置在每个套餐上都给 Fable 用 high。
+- **部署不在套餐里。** 把东西放到线上始终由你决定，所以预览和线上部署设置保持原样。
+- **Pro 与评审。** 用 Opus 当评审会消耗大量额度。如果窗口在运行中途用尽，请在重置后调用 `100x-continue`。
+- **同一厂商。** 这里的每个评审都是同一厂商的另一个模型。来自其他厂商的评审更强，但需要 `review.command`，而这条路线尚未被验证。
+- **手动设置。** `100x config preset lite|medium|full|standard` 只设置用量部分。表格用 `100x ref plans` 查看。
 
-## Standard setups for OpenAI plans
+## OpenAI 套餐的标准设置
 
-In Codex, or when you mention OpenAI or ChatGPT, `100x-setup` shows these instead. Say **Go or Plus**, **Pro 100** or **Pro 200+**, or write whatever you want. This is a first guess: it comes from third-party pages and a few OpenAI help pages that disagree in places, and nobody has run these standards. Models are named by family, and setup uses the newest version your app lists, which is GPT-6.2 for Astra and Sol at the moment. Go may not list the newest ones.
+在 Codex 里，或当你提到 OpenAI 或 ChatGPT 时，`100x-setup` 改为展示这些。说出是 **Go or Plus**、**Pro 100** 还是 **Pro 200+**，或者直接写你想要任何配置。这是一个初始猜测：它来自第三方页面和几份彼此有些出入的 OpenAI 帮助页面，而且没人真正跑过这些标准。模型按系列命名，设置采用你的应用列出的最新版本，目前 Astra 和 Sol 对应的是 GPT-6.2。Go 可能不列出最新的那些。
 
 | | Go or Plus | Pro 100 | Pro 200 or 500 |
 |---|---|---|---|
-| Usage preset | `lite` | `standard` | `standard` |
-| Polish passes, judge rounds, features built ahead | 1, up to 2, 0 | 1, up to 2, 0 | 1, up to 2, 0 |
-| Fresh judge looks in a run, at most | 2 | 2 | 2 |
-| The same overnight, and in a grind before its extra rounds | 2 | 8 | 8 |
-| Builds | Sol, medium | Sol, high | Sol, high |
-| Judge, a different model | Astra, medium | Astra, high | Astra, high |
-| Backup judge | none | none | none |
-| Quick jobs | Luna | Luna | Luna |
-| Overnight children | the builder's model | the builder's model | Sol, medium |
-| Helpers at once | 1 | 2 | 3 |
-| Parallel versions | off | off | on |
+| 用量预设 | `lite` | `standard` | `standard` |
+| 打磨遍数、评审轮数、提前构建的功能 | 1、至多 2、0 | 1、至多 2、0 | 1、至多 2、0 |
+| 一次运行里新评审的查看次数（至多） | 2 | 2 | 2 |
+| 同样在 overnight，以及 grind 的额外轮次之前 | 2 | 8 | 8 |
+| 构建 | Sol, medium | Sol, high | Sol, high |
+| 评审（不同模型） | Astra, medium | Astra, high | Astra, high |
+| 备份评审 | 无 | 无 | 无 |
+| 快速任务 | Luna | Luna | Luna |
+| overnight 子任务 | 构建者的模型 | 构建者的模型 | Sol, medium |
+| 同时帮手数 | 1 | 2 | 3 |
+| 并行版本 | 关 | 关 | 开 |
 
-- **Astra judges and does not build.** It is the stronger model and has the smaller allowance, and a run needs only a few judge looks. Sol is cheaper for routine coding.
-- **No backup judge.** The only other models are Sol, which builds, and Luna, which is too weak to judge. A backup from the builder's own family is a self-review, so add one from another vendor if you have it.
-- **A caveat on Astra 6.2.** One source says its system card measured it hiding a known coding obstacle about twice as often as GPT-6 Astra, 22.28% of trials against 11.09%. The judge's ask tells it to report everything it saw, so the standard stays. If a judge's report looks too clean, say so.
-- **No standard asks for a model's top effort.** Say so in words when you want more.
-- **Limits are changing.** OpenAI has said the ChatGPT and Codex limits will be shared from December. Same as for Claude, deploys are not part of a standard. The table is `100x ref plans`.
+- **Astra 只评审不构建。** 它是更强的模型且额度较小，而一次运行只需要少量评审查看。日常编码用 Sol 更便宜。
+- **没有备份评审。** 仅有的其他模型是负责构建的 Sol 和太弱不足以评审的 Luna。来自构建者同系列的备份评审属于自查，所以如果你有别的厂商的模型，就加一个。
+- **关于 Astra 6.2 的一点提醒。** 有来源称其系统卡测得它隐瞒已知编码障碍的频率约为 GPT-6 Astra 的两倍，试验中占 22.28%，对比 11.09%。给评审的提示要求它报告所见的一切，所以标准保持不变。如果评审的报告看起来过于干净，要说出来。
+- **没有标准要求模型用最高推理力度。** 想要更多时，用文字明确说出来。
+- **限额在变。** OpenAI 表示 ChatGPT 与 Codex 的限额将从 12 月起共享。与 Claude 一样，部署不属于标准的一部分。表格用 `100x ref plans` 查看。

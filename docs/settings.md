@@ -1,39 +1,39 @@
-# Settings
+# 设置
 
-Layers, keys and defaults. Back to the [README](../README.md).
+层级、键和默认值。回到 [README](../README.md)。
 
-## Settings
+## 设置
 
-Layers, lowest to highest: built-in defaults, `~/.100x/config.json`, `<project>/.100x/config.json`. Change them with `100x config set <path> <value> --global` or `--local`, or call `100x-setup` and answer one question. A model and its options are written together with `100x config role builder|review|fallback|quick|overnight --model <id> --option effort=max`, which also switches off option keys the new model does not take.
+层级从低到高依次为：内置默认值、`~/.100x/config.json`、`<project>/.100x/config.json`。用 `100x config set <path> <value> --global` 或 `--local` 修改，或调用 `100x-setup` 并回答一个问题。模型及其选项通过 `100x config role builder|review|fallback|quick|overnight --model <id> --option effort=max` 一并写入，同时会关闭新模型不接受的选项键。
 
-| Key | Default | Meaning |
+| 键 | 默认值 | 含义 |
 |---|---|---|
-| `review.enabled` | `true` | Run the second-model review. |
-| `review.provider`, `review.model` | none, none | Who reviews. 100x hardcodes no vendor. `100x-setup` proposes one from your app's own model list. Models change, so this is configuration and never hard-coded in a skill. |
-| `review.options` | none | Passed to the reviewer as given. Any keys the model accepts. |
-| `review.command` | none | The reviewer as a shell command, for any app with a command line. Global config only. Command templates for Claude Code, Cursor CLI, Codex, Gemini CLI and opencode are in [the judge commands page](judge-commands.md), which is not shipped with the plugin. On Cursor use the SDK line there instead of the Cursor CLI one. The Antigravity line is in [the agy page](judge-agy.md), also kept out of the skill. |
-| `review.fallbackModel`, `review.fallbackOptions` | none, none | Tried when the first reviewer cannot start, with its own options. |
-| `review.rounds` | `2` | How many judge rounds at most. With 1 or 2, each round looks at everything and a clean first round ends the review. With 3 or more the lens runs code, then UI and UX, and the last round is always the ship test. A clean round skips the rest of its lens. `100x finish` refuses while a planned round is missing, unless the clock has no room. |
-| `review.grind` | `false` | `true` plans one more ship test after the usual rounds for as long as no judge has said ready to ship with no blocker and no major finding. The `100x-grind` skill sets it for a project. It stops after three ship tests in a row that bring nothing better than the best so far, and at 15 rounds. `100x finish` refuses while another round is planned, unless the clock has no room. |
-| `review.timeoutMinutes` | `90` | How long the agent waits for the reviewer before it cancels it. With a clock running the wait is shorter when the deadline is near, and with under 15 minutes left there is no review. |
-| `builder.provider`, `builder.model`, `builder.options` | none | The model and effort you want this thread to run. 100x cannot switch the thread's model, so stage 0 only compares and says so in one line when they differ. |
-| `variants.parallel` | `false` | `true` lets `variants` run as parallel children. It does not touch the judge, which always runs. A local choice per project. |
-| `quick` | follow the thread | The model for `100x-mockup` and `100x-wrapup`. They run in the thread and only compare it with this model. |
-| `overnight` | follow the thread | Provider, model and options for the children of `100x-overnight` and of parallel variants. Empty means the child uses the thread's own model, except where `helper.only` is set, where the child is the locked selection. |
-| `core.enabled` | `true` | Stage 1. |
-| `polish.passes`, `polish.dudPasses` | `1`, `1` | Polish passes for a normal run, and for a run that still needs work after two pivots. |
-| `polish.judge` | `false` | `true` has another model judge every polish pass, and `100x finish` refuses a pass without its judge. The medium and full presets turn it on. |
-| `depth.predictedFollowups`, `depth.max` | `true`, `0` | Build the likely next asks, at most this many. At 0 they are listed and not built. |
-| `variants.count` | `1` | Default number of variants. |
-| `subagents.atOnce` | `1` | At most this many children at the same time, for a night, for parallel versions and for the routing runner. Set by the `max N subagents` phrase. Judges run one at a time, so this never blocks a judge, and the cap does not count judges or the thread itself. |
-| `helper.only` | none | Global config only. `"<model id> <parameter>=<value> ..."`, for example `claude-opus-5-5 reasoning_effort=max context=300k`. Locks every helper on this machine to that one selection: `100x helper run` refuses any other, and `review-call`, `review-run` and `night next` refuse a Cursor target that is not it. A project file cannot set it. |
-| `helper.ceiling` | none | Global config only. Holds `subagents.atOnce`, `night --parallel` and the routing runner at or under this number, whatever a project or a brief asks for. It is a limit on the number asked for, not a count of live sessions. |
-| `test.budget` | `after-polish` | Or `quick-only`, or `full`. |
-| `deploy.preview`, `deploy.prod` | `auto`, `on-say-so` | Previews follow the project's own setup. Production needs your word in the brief. |
-| `watchdog.mode`, `watchdog.intervalMinutes` | `schedule`, `20` | Or `off`. |
-| `morning.windowHours` | `18` | How far back the gallery looks. |
-| `budget.tokens` | none | A cap on the tokens the helpers of one run may use. `100x helper run` writes each helper's tokens to `.100x/helpers.jsonl`, `100x status` adds them up, and no helper starts once the total reaches the cap. |
-| `context.handoffAt` | none | An absolute token count, such as `300000`, for a context handoff. At a stage boundary the thread passes the number its app reports for its own context use to `100x handoff check <used>`; it never estimates. The app owns that reading: in most apps the thread sees none (see the context-use section of `skills/100x/references/apps.md`), so this setting cannot fire there; `context.handoffAfter` or `100x handoff request` are the triggers. Off by default. |
-| `context.handoffAfter` | none | A whole number of completed stage boundaries since the last handoff, counted from the `100x handoff check` rows after the last `done` or `resume`. Needs no app reading. A threshold does not fire while `100x clock` is running without a night parent (there would be nobody to open a fresh session); an owner request still does. Off by default. |
+| `review.enabled` | `true` | 运行第二模型评审。 |
+| `review.provider`, `review.model` | 无，无 | 由谁评审。100x 不硬编码任何厂商。`100x-setup` 会从你应用自身的模型列表中推荐一个。模型会变，所以这是配置项，绝不硬编码在技能里。 |
+| `review.options` | 无 | 原样传给评审者。可以是模型接受的任意键。 |
+| `review.command` | 无 | 评审者作为 shell 命令的写法，适用于任何带命令行的应用。仅限全局配置。Claude Code、Cursor CLI、Codex、Gemini CLI 和 opencode 的命令模板在[评审命令页面](judge-commands.md)中，该页面不随插件发布。在 Cursor 上使用该页面中的 SDK 命令行，而不是 Cursor CLI 那一行。Antigravity 的命令行在 [agy 页面](judge-agy.md)中，同样不放进技能内。 |
+| `review.fallbackModel`, `review.fallbackOptions` | 无，无 | 当第一个评审者无法启动时尝试使用，带自己的选项。 |
+| `review.rounds` | `2` | 评审轮数上限。为 1 或 2 时，每轮查看所有内容，且第一轮无问题就会结束评审。为 3 或以上时，审查视角先覆盖代码，再覆盖 UI 和 UX，最后一轮始终是发布测试。某一轮无问题会跳过该视角剩余的轮次。只要还有计划中的轮次未运行，`100x finish` 就会拒绝，除非时间已经不够。 |
+| `review.grind` | `false` | 为 `true` 时，只要还没有评审者表示已可发布且没有阻塞项和重大发现，就会在常规轮次之后继续规划一次发布测试。`100x-grind` 技能会为项目设置它。连续三次发布测试都没有带来比目前最好的结果更好的改动时停止，或在 15 轮时停止。只要还有计划中的轮次，`100x finish` 就会拒绝，除非时间已经不够。 |
+| `review.timeoutMinutes` | `90` | 智能体在取消评审者之前等待它多久。时钟运行时，临近截止时间等待会更短，剩余不足 15 分钟时不做评审。 |
+| `builder.provider`, `builder.model`, `builder.options` | 无 | 你希望当前线程运行的模型和推理强度。100x 不能切换线程的模型，所以阶段 0 只做对比，不一致时用一行说明。 |
+| `variants.parallel` | `false` | 为 `true` 时让 `variants` 作为并行子智能体运行。不影响评审者，评审始终运行。按项目本地选择。 |
+| `quick` | 跟随线程 | 用于 `100x-mockup` 和 `100x-wrapup` 的模型。它们在线程内运行，只把线程模型与此模型对比。 |
+| `overnight` | 跟随线程 | 用于 `100x-overnight` 的子智能体和并行变体的提供方、模型与选项。为空表示子智能体使用线程自身的模型，除非设置了 `helper.only`，此时子智能体使用锁定的选择。 |
+| `core.enabled` | `true` | 阶段 1。 |
+| `polish.passes`, `polish.dudPasses` | `1`, `1` | 普通运行的打磨遍数，以及经过两次转向后仍需工作的运行的打磨遍数。 |
+| `polish.judge` | `false` | 为 `true` 时由另一个模型评审每一遍打磨，没有评审者的打磨遍次会被 `100x finish` 拒绝。medium 和 full 预设会开启它。 |
+| `depth.predictedFollowups`, `depth.max` | `true`, `0` | 构建可能出现的下一步需求，最多构建这么多。为 0 时只列出而不构建。 |
+| `variants.count` | `1` | 变体的默认数量。 |
+| `subagents.atOnce` | `1` | 同时运行的子智能体数量上限，适用于夜晚运行、并行版本和路由运行器。由 `max N subagents` 短语设置。评审同一时间只运行一个，所以这不会阻塞评审，且该上限不计入评审者或线程本身。 |
+| `helper.only` | 无 | 仅限全局配置。`"<model id> <parameter>=<value> ..."`，例如 `claude-opus-5-5 reasoning_effort=max context=300k`。将本机每个帮手锁定在这一选择上：`100x helper run` 拒绝其他任何选择，`review-call`、`review-run` 和 `night next` 拒绝不是该选择的 Cursor 目标。项目文件不能设置它。 |
+| `helper.ceiling` | 无 | 仅限全局配置。无论项目或任务书要求多少，都把 `subagents.atOnce`、`night --parallel` 和路由运行器限制在该数值或以下。它限制的是请求的数量，而不是活跃会话的计数。 |
+| `test.budget` | `after-polish` | 也可为 `quick-only`，或 `full`。 |
+| `deploy.preview`, `deploy.prod` | `auto`, `on-say-so` | 预览版遵循项目自身的设置。生产环境需要你在任务书中明确说明。 |
+| `watchdog.mode`, `watchdog.intervalMinutes` | `schedule`, `20` | 也可为 `off`。 |
+| `morning.windowHours` | `18` | 画廊回溯多长时间。 |
+| `budget.tokens` | 无 | 一次运行中帮手可使用的 token 上限。`100x helper run` 会把每个帮手的 token 写入 `.100x/helpers.jsonl`，`100x status` 汇总它们，总数达到上限后不再启动任何帮手。 |
+| `context.handoffAt` | 无 | 上下文交接所用的绝对 token 数，例如 `300000`。在阶段边界，线程把应用报告的自身上下文用量传给 `100x handoff check <used>`；它从不估算。该读数由应用负责：在大多数应用中线程看不到它（见 `skills/100x/references/apps.md` 的上下文用量章节），所以此设置在那些应用中不会触发；触发条件是 `context.handoffAfter` 或 `100x handoff request`。默认关闭。 |
+| `context.handoffAfter` | 无 | 自上次交接以来已完成的阶段边界整数，从最后一次 `done` 或 `resume` 之后的 `100x handoff check` 行开始计算。不需要应用读数。当 `100x clock` 在运行且没有夜晚父任务时，阈值不会触发（因为没有人来开启新会话）；所有者的请求仍然会触发。默认关闭。 |
 
-`~/.100x/profile.md` holds how you work and what you reject. Stage 0 reads it on every run. Edit it freely. The installer never overwrites it.
+`~/.100x/profile.md` 记录你的工作方式和你不接受的内容。阶段 0 在每次运行时都会读取它。可自由编辑。安装程序从不覆盖它。

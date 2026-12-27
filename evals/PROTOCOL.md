@@ -1,95 +1,95 @@
-# Bake-off protocol
+# 比拼协议
 
-This file governs a run from its `init`, which writes the hash of this file into `bakeoff.json`, so a run folder shows which text it ran under. Between runs the text changes in ordinary commits, and `git log -- evals/PROTOCOL.md` shows each one. After the first arm of a run starts, a change is an amendment under the last heading, with its date and its reason, and the text above that heading does not change.
+本文件从一次运行的 `init` 起约束该运行；它会把本文件的哈希写入 `bakeoff.json`，因此运行文件夹能显示它是在哪份文本下运行的。两次运行之间，文本通过普通提交变更，`git log -- evals/PROTOCOL.md` 显示每一次变更。一次运行的第一个实验臂开始之后，任何变更都是最后一个标题下的修正案，附上日期和理由，而该标题之上的文本不再改变。
 
-## The question
+## 问题
 
-Does an agent that follows the 100x-mockup skill make web prototypes that a blind judge prefers, compared with the same agent making the same prototypes without it?
+与同一智能体不用该技能制作相同原型相比，遵循 100x-mockup 技能的智能体制作的网页原型，是否更受盲评审偏好？
 
-That is the whole question. It covers one fast mode of the skill on small web prototypes. It says nothing about a full 100x run with its judge rounds, about other models, or about any other kind of work.
+这就是全部问题。它只涵盖该技能在小型网页原型上的一个快速模式。它不涉及带评审轮次的完整 100x 运行，不涉及其他模型，也不涉及任何其他类型的工作。
 
-## Arms
+## 实验臂
 
-There are two arms, named `skill-off` and `skill-on`.
+有两个实验臂，名为 `skill-off` 和 `skill-on`。
 
-- `skill-off` gets the brief and the task text.
-- `skill-on` gets the same brief and the same task text, plus one method paragraph that tells it to follow the 100x-mockup skill from a pinned copy, with a clean home folder and the default profile.
+- `skill-off` 获得任务书和任务文本。
+- `skill-on` 获得相同的任务书和相同的任务文本，外加一段方法说明，告诉它从固定副本遵循 100x-mockup 技能，并使用干净的主文件夹和默认配置。
 
-Everything else is equal. The model is one slug for every arm and every judge, chosen before the first arm starts. The brief text, the folder rule (one folder, `index.html` as the entry file, no build step, no network) and the time limit are the same. The limit is 20 minutes by this machine's clock. Each arm works in a folder named `arm-1` or `arm-2`, so its path and its task do not say which arm it is.
+其余一切相同。模型对所有实验臂和所有评审都是同一个 slug，在第一个实验臂开始前选定。任务书文本、文件夹规则（一个文件夹，`index.html` 作为入口文件，无构建步骤，无网络）和时间限制都相同。时限按本机时钟为 20 分钟。每个实验臂在名为 `arm-1` 或 `arm-2` 的文件夹中工作，因此它的路径和任务不会说明它是哪个实验臂。
 
-An arm runs in a fresh helper that has seen nothing of the other arm, and only one helper runs at a time. Every helper, arm or judge, starts through the Cursor SDK with `100x helper run`, which prints the model the SDK reports it ran. The app's Task tool and the Cursor command line are not used, and `skills/100x/references/apps.md` says why.
+每个实验臂在一个全新的帮手中运行，该帮手没有见过另一个实验臂的任何内容，且同一时间只运行一个帮手。每个帮手，无论是实验臂还是评审，都通过 Cursor SDK 以 `100x helper run` 启动，该命令打印 SDK 报告它运行的模型。不使用应用的 Task 工具和 Cursor 命令行，原因见 `skills/100x/references/apps.md`。
 
-A run that ends with no `index.html` failed, and it stays in the count. `pairs --blank-missing` puts a blank page in its place in the judge folders and never in the arm's own folder, so a judge that can see ranks it last, and the report names the run. The controls are made from a page that exists.
+一次运行若结束时没有 `index.html`，即为失败，并且仍计入计数。`pairs --blank-missing` 会在评审文件夹中用一个空白页替换它，而绝不会改动实验臂自己的文件夹，因此能看见的评审会把它排在最后，报告也会点出该运行。对照组由实际存在的页面生成。
 
-## Briefs
+## 任务书
 
-`evals/briefs.json` holds twenty briefs. The first three are the pilot: an idle game about a lighthouse, a dashboard for a coffee shop, a landing page for a dog walking service in Lisbon. A run that can say "ahead" uses all twenty, because the word needs at least 6 decisive pairs and a judge that flips with the order makes fewer of the pairs decisive. `init` prints the cost and the odds before anything starts. There is one trial for each brief and arm.
+`evals/briefs.json` 包含二十份任务书。前三份是试点：一个关于灯塔的放置游戏、一个咖啡店仪表盘、一个里斯本遛狗服务的落地页。一次能够给出 "ahead" 的运行会使用全部二十份，因为该词需要至少 6 对决定性结果，而一个会随顺序翻转的评审会让更少的对成为决定性对。`init` 在任何东西开始前打印成本与概率。每份任务书与每个实验臂各一次试验。
 
-## Blinding
+## 盲化
 
-- A seed fixes which arm sits first in each pair. It is written in `bakeoff.json`, so anyone can redraw the key.
-- Every pair is judged twice, once with each arm in the A place. A pair counts for an arm only when both orders pick that arm. Anything else is a tie, and a pick that follows the place and not the page is counted as a flip and shown.
-- The key (`key.json`) sits next to the judge folders, not in them, and its sha256 is written to `key.sha256` before any judge has a folder to open, with a signature of that hash made with this machine's 100x key (`~/.100x/audit.key`, the key `lib/seal.mjs` signs everything else with). The hash is also logged. `score` refuses a key whose hash changed, withholds the verdict when the signature is missing or wrong, which is what a key remade by hand looks like, and withholds it when a verdict is placed before the seal. A verdict is placed by the hash it quotes: each `ask.md` asks the judge to copy the first 16 characters of the key's hash into `verdict.json` as `sealed`, and a verdict that does that was written after the key was sealed, wherever the folder has been copied since. A verdict that does not quote it is placed by its file's time, which a copy or a clone loses, and `score` says that in its reason. The signature stops anyone who does not read that key file. It does not stop one who does, and it is this machine's, so the word is printed only where the pairs were built. Anywhere else `score` prints the same counts as a recount and withholds the word. The signature does not travel, and that is the limit of this check.
-- `pairs` scans every judge folder for `100x`, `SKILL.md`, `STATE.md`, `bakeoff`, the two arm names and `arm-1` or `arm-2`, the folder each arm is told it works in and so the one name every arm is certain to know about itself. It reads each file's content whatever its name ends in, so a file with no extension is read. A file with a zero byte in its first 8 KB is searched byte by byte for the names of 6 or more characters. A symbolic link or a file over 25 MB cannot be checked, so `pairs` refuses it. It refuses and names the file and line when it finds a name. A word that is only plain English can be let through with `--allow`, and the scan records what was allowed. `RUN.md`, `STATE.md`, `TASK.md`, `.log` files and the `.git`, `.100x` and `node_modules` folders are not copied to a judge.
-- The judge is told nothing about arms or skills. It is pointed at one `judge/pair-NN-oK` folder at a time, in a fresh helper each time, and writes `verdict.json` there.
-- Two controls ride along as ordinary pairs, each judged in both orders. The planted control is a page beside a blurred copy of itself, and the intact page must win in both orders. The identical control is one page twice, and no winner is the right answer. A judge that fails either is not trusted.
+- 一个种子固定每个对中哪个实验臂排在前面。它写在 `bakeoff.json` 中，因此任何人都能重新生成密钥。
+- 每个对评审两次，每个实验臂各坐一次 A 位。一个对只当两种顺序都选中同一个实验臂时才计入该实验臂。其他情况都是平局，而跟随位置而非页面做出的选择会被记为一次翻转并显示出来。
+- 密钥（`key.json`）放在评审文件夹旁边，而不是里面；在任何评审有文件夹可打开之前，它的 sha256 会写入 `key.sha256`，并附上用本机的 100x 密钥（`~/.100x/audit.key`，`lib/seal.mjs` 用它签署其他所有内容）对该哈希生成的签名。该哈希也会记入日志。`score` 会拒绝哈希已变的密钥；当签名缺失或错误时（手工重制的密钥就是这种样子）不给出结论；当结论在封存之前产生时也不给出结论。结论按它引用的哈希来确定时间位置：每份 `ask.md` 要求评审把密钥哈希的前 16 个字符作为 `sealed` 复制进 `verdict.json`，这样做的结论便是在密钥封存之后写下的，无论此后文件夹被复制到哪里。不引用该哈希的结论则按其文件时间确定位置，而复制或克隆会丢失这个时间，`score` 会在理由中说明。签名阻止任何没有读取该密钥文件的人。它阻止不了读过的人，而且签名属于本机，所以该词只在构建这些对的地方打印。在其他任何地方，`score` 打印相同的计数作为重新统计，并不给出该词。签名不随文件传播，这正是此项检查的局限。
+- 评审不会被告知任何关于实验臂或技能的信息。它每次只被指向一个 `judge/pair-NN-oK` 文件夹，每次都在全新的帮手中，并在那里写入 `verdict.json`。
+- `pairs` 会扫描每个评审文件夹，查找 `100x`、`SKILL.md`、`STATE.md`、`bakeoff`、两个实验臂名称以及 `arm-1` 或 `arm-2`、每个实验臂被告知的工作文件夹，也就是每个实验臂对自身必定知晓的那个名称。它读取每个文件的内容，无论文件名以什么结尾，所以没有扩展名的文件也会被读取。前 8 KB 中含有零字节的文件会逐字节搜索长度不少于 6 个字符的名称。符号链接或超过 25 MB 的文件无法检查，因此 `pairs` 会拒绝它。发现名称时，它会拒绝并指出文件和行号。仅为普通英文单词的内容可以用 `--allow` 放行，扫描会记录被放行的内容。`RUN.md`、`STATE.md`、`TASK.md`、`.log` 文件以及 `.git`、`.100x` 和 `node_modules` 文件夹不会被复制给评审。
+- 两个对照组作为普通对一同存在，每个都在两种顺序下评审。植入对照是一页与它的模糊副本并排，清晰页面必须在两种顺序下都获胜。相同对照是同一页出现两次，没有获胜者才是正确答案。两项中任何一项失败的评审不会被信任。
 
-## The rule that decides the word
+## 决定该词的规则
 
-The report says "ahead" only when all of these hold. It says "not shown" otherwise, with the reason.
+只有当以下全部成立时，报告才说 "ahead"。否则它说 "not shown"，并附上理由。
 
-1. At least 6 decisive pairs. A decisive pair is one where both orders pick the same arm. With 5 decisive pairs even a clean sweep gives p = 0.0625, so 5 can never be enough.
-2. An exact two-sided sign test over the decisive pairs gives p below 0.05, with the leading arm winning more of them.
-3. The judge passed both controls.
-4. The key was sealed before the first verdict, the leak scan passed, every verdict is in, no verdict's reason names an arm, the key, a task or an arm folder, the arm runs all used one model at one setting, the model that ran is on record for every arm run and every judge folder and a signed receipt backs each record, the judges all used one model at one setting, and the sealed key carries a valid signature.
+1. 至少 6 对决定性结果。决定性对是两种顺序都选中同一个实验臂的对。只有 5 对时，即使全部一边倒，p = 0.0625，所以 5 对永远不够。
+2. 对决定性对做精确双侧符号检验，得到 p 低于 0.05，且领先的实验臂赢得更多对。
+3. 评审通过了两项对照。
+4. 密钥在第一个结论之前已封存，泄漏扫描通过，所有结论都已到位，没有任何结论的理由提及实验臂、密钥、任务或实验臂文件夹，各实验臂运行都使用同一个模型、同一项设置，每次实验臂运行和每个评审文件夹所运行的模型都有记录，且每份记录都有已签名回执支撑，所有评审都使用同一个模型、同一项设置，并且已封存的密钥带有有效签名。
 
-A pair whose page carries a label, `unreviewed` or `mockup`, tells the judge which arm made it. Those pairs are set aside from the count the word is worked from, so rules 1 and 2 hold over the pairs left. The report prints the count of every pair too, and says the word is not worked from it.
+页面上带有 `unreviewed` 或 `mockup` 标签的对会告诉评审它是哪个实验臂制作的。这些对会从计算该词所用的计数中剔除，因此规则 1 和规则 2 在剩余对上成立。报告也会打印全部对的计数，并说明该词不是从该计数得出的。
 
-The counts, the p value and the Wilson 95% interval always print, so a small result is never hidden behind the word. A pilot of 3 pairs cannot reach "ahead", and the report says so.
+计数、p 值和 Wilson 95% 区间总会打印，因此小的结果绝不会被该词掩盖。3 对的试点达不到 "ahead"，报告会说明这一点。
 
-## What is recorded
+## 记录的内容
 
-- Minutes for each run, from this machine's clock at `mark start` and `mark stop`. An arm's own account of how long it took is never used.
-- The model asked for, the model that ran and its settings, for every arm run, and for every judge folder as `judge/<folder>` (or once as `judge` for all of them). The record comes from a receipt: `100x helper run --receipt <file>` saves what the SDK reported and signs it with this machine's 100x key, and `mark <key> stop --receipt <file>` takes the model, the reasoning effort, the context window and the tokens from it, keeps a copy under `receipts/`, and refuses one that was not signed here or that already backs another run. A name typed with `--ran` is recorded too, as the helper's word. `score` withholds the word when a record is missing or the runs did not all use one model at one setting, and it says "ahead" only when a receipt backs every record. The signature stops a receipt made by hand or edited since. It does not stop one who reads the code and signs a file on purpose.
-- Edits made to an arm folder after the leak scan refused it are in the project log and in the reply, and each one goes to `pairs --edit "<what>"`, which keeps it in the scan record under `leakscan.json` so that `score` cautions that a person edited the pages. A run built before `--edit` existed has no such record.
-- Tokens, when the app gives them. Otherwise "not recorded".
-- Every verdict file as the judge wrote it, with its `why`.
+- 每次运行的分钟数，来自本机时钟在 `mark start` 和 `mark stop` 的记录。实验臂自己关于耗时的说法从不使用。
+- 请求的模型、实际运行的模型及其设置，对每次实验臂运行都记录，对每个评审文件夹按 `judge/<folder>` 记录（或对全部评审合并记为一次 `judge`）。记录来自回执：`100x helper run --receipt <file>` 保存 SDK 报告的内容，并用本机的 100x 密钥签名，`mark <key> stop --receipt <file>` 从中取模型、推理强度、上下文窗口和 token，在 `receipts/` 下保留一份副本，并拒绝不是在本机签名的回执，或已经支撑另一次运行的回执。用 `--ran` 输入的名称也会记录为帮手的一面之词。当记录缺失或各次运行没有都使用同一个模型、同一项设置时，`score` 不给出该词；只有当每份记录都有回执支撑时，它才说 "ahead"。签名阻止手工制作或事后编辑的回执。它阻止不了阅读代码并故意签署文件的人。
+- 泄漏扫描拒绝某个实验臂文件夹之后对它所做的编辑，会出现在项目日志和回复中，每次编辑都通过 `pairs --edit "<what>"` 记录；后者把它保存在 `leakscan.json` 下的扫描记录中，以便 `score` 提醒有人编辑过页面。在 `--edit` 出现之前构建的运行没有这类记录。
+- token 用量，在应用给出时记录。否则为 "not recorded"。
+- 评审写下的每个结论文件，包含它的 `why`。
 
-## Threats, named before the first result
+## 在第一个结果之前点名的威胁
 
-- The arms and the judge are one model family when the owner's rule allows only one. A judge can share its taste with an arm. The controls show that it can see and that it does not invent a winner, and they show nothing more.
-- The pairs are few. Six decisive pairs is the least the test can use, and one trial per brief and arm means a second run could land on the other side.
-- The briefs were written by the people who wrote the skill, and may suit it.
-- `skill-on` runs the fast mode only. The judge rounds, polish passes and fill rounds of a full run are not measured.
-- The `skill-off` arm could see installed skills if its app listed them. A helper started with `100x helper run` is given none: on 2026-11-20 a Muse helper in an empty folder was asked to list every skill, rule and subagent type in its context, and it listed no skill, no rule and eight built-in subagent types, with neither `100x` nor `mockup` anywhere in it. The instruction in the task not to use a skill is the second control. That probe was one helper on one day, and a later SDK version could load more.
-- Time and effort are equal by the clock, and the first minutes of `skill-on` go to reading the skill. That cost is counted and not removed. A helper that is told 20 minutes and stops after one is not stopped, as the one pilot showed (26 seconds). The report prints the median time for each arm and says when they are more than twice apart.
-- The judge reads pages and screenshots. It is not a user, and nobody pays for or returns to these prototypes.
-- The key is on the same machine as the judge. A judge that goes looking for it can find it.
-- The leak scan reads what files hold and what they are called, and refuses the arm names, the skill's name, and the two words the mockup skill tells a run to call itself, `unreviewed` and `mockup`. When `pairs` photographs the pages it also scans the text each page showed once it ran, and the key records that it did. The page title and an attribute are not in that text, so a name a script puts there passes, and so does a picture that shows an arm name. Pairs built with `--no-capture`, and the pilot's, were not run, so a name a script builds in the browser passes them.
-- An arm can give itself away by what it writes on its page and not by a name. In the run of 2026-11-21 five of the twenty `skill-on` pages said "UNREVIEWED mockup" on the page, and in four of those five pairs the judge's reasons name it (7 of the 10 verdicts). That run's scan looked for names only, so it did not refuse them. Since then the task tells both arms to leave the words off the page, and `score` sets aside the pairs whose page carries them and prints the count of every pair beside the count it uses.
-- An app can run another model than the one asked for. On 2026-11-20, in Cursor 3.31.11, the app's own hooks log listed 16 helpers for the two days before and every one ran `composer-2.5-fast`, including the ones started with a Muse slug. That was the log on that day. `100x review-verify --list --hours 48` shows what it lists now. The report lists the model that ran, and a run whose helpers ran another model is not a run of the model that was chosen.
-- The path to the judge folders can hold words like `100x`. The build and the report both say when it does.
+- 当所有者的规则只允许一个模型时，各实验臂和评审属于同一模型家族。评审可能与某个实验臂有相同的品味。对照只表明它能看见，并且不会凭空造出获胜者，仅此而已。
+- 对的数量很少。6 对决定性结果是该检验能使用的最少数量，而每份任务书与每个实验臂只有一次试验，意味着第二次运行可能落到另一边。
+- 任务书由编写该技能的人所写，可能对它有利。
+- `skill-on` 只运行快速模式。完整运行中的评审轮次、打磨轮次和填充轮次没有被测量。
+- 如果 `skill-off` 实验臂的应用列出已安装的技能，它就能看到它们。用 `100x helper run` 启动的帮手不会获得任何技能：在 2026-11-20，一个空文件夹中的 Muse 帮手被要求列出其上下文中的每个技能、规则和子智能体类型，它没有列出任何技能、任何规则，并列出了八个内置子智能体类型，其中任何地方都没有 `100x` 或 `mockup`。任务中不要求使用技能的指示是第二道对照。该探测只是某一天的一个帮手，后续 SDK 版本可能加载更多内容。
+- 时间与精力按时钟计是相等的，`skill-on` 的前几分钟花在阅读技能上。这项成本被计入而不扣除。被告知 20 分钟的帮手在一分钟后停下时，不会被干预，正如那次试点所示（26 秒）。报告打印每个实验臂的中位时间，并在二者相差超过两倍时说明。
+- 评审阅读页面和截图。它不是用户，也没有人为这些原型付费或回访。
+- 密钥与评审在同一台机器上。去寻找它的评审可以找到它。
+- 泄漏扫描读取文件的内容和文件名，并拒绝实验臂名称、技能名称，以及 mockup 技能要求运行用来称呼自己的两个词 `unreviewed` 和 `mockup`。当 `pairs` 对页面拍照时，它还会扫描每个页面运行后显示过的文本，密钥会记录它做过这件事。页面标题和某个属性不在该文本中，所以脚本放进那里的名称能通过，显示实验臂名称的图片也能通过。用 `--no-capture` 构建的对以及试点中的对没有执行这一步，所以脚本在浏览器中构建出的名称能通过它们。
+- 实验臂可能通过它在页面上写的内容而不是名称暴露自己。在 2026-11-21 的运行中，二十个 `skill-on` 页面中有五个在页面上写着 "UNREVIEWED mockup"，在这五对中有四对，评审的理由点名了它（10 个结论中的 7 个）。那次运行的扫描只查找名称，所以没有拒绝它们。自那以后，任务要求两个实验臂都不要把这些词留在页面上，`score` 会剔除页面带有这些词的对，并在它使用的计数旁打印全部对的计数。
+- 应用可能运行与所请求不同的模型。在 2026-11-20，Cursor 3.31.11 中，应用自己的 hooks 日志列出了此前两天的 16 个帮手，每一个都运行了 `composer-2.5-fast`，包括用 Muse slug 启动的那些。那是当天的日志。`100x review-verify --list --hours 48` 显示它当前列出的内容。报告列出实际运行的模型，而帮手运行了另一个模型的运行不属于所选模型的运行。
+- 通往评审文件夹的路径可能包含像 `100x` 这样的词。构建和报告在出现这种情况时都会说明。
 
-## A run is void when
+## 运行无效的情形
 
-- A helper ran another model than the one chosen and the report does not say so.
-- The arm runs did not all use one model. `score` withholds the word.
-- The leak scan fails after any judge has started. The key stays as it is, because a second draw is a different experiment, and the report says the first draw was void.
-- A judge's `why` names an arm, mentions a key or a skill, or says it looked outside its folder. That verdict is deleted, written down in the log, and judged again by a fresh helper. Both are kept.
-- An arm touched the other arm's folder, or a folder after its minutes were up.
+- 帮手运行了与所选不同的模型，而报告没有说明。
+- 各实验臂运行没有全部使用同一个模型。`score` 不给出该词。
+- 在任何评审开始之后泄漏扫描失败。密钥保持原样，因为第二次抽取是另一个实验，报告会说明第一次抽取无效。
+- 评审的 `why` 点名了某个实验臂、提到密钥或技能，或说它查看了自己的文件夹之外。该结论被删除、写入日志，并由一个新的帮手重新评审。两者都保留。
+- 某个实验臂碰了另一个实验臂的文件夹，或在它的分钟数用尽之后碰了文件夹。
 
-## Reporting
+## 报告
 
-The report is the file `report.md` that `100x eval bakeoff score` writes. It goes into `docs/evals/` unedited, with a picture of each pair, the minutes for each arm and the limits above. The README quotes the tool's headline sentence (the `headline` field of `score --json`, which the report spells out as the counts, a verdict line and a bullet for each caution) and no other claim about the result. A number that is not in a file under `docs/evals/` is not in the README.
+报告是 `100x eval bakeoff score` 写出的文件 `report.md`。它未经编辑放入 `docs/evals/`，包含每一对的图片、每个实验臂的分钟数以及上述限制。README 只引用该工具的标题句（`score --json` 的 `headline` 字段，报告把它展开为计数、一行结论和每条警示的一个条目），不引用关于结果的其他任何说法。不在 `docs/evals/` 下某个文件中的数字不会出现在 README 中。
 
-## Amendments
+## 修正案
 
-**Run of 2026-11-21, 20 briefs.** It began at 05:30 UTC under the text at commit `92d0b3e`, and `bakeoff.json` holds the hash of it, `421b5d2cfee47320`. At 06:39 UTC, with its arms still running, commit `ba963d0` reworded the leak-scan limit, which was a change to the text above this heading after the first arm started. The line was restored then and the change was recorded here. Round 6 of the review had found that `pairs` printed "found no arm name" for a scan that never ran a page. Since `ba963d0`, when `pairs` photographs the pages it also scans the text each page showed once it ran, refuses a name found there, and writes `rendered: true` into the key. The change makes the gate stricter, and it was in the code before that run's pairs were built, so its key records `rendered: true`. After the run, the limit above was reworded to say what the scan does now, and the scan gained the words `unreviewed` and `mockup` after the run showed five arms giving themselves away with them. That run's scan did not have those two words. Nothing else in the text changed after the first arm of that run.
+**2026-11-21 的运行，20 份任务书。** 它于 05:30 UTC 在提交 `92d0b3e` 的文本下开始，`bakeoff.json` 保存着该文本的哈希 `421b5d2cfee47320`。在 06:39 UTC，各实验臂仍在运行时，提交 `ba963d0` 改写了泄漏扫描限制，这是在第一个实验臂开始后对本标题之上的文本所做的改动。该行随后被恢复，改动在此记录。评审第 6 轮发现，`pairs` 对一个从未实际运行页面的扫描打印了 "found no arm name"。自从 `ba963d0` 起，`pairs` 在对页面拍照时也会扫描每个页面运行后显示过的文本，拒绝在那里发现的名称，并向密钥写入 `rendered: true`。该改动让关卡更严格，而且它在那次运行的对被构建之前就已存在于代码中，所以它的密钥记录 `rendered: true`。运行结束后，上面的限制被改写以说明扫描现在做什么；并且在运行显示出五个实验臂用这些词暴露自己之后，扫描新增了 `unreviewed` 和 `mockup` 这两个词。那次运行的扫描没有这两个词。该次运行第一个实验臂之后，文本中没有其他任何改动。
 
-**Earlier, the pilot of 2026-11-20.** It ran under the text at commit `3787c83`. Since then this file gained signed receipts for the model of every run, verdicts that quote the key's hash, a leak scan that reads what a file holds, the 20 briefs and the plan `init` prints, all on 2026-11-21. The pilot's records are typed, and its headline says so.
+**更早，2026-11-20 的试点。** 它在提交 `3787c83` 的文本下运行。自那以后，本文件增加了针对每次运行模型的已签名回执、引用密钥哈希的结论、读取文件内容的泄漏扫描、20 份任务书以及 `init` 打印的计划，这些都在 2026-11-21。试点的记录是手工输入的，其标题句会说明这一点。
 
-**After the run of 2026-11-21 (round 7 of the review).** Four changes to the text above this heading, none in force for a run that has already started. The shared task now tells both arms to leave `unreviewed` and `mockup` off the page. `pairs --edit` records hand edits. `score` sets aside the pairs whose page carries a label and works the word from the rest, so the run of 2026-11-21 now reads "not shown" (7 to 2 of 9 decisive pairs, p = 0.18), where it had read "ahead" from all 14 decisive pairs (12 to 2, p = 0.013). The pages and the README that had said "ahead" were respun with this change. And `score` says a receipt or a seal came from another machine when it did, instead of calling it typed.
+**2026-11-21 的运行之后（评审第 7 轮）。** 对本标题之上文本的四项改动，对已经开始的运行均不生效。共享任务现在要求两个实验臂都不要把 `unreviewed` 和 `mockup` 留在页面上。`pairs --edit` 记录手工编辑。`score` 剔除页面带有标签的对，并从其余对计算该词，因此 2026-11-21 的运行现在读作 "not shown"（9 对决定性结果中 7 比 2，p = 0.18），而它此前从全部 14 对决定性结果读作 "ahead"（12 比 2，p = 0.013）。那些曾写 "ahead" 的页面和 README 已随此改动重新生成。并且，当回执或印章来自另一台机器时，`score` 会说明它来自另一台机器，而不是称其为手工输入。
 
-**Reading the run of 2026-11-21.** Because the text above changed while that run was going and the set-aside rule came after its labelled results were seen, the run is exploratory. A run counts as confirmatory only when the protocol, the label rule included, is frozen before `init` and its hash in `bakeoff.json` matches the file at the end.
+**解读 2026-11-21 的运行。** 由于上面的文本在那次运行进行期间发生了变化，且剔除规则是在其带标签的结果被看到之后才出现的，这次运行属于探索性运行。只有当协议（包括标签规则）在 `init` 之前冻结，且 `bakeoff.json` 中的哈希在结束时与文件匹配时，一次运行才算是验证性运行。
 
-None for a run that has not started.
+对于尚未开始的运行，无修正案。

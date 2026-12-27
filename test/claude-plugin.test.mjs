@@ -106,7 +106,7 @@ test('the README names every way the skills leave the machine or change a permis
     [/@cursor\/sdk/, '@cursor/sdk'],
     [/100x browsers/, '100x browsers'],
     [/deploy\.preview|preview URL/, 'preview'],
-    [/Never push to a remote/, 'never pushes to a remote'],
+    [/Never push to a remote/, '从不推送到远端'],
   ];
   for (const [inSkills, inReadme] of mustSay) if (inSkills.test(skills)) assert.ok(readme.includes(inReadme), `the skills say ${inSkills}, so the README must say "${inReadme}"`);
   // A shipped script that opens a connection is named in the README: the portal pairs a script that can send data off the machine with anything that reads a key.
@@ -167,6 +167,7 @@ test('a rebuild repairs a plugin folder that holds a stale file, a deleted skill
     put('skills/kept/SKILL.md');
     const at = (rel) => path.join(root, PLUGIN_DIR, rel);
     put(`${PLUGIN_DIR}/README.md`, 'mine\n');
+    put(`${PLUGIN_DIR}/README.en.md`, 'mine en\n');
     put(`${PLUGIN_DIR}/${ICON}`, 'icon');
     put(`${PLUGIN_DIR}/skills/deleted/SKILL.md`);
     put(`${PLUGIN_DIR}/bin/tool`);
@@ -177,6 +178,7 @@ test('a rebuild repairs a plugin folder that holds a stale file, a deleted skill
     assert.ok(!fs.existsSync(at('bin')), 'the folder the stale file sat in is gone too');
     assert.ok(!fs.existsSync(at('skills/deleted')));
     assert.equal(fs.readFileSync(at('README.md'), 'utf8'), 'mine\n');
+    assert.equal(fs.readFileSync(at('README.en.md'), 'utf8'), 'mine en\n');
     assert.equal(fs.readFileSync(at(ICON), 'utf8'), 'icon');
     assert.equal(JSON.parse(fs.readFileSync(at('.claude-plugin/plugin.json'), 'utf8')).version, '1.2.3');
     assert.deepEqual(buildPlugin(root), { written: 0, removed: 0 }, 'a second build changes nothing');

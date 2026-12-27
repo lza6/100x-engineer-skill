@@ -1,21 +1,21 @@
-# A real review: this README
+# 一次真实的评审：这份 README
 
-This README went through a 100x run before it was published. Below is what the second model found in its first review round, and what happened to each finding. Nothing here is illustrated. Back to the [README](../../README.md).
+这份 README 在发布前经历了一次 100x 运行。下面是第二个模型在第一轮评审里发现的问题，以及每条发现的处理结果。这里没有任何内容是虚构的。返回 [README](../../README.md)。
 
-The run used Claude Opus 5.5 as the builder and a fresh Claude Opus 5.5 session as the reviewer. The reviewer only saw the brief, the files and the screenshots. It ran the tests, rendered the page at phone and desktop sizes, and planted broken links to check the link test.
+这次运行用 Claude Opus 5.5 做构建者，用一个全新的 Claude Opus 5.5 会话做评审。评审只看到任务书、文件和截图。它运行了测试，在手机和桌面尺寸下渲染页面，并埋下失效链接来检查链接测试。
 
-## Round 1: the code and how it behaves
+## 第一轮：代码及其行为
 
-| # | Severity | What the reviewer found | What happened |
+| # | 严重程度 | 评审发现了什么 | 处理结果 |
 |---|---|---|---|
-| F1 | major | The 20 language links at the top lead to translations that do not exist yet, and the link test let them through. | Waited for the launch. The translations are written before the repo goes public, and the test now fails as soon as a `docs/i18n/` folder exists with any file missing. |
-| F2 | minor | Two badges show red errors. | Waited for the launch. They cannot load while the repo is private. |
-| F3 | minor | On a phone, labels in the pictures fall under 10 px. | Fixed. Labels grew from 15 to 17 px to 20 to 22 px, and the final message picture is narrower so its text stays large. |
-| F4 | minor | Two proof screenshots were older than the commit they claimed to show. | Fixed. Taken again from the latest commit. |
-| F5 | minor | The link test missed wrong letter case, reference links, single quotes and anchors in other files. | Fixed. The test now plants each of those and catches them. |
-| F6 | minor | Nothing kept the worked prompt examples passing the prompt check they quote. | Fixed. A test runs the check on both examples. |
-| F7 | nit | Only one picture was tested against the script that draws it. | Fixed. CI redraws every diagram and fails on any difference. |
-| F8 | nit | One picture worded the example request differently. | Fixed. |
-| F9 | nit | The Docs table had an empty header row. | Fixed. |
+| F1 | major | 顶部的 20 个语言链接指向尚不存在的翻译，而链接测试放过了它们。 | 等发布。翻译会在仓库公开之前写好，现在只要 `docs/i18n/` 文件夹存在且缺少任何文件，测试就会失败。 |
+| F2 | minor | 两个徽章显示红色错误。 | 等发布。仓库私有期间它们加载不了。 |
+| F3 | minor | 在手机上，图片里的标签小于 10 px。 | 已修复。标签从 15 到 17 px 增大到 20 到 22 px，且最终消息配图更窄，让文字保持较大。 |
+| F4 | minor | 两张证明截图比它们声称展示的提交更旧。 | 已修复。从最新提交重新截取。 |
+| F5 | minor | 链接测试漏掉了大小写错误、引用式链接、单引号以及其他文件里的锚点。 | 已修复。测试现在会埋入每一种情况并全部抓住。 |
+| F6 | minor | 没有任何东西保证示例提示词能通过它们所引用的提示词检查。 | 已修复。一个测试对两个示例都运行检查。 |
+| F7 | nit | 只有一张图片针对绘制它的脚本做了测试。 | 已修复。CI 会重画每张图，有任何差异就失败。 |
+| F8 | nit | 一张图对示例请求的措辞不同。 | 已修复。 |
+| F9 | nit | Docs 表格有一行空表头。 | 已修复。 |
 
-Its verdict after round 1: not ready to ship, "what is left is small and mechanical". A second round then judged the whole page as a reader would, and its findings were answered the same way.
+第一轮之后的结论：尚不能发布，"what is left is small and mechanical"。随后第二轮像读者那样评审了整个页面，其发现也以同样方式得到回应。
