@@ -1,0 +1,54 @@
+{
+  "task_id": "V18-harvest",
+  "status": "passed",
+  "timestamp": "2026-12-28T18:25:00+08:00",
+  "reason": "orchestrator harvest round (stages 6-7): .agent rules/skills/memory, HTML change report with quiz, explorer research backlog, axe best-practice adoption",
+  "commit": "4bbc8e5",
+  "commands_executed": [
+    { "cmd": "cd site && npm run build", "exit_code": 0, "raw_output_tail": "43 page(s) built" },
+    { "cmd": "cd site && node scripts/verify-static.mjs", "exit_code": 0, "raw_output_tail": "{routes:42, htmlFiles:43, internalLinks:1970, anchorMissCount:0, failures:[], ok:true}" },
+    { "cmd": "cd site && node scripts/verify-e2e.mjs", "exit_code": 0, "raw_output_tail": "{total:40, passed:40, failed:[]} (axe tags now wcag + best-practice)" },
+    { "cmd": "cd site && node scripts/verify-online.mjs", "exit_code": 0, "raw_output_tail": "{total:59, passed:59, failed:[]} after pages success on 4bbc8e5" },
+    { "cmd": "node bin/100x.mjs validate --prose", "exit_code": 0, "raw_output_tail": "validate ok. prose lint ok" },
+    { "cmd": "npx eslint .", "exit_code": 0, "raw_output_tail": "0 problems (after peer session committed verify-ui-deep.mjs)" },
+    { "cmd": "playwright screenshot file:// reports/change-report-2026-12-28.html", "exit_code": 0, "raw_output_tail": "height 5381; evidence/screenshots/change-report.png" },
+    { "cmd": "one-off axe best-practice scan (node, temporary script, deleted after)", "exit_code": 0, "raw_output_tail": "42 routes, 2 routes with violations: empty-table-header minor x6 (plans-and-setup zh/en); after sr-only fix: 0 via verify-e2e" }
+  ],
+  "files_changed": [
+    ".agent/rules.md, .agent/skills/*.md x8 (add-new-api, add-new-feature, release-checklist, incident-rollback, verification-matrix, code-review-checklist, project-audit-sop, high-concurrency-checklist)",
+    ".agent/memory/*.md x7 (audit-history, verified-scope, known-issues, optimization-log, change-index, decisions, tested-scope)",
+    "reports/change-report-2026-12-28.html (+ evidence/screenshots/change-report.png)",
+    "site/scripts/sync-content.mjs (labelEmptyTableHeaders -> <span class=\"sr-only\">项目/Item</span>)",
+    "site/scripts/verify-e2e.mjs (axe runOnly tags += best-practice, both loops)",
+    "site/src/styles/global.css (.sr-only)",
+    "project_specs.md (VIBE docs-site batch table), workflow_status.md (harvest section)",
+    "evidence/V7-verify-e2e.json, evidence/verify-e2e.txt"
+  ],
+  "tests": [
+    { "name": "verify-static", "type": "integration", "status": "passed", "evidence": "evidence/verify-static.txt" },
+    { "name": "verify-e2e (wcag+best-practice axe)", "type": "e2e", "status": "passed", "evidence": "evidence/verify-e2e.txt" },
+    { "name": "verify-online", "type": "e2e-online", "status": "passed", "evidence": "evidence/verify-online.txt" },
+    { "name": "validate --prose + eslint", "type": "static", "status": "passed", "evidence": "command output" }
+  ],
+  "quiz": { "file": "reports/change-report-2026-12-28.html", "questions": 10, "pass_line": 8, "self_score": 10, "passed": true },
+  "research": {
+    "agent": "explorer (general-purpose, read-only web research, 1 round)",
+    "note": "WebSearch returned no results in this environment; findings come from WebFetch of official docs (Astro, axe-core, Lighthouse CI, MDN, Google Search Central, lychee, release-please)",
+    "findings": 8,
+    "adopted": ["axe best-practice tag + empty-table-header fix (sr-only span)"],
+    "recorded": ["CSP meta frame-ancestors unsupported (known-issues)"],
+    "skipped": ["SRI (same-origin; ES modules lack integrity)", "i18n/sitemap hreflang already satisfied"],
+    "backlog": [
+      "Lighthouse LCP<=2500/CLS<=0.1/TBT<=200 gates (loaded-machine variance makes hard gate flaky locally)",
+      "lychee scheduled external link check (needs new workflow + test/workflows.test.mjs update)",
+      "ClientRouter client-side navigation regression E2E",
+      "release-please version automation"
+    ]
+  },
+  "coverage_summary": "harvest round complete: .agent assets, HTML report + quiz 10/10, axe best-practice adopted (6 empty headers fixed), e2e 40/40, online 59/59, pages success 4bbc8e5",
+  "limitations": [
+    "Lighthouse not re-run after harvest (CSS + small markdown spans only; no perf-relevant change)",
+    "axe still automated rules only; no manual screen-reader pass",
+    "report quiz self-score is by the main agent, not an independent grader"
+  ]
+}
