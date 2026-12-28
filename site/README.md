@@ -20,11 +20,12 @@ npm run preview    # 预览 dist
 
 ```bash
 node scripts/verify-static.mjs   # 路由、title/canonical/hreflang/OG/JSON-LD、站内链接与锚点
-node scripts/verify-e2e.mjs      # Playwright：双语切换、3D 挂载、reduced-motion、移动端、深色、键盘、axe
+node scripts/verify-e2e.mjs      # Playwright：双语、3D 延迟、CTA/TOC、移动端导航、全 42 路由 axe
 node scripts/verify-load.mjs     # 本地压测（127.0.0.1，20 并发 5 秒）
+node scripts/lighthouse.mjs      # Lighthouse：home/doc × desktop/mobile（a11y/SEO ≥95 门）
 ```
 
-`verify-e2e.mjs` 复用 `~/.100x/node_modules` 里的 Playwright，不额外安装浏览器。
+`playwright@1.65.1` 在 `devDependencies`（精确版本，对应已装的 chromium-1255）；装不到时 `scripts/playwright.mjs` 回退用 `~/.100x/node_modules` 的 Playwright。
 
 ## 内容从哪里来
 
@@ -33,7 +34,9 @@ node scripts/verify-load.mjs     # 本地压测（127.0.0.1，20 并发 5 秒）
 - 首行 `# 标题` 进 frontmatter，页面自己渲染唯一 `<h1>`
 - `.md` 互链改写成站内路由；指向其它仓库文件的链接改写成 GitHub blob
 - `img/...` 资源路径加 `/100x-engineer-skill/` 前缀
-- 生成 `src/generated/manifest.json`（分组、标题、描述）给首页与侧边栏用
+- GFM 任务列表 `- [x]` 转成 `☑`/`☐` 符号（Astro 会把复选框渲染成无 label 的 `<input>`）
+- 没有 `##` 的文档把 `###`/`####` 上提一级（避免 h1→h3 的 heading-order 告警）
+- 生成 `src/generated/manifest.json`（stats + 分组、标题、描述）给首页与侧边栏用；`docs/*.md` 未登记进 `GROUPS` 会直接报错
 
 新增一篇文档：在 `docs/` 放 `xxx.md` 与 `xxx.en.md`，在 `scripts/sync-content.mjs` 的 `GROUPS` 与 `DESCRIPTIONS` 登记，重建即可。
 

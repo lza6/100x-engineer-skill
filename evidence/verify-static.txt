@@ -1,7 +1,7 @@
 {
   "routes": 42,
   "htmlFiles": 43,
-  "internalLinks": 1248,
+  "internalLinks": 1970,
   "anchorMisses": [],
   "anchorMissCount": 0,
   "failures": [],

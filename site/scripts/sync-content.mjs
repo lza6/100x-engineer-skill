@@ -124,9 +124,10 @@ function mapLink(target, ctx) {
 function rewriteBody(body, ctx) {
   return mapOutsideCode(body, (chunk) => {
     const withLinks = chunk.replace(/\]\(([^)\n]+)\)/g, (full, inner) => {
-      const target = inner.trim().split(/\s+/)[0];
+      const [target, ...rest] = inner.trim().split(/\s+/);
       const mapped = mapLink(target, ctx);
-      return mapped === null ? full : `](${mapped})`;
+      if (mapped === null) return full;
+      return `](${mapped}${rest.length ? ' ' + rest.join(' ') : ''})`;
     });
     return withLinks.replace(
       /(src|srcset)="((?:img|readme\/pictures)\/[^"]*)"/g,
@@ -143,11 +144,30 @@ function rewriteBody(body, ctx) {
   });
 }
 
+// GFM 任务列表在 Astro 里会变成无 label 的 <input type="checkbox">（axe label 违例），改成符号列表。
+function rewriteTaskLists(body) {
+  return mapOutsideCode(body, (chunk) =>
+    chunk
+      .replace(/^(\s*)- \[[xX]\] /gm, '$1- ☑ ')
+      .replace(/^(\s*)- \[ \] /gm, '$1- ☐ '),
+  );
+}
+
+// 没有 h2、只有 h3 的文档（install）会出现 h1→h3 的 heading-order 告警；整体上提一级。
+function normalizeHeadingLevels(body) {
+  return mapOutsideCode(body, (chunk) => {
+    if (/^## /m.test(chunk)) return chunk;
+    return chunk.replace(/^(#{3,4}) /gm, (leading) => `${leading.slice(1)} `);
+  });
+}
+
 function writeDoc(lang, slug, groupId, order, desc) {
   const file = sourcePath(slug, lang);
   const { title, body } = parseDoc(file);
   const sourceDir = slug.startsWith('examples/') ? 'docs/examples' : 'docs';
-  const rewritten = rewriteBody(body, { lang, sourceDir, slugs: ALL_SLUGS });
+  const rewritten = rewriteTaskLists(
+    normalizeHeadingLevels(rewriteBody(body, { lang, sourceDir, slugs: ALL_SLUGS })),
+  );
   const front = [
     '---',
     `title: ${JSON.stringify(title)}`,
@@ -169,11 +189,37 @@ function writeDoc(lang, slug, groupId, order, desc) {
 }
 
 function main() {
+  // 守卫：docs/*.md 与 docs/examples/*.md 必须全部登记在 GROUPS，新增文档不登记就停。
+  const docSlugs = [
+    ...fs
+      .readdirSync(path.join(REPO, 'docs'))
+      .filter((f) => f.endsWith('.md') && !f.endsWith('.en.md'))
+      .map((f) => f.replace(/\.md$/, '')),
+    ...fs
+      .readdirSync(path.join(REPO, 'docs', 'examples'))
+      .filter((f) => f.endsWith('.md') && !f.endsWith('.en.md'))
+      .map((f) => `examples/${f.replace(/\.md$/, '')}`),
+  ];
+  const unregistered = docSlugs.filter((s) => !ALL_SLUGS.has(s));
+  if (unregistered.length) {
+    throw new Error(`未登记到 GROUPS 的 docs：${unregistered.join(', ')}`);
+  }
+
+  const stats = {
+    skills: fs
+      .readdirSync(path.join(REPO, 'skills'), { withFileTypes: true })
+      .filter((d) => d.isDirectory()).length,
+    commands: fs
+      .readdirSync(path.join(REPO, 'lib', 'commands'))
+      .filter((f) => f.endsWith('.mjs') && f !== 'index.mjs').length,
+    tests: fs.readdirSync(path.join(REPO, 'test')).filter((f) => f.endsWith('.test.mjs')).length,
+  };
+
   fs.rmSync(CONTENT_OUT, { recursive: true, force: true });
   fs.mkdirSync(CONTENT_OUT, { recursive: true });
   fs.mkdirSync(GENERATED_OUT, { recursive: true });
 
-  const manifest = { base: BASE, groups: [] };
+  const manifest = { base: BASE, stats, groups: [] };
   for (const group of GROUPS) {
     const items = [];
     group.items.forEach((slug, index) => {

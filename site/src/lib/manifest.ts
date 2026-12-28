@@ -14,6 +14,7 @@ export interface ManifestGroup {
 
 export interface Manifest {
   base: string;
+  stats: { skills: number; commands: number; tests: number };
   groups: ManifestGroup[];
 }
 

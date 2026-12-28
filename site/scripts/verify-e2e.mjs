@@ -4,8 +4,8 @@
 import fs from "node:fs";
 import http from "node:http";
 import path from "node:path";
-import { createRequire } from "node:module";
 import { fileURLToPath } from "node:url";
+import { loadPlaywright } from "./playwright.mjs";
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const SITE = path.resolve(HERE, "..");
@@ -64,10 +64,7 @@ const { server, port } = await startServer();
 const origin = `http://127.0.0.1:${port}`;
 const base = `${origin}${BASE}`;
 
-const requireFrom100x = createRequire(
-  path.join(process.env.USERPROFILE || process.env.HOME, ".100x", "package.json"),
-);
-const { chromium } = requireFrom100x("playwright");
+const { chromium } = await loadPlaywright();
 
 let browser;
 try {
@@ -81,6 +78,22 @@ try {
     if (m.type() === "error") consoleErrors.push(m.text());
   });
   page.on("pageerror", (e) => consoleErrors.push(`pageerror: ${e.message}`));
+
+  // D-02：记录 load 时刻与 three.module 请求的开始时刻，用来断言首屏不加载 three。
+  await page.addInitScript(() => {
+    const marks = { loadAt: null, threeAt: null };
+    window.__perf = marks;
+    window.addEventListener("load", () => {
+      marks.loadAt = performance.now();
+    });
+    try {
+      new PerformanceObserver((list) => {
+        for (const e of list.getEntries()) {
+          if (e.name.includes("three.module")) marks.threeAt = e.startTime;
+        }
+      }).observe({ type: "resource", buffered: true });
+    } catch {}
+  });
 
   const resp = await page.goto(`${base}/`, { waitUntil: "networkidle" });
   check("zh home status 200", resp.status() === 200, `got ${resp.status()}`);
@@ -104,6 +117,12 @@ try {
     heroCanvas = false;
   }
   check("hero 3D canvas mounts with WebGL", heroCanvas);
+  const perfMarks = await page.evaluate(() => window.__perf ?? null);
+  check(
+    "three loaded only after page load (hero deferred)",
+    Boolean(perfMarks && perfMarks.loadAt && perfMarks.threeAt && perfMarks.threeAt > perfMarks.loadAt),
+    JSON.stringify(perfMarks),
+  );
   await page.screenshot({ path: path.join(SHOTS, "home-zh.png") });
 
   await page.locator(".cards").scrollIntoViewIfNeeded();
@@ -152,9 +171,18 @@ try {
   check("doc page prose has headings", (await page.locator(".prose h2, .prose h3").count()) > 0);
   check("doc page has code blocks", (await page.locator(".prose pre").count()) > 0);
   check("doc page TOC links", (await page.locator(".toc a").count()) > 0);
+  const firstTocHref = await page.locator(".toc a").first().getAttribute("href");
+  await page.locator(".toc a").first().click();
+  await page.waitForTimeout(300);
+  const hashNow = await page.evaluate(() => decodeURIComponent(location.hash));
+  check(
+    "TOC anchor jumps to heading",
+    hashNow === decodeURIComponent(firstTocHref ?? ""),
+    `${hashNow} vs ${firstTocHref}`,
+  );
   check(
     "sidebar marks current page",
-    (await page.locator('.sidebar a[aria-current="page"]').innerText()).trim() === "完整安装",
+    (await page.locator('.doc-grid > .sidebar a[aria-current="page"]').innerText()).trim() === "完整安装",
   );
   await page.waitForTimeout(500);
   await page.screenshot({ path: path.join(SHOTS, "doc-install-zh.png") });
@@ -172,10 +200,27 @@ try {
   const r404 = await page.goto(`${base}/does-not-exist/`);
   check("404 status", r404.status() === 404, `got ${r404.status()}`);
   check("404 body", (await page.content()).includes("页面不存在"));
+  await page.screenshot({ path: path.join(SHOTS, "404.png") });
   consoleErrors.length = 0;
 
   const rHome = await page.goto(`${base}/`, { waitUntil: "networkidle" });
   check("return home 200", rHome.status() === 200);
+
+  // 首页 CTA 真实点击
+  await page.click(".hero .btn-primary");
+  await page.waitForURL(/\/docs\/install\/$/);
+  check(
+    "CTA '快速上手' -> /docs/install/",
+    (await page.locator("h1").first().innerText()).trim() === "完整安装",
+  );
+  await page.goto(`${base}/`, { waitUntil: "networkidle" });
+  await page.click(".hero .cta-row a:not(.btn-primary)");
+  await page.waitForURL(/\/docs\/$/);
+  check(
+    "CTA '浏览文档' -> /docs/",
+    (await page.locator("h1").first().innerText()).trim() === "文档",
+  );
+  await page.goto(`${base}/`, { waitUntil: "networkidle" });
 
   await page.keyboard.press("Tab");
   const firstFocus = await page.evaluate(() => ({
@@ -183,32 +228,51 @@ try {
     text: (document.activeElement?.textContent ?? "").trim(),
   }));
   check("first Tab focuses skip link", firstFocus.cls.includes("skip-link"), firstFocus.text);
+  await page.screenshot({ path: path.join(SHOTS, "focus-skip-link.png") });
 
   check("no console errors (home)", consoleErrors.length === 0, consoleErrors.slice(0, 3).join(" | "));
 
-  // axe 无障碍（首页 + 文档页）
+  await page.goto(`${base}/en/`, { waitUntil: "networkidle" });
+  check(
+    "en home lang + h1",
+    (await page.getAttribute("html", "lang")) === "en" &&
+      (await page.locator("h1").first().innerText()).includes("One line in"),
+  );
+  await page.screenshot({ path: path.join(SHOTS, "home-en.png") });
+
+  // axe 无障碍：全部 42 条路由（之前只扫 3 页，漏了 /docs/design/ 的 label 违例）
+  // 用 reduced-motion 让入场动画不跑，避免在动画中途量对比度导致 flake。
+  await page.emulateMedia({ reducedMotion: "reduce" });
   const axePath = path.join(SITE, "node_modules", "axe-core", "axe.min.js");
-  const runAxe = async (target, label) => {
-    await page.goto(target, { waitUntil: "networkidle" });
+  const manifest = JSON.parse(
+    fs.readFileSync(path.join(SITE, "src", "generated", "manifest.json"), "utf8"),
+  );
+  const docSlugs = manifest.groups.flatMap((g) => g.items.map((item) => item.slug));
+  const axeRoutes = [
+    "/",
+    "/en/",
+    "/docs/",
+    "/en/docs/",
+    ...docSlugs.map((s) => `/docs/${s}/`),
+    ...docSlugs.map((s) => `/en/docs/${s}/`),
+  ];
+  const axeFailures = [];
+  for (const route of axeRoutes) {
+    await page.goto(`${base}${route}`, { waitUntil: "load" });
     await page.addScriptTag({ path: axePath });
-    const result = await page.evaluate(async () => {
+    const violations = await page.evaluate(async () => {
       const res = await window.axe.run(document, {
         runOnly: { type: "tag", values: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"] },
       });
-      return res.violations.map((v) => ({
-        id: v.id,
-        impact: v.impact,
-        nodes: v.nodes.length,
-        help: v.help,
-      }));
+      return res.violations.map((v) => ({ id: v.id, impact: v.impact, nodes: v.nodes.length }));
     });
-    check(`axe ${label}: no violations (wcag2a/2aa/21a/21aa)`, result.length === 0, JSON.stringify(result));
-    if (result.length) console.log(`axe ${label} all:`, JSON.stringify(result));
-    return result;
-  };
-  await runAxe(`${base}/`, "home");
-  await runAxe(`${base}/docs/install/`, "doc");
-  await runAxe(`${base}/en/`, "home-en");
+    if (violations.length) axeFailures.push({ route, violations });
+  }
+  check(
+    `axe all ${axeRoutes.length} routes: no wcag violations`,
+    axeFailures.length === 0,
+    JSON.stringify(axeFailures.slice(0, 5)),
+  );
   await ctx.close();
 
   // —— reduced motion：不挂 WebGL，卡片直接可见 ——
@@ -273,13 +337,44 @@ try {
     mobilePad.hero >= 16 && mobilePad.section >= 16 && mobilePad.headerH <= 64,
     JSON.stringify(mobilePad),
   );
+  await mpage.waitForTimeout(500);
+  const mCanvas = await mpage.evaluate(() => document.querySelectorAll(".scene canvas").length);
+  check("mobile (<820px): no WebGL canvas (viewport gate)", mCanvas === 0, `canvases ${mCanvas}`);
   await mpage.screenshot({ path: path.join(SHOTS, "home-mobile.png") });
   await mpage.goto(`${base}/docs/install/`, { waitUntil: "networkidle" });
   const docOverflow = await mpage.evaluate(
     () => document.documentElement.scrollWidth > window.innerWidth + 1,
   );
   check("mobile doc no horizontal overflow", !docOverflow);
+  const mobileNav = await mpage.evaluate(() => {
+    const d = document.querySelector(".mobile-nav");
+    const side = document.querySelector(".doc-grid > .sidebar");
+    return d
+      ? {
+          visible: getComputedStyle(d).display !== "none",
+          sidebarHidden: side ? getComputedStyle(side).display === "none" : false,
+        }
+      : null;
+  });
+  check(
+    "mobile: doc nav is a <details> and desktop sidebar hidden",
+    Boolean(mobileNav && mobileNav.visible && mobileNav.sidebarHidden),
+    JSON.stringify(mobileNav),
+  );
   await mpage.screenshot({ path: path.join(SHOTS, "doc-mobile.png") });
+  await mpage.click(".mobile-nav summary");
+  const navOpen = await mpage.evaluate(() => ({
+    open: document.querySelector(".mobile-nav").open,
+    links: document.querySelectorAll(".mobile-nav a").length,
+  }));
+  check("mobile: nav opens with 19 links", navOpen.open === true && navOpen.links === 19, JSON.stringify(navOpen));
+  await mpage.screenshot({ path: path.join(SHOTS, "doc-mobile-nav.png") });
+  await mpage.click('.mobile-nav a[href="/100x-engineer-skill/docs/cli/"]');
+  await mpage.waitForURL(/\/docs\/cli\/$/);
+  check(
+    "mobile: nav link navigates",
+    (await mpage.locator("h1").first().innerText()).trim() === "CLI 与文件位置",
+  );
   await mctx.close();
 
   // —— 深色主题（prefers-color-scheme: dark） ——
@@ -289,6 +384,8 @@ try {
   const bg = await dpage.evaluate(() => getComputedStyle(document.body).backgroundColor);
   check("dark scheme background", bg === "rgb(11, 18, 32)", bg);
   await dpage.screenshot({ path: path.join(SHOTS, "home-zh-dark.png") });
+  await dpage.goto(`${base}/docs/install/`, { waitUntil: "networkidle" });
+  await dpage.screenshot({ path: path.join(SHOTS, "doc-install-dark.png") });
   await dctx.close();
 } finally {
   await browser?.close();

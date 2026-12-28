@@ -389,6 +389,8 @@ node skills/100x/assets/property-checker.mjs
 
 ## 文档
 
+在线站点：[lza6.github.io/100x-engineer-skill](https://lza6.github.io/100x-engineer-skill/)（中英双语）。
+
 | 页面 | 里面有什么 |
 |---|---|
 | [完整安装说明](docs/install.md) | 所有安装选项，以及安装程序涉及的每个文件 |

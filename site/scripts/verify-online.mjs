@@ -65,6 +65,17 @@ check("og image 200", og.status === 200);
 const shot = await fetch(`${ORIGIN}/img/readme/pictures/shot-boneworks.jpg`, { method: "HEAD" });
 check("built-with screenshot 200", shot.status === 200, `status ${shot.status}`);
 
+const design = await get("/docs/design/");
+check(
+  "design task list rendered as text (no unlabeled <input>)",
+  design.status === 200 && !design.text.includes("<input") && design.text.includes("☑"),
+);
+const designEn = await get("/en/docs/design/");
+check(
+  "en design task list rendered as text (no unlabeled <input>)",
+  designEn.status === 200 && !designEn.text.includes("<input") && designEn.text.includes("☑"),
+);
+
 const missing = await get("/definitely-not-a-page/");
 check("unknown path 404", missing.status === 404, `status ${missing.status}`);
 

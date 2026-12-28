@@ -717,6 +717,24 @@ pre code {
   background: transparent;
 }
 
+/* —— 移动端文档导航（≤820px 显示；桌面隐藏） —— */
+.mobile-nav {
+  display: none;
+}
+
+.mobile-nav summary {
+  cursor: pointer;
+  padding: 10px 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--panel);
+  font-weight: 600;
+}
+
+.mobile-nav[open] summary {
+  margin-bottom: 8px;
+}
+
 /* —— 页脚 —— */
 .site-footer {
   padding: 28px 0;
@@ -781,6 +799,15 @@ pre code {
 
   .doc {
     order: 1;
+  }
+
+  .mobile-nav {
+    display: block;
+    order: 0;
+  }
+
+  .doc-grid > .sidebar {
+    display: none;
   }
 
   .sidebar {

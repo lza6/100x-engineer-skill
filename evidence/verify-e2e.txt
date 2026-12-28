@@ -5,34 +5,41 @@ PASS zh home h1
 PASS zh home canonical — https://lza6.github.io/100x-engineer-skill/
 PASS zh home hreflang x3
 PASS hero 3D canvas mounts with WebGL
+PASS three loaded only after page load (hero deferred) — {"loadAt":103.5,"threeAt":160.40000000596046}
 PASS feature cards hydrated by motion and visible after scroll — [{"opacity":1,"style":"opacity: 1; transform: none;"},{"opacity":1,"style":"opacity: 1; transform: none;"},{"opacity":1,"style":"opacity: 1; transform: none;"}]
-perf: {"jsFiles":10,"jsBytes":1313989,"cssBytes":10182}
+perf: {"jsFiles":10,"jsBytes":1314288,"cssBytes":10467}
 PASS docs index h1
 PASS docs index lists 19 docs — 19
 PASS doc page h1
 PASS doc page prose has headings
 PASS doc page has code blocks
 PASS doc page TOC links
+PASS TOC anchor jumps to heading — #从克隆安装 vs #从克隆安装
 PASS sidebar marks current page
 PASS language switch to en doc
 PASS no console errors (before 404)
 PASS 404 status — got 404
 PASS 404 body
 PASS return home 200
+PASS CTA '快速上手' -> /docs/install/
+PASS CTA '浏览文档' -> /docs/
 PASS first Tab focuses skip link — 跳到正文
 PASS no console errors (home)
-PASS axe home: no violations (wcag2a/2aa/21a/21aa) — []
-PASS axe doc: no violations (wcag2a/2aa/21a/21aa) — []
-PASS axe home-en: no violations (wcag2a/2aa/21a/21aa) — []
+PASS en home lang + h1
+PASS axe all 42 routes: no wcag violations — []
 PASS reduced-motion: hero fallback, no canvas — {"canvases":0,"fallback":1}
 PASS reduced-motion: cards visible — [1,1,1]
 PASS reduced-motion: pipeline fallback, no canvas — {"canvases":0,"fallback":2}
 PASS mobile home no horizontal overflow
 PASS mobile side padding present — {"hero":16,"section":16,"headerH":60}
+PASS mobile (<820px): no WebGL canvas (viewport gate) — canvases 0
 PASS mobile doc no horizontal overflow
+PASS mobile: doc nav is a <details> and desktop sidebar hidden — {"visible":true,"sidebarHidden":true}
+PASS mobile: nav opens with 19 links — {"open":true,"links":19}
+PASS mobile: nav link navigates
 PASS dark scheme background — rgb(11, 18, 32)
 {
-  "total": 32,
-  "passed": 32,
+  "total": 39,
+  "passed": 39,
   "failed": []
 }

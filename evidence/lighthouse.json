@@ -1,0 +1,42 @@
+{
+  "home-desktop": {
+    "performance": 90,
+    "accessibility": 100,
+    "best-practices": 100,
+    "seo": 100,
+    "lcpMs": 1329.8,
+    "cls": 0,
+    "tbtMs": 123.5,
+    "fcpMs": 1329.8
+  },
+  "home-mobile": {
+    "performance": 97,
+    "accessibility": 100,
+    "best-practices": 100,
+    "seo": 100,
+    "lcpMs": 758.6,
+    "cls": 0,
+    "tbtMs": 202.5,
+    "fcpMs": 758.6
+  },
+  "doc-desktop": {
+    "performance": 96,
+    "accessibility": 100,
+    "best-practices": 100,
+    "seo": 100,
+    "lcpMs": 1105.7,
+    "cls": 0,
+    "tbtMs": 0,
+    "fcpMs": 1105.7
+  },
+  "doc-mobile": {
+    "performance": 100,
+    "accessibility": 100,
+    "best-practices": 100,
+    "seo": 100,
+    "lcpMs": 995.8,
+    "cls": 0,
+    "tbtMs": 0,
+    "fcpMs": 995.8
+  }
+}

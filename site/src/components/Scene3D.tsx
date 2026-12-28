@@ -275,6 +275,7 @@ export default function Scene3D({ variant }: { variant: Variant }) {
     const cores = nav.hardwareConcurrency ?? 8;
     const lowEnd =
       cores <= 2 ||
+      window.innerWidth < 820 ||
       (nav.deviceMemory !== undefined && nav.deviceMemory <= 2) ||
       nav.connection?.saveData === true;
 
@@ -286,6 +287,8 @@ export default function Scene3D({ variant }: { variant: Variant }) {
     let cancelled = false;
     let dispose: (() => void) | null = null;
     let started = false;
+    let io: IntersectionObserver | null = null;
+    let onLoad: (() => void) | null = null;
 
     const start = () => {
       if (started || cancelled) return;
@@ -300,17 +303,39 @@ export default function Scene3D({ variant }: { variant: Variant }) {
         });
     };
 
-    const io = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) if (entry.isIntersecting) start();
-      },
-      { rootMargin: "120px" },
-    );
-    io.observe(host);
+    if (variant === "hero") {
+      // 首屏不加载 three（§3.2）：等页面 load 完、空闲时再初始化 hero 场景。
+      const arm = () => {
+        const ric = (
+          window as unknown as {
+            requestIdleCallback?: (
+              cb: () => void,
+              opts?: { timeout: number },
+            ) => void;
+          }
+        ).requestIdleCallback;
+        if (typeof ric === "function") ric(() => start(), { timeout: 2000 });
+        else window.setTimeout(start, 150);
+      };
+      if (document.readyState === "complete") arm();
+      else {
+        onLoad = arm;
+        window.addEventListener("load", onLoad, { once: true });
+      }
+    } else {
+      io = new IntersectionObserver(
+        (entries) => {
+          for (const entry of entries) if (entry.isIntersecting) start();
+        },
+        { rootMargin: "120px" },
+      );
+      io.observe(host);
+    }
 
     return () => {
       cancelled = true;
-      io.disconnect();
+      io?.disconnect();
+      if (onLoad) window.removeEventListener("load", onLoad);
       dispose?.();
       dispose = null;
     };

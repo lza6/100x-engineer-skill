@@ -78,6 +78,10 @@ const jsonLd = [
 >
   <div class="wrap doc-grid">
     <DocsSidebar lang={lang} current={slug} />
+    <details class="mobile-nav">
+      <summary>{zh ? "文档导航" : "Docs navigation"}</summary>
+      <DocsSidebar lang={lang} current={slug} />
+    </details>
     <article class="doc">
       <nav class="breadcrumb" aria-label={zh ? "面包屑" : "Breadcrumb"}>
         <a href={withBase(langPath(lang, "/docs/"))}>{zh ? "文档" : "Docs"}</a>
