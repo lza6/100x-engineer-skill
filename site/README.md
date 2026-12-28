@@ -1,6 +1,6 @@
 # 100x 文档站
 
-`100x-engineer-skill` 的中英双语文档展示站：Astro 5 + React 岛（motion）+ three.js 3D 区域，部署在 GitHub Pages 项目页。
+`100x-engineer-skill` 的中英双语文档展示站：Astro 7 + React 岛（motion）+ three.js 3D 区域，部署在 GitHub Pages 项目页。
 
 - 线上地址：https://lza6.github.io/100x-engineer-skill/
 - 中文：`/`、`/docs/`；英文：`/en/`、`/en/docs/`

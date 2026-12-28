@@ -6,7 +6,7 @@ PASS zh home canonical — https://lza6.github.io/100x-engineer-skill/
 PASS zh home hreflang x3
 PASS hero 3D canvas mounts with WebGL
 PASS feature cards hydrated by motion and visible after scroll — [{"opacity":1,"style":"opacity: 1; transform: none;"},{"opacity":1,"style":"opacity: 1; transform: none;"},{"opacity":1,"style":"opacity: 1; transform: none;"}]
-perf: {"jsFiles":8,"jsBytes":1331469,"cssBytes":10335}
+perf: {"jsFiles":10,"jsBytes":1313989,"cssBytes":10182}
 PASS docs index h1
 PASS docs index lists 19 docs — 19
 PASS doc page h1

@@ -19,7 +19,7 @@
 | A-06 | GitHub Pages workflow 已加；Pages 已启用（build_type=workflow）；push 后部署成功 | 通过（pages success 49s） | `evidence/V10-push.json` |
 | A-07 | 线上 URL 200 验证（zh / en / 文档触发） | 通过（57/57） | `evidence/verify-online.txt` |
 | A-08 | tag + release | 通过（`site-v1.0.0`） | `evidence/V12-release.json` |
-| A-09 | 独立审查 Approve | 第 1 轮 Request Changes → 已修（`9b556b2`）→ 第 2 轮复验中 | 计划书 §18 |
+| A-09 | 独立审查 Approve | **第 2 轮 Approve**（第 1 轮 Request Changes → 修 `9b556b2`） | 计划书 §18/§19 |
 | A-10 | 全量 fast 套件（test:fast 等价） | 通过（1273 tests / 1220 pass / 0 fail / 53 skip） | `test_ledger.md` T-10 |
 
 ## 任务表
@@ -34,7 +34,7 @@
 | V5 | 页面 / 组件 / 3D / 动效实现 | V4 | 完成 | site/src |
 | V6 | SEO 技术项（sitemap / robots / canonical / hreflang / OG / JSON-LD / 404） | V4 | 完成 | `evidence/V7-verify-static.json` |
 | V7 | 本地验证（build + static + E2E + axe + 压测） | V5,V6 | 完成 | `evidence/V7-*.json` |
-| V8 | 独立审查 + 修复 | V7 | 第 1 轮 Request Changes → 修复 `9b556b2` → 第 2 轮复验中 | 计划书 §18 |
+| V8 | 独立审查 + 修复 | V7 | 完成：第 1 轮 Request Changes → 修 `9b556b2` → 第 2 轮 **Approve** | 计划书 §18/§19 |
 | V9 | GitHub Pages workflow + 启用 Pages | V6 | 完成（enable）/ workflow 已写 | `pages` API build_type=workflow |
 | V10 | 提交推送 + CI 观察 | V7,V9 | 完成（ci 排队中） | `evidence/V10-push.json`、`3dd5b63` |
 | V11 | 线上验证 | V10 | 完成（57/57） | `evidence/V11-online.json` |
@@ -62,16 +62,17 @@
 ## 审查发现
 
 - 第 1 轮（审查 `3dd5b63`）：Verdict **Request Changes**。阻塞：`docs/built-with` 10 张截图 404 + verify-static 相对路径漏检；另有 hreflang/sitemap 不一致、根 tsconfig 空转、侧栏 h2 在 h1 前、pages.yml 任意 ref 可部署且不跑静态门禁、E2E 弱断言等 → 全部修复于 `9b556b2`（详见计划书 §18）。
-- 第 2 轮：复验中。
+- 第 2 轮（审查 `9b556b2`）：**Approve**。7 条发现全部核实修复，无新阻塞；唯一遗留：evidence 里 1236 文本残留 → 已改 1248。
+- CI 回归：`scorecard` job `Vulnerabilities scores 0`（astro 5.18.2 的 13 条 OSV 漏洞 + 6 条传递依赖）→ 升 `astro 7.5.3` + `@astrojs/react 7.1.11` + overrides（css-what 8.1.0 / domutils 4.1.2）→ `npm audit --omit=dev` **0 vulnerabilities**，build/static/e2e 复验全过（计划书 §19）。
 
 ## 阻塞项
 
-- `ci` workflow 报告时仍 queued（本地 fast 套件等价通过）。
-- `npm audit` 9 条：astro 5.18.2 已知问题，静态站不触发其服务端路径；升 astro 7 列 P3。
+- `ci` workflow：scorecard 因 astro 5.18.2 漏洞失败 → 已升 astro 7.5.3 + overrides，等待新一轮 CI 复跑确认。
+- `npm audit` 已清零（0 vulnerabilities）。
 
 ## 下一步
 
-第 2 轮审查结果 → 收尾提交（verify-online 文件名修正 + workflow_status 回填）→ 汇总报告。
+提交 astro 7 升级 → push → 等 pages/ci（scorecard 应恢复）→ 线上复跑 verify-online → 汇总报告。
 
 ---
 

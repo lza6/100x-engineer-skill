@@ -4,16 +4,18 @@
 |---|---|---|---|---|---|---|
 | T-01 | 内容同步 | 构建 | `cd site && npm run sync` | 19 篇文档 × 2 语言 → `src/content/docs`；`docs/img` → `public/img` | 2026-12-28 | 构建日志 |
 | T-02 | 站点构建 | 构建 | `cd site && npm run build` | 43 page(s) built，`Complete!` | 2026-12-28 | `evidence/V4-site-build.json` |
-| T-03 | 静态断言 | 集成 | `node site/scripts/verify-static.mjs` | 42 路由 / 43 html / 1236 内链 / 0 锚点缺失 / failures=[] / ok=true | 2026-12-28 | `evidence/verify-static.txt` |
-| T-04 | Playwright E2E | E2E | `node site/scripts/verify-e2e.mjs` | 32/32 pass（含 axe 3 页无 serious/critical、reduced-motion 降级、移动端无溢出、深色） | 2026-12-28 | `evidence/verify-e2e.txt`、`evidence/screenshots/` |
-| T-05 | 本地压测 | 压测 | `node site/scripts/verify-load.mjs` | 20 并发 × 5s：15969 请求，0 错误，3193 QPS，p50 5.48ms，p95 11.31ms，p99 14.81ms | 2026-12-28 | `evidence/verify-load.txt` |
+| T-03 | 静态断言 | 集成 | `node site/scripts/verify-static.mjs` | 42 路由 / 43 html / 1248 内链 / 0 锚点缺失 / failures=[] / ok=true | 2026-12-28 | `evidence/verify-static.txt` |
+| T-04 | Playwright E2E | E2E | `node site/scripts/verify-e2e.mjs` | 32/32 pass（axe 3 页全级别 0 违例、卡片 motion inline style 断言、reduced-motion 降级、移动端无溢出、深色） | 2026-12-28 | `evidence/verify-e2e.txt`、`evidence/screenshots/` |
+| T-05 | 本地压测 | 压测 | `node site/scripts/verify-load.mjs` | 多次：3193 QPS / p95 11.31ms；2869 / 13.51；720 / 51.1（机器负载不同）；gate errors==0 && p95≤100ms，ok | 2026-12-28 | `evidence/verify-load.txt` |
 | T-06 | 仓库校验 | 单元 | `node bin/100x.mjs validate` / `validate --prose` | validate ok / prose lint ok | 2026-12-28 | 命令输出 |
 | T-07 | skill-lint | 静态 | `node scripts/skill-lint.mjs` | ok（6 rules） | 2026-12-28 | 命令输出 |
 | T-08 | eslint | 静态 | `npx eslint .` | 0 错误（新增 site/scripts 用 browser globals、忽略 site/dist） | 2026-12-28 | 命令输出 |
 | T-09 | workflows 测试 | 单元 | `node --test test/workflows.test.mjs` | 13/13 pass（新增 pages.yml 的 pin/permission 规则） | 2026-12-28 | 命令输出 |
-| T-10 | 全量 fast 套件 | 单元 | `X100_FAST=1 node --test --test-concurrency=2 test/*.test.mjs` | 进行中（首轮默认并发因机器内存不足 OOM，环境问题） | 2026-12-28 | `/tmp/test-fast2.log` |
-| T-11 | CI | CI | push 后 GitHub Actions | 待 | 2026-12-28 | `evidence/V10-push.json` |
-| T-12 | 线上验证 | E2E | 线上 URL 抓取 | 待 | 2026-12-28 | `evidence/V11-online.json` |
+| T-10 | 全量 fast 套件 | 单元 | `X100_FAST=1 node --test --test-concurrency=2 test/*.test.mjs` | 1273 tests / 1220 pass / 0 fail / 53 skip / 1367s（首轮默认并发因机器内存不足 OOM，环境问题） | 2026-12-28 | `/tmp/test-fast2.log` |
+| T-11 | CI | CI | push 后 GitHub Actions | pages/scorecard/audit-status/lint/skill-lint/4×test 过；scorecard 曾因 astro 5.18.2 漏洞判 0 → 升 astro 7.5.3 后待复跑 | 2026-12-28 | `evidence/V10-push.json` |
+| T-12 | 线上验证 | E2E | `node site/scripts/verify-online.mjs` | 57/57 pass（含 built-with 截图 200） | 2026-12-28 | `evidence/verify-online.txt` |
+| T-13 | 依赖审计 | 静态 | `npm audit --omit=dev --registry=https://registry.npmjs.org` | 初 9 vulnerabilities → astro 7.5.3 + overrides 后 **0 vulnerabilities** | 2026-12-28 | `evidence/npm-audit.txt` |
+| T-14 | 独立审查 | 审查 | 只读子代理 ×2 轮 | 第 1 轮 Request Changes（7 项）→ 修 `9b556b2` → 第 2 轮 **Approve** | 2026-12-28 | 计划书 §18/§19 |
 
 ---
 

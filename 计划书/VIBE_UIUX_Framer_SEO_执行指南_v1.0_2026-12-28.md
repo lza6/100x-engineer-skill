@@ -467,7 +467,7 @@ Tokens（`site/src/styles/global.css`，`prefers-color-scheme` 切换）：
 | `verify-online.mjs`（线上） | **56/56 pass** | `evidence/verify-online.txt` |
 | 仓库：validate / validate --prose / skill-lint / eslint / workflows.test | 全通过（workflows 13/13） | `test_ledger.md` T-06..T-09 |
 | 全量 fast 套件（`--test-concurrency=2`） | 1273 tests / **1220 pass / 0 fail** / 53 skip / 1367s | `test_ledger.md` T-10 |
-| `npm audit --omit=dev` | 9 vulnerabilities（astro 5.18.2 及传递依赖；`npm audit fix --force` 要升 astro@7 破坏性升级） | `evidence/npm-audit.txt` |
+| `npm audit --omit=dev` | 初次 9 vulnerabilities（astro 5.18.2）→ 升 astro 7.5.3 + overrides 后 **0 vulnerabilities**（§19） | `evidence/npm-audit.txt` |
 
 实测修掉的缺陷（先红后绿）：zh/en 内容集合 slug 撞 id 导致英文 19 页丢失 → `docSlug`；`github-dark` 注释对比度 3.62 → 换 `github-dark-default`；`.hero-inner/.section/.docs-index` 的 padding 简写覆盖 `.wrap` 左右内边距 + 移动端 header 折行（截图复核发现）→ 拆成 padding-top/bottom 并加 640px 断点；卡片反引号裸露 → `renderBody` 转 `<code>`；reduced-motion 下 SSR 内联 `style=opacity:0` 残留 → 改为 `mounted` 状态切换；英文页 2 条中文锚点 → 映射修正。
 
@@ -493,7 +493,7 @@ Tokens（`site/src/styles/global.css`，`prefers-color-scheme` 切换）：
 2. **首屏 JS 超预算**：实测（gzip，不含 three）≈137.4KB，超 120KB 目标；主因 React DOM 121.7KB（React 岛必需）。three 194.5KB 动态加载。
 3. **统计未启用**：Q6 的 Plausible 类统计没有账号，只留了 `PUBLIC_PLAUSIBLE_DOMAIN` 开关；默认 0 第三方脚本。
 4. **`ci` workflow 在报告时仍 queued**（本地 `test:fast` 等价 1273 测试已通过）。
-5. **`npm audit` 9 条告警**：astro 5.18.2 的已知问题集中在 SSR / server islands / image optimization / dev server / adapter 等本站未用的路径；静态产物无 Node 服务端。修法需升 astro 7（破坏性），列 P3。
+5. **`npm audit` 初次 9 条告警 → 已清零**：升 astro 7.5.3 + `overrides`（css-what 8.1.0 / domutils 4.1.2）后 `npm audit --omit=dev` 为 0（§19）；scorecard 的 Vulnerabilities 门随之恢复。
 6. **全量 fast 套件首轮因机器内存不足 OOM**（spawn UNKNOWN / Zone Allocation failed，环境问题），改 `--test-concurrency=2` 后 0 fail。
 7. **GitHub Pages 不能设响应头**：CSP 只能走 `<meta>`（`unsafe-inline` 是 Astro 内联引导脚本 / shiki 内联样式所需）；无 HSTS 等头。
 8. **覆盖率无仪表**：占比数字填 null（`policy.md` 已写明）。
@@ -520,4 +520,14 @@ Tokens（`site/src/styles/global.css`，`prefers-color-scheme` 切换）：
 | S-5 | verify-e2e 的 playwright 来自 `~/.100x` | 保留（README 已写明）；记限制 |
 
 复验（2026-12-28 13:18–13:26 实测）：build 43 页；verify-static ok（42 路由 / 1248 内链 / 0 锚点缺失）；verify-e2e **32/32**（axe 全级别 0 违例、卡片 inline style 断言通过）；verify-load ok（gate 生效，p95 51.1ms，机器空时 11.31ms）；`node --test test/workflows.test.mjs` 13/13；`npx eslint .` clean；`validate --prose` ok。
+
+---
+
+## 19. 第 2 轮审查 Approve 与 CI 回归修复（2026-12-28）
+
+- **第 2 轮独立审查（对象 `9b556b2`）：Approve**。第 1 轮 7 条发现逐条核实已修；无新阻塞项；唯一遗留是非阻塞证据文本（`evidence/V7-verify-static.json` 里 1236 残留、`test_ledger.md` T-03 的 1236）→ 已改 1248。
+- **CI 回归（push 后暴露）**：`ci` workflow 的 `scorecard` job 失败：`Vulnerabilities scores 0, below the floor 10`。原因：OSV 扫到 `site/package-lock.json` 里 astro 5.18.2 的 13 条已知漏洞（另 6 条传递依赖：css-what / domutils / svgo 链）。基线（3842333）CI 是绿的 —— 这是本任务引入的回归。其余 job（lint、skill-lint、coderabbit、4 个 test 组合）当时已过。
+- **修复**：`astro 5.18.2 → 7.5.3`；`@astrojs/react 4.4.2 → 7.1.11`（peer 要 astro ^7.4.9，补 `@types/react` 19.3.4、`@types/react-dom` 19.3.0、`oxc-transform-react` 0.156.0）；`overrides` 把 svgo 传递链的 `css-what → 8.1.0`、`domutils → 4.1.2`。
+- **升级后回归**：`npm audit --omit=dev` → **0 vulnerabilities**；build 43 页；verify-static ok（42 路由 / 1248 内链 / 0 锚点）；verify-e2e **32/32**（3D WebGL、motion inline style、axe 0 违例、reduced-motion、移动端、深色均不变）；verify-load ok；verify-online 待新一轮 pages 部署后复跑。
+- **教训**：新增依赖前先跑 `npm audit` / OSV；本仓 scorecard 的 `Vulnerabilities` floor 是 10，lockfile 里任何已知漏洞都会把 CI 拉红。
 
