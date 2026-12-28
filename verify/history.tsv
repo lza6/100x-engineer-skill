@@ -1922,3 +1922,7 @@ ts	id	event	commit	hash	note	result
 2026-12-28T15:24:17Z	release-dispatch	run	4929e8d	2495b676e71f8700	exit 0, 0.6 s	holds
 2026-12-28T15:24:18Z	release-pin	sync	4929e8d	7cb82d861278e2b7	ci.yml test 作业加 macos PR 门禁 + workflows.test 新增断言后重跑通过	holds
 2026-12-28T15:24:18Z	release-dispatch	sync	4929e8d	2495b676e71f8700	ci.yml test 作业加 macos PR 门禁 + workflows.test 新增断言后重跑通过	holds
+2026-12-28T16:33:15Z	release-pin	run	906fdb6	f6c6b1dfaff8f93b	exit 0, 0.8 s	holds
+2026-12-28T16:33:16Z	release-dispatch	run	906fdb6	e5b70e23852d0054	exit 0, 0.5 s	holds
+2026-12-28T16:33:17Z	release-pin	sync	906fdb6	f6c6b1dfaff8f93b	ci.yml 改成 fromJSON 动态 matrix（PR 去掉 macos）后再跑通过	holds
+2026-12-28T16:33:17Z	release-dispatch	sync	906fdb6	e5b70e23852d0054	ci.yml 改成 fromJSON 动态 matrix（PR 去掉 macos）后再跑通过	holds

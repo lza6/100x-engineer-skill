@@ -153,13 +153,13 @@ test('every workflow pins every action to a commit, and holds only the permissio
 });
 
 test('the macOS legs of the test job are out of the pull request gate and still run on a push to main', () => {
-  const steps = jobBlock(read('ci.yml'), 'test').split(/\n(?= {6}- )/).slice(1);
-  assert.ok(steps.length > 0, 'the test job has steps');
-  const guard = /if: \$\{\{ !\(github\.event_name == 'pull_request' && matrix\.os == 'macos-latest'\) \}\}/;
-  const reason = steps.filter((step) => /github\.event_name == 'pull_request' && matrix\.os == 'macos-latest'/.test(step) && !/!\(/.test(step));
-  assert.equal(reason.length, 1, 'one step says why the macOS legs do not run on a pull request');
-  assert.match(reason[0], /macos-latest/, 'the step names the runner it stands out of the gate');
-  for (const step of steps.filter((step) => step !== reason[0])) assert.match(step, guard, 'a step of the test job runs without the pull request guard: ' + step.split('\n')[0]);
+  const job = jobBlock(read('ci.yml'), 'test');
+  const matrix = /^ {8}os: (.+)$/m.exec(job)?.[1] ?? '';
+  assert.match(matrix, /fromJSON\(/, 'the matrix reads the event and turns the list into a JSON array');
+  assert.match(matrix, /github\.event_name == 'pull_request'/, 'the matrix reads the event');
+  assert.match(matrix, /'\["ubuntu-latest"\]'/, 'a pull request gets ubuntu only');
+  assert.match(matrix, /'\["ubuntu-latest", "macos-latest"\]'/, 'a push to main still gets macOS');
+  assert.doesNotMatch(job, /^ {6}- if:/m, 'the legs leave the matrix instead of being skipped step by step: a skipped step still needs a macOS runner to start the job');
 });
 
 test('the release workflow builds in one job with read access, and publishes and attests in another', () => {

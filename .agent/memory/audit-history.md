@@ -26,3 +26,8 @@
 - 扫描 `*.md` → 计划类候选 5 份（2 份指南 + 1 份收官报告 + 2 份 tasks 日志）；任务台账见 `reports/plan-doc-audit-2026-12-28.md`。
 - 判定：VIBE 指南 25 项、下一步改进指南 12 项 → 已闭环 36、阻塞 1（P3-002 bakeoff）；另有 4 项限制/需用户决策（Q6 统计账号、Search Console、BASE 硬编码、astro check）；无伪闭环/未闭环。
 - 用户 2026-12-28 AskUserQuestion 拍板「归档并删除全部」→ 5 份归档到 `docs/archive/plans/20261228/`（`archive-manifest.md`，cmp 一致），删除原文件与空目录（`计划书/`、`tasks/`、`docs/计划书/`）；活引用改 archive 路径。
+
+## 2026-12-28 · 第四轮（v0.2.2 证据强度与 CI 治理）执行与审查
+
+- 独立审查（只读子代理，审 `4929e8d..27b6f04`）：**Request Changes** —— P2-103 的 step 级 `if` 无效（被跳过的步骤仍要 macOS runner 起 job；run 52331493734 的 macos-latest 22 steps 为空、cancelled）；`evidence/P2-101.json` 数字错（14→11 条替换；trust-run-notes 0/30→0/4）；§17 与任务文件仍写「仅文档未改代码」。已修：matrix 级 `fromJSON`（PR 只有 ubuntu）、数字更正、§17 与任务文件改写。
+- CI 27b6f04（run 52331493734）：ubuntu 22/24、windows 22、lint、skill-lint、scorecard、coderabbit success；macos-latest 22 cancelled、24 success → ci-green failure（fork 容量，环境）；pages / audit-status / scorecard workflow success。
