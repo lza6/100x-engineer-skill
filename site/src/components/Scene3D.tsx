@@ -275,7 +275,7 @@ export default function Scene3D({ variant }: { variant: Variant }) {
     const cores = nav.hardwareConcurrency ?? 8;
     const lowEnd =
       cores <= 2 ||
-      window.innerWidth < 820 ||
+      window.innerWidth <= 820 ||
       (nav.deviceMemory !== undefined && nav.deviceMemory <= 2) ||
       nav.connection?.saveData === true;
 

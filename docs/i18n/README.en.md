@@ -389,6 +389,8 @@ Make a copy of that file. In the copy, remove `!Number.isInteger(amount) ||` fro
 
 ## Docs
 
+Online site: [lza6.github.io/100x-engineer-skill](https://lza6.github.io/100x-engineer-skill/) (Chinese and English).
+
 | Page | What is in it |
 |---|---|
 | [Install, in full](../install.md) | every install option, and every file the installer touches |

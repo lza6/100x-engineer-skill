@@ -369,6 +369,14 @@ try {
   }));
   check("mobile: nav opens with 19 links", navOpen.open === true && navOpen.links === 19, JSON.stringify(navOpen));
   await mpage.screenshot({ path: path.join(SHOTS, "doc-mobile-nav.png") });
+  await mpage.addScriptTag({ path: path.join(SITE, "node_modules", "axe-core", "axe.min.js") });
+  const mobileAxe = await mpage.evaluate(async () => {
+    const res = await window.axe.run(document, {
+      runOnly: { type: "tag", values: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"] },
+    });
+    return res.violations.map((v) => ({ id: v.id, impact: v.impact, nodes: v.nodes.length }));
+  });
+  check("mobile: axe with nav open — no wcag violations", mobileAxe.length === 0, JSON.stringify(mobileAxe));
   await mpage.click('.mobile-nav a[href="/100x-engineer-skill/docs/cli/"]');
   await mpage.waitForURL(/\/docs\/cli\/$/);
   check(

@@ -154,11 +154,12 @@ function rewriteTaskLists(body) {
 }
 
 // 没有 h2、只有 h3 的文档（install）会出现 h1→h3 的 heading-order 告警；整体上提一级。
+// hasH2 按整篇（去代码块）判定：mapOutsideCode 按代码块分段，分段判定会把夹在代码块间的 ### 误上提。
 function normalizeHeadingLevels(body) {
-  return mapOutsideCode(body, (chunk) => {
-    if (/^## /m.test(chunk)) return chunk;
-    return chunk.replace(/^(#{3,4}) /gm, (leading) => `${leading.slice(1)} `);
-  });
+  if (/^## /m.test(body.replace(/```[\s\S]*?```/g, ''))) return body;
+  return mapOutsideCode(body, (chunk) =>
+    chunk.replace(/^(#{3,4}) /gm, (_, hashes) => `${hashes.slice(1)} `),
+  );
 }
 
 function writeDoc(lang, slug, groupId, order, desc) {
