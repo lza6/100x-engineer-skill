@@ -1,8 +1,18 @@
-Seeded defect in a throwaway copy of HEAD: the tick no longer tells the thread to delete the task after the end.
-FAIL tick. mode schedule, clock none, night open: the tick does not say to delete the task after the end
-FAIL tick. mode schedule, clock running, night none: the tick does not say to delete the task after the end
-FAIL tick. mode schedule, clock running, night open: the tick does not say to delete the task after the end
-FAIL tick. mode schedule, clock running, night ended: the tick does not say to delete the task after the end
-FAIL tick. mode schedule, clock running, night past: the tick does not say to delete the task after the end
-FAIL tick. mode schedule, clock running, night unreadable: the tick does not say to delete the task after the end
-FAIL tick. mode schedule, clock passed, night open: the tick does not say to delete the task after the end
+# made by 100x verify mutate
+# command: node verify/watchdog-gate.check.mjs tick
+# defect: lib/clock.mjs:106 arithmetic: - becomes +
+# exit: 1
+# digest: b364aaeb16ca2710
+FAIL  watchdog-tick. a planted defect made the check fail at lib/clock.mjs:106: arithmetic: - becomes + (exit 1)
+file://<project>/lib/clock.mjs:123
+    workUntil: workUntil.toISOString(),
+                         ^
+
+RangeError: Invalid time value
+    at Date.toISOString (<anonymous>)
+    at clockStatus (file://<project>/lib/clock.mjs:123:26)
+    at watchdogEnd (file://<project>/lib/watchdog.mjs:19:17)
+    at tick (file://<project>/verify/watchdog-gate.check.mjs:224:45)
+    at file://<project>/verify/watchdog-gate.check.mjs:248:18
+
+Node.js v24.22.3

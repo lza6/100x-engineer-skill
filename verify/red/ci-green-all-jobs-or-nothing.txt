@@ -1,9 +1,8 @@
-Seeded defect in a throwaway copy of HEAD: ci-green counts a skipped job as a success.
-Changed: scripts/ci-green.mjs
-Command: node verify/gates.check.mjs --only ci-green-all-jobs-or-nothing
-Exit code: 1
-
-FAIL ci-green-all-jobs-or-nothing: 7 of 256 cases broke the property.
-FAIL   a success, b success, c skipped: ci-green says ok, expected not ok
-FAIL   a success, b skipped, c success: ci-green says ok, expected not ok
-FAIL   a success, b skipped, c skipped: ci-green says ok, expected not ok
+# made by 100x verify mutate
+# command: node verify/gates.check.mjs --only ci-green-all-jobs-or-nothing
+# defect: scripts/ci-green.mjs:25 word: 'success' becomes 'missing'
+# exit: 1
+# digest: f28ba3532d69ea3e
+FAIL  ci-green-all-jobs-or-nothing. a planted defect made the check fail at scripts/ci-green.mjs:25: word: 'success' becomes 'missing' (exit 1)
+FAIL ci-green-all-jobs-or-nothing: 1 counterexample in 256 cases.
+FAIL   a success, b success, c success: ci-green says not ok, expected ok

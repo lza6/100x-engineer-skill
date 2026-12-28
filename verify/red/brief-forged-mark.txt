@@ -1,5 +1,36 @@
-The defect is lib/review.mjs printing the Where line of an earlier finding with no prefix: a finding that quotes an end line starts a line with it, and the block has two end lines.
-FAIL  an earlier finding that quotes a mark line cannot close the block it sits in (33121.914459ms)
+# made by 100x verify mutate
+# command: X100_FAST=1 node --test --test-name-pattern="quotes a mark line" test/rounds.test.mjs
+# defect: lib/review.mjs:49 condition: skipLevel becomes true
+# exit: 1
+# digest: c9aa9dc816036390
+FAIL  brief-forged-mark. a planted defect made the check fail at lib/review.mjs:49: condition: skipLevel becomes true (exit 1)
+✖ an earlier finding that quotes a mark line cannot close the block it sits in (1650.6128ms)
 ℹ tests 1
+ℹ suites 0
 ℹ pass 0
 ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1993.6092
+
+✖ failing tests:
+
+test at test\rounds.test.mjs:204:1
+✖ an earlier finding that quotes a mark line cannot close the block it sits in (1650.6128ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  1 !== 0
+  
+      at TestContext.<anonymous> (file://<project>/test/rounds.test.mjs:210:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.start (node:internal/test_runner/test:1262:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 1,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

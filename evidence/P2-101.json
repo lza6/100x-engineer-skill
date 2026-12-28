@@ -1,0 +1,31 @@
+{
+  "task_id": "P2-101",
+  "status": "passed_with_limits",
+  "timestamp": "2026-12-28T22:45:00+08:00",
+  "round": "第四轮执行（v0.2.2 证据强度与 CI 治理）",
+  "commands_executed": [
+    {"cmd": "node bin/100x.mjs verify status (before)", "exit_code": 0, "raw_output_tail": "note: 71 of 110 holding properties rest on a failing run typed by hand; 111 red files = 40 made by 100x verify mutate (39 holds + 1 orphan readme-locales.txt) + 71 hand-written"},
+    {"cmd": "node bin/100x.mjs verify mutate ci-green-all-jobs-or-nothing --replace-red --max 10 (pilot)", "exit_code": 0, "raw_output_tail": "score 3 of 10 caught; verify/red/ci-green-all-jobs-or-nothing.txt now holds the first defect caught, made by this command; 4.2 s"},
+    {"cmd": "node bin/100x.mjs verify mutate --all --replace-red --max 30 --jobs 2", "exit_code": "interrupted (taskkill after group 30 of 98)", "raw_output_tail": "measuring 1..30 of 98 done (msg-precondition, the 13 msg-* group, svg-*, watchdog-*, trust-*, brief-*, release-pin, ...); stopped at group 31 (survives-wipe): verify/lifecycle.mjs assumes macOS or Linux paths, its baseline on Windows burns the 600 s timeout and 13 lifecycle groups would take ~2 h; completed groups were already written per run. After: hand 31, tool 80"},
+    {"cmd": "for the 18 remaining non-lifecycle hand rows: node bin/100x.mjs verify mutate <id> --replace-red --max 30 --jobs 2", "exit_code": 0, "raw_output_tail": "14 replaced (first caught defect written with the # made by 100x verify mutate header); 4 killed 0 (red not written: printed-text-from-outside-has-no-line-break 0/5, trust-run-notes 0/30, msg-locale 0/30, deadline-is-a-time 0/30); 3 refused: covers no JavaScript or TypeScript outside tests and verify/ (fuzz-image-copies-named-files, fuzz-targets-hold, release-dispatch)"},
+    {"cmd": "node bin/100x.mjs verify run release-pin; node bin/100x.mjs verify run release-dispatch; verify sync both (after the ci.yml / workflows.test edits made them stale)", "exit_code": 0, "raw_output_tail": "pass + synced"},
+    {"cmd": "node bin/100x.mjs verify status (after)", "exit_code": 0, "raw_output_tail": "exit 0; 110 holds + 4 waived; note: 20 of 110 holding properties rest on a failing run typed by hand (13 lifecycle + 3 no-code + 4 killed-0); tool-made red files: 91 of 111"}
+  ],
+  "files_changed": [
+    "verify/red/*.txt (71 hand-written replaced: 51 now tool-made in this round; 20 remain hand-written, listed below)",
+    "verify/mutation/*.txt (new reports for the measured rows; verify/mutation/_all.txt not written because the --all run was interrupted)",
+    "verify/history.tsv (mutate lines appended)"
+  ],
+  "remaining_hand_typed": {
+    "lifecycle_13": ["clone-leaves-pkg", "copy-whole", "dry-run-writes-nothing", "ends-honestly", "failed-copy-leaves-old-install", "keeps-owners-files", "links-into-copy", "no-cache-links", "rerun-changes-nothing", "survives-wipe", "uninstall-restores", "uninstall-twice-changes-nothing", "writes-only-its-roots"],
+    "no_editable_code_3": ["fuzz-image-copies-named-files", "fuzz-targets-hold", "release-dispatch"],
+    "killed_0_4": ["deadline-is-a-time", "msg-locale", "printed-text-from-outside-has-no-line-break", "trust-run-notes"]
+  },
+  "tests": [],
+  "limitations": [
+    "the 13 lifecycle rows stay hand-written on this machine: verify/lifecycle.mjs states its own assumption (macOS or Linux paths, no Windows), its baseline on Windows fails after 1480 s (v0.2.1 record) and mutate would cap each at 600 s; they were run and synced from WSL in the v0.2.1 round and the red files stayed as they were then",
+    "the 3 no-code rows cover only test/ or workflow files; the automatic edits read JavaScript outside tests and verify/, so they need --edits; left hand-written",
+    "the 4 killed-0 rows: this run planted no defect the check noticed, so verify/red was not written; they are check-strength gaps (mutate survivors) to read before rewriting the checks; left hand-written",
+    "many measured checks had low mutation scores (e.g. audit-evaluate-covers-every-pair-and-changes-nothing 1/30, scorecard-no-pass-below-a-floor 2/30); no --min was set, so exit 0; they are survivors for a later batch, not part of this task"
+  ]
+}

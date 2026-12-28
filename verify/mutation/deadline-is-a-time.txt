@@ -1,0 +1,79 @@
+$ X100_FAST=1 node --test --test-name-pattern="too long to be a date" test/clock.test.mjs
+mutate deadline-is-a-time
+files lib/clock.mjs
+planted 30 of 282 possible edits (sampled, seed 1, at most 30).
+killed    0. The check failed on a planted defect.
+survived  30. The check passed with the defect in place.
+invalid   0. The edit left code that does not parse, so it was not run.
+score     0 of 30 caught of the defects that ran, 0%.
+
+survivors. Each is a defect the check did not notice.
+  lib/clock.mjs:17  number: 1440 becomes 1441
+  lib/clock.mjs:36  condition: clock[3] === 'pm' && hours < 12 becomes true
+  lib/clock.mjs:36  compare: < becomes <=
+  lib/clock.mjs:37  word: 'am' becomes 'none'
+  lib/clock.mjs:37  word: 'am' becomes 'unreadable'
+  lib/clock.mjs:38  compare: > becomes >=
+  lib/clock.mjs:38  throw: throw new CliError(`"${text}" is not a time of day.`); becomes return text;
+  lib/clock.mjs:51  number: 60 becomes 61
+  lib/clock.mjs:55  arithmetic: - becomes +
+  lib/clock.mjs:55  throw: delete throw new CliError('The deadline is less than a minute away.');
+  lib/clock.mjs:55  throw: throw new CliError('The deadline is less than a minute away.'); becomes return root;
+  lib/clock.mjs:65  throw: delete throw new CliError('No fill clock is running, so there is nothing to stop. Set one with `100x...
+  lib/clock.mjs:85  condition: error.code === 'ENOENT' becomes false
+  lib/clock.mjs:88  condition: !record || Number.isNaN(Date.parse(record.setAt)) || Number.isNaN(Date.parse(record.deadline)) becomes true
+  lib/clock.mjs:88  operand: delete || Number.isNaN(Date.parse(record.deadline))
+  lib/clock.mjs:88  logic: || becomes &&
+  lib/clock.mjs:88  logic: || becomes &&
+  lib/clock.mjs:104  word: 'unreadable' becomes 'utf8'
+  lib/clock.mjs:109  word: 'running' becomes 'none'
+  lib/clock.mjs:109  word: 'passed' becomes 'ENOENT'
+  lib/clock.mjs:114  arithmetic: - becomes +
+  lib/clock.mjs:118  arithmetic: * becomes /
+  lib/clock.mjs:118  number: 60000 becomes 60001
+  lib/clock.mjs:134  compare: === becomes !==
+  lib/clock.mjs:134  word: 'unreadable' becomes 'utf8'
+  lib/clock.mjs:135  number: 0 becomes 1
+  lib/clock.mjs:145  word: 'none' becomes '0'
+  lib/clock.mjs:146  condition: status.state === 'unreadable' becomes true
+  lib/clock.mjs:147  word: 'passed' becomes '0'
+  lib/clock.mjs:152  condition: status.stopped becomes false
+
+next. Read each survivor: is it a gap in the check, or an edit that changes nothing? For a gap, add a case that fails with that defect in, then run this again. --min <percent> makes a lower score exit 1.
+
+What this cannot show. A survivor is a defect the check did not notice, or an edit that changes nothing a person could see (an equivalent defect). Only a reader can tell which.
+A count is about the defects planted and says nothing about the ones that were not.
+Edits are single and come from a fixed list, so a defect that needs two is not measured.
+The automatic edits read JavaScript and TypeScript. --edits takes a list of edits for any other language.
+
+every defect
+  survived  lib/clock.mjs:17  number: 1440 becomes 1441
+  survived  lib/clock.mjs:36  condition: clock[3] === 'pm' && hours < 12 becomes true
+  survived  lib/clock.mjs:36  compare: < becomes <=
+  survived  lib/clock.mjs:37  word: 'am' becomes 'none'
+  survived  lib/clock.mjs:37  word: 'am' becomes 'unreadable'
+  survived  lib/clock.mjs:38  compare: > becomes >=
+  survived  lib/clock.mjs:38  throw: throw new CliError(`"${text}" is not a time of day.`); becomes return text;
+  survived  lib/clock.mjs:51  number: 60 becomes 61
+  survived  lib/clock.mjs:55  arithmetic: - becomes +
+  survived  lib/clock.mjs:55  throw: delete throw new CliError('The deadline is less than a minute away.');
+  survived  lib/clock.mjs:55  throw: throw new CliError('The deadline is less than a minute away.'); becomes return root;
+  survived  lib/clock.mjs:65  throw: delete throw new CliError('No fill clock is running, so there is nothing to stop. Set one with `100x...
+  survived  lib/clock.mjs:85  condition: error.code === 'ENOENT' becomes false
+  survived  lib/clock.mjs:88  condition: !record || Number.isNaN(Date.parse(record.setAt)) || Number.isNaN(Date.parse(record.deadline)) becomes true
+  survived  lib/clock.mjs:88  operand: delete || Number.isNaN(Date.parse(record.deadline))
+  survived  lib/clock.mjs:88  logic: || becomes &&
+  survived  lib/clock.mjs:88  logic: || becomes &&
+  survived  lib/clock.mjs:104  word: 'unreadable' becomes 'utf8'
+  survived  lib/clock.mjs:109  word: 'running' becomes 'none'
+  survived  lib/clock.mjs:109  word: 'passed' becomes 'ENOENT'
+  survived  lib/clock.mjs:114  arithmetic: - becomes +
+  survived  lib/clock.mjs:118  arithmetic: * becomes /
+  survived  lib/clock.mjs:118  number: 60000 becomes 60001
+  survived  lib/clock.mjs:134  compare: === becomes !==
+  survived  lib/clock.mjs:134  word: 'unreadable' becomes 'utf8'
+  survived  lib/clock.mjs:135  number: 0 becomes 1
+  survived  lib/clock.mjs:145  word: 'none' becomes '0'
+  survived  lib/clock.mjs:146  condition: status.state === 'unreadable' becomes true
+  survived  lib/clock.mjs:147  word: 'passed' becomes '0'
+  survived  lib/clock.mjs:152  condition: status.stopped becomes false

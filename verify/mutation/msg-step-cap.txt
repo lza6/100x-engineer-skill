@@ -1,0 +1,78 @@
+$ X100_FAST=1 node --test --test-name-pattern="finish refuses too many try-first steps" test/finish.test.mjs
+mutate msg-step-cap
+files lib/finish.mjs
+planted 30 of 731 possible edits (sampled, seed 1, at most 30).
+killed    1. The check failed on a planted defect.
+survived  29. The check passed with the defect in place.
+invalid   0. The edit left code that does not parse, so it was not run.
+score     1 of 30 caught of the defects that ran, 3.3%.
+
+survivors. Each is a defect the check did not notice.
+  lib/finish.mjs:23  word: 'ship' becomes 'string'
+  lib/finish.mjs:46  word: 'shots' becomes 'fine'
+  lib/finish.mjs:63  condition: run.verdict === 'ship' becomes true
+  lib/finish.mjs:73  compare: === becomes !==
+  lib/finish.mjs:73  word: 'round' becomes 'ship'
+  lib/finish.mjs:73  word: 'round' becomes 'dud'
+  lib/finish.mjs:73  compare: >= becomes >
+  lib/finish.mjs:102  number: 240 becomes 241
+  lib/finish.mjs:116  arithmetic: + becomes -
+  lib/finish.mjs:137  number: 0 becomes 1
+  lib/finish.mjs:165  word: 'properties' becomes 'reviewed'
+  lib/finish.mjs:171  logic: && becomes ||
+  lib/finish.mjs:174  compare: > becomes >=
+  lib/finish.mjs:178  word: 'shots' becomes 'dud'
+  lib/finish.mjs:199  word: 'skills' becomes 'unreviewed'
+  lib/finish.mjs:214  condition: /(^|[\s;&|(`])100x\s/.test(run.runCmd ?? '') becomes true
+  lib/finish.mjs:241  word: 'unreviewed' becomes 'fine'
+  lib/finish.mjs:253  word: 'dud' becomes 'reviewed'
+  lib/finish.mjs:254  condition: owesRound && !call.noRoom becomes false
+  lib/finish.mjs:255  logic: && becomes ||
+  lib/finish.mjs:256  condition: !solo && call.enabled && call.configured && !tried && !mockup && !call.noRoom becomes false
+  lib/finish.mjs:274  word: 'round' becomes 'ship'
+  lib/finish.mjs:275  word: 'loops' becomes 'ship'
+  lib/finish.mjs:307  number: 0 becomes 1
+  lib/finish.mjs:325  compare: < becomes <=
+  lib/finish.mjs:330  word: 'ship' becomes 'string'
+  lib/finish.mjs:334  word: 'rev-parse' becomes 'ship'
+  lib/finish.mjs:336  condition: dirty becomes true
+  lib/finish.mjs:402  condition: fs.existsSync(stateFile(root, 'watchdog.json')) becomes false
+
+next. Read each survivor: is it a gap in the check, or an edit that changes nothing? For a gap, add a case that fails with that defect in, then run this again. --min <percent> makes a lower score exit 1.
+
+What this cannot show. A survivor is a defect the check did not notice, or an edit that changes nothing a person could see (an equivalent defect). Only a reader can tell which.
+A count is about the defects planted and says nothing about the ones that were not.
+Edits are single and come from a fixed list, so a defect that needs two is not measured.
+The automatic edits read JavaScript and TypeScript. --edits takes a list of edits for any other language.
+
+every defect
+  survived  lib/finish.mjs:23  word: 'ship' becomes 'string'
+  survived  lib/finish.mjs:46  word: 'shots' becomes 'fine'
+  survived  lib/finish.mjs:63  condition: run.verdict === 'ship' becomes true
+  survived  lib/finish.mjs:73  compare: === becomes !==
+  survived  lib/finish.mjs:73  word: 'round' becomes 'ship'
+  survived  lib/finish.mjs:73  word: 'round' becomes 'dud'
+  survived  lib/finish.mjs:73  compare: >= becomes >
+  survived  lib/finish.mjs:102  number: 240 becomes 241
+  survived  lib/finish.mjs:116  arithmetic: + becomes -
+  survived  lib/finish.mjs:137  number: 0 becomes 1
+  survived  lib/finish.mjs:165  word: 'properties' becomes 'reviewed'
+  survived  lib/finish.mjs:171  logic: && becomes ||
+  survived  lib/finish.mjs:174  compare: > becomes >=
+  survived  lib/finish.mjs:178  word: 'shots' becomes 'dud'
+  survived  lib/finish.mjs:199  word: 'skills' becomes 'unreviewed'
+  survived  lib/finish.mjs:214  condition: /(^|[\s;&|(`])100x\s/.test(run.runCmd ?? '') becomes true
+  survived  lib/finish.mjs:241  word: 'unreviewed' becomes 'fine'
+  survived  lib/finish.mjs:253  word: 'dud' becomes 'reviewed'
+  survived  lib/finish.mjs:254  condition: owesRound && !call.noRoom becomes false
+  survived  lib/finish.mjs:255  logic: && becomes ||
+  survived  lib/finish.mjs:256  condition: !solo && call.enabled && call.configured && !tried && !mockup && !call.noRoom becomes false
+  survived  lib/finish.mjs:274  word: 'round' becomes 'ship'
+  survived  lib/finish.mjs:275  word: 'loops' becomes 'ship'
+  killed    lib/finish.mjs:290  word: 'utf8' becomes 'ship'. exit 1
+  survived  lib/finish.mjs:307  number: 0 becomes 1
+  survived  lib/finish.mjs:325  compare: < becomes <=
+  survived  lib/finish.mjs:330  word: 'ship' becomes 'string'
+  survived  lib/finish.mjs:334  word: 'rev-parse' becomes 'ship'
+  survived  lib/finish.mjs:336  condition: dirty becomes true
+  survived  lib/finish.mjs:402  condition: fs.existsSync(stateFile(root, 'watchdog.json')) becomes false

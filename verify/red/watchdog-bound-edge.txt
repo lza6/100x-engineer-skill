@@ -1,5 +1,43 @@
-The defect is lib/watchdog.mjs with the bound written as >= instead of >: an end exactly 7 days away is refused, so the edge is not where the sentence says it is.
-FAIL  the 7 day bound is exact: an end 7 days away is an end and one a millisecond further is not (5415.115167ms)
+# made by 100x verify mutate
+# command: X100_FAST=1 node --test --test-name-pattern="the 7 day bound is exact" test/watchdog.test.mjs
+# defect: lib/watchdog.mjs:18 compare: === becomes !==
+# exit: 1
+# digest: 411e45677597f7e5
+FAIL  watchdog-bound-edge. a planted defect made the check fail at lib/watchdog.mjs:18: compare: === becomes !== (exit 1)
+✖ the 7 day bound is exact: an end 7 days away is an end and one a millisecond further is not (320.7588ms)
 ℹ tests 1
+ℹ suites 0
 ℹ pass 0
 ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 697.0712
+
+✖ failing tests:
+
+test at test\watchdog.test.mjs:205:1
+✖ the 7 day bound is exact: an end 7 days away is an end and one a millisecond further is not (320.7588ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    {
+  +   exact: false,
+  -   exact: true,
+      over: false,
+  +   under: false
+  -   under: true
+    }
+  
+      at TestContext.<anonymous> (file://<project>/test/watchdog.test.mjs:224:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.start (node:internal/test_runner/test:1262:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: { under: false, exact: false, over: false },
+    expected: { under: true, exact: true, over: false },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }

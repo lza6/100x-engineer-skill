@@ -1,2 +1,7 @@
-Seeded defect in a throwaway copy of HEAD: the check leaves a file behind in the folder it was asked to read.
-FAIL readonly. the script changed the folder it was asked to read
+# made by 100x verify mutate
+# command: node verify/svg-root.check.mjs readonly
+# defect: skills/100x/assets/asset-check.mjs:104 number: 2 becomes 3
+# exit: 1
+# digest: e2aaeb4ed86ecd7d
+FAIL  svg-reads-only. a planted defect made the check fail at skills/100x/assets/asset-check.mjs:104: number: 2 becomes 3 (exit 1)
+FAIL readonly. the script printed no opens line (exit 1)

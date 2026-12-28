@@ -1,0 +1,77 @@
+$ X100_FAST=1 node --test --test-name-pattern="the review brief puts its own rule first|a round after the first|the judge tasks and the night child task" test/trust.test.mjs
+mutate brief-boundary
+files lib/night.mjs, lib/review.mjs, lib/trust.mjs
+planted 30 of 1171 possible edits (sampled, seed 1, at most 30).
+killed    2. The check failed on a planted defect.
+survived  28. The check passed with the defect in place.
+invalid   0. The edit left code that does not parse, so it was not run.
+score     2 of 30 caught of the defects that ran, 6.7%.
+
+survivors. Each is a defect the check did not notice.
+  lib/night.mjs:20  word: 'the' becomes '0'
+  lib/night.mjs:20  word: 'and' becomes 'night'
+  lib/night.mjs:22  word: 'project' becomes 'an'
+  lib/night.mjs:43  word: 'utf8' becomes 'current'
+  lib/night.mjs:46  word: 'string' becomes '0'
+  lib/night.mjs:56  word: 'mockup' becomes 'a'
+  lib/night.mjs:57  number: 0 becomes 1
+  lib/night.mjs:81  word: 'waiting' becomes 'night'
+  lib/night.mjs:103  condition: pending.state === 'pending' becomes false
+  lib/night.mjs:156  word: 'blocked' becomes '0'
+  lib/night.mjs:164  boolean: false becomes true
+  lib/night.mjs:166  compare: === becomes !==
+  lib/night.mjs:219  word: 'implementation' becomes 'a'
+  lib/night.mjs:224  condition: !project becomes false
+  lib/night.mjs:248  compare: === becomes !==
+  lib/night.mjs:248  logic: && becomes ||
+  lib/night.mjs:296  word: 'blocked' becomes 'the'
+  lib/review.mjs:19  word: 'major' becomes 'nit'
+  lib/review.mjs:28  word: 'reject' becomes 'minor'
+  lib/review.mjs:46  condition: OTHER_SECTION.test(line) becomes false
+  lib/review.mjs:163  word: 'Rules' becomes 'accept'
+  lib/review.mjs:260  boolean: false becomes true
+  lib/review.mjs:322  word: 'Goal' becomes 'accept'
+  lib/review.mjs:325  word: 'Assumptions' becomes 'accept'
+  lib/review.mjs:351  compare: !== becomes ===
+  lib/review.mjs:421  condition: !fs.existsSync(loopAskFile(root, name)) becomes false
+  lib/review.mjs:497  word: 'async' becomes 'nit'
+  lib/review.mjs:497  word: 'async' becomes 'accept'
+
+next. Read each survivor: is it a gap in the check, or an edit that changes nothing? For a gap, add a case that fails with that defect in, then run this again. --min <percent> makes a lower score exit 1.
+
+What this cannot show. A survivor is a defect the check did not notice, or an edit that changes nothing a person could see (an equivalent defect). Only a reader can tell which.
+A count is about the defects planted and says nothing about the ones that were not.
+Edits are single and come from a fixed list, so a defect that needs two is not measured.
+The automatic edits read JavaScript and TypeScript. --edits takes a list of edits for any other language.
+
+every defect
+  survived  lib/night.mjs:20  word: 'the' becomes '0'
+  survived  lib/night.mjs:20  word: 'and' becomes 'night'
+  survived  lib/night.mjs:22  word: 'project' becomes 'an'
+  survived  lib/night.mjs:43  word: 'utf8' becomes 'current'
+  survived  lib/night.mjs:46  word: 'string' becomes '0'
+  survived  lib/night.mjs:56  word: 'mockup' becomes 'a'
+  survived  lib/night.mjs:57  number: 0 becomes 1
+  survived  lib/night.mjs:81  word: 'waiting' becomes 'night'
+  survived  lib/night.mjs:103  condition: pending.state === 'pending' becomes false
+  survived  lib/night.mjs:156  word: 'blocked' becomes '0'
+  survived  lib/night.mjs:164  boolean: false becomes true
+  survived  lib/night.mjs:166  compare: === becomes !==
+  survived  lib/night.mjs:219  word: 'implementation' becomes 'a'
+  survived  lib/night.mjs:224  condition: !project becomes false
+  survived  lib/night.mjs:248  compare: === becomes !==
+  survived  lib/night.mjs:248  logic: && becomes ||
+  survived  lib/night.mjs:296  word: 'blocked' becomes 'the'
+  survived  lib/review.mjs:19  word: 'major' becomes 'nit'
+  survived  lib/review.mjs:28  word: 'reject' becomes 'minor'
+  survived  lib/review.mjs:46  condition: OTHER_SECTION.test(line) becomes false
+  killed    lib/review.mjs:124  condition: !fs.existsSync(where) becomes true. exit 1
+  killed    lib/review.mjs:127  word: 'utf8' becomes 'accept'. exit 1
+  survived  lib/review.mjs:163  word: 'Rules' becomes 'accept'
+  survived  lib/review.mjs:260  boolean: false becomes true
+  survived  lib/review.mjs:322  word: 'Goal' becomes 'accept'
+  survived  lib/review.mjs:325  word: 'Assumptions' becomes 'accept'
+  survived  lib/review.mjs:351  compare: !== becomes ===
+  survived  lib/review.mjs:421  condition: !fs.existsSync(loopAskFile(root, name)) becomes false
+  survived  lib/review.mjs:497  word: 'async' becomes 'nit'
+  survived  lib/review.mjs:497  word: 'async' becomes 'accept'

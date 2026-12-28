@@ -1,6 +1,11 @@
-Seeded defect in a throwaway copy of HEAD: the check no longer compares the built checksum with the one on the page.
-FAIL  the pin check passes the file the install page names and refuses every other one (5.933041ms)
-FAIL  the command exits 1 on a difference, and --report prints the checksum to pin and exits 0 (536.970792ms)
+# made by 100x verify mutate
+# command: X100_FAST=1 node --test --test-name-pattern="the pin check passes the file|the command exits 1 on a difference" test/workflows.test.mjs
+# defect: scripts/release-pin.mjs:26 word: 'sha256' becomes 'docs'
+# exit: 1
+# digest: 7837c543d15014da
+FAIL  release-pin. a planted defect made the check fail at scripts/release-pin.mjs:26: word: 'sha256' becomes 'docs' (exit 1)
+✖ the pin check passes the file the install page names and refuses every other one (2.2616ms)
+✖ the command exits 1 on a difference, and --report prints the checksum to pin and exits 0 (68.4061ms)
 ℹ tests 2
 ℹ suites 0
 ℹ pass 0
@@ -8,37 +13,30 @@ FAIL  the command exits 1 on a difference, and --report prints the checksum to p
 ℹ cancelled 0
 ℹ skipped 0
 ℹ todo 0
-ℹ duration_ms 1978.92875
+ℹ duration_ms 397.288
 
-FAIL  failing tests:
+✖ failing tests:
 
-test at test/workflows.test.mjs:130:1
-FAIL  the pin check passes the file the install page names and refuses every other one (5.933041ms)
-  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
-  
-  true !== false
-  
-      at TestContext.<anonymous> (file:///private/tmp/red/test/workflows.test.mjs:138:10)
-      at Test.runInAsyncScope (node:async_hooks:226:14)
+test at test\workflows.test.mjs:221:1
+✖ the pin check passes the file the install page names and refuses every other one (2.2616ms)
+  Error: Digest method not supported
+      at new Hash (node:internal/crypto/hash:143:21)
+      at Object.createHash (node:crypto:151:10)
+      at checkPin (file://<project>/scripts/release-pin.mjs:26:24)
+      at TestContext.<anonymous> (file://<project>/test/workflows.test.mjs:223:16)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
       at Test.run (node:internal/test_runner/test:1402:25)
       at Test.start (node:internal/test_runner/test:1262:17)
-      at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17) {
-    generatedMessage: true,
-    code: 'ERR_ASSERTION',
-    actual: true,
-    expected: false,
-    operator: 'strictEqual',
-    diff: 'simple'
-  }
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17)
 
-test at test/workflows.test.mjs:156:1
-FAIL  the command exits 1 on a difference, and --report prints the checksum to pin and exits 0 (536.970792ms)
-  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+test at test\workflows.test.mjs:247:1
+✖ the command exits 1 on a difference, and --report prints the checksum to pin and exits 0 (68.4061ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /SHA-256 of this build: [0-9a-f]{64}/. Input:
   
-  0 !== 1
+  ''
   
-      at TestContext.<anonymous> (file:///private/tmp/red/test/workflows.test.mjs:160:10)
-      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at TestContext.<anonymous> (file://<project>/test/workflows.test.mjs:252:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
       at Test.run (node:internal/test_runner/test:1402:25)
       at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
       at Test.postRun (node:internal/test_runner/test:1542:19)
@@ -46,8 +44,8 @@ FAIL  the command exits 1 on a difference, and --report prints the checksum to p
       at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
     generatedMessage: true,
     code: 'ERR_ASSERTION',
-    actual: 0,
-    expected: 1,
-    operator: 'strictEqual',
+    actual: '',
+    expected: /SHA-256 of this build: [0-9a-f]{64}/,
+    operator: 'match',
     diff: 'simple'
   }

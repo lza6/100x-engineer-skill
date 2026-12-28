@@ -1,9 +1,10 @@
-Seeded defect in a throwaway copy of HEAD: statusOf stops comparing the audit time with the last change, so a stale audit reads as a pass.
-Changed: scripts/audit-status.mjs
-Command: node verify/gates.check.mjs --only audit-pass-needs-fresh-known-green
-Exit code: 1
-
-FAIL audit-pass-needs-fresh-known-green: 45 of 3150 cases broke the property.
-FAIL   ath {"risk":"safe","analyzedAt":"2026-01-09T00:00:00Z"} changedAt 1768003200000: statusOf says pass, a pass needs a known green verdict that was read after the last change
-FAIL   ath {"risk":"safe","alerts":-1,"analyzedAt":"2026-01-09T00:00:00Z"} changedAt 1768003200000: statusOf says pass, a pass needs a known green verdict that was read after the last change
-FAIL   ath {"risk":"safe","alerts":0,"analyzedAt":"2026-01-09T00:00:00Z"} changedAt 1768003200000: statusOf says pass, a pass needs a known green verdict that was read after the last change
+# made by 100x verify mutate
+# command: node verify/gates.check.mjs --only audit-pass-needs-fresh-known-green
+# defect: scripts/audit-status.mjs:57 condition: typeof alerts !== 'number' || !Number.isInteger(alerts) || alerts < 0 becomes true
+# exit: 1
+# digest: 1c827dba5da92ee8
+FAIL  audit-pass-needs-fresh-known-green. a planted defect made the check fail at scripts/audit-status.mjs:57: condition: typeof alerts !== 'number' || !Number.isInteger(alerts) || alerts < 0 becomes true (exit 1)
+FAIL audit-pass-needs-fresh-known-green: 6 counterexamples in 2100 cases.
+FAIL   socket {"risk":"safe","alerts":0,"analyzedAt":"2026-01-10T00:00:00.000Z"} changedAt 1768003200000: statusOf says not pass, a pass needs a known green verdict that was read after the last change
+FAIL   socket {"risk":"safe","alerts":0,"analyzedAt":"2026-01-11T00:00:00Z"} changedAt 1768003200000: statusOf says not pass, a pass needs a known green verdict that was read after the last change
+FAIL   socket {"risk":"low","alerts":0,"analyzedAt":"2026-01-10T00:00:00.000Z"} changedAt 1768003200000: statusOf says not pass, a pass needs a known green verdict that was read after the last change

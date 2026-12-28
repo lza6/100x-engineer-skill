@@ -1,0 +1,71 @@
+$ X100_FAST=1 node --test --test-name-pattern="quotes a mark line" test/rounds.test.mjs
+mutate brief-forged-mark
+files lib/review.mjs, lib/trust.mjs
+planted 30 of 564 possible edits (sampled, seed 1, at most 30).
+killed    8. The check failed on a planted defect.
+survived  22. The check passed with the defect in place.
+invalid   0. The edit left code that does not parse, so it was not run.
+score     8 of 30 caught of the defects that ran, 26.7%.
+
+survivors. Each is a defect the check did not notice.
+  lib/review.mjs:19  word: 'nit' becomes 'accept'
+  lib/review.mjs:28  word: 'reject' becomes 'accept'
+  lib/review.mjs:28  word: 'reject' becomes 'minor'
+  lib/review.mjs:28  word: 'defer' becomes 'accept'
+  lib/review.mjs:55  condition: heading becomes false
+  lib/review.mjs:87  word: 'blocker' becomes 'reject'
+  lib/review.mjs:95  number: 15 becomes 16
+  lib/review.mjs:155  compare: > becomes >=
+  lib/review.mjs:164  word: 'Scope' becomes 'major'
+  lib/review.mjs:236  condition: findings.length === 0 becomes false
+  lib/review.mjs:260  word: 'unreadable' becomes 'nit'
+  lib/review.mjs:293  word: 'ship' becomes 'i'
+  lib/review.mjs:337  compare: === becomes !==
+  lib/review.mjs:351  condition: stack.kind !== 'unknown' becomes false
+  lib/review.mjs:370  condition: found.length becomes true
+  lib/review.mjs:400  word: 'ship' becomes 'i'
+  lib/review.mjs:413  word: 'loops' becomes 'accept'
+  lib/review.mjs:420  throw: delete throw new CliError(`A loop name is one short word with hyphens, for example pass-1 or round-2....
+  lib/review.mjs:421  throw: delete throw new CliError(`No ask file for loop ${name}. Write ${loopAskFile(root, name)} first: what...
+  lib/review.mjs:484  word: 'async' becomes 'i'
+  lib/review.mjs:485  word: 'harness' becomes 'major'
+  lib/review.mjs:501  word: 'harness' becomes 'nit'
+
+next. Read each survivor: is it a gap in the check, or an edit that changes nothing? For a gap, add a case that fails with that defect in, then run this again. --min <percent> makes a lower score exit 1.
+
+What this cannot show. A survivor is a defect the check did not notice, or an edit that changes nothing a person could see (an equivalent defect). Only a reader can tell which.
+A count is about the defects planted and says nothing about the ones that were not.
+Edits are single and come from a fixed list, so a defect that needs two is not measured.
+The automatic edits read JavaScript and TypeScript. --edits takes a list of edits for any other language.
+
+every defect
+  survived  lib/review.mjs:19  word: 'nit' becomes 'accept'
+  survived  lib/review.mjs:28  word: 'reject' becomes 'accept'
+  survived  lib/review.mjs:28  word: 'reject' becomes 'minor'
+  survived  lib/review.mjs:28  word: 'defer' becomes 'accept'
+  killed    lib/review.mjs:49  condition: skipLevel becomes true. exit 1
+  killed    lib/review.mjs:54  condition: !hit becomes true. exit 1
+  killed    lib/review.mjs:54  condition: !hit becomes false. exit 1
+  survived  lib/review.mjs:55  condition: heading becomes false
+  killed    lib/review.mjs:58  condition: detail becomes false. exit 1
+  survived  lib/review.mjs:87  word: 'blocker' becomes 'reject'
+  survived  lib/review.mjs:95  number: 15 becomes 16
+  killed    lib/review.mjs:101  condition: decision !== 'defer' && !CHECKABLE.test(reason) becomes true. exit 1
+  killed    lib/review.mjs:114  condition: entries.has(id) becomes true. exit 1
+  survived  lib/review.mjs:155  compare: > becomes >=
+  survived  lib/review.mjs:164  word: 'Scope' becomes 'major'
+  killed    lib/review.mjs:232  word: 'utf8' becomes 'minor'. exit 1
+  survived  lib/review.mjs:236  condition: findings.length === 0 becomes false
+  survived  lib/review.mjs:260  word: 'unreadable' becomes 'nit'
+  killed    lib/review.mjs:268  word: 'utf8' becomes 'i'. exit 1
+  survived  lib/review.mjs:293  word: 'ship' becomes 'i'
+  survived  lib/review.mjs:337  compare: === becomes !==
+  survived  lib/review.mjs:351  condition: stack.kind !== 'unknown' becomes false
+  survived  lib/review.mjs:370  condition: found.length becomes true
+  survived  lib/review.mjs:400  word: 'ship' becomes 'i'
+  survived  lib/review.mjs:413  word: 'loops' becomes 'accept'
+  survived  lib/review.mjs:420  throw: delete throw new CliError(`A loop name is one short word with hyphens, for example pass-1 or round-2....
+  survived  lib/review.mjs:421  throw: delete throw new CliError(`No ask file for loop ${name}. Write ${loopAskFile(root, name)} first: what...
+  survived  lib/review.mjs:484  word: 'async' becomes 'i'
+  survived  lib/review.mjs:485  word: 'harness' becomes 'major'
+  survived  lib/review.mjs:501  word: 'harness' becomes 'nit'

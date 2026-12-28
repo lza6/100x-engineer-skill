@@ -1,0 +1,75 @@
+$ node verify/watchdog-gate.check.mjs pure
+mutate watchdog-pure
+files lib/clock.mjs, lib/night.mjs, lib/watchdog.mjs
+planted 30 of 997 possible edits (sampled, seed 1, at most 30).
+killed    4. The check failed on a planted defect.
+survived  26. The check passed with the defect in place.
+invalid   0. The edit left code that does not parse, so it was not run.
+score     4 of 30 caught of the defects that ran, 13.3%.
+
+survivors. Each is a defect the check did not notice.
+  lib/clock.mjs:17  number: 60 becomes 61
+  lib/clock.mjs:38  compare: > becomes >=
+  lib/clock.mjs:44  compare: > becomes >=
+  lib/clock.mjs:109  number: 0 becomes 1
+  lib/clock.mjs:147  word: 'passed' becomes 'ENOENT'
+  lib/night.mjs:22  word: '-' becomes 'night'
+  lib/night.mjs:22  logic: || becomes &&
+  lib/night.mjs:96  compare: === becomes !==
+  lib/night.mjs:103  word: 'pending' becomes 'a'
+  lib/night.mjs:136  logic: && becomes ||
+  lib/night.mjs:166  word: 'mockup' becomes '0'
+  lib/night.mjs:207  word: 'overnight' becomes 'an'
+  lib/night.mjs:214  boolean: false becomes true
+  lib/night.mjs:225  word: 'finished' becomes '0'
+  lib/night.mjs:225  word: 'finished' becomes 'a'
+  lib/night.mjs:232  boolean: true becomes false
+  lib/night.mjs:241  compare: === becomes !==
+  lib/night.mjs:246  word: 'waiting' becomes '0'
+  lib/night.mjs:267  condition: !project becomes true
+  lib/night.mjs:289  word: 'running' becomes 'night'
+  lib/night.mjs:296  word: 'blocked' becomes '0'
+  lib/night.mjs:312  compare: === becomes !==
+  lib/watchdog.mjs:18  word: 'off' becomes 'running'
+  lib/watchdog.mjs:23  boolean: true becomes false
+  lib/watchdog.mjs:33  condition: night && !night.ended && Date.parse(night.until) > now.getTime() becomes false
+  lib/watchdog.mjs:54  word: 'pending' becomes 'running'
+
+next. Read each survivor: is it a gap in the check, or an edit that changes nothing? For a gap, add a case that fails with that defect in, then run this again. --min <percent> makes a lower score exit 1.
+
+What this cannot show. A survivor is a defect the check did not notice, or an edit that changes nothing a person could see (an equivalent defect). Only a reader can tell which.
+A count is about the defects planted and says nothing about the ones that were not.
+Edits are single and come from a fixed list, so a defect that needs two is not measured.
+The automatic edits read JavaScript and TypeScript. --edits takes a list of edits for any other language.
+
+every defect
+  survived  lib/clock.mjs:17  number: 60 becomes 61
+  survived  lib/clock.mjs:38  compare: > becomes >=
+  survived  lib/clock.mjs:44  compare: > becomes >=
+  killed    lib/clock.mjs:106  arithmetic: - becomes +. exit 1
+  survived  lib/clock.mjs:109  number: 0 becomes 1
+  survived  lib/clock.mjs:147  word: 'passed' becomes 'ENOENT'
+  survived  lib/night.mjs:22  word: '-' becomes 'night'
+  survived  lib/night.mjs:22  logic: || becomes &&
+  killed    lib/night.mjs:29  word: 'utf8' becomes 'the'. exit 1
+  killed    lib/night.mjs:40  word: 'waiting' becomes 'a'. exit 1
+  survived  lib/night.mjs:96  compare: === becomes !==
+  survived  lib/night.mjs:103  word: 'pending' becomes 'a'
+  survived  lib/night.mjs:136  logic: && becomes ||
+  survived  lib/night.mjs:166  word: 'mockup' becomes '0'
+  survived  lib/night.mjs:207  word: 'overnight' becomes 'an'
+  survived  lib/night.mjs:214  boolean: false becomes true
+  survived  lib/night.mjs:225  word: 'finished' becomes '0'
+  survived  lib/night.mjs:225  word: 'finished' becomes 'a'
+  survived  lib/night.mjs:232  boolean: true becomes false
+  survived  lib/night.mjs:241  compare: === becomes !==
+  survived  lib/night.mjs:246  word: 'waiting' becomes '0'
+  survived  lib/night.mjs:267  condition: !project becomes true
+  survived  lib/night.mjs:289  word: 'running' becomes 'night'
+  survived  lib/night.mjs:296  word: 'blocked' becomes '0'
+  survived  lib/night.mjs:312  compare: === becomes !==
+  survived  lib/watchdog.mjs:18  word: 'off' becomes 'running'
+  survived  lib/watchdog.mjs:23  boolean: true becomes false
+  survived  lib/watchdog.mjs:33  condition: night && !night.ended && Date.parse(night.until) > now.getTime() becomes false
+  killed    lib/watchdog.mjs:33  logic: && becomes ||. exit 1
+  survived  lib/watchdog.mjs:54  word: 'pending' becomes 'running'

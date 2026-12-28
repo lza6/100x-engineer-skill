@@ -1,2 +1,7 @@
-Seeded defect in a throwaway copy of HEAD: the check is the old loose one again: the tag named anywhere in the first 16 KB opens the file.
-FAIL refuses. 6880 of 8800 files whose first element is not named svg opened: 1920 of 8800. f1.svg is not an SVG: its root element is not named svg; f10.svg is not an SVG: its root element is not named svg; f1000.svg is not an SVG: its ro
+# made by 100x verify mutate
+# command: node verify/svg-root.check.mjs refuses
+# defect: skills/100x/assets/asset-check.mjs:60 condition: char === quote becomes true
+# exit: 1
+# digest: af768fa8c07e4aae
+FAIL  svg-refuses. a planted defect made the check fail at skills/100x/assets/asset-check.mjs:60: condition: char === quote becomes true (exit 1)
+FAIL refuses. 160 of 12324 files whose first element is not named svg opened: 12164 of 12324. f0.svg is not an SVG: its root element is not named svg; f1.svg is not an SVG: its root element is not named svg; f10.svg is not an SVG: its roo

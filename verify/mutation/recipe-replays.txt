@@ -1,0 +1,64 @@
+$ node verify/recipe.check.mjs shape
+mutate recipe-replays
+files lib/recipe.mjs
+planted 30 of 38 possible edits (sampled, seed 1, at most 30).
+killed    15. The check failed on a planted defect.
+survived  15. The check passed with the defect in place.
+invalid   0. The edit left code that does not parse, so it was not run.
+score     15 of 30 caught of the defects that ran, 50%.
+
+survivors. Each is a defect the check did not notice.
+  lib/recipe.mjs:25  condition: steps.length becomes true
+  lib/recipe.mjs:26  condition: initScript !== undefined becomes false
+  lib/recipe.mjs:26  compare: !== becomes ===
+  lib/recipe.mjs:27  word: 'sha256' becomes 'hex'
+  lib/recipe.mjs:27  word: 'hex' becomes 'fill'
+  lib/recipe.mjs:27  word: 'hex' becomes 'type'
+  lib/recipe.mjs:27  word: 'hex' becomes 'sha256'
+  lib/recipe.mjs:29  condition: waitFor becomes true
+  lib/recipe.mjs:29  condition: waitFor becomes false
+  lib/recipe.mjs:34  condition: !recipe becomes true
+  lib/recipe.mjs:34  condition: !recipe becomes false
+  lib/recipe.mjs:36  condition: recipe.steps becomes false
+  lib/recipe.mjs:37  condition: recipe.initScript becomes false
+  lib/recipe.mjs:38  condition: recipe.waitFor becomes true
+  lib/recipe.mjs:38  condition: recipe.waitFor becomes false
+
+next. Read each survivor: is it a gap in the check, or an edit that changes nothing? For a gap, add a case that fails with that defect in, then run this again. --min <percent> makes a lower score exit 1.
+
+What this cannot show. A survivor is a defect the check did not notice, or an edit that changes nothing a person could see (an equivalent defect). Only a reader can tell which.
+A count is about the defects planted and says nothing about the ones that were not.
+Edits are single and come from a fixed list, so a defect that needs two is not measured.
+The automatic edits read JavaScript and TypeScript. --edits takes a list of edits for any other language.
+
+every defect
+  killed    lib/recipe.mjs:11  condition: key === undefined becomes false. exit 1
+  killed    lib/recipe.mjs:11  compare: === becomes !==. exit 1
+  killed    lib/recipe.mjs:13  condition: key === 'fill' becomes true. exit 1
+  killed    lib/recipe.mjs:13  condition: key === 'fill' becomes false. exit 1
+  killed    lib/recipe.mjs:13  compare: === becomes !==. exit 1
+  killed    lib/recipe.mjs:13  word: 'fill' becomes 'type'. exit 1
+  killed    lib/recipe.mjs:13  word: 'fill' becomes 'sha256'. exit 1
+  killed    lib/recipe.mjs:13  word: 'fill' becomes 'hex'. exit 1
+  killed    lib/recipe.mjs:14  condition: key === 'type' becomes true. exit 1
+  killed    lib/recipe.mjs:14  condition: key === 'type' becomes false. exit 1
+  killed    lib/recipe.mjs:14  compare: === becomes !==. exit 1
+  killed    lib/recipe.mjs:14  word: 'type' becomes 'fill'. exit 1
+  killed    lib/recipe.mjs:14  word: 'type' becomes 'sha256'. exit 1
+  killed    lib/recipe.mjs:14  word: 'type' becomes 'hex'. exit 1
+  killed    lib/recipe.mjs:20  number: 0 becomes 1. exit 1
+  survived  lib/recipe.mjs:25  condition: steps.length becomes true
+  survived  lib/recipe.mjs:26  condition: initScript !== undefined becomes false
+  survived  lib/recipe.mjs:26  compare: !== becomes ===
+  survived  lib/recipe.mjs:27  word: 'sha256' becomes 'hex'
+  survived  lib/recipe.mjs:27  word: 'hex' becomes 'fill'
+  survived  lib/recipe.mjs:27  word: 'hex' becomes 'type'
+  survived  lib/recipe.mjs:27  word: 'hex' becomes 'sha256'
+  survived  lib/recipe.mjs:29  condition: waitFor becomes true
+  survived  lib/recipe.mjs:29  condition: waitFor becomes false
+  survived  lib/recipe.mjs:34  condition: !recipe becomes true
+  survived  lib/recipe.mjs:34  condition: !recipe becomes false
+  survived  lib/recipe.mjs:36  condition: recipe.steps becomes false
+  survived  lib/recipe.mjs:37  condition: recipe.initScript becomes false
+  survived  lib/recipe.mjs:38  condition: recipe.waitFor becomes true
+  survived  lib/recipe.mjs:38  condition: recipe.waitFor becomes false

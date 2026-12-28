@@ -62,6 +62,21 @@ const ogUrlRe = /<meta property="og:url" content="([^"]+)"/;
 const ogImageRe = /<meta property="og:image" content="([^"]+)"/;
 const jsonLdRe = /<script type="application\/ld\+json">([\s\S]*?)<\/script>/g;
 
+// 标题层级不跳级（h1→h3）：docs 没有 ## 时的上提逻辑或手写层级错了都会在这里暴露。
+const headingJumps = (html) => {
+  const headings = [
+    ...html
+      .replace(/<script[\s\S]*?<\/script>/g, "")
+      .replace(/<style[\s\S]*?<\/style>/g, "")
+      .matchAll(/<h([1-6])[ >]/g),
+  ].map((m) => Number(m[1]));
+  const jumps = [];
+  for (let i = 1; i < headings.length; i += 1) {
+    if (headings[i] > headings[i - 1] + 1) jumps.push([headings[i - 1], headings[i]]);
+  }
+  return jumps;
+};
+
 for (const { route, file, lang, alt } of routes) {
   if (!exists(file)) {
     fail(`missing page: ${file}`);
@@ -91,19 +106,8 @@ for (const { route, file, lang, alt } of routes) {
   const h1s = [...html.matchAll(h1Re)];
   if (h1s.length !== 1) fail(`${route}: expected 1 <h1>, found ${h1s.length}`);
 
-  // 标题层级不跳级（h1→h3）：docs 没有 ## 时的上提逻辑或手写层级错了都会在这里暴露。
-  const headings = [
-    ...html
-      .replace(/<script[\s\S]*?<\/script>/g, "")
-      .replace(/<style[\s\S]*?<\/style>/g, "")
-      .matchAll(/<h([1-6])[ >]/g),
-  ].map((m) => Number(m[1]));
-  for (let i = 1; i < headings.length; i += 1) {
-    if (headings[i] > headings[i - 1] + 1) {
-      fail(`${route}: heading jumps h${headings[i - 1]} -> h${headings[i]}`);
-      break;
-    }
-  }
+  const [jump] = headingJumps(html);
+  if (jump) fail(`${route}: heading jumps h${jump[0]} -> h${jump[1]}`);
 
   if (!html.includes(`<html lang="${lang}"`)) fail(`${route}: html lang != ${lang}`);
   if (!html.includes('property="og:title"')) fail(`${route}: no og:title`);
@@ -131,6 +135,8 @@ else {
   const html = read("404.html");
   if (!html.includes('name="robots" content="noindex"')) fail("404: no noindex");
   if (!/<h1>/.test(html)) fail("404: no <h1>");
+  const [jump] = headingJumps(html);
+  if (jump) fail(`404: heading jumps h${jump[0]} -> h${jump[1]}`);
 }
 
 // robots.txt

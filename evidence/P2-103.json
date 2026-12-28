@@ -1,0 +1,27 @@
+{
+  "task_id": "P2-103",
+  "status": "passed (local)",
+  "timestamp": "2026-12-28T22:30:00+08:00",
+  "round": "第四轮执行（v0.2.2 证据强度与 CI 治理）",
+  "commands_executed": [
+    {"cmd": "edit .github/workflows/ci.yml: test job gets one step for github.event_name == 'pull_request' && matrix.os == 'macos-latest' that prints the reason and succeeds; every other step of the job gets if: ${{ !(github.event_name == 'pull_request' && matrix.os == 'macos-latest') }}", "exit_code": 0, "raw_output_tail": "no job-level if: (a skipped job fails ci-green); push to main still runs the macOS legs"},
+    {"cmd": "edit test/workflows.test.mjs: new test 'the macOS legs of the test job are out of the pull request gate and still run on a push to main'", "exit_code": 0, "raw_output_tail": "one reason step; every other step of the test job carries the pull request guard"},
+    {"cmd": "node --test test/workflows.test.mjs", "exit_code": 0, "raw_output_tail": "tests 14, pass 14, fail 0 (was 13 + the new guard)"},
+    {"cmd": "npx eslint .", "exit_code": 0, "raw_output_tail": "0 errors (a first run failed no-regex-spaces at the split regex, fixed to /\\n(?= {6}- )/)"},
+    {"cmd": "node bin/100x.mjs verify run release-pin; verify run release-dispatch; verify sync both", "exit_code": 0, "raw_output_tail": "pass + synced (both cover test/workflows.test.mjs)"},
+    {"cmd": "node bin/100x.mjs verify status", "exit_code": 0, "raw_output_tail": "110 holds + 4 waived"}
+  ],
+  "files_changed": [
+    ".github/workflows/ci.yml",
+    "test/workflows.test.mjs",
+    "verify/ledger.tsv",
+    "verify/history.tsv"
+  ],
+  "tests": [
+    {"name": "test/workflows.test.mjs", "type": "unit", "status": "pass", "evidence": "14 tests pass, includes the new macOS pull request gate guard"}
+  ],
+  "limitations": [
+    "the local gate is green; whether a push to main turns ci-green green is recorded after the push in workflow_status.md: the macOS legs still run on push and the fork's hosted macOS runners may still be cancelled by capacity (same as before)",
+    "the pull request path is covered by the workflow test (step conditions) but not by a live pull request run in this round"
+  ]
+}

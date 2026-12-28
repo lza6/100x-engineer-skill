@@ -1,6 +1,21 @@
-FAIL  shape. fill step 0 lost the selector of a fill
-FAIL  shape. goto fill step 1 lost the selector of a fill
-FAIL  shape. click fill step 1 lost the selector of a fill
-FAIL  shape. tap fill step 1 lost the selector of a fill
-FAIL  shape. dblclick fill step 1 lost the selector of a fill
-FAIL  shape. 612 more cases
+# made by 100x verify mutate
+# command: node verify/recipe.check.mjs shape
+# defect: lib/recipe.mjs:11 condition: key === undefined becomes false
+# exit: 1
+# digest: 118c89f2c646ccb9
+FAIL  recipe-replays. a planted defect made the check fail at lib/recipe.mjs:11: condition: key === undefined becomes false (exit 1)
+file://<project>/lib/recipe.mjs:12
+    const value = step[key];
+                      ^
+
+TypeError: Cannot read properties of null (reading 'undefined')
+    at file://<project>/lib/recipe.mjs:12:23
+    at Array.map (<anonymous>)
+    at redactSteps (file://<project>/lib/recipe.mjs:9:16)
+    at check (file://<project>/verify/recipe.check.mjs:78:19)
+    at file://<project>/verify/recipe.check.mjs:96:47
+    at ModuleJob.run (node:internal/modules/esm/module_job:561:25)
+    at async node:internal/modules/esm/loader:647:26
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:101:5)
+
+Node.js v24.22.3

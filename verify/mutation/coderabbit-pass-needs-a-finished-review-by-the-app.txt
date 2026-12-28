@@ -1,0 +1,72 @@
+$ node verify/gates.check.mjs --only coderabbit-pass-needs-a-finished-review-by-the-app
+mutate coderabbit-pass-needs-a-finished-review-by-the-app
+files scripts/coderabbit-gate.mjs
+planted 30 of 560 possible edits (sampled, seed 1, at most 30).
+killed    7. The check failed on a planted defect.
+survived  23. The check passed with the defect in place.
+invalid   0. The edit left code that does not parse, so it was not run.
+score     7 of 30 caught of the defects that ran, 23.3%.
+
+survivors. Each is a defect the check did not notice.
+  scripts/coderabbit-gate.mjs:42  word: 'string' becomes 'CodeRabbit'
+  scripts/coderabbit-gate.mjs:56  word: 'waiting' becomes 'CHANGES_REQUESTED'
+  scripts/coderabbit-gate.mjs:78  operand: delete && title.toLowerCase() === 'finished'
+  scripts/coderabbit-gate.mjs:78  word: 'finished' becomes 'completed'
+  scripts/coderabbit-gate.mjs:78  word: 'passed' becomes 'CHANGES_REQUESTED'
+  scripts/coderabbit-gate.mjs:80  boolean: true becomes false
+  scripts/coderabbit-gate.mjs:95  word: 'x-github-api-version' becomes 'waiting'
+  scripts/coderabbit-gate.mjs:110  throw: throw new Error(`${route} has more than 2000 entries`); becomes return route;
+  scripts/coderabbit-gate.mjs:138  word: '--sha' becomes 'waiting'
+  scripts/coderabbit-gate.mjs:138  word: '--pr' becomes 'waiting'
+  scripts/coderabbit-gate.mjs:138  word: '--draft' becomes 'coderabbitai'
+  scripts/coderabbit-gate.mjs:138  word: '--timeout' becomes 'string'
+  scripts/coderabbit-gate.mjs:144  arithmetic: + becomes -
+  scripts/coderabbit-gate.mjs:144  number: 1 becomes 0
+  scripts/coderabbit-gate.mjs:144  word: '--' becomes 'CodeRabbit'
+  scripts/coderabbit-gate.mjs:160  throw: throw new Error('--draft must be true or false.'); becomes return args;
+  scripts/coderabbit-gate.mjs:161  word: 'true' becomes 'CHANGES_REQUESTED'
+  scripts/coderabbit-gate.mjs:189  word: 'true' becomes 'CodeRabbit'
+  scripts/coderabbit-gate.mjs:206  word: 'passed' becomes 'waiting'
+  scripts/coderabbit-gate.mjs:206  word: 'FAIL' becomes 'CHANGES_REQUESTED'
+  scripts/coderabbit-gate.mjs:206  word: 'PASS' becomes 'CodeRabbit'
+  scripts/coderabbit-gate.mjs:209  compare: === becomes !==
+  scripts/coderabbit-gate.mjs:210  word: 'true' becomes 'completed'
+
+next. Read each survivor: is it a gap in the check, or an edit that changes nothing? For a gap, add a case that fails with that defect in, then run this again. --min <percent> makes a lower score exit 1.
+
+What this cannot show. A survivor is a defect the check did not notice, or an edit that changes nothing a person could see (an equivalent defect). Only a reader can tell which.
+A count is about the defects planted and says nothing about the ones that were not.
+Edits are single and come from a fixed list, so a defect that needs two is not measured.
+The automatic edits read JavaScript and TypeScript. --edits takes a list of edits for any other language.
+
+every defect
+  survived  scripts/coderabbit-gate.mjs:42  word: 'string' becomes 'CodeRabbit'
+  survived  scripts/coderabbit-gate.mjs:56  word: 'waiting' becomes 'CHANGES_REQUESTED'
+  killed    scripts/coderabbit-gate.mjs:59  word: 'string' becomes 'waiting'. exit 1
+  killed    scripts/coderabbit-gate.mjs:64  boolean: false becomes true. exit 1
+  killed    scripts/coderabbit-gate.mjs:66  condition: review?.user?.login !== BOT becomes true. exit 1
+  killed    scripts/coderabbit-gate.mjs:67  compare: === becomes !==. exit 1
+  killed    scripts/coderabbit-gate.mjs:68  compare: === becomes !==. exit 1
+  killed    scripts/coderabbit-gate.mjs:68  word: 'APPROVED' becomes 'coderabbitai'. exit 1
+  killed    scripts/coderabbit-gate.mjs:68  word: 'APPROVED' becomes 'string'. exit 1
+  survived  scripts/coderabbit-gate.mjs:78  operand: delete && title.toLowerCase() === 'finished'
+  survived  scripts/coderabbit-gate.mjs:78  word: 'finished' becomes 'completed'
+  survived  scripts/coderabbit-gate.mjs:78  word: 'passed' becomes 'CHANGES_REQUESTED'
+  survived  scripts/coderabbit-gate.mjs:80  boolean: true becomes false
+  survived  scripts/coderabbit-gate.mjs:95  word: 'x-github-api-version' becomes 'waiting'
+  survived  scripts/coderabbit-gate.mjs:110  throw: throw new Error(`${route} has more than 2000 entries`); becomes return route;
+  survived  scripts/coderabbit-gate.mjs:138  word: '--sha' becomes 'waiting'
+  survived  scripts/coderabbit-gate.mjs:138  word: '--pr' becomes 'waiting'
+  survived  scripts/coderabbit-gate.mjs:138  word: '--draft' becomes 'coderabbitai'
+  survived  scripts/coderabbit-gate.mjs:138  word: '--timeout' becomes 'string'
+  survived  scripts/coderabbit-gate.mjs:144  arithmetic: + becomes -
+  survived  scripts/coderabbit-gate.mjs:144  number: 1 becomes 0
+  survived  scripts/coderabbit-gate.mjs:144  word: '--' becomes 'CodeRabbit'
+  survived  scripts/coderabbit-gate.mjs:160  throw: throw new Error('--draft must be true or false.'); becomes return args;
+  survived  scripts/coderabbit-gate.mjs:161  word: 'true' becomes 'CHANGES_REQUESTED'
+  survived  scripts/coderabbit-gate.mjs:189  word: 'true' becomes 'CodeRabbit'
+  survived  scripts/coderabbit-gate.mjs:206  word: 'passed' becomes 'waiting'
+  survived  scripts/coderabbit-gate.mjs:206  word: 'FAIL' becomes 'CHANGES_REQUESTED'
+  survived  scripts/coderabbit-gate.mjs:206  word: 'PASS' becomes 'CodeRabbit'
+  survived  scripts/coderabbit-gate.mjs:209  compare: === becomes !==
+  survived  scripts/coderabbit-gate.mjs:210  word: 'true' becomes 'completed'

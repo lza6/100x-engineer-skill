@@ -1,0 +1,57 @@
+$ X100_FAST=1 node --test --test-name-pattern="no clock and no night|a clock that has passed|a clock file that cannot be read|a night that has not ended|watchdog.mode off|with a running clock|stopped early gives no end|more than 7 days away|second task is refused" test/watchdog.test.mjs
+mutate watchdog-refusal
+files lib/commands/watchdog.mjs, lib/watchdog.mjs
+planted 30 of 166 possible edits (sampled, seed 1, at most 30).
+killed    22. The check failed on a planted defect.
+survived  8. The check passed with the defect in place.
+invalid   0. The edit left code that does not parse, so it was not run.
+score     22 of 30 caught of the defects that ran, 73.3%.
+
+survivors. Each is a defect the check did not notice.
+  lib/commands/watchdog.mjs:39  word: 'minutes' becomes 'record'
+  lib/commands/watchdog.mjs:39  word: 'minutes' becomes 'clear'
+  lib/commands/watchdog.mjs:45  throw: throw new CliError('Usage: 100x watchdog prompt|record <id>|clear'); becomes return argv;
+  lib/watchdog.mjs:54  word: 'pending' becomes 'off'
+  lib/watchdog.mjs:60  word: 'damaged' becomes 'off'
+  lib/watchdog.mjs:60  word: 'damaged' becomes 'pending'
+  lib/watchdog.mjs:60  word: 'damaged' becomes 'utf8'
+  lib/watchdog.mjs:67  word: 'pending' becomes 'utf8'
+
+next. Read each survivor: is it a gap in the check, or an edit that changes nothing? For a gap, add a case that fails with that defect in, then run this again. --min <percent> makes a lower score exit 1.
+
+What this cannot show. A survivor is a defect the check did not notice, or an edit that changes nothing a person could see (an equivalent defect). Only a reader can tell which.
+A count is about the defects planted and says nothing about the ones that were not.
+Edits are single and come from a fixed list, so a defect that needs two is not measured.
+The automatic edits read JavaScript and TypeScript. --edits takes a list of edits for any other language.
+
+every defect
+  killed    lib/commands/watchdog.mjs:22  word: 'watchdog' becomes 'record'. exit 1
+  killed    lib/commands/watchdog.mjs:22  word: 'watchdog' becomes 'minutes'. exit 1
+  killed    lib/commands/watchdog.mjs:36  condition: sub === 'prompt' becomes false. exit 1
+  killed    lib/commands/watchdog.mjs:36  compare: === becomes !==. exit 1
+  survived  lib/commands/watchdog.mjs:39  word: 'minutes' becomes 'record'
+  survived  lib/commands/watchdog.mjs:39  word: 'minutes' becomes 'clear'
+  killed    lib/commands/watchdog.mjs:44  word: 'clear' becomes 'watchdog'. exit 1
+  killed    lib/commands/watchdog.mjs:44  word: 'clear' becomes 'prompt'. exit 1
+  killed    lib/commands/watchdog.mjs:44  word: 'clear' becomes 'record'. exit 1
+  survived  lib/commands/watchdog.mjs:45  throw: throw new CliError('Usage: 100x watchdog prompt|record <id>|clear'); becomes return argv;
+  killed    lib/watchdog.mjs:12  arithmetic: - becomes +. exit 1
+  killed    lib/watchdog.mjs:18  compare: === becomes !==. exit 1
+  killed    lib/watchdog.mjs:23  condition: !tooFar(clock.deadline, now) becomes true. exit 1
+  killed    lib/watchdog.mjs:34  boolean: true becomes false. exit 1
+  killed    lib/watchdog.mjs:39  word: 'passed' becomes 'running'. exit 1
+  killed    lib/watchdog.mjs:39  word: 'passed' becomes 'damaged'. exit 1
+  killed    lib/watchdog.mjs:39  word: 'passed' becomes 'utf8'. exit 1
+  killed    lib/watchdog.mjs:40  condition: far becomes false. exit 1
+  killed    lib/watchdog.mjs:46  condition: !end.ok becomes true. exit 1
+  killed    lib/watchdog.mjs:46  throw: throw new CliError(`No watchdog. ${end.reason}`); becomes return root;. exit 1
+  killed    lib/watchdog.mjs:54  compare: === becomes !==. exit 1
+  survived  lib/watchdog.mjs:54  word: 'pending' becomes 'off'
+  killed    lib/watchdog.mjs:60  condition: pending.state === 'damaged' becomes true. exit 1
+  survived  lib/watchdog.mjs:60  word: 'damaged' becomes 'off'
+  survived  lib/watchdog.mjs:60  word: 'damaged' becomes 'pending'
+  survived  lib/watchdog.mjs:60  word: 'damaged' becomes 'utf8'
+  survived  lib/watchdog.mjs:67  word: 'pending' becomes 'utf8'
+  killed    lib/watchdog.mjs:99  word: 'utf8' becomes 'running'. exit 1
+  killed    lib/watchdog.mjs:99  word: 'utf8' becomes 'passed'. exit 1
+  killed    lib/watchdog.mjs:104  throw: delete throw new CliError(held ? `A watchdog is already recorded, task ${held}. Delete that scheduled.... exit 1

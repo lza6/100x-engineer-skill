@@ -1,0 +1,76 @@
+$ node verify/gates.check.mjs --only audit-pass-needs-fresh-known-green
+mutate audit-pass-needs-fresh-known-green
+files scripts/audit-status.mjs
+planted 30 of 833 possible edits (sampled, seed 1, at most 30).
+killed    3. The check failed on a planted defect.
+survived  27. The check passed with the defect in place.
+invalid   0. The edit left code that does not parse, so it was not run.
+score     3 of 30 caught of the defects that ran, 10%.
+
+survivors. Each is a defect the check did not notice.
+  scripts/audit-status.mjs:25  number: 60 becomes 61
+  scripts/audit-status.mjs:29  number: 1 becomes 0
+  scripts/audit-status.mjs:67  word: 'unknown' becomes 'blue'
+  scripts/audit-status.mjs:108  word: 'number' becomes 'brightgreen'
+  scripts/audit-status.mjs:108  logic: && becomes ||
+  scripts/audit-status.mjs:111  logic: || becomes &&
+  scripts/audit-status.mjs:122  word: 'pending' becomes 'blue'
+  scripts/audit-status.mjs:152  word: 'Feb' becomes 'brightgreen'
+  scripts/audit-status.mjs:152  word: 'Apr' becomes 'maxPendingDays'
+  scripts/audit-status.mjs:152  word: 'Jul' becomes 'source'
+  scripts/audit-status.mjs:152  word: 'Aug' becomes 'source'
+  scripts/audit-status.mjs:152  word: 'Aug' becomes 'ceiling'
+  scripts/audit-status.mjs:152  word: 'Sep' becomes 'blue'
+  scripts/audit-status.mjs:169  word: 'string' becomes 'required'
+  scripts/audit-status.mjs:169  word: 'unknown' becomes 'maxPendingDays'
+  scripts/audit-status.mjs:199  word: '--is-shallow-repository' becomes 'required'
+  scripts/audit-status.mjs:200  word: '-1' becomes 'ceiling'
+  scripts/audit-status.mjs:200  word: '--' becomes 'ceiling'
+  scripts/audit-status.mjs:235  word: '---' becomes 'maxPendingDays'
+  scripts/audit-status.mjs:235  word: '---' becomes 'blue'
+  scripts/audit-status.mjs:241  word: 'Notices' becomes 'required'
+  scripts/audit-status.mjs:244  word: '--policy' becomes 'brightgreen'
+  scripts/audit-status.mjs:244  word: '--badges' becomes 'maxPendingDays'
+  scripts/audit-status.mjs:250  condition: !FLAGS.includes(args[at]) becomes true
+  scripts/audit-status.mjs:250  condition: !FLAGS.includes(args[at]) becomes false
+  scripts/audit-status.mjs:283  word: 'utf8' becomes 'ceiling'
+  scripts/audit-status.mjs:295  word: 'true' becomes 'brightgreen'
+
+next. Read each survivor: is it a gap in the check, or an edit that changes nothing? For a gap, add a case that fails with that defect in, then run this again. --min <percent> makes a lower score exit 1.
+
+What this cannot show. A survivor is a defect the check did not notice, or an edit that changes nothing a person could see (an equivalent defect). Only a reader can tell which.
+A count is about the defects planted and says nothing about the ones that were not.
+Edits are single and come from a fixed list, so a defect that needs two is not measured.
+The automatic edits read JavaScript and TypeScript. --edits takes a list of edits for any other language.
+
+every defect
+  survived  scripts/audit-status.mjs:25  number: 60 becomes 61
+  survived  scripts/audit-status.mjs:29  number: 1 becomes 0
+  killed    scripts/audit-status.mjs:57  condition: typeof alerts !== 'number' || !Number.isInteger(alerts) || alerts < 0 becomes true. exit 1
+  killed    scripts/audit-status.mjs:57  word: 'number' becomes 'maxPendingDays'. exit 1
+  survived  scripts/audit-status.mjs:67  word: 'unknown' becomes 'blue'
+  survived  scripts/audit-status.mjs:108  word: 'number' becomes 'brightgreen'
+  survived  scripts/audit-status.mjs:108  logic: && becomes ||
+  survived  scripts/audit-status.mjs:111  logic: || becomes &&
+  survived  scripts/audit-status.mjs:122  word: 'pending' becomes 'blue'
+  survived  scripts/audit-status.mjs:152  word: 'Feb' becomes 'brightgreen'
+  survived  scripts/audit-status.mjs:152  word: 'Apr' becomes 'maxPendingDays'
+  survived  scripts/audit-status.mjs:152  word: 'Jul' becomes 'source'
+  survived  scripts/audit-status.mjs:152  word: 'Aug' becomes 'source'
+  survived  scripts/audit-status.mjs:152  word: 'Aug' becomes 'ceiling'
+  survived  scripts/audit-status.mjs:152  word: 'Sep' becomes 'blue'
+  survived  scripts/audit-status.mjs:169  word: 'string' becomes 'required'
+  survived  scripts/audit-status.mjs:169  word: 'unknown' becomes 'maxPendingDays'
+  survived  scripts/audit-status.mjs:199  word: '--is-shallow-repository' becomes 'required'
+  survived  scripts/audit-status.mjs:200  word: '-1' becomes 'ceiling'
+  survived  scripts/audit-status.mjs:200  word: '--' becomes 'ceiling'
+  survived  scripts/audit-status.mjs:235  word: '---' becomes 'maxPendingDays'
+  survived  scripts/audit-status.mjs:235  word: '---' becomes 'blue'
+  survived  scripts/audit-status.mjs:241  word: 'Notices' becomes 'required'
+  survived  scripts/audit-status.mjs:244  word: '--policy' becomes 'brightgreen'
+  survived  scripts/audit-status.mjs:244  word: '--badges' becomes 'maxPendingDays'
+  survived  scripts/audit-status.mjs:250  condition: !FLAGS.includes(args[at]) becomes true
+  survived  scripts/audit-status.mjs:250  condition: !FLAGS.includes(args[at]) becomes false
+  survived  scripts/audit-status.mjs:283  word: 'utf8' becomes 'ceiling'
+  survived  scripts/audit-status.mjs:295  word: 'true' becomes 'brightgreen'
+  killed    scripts/audit-status.mjs:312  logic: && becomes ||. exit 3

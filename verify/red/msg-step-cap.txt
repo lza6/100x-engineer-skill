@@ -1,4 +1,10 @@
-FAIL  finish refuses too many try-first steps (5206.480208ms)
+# made by 100x verify mutate
+# command: X100_FAST=1 node --test --test-name-pattern="finish refuses too many try-first steps" test/finish.test.mjs
+# defect: lib/finish.mjs:290 word: 'utf8' becomes 'ship'
+# exit: 1
+# digest: 3d73d2a3a5387f9d
+FAIL  msg-step-cap. a planted defect made the check fail at lib/finish.mjs:290: word: 'utf8' becomes 'ship' (exit 1)
+✖ finish refuses too many try-first steps (1194.2741ms)
 ℹ tests 1
 ℹ suites 0
 ℹ pass 0
@@ -6,25 +12,25 @@ FAIL  finish refuses too many try-first steps (5206.480208ms)
 ℹ cancelled 0
 ℹ skipped 0
 ℹ todo 0
-ℹ duration_ms 6310.248333
+ℹ duration_ms 1690.7682
 
-FAIL  failing tests:
+✖ failing tests:
 
-test at test/finish.test.mjs:150:3
-FAIL  finish refuses too many try-first steps (5206.480208ms)
-  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+test at test\finish.test.mjs:172:3
+✖ finish refuses too many try-first steps (1194.2741ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /tryFirst has 5 steps, 4 at most/. Input:
   
-  0 !== 1
+  "100x: The argument 'encoding' is invalid encoding. Received 'ship'\n"
   
-      at TestContext.<anonymous> (file:///private/tmp/red/msg-step-cap/test/finish.test.mjs:154:12)
-      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at TestContext.<anonymous> (file://<project>/test/finish.test.mjs:177:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
       at Test.run (node:internal/test_runner/test:1402:25)
       at Test.start (node:internal/test_runner/test:1262:17)
       at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17) {
     generatedMessage: true,
     code: 'ERR_ASSERTION',
-    actual: 0,
-    expected: 1,
-    operator: 'strictEqual',
+    actual: "100x: The argument 'encoding' is invalid encoding. Received 'ship'\n",
+    expected: /tryFirst has 5 steps, 4 at most/,
+    operator: 'match',
     diff: 'simple'
   }

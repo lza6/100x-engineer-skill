@@ -1,0 +1,74 @@
+$ X100_FAST=1 node --test --test-name-pattern="the 7 day bound is exact" test/watchdog.test.mjs
+mutate watchdog-bound-edge
+files lib/watchdog.mjs
+planted 30 of 108 possible edits (sampled, seed 1, at most 30).
+killed    5. The check failed on a planted defect.
+survived  25. The check passed with the defect in place.
+invalid   0. The edit left code that does not parse, so it was not run.
+score     5 of 30 caught of the defects that ran, 16.7%.
+
+survivors. Each is a defect the check did not notice.
+  lib/watchdog.mjs:18  word: 'off' becomes 'unreadable'
+  lib/watchdog.mjs:18  word: 'off' becomes 'pending'
+  lib/watchdog.mjs:22  condition: clock.state === 'running' && !clock.stopped becomes true
+  lib/watchdog.mjs:22  operand: delete && !clock.stopped
+  lib/watchdog.mjs:22  logic: && becomes ||
+  lib/watchdog.mjs:26  condition: clock.state === 'unreadable' becomes true
+  lib/watchdog.mjs:26  condition: clock.state === 'unreadable' becomes false
+  lib/watchdog.mjs:26  compare: === becomes !==
+  lib/watchdog.mjs:26  boolean: false becomes true
+  lib/watchdog.mjs:34  boolean: true becomes false
+  lib/watchdog.mjs:39  word: 'passed' becomes 'damaged'
+  lib/watchdog.mjs:40  condition: far becomes false
+  lib/watchdog.mjs:46  condition: !end.ok becomes true
+  lib/watchdog.mjs:54  word: 'pending' becomes 'off'
+  lib/watchdog.mjs:54  word: 'pending' becomes 'running'
+  lib/watchdog.mjs:54  word: 'pending' becomes 'passed'
+  lib/watchdog.mjs:54  word: 'pending' becomes 'utf8'
+  lib/watchdog.mjs:60  condition: pending.state === 'damaged' becomes true
+  lib/watchdog.mjs:60  word: 'damaged' becomes 'off'
+  lib/watchdog.mjs:60  word: 'damaged' becomes 'unreadable'
+  lib/watchdog.mjs:67  word: 'pending' becomes 'utf8'
+  lib/watchdog.mjs:99  word: 'utf8' becomes 'running'
+  lib/watchdog.mjs:99  word: 'utf8' becomes 'damaged'
+  lib/watchdog.mjs:104  throw: throw new CliError(held ? `A watchdog is already recorded, task ${held}. Delete that scheduled... becomes return root;
+  lib/watchdog.mjs:117  boolean: true becomes false
+
+next. Read each survivor: is it a gap in the check, or an edit that changes nothing? For a gap, add a case that fails with that defect in, then run this again. --min <percent> makes a lower score exit 1.
+
+What this cannot show. A survivor is a defect the check did not notice, or an edit that changes nothing a person could see (an equivalent defect). Only a reader can tell which.
+A count is about the defects planted and says nothing about the ones that were not.
+Edits are single and come from a fixed list, so a defect that needs two is not measured.
+The automatic edits read JavaScript and TypeScript. --edits takes a list of edits for any other language.
+
+every defect
+  killed    lib/watchdog.mjs:18  compare: === becomes !==. exit 1
+  survived  lib/watchdog.mjs:18  word: 'off' becomes 'unreadable'
+  survived  lib/watchdog.mjs:18  word: 'off' becomes 'pending'
+  survived  lib/watchdog.mjs:22  condition: clock.state === 'running' && !clock.stopped becomes true
+  survived  lib/watchdog.mjs:22  operand: delete && !clock.stopped
+  killed    lib/watchdog.mjs:22  compare: === becomes !==. exit 1
+  killed    lib/watchdog.mjs:22  word: 'running' becomes 'unreadable'. exit 1
+  survived  lib/watchdog.mjs:22  logic: && becomes ||
+  killed    lib/watchdog.mjs:23  boolean: true becomes false. exit 1
+  survived  lib/watchdog.mjs:26  condition: clock.state === 'unreadable' becomes true
+  survived  lib/watchdog.mjs:26  condition: clock.state === 'unreadable' becomes false
+  survived  lib/watchdog.mjs:26  compare: === becomes !==
+  survived  lib/watchdog.mjs:26  boolean: false becomes true
+  killed    lib/watchdog.mjs:33  logic: && becomes ||. exit 1
+  survived  lib/watchdog.mjs:34  boolean: true becomes false
+  survived  lib/watchdog.mjs:39  word: 'passed' becomes 'damaged'
+  survived  lib/watchdog.mjs:40  condition: far becomes false
+  survived  lib/watchdog.mjs:46  condition: !end.ok becomes true
+  survived  lib/watchdog.mjs:54  word: 'pending' becomes 'off'
+  survived  lib/watchdog.mjs:54  word: 'pending' becomes 'running'
+  survived  lib/watchdog.mjs:54  word: 'pending' becomes 'passed'
+  survived  lib/watchdog.mjs:54  word: 'pending' becomes 'utf8'
+  survived  lib/watchdog.mjs:60  condition: pending.state === 'damaged' becomes true
+  survived  lib/watchdog.mjs:60  word: 'damaged' becomes 'off'
+  survived  lib/watchdog.mjs:60  word: 'damaged' becomes 'unreadable'
+  survived  lib/watchdog.mjs:67  word: 'pending' becomes 'utf8'
+  survived  lib/watchdog.mjs:99  word: 'utf8' becomes 'running'
+  survived  lib/watchdog.mjs:99  word: 'utf8' becomes 'damaged'
+  survived  lib/watchdog.mjs:104  throw: throw new CliError(held ? `A watchdog is already recorded, task ${held}. Delete that scheduled... becomes return root;
+  survived  lib/watchdog.mjs:117  boolean: true becomes false

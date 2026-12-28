@@ -1,134 +1,132 @@
-Seeded defect in a throwaway copy of HEAD: record writes a watchdog without asking the gate for an end.
-FAIL  with a running clock the tick names its end and the record keeps it (4078.619333ms)
-FAIL  no clock and no night: prompt and record refuse, say why, and leave no record behind (5014.266041ms)
-FAIL  a clock that has passed gives no end: a task made now would outlive the run (2706.002167ms)
-FAIL  a clock file that cannot be read gives no end, and the message is the clock's own (3160.188083ms)
-FAIL  a night that has not ended is an end too, and one that has ended is not (3227.827333ms)
-FAIL  watchdog.mode off is the owner saying no, and prompt and record both refuse even with a clock (4658.5965ms)
-ℹ tests 6
+# made by 100x verify mutate
+# command: X100_FAST=1 node --test --test-name-pattern="no clock and no night|a clock that has passed|a clock file that cannot be read|a night that has not ended|watchdog.mode off|with a running clock|stopped early gives no end|more than 7 days away|second task is refused" test/watchdog.test.mjs
+# defect: lib/commands/watchdog.mjs:22 word: 'watchdog' becomes 'record'
+# exit: 1
+# digest: 9ae2c076e1f399c4
+FAIL  watchdog-refusal. a planted defect made the check fail at lib/commands/watchdog.mjs:22: word: 'watchdog' becomes 'record' (exit 1)
+✖ watchdog.mode off is the owner saying no, and prompt and record both refuse even with a clock (819.8901ms)
+ℹ tests 9
 ℹ suites 0
 ℹ pass 0
-ℹ fail 6
+ℹ fail 9
 ℹ cancelled 0
 ℹ skipped 0
 ℹ todo 0
-ℹ duration_ms 24506.590709
+ℹ duration_ms 6105.687
 
-FAIL  failing tests:
+✖ failing tests:
 
-test at test/watchdog.test.mjs:86:1
-FAIL  with a running clock the tick names its end and the record keeps it (4078.619333ms)
-  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /It ends at 2026-11-29T20:03:01\.377Z, set by the clock/. Input:
-  
-  'recorded task-1 in /private/var/folders/9c/r4br37hn6pqc6vl_bb88mnt00000gn/T/100x-test-Rh65F7/project/.100x/watchdog.json. It ends at 2026-11-30T17:03:03.037Z, set by nothing. Delete the scheduled task then, or at finish.\n'
-  
-      at TestContext.<anonymous> (file:///private/tmp/red/test/watchdog.test.mjs:95:10)
-      at Test.runInAsyncScope (node:async_hooks:226:14)
+test at test\watchdog.test.mjs:88:1
+✖ with a running clock the tick names its end and the record keeps it (740.4853ms)
+  AssertionError [ERR_ASSERTION]: the tick names the clock's end to the millisecond
+      at TestContext.<anonymous> (file://<project>/test/watchdog.test.mjs:93:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
       at Test.run (node:internal/test_runner/test:1402:25)
       at Test.start (node:internal/test_runner/test:1262:17)
       at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17) {
-    generatedMessage: true,
+    generatedMessage: false,
     code: 'ERR_ASSERTION',
-    actual: 'recorded task-1 in /private/var/folders/9c/r4br37hn6pqc6vl_bb88mnt00000gn/T/100x-test-Rh65F7/project/.100x/watchdog.json. It ends at 2026-11-30T17:03:03.037Z, set by nothing. Delete the scheduled task then, or at finish.\n',
-    expected: /It ends at 2026-11-29T20:03:01\.377Z, set by the clock/,
-    operator: 'match',
+    actual: false,
+    expected: true,
+    operator: '==',
     diff: 'simple'
   }
 
-test at test/watchdog.test.mjs:113:1
-FAIL  no clock and no night: prompt and record refuse, say why, and leave no record behind (5014.266041ms)
-  AssertionError [ERR_ASSERTION]: record task-1
+test at test\watchdog.test.mjs:115:1
+✖ no clock and no night: prompt and record refuse, say why, and leave no record behind (531.3105ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /No watchdog\. No clock is set and no night is running, so the owner has given no end time for a scheduled task\./. Input:
   
-  0 !== 1
+  '100x: unknown command "watchdog". Run `100x help`.\n'
   
-      at TestContext.<anonymous> (file:///private/tmp/red/test/watchdog.test.mjs:117:12)
-      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at TestContext.<anonymous> (file://<project>/test/watchdog.test.mjs:120:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
       at Test.run (node:internal/test_runner/test:1402:25)
       at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
       at Test.postRun (node:internal/test_runner/test:1542:19)
       at node:internal/test_runner/test:1305:31
-      at node:internal/process/task_queues:158:7
-      at AsyncResource.runInAsyncScope (node:async_hooks:226:14)
-      at AsyncResource.runMicrotask (node:internal/process/task_queues:155:8) {
-    generatedMessage: false,
-    code: 'ERR_ASSERTION',
-    actual: 0,
-    expected: 1,
-    operator: 'strictEqual',
-    diff: 'simple'
-  }
-
-test at test/watchdog.test.mjs:126:1
-FAIL  a clock that has passed gives no end: a task made now would outlive the run (2706.002167ms)
-  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
-  
-  0 !== 1
-  
-      at TestContext.<anonymous> (file:///private/tmp/red/test/watchdog.test.mjs:133:10)
-      at Test.runInAsyncScope (node:async_hooks:226:14)
-      at Test.run (node:internal/test_runner/test:1402:25)
-      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
-      at Test.postRun (node:internal/test_runner/test:1542:19)
-      at Test.run (node:internal/test_runner/test:1467:12)
-      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+      at node:internal/process/task_queues:151:7
+      at AsyncResource.runInAsyncScope (node:async_hooks:227:14)
+      at AsyncResource.runMicrotask (node:internal/process/task_queues:148:8) {
     generatedMessage: true,
     code: 'ERR_ASSERTION',
-    actual: 0,
-    expected: 1,
-    operator: 'strictEqual',
-    diff: 'simple'
-  }
-
-test at test/watchdog.test.mjs:139:1
-FAIL  a clock file that cannot be read gives no end, and the message is the clock's own (3160.188083ms)
-  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
-  
-  0 !== 1
-  
-      at TestContext.<anonymous> (file:///private/tmp/red/test/watchdog.test.mjs:143:10)
-      at Test.runInAsyncScope (node:async_hooks:226:14)
-      at Test.run (node:internal/test_runner/test:1402:25)
-      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
-      at Test.postRun (node:internal/test_runner/test:1542:19)
-      at Test.run (node:internal/test_runner/test:1467:12)
-      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
-    generatedMessage: true,
-    code: 'ERR_ASSERTION',
-    actual: 0,
-    expected: 1,
-    operator: 'strictEqual',
-    diff: 'simple'
-  }
-
-test at test/watchdog.test.mjs:149:1
-FAIL  a night that has not ended is an end too, and one that has ended is not (3227.827333ms)
-  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /^the night night-\d{8}-\d{4}$/. Input:
-  
-  'nothing'
-  
-      at TestContext.<anonymous> (file:///private/tmp/red/test/watchdog.test.mjs:156:10)
-      at Test.runInAsyncScope (node:async_hooks:226:14)
-      at Test.run (node:internal/test_runner/test:1402:25)
-      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
-      at Test.postRun (node:internal/test_runner/test:1542:19)
-      at Test.run (node:internal/test_runner/test:1467:12)
-      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
-    generatedMessage: true,
-    code: 'ERR_ASSERTION',
-    actual: 'nothing',
-    expected: /^the night night-\d{8}-\d{4}$/,
+    actual: '100x: unknown command "watchdog". Run `100x help`.\n',
+    expected: /No watchdog\. No clock is set and no night is running, so the owner has given no end time for a scheduled task\./,
     operator: 'match',
     diff: 'simple'
   }
 
-test at test/watchdog.test.mjs:166:1
-FAIL  watchdog.mode off is the owner saying no, and prompt and record both refuse even with a clock (4658.5965ms)
-  AssertionError [ERR_ASSERTION]: record task-1
+test at test\watchdog.test.mjs:128:1
+✖ a clock that has passed gives no end: a task made now would outlive the run (821.9315ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /The clock ended at \d\d:\d\d, so a scheduled task made now would outlive the run's time\./. Input:
   
-  0 !== 1
+  '100x: unknown command "watchdog". Run `100x help`.\n'
   
-      at TestContext.<anonymous> (file:///private/tmp/red/test/watchdog.test.mjs:172:12)
-      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at TestContext.<anonymous> (file://<project>/test/watchdog.test.mjs:136:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '100x: unknown command "watchdog". Run `100x help`.\n',
+    expected: /The clock ended at \d\d:\d\d, so a scheduled task made now would outlive the run's time\./,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at test\watchdog.test.mjs:141:1
+✖ a fill clock the owner stopped early gives no end, because nothing more is left for a scheduled task to revive (889.0138ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /The clock was stopped early \(nothing more to do\)/. Input:
+  
+  '100x: unknown command "watchdog". Run `100x help`.\n'
+  
+      at TestContext.<anonymous> (file://<project>/test/watchdog.test.mjs:148:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '100x: unknown command "watchdog". Run `100x help`.\n',
+    expected: /The clock was stopped early \(nothing more to do\)/,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at test\watchdog.test.mjs:155:1
+✖ a clock file that cannot be read gives no end, and the message is the clock's own (353.1703ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /No watchdog\. The clock file .*clock\.json cannot be read/. Input:
+  
+  '100x: unknown command "watchdog". Run `100x help`.\n'
+  
+      at TestContext.<anonymous> (file://<project>/test/watchdog.test.mjs:160:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '100x: unknown command "watchdog". Run `100x help`.\n',
+    expected: /No watchdog\. The clock file .*clock\.json cannot be read/,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at test\watchdog.test.mjs:165:1
+✖ a night that has not ended is an end too, and one that has ended is not (526.8386ms)
+  AssertionError [ERR_ASSERTION]: 100x: unknown command "watchdog". Run `100x help`.
+  
+  
+  1 !== 0
+  
+      at TestContext.<anonymous> (file://<project>/test/watchdog.test.mjs:170:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
       at Test.run (node:internal/test_runner/test:1402:25)
       at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
       at Test.postRun (node:internal/test_runner/test:1542:19)
@@ -136,8 +134,73 @@ FAIL  watchdog.mode off is the owner saying no, and prompt and record both refus
       at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
     generatedMessage: false,
     code: 'ERR_ASSERTION',
-    actual: 0,
-    expected: 1,
+    actual: 1,
+    expected: 0,
     operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test\watchdog.test.mjs:182:1
+✖ a clock or a night more than 7 days away gives no end, because a file in a project can say anything (355.5148ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /The clock ends on \d{4}-\d\d-\d\d, more than 7 days from now/. Input:
+  
+  '100x: unknown command "watchdog". Run `100x help`.\n'
+  
+      at TestContext.<anonymous> (file://<project>/test/watchdog.test.mjs:189:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '100x: unknown command "watchdog". Run `100x help`.\n',
+    expected: /The clock ends on \d{4}-\d\d-\d\d, more than 7 days from now/,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at test\watchdog.test.mjs:228:1
+✖ a second task is refused while one is recorded, the same task renews it, and a damaged record is not written over (665.3886ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  1 !== 0
+  
+      at TestContext.<anonymous> (file://<project>/test/watchdog.test.mjs:231:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at node:internal/test_runner/test:1305:31
+      at node:internal/process/task_queues:151:7
+      at AsyncResource.runInAsyncScope (node:async_hooks:227:14)
+      at AsyncResource.runMicrotask (node:internal/process/task_queues:148:8) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 1,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test\watchdog.test.mjs:250:1
+✖ watchdog.mode off is the owner saying no, and prompt and record both refuse even with a clock (819.8901ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /Nudges are turned off, so the owner asked for no scheduled task/. Input:
+  
+  '100x: unknown command "watchdog". Run `100x help`.\n'
+  
+      at TestContext.<anonymous> (file://<project>/test/watchdog.test.mjs:257:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '100x: unknown command "watchdog". Run `100x help`.\n',
+    expected: /Nudges are turned off, so the owner asked for no scheduled task/,
+    operator: 'match',
     diff: 'simple'
   }

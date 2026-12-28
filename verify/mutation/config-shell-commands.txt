@@ -1,0 +1,64 @@
+$ X100_FAST=1 node --test --test-name-pattern="every setting that holds a shell command" test/config.test.mjs
+mutate config-shell-commands
+files lib/config.mjs
+planted 30 of 930 possible edits (sampled, seed 1, at most 30).
+killed    15. The check failed on a planted defect.
+survived  15. The check passed with the defect in place.
+invalid   0. The edit left code that does not parse, so it was not run.
+score     15 of 30 caught of the defects that ran, 50%.
+
+survivors. Each is a defect the check did not notice.
+  lib/config.mjs:13  word: 'string' becomes 'json'
+  lib/config.mjs:14  word: 'string' becomes 'null'
+  lib/config.mjs:15  word: 'string' becomes 'boolean'
+  lib/config.mjs:23  word: 'string' becomes 'json'
+  lib/config.mjs:24  word: 'string' becomes 'number'
+  lib/config.mjs:30  word: 'string' becomes 'null'
+  lib/config.mjs:43  word: 'number' becomes 'null'
+  lib/config.mjs:61  word: 'version' becomes 'json'
+  lib/config.mjs:117  throw: delete throw badJson(file, new Error(`The file holds ${parsed === null ? 'null' : Array.isArray(parsed)...
+  lib/config.mjs:235  number: 2 becomes 3
+  lib/config.mjs:244  word: 'full' becomes 'number'
+  lib/config.mjs:249  word: 'standard' becomes 'number'
+  lib/config.mjs:256  word: 'review' becomes 'json'
+  lib/config.mjs:256  word: 'fallback' becomes 'number'
+  lib/config.mjs:294  condition: provider becomes false
+
+next. Read each survivor: is it a gap in the check, or an edit that changes nothing? For a gap, add a case that fails with that defect in, then run this again. --min <percent> makes a lower score exit 1.
+
+What this cannot show. A survivor is a defect the check did not notice, or an edit that changes nothing a person could see (an equivalent defect). Only a reader can tell which.
+A count is about the defects planted and says nothing about the ones that were not.
+Edits are single and come from a fixed list, so a defect that needs two is not measured.
+The automatic edits read JavaScript and TypeScript. --edits takes a list of edits for any other language.
+
+every defect
+  killed    lib/config.mjs:3  word: 'json' becomes 'quick-only'. exit 1
+  killed    lib/config.mjs:12  word: 'boolean' becomes 'json'. exit 1
+  survived  lib/config.mjs:13  word: 'string' becomes 'json'
+  survived  lib/config.mjs:14  word: 'string' becomes 'null'
+  survived  lib/config.mjs:15  word: 'string' becomes 'boolean'
+  survived  lib/config.mjs:23  word: 'string' becomes 'json'
+  survived  lib/config.mjs:24  word: 'string' becomes 'number'
+  killed    lib/config.mjs:25  word: 'object' becomes 'json'. exit 1
+  survived  lib/config.mjs:30  word: 'string' becomes 'null'
+  killed    lib/config.mjs:31  word: 'object' becomes 'null'. exit 1
+  killed    lib/config.mjs:32  word: 'boolean' becomes 'null'. exit 1
+  killed    lib/config.mjs:35  word: 'number' becomes 'string'. exit 1
+  killed    lib/config.mjs:36  word: 'boolean' becomes 'quick-only'. exit 1
+  killed    lib/config.mjs:42  word: 'null' becomes 'quick-only'. exit 1
+  survived  lib/config.mjs:43  word: 'number' becomes 'null'
+  killed    lib/config.mjs:47  word: 'string' becomes 'object'. exit 1
+  killed    lib/config.mjs:59  compare: === becomes !==. exit 1
+  survived  lib/config.mjs:61  word: 'version' becomes 'json'
+  killed    lib/config.mjs:82  logic: || becomes &&. exit 1
+  killed    lib/config.mjs:109  operand: delete || !fs.existsSync(file). exit 1
+  survived  lib/config.mjs:117  throw: delete throw badJson(file, new Error(`The file holds ${parsed === null ? 'null' : Array.isArray(parsed)...
+  killed    lib/config.mjs:138  logic: && becomes ||. exit 1
+  killed    lib/config.mjs:140  operand: delete && ((rule.min !== undefined && value < rule.min) || (rule.max !== undefined && value > rule.max)). exit 1
+  killed    lib/config.mjs:217  logic: && becomes ||. exit 1
+  survived  lib/config.mjs:235  number: 2 becomes 3
+  survived  lib/config.mjs:244  word: 'full' becomes 'number'
+  survived  lib/config.mjs:249  word: 'standard' becomes 'number'
+  survived  lib/config.mjs:256  word: 'review' becomes 'json'
+  survived  lib/config.mjs:256  word: 'fallback' becomes 'number'
+  survived  lib/config.mjs:294  condition: provider becomes false

@@ -152,6 +152,16 @@ test('every workflow pins every action to a commit, and holds only the permissio
   for (const name of files()) assert.ok(usesOf(read(name)).length > 0, `${name} uses at least one action, so the pin check has something to read`);
 });
 
+test('the macOS legs of the test job are out of the pull request gate and still run on a push to main', () => {
+  const steps = jobBlock(read('ci.yml'), 'test').split(/\n(?= {6}- )/).slice(1);
+  assert.ok(steps.length > 0, 'the test job has steps');
+  const guard = /if: \$\{\{ !\(github\.event_name == 'pull_request' && matrix\.os == 'macos-latest'\) \}\}/;
+  const reason = steps.filter((step) => /github\.event_name == 'pull_request' && matrix\.os == 'macos-latest'/.test(step) && !/!\(/.test(step));
+  assert.equal(reason.length, 1, 'one step says why the macOS legs do not run on a pull request');
+  assert.match(reason[0], /macos-latest/, 'the step names the runner it stands out of the gate');
+  for (const step of steps.filter((step) => step !== reason[0])) assert.match(step, guard, 'a step of the test job runs without the pull request guard: ' + step.split('\n')[0]);
+});
+
 test('the release workflow builds in one job with read access, and publishes and attests in another', () => {
   const text = read('release.yml');
   const { top, jobs } = permissionsOf(text);

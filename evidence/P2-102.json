@@ -1,0 +1,28 @@
+{
+  "task_id": "P2-102",
+  "status": "passed",
+  "timestamp": "2026-12-28T22:20:00+08:00",
+  "round": "第四轮执行（v0.2.2 证据强度与 CI 治理）",
+  "commands_executed": [
+    {"cmd": "grep -n ENGINE verify/final-message.check.mjs skills/100x/assets/property-checker.mjs", "exit_code": 0, "raw_output_tail": "verify/final-message.check.mjs:381 ---- ENGINE; skills/100x/assets/property-checker.mjs:148 ---- ENGINE, :152 ENGINE_VERSION = 2"},
+    {"cmd": "node -e \"replace the check file from its ENGINE line with the skill checker's ENGINE section\"", "exit_code": 0, "raw_output_tail": "boundaries 381 148; out 633 lines, in 727 lines; written 960 lines"},
+    {"cmd": "node verify/final-message.check.mjs (engine 2, before the pinned sentence)", "exit_code": 1, "raw_output_tail": "FAIL pinned:set. nothing says what verdict, judge and rounds and 11 more fields are after set: after set([\"verdict\",\"fine\"]) verdict is \"fine\" and \"dud\" would pass too ... Add a postcondition clause for them, name the field under free with the reason, or write pinned on the step when all it does is build the input that the invariants judge"},
+    {"cmd": "edit verify/final-message.check.mjs: set action gets pinned: 'set only puts one field at another of its values so the invariants can judge the message; the post condition already says no other block changed'", "exit_code": 0, "raw_output_tail": "pinned:set passes: left out on purpose: ..."},
+    {"cmd": "node verify/final-message.check.mjs (after)", "exit_code": 0, "raw_output_tail": "Model the final message: 9223 states, 149780 transitions, deepest path 9; every check pass; guard:set 378143 enabled and refused cases; post:set 149780 transitions; pinned:set left out on purpose; values:set pass; pure / deadlock / coverage pass; exit 0"},
+    {"cmd": "node bin/100x.mjs verify run <13 msg ids: msg-state, msg-transition, msg-postcondition, msg-invariants, msg-liveness, msg-whitespace, msg-no-mutation, msg-key-order, msg-no-memory, msg-bounds, msg-control-chars, msg-numbered-steps, msg-size>", "exit_code": 0, "raw_output_tail": "13x pass (<id>. <kind>, exhaustive, exit 0)"},
+    {"cmd": "node bin/100x.mjs verify sync <13 msg ids> --note \"engine 2 升级后重跑通过（verify/final-message.check.mjs 换 ENGINE 段 + set 加 pinned 说明）\"", "exit_code": 0, "raw_output_tail": "13x synced <id> to the code as it is now"},
+    {"cmd": "node bin/100x.mjs verify status", "exit_code": 0, "raw_output_tail": "exit 0; the 'older engine' note is gone; only the hand-typed note remains (P2-101) "}
+  ],
+  "files_changed": [
+    "verify/final-message.check.mjs",
+    "verify/ledger.tsv",
+    "verify/history.tsv"
+  ],
+  "tests": [
+    {"name": "node verify/final-message.check.mjs", "type": "model check (exhaustive state search)", "status": "pass", "evidence": "9223 states, 149780 transitions, deepest path 9; all checks pass; engine 2 (refuses / values:<step> / pinned:<step> / progress line included)"}
+  ],
+  "limitations": [
+    "engine 2 adds pinned:set to this model; the set step only builds the input the invariants judge, so the engine's own escape (pinned: '<sentence>') is used, not 14 per-field postcondition clauses",
+    "the engine swap was done with a node one-liner that keeps everything above the ENGINE line (implementation and model) and takes the rest from skills/100x/assets/property-checker.mjs"
+  ]
+}

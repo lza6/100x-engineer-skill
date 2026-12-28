@@ -1,22 +1,32 @@
-The defect is lib/config.mjs as it was at the last commit: only review.command was kept out of a project file, so deploy.previewCommand could be planted in one and was read.
-FAIL  every setting that holds a shell command is read and written only from the global config (5652.616125ms)
+# made by 100x verify mutate
+# command: X100_FAST=1 node --test --test-name-pattern="every setting that holds a shell command" test/config.test.mjs
+# defect: lib/config.mjs:3 word: 'json' becomes 'quick-only'
+# exit: 1
+# digest: 131b5c38a8c59dc9
+FAIL  config-shell-commands. a planted defect made the check fail at lib/config.mjs:3: word: 'json' becomes 'quick-only' (exit 1)
+✖ every setting that holds a shell command is read and written only from the global config (354.8327ms)
 ℹ tests 1
+ℹ suites 0
 ℹ pass 0
 ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 701.0594
 
-FAIL  failing tests:
+✖ failing tests:
 
-test at test/config.test.mjs:324:1
-FAIL  every setting that holds a shell command is read and written only from the global config (5652.616125ms)
+test at test\config.test.mjs:358:1
+✖ every setting that holds a shell command is read and written only from the global config (354.8327ms)
   AssertionError [ERR_ASSERTION]: deploy.previewCommand
-      at TestContext.<anonymous> (file:///private/tmp/x100-red-e2aPgJ/test/config.test.mjs:333:12)
-      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at TestContext.<anonymous> (file://<project>/test/config.test.mjs:367:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
       at Test.run (node:internal/test_runner/test:1402:25)
       at Test.start (node:internal/test_runner/test:1262:17)
       at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17) {
     generatedMessage: false,
     code: 'ERR_ASSERTION',
-    actual: '',
+    actual: `node:internal/modules/esm/assert:127\r\n    throw new ERR_IMPORT_ATTRIBUTE_UNSUPPORTED('type', type, url);\r\n          ^\r\n\r\nTypeError [ERR_IMPORT_ATTRIBUTE_UNSUPPORTED]: Import attribute "type" with value "quick-only" is not supported in file://<project>/lib/config.defaults.json\r\n    at handleInvalidType (node:internal/modules/esm/assert:127:11)\r\n    at validateAttributes (node:internal/modules/esm/assert:112:14)\r\n    at defaultLoadSync (node:internal/modules/esm/load:163:3)\r\n    at #loadAndMaybeBlockOnLoaderThread (node:internal/modules/esm/loader:806:12)\r\n    at #loadSync (node:internal/modules/esm/loader:838:53)\r\n    at ModuleLoader.load (node:internal/modules/esm/loader:787:26)\r\n    at ModuleLoader.loadAndTranslate (node:internal/modules/esm/loader:498:31)\r\n    at #getOrCreateModuleJobAfterResolve (node:internal/modules/esm/loader:564:36)\r\n    at afterResolve (node:internal/modules/esm/loader:611:52)\r\n    at ModuleLoader.getOrCreateModuleJob (node:internal/modules/esm/loader:617:12) {\r\n  code: 'ERR_IMPORT_ATTRIBUTE_UNSUPPORTED'\r\n}\r\n\r\nNode.js v24.22.3\r\n`,
     expected: /deploy\.previewCommand is a shell command, so it can only be set with --global/,
     operator: 'match',
     diff: 'simple'

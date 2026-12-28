@@ -1,0 +1,78 @@
+$ X100_FAST=1 node --test --test-name-pattern="named like something on Object.prototype" test/skill-spec.test.mjs
+mutate skill-frontmatter-keys-own
+files lib/skill-spec.mjs
+planted 30 of 334 possible edits (sampled, seed 1, at most 30).
+killed    1. The check failed on a planted defect.
+survived  29. The check passed with the defect in place.
+invalid   0. The edit left code that does not parse, so it was not run.
+score     1 of 30 caught of the defects that ran, 3.3%.
+
+survivors. Each is a defect the check did not notice.
+  lib/skill-spec.mjs:7  word: 'license' becomes 'name'
+  lib/skill-spec.mjs:7  word: 'compatibility' becomes 'allowed-tools'
+  lib/skill-spec.mjs:7  word: 'metadata' becomes 'license'
+  lib/skill-spec.mjs:11  number: 5000 becomes 5001
+  lib/skill-spec.mjs:25  number: 1 becomes 0
+  lib/skill-spec.mjs:29  condition: !/^'(?:[^']|'')*'$/.test(value) becomes false
+  lib/skill-spec.mjs:32  boolean: false becomes true
+  lib/skill-spec.mjs:54  condition: !line.trim() || line.trimStart().startsWith('#') becomes false
+  lib/skill-spec.mjs:54  operand: delete || line.trimStart().startsWith('#')
+  lib/skill-spec.mjs:60  logic: && becomes ||
+  lib/skill-spec.mjs:63  word: 'metadata' becomes 'allowed-tools'
+  lib/skill-spec.mjs:68  condition: !/^[ \t]/.test(line) becomes false
+  lib/skill-spec.mjs:81  logic: && becomes ||
+  lib/skill-spec.mjs:84  condition: !BLOCK_SCALARS.includes(fields[last]) becomes true
+  lib/skill-spec.mjs:113  condition: !front becomes false
+  lib/skill-spec.mjs:121  condition: !fields.name becomes true
+  lib/skill-spec.mjs:122  word: 'name-matches-folder' becomes 'description'
+  lib/skill-spec.mjs:123  word: 'spec-license' becomes 'license'
+  lib/skill-spec.mjs:123  word: 'spec-license' becomes 'metadata'
+  lib/skill-spec.mjs:123  word: 'spec-license' becomes 'allowed-tools'
+  lib/skill-spec.mjs:124  condition: fields.compatibility !== undefined && (fields.compatibility.length < 1 ||... becomes false
+  lib/skill-spec.mjs:125  word: 'allowed-tools' becomes 'frontmatter-yaml'
+  lib/skill-spec.mjs:126  condition: metadata && Object.keys(metadata).length === 0 becomes true
+  lib/skill-spec.mjs:127  word: 'frontmatter-key' becomes 'name'
+  lib/skill-spec.mjs:130  condition: lines > BODY_LINE_LIMIT becomes false
+  lib/skill-spec.mjs:130  compare: > becomes >=
+  lib/skill-spec.mjs:136  word: 'utf8' becomes 'description'
+  lib/skill-spec.mjs:140  operand: delete || next === 'SKILL.md'
+  lib/skill-spec.mjs:140  word: 'spec-escape' becomes 'description'
+
+next. Read each survivor: is it a gap in the check, or an edit that changes nothing? For a gap, add a case that fails with that defect in, then run this again. --min <percent> makes a lower score exit 1.
+
+What this cannot show. A survivor is a defect the check did not notice, or an edit that changes nothing a person could see (an equivalent defect). Only a reader can tell which.
+A count is about the defects planted and says nothing about the ones that were not.
+Edits are single and come from a fixed list, so a defect that needs two is not measured.
+The automatic edits read JavaScript and TypeScript. --edits takes a list of edits for any other language.
+
+every defect
+  survived  lib/skill-spec.mjs:7  word: 'license' becomes 'name'
+  survived  lib/skill-spec.mjs:7  word: 'compatibility' becomes 'allowed-tools'
+  survived  lib/skill-spec.mjs:7  word: 'metadata' becomes 'license'
+  survived  lib/skill-spec.mjs:11  number: 5000 becomes 5001
+  survived  lib/skill-spec.mjs:25  number: 1 becomes 0
+  survived  lib/skill-spec.mjs:29  condition: !/^'(?:[^']|'')*'$/.test(value) becomes false
+  survived  lib/skill-spec.mjs:32  boolean: false becomes true
+  survived  lib/skill-spec.mjs:54  condition: !line.trim() || line.trimStart().startsWith('#') becomes false
+  survived  lib/skill-spec.mjs:54  operand: delete || line.trimStart().startsWith('#')
+  survived  lib/skill-spec.mjs:60  logic: && becomes ||
+  survived  lib/skill-spec.mjs:63  word: 'metadata' becomes 'allowed-tools'
+  survived  lib/skill-spec.mjs:68  condition: !/^[ \t]/.test(line) becomes false
+  survived  lib/skill-spec.mjs:81  logic: && becomes ||
+  killed    lib/skill-spec.mjs:82  number: 1 becomes 0. exit 1
+  survived  lib/skill-spec.mjs:84  condition: !BLOCK_SCALARS.includes(fields[last]) becomes true
+  survived  lib/skill-spec.mjs:113  condition: !front becomes false
+  survived  lib/skill-spec.mjs:121  condition: !fields.name becomes true
+  survived  lib/skill-spec.mjs:122  word: 'name-matches-folder' becomes 'description'
+  survived  lib/skill-spec.mjs:123  word: 'spec-license' becomes 'license'
+  survived  lib/skill-spec.mjs:123  word: 'spec-license' becomes 'metadata'
+  survived  lib/skill-spec.mjs:123  word: 'spec-license' becomes 'allowed-tools'
+  survived  lib/skill-spec.mjs:124  condition: fields.compatibility !== undefined && (fields.compatibility.length < 1 ||... becomes false
+  survived  lib/skill-spec.mjs:125  word: 'allowed-tools' becomes 'frontmatter-yaml'
+  survived  lib/skill-spec.mjs:126  condition: metadata && Object.keys(metadata).length === 0 becomes true
+  survived  lib/skill-spec.mjs:127  word: 'frontmatter-key' becomes 'name'
+  survived  lib/skill-spec.mjs:130  condition: lines > BODY_LINE_LIMIT becomes false
+  survived  lib/skill-spec.mjs:130  compare: > becomes >=
+  survived  lib/skill-spec.mjs:136  word: 'utf8' becomes 'description'
+  survived  lib/skill-spec.mjs:140  operand: delete || next === 'SKILL.md'
+  survived  lib/skill-spec.mjs:140  word: 'spec-escape' becomes 'description'

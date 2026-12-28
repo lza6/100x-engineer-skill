@@ -1,0 +1,64 @@
+$ X100_FAST=1 node --test --test-name-pattern="the pin check passes the file|the command exits 1 on a difference" test/workflows.test.mjs
+mutate release-pin
+files scripts/release-pin.mjs
+planted 30 of 94 possible edits (sampled, seed 1, at most 30).
+killed    15. The check failed on a planted defect.
+survived  15. The check passed with the defect in place.
+invalid   0. The edit left code that does not parse, so it was not run.
+score     15 of 30 caught of the defects that ran, 50%.
+
+survivors. Each is a defect the check did not notice.
+  scripts/release-pin.mjs:25  boolean: false becomes true
+  scripts/release-pin.mjs:29  boolean: false becomes true
+  scripts/release-pin.mjs:37  word: '--page' becomes 'sha256'
+  scripts/release-pin.mjs:37  word: '--page' becomes 'utf8'
+  scripts/release-pin.mjs:37  word: '--page' becomes '--'
+  scripts/release-pin.mjs:38  compare: > becomes >=
+  scripts/release-pin.mjs:38  number: 1 becomes 0
+  scripts/release-pin.mjs:38  word: 'docs' becomes 'sha256'
+  scripts/release-pin.mjs:38  word: 'docs' becomes '--report'
+  scripts/release-pin.mjs:38  word: 'docs' becomes '--page'
+  scripts/release-pin.mjs:39  word: '--' becomes '--report'
+  scripts/release-pin.mjs:39  word: '--' becomes 'docs'
+  scripts/release-pin.mjs:39  logic: && becomes ||
+  scripts/release-pin.mjs:39  word: '--page' becomes 'hex'
+  scripts/release-pin.mjs:39  word: '--page' becomes 'utf8'
+
+next. Read each survivor: is it a gap in the check, or an edit that changes nothing? For a gap, add a case that fails with that defect in, then run this again. --min <percent> makes a lower score exit 1.
+
+What this cannot show. A survivor is a defect the check did not notice, or an edit that changes nothing a person could see (an equivalent defect). Only a reader can tell which.
+A count is about the defects planted and says nothing about the ones that were not.
+Edits are single and come from a fixed list, so a defect that needs two is not measured.
+The automatic edits read JavaScript and TypeScript. --edits takes a list of edits for any other language.
+
+every defect
+  survived  scripts/release-pin.mjs:25  boolean: false becomes true
+  killed    scripts/release-pin.mjs:26  word: 'sha256' becomes 'docs'. exit 1
+  killed    scripts/release-pin.mjs:26  word: 'hex' becomes '--page'. exit 1
+  killed    scripts/release-pin.mjs:26  word: 'hex' becomes 'docs'. exit 1
+  killed    scripts/release-pin.mjs:27  word: 'utf8' becomes 'hex'. exit 1
+  killed    scripts/release-pin.mjs:28  condition: !page.version || !page.sha256 becomes true. exit 1
+  killed    scripts/release-pin.mjs:29  compare: !== becomes ===. exit 1
+  survived  scripts/release-pin.mjs:29  boolean: false becomes true
+  killed    scripts/release-pin.mjs:34  condition: process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url) becomes true. exit 1
+  killed    scripts/release-pin.mjs:36  word: '--report' becomes 'utf8'. exit 1
+  killed    scripts/release-pin.mjs:36  word: '--report' becomes '--page'. exit 1
+  killed    scripts/release-pin.mjs:36  word: '--report' becomes 'docs'. exit 1
+  survived  scripts/release-pin.mjs:37  word: '--page' becomes 'sha256'
+  survived  scripts/release-pin.mjs:37  word: '--page' becomes 'utf8'
+  survived  scripts/release-pin.mjs:37  word: '--page' becomes '--'
+  survived  scripts/release-pin.mjs:38  compare: > becomes >=
+  survived  scripts/release-pin.mjs:38  number: 1 becomes 0
+  killed    scripts/release-pin.mjs:38  number: 1 becomes 0. exit 1
+  survived  scripts/release-pin.mjs:38  word: 'docs' becomes 'sha256'
+  survived  scripts/release-pin.mjs:38  word: 'docs' becomes '--report'
+  survived  scripts/release-pin.mjs:38  word: 'docs' becomes '--page'
+  survived  scripts/release-pin.mjs:39  word: '--' becomes '--report'
+  survived  scripts/release-pin.mjs:39  word: '--' becomes 'docs'
+  survived  scripts/release-pin.mjs:39  logic: && becomes ||
+  killed    scripts/release-pin.mjs:39  compare: !== becomes ===. exit 1
+  survived  scripts/release-pin.mjs:39  word: '--page' becomes 'hex'
+  survived  scripts/release-pin.mjs:39  word: '--page' becomes 'utf8'
+  killed    scripts/release-pin.mjs:42  number: 2 becomes 3. exit 1
+  killed    scripts/release-pin.mjs:46  condition: result.built becomes false. exit 1
+  killed    scripts/release-pin.mjs:47  number: 0 becomes 1. exit 1

@@ -1,9 +1,8 @@
-Seeded defect in a throwaway copy of HEAD: publish stops checking the schemaVersion of a badge file.
-Changed: scripts/publish-badges.mjs
-Command: node verify/gates.check.mjs --only badge-files-must-be-shields-endpoint-json
-Exit code: 1
-
-FAIL badge-files-must-be-shields-endpoint-json: 3 of 13 cases broke the property.
-FAIL   badge {"schemaVersion":2,"label":"x","message":"y","color":"green"}: publish accepted it, expected refused
-FAIL   badge {"schemaVersion":"1","label":"x","message":"y","color":"green"}: publish accepted it, expected refused
-FAIL   badge {"label":"x","message":"y"}: publish accepted it, expected refused
+# made by 100x verify mutate
+# command: node verify/gates.check.mjs --only badge-files-must-be-shields-endpoint-json
+# defect: scripts/publish-badges.mjs:30 word: 'utf8' becomes 'git'
+# exit: 1
+# digest: 749cb03260f448ab
+FAIL  badge-files-must-be-shields-endpoint-json. a planted defect made the check fail at scripts/publish-badges.mjs:30: word: 'utf8' becomes 'git' (exit 1)
+FAIL badge-files-must-be-shields-endpoint-json: 1 counterexample in 13 cases.
+FAIL   badge {"schemaVersion":1,"label":"x","message":"y","color":"green"}: publish refused it, expected accepted

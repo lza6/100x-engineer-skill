@@ -1,9 +1,10 @@
-Seeded defect in a throwaway copy of HEAD: classify reads exit 0 as a pass even when the first line says NOT VERIFIED.
-Changed: scripts/trust.mjs
-Command: node verify/gates.check.mjs --only trust-command-never-says-pass-with-an-open-check
-Exit code: 1
-
-FAIL trust-command-never-says-pass-with-an-open-check: 3 of 184 cases broke the property.
-FAIL   skill-lint exit 0 first line "NOT VERIFIED: x" : classified pass, expected unverified
-FAIL   audit-status exit 0 first line "NOT VERIFIED: x" : classified pass, expected unverified
-FAIL   scorecard exit 0 first line "NOT VERIFIED: x" : classified pass, expected unverified
+# made by 100x verify mutate
+# command: node verify/gates.check.mjs --only trust-command-never-says-pass-with-an-open-check
+# defect: scripts/trust.mjs:39 word: 'fail' becomes 'audit-status'
+# exit: 1
+# digest: e82eca1a1ed5c7ad
+FAIL  trust-command-never-says-pass-with-an-open-check. a planted defect made the check fail at scripts/trust.mjs:39: word: 'fail' becomes 'audit-status' (exit 1)
+FAIL trust-command-never-says-pass-with-an-open-check: 60 counterexamples in 184 cases.
+FAIL   skill-lint exit 0 first line "" with a start error: classified audit-status, expected fail
+FAIL   skill-lint exit 0 first line "PASS: x" with a start error: classified audit-status, expected fail
+FAIL   skill-lint exit 0 first line "NOT VERIFIED: x" with a start error: classified audit-status, expected fail

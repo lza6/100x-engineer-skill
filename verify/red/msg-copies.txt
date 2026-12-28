@@ -1,1 +1,23 @@
-FAIL  i18n/README.fr.md shows an old message
+# made by 100x verify mutate
+# command: node scripts/readme-message.mjs --check
+# defect: scripts/readme-message.mjs:18 word: 'docs' becomes 'utf8'
+# exit: 1
+# digest: de04c394ead13401
+FAIL  msg-copies. a planted defect made the check fail at scripts/readme-message.mjs:18: word: 'docs' becomes 'utf8' (exit 1)
+node:fs:1630
+  const result = binding.readdir(
+                         ^
+
+Error: ENOENT: no such file or directory, scandir '<project>\utf8\i18n'
+    at Object.readdirSync (node:fs:1630:26)
+    at file://<project>/scripts/readme-message.mjs:18:9
+    at ModuleJob.run (node:internal/modules/esm/module_job:561:25)
+    at async node:internal/modules/esm/loader:647:26
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:101:5) {
+  errno: -4058,
+  code: 'ENOENT',
+  syscall: 'scandir',
+  path: 'C:\\Users\\Administrator.DESKTOP-EGNE9ND\\AppData\\Local\\Temp\\verify-mutate-pfIUFv\\copy-0\\utf8\\i18n'
+}
+
+Node.js v24.22.3

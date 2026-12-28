@@ -1,0 +1,69 @@
+$ node verify/gates.check.mjs --only trust-command-never-says-pass-with-an-open-check
+mutate trust-command-never-says-pass-with-an-open-check
+files scripts/trust.mjs
+planted 30 of 249 possible edits (sampled, seed 1, at most 30).
+killed    10. The check failed on a planted defect.
+survived  20. The check passed with the defect in place.
+invalid   0. The edit left code that does not parse, so it was not run.
+score     10 of 30 caught of the defects that ran, 33.3%.
+
+survivors. Each is a defect the check did not notice.
+  scripts/trust.mjs:24  word: 'audit-status' becomes 'last'
+  scripts/trust.mjs:25  word: '--mode' becomes 'audit-status'
+  scripts/trust.mjs:40  word: 'last' becomes 'skill-lint'
+  scripts/trust.mjs:40  word: 'last' becomes 'audit-status'
+  scripts/trust.mjs:40  word: 'last' becomes 'first'
+  scripts/trust.mjs:49  condition: text.length <= width becomes false
+  scripts/trust.mjs:49  compare: <= becomes <
+  scripts/trust.mjs:72  word: 'utf8' becomes 'last'
+  scripts/trust.mjs:72  number: 1024 becomes 1025
+  scripts/trust.mjs:81  compare: === becomes !==
+  scripts/trust.mjs:81  word: '--help' becomes 'last'
+  scripts/trust.mjs:81  word: '-h' becomes 'last'
+  scripts/trust.mjs:81  word: '-h' becomes '--mode'
+  scripts/trust.mjs:82  compare: !== becomes ===
+  scripts/trust.mjs:82  word: '--only' becomes 'skill-lint'
+  scripts/trust.mjs:82  word: '--only' becomes 'last'
+  scripts/trust.mjs:82  word: '--only' becomes 'scorecard'
+  scripts/trust.mjs:82  throw: delete throw new Error(USAGE);
+  scripts/trust.mjs:83  compare: === becomes !==
+  scripts/trust.mjs:111  compare: === becomes !==
+
+next. Read each survivor: is it a gap in the check, or an edit that changes nothing? For a gap, add a case that fails with that defect in, then run this again. --min <percent> makes a lower score exit 1.
+
+What this cannot show. A survivor is a defect the check did not notice, or an edit that changes nothing a person could see (an equivalent defect). Only a reader can tell which.
+A count is about the defects planted and says nothing about the ones that were not.
+Edits are single and come from a fixed list, so a defect that needs two is not measured.
+The automatic edits read JavaScript and TypeScript. --edits takes a list of edits for any other language.
+
+every defect
+  survived  scripts/trust.mjs:24  word: 'audit-status' becomes 'last'
+  survived  scripts/trust.mjs:25  word: '--mode' becomes 'audit-status'
+  killed    scripts/trust.mjs:39  word: 'fail' becomes 'audit-status'. exit 1
+  killed    scripts/trust.mjs:39  word: 'fail' becomes 'scorecard'. exit 1
+  killed    scripts/trust.mjs:39  word: 'fail' becomes '--mode'. exit 1
+  survived  scripts/trust.mjs:40  word: 'last' becomes 'skill-lint'
+  survived  scripts/trust.mjs:40  word: 'last' becomes 'audit-status'
+  survived  scripts/trust.mjs:40  word: 'last' becomes 'first'
+  killed    scripts/trust.mjs:41  word: 'pass' becomes 'last'. exit 1
+  killed    scripts/trust.mjs:42  word: 'skipped' becomes 'skill-lint'. exit 1
+  killed    scripts/trust.mjs:43  word: 'fail' becomes 'scorecard'. exit 1
+  survived  scripts/trust.mjs:49  condition: text.length <= width becomes false
+  survived  scripts/trust.mjs:49  compare: <= becomes <
+  killed    scripts/trust.mjs:63  word: 'fail' becomes '--mode'. exit 1
+  killed    scripts/trust.mjs:64  word: 'skipped' becomes 'scorecard'. exit 1
+  killed    scripts/trust.mjs:64  word: 'unverified' becomes 'scorecard'. exit 1
+  killed    scripts/trust.mjs:66  condition: open becomes false. exit 1
+  survived  scripts/trust.mjs:72  word: 'utf8' becomes 'last'
+  survived  scripts/trust.mjs:72  number: 1024 becomes 1025
+  survived  scripts/trust.mjs:81  compare: === becomes !==
+  survived  scripts/trust.mjs:81  word: '--help' becomes 'last'
+  survived  scripts/trust.mjs:81  word: '-h' becomes 'last'
+  survived  scripts/trust.mjs:81  word: '-h' becomes '--mode'
+  survived  scripts/trust.mjs:82  compare: !== becomes ===
+  survived  scripts/trust.mjs:82  word: '--only' becomes 'skill-lint'
+  survived  scripts/trust.mjs:82  word: '--only' becomes 'last'
+  survived  scripts/trust.mjs:82  word: '--only' becomes 'scorecard'
+  survived  scripts/trust.mjs:82  throw: delete throw new Error(USAGE);
+  survived  scripts/trust.mjs:83  compare: === becomes !==
+  survived  scripts/trust.mjs:111  compare: === becomes !==

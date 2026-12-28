@@ -1,9 +1,10 @@
-Seeded defect in a throwaway copy of HEAD: judge stops reading the title, so a skipped or rate-limited review counts as finished.
-Changed: scripts/coderabbit-gate.mjs
-Command: node verify/gates.check.mjs --only coderabbit-pass-needs-a-finished-review-by-the-app
-Exit code: 1
-
-FAIL coderabbit-pass-needs-a-finished-review-by-the-app: 8 of 3028 cases broke the property.
-FAIL   CodeRabbit/coderabbitai/completed/success/Review skipped with 0 reviews: judge says passed, expected not passed
-FAIL   CodeRabbit/coderabbitai/completed/success/Review skipped with 2 reviews: judge says passed, expected not passed
-FAIL   CodeRabbit/coderabbitai/completed/success/Review skipped with 1 reviews: judge says passed, expected not passed
+# made by 100x verify mutate
+# command: node verify/gates.check.mjs --only coderabbit-pass-needs-a-finished-review-by-the-app
+# defect: scripts/coderabbit-gate.mjs:59 word: 'string' becomes 'waiting'
+# exit: 1
+# digest: 91caac11796aa146
+FAIL  coderabbit-pass-needs-a-finished-review-by-the-app. a planted defect made the check fail at scripts/coderabbit-gate.mjs:59: word: 'string' becomes 'waiting' (exit 1)
+FAIL coderabbit-pass-needs-a-finished-review-by-the-app: 9 counterexamples in 3028 cases.
+FAIL   CodeRabbit/coderabbitai/completed/success/Finished with 0 reviews: judge says not passed, expected passed
+FAIL   CodeRabbit/coderabbitai/completed/success/Finished with 2 reviews: judge says not passed, expected passed
+FAIL   CodeRabbit/coderabbitai/completed/success/Finished with 1 reviews: judge says not passed, expected passed

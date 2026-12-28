@@ -1,0 +1,23 @@
+{
+  "task_id": "P2-104",
+  "status": "passed",
+  "timestamp": "2026-12-28T22:18:00+08:00",
+  "round": "第四轮执行（v0.2.2 证据强度与 CI 治理）",
+  "commands_executed": [
+    {"cmd": "edit site/scripts/verify-static.mjs: extract headingJumps(html); the routes loop and the 404 block both use it", "exit_code": 0, "raw_output_tail": "404.html now goes through the same heading jump walk as every route"},
+    {"cmd": "cd site && npm run build", "exit_code": 0, "raw_output_tail": "43 page(s) built in 6.24s; Complete!"},
+    {"cmd": "node scripts/verify-static.mjs", "exit_code": 0, "raw_output_tail": "routes 42, htmlFiles 43, internalLinks 1970, anchorMisses 0, failures [], ok true"},
+    {"cmd": "negative: insert <h3>jump test</h3> after the <h1> in dist/404.html, run verify-static", "exit_code": 1, "raw_output_tail": "\"404: heading jumps h1 -> h3\""},
+    {"cmd": "restore dist/404.html from the backup and run verify-static again", "exit_code": 0, "raw_output_tail": "ok true"}
+  ],
+  "files_changed": [
+    "site/scripts/verify-static.mjs"
+  ],
+  "tests": [
+    {"name": "node site/scripts/verify-static.mjs", "type": "static gate", "status": "pass", "evidence": "42 routes / 43 html / 1970 internal links / 0 heading jumps / ok true"},
+    {"name": "planted: dist/404.html with a h1 -> h3 jump", "type": "negative", "status": "pass", "evidence": "\"404: heading jumps h1 -> h3\" and exit 1; restored afterwards"}
+  ],
+  "limitations": [
+    "the 404 page is not part of the routes list (it has no manifest entry, no canonical and no hreflang), so only the heading walk is shared; the other route checks still skip it"
+  ]
+}

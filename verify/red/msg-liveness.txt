@@ -1,26 +1,37 @@
-Model the final message, every mix of optional data. 6149 states, 93710 transitions, deepest path 9.
+# made by 100x verify mutate
+# command: node verify/final-message.check.mjs
+# defect: lib/report.mjs:35 condition: !review?.rounds becomes true
+# exit: 1
+# digest: a5b36e99a75209d0
+FAIL  msg-liveness. a planted defect made the check fail at lib/report.mjs:35: condition: !review?.rounds becomes true (exit 1)
+Model the final message, every mix of optional data. 9223 states, 149780 transitions, deepest path 9.
 Exhaustive. Every reachable state was visited, so a pass is a proof for this model and these bounds.
-  assumes one run at a time, the values listed for each field and the data below stand for every run (3 verdicts, 3 judges, review or none, 4 round outcomes, 0, 1, 3 or 4 reasons, 0 to 2 checks, 4 screen size outcomes, asks, work, 0, 2, 3 or 4 next asks, 1 or 3 steps, a url or none, plain text or text with a line break in it)
+  assumes one run at a time, the values listed for each field and the data below stand for every run (3 verdicts, 3 judges, review or none, 4 round outcomes, 0, 1, 3 or 4 reasons, 0 to 2 checks, 4 screen size outcomes, asks, work, 0, 2, 3 or 4 next asks, 1, 3 or 4 steps, a url or none, plain text, text with a line break in it or text with control codes in it, and a blank step beside the real ones or none)
   assumes the verdict and the judge are each tried with every other piece at its start value, because only line 1 reads the verdict and only one line reads the judge
-  assumes the text of each value is one fixed sentence, written plain or with a line break in the middle of it. A longer title, reason or step is not tried here, because finish refuses them above a length before the message is built
+  assumes the text of each value is one fixed sentence, written plain, with a line break in the middle of it or with control codes in the middle of it. A longer title, reason or step is not tried here, because finish refuses them above a length before the message is built
   assumes only the layout of the message is checked here. The words of each line are the words the report and the tests already pin
-pass  inv:every-mix-builds-a-message. 6149 states checked, exhaustive
-pass  inv:verdict-alone-on-line-one. 6149 states checked, exhaustive
-pass  inv:the-pitch-is-left-to-the-report. 6149 states checked, exhaustive
-pass  inv:every-label-once-when-its-data-exists. 6149 states checked, exhaustive
-pass  inv:steps-one-per-line. 6149 states checked, exhaustive
-pass  inv:reasons-one-per-line. 6149 states checked, exhaustive
-pass  inv:blocks-in-order-with-one-blank-line-between. 6149 states checked, exhaustive
-pass  inv:every-fact-is-kept. 6149 states checked, exhaustive
-pass  inv:clean-lines. 6149 states checked, exhaustive
-pass  inv:a-line-break-in-a-value-adds-no-line. 6149 states checked, exhaustive
-pass  inv:the-run-is-left-as-it-was. 6149 states checked, exhaustive
-pass  inv:key-order-does-not-matter. 6149 states checked, exhaustive
-pass  inv:no-memory-between-calls. 6149 states checked, exhaustive
-pass  inv:lists-stop-at-three. 6149 states checked, exhaustive
-pass  inv:same-run-same-message. 6149 states checked, exhaustive
-FAIL  guard:set. the model forbids set(["rounds","none"]) but the implementation accepted it and changed the state to {"verdict":"ship","judge":"other","text":"plain","review":"reviewed","rounds":"none","reasons":0,"checks":1,"matrix":"ok","asks":1,"work":0,"nextAs... (and 46854 more). Steps: set(["rounds","none"]).
-pass  post:set. 46855 transitions checked, exhaustive
+  assumes set is not asked which fields it pins: set only puts one field at another of its values so the invariants can judge the message; the post condition already says no other block changed
+pass  inv:every-mix-builds-a-message. 9223 states checked, exhaustive
+pass  inv:verdict-alone-on-line-one. 9223 states checked, exhaustive
+pass  inv:the-pitch-is-left-to-the-report. 9223 states checked, exhaustive
+FAIL  inv:every-label-once-when-its-data-exists. Judge rounds appears 0 times, and the data says 1 (and 6918 more).
+pass  inv:steps-one-per-line. 9223 states checked, exhaustive
+pass  inv:reasons-one-per-line. 9223 states checked, exhaustive
+pass  inv:blocks-in-order-with-one-blank-line-between. 9223 states checked, exhaustive
+FAIL  inv:every-fact-is-kept. the message lost ["Judge rounds: 2 of 3 done","Looked at: the code and how it behaves","the last word was ready to ship"] (and 6918 more).
+pass  inv:clean-lines. 9223 states checked, exhaustive
+pass  inv:a-line-break-in-a-value-adds-no-line. 9223 states checked, exhaustive
+pass  inv:the-message-fits-in-thirty-lines. 9223 states checked, exhaustive
+pass  inv:no-control-characters. 9223 states checked, exhaustive
+pass  inv:the-run-is-left-as-it-was. 9223 states checked, exhaustive
+pass  inv:key-order-does-not-matter. 9223 states checked, exhaustive
+pass  inv:no-memory-between-calls. 9223 states checked, exhaustive
+pass  inv:lists-stop-at-three. 9223 states checked, exhaustive
+pass  inv:same-run-same-message. 9223 states checked, exhaustive
+pass  guard:set. 378143 enabled and refused cases agree with the implementation, exhaustive
+FAIL  post:set. changing rounds to none changed nothing in the message (and 2303 more). Steps: set(["rounds","none"]).
+pass  pinned:set. left out on purpose: set only puts one field at another of its values so the invariants can judge the message; the post condition already says no other block changed
+pass  values:set. tried [["verdict","ship"],["verdict","fine"],["verdict","dud"],["judge","other"],["judge","same"],["judge","solo"],["review","reviewed"],["review","unrev.... They are not all numbers, so zero, a negative and a fraction are not asked for
 pass  pure. no apply changed its input
-FAIL  deadlock. no step is possible and the model does not call this a stopping point (and 5 more). Steps: set(["verdict","dud"]).
+pass  deadlock. every state has a step or is a stopping point, exhaustive
 pass  coverage. every step was possible somewhere, 1 of 1

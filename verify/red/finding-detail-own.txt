@@ -1,6 +1,18 @@
-FAIL  findings. 1 findings ["heading none none where first"] with a Notes heading: F1 where is "stray note", wanted undefined
-FAIL  findings. 1 findings ["heading none none where first"] with a Notes heading: F1 evidence is "stray note", wanted undefined
-FAIL  findings. 1 findings ["bullet none none where first"] with a Notes heading: F1 where is "stray note", wanted undefined
-FAIL  findings. 1 findings ["bullet none none where first"] with a Notes heading: F1 evidence is "stray note", wanted undefined
-FAIL  findings. 1 findings ["heading none none evidence first"] with a Notes heading: F1 where is "stray note", wanted undefined
-FAIL  findings. 33819 more cases
+# made by 100x verify mutate
+# command: node verify/recipe.check.mjs findings
+# defect: lib/review.mjs:26 word: 'i' becomes 'minor'
+# exit: 1
+# digest: 9e2f5a53b2abc398
+FAIL  finding-detail-own. a planted defect made the check fail at lib/review.mjs:26: word: 'i' becomes 'minor' (exit 1)
+file://<project>/lib/review.mjs:26
+const TRIAGE_LINE = new RegExp(`^\\s*(?:[-*]\\s*)?\\**(F\\d+)\\**\\s*[:.${DASHES}-]?\\s*\\**(accept|accepted|reject|rejected|defer|deferred)\\**\\b[\\s.:${DASHES}-]*(.*)$`, 'minor');
+                    ^
+
+SyntaxError: Invalid flags supplied to RegExp constructor 'minor'
+    at new RegExp (<anonymous>)
+    at file://<project>/lib/review.mjs:26:21
+    at ModuleJob.run (node:internal/modules/esm/module_job:561:25)
+    at async node:internal/modules/esm/loader:647:26
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:101:5)
+
+Node.js v24.22.3

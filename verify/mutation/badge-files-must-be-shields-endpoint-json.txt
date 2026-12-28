@@ -1,0 +1,68 @@
+$ node verify/gates.check.mjs --only badge-files-must-be-shields-endpoint-json
+mutate badge-files-must-be-shields-endpoint-json
+files scripts/publish-badges.mjs
+planted 30 of 287 possible edits (sampled, seed 1, at most 30).
+killed    11. The check failed on a planted defect.
+survived  19. The check passed with the defect in place.
+invalid   0. The edit left code that does not parse, so it was not run.
+score     11 of 30 caught of the defects that ran, 36.7%.
+
+survivors. Each is a defect the check did not notice.
+  scripts/publish-badges.mjs:20  word: '0' becomes 'origin'
+  scripts/publish-badges.mjs:37  condition: parent becomes false
+  scripts/publish-badges.mjs:38  word: '--quiet' becomes '0'
+  scripts/publish-badges.mjs:42  word: '-p' becomes 'git'
+  scripts/publish-badges.mjs:42  word: '-p' becomes 'badges'
+  scripts/publish-badges.mjs:47  word: 'updated' becomes 'utf8'
+  scripts/publish-badges.mjs:47  word: 'updated' becomes 'origin'
+  scripts/publish-badges.mjs:47  word: 'created' becomes 'string'
+  scripts/publish-badges.mjs:64  compare: < becomes <=
+  scripts/publish-badges.mjs:67  condition: arg === '--remote' || arg === '--branch' becomes false
+  scripts/publish-badges.mjs:67  operand: delete arg === '--remote' ||
+  scripts/publish-badges.mjs:67  word: '--remote' becomes 'utf8'
+  scripts/publish-badges.mjs:68  operand: delete || args[at + 1].startsWith('--')
+  scripts/publish-badges.mjs:69  number: 1 becomes 0
+  scripts/publish-badges.mjs:70  condition: arg.startsWith('--') || dir becomes true
+  scripts/publish-badges.mjs:70  operand: delete arg.startsWith('--') ||
+  scripts/publish-badges.mjs:70  word: '--' becomes 'string'
+  scripts/publish-badges.mjs:79  number: 1 becomes 0
+  scripts/publish-badges.mjs:83  number: 1 becomes 0
+
+next. Read each survivor: is it a gap in the check, or an edit that changes nothing? For a gap, add a case that fails with that defect in, then run this again. --min <percent> makes a lower score exit 1.
+
+What this cannot show. A survivor is a defect the check did not notice, or an edit that changes nothing a person could see (an equivalent defect). Only a reader can tell which.
+A count is about the defects planted and says nothing about the ones that were not.
+Edits are single and come from a fixed list, so a defect that needs two is not measured.
+The automatic edits read JavaScript and TypeScript. --edits takes a list of edits for any other language.
+
+every defect
+  survived  scripts/publish-badges.mjs:20  word: '0' becomes 'origin'
+  killed    scripts/publish-badges.mjs:30  word: 'utf8' becomes 'git'. exit 1
+  killed    scripts/publish-badges.mjs:30  word: 'utf8' becomes 'string'. exit 1
+  killed    scripts/publish-badges.mjs:31  compare: !== becomes ===. exit 1
+  killed    scripts/publish-badges.mjs:31  word: 'string' becomes 'mktree'. exit 1
+  killed    scripts/publish-badges.mjs:31  word: 'string' becomes '0'. exit 1
+  killed    scripts/publish-badges.mjs:34  word: 'mktree' becomes 'badges'. exit 1
+  killed    scripts/publish-badges.mjs:34  word: 'mktree' becomes 'string'. exit 1
+  killed    scripts/publish-badges.mjs:35  word: '--heads' becomes 'git'. exit 1
+  killed    scripts/publish-badges.mjs:35  word: '--heads' becomes 'string'. exit 1
+  survived  scripts/publish-badges.mjs:37  condition: parent becomes false
+  survived  scripts/publish-badges.mjs:38  word: '--quiet' becomes '0'
+  killed    scripts/publish-badges.mjs:42  word: 'commit-tree' becomes 'badges'. exit 1
+  survived  scripts/publish-badges.mjs:42  word: '-p' becomes 'git'
+  survived  scripts/publish-badges.mjs:42  word: '-p' becomes 'badges'
+  survived  scripts/publish-badges.mjs:47  word: 'updated' becomes 'utf8'
+  survived  scripts/publish-badges.mjs:47  word: 'updated' becomes 'origin'
+  survived  scripts/publish-badges.mjs:47  word: 'created' becomes 'string'
+  survived  scripts/publish-badges.mjs:64  compare: < becomes <=
+  survived  scripts/publish-badges.mjs:67  condition: arg === '--remote' || arg === '--branch' becomes false
+  survived  scripts/publish-badges.mjs:67  operand: delete arg === '--remote' ||
+  survived  scripts/publish-badges.mjs:67  word: '--remote' becomes 'utf8'
+  survived  scripts/publish-badges.mjs:68  operand: delete || args[at + 1].startsWith('--')
+  survived  scripts/publish-badges.mjs:69  number: 1 becomes 0
+  survived  scripts/publish-badges.mjs:70  condition: arg.startsWith('--') || dir becomes true
+  survived  scripts/publish-badges.mjs:70  operand: delete arg.startsWith('--') ||
+  survived  scripts/publish-badges.mjs:70  word: '--' becomes 'string'
+  survived  scripts/publish-badges.mjs:79  number: 1 becomes 0
+  killed    scripts/publish-badges.mjs:83  operand: delete && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url). exit 3
+  survived  scripts/publish-badges.mjs:83  number: 1 becomes 0

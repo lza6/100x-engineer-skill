@@ -1,3 +1,7 @@
-Seeded defect in a throwaway copy of HEAD: an unterminated processing instruction no longer ends the scan, so the loop never advances.
-FAIL hostile. comments that never end: no answer in 10 s or a crash (exit null, 10079 ms)
-FAIL hostile. processing instructions: no answer in 10 s or a crash (exit null, 10077 ms)
+# made by 100x verify mutate
+# command: node verify/svg-root.check.mjs hostile
+# defect: skills/100x/assets/asset-check.mjs:93 condition: !open becomes false
+# exit: 1
+# digest: a9026db58fbe52a9
+FAIL  svg-hostile. a planted defect made the check fail at skills/100x/assets/asset-check.mjs:93: condition: !open becomes false (exit 1)
+FAIL hostile. white space, then the root past the window: no answer in 10 s or a crash (exit 1, 84 ms)

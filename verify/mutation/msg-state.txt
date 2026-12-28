@@ -1,0 +1,78 @@
+$ node verify/final-message.check.mjs
+mutate msg-state
+files lib/report.mjs
+planted 30 of 241 possible edits (sampled, seed 1, at most 30).
+killed    1. The check failed on a planted defect.
+survived  29. The check passed with the defect in place.
+invalid   0. The edit left code that does not parse, so it was not run.
+score     1 of 30 caught of the defects that ran, 3.3%.
+
+survivors. Each is a defect the check did not notice.
+  lib/report.mjs:21  number: 90 becomes 91
+  lib/report.mjs:47  word: 'mockup' becomes 'dud'
+  lib/report.mjs:47  word: 'mockup' becomes 'fine'
+  lib/report.mjs:67  logic: && becomes ||
+  lib/report.mjs:68  word: 'open' becomes 'ship'
+  lib/report.mjs:73  word: 'ship' becomes 'open'
+  lib/report.mjs:73  word: 'dud' becomes 'string'
+  lib/report.mjs:73  word: 'fine' becomes 'dud'
+  lib/report.mjs:73  word: 'fine' becomes 'ship'
+  lib/report.mjs:74  word: 'ship' becomes 'mockup'
+  lib/report.mjs:74  word: 'fine' becomes 'mockup'
+  lib/report.mjs:74  word: 'fine' becomes 'dud'
+  lib/report.mjs:74  word: 'fine' becomes 'shots'
+  lib/report.mjs:82  word: 'fine' becomes 'open'
+  lib/report.mjs:82  compare: === becomes !==
+  lib/report.mjs:90  word: 'Broken' becomes 'ship'
+  lib/report.mjs:90  word: 'Broken' becomes 'fine'
+  lib/report.mjs:90  word: 'fine' becomes 'mockup'
+  lib/report.mjs:90  word: 'fine' becomes 'dud'
+  lib/report.mjs:90  word: 'fine' becomes 'string'
+  lib/report.mjs:90  word: 'Clean' becomes 'fine'
+  lib/report.mjs:101  word: 'Review' becomes 'fine'
+  lib/report.mjs:105  word: 'Work' becomes 'ship'
+  lib/report.mjs:105  word: 'Work' becomes 'fine'
+  lib/report.mjs:106  word: 'Ship' becomes 'open'
+  lib/report.mjs:137  number: 0 becomes 1
+  lib/report.mjs:139  condition: run.review?.status === 'reviewed' becomes false
+  lib/report.mjs:147  condition: run.ship becomes false
+  lib/report.mjs:152  condition: asks.length becomes false
+
+next. Read each survivor: is it a gap in the check, or an edit that changes nothing? For a gap, add a case that fails with that defect in, then run this again. --min <percent> makes a lower score exit 1.
+
+What this cannot show. A survivor is a defect the check did not notice, or an edit that changes nothing a person could see (an equivalent defect). Only a reader can tell which.
+A count is about the defects planted and says nothing about the ones that were not.
+Edits are single and come from a fixed list, so a defect that needs two is not measured.
+The automatic edits read JavaScript and TypeScript. --edits takes a list of edits for any other language.
+
+every defect
+  survived  lib/report.mjs:21  number: 90 becomes 91
+  killed    lib/report.mjs:35  condition: !review?.rounds becomes true. exit 1
+  survived  lib/report.mjs:47  word: 'mockup' becomes 'dud'
+  survived  lib/report.mjs:47  word: 'mockup' becomes 'fine'
+  survived  lib/report.mjs:67  logic: && becomes ||
+  survived  lib/report.mjs:68  word: 'open' becomes 'ship'
+  survived  lib/report.mjs:73  word: 'ship' becomes 'open'
+  survived  lib/report.mjs:73  word: 'dud' becomes 'string'
+  survived  lib/report.mjs:73  word: 'fine' becomes 'dud'
+  survived  lib/report.mjs:73  word: 'fine' becomes 'ship'
+  survived  lib/report.mjs:74  word: 'ship' becomes 'mockup'
+  survived  lib/report.mjs:74  word: 'fine' becomes 'mockup'
+  survived  lib/report.mjs:74  word: 'fine' becomes 'dud'
+  survived  lib/report.mjs:74  word: 'fine' becomes 'shots'
+  survived  lib/report.mjs:82  word: 'fine' becomes 'open'
+  survived  lib/report.mjs:82  compare: === becomes !==
+  survived  lib/report.mjs:90  word: 'Broken' becomes 'ship'
+  survived  lib/report.mjs:90  word: 'Broken' becomes 'fine'
+  survived  lib/report.mjs:90  word: 'fine' becomes 'mockup'
+  survived  lib/report.mjs:90  word: 'fine' becomes 'dud'
+  survived  lib/report.mjs:90  word: 'fine' becomes 'string'
+  survived  lib/report.mjs:90  word: 'Clean' becomes 'fine'
+  survived  lib/report.mjs:101  word: 'Review' becomes 'fine'
+  survived  lib/report.mjs:105  word: 'Work' becomes 'ship'
+  survived  lib/report.mjs:105  word: 'Work' becomes 'fine'
+  survived  lib/report.mjs:106  word: 'Ship' becomes 'open'
+  survived  lib/report.mjs:137  number: 0 becomes 1
+  survived  lib/report.mjs:139  condition: run.review?.status === 'reviewed' becomes false
+  survived  lib/report.mjs:147  condition: run.ship becomes false
+  survived  lib/report.mjs:152  condition: asks.length becomes false

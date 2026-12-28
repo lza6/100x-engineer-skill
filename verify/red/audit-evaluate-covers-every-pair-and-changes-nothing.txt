@@ -1,9 +1,7 @@
-Seeded defect in a throwaway copy of HEAD: evaluate lists each skill and audit pair twice.
-Changed: scripts/audit-status.mjs
-Command: node verify/gates.check.mjs --only audit-evaluate-covers-every-pair-and-changes-nothing
-Exit code: 1
-
-FAIL audit-evaluate-covers-every-pair-and-changes-nothing: 12 of 8 cases broke the property.
-FAIL   1 skills: 6 rows, expected 3
-FAIL   1 skills: a skill and audit pair appears twice
-FAIL   1 skills: 6 rows, expected 3
+# made by 100x verify mutate
+# command: node verify/gates.check.mjs --only audit-evaluate-covers-every-pair-and-changes-nothing
+# defect: scripts/audit-status.mjs:312 logic: && becomes ||
+# exit: 3
+# digest: 569a2dccc5f5901e
+FAIL  audit-evaluate-covers-every-pair-and-changes-nothing. a planted defect made the check fail at scripts/audit-status.mjs:312: logic: && becomes || (exit 3)
+Unknown argument "--only". Flags: --policy --fixture --badges --now, each followed by a value.

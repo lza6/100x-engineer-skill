@@ -1,5 +1,22 @@
-Seeded defect in a throwaway copy of HEAD: the finding id of a triage line keeps the case it was written in, so f2 is not F2.
-FAIL a triage line that names the finding in lowercase counts for that finding (1.822458ms)
+# made by 100x verify mutate
+# command: X100_FAST=1 node --test --test-name-pattern="names the finding in lowercase" test/review.test.mjs
+# defect: lib/review.mjs:26 word: 'i' becomes 'minor'
+# exit: 1
+# digest: 209a06c415b65374
+FAIL  triage-id-case. a planted defect made the check fail at lib/review.mjs:26: word: 'i' becomes 'minor' (exit 1)
+file://<project>/lib/review.mjs:26
+const TRIAGE_LINE = new RegExp(`^\\s*(?:[-*]\\s*)?\\**(F\\d+)\\**\\s*[:.${DASHES}-]?\\s*\\**(accept|accepted|reject|rejected|defer|deferred)\\**\\b[\\s.:${DASHES}-]*(.*)$`, 'minor');
+                    ^
+
+SyntaxError: Invalid flags supplied to RegExp constructor 'minor'
+    at new RegExp (<anonymous>)
+    at file://<project>/lib/review.mjs:26:21
+    at ModuleJob.run (node:internal/modules/esm/module_job:561:25)
+    at async node:internal/modules/esm/loader:647:26
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:101:5)
+
+Node.js v24.22.3
+✖ test\review.test.mjs (272.2935ms)
 ℹ tests 1
 ℹ suites 0
 ℹ pass 0
@@ -7,29 +24,10 @@ FAIL a triage line that names the finding in lowercase counts for that finding (
 ℹ cancelled 0
 ℹ skipped 0
 ℹ todo 0
-ℹ duration_ms 499.364875
+ℹ duration_ms 279.7047
 
-FAIL failing tests:
+✖ failing tests:
 
-test at test/review.test.mjs:71:1
-FAIL a triage line that names the finding in lowercase counts for that finding (1.822458ms)
-  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
-  + actual - expected
-  
-    [
-  +   'f2',
-      'F2'
-    ]
-  
-      at TestContext.<anonymous> (file:///private/tmp/red/test/review.test.mjs:73:10)
-      at Test.runInAsyncScope (node:async_hooks:226:14)
-      at Test.run (node:internal/test_runner/test:1402:25)
-      at Test.start (node:internal/test_runner/test:1262:17)
-      at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17) {
-    generatedMessage: true,
-    code: 'ERR_ASSERTION',
-    actual: [ 'f2', 'F2' ],
-    expected: [ 'F2' ],
-    operator: 'deepStrictEqual',
-    diff: 'simple'
-  }
+test at test\review.test.mjs:1:1
+✖ test\review.test.mjs (272.2935ms)
+  'test failed'

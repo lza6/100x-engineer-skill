@@ -1,0 +1,66 @@
+$ node verify/gates.check.mjs --only skill-lint-flags-each-planted-pattern-and-passes-its-control
+mutate skill-lint-flags-each-planted-pattern-and-passes-its-control
+files scripts/skill-lint.mjs
+planted 30 of 152 possible edits (sampled, seed 1, at most 30).
+killed    13. The check failed on a planted defect.
+survived  17. The check passed with the defect in place.
+invalid   0. The edit left code that does not parse, so it was not run.
+score     13 of 30 caught of the defects that ran, 43.3%.
+
+survivors. Each is a defect the check did not notice.
+  scripts/skill-lint.mjs:75  operand: delete || entry.name === '.git'
+  scripts/skill-lint.mjs:75  word: 'node_modules' becomes 'permission-bypass'
+  scripts/skill-lint.mjs:81  number: 1 becomes 0
+  scripts/skill-lint.mjs:81  number: 1 becomes 0
+  scripts/skill-lint.mjs:81  number: 0 becomes 1
+  scripts/skill-lint.mjs:106  number: 0 becomes 1
+  scripts/skill-lint.mjs:108  word: '100x' becomes 'injection-phrase'
+  scripts/skill-lint.mjs:108  word: 'plugins' becomes 'setting-sources'
+  scripts/skill-lint.mjs:108  word: 'plugins' becomes 'i'
+  scripts/skill-lint.mjs:108  word: '100x' becomes 'hidden-character'
+  scripts/skill-lint.mjs:108  word: 'skills' becomes 'hidden-character'
+  scripts/skill-lint.mjs:120  word: 'true' becomes 'pipe-to-shell'
+  scripts/skill-lint.mjs:120  word: 'true' becomes 'i'
+  scripts/skill-lint.mjs:120  word: 'true' becomes 'hidden-character'
+  scripts/skill-lint.mjs:120  word: 'true' becomes 'injection-phrase'
+  scripts/skill-lint.mjs:123  condition: onGitHub becomes true
+  scripts/skill-lint.mjs:132  number: 1 becomes 0
+
+next. Read each survivor: is it a gap in the check, or an edit that changes nothing? For a gap, add a case that fails with that defect in, then run this again. --min <percent> makes a lower score exit 1.
+
+What this cannot show. A survivor is a defect the check did not notice, or an edit that changes nothing a person could see (an equivalent defect). Only a reader can tell which.
+A count is about the defects planted and says nothing about the ones that were not.
+Edits are single and come from a fixed list, so a defect that needs two is not measured.
+The automatic edits read JavaScript and TypeScript. --edits takes a list of edits for any other language.
+
+every defect
+  killed    scripts/skill-lint.mjs:21  word: 'setting-sources' becomes 'i'. exit 1
+  killed    scripts/skill-lint.mjs:21  word: 'setting-sources' becomes 'injection-phrase'. exit 1
+  killed    scripts/skill-lint.mjs:33  word: 'pipe-to-shell' becomes 'i'. exit 1
+  killed    scripts/skill-lint.mjs:33  word: 'pipe-to-shell' becomes 'hidden-character'. exit 1
+  killed    scripts/skill-lint.mjs:35  word: 'i' becomes 'pipe-to-shell'. exit 1
+  killed    scripts/skill-lint.mjs:35  word: 'i' becomes 'injection-phrase'. exit 1
+  killed    scripts/skill-lint.mjs:45  word: 'injection-phrase' becomes 'setting-sources'. exit 1
+  killed    scripts/skill-lint.mjs:51  word: 'secret' becomes 'hidden-character'. exit 1
+  killed    scripts/skill-lint.mjs:66  condition: rule.test.test(line) becomes true. exit 1
+  killed    scripts/skill-lint.mjs:66  number: 1 becomes 0. exit 1
+  survived  scripts/skill-lint.mjs:75  operand: delete || entry.name === '.git'
+  killed    scripts/skill-lint.mjs:75  compare: === becomes !==. exit 1
+  survived  scripts/skill-lint.mjs:75  word: 'node_modules' becomes 'permission-bypass'
+  killed    scripts/skill-lint.mjs:75  compare: === becomes !==. exit 1
+  killed    scripts/skill-lint.mjs:78  condition: entry.isDirectory() becomes false. exit 1
+  survived  scripts/skill-lint.mjs:81  number: 1 becomes 0
+  survived  scripts/skill-lint.mjs:81  number: 1 becomes 0
+  survived  scripts/skill-lint.mjs:81  number: 0 becomes 1
+  survived  scripts/skill-lint.mjs:106  number: 0 becomes 1
+  survived  scripts/skill-lint.mjs:108  word: '100x' becomes 'injection-phrase'
+  survived  scripts/skill-lint.mjs:108  word: 'plugins' becomes 'setting-sources'
+  survived  scripts/skill-lint.mjs:108  word: 'plugins' becomes 'i'
+  survived  scripts/skill-lint.mjs:108  word: '100x' becomes 'hidden-character'
+  survived  scripts/skill-lint.mjs:108  word: 'skills' becomes 'hidden-character'
+  survived  scripts/skill-lint.mjs:120  word: 'true' becomes 'pipe-to-shell'
+  survived  scripts/skill-lint.mjs:120  word: 'true' becomes 'i'
+  survived  scripts/skill-lint.mjs:120  word: 'true' becomes 'hidden-character'
+  survived  scripts/skill-lint.mjs:120  word: 'true' becomes 'injection-phrase'
+  survived  scripts/skill-lint.mjs:123  condition: onGitHub becomes true
+  survived  scripts/skill-lint.mjs:132  number: 1 becomes 0

@@ -1,8 +1,9 @@
-Seeded defect in a throwaway copy of HEAD: skill-lint stops matching --setting-sources.
-Changed: scripts/skill-lint.mjs
-Command: node verify/gates.check.mjs --only skill-lint-flags-each-planted-pattern-and-passes-its-control
-Exit code: 1
-
-FAIL skill-lint-flags-each-planted-pattern-and-passes-its-control: 2 of 44 cases broke the property.
-FAIL   setting-sources did not flag line 2 of "claude -p --setting-sources project"
-FAIL   setting-sources did not flag line 2 of "x --setting-sources=user"
+# made by 100x verify mutate
+# command: node verify/gates.check.mjs --only skill-lint-flags-each-planted-pattern-and-passes-its-control
+# defect: scripts/skill-lint.mjs:21 word: 'setting-sources' becomes 'i'
+# exit: 1
+# digest: 3e64c5f1f42a9b1f
+FAIL  skill-lint-flags-each-planted-pattern-and-passes-its-control. a planted defect made the check fail at scripts/skill-lint.mjs:21: word: 'setting-sources' becomes 'i' (exit 1)
+FAIL skill-lint-flags-each-planted-pattern-and-passes-its-control: 2 counterexamples in 40 cases.
+FAIL   rule i has no planted sample in this check
+FAIL   the check plants a sample for setting-sources, which is no longer a rule

@@ -1,0 +1,77 @@
+$ node --test --test-name-pattern="someone else" test/doctor.test.mjs
+mutate version-names-its-own-commit
+files lib/version.mjs
+planted 30 of 57 possible edits (sampled, seed 1, at most 30).
+killed    2. The check failed on a planted defect.
+survived  28. The check passed with the defect in place.
+invalid   0. The edit left code that does not parse, so it was not run.
+score     2 of 30 caught of the defects that ran, 6.7%.
+
+survivors. Each is a defect the check did not notice.
+  lib/version.mjs:9  word: 'rev-parse' becomes 'HEAD'
+  lib/version.mjs:9  word: 'rev-parse' becomes 'status'
+  lib/version.mjs:9  word: 'rev-parse' becomes '--porcelain'
+  lib/version.mjs:9  word: '--show-toplevel' becomes 'utf8'
+  lib/version.mjs:9  word: '--show-toplevel' becomes '--short'
+  lib/version.mjs:9  word: '--show-toplevel' becomes '--porcelain'
+  lib/version.mjs:10  condition: !top becomes true
+  lib/version.mjs:10  condition: !top becomes false
+  lib/version.mjs:14  boolean: false becomes true
+  lib/version.mjs:22  condition: !ownsRepository() becomes true
+  lib/version.mjs:23  word: 'rev-parse' becomes 'utf8'
+  lib/version.mjs:23  word: 'rev-parse' becomes '--short'
+  lib/version.mjs:23  word: 'rev-parse' becomes 'HEAD'
+  lib/version.mjs:23  word: 'rev-parse' becomes '--porcelain'
+  lib/version.mjs:23  word: '--short' becomes '--show-toplevel'
+  lib/version.mjs:23  word: '--short' becomes 'utf8'
+  lib/version.mjs:23  word: '--short' becomes 'HEAD'
+  lib/version.mjs:23  word: 'HEAD' becomes 'rev-parse'
+  lib/version.mjs:23  word: 'HEAD' becomes '--show-toplevel'
+  lib/version.mjs:23  word: 'HEAD' becomes 'utf8'
+  lib/version.mjs:23  word: 'HEAD' becomes '--short'
+  lib/version.mjs:24  condition: !commit becomes true
+  lib/version.mjs:25  word: 'status' becomes 'rev-parse'
+  lib/version.mjs:25  word: 'status' becomes '--show-toplevel'
+  lib/version.mjs:25  word: 'status' becomes 'HEAD'
+  lib/version.mjs:25  word: 'status' becomes '--porcelain'
+  lib/version.mjs:25  word: '--porcelain' becomes 'HEAD'
+  lib/version.mjs:25  word: '--porcelain' becomes 'status'
+
+next. Read each survivor: is it a gap in the check, or an edit that changes nothing? For a gap, add a case that fails with that defect in, then run this again. --min <percent> makes a lower score exit 1.
+
+What this cannot show. A survivor is a defect the check did not notice, or an edit that changes nothing a person could see (an equivalent defect). Only a reader can tell which.
+A count is about the defects planted and says nothing about the ones that were not.
+Edits are single and come from a fixed list, so a defect that needs two is not measured.
+The automatic edits read JavaScript and TypeScript. --edits takes a list of edits for any other language.
+
+every defect
+  survived  lib/version.mjs:9  word: 'rev-parse' becomes 'HEAD'
+  survived  lib/version.mjs:9  word: 'rev-parse' becomes 'status'
+  survived  lib/version.mjs:9  word: 'rev-parse' becomes '--porcelain'
+  survived  lib/version.mjs:9  word: '--show-toplevel' becomes 'utf8'
+  survived  lib/version.mjs:9  word: '--show-toplevel' becomes '--short'
+  survived  lib/version.mjs:9  word: '--show-toplevel' becomes '--porcelain'
+  survived  lib/version.mjs:10  condition: !top becomes true
+  survived  lib/version.mjs:10  condition: !top becomes false
+  survived  lib/version.mjs:14  boolean: false becomes true
+  killed    lib/version.mjs:21  word: 'utf8' becomes '--show-toplevel'. exit 1
+  survived  lib/version.mjs:22  condition: !ownsRepository() becomes true
+  killed    lib/version.mjs:22  condition: !ownsRepository() becomes false. exit 1
+  survived  lib/version.mjs:23  word: 'rev-parse' becomes 'utf8'
+  survived  lib/version.mjs:23  word: 'rev-parse' becomes '--short'
+  survived  lib/version.mjs:23  word: 'rev-parse' becomes 'HEAD'
+  survived  lib/version.mjs:23  word: 'rev-parse' becomes '--porcelain'
+  survived  lib/version.mjs:23  word: '--short' becomes '--show-toplevel'
+  survived  lib/version.mjs:23  word: '--short' becomes 'utf8'
+  survived  lib/version.mjs:23  word: '--short' becomes 'HEAD'
+  survived  lib/version.mjs:23  word: 'HEAD' becomes 'rev-parse'
+  survived  lib/version.mjs:23  word: 'HEAD' becomes '--show-toplevel'
+  survived  lib/version.mjs:23  word: 'HEAD' becomes 'utf8'
+  survived  lib/version.mjs:23  word: 'HEAD' becomes '--short'
+  survived  lib/version.mjs:24  condition: !commit becomes true
+  survived  lib/version.mjs:25  word: 'status' becomes 'rev-parse'
+  survived  lib/version.mjs:25  word: 'status' becomes '--show-toplevel'
+  survived  lib/version.mjs:25  word: 'status' becomes 'HEAD'
+  survived  lib/version.mjs:25  word: 'status' becomes '--porcelain'
+  survived  lib/version.mjs:25  word: '--porcelain' becomes 'HEAD'
+  survived  lib/version.mjs:25  word: '--porcelain' becomes 'status'

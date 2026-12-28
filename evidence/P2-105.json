@@ -1,0 +1,39 @@
+{
+  "task_id": "P2-105",
+  "status": "passed",
+  "timestamp": "2026-12-28T23:50:00+08:00",
+  "round": "第四轮执行（v0.2.2 证据强度与 CI 治理）",
+  "commands_executed": [
+    {"cmd": "X100_FAST=1 node --test --test-concurrency=2 test/*.test.mjs", "exit_code": 0, "raw_output_tail": "tests 1279, pass 1226, fail 0, skipped 53, duration_ms 748330 (baseline 1278/1225/0/53; +1 is the new workflows guard)"},
+    {"cmd": "npx eslint .", "exit_code": 0, "raw_output_tail": "0 errors"},
+    {"cmd": "node bin/100x.mjs validate --prose", "exit_code": 0, "raw_output_tail": "validate ok. prose lint ok"},
+    {"cmd": "9 read-only checks: stamp / build-claude-plugin / vendor-companions / skill-lint / harnesses-docs / readme-message / trust-badges / readme-tidy / social-card, each --check where it has one", "exit_code": 0, "raw_output_tail": "9/9 exit 0"},
+    {"cmd": "node bin/100x.mjs verify status", "exit_code": 0, "raw_output_tail": "110 holds + 4 waived; note: 20 of 110 holding properties rest on a failing run typed by hand"},
+    {"cmd": "node --test test/workflows.test.mjs", "exit_code": 0, "raw_output_tail": "tests 14, pass 14, fail 0"},
+    {"cmd": "cd site && npm run build && node scripts/verify-static.mjs", "exit_code": 0, "raw_output_tail": "43 pages; routes 42, htmlFiles 43, internalLinks 1970, ok true"}
+  ],
+  "files_changed": [
+    "docs/计划书/下一步改进指南.md",
+    "tasks/riper5_20261228_203811.md",
+    "tasks/weekly.md",
+    "project_specs.md",
+    "workflow_status.md",
+    "test_ledger.md",
+    ".agent/memory/change-index.md",
+    ".agent/memory/decisions.md",
+    ".agent/memory/known-issues.md",
+    "evidence/P2-101.json",
+    "evidence/P2-102.json",
+    "evidence/P2-103.json",
+    "evidence/P2-104.json",
+    "evidence/P2-105.json"
+  ],
+  "tests": [
+    {"name": "full fast suite", "type": "unit + static", "status": "pass", "evidence": "1279 tests, 1226 pass, 0 fail, 53 skip, 748 s"}
+  ],
+  "limitations": [
+    "npm test (browser lane) was not re-run in this round; the touched files do not change any browser-driven path",
+    "site e2e / online were not re-run: only the static script changed and the page markup did not",
+    "full fast suite took 748 s on this machine (was 412 s in the v0.2.1 record); no drift in counts: +1 test from the new workflows guard"
+  ]
+}
