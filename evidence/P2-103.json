@@ -1,7 +1,26 @@
 {
   "task_id": "P2-103",
-  "status": "passed (local)",
+  "status": "passed (local); push outcome recorded",
   "timestamp": "2026-12-28T22:30:00+08:00",
+  "ci_observation": {
+    "run": 52331493734,
+    "head": "27b6f04",
+    "event": "push",
+    "conclusion": "failure",
+    "jobs": {
+      "test (ubuntu-latest, 22)": "success",
+      "test (ubuntu-latest, 24)": "success",
+      "test (windows-latest, 22)": "success",
+      "test (macos-latest, 22)": "cancelled",
+      "test (macos-latest, 24)": "success",
+      "lint": "success",
+      "skill-lint": "success",
+      "scorecard": "success",
+      "coderabbit": "success",
+      "ci-green": "failure"
+    },
+    "why": "test (macos-latest, 22) was cancelled by runner capacity (the same fork-environment cause as 68f20a1). The change drops the macOS steps on pull_request only; a push to main still runs them. pages / audit-status / scorecard workflows: success"
+  },
   "round": "第四轮执行（v0.2.2 证据强度与 CI 治理）",
   "commands_executed": [
     {"cmd": "edit .github/workflows/ci.yml: test job gets one step for github.event_name == 'pull_request' && matrix.os == 'macos-latest' that prints the reason and succeeds; every other step of the job gets if: ${{ !(github.event_name == 'pull_request' && matrix.os == 'macos-latest') }}", "exit_code": 0, "raw_output_tail": "no job-level if: (a skipped job fails ci-green); push to main still runs the macOS legs"},

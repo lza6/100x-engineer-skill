@@ -35,3 +35,16 @@
 - pages workflow：`e9e103d` success、`10a4a39` success、`51b8a5b` success；线上 59/59。
 - tag `site-v1.0.0`（`51e6b388`）；release https://github.com/lza6/100x-engineer-skill/releases/tag/site-v1.0.0
 - 第 3 轮修复后线上清零：judge-commands zh/en `h1,h2,3×7`、install `h1,2×6`（0 跳级）。
+
+## 第四轮（v0.2.2 证据强度与 CI 治理，2026-12-28 晚）
+
+| 项 | 命令 | 结果 | 证据 |
+|---|---|---|---|
+| engine 2 检查 | `node verify/final-message.check.mjs` | 9223 states / 149780 transitions 全 pass；pinned:set opt-out | `evidence/P2-102.json` |
+| 13 条 msg-* 行 | `node bin/100x.mjs verify run <id>` + `verify sync` ×13 | 13 pass + synced | 同上 |
+| workflow 门禁 | `node --test test/workflows.test.mjs` | 14/14（+1 条 macos PR 门禁断言） | `evidence/P2-103.json` |
+| 404 heading 门禁 | `cd site && npm run build && node scripts/verify-static.mjs` | 43 页 / 42 路由 / 1970 内链 / ok；负例 h1→h3 fail | `evidence/P2-104.json` |
+| 手写 red 替换 | `verify mutate --all / 逐条 --replace-red` | 71 → 20（工具生成 91/111） | `evidence/P2-101.json` |
+| 全量 fast | `X100_FAST=1 node --test --test-concurrency=2 test/*.test.mjs` | 1279 tests / 1226 pass / 0 fail / 53 skip / 748 s | `evidence/P2-105.json` |
+| lint / prose / 9 项只读 / verify status | `npx eslint .`；`validate --prose`；9 个 `--check`；`verify status` | 全 exit 0；110 holds + 4 waived；手写 note 20/110 | 同上 |
+| CI push 27b6f04 | run 52331493734 | ubuntu 22/24、windows 22、lint、skill-lint、scorecard、coderabbit success；macos-latest 22 cancelled、24 success → ci-green failure（fork runner 容量） | `workflow_status.md` |
