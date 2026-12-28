@@ -29,5 +29,5 @@
 
 ## 2026-12-28 · 第四轮（v0.2.2 证据强度与 CI 治理）执行与审查
 
-- 独立审查（只读子代理，审 `4929e8d..27b6f04`）：**Request Changes** —— P2-103 的 step 级 `if` 无效（被跳过的步骤仍要 macOS runner 起 job；run 52331493734 的 macos-latest 22 steps 为空、cancelled）；`evidence/P2-101.json` 数字错（14→11 条替换；trust-run-notes 0/30→0/4）；§17 与任务文件仍写「仅文档未改代码」。已修：matrix 级 `fromJSON`（PR 只有 ubuntu）、数字更正、§17 与任务文件改写。
+- 独立审查（只读子代理，审 `4929e8d..27b6f04`）：**Request Changes** —— P2-103 的 step 级 `if` 无效（被跳过的步骤仍要 macOS runner 起 job；run 52331493734 的 macos-latest 22 steps 为空、cancelled）；`evidence/P2-101.json` 数字错（14→11 条替换；trust-run-notes 0/30→0/4）；§17 与任务文件仍写「仅文档未改代码」。已修：matrix 级 `fromJSON`（PR 只有 ubuntu）、数字更正、§17 与任务文件改写。复验（`08bd35a`）：**Approve**（无 Critical / Required）；3 条 suggestion（workflow_status 计数 11、计划章节指 matrix 方案、守卫改 /^\s+if:/m）已在 `f17568a` 补齐。
 - CI 27b6f04（run 52331493734）：ubuntu 22/24、windows 22、lint、skill-lint、scorecard、coderabbit success；macos-latest 22 cancelled、24 success → ci-green failure（fork 容量，环境）；pages / audit-status / scorecard workflow success。
