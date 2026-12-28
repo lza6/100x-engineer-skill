@@ -5,9 +5,9 @@ PASS zh home h1
 PASS zh home canonical — https://lza6.github.io/100x-engineer-skill/
 PASS zh home hreflang x3
 PASS hero 3D canvas mounts with WebGL
-PASS three loaded only after page load (hero deferred) — {"loadAt":103.5,"threeAt":160.40000000596046}
+PASS three loaded only after page load (hero deferred) — {"loadAt":91.5,"threeAt":146.40000000596046}
 PASS feature cards hydrated by motion and visible after scroll — [{"opacity":1,"style":"opacity: 1; transform: none;"},{"opacity":1,"style":"opacity: 1; transform: none;"},{"opacity":1,"style":"opacity: 1; transform: none;"}]
-perf: {"jsFiles":10,"jsBytes":1314288,"cssBytes":10467}
+perf: {"jsFiles":10,"jsBytes":1314289,"cssBytes":10467}
 PASS docs index h1
 PASS docs index lists 19 docs — 19
 PASS doc page h1
@@ -36,10 +36,11 @@ PASS mobile (<820px): no WebGL canvas (viewport gate) — canvases 0
 PASS mobile doc no horizontal overflow
 PASS mobile: doc nav is a <details> and desktop sidebar hidden — {"visible":true,"sidebarHidden":true}
 PASS mobile: nav opens with 19 links — {"open":true,"links":19}
+PASS mobile: axe with nav open — no wcag violations — []
 PASS mobile: nav link navigates
 PASS dark scheme background — rgb(11, 18, 32)
 {
-  "total": 39,
-  "passed": 39,
+  "total": 40,
+  "passed": 40,
   "failed": []
 }

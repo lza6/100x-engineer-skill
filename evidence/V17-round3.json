@@ -1,0 +1,63 @@
+{
+  "task_id": "V17-round3-closure",
+  "status": "passed",
+  "timestamp": "2026-12-28T17:20:00+08:00",
+  "reason": "round-3 independent review: request-changes (1xP2 heading regression) -> fixed in e9e103d -> re-review approve",
+  "commit": "e9e103d",
+  "review": {
+    "round": 3,
+    "reviewed_commit": "51b8a5b",
+    "verdict": "Request Changes",
+    "verified": [
+      "D-01..D-14 fixed (independent rerun: 42-route axe 0 violations; mobile closed/open axe 0 violations; live /docs/design/ 0 <input>, 14 ☑)",
+      "install heading-order fixed"
+    ],
+    "findings": [
+      "P2 site/scripts/sync-content.mjs normalizeHeadingLevels: hasH2 tested per mapOutsideCode chunk (chunks split at code fences) -> docs/judge-commands zh/en got ### cursor..pi promoted to ## (TOC wrong, live); replacement callback also left a double space after ##",
+      "P3 Scene3D innerWidth < 820 vs CSS max-width: 820px (820px still built 3D)",
+      "P3 docs/i18n/README.en.md ## Docs missing the online-site line",
+      "P3 eslint.config.mjs referenced site/scripts/verify-ui-deep.mjs (concurrent session file, untracked at 51b8a5b)",
+      "P3 axe gate: wcag tags desktop-only; heading-order (best-practice) and mobile details state not gated"
+    ],
+    "recheck": {
+      "reviewed_commit": "e9e103d",
+      "verdict": "Approve",
+      "notes": "five fix points verified read-only: judge-commands/install heading levels, heading-jump gate, mobile axe, 820 viewport gate, README.en line; no new findings"
+    }
+  },
+  "commands_executed": [
+    { "cmd": "cd site && npm run build", "exit_code": 0, "raw_output_tail": "43 page(s) built" },
+    { "cmd": "cd site && node scripts/verify-static.mjs", "exit_code": 0, "raw_output_tail": "{routes:42, htmlFiles:43, internalLinks:1970, anchorMissCount:0, failures:[], ok:true} (+ heading-jump gate 0 jumps)" },
+    { "cmd": "cd site && node scripts/verify-e2e.mjs", "exit_code": 0, "raw_output_tail": "{total:40, passed:40, failed:[]}" },
+    { "cmd": "cd site && node scripts/verify-online.mjs", "exit_code": 0, "raw_output_tail": "{total:59, passed:59, failed:[]}" },
+    { "cmd": "node --test test/readme-spec.test.mjs test/readme-links.test.mjs", "exit_code": 0, "raw_output_tail": "10 pass" },
+    { "cmd": "npx eslint site/scripts/sync-content.mjs site/scripts/verify-static.mjs site/scripts/verify-e2e.mjs site/src/components/Scene3D.tsx", "exit_code": 0, "raw_output_tail": "0 errors (Scene3D.tsx not in eslint config)" },
+    { "cmd": "node scripts/readme-message.mjs --check", "exit_code": 0, "raw_output_tail": "ok (reviewer run)" },
+    { "cmd": "node bin/100x.mjs validate --prose", "exit_code": 0, "raw_output_tail": "validate ok. prose lint ok (reviewer run)" },
+    { "cmd": "live heading scan: /docs/judge-commands/ /en/docs/judge-commands/ /docs/install/ /en/docs/install/", "exit_code": 0, "raw_output_tail": "judge-commands h1,h2,3x7; install h1,2x6; jump:false" }
+  ],
+  "files_changed": [
+    "site/scripts/sync-content.mjs (normalizeHeadingLevels: hasH2 once over whole doc minus code fences; capture-group replacement)",
+    "site/scripts/verify-static.mjs (heading-jump gate over all routes)",
+    "site/scripts/verify-e2e.mjs (axe on mobile doc page with details nav open; 39 -> 40 checks)",
+    "site/src/components/Scene3D.tsx (viewport gate <= 820)",
+    "docs/i18n/README.en.md (online-site line under ## Docs)",
+    "evidence/verify-{static,e2e,online}.txt, evidence/V7-verify-e2e.json, evidence/V17-round3.json",
+    "计划书/VIBE_UIUX_Framer_SEO_执行指南_v1.0_2026-12-28.md (§21), 计划书/VIBE_UIUX_docs_site_验收与收官报告_v1.0_2026-12-28.md, workflow_status.md"
+  ],
+  "tests": [
+    { "name": "verify-static (incl. heading-jump gate)", "type": "integration", "status": "passed", "evidence": "evidence/verify-static.txt" },
+    { "name": "verify-e2e", "type": "e2e", "status": "passed", "evidence": "evidence/verify-e2e.txt" },
+    { "name": "verify-online", "type": "e2e-online", "status": "passed", "evidence": "evidence/verify-online.txt" },
+    { "name": "readme-spec + readme-links", "type": "unit", "status": "passed", "evidence": "node --test: 10 pass" }
+  ],
+  "coverage_summary": "round-3 P2 fixed (judge-commands zh/en headings restored; dist 43 pages 0 heading jumps); heading-jump gate + mobile axe added; e2e 40/40; online 59/59; re-review Approve",
+  "seams_touched": ["docs -> site sync", "static verify", "e2e script", "Scene3D viewport gate", "README.en archive"],
+  "mock_scenarios_covered": [],
+  "browser_validation": "Playwright 1.65.1 chromium (desktop 1280x900, mobile 390x844); live fetch of zh/en judge-commands and install heading sequences",
+  "limitations": [
+    "eslint.config.mjs references site/scripts/verify-ui-deep.mjs which is owned by the concurrent session and lands with its batch",
+    "404.html is outside the verify-static route list (pre-existing scope; heading gate does not scan it)",
+    "axe remains automated wcag rules only; best-practice rules (e.g. heading-order) are covered by the static heading-jump gate instead of axe"
+  ]
+}

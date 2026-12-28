@@ -1,12 +1,12 @@
 # VIBE UI/UX · Framer 动效 · SEO 执行指南
 
-> 版本：v2.1（处刑审查闭环：D-01…D-14 已修，验收补全；文件名沿用创建时的 v1.0，内容版本以本行为准）
+> 版本：v2.2（处刑审查闭环 §20 + 第 3 轮复审闭环 §21；文件名沿用创建时的 v1.0，内容版本以本行为准）
 > 日期：2026-12-28
-> 线上：https://lza6.github.io/100x-engineer-skill/ ｜ tag `site-v1.0.0` ｜ commit `3dd5b63`→v2.1 收尾提交
+> 线上：https://lza6.github.io/100x-engineer-skill/ ｜ tag `site-v1.0.0` ｜ commit `3dd5b63`→`e9e103d`
 > 基线：`main@3842333`（v0.2.0，2026-12-28 01:02 +0800）
 > 目标（Q1 已确认）：本仓 README + docs 展示面 → Astro + React 岛 · 中英双语 · 多区域 3D · GitHub Pages 子路径 · 轻量统计
 > 定位：Vibe Coding Expert 工作流 P0–P6 的执行指南与阶段记录；每个阶段确认选项后才推进下一阶段
-> 状态：P0–P6 完成 + 处刑审查闭环（§20）；e2e 39/39；静态 42 路由/1970 内链；Lighthouse a11y 100 / SEO 100；线上 59/59
+> 状态：P0–P6 完成 + 处刑审查闭环（§20）+ 第 3 轮复审闭环（§21）；e2e 40/40；静态 42 路由/1970 内链/0 heading 跳级；Lighthouse a11y 100 / SEO 100；线上 59/59
 > 证据分级：**已验证**（实际运行观察）/ **静态确认**（读文件确认）/ **合理推断** / **待验证**
 
 ---
@@ -456,7 +456,7 @@ Tokens（`site/src/styles/global.css`，`prefers-color-scheme` 切换）：
 |---|---|---|
 | `npm run build` | 43 page(s) built，Complete | `evidence/V4-site-build.json` |
 | `verify-static.mjs` | 42 路由 / 43 html / 1970 内链（含移动端导航复制的 19×38）/ 0 锚点缺失 / failures [] / ok | `evidence/verify-static.txt` |
-| `verify-e2e.mjs`（Playwright 1.65.1 chromium） | **39/39 pass**（含 42 路由 axe、three 延迟加载断言、CTA/TOC 点击、移动端导航） | `evidence/verify-e2e.txt` |
+| `verify-e2e.mjs`（Playwright 1.65.1 chromium） | **40/40 pass**（含 42 路由 axe、移动端展开态 axe、three 延迟加载断言、CTA/TOC 点击、移动端导航） | `evidence/verify-e2e.txt` |
 | axe（wcag2a/2aa/21a/21aa）：**全部 42 条路由** | 0 violations（全级别） | 同上 |
 | Lighthouse（4 targets：home/doc × desktop/mobile） | a11y 100 / SEO 100 / best-practices 100；perf 90–100；LCP 0.76–1.33s；CLS 0；TBT 0–202ms（机器负载波动） | `evidence/lighthouse.json` |
 | 移动端 390×844 | 首页/文档页无横向溢出；侧边距 16px；header 60px；<820px 无 3D canvas；文档导航为 `<details>` 可展开 → 19 链接 → 可跳转 | 同上 |
@@ -560,6 +560,22 @@ Tokens（`site/src/styles/global.css`，`prefers-color-scheme` 切换）：
 验收补全（四类）：
 - **UI 截图**：新增 `404.png`、`home-en.png`、`doc-install-dark.png`、`doc-mobile-nav.png`、`focus-skip-link.png`，截图共 11 张；逐张看过（移动端导航展开态、404 双语链接、skip link 焦点可见）。
 - **真实调用**：`verify-online` 59/59（含 design 两页无 `<input>` + `☑`）。
-- **真实 E2E**：39/39（全路由 axe、three 延迟、CTA「快速上手」→install、「浏览文档」→docs、TOC 锚点跳转、移动端 details 导航跳转、移动端无 3D canvas）。
-- **代码复审**：第 3 轮独立复审（D-01…D-14 复验）→ 见 `workflow_status.md`。
+- **真实 E2E**：40/40（全路由 axe、移动端展开态 axe、three 延迟、CTA「快速上手」→install、「浏览文档」→docs、TOC 锚点跳转、移动端 details 导航跳转、移动端无 3D canvas）。
+- **代码复审**：第 3 轮独立复审（D-01…D-14 复验）→ Request Changes（1×P2）→ 修 `e9e103d` → 复核 Approve（§21）。
+
+---
+
+## 21. 第 3 轮复审与修复闭环（2026-12-28，审 `51b8a5b` → 修 `e9e103d`）
+
+第 3 轮（独立只读子代理）判 **Request Changes**：D-01…D-14 与 install heading-order 逐条核实为已修（含独立复跑 42 路由 axe 0 违例、移动端 closed/open 两态 axe 0 违例），但发现 1 条 P2 新回归与 4 条 P3：
+
+| ID | 发现 | 修复 | 验收 |
+|---|---|---|---|
+| P2 | `normalizeHeadingLevels` 的 hasH2 判定写在 `mapOutsideCode` 的 chunk 回调里，而 chunk 以代码块为界：`docs/judge-commands`（zh/en）的 `### claude…pi` 被代码块分隔，`### cursor…pi` 被误上提为 `##`（已上线，TOC 错层）；替换回调拿整段匹配还多一个空格（`##  cursor`） | hasH2 按整篇（去代码块）判定一次；替换改用捕获组 `hashes.slice(1)` | dist 43 页 heading 扫描 0 跳级；线上 judge-commands `h1,h2,3×7`、install `h1,2×6` |
+| P3 | Scene3D `innerWidth < 820` 与 CSS `max-width: 820px` 差 1px（820px 时移动布局仍建 3D） | `<= 820` | 复核：820px canvas 0 / 821px canvas 1 |
+| P3 | `docs/i18n/README.en.md` `## Docs` 缺在线站点行 | 补英文行 | readme 测试 10/10 |
+| P3 | axe 门禁只扫 WCAG 标签、仅桌面视口 → heading-order（best-practice）与移动端导航未进门禁 | `verify-static` 加 heading 跳级门禁；`verify-e2e` 加移动端展开态 axe | static ok（43 页）；e2e **40/40** |
+| P3 | `eslint.config.mjs` 引用并发会话的 `verify-ui-deep.mjs`（`51b8a5b` 时未跟踪） | 随并发会话批次提交，不在本提交 | — |
+
+复验（`e9e103d`）：build 43 页；verify-static ok（42 路由 / 1970 内链 / 0 锚点缺失 / 0 heading 跳级）；verify-e2e 40/40；线上部署后 verify-online 59/59；线上 judge-commands / install 标题层级正确；第 3 轮复核（同一只读子代理）→ **Approve**，无新发现。
 

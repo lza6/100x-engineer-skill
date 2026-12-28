@@ -1,8 +1,8 @@
 # VIBE UI/UX 文档站 — 验收与收官报告
 
 - 项目：`100x-engineer-skill` 的 README + docs 展示面（`site/`）
-- 线上：https://lza6.github.io/100x-engineer-skill/ ｜ tag：`site-v1.0.0` ｜ 最新 commit：`51b8a5b`
-- 日期：2026-12-28 ｜ 状态：P0–P6 + 处刑审查闭环完成，第 3 轮复验见 §8
+- 线上：https://lza6.github.io/100x-engineer-skill/ ｜ tag：`site-v1.0.0` ｜ 最新 commit：`e9e103d`
+- 日期：2026-12-28 ｜ 状态：P0–P6 + 处刑审查闭环 + 第 3 轮复审闭环完成（§8）
 
 ---
 
@@ -21,7 +21,7 @@
 | V1–V3 P1/P2/P3 产出（IA/SEO、视觉、动效 3D） | 主控 | 完成 | 计划书 §11–§13 |
 | V4–V6 站点实现 + 内容同步 + SEO 技术项 | 主控 | 完成 | `site/`、计划书 §14 |
 | V7 本地验证（build + static + e2e + axe + load） | 主控 | 完成 | `evidence/V7-*.json` |
-| V8 独立审查（第 1/2/3 轮） | 只读子代理 ×3 | 第 2 轮 Approve；第 3 轮见 §8 | 计划书 §18/§19/§20 |
+| V8 独立审查（第 1/2/3 轮） | 只读子代理 ×3 | 第 2 轮 Approve；第 3 轮 Request Changes → 修 `e9e103d` → 复核 Approve | 计划书 §18/§19/§20/§21 |
 | V9–V12 Pages 启用 + push + 线上验证 + tag/release | 主控 | 完成 | `evidence/V10–V12` |
 | V14 处刑审查闭环（D-01…D-14）+ 四类验收补全 | 主控 | 完成（v2.1） | 计划书 §20 |
 | 并行会话（v0.2.1 台账/README 批次） | 另一会话 | 同工作树合并，各自提交 | 其 `evidence/P*-*` |
@@ -88,7 +88,7 @@
 |---|---|
 | `npm run build` | 43 页 |
 | `verify-static` | 42 路由 / 1970 内链 / 0 锚点缺失 / ok |
-| `verify-e2e` | **39/39** |
+| `verify-e2e` | **40/40** |
 | axe 全路由 | 42/42 0 违例 |
 | Lighthouse | a11y 100 / SEO 100 / bp 100 / perf 90–100 / LCP 0.76–1.33s / CLS 0 |
 | `verify-load` | gate ok（errors 0，p95 ≤ 100ms） |
@@ -102,24 +102,24 @@
 - 第 1 轮（`3dd5b63`）：**Request Changes**（7 项）→ 修 `9b556b2`。
 - 第 2 轮（`9b556b2`）：**Approve**。
 - 处刑审查（`2009bb8`）：**⚠️ 修了再上**（D-01…D-14）→ 修 `51b8a5b`。
-- 第 3 轮（`51b8a5b`）：见 `workflow_status.md` 回填。
+- 第 3 轮（`51b8a5b`）：**Request Changes**——D-01…D-14 与 install heading-order 逐条核实已修；新回归 1×P2：`normalizeHeadingLevels` 的 hasH2 判定落在按代码块分段的 chunk 内，`docs/judge-commands`（zh/en）的 `### cursor…pi` 被误上提为 `##`（已上线）；P3：Scene3D `< 820` 与 CSS 差 1px、README.en 缺站链接、axe 门禁只扫 WCAG+桌面。→ 修 `e9e103d`（hasH2 按整篇判定；verify-static 加 heading 跳级门禁；verify-e2e 加移动端展开态 axe → 40/40；`<= 820`；README.en 行）→ 第 3 轮复核 **Approve**，无新发现。
 
 ## 9. 部署与回滚
 
 - 方式：GitHub Pages（`build_type=workflow`），`pages.yml` 每次 push 到 main 自动构建 + `upload-pages-artifact` + `deploy-pages`。
-- 最近部署：`51b8a5b` → pages success（2m34s）；线上 59/59。
+- 最近部署：`e9e103d` → pages success；线上 59/59。
 - 回滚：`git revert <sha>` 后 push 触发重建；或 `git reset --hard <上一版本>`（禁止 force push，需 revert）。Pages 无状态，静态产物可重建。
 
 ## 10. 提交与发行版
 
-- 本任务提交：`3dd5b63`（站）、`41131bc`（CSP+计划书）、`9b556b2`（R1 修复）、`caceb1f`（verify-online 修正）、`76340f3`（astro 7）、`2009bb8`（文档）、`51b8a5b`（D 清单闭环）。
+- 本任务提交：`3dd5b63`（站）、`41131bc`（CSP+计划书）、`9b556b2`（R1 修复）、`caceb1f`（verify-online 修正）、`76340f3`（astro 7）、`2009bb8`（文档）、`51b8a5b`（D 清单闭环）、`10a4a39`（v2.1 证据与收官报告）、`e9e103d`（第 3 轮复审修复）。
 - tag：`site-v1.0.0`（`51e6b388`）；release：https://github.com/lza6/100x-engineer-skill/releases/tag/site-v1.0.0 。
-- 回滚：revert `51b8a5b` 回 `2009bb8` 状态。
+- 回滚：revert `e9e103d` → `10a4a39` → `51b8a5b`；或 revert `51b8a5b` 回 `2009bb8` 状态。
 
 ## 11. 文档同步情况
 
-- 计划书：`计划书/VIBE_UIUX_Framer_SEO_执行指南_v1.0_2026-12-28.md`（v2.1，§11–§20）。
-- `site/README.md`、`workflow_status.md`、`test_ledger.md`、`evidence/`（V4–V16、lighthouse、截图 11 张）。
+- 计划书：`计划书/VIBE_UIUX_Framer_SEO_执行指南_v1.0_2026-12-28.md`（v2.2，§11–§21）。
+- `site/README.md`、`workflow_status.md`、`test_ledger.md`、`evidence/`（V4–V17、lighthouse、截图 11 张）。
 - 本报告：`计划书/VIBE_UIUX_docs_site_验收与收官报告_v1.0_2026-12-28.md`。
 
 ## 12. 剩余真实风险与边界
@@ -134,7 +134,7 @@
 
 ## 13. 最终完成度结论
 
-- **已真实闭环**：站点 42 路由上线、双语、SEO 技术项、a11y（axe 全路由 0 违例 + Lighthouse a11y 100）、3D 延迟 + 降级、Lighthouse、压测、依赖审计、README/homepage 发现路径、tag/release、三轮独立审查（第 3 轮见 §8）。
+- **已真实闭环**：站点 42 路由上线、双语、SEO 技术项、a11y（axe 全路由 0 违例 + Lighthouse a11y 100 + heading 跳级门禁）、3D 延迟 + 降级、Lighthouse、压测、依赖审计、README/homepage 发现路径、tag/release、三轮独立审查（第 1 轮 Request Changes → 第 2 轮 Approve → 处刑审查 → 第 3 轮 Request Changes → 修复 → 复核 Approve）。
 - **部分闭环**：统计（开关就绪未启用）；Search Console（未提交）；`ci-green`（环境红）。
 - **仍受阻**：无。
 - **是否达到「一次调用顺利跑通、逻辑基本连贯」**：是——build → static → e2e → lighthouse → online 一条链全绿；本地 `npm run build && node scripts/verify-static.mjs && node scripts/verify-e2e.mjs` 可复跑。

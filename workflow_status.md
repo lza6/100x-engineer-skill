@@ -13,13 +13,13 @@
 |---|---|---|---|
 | A-01 | 42 条路由构建；title / description / canonical / hreflang / OG / JSON-LD 全过 | 通过 | `evidence/verify-static.txt` |
 | A-02 | 站内链接 1970 条（含移动端导航复制）0 失效；锚点 0 缺失 | 通过 | `evidence/verify-static.txt` |
-| A-03 | E2E 39/39：双语、three 延迟、CTA/TOC 点击、3D、reduced-motion、移动端导航+无 canvas、深色、键盘、全 42 路由 axe | 通过 | `evidence/verify-e2e.txt`、`evidence/screenshots/`（11 张） |
+| A-03 | E2E 40/40：双语、three 延迟、CTA/TOC 点击、3D、reduced-motion、移动端导航+无 canvas+展开态 axe、深色、键盘、全 42 路由 axe | 通过 | `evidence/verify-e2e.txt`、`evidence/screenshots/`（11 张） |
 | A-04 | 本地压测 errors=0、p95 ≤ 100ms | 通过 | `evidence/verify-load.txt` |
 | A-05 | 仓库门禁：validate / validate --prose / skill-lint / eslint / workflows.test | 通过 | 见 `test_ledger.md` T-06..T-09 |
 | A-06 | GitHub Pages workflow 已加；Pages 已启用（build_type=workflow）；push 后部署成功 | 通过（pages success 49s） | `evidence/V10-push.json` |
 | A-07 | 线上 URL 200 验证（zh / en / 文档触发） | 通过（59/59） | `evidence/verify-online.txt` |
 | A-08 | tag + release | 通过（`site-v1.0.0`） | `evidence/V12-release.json` |
-| A-09 | 独立审查 Approve | **第 2 轮 Approve**；处刑审查 D-01…D-14 已修（§20）→ 第 3 轮复验 | 计划书 §18/§19/§20 |
+| A-09 | 独立审查 Approve | 第 2 轮 Approve；处刑审查 D-01…D-14 已修（§20）→ 第 3 轮 **Request Changes**（1×P2：normalizeHeadingLevels 回归）→ 修 `e9e103d` → 第 3 轮复核 **Approve**（§21） | 计划书 §18/§19/§20/§21 |
 | A-10 | 全量 fast 套件（test:fast 等价） | 通过（1276 tests / 1223 pass / 0 fail / 53 skip） | `test_ledger.md` T-10 |
 | A-11 | Lighthouse 4 targets：a11y 100 / SEO 100 | 通过（perf 90–100，LCP 0.76–1.33s，CLS 0） | `evidence/lighthouse.json` |
 | A-12 | 处刑审查 D-01…D-14 闭环 | 通过（§20 表） | 计划书 §20 |
@@ -36,7 +36,7 @@
 | V5 | 页面 / 组件 / 3D / 动效实现 | V4 | 完成 | site/src |
 | V6 | SEO 技术项（sitemap / robots / canonical / hreflang / OG / JSON-LD / 404） | V4 | 完成 | `evidence/V7-verify-static.json` |
 | V7 | 本地验证（build + static + E2E + axe + 压测） | V5,V6 | 完成 | `evidence/V7-*.json` |
-| V8 | 独立审查 + 修复 | V7 | 完成：第 1 轮 Request Changes → 修 `9b556b2` → 第 2 轮 **Approve** → 处刑审查 D-01…D-14 → v2.1 修复 → 第 3 轮复验 | 计划书 §18/§19/§20 |
+| V8 | 独立审查 + 修复 | V7 | 完成：第 1 轮 Request Changes → 修 `9b556b2` → 第 2 轮 **Approve** → 处刑审查 D-01…D-14 → v2.1 修复（`51b8a5b`）→ 第 3 轮 Request Changes（P2 heading 回归）→ 修 `e9e103d` → 复核 **Approve** | 计划书 §18/§19/§20/§21 |
 | V9 | GitHub Pages workflow + 启用 Pages | V6 | 完成（enable）/ workflow 已写 | `pages` API build_type=workflow |
 | V10 | 提交推送 + CI 观察 | V7,V9 | 完成 | `evidence/V10-push.json` |
 | V11 | 线上验证 | V10 | 完成（59/59） | `evidence/V11-online.json` |
@@ -64,6 +64,10 @@
 - 2026-12-28 14:10：处刑审查（mode B）→ 「⚠️ 修了再上」，D-01…D-14（design 页 14×2 无 label 复选框；首屏加载 three；无发现路径；Lighthouse 未测；统计未接；playwright 依赖 ~/.100x；移动端无导航；统计漂移 97→98；lockfile npmmirror；GROUPS 无守卫 等）。
 - 2026-12-28 15:00–15:50（v2.1）：D-01 任务列表→☑ 符号 + axe 全 42 路由；D-02 hero three 延后到 load+idle + <820px 不建 3D + e2e 断言 threeAt>loadAt；D-03 README 站链接 + repo homepage；D-05 playwright@1.65.1 devDep + scripts/playwright.mjs；D-06 移动端 `<details>` 导航；D-07 stats 由 sync 计算（14/33/98）；D-08 Lighthouse 4 targets；D-09 lock 全 npmjs 重装（399 条）+ audit 0；D-12 GROUPS 守卫；D-14 链接 title 保留；install 页 heading-order 修复（a11y 98→100）。
 - 2026-12-28 15:50：verify-static ok（1970 内链）；verify-e2e **39/39**；Lighthouse a11y 100/SEO 100/perf 90–100；verify-online 待部署后复跑（59 项）。
+- 2026-12-28 16:20：push `51b8a5b` + `10a4a39` → pages success；verify-online 59/59；ci run 52255062462：ubuntu/windows/lint/skill-lint/coderabbit/scorecard success，两个 macos-latest 被取消（runner 容量）→ ci-green 红（环境）。
+- 2026-12-28 16:40–17:00：第 3 轮复审（只读子代理，审 `51b8a5b`）→ **Request Changes**：D-01…D-14 逐条核实已修；新回归 P2 —— `normalizeHeadingLevels` 的 hasH2 判定在 mapOutsideCode 的 chunk 回调内（按代码块分段），`docs/judge-commands`（zh/en）代码块之间的 `### cursor…pi` 被误上提为 `##`，已上线。
+- 2026-12-28 17:00–17:10：修 `e9e103d` —— hasH2 按整篇（去代码块）判定 + 捕获组替换（消双空格）；verify-static 加 heading 跳级门禁（43 页 0 跳级）；verify-e2e 加移动端展开态 axe（**40/40**）；Scene3D 门 `<= 820` 对齐 CSS；README.en 加在线站点行。
+- 2026-12-28 17:15：push `e9e103d` → pages success；线上 verify-online **59/59**；线上 judge-commands zh/en `h1,h2,3×7`、install `h1,2×6`（0 跳级）；第 3 轮复核 **Approve**。
 
 ## 审查发现
 
@@ -72,7 +76,8 @@
 - CI 回归：`scorecard` job `Vulnerabilities scores 0`（astro 5.18.2 的 13 条 OSV 漏洞 + 6 条传递依赖）→ 升 `astro 7.5.3` + `@astrojs/react 7.1.11` + overrides（css-what 8.1.0 / domutils 4.1.2）→ `npm audit --omit=dev` **0 vulnerabilities**，build/static/e2e 复验全过（计划书 §19）。
 - CI 复跑（76340f3）：scorecard success、ubuntu/windows/lint/skill-lint/coderabbit success；macos-latest 两个 job 因 runner 容量未领取被取消（环境）→ ci-green 失败，非本次改动。
 - 线上复跑（76340f3 部署后）：verify-online **57/57**。
-- 处刑审查（2026-12-28 14:10）：**⚠️ 修了再上** D-01…D-14 → v2.1 全部修复（计划书 §20）；第 3 轮复验（只读子代理）待回填。
+- 处刑审查（2026-12-28 14:10）：**⚠️ 修了再上** D-01…D-14 → v2.1 全部修复（计划书 §20）。
+- 第 3 轮复审（审 `51b8a5b`）：**Request Changes**。D-01…D-14 + install heading-order 全部核实；新回归 P2：`normalizeHeadingLevels` 分段判定致 `docs/judge-commands`（zh/en）`### cursor…pi` 误上提 `##`（已上线）；P3：Scene3D `< 820` 与 CSS `max-width: 820px` 差 1px、README.en 缺站链接、eslint 引用并发的 verify-ui-deep.mjs（未提交）；复核建议 axe 加 best-practice/移动端。→ 修 `e9e103d`（计划书 §21）→ 第 3 轮复核 **Approve**：五点修复逐一核实（judge-commands/install 标题层级、heading 门禁、移动端 axe、820 门、README.en 行），无新发现。
 
 ## 阻塞项
 
@@ -82,7 +87,7 @@
 
 ## 下一步
 
-push v2.1 → 等 pages → 线上复跑 verify-online（59 项）→ 第 3 轮复验回填 → 汇总报告。
+2026-12-28 17:20 收尾：v2.1（`51b8a5b` + `10a4a39`）已部署、线上 59/59；第 3 轮 Request Changes → 修 `e9e103d` 并推送 → pages success → verify-online 59/59 → 第 3 轮复核 **Approve**。全部验收通过。
 
 ---
 
@@ -99,10 +104,10 @@ push v2.1 → 等 pages → 线上复跑 verify-online（59 项）→ 第 3 轮�
 | 编号 | 标准 | 状态 | 证据 |
 |---|---|---|---|
 | P1-001 | `node bin/100x.mjs verify status` 退出 0；stale = 0；broken = 0 | 通过 | 110 holds + 4 waived，exit 0（证据 evidence/P1-001.json） |
-| P1-002 | `readme.spec.json` 29 文本块对齐中文 README；`claims.json` 无死引用；`CONTRIBUTING.md` 措辞同步 | 通过 | `test/readme-spec.test.mjs` 5 项通过；`trust-badges --check` 通过 |
+| P1-002 | `readme.spec.json` 29 文本块对齐中文 README；`claims.json` 无死引用；`CONTRIBUTING.md` 措辞同步 | 通过 | `test/readme-spec.test.mjs` 6 项通过；`trust-badges --check` 通过 |
 | P2-001 | `CONTRIBUTING.en.md` / `docs/readme/benchmark.en.md` 无 `readme-locales` 引用 | 通过 | `rg` 无输出 |
 | P2-002 | 本机安装指向本检出 | 已通过（上一轮 Q3） | `~/.100x/repo` = 本检出；Doctor 27/27 ok |
-| P2-003 | 新增 `test/readme-spec.test.mjs` 静态守卫 | 通过 | 5 tests pass |
+| P2-003 | 新增 `test/readme-spec.test.mjs` 静态守卫 | 通过 | 6 tests pass |
 | P3-001 | `graft/` 不再显示为未跟踪 | 通过（本会话 .gitignore 已加） | `git status` 无 `?? graft/` |
 | P3-002 | bakeoff + benchmark（v0.3.0，可选） | 未做（非本轮范围） | 见「边界」 |
 | P3-003 | 收尾：test:fast、npm test 全量、lint、validate --prose、9 项只读校验、readme-diagrams、validate:spec、git status | 通过 | 见验证日志 |
@@ -144,6 +149,21 @@ push v2.1 → 等 pages → 线上复跑 verify-online（59 项）→ 第 3 轮�
 
 ## 边界
 
-- P3-002 bakeoff：需 Cursor SDK 与评审模型机时，v0.3.0 可选项，未做。
+- P3-002 bakeoff：`100x helper setup` 已装 `@cursor/sdk@1.4.2`；`100x helper login` 未获批准（无 `CURSOR_API_KEY`）→ 阻塞。
 - tag / 发行版：需按 `docs/contributing.md` 的 release 流程（CI 构建 tgz → 校验和钉 `docs/install.md` → push tag），属维护者流程，未做。
 - 部署热更新：本项目无服务器/线上环境，不适用。
+
+---
+
+# workflow_status.md — 处刑审查修复（D-01..D-04）与 UI 深审（2026-12-28）
+
+| 编号 | 项 | 状态 | 证据 |
+|---|---|---|---|
+| D-01 | ledger `msg-copies` 句子改为 README.md + docs/i18n/README.en.md + docs/pipeline.md；`verify amend → run → sync`；`readme-message.mjs` 头注释同步 | 通过 | `verify/ledger.tsv:18`；`evidence/D-FIX.json` |
+| D-02 | 数字对齐：test_ledger T-10 / L-01..L-04、workflow_status、指南 20 处「待执行」→ 0、P1-002 / P2-003 / P1-001 计数 | 通过 | `grep 1273\|1220\|1265` 无命中；`grep -c 待执行` = 0 |
+| D-03 | `test/readme-spec.test.mjs` 游标式顺序断言 `firstOutOfOrder` + 对调负例 | 通过 | 6 tests；对调 spec 两块 → 失败，恢复 → 通过 |
+| D-04 | `lib/verify.mjs` `runRow` 改 `spawnShell` + `killTree`（POSIX 进程组 / Windows taskkill /T /F）；`lib/commands/verify.mjs` await | 通过 | `test/verify.test.mjs` 16 pass（新测试先红后绿）；10 条覆盖行重跑 sync；`verify status` exit 0 |
+| D-05 | 9 项只读校验复跑补记 | 通过 | 验证日志表 |
+| D-06 / D-07 | sync 备注组模板 / lifecycle 行无平台列 → 已知限制 | 记录 | — |
+| UI 深审 | `site/scripts/verify-ui-deep.mjs`：线上 51b8a5b，7 页 149 个去重可交互元素逐一点击，hash 21/21、站内 108/108 到 200、外链 5/5 200、失败 0；移动端 `details.mobile-nav` 开合正常 | 通过 | `evidence/ui-deep-review.json` / `.md`、`evidence/screenshots/ui-deep-*.png` |
+| P3-002 bakeoff | @cursor/sdk 已装；`100x helper login` 未批准 → 阻塞 | 阻塞 | `helper models` 报 no valid login |
