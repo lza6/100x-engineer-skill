@@ -159,7 +159,7 @@ test('the macOS legs of the test job are out of the pull request gate and still 
   assert.match(matrix, /github\.event_name == 'pull_request'/, 'the matrix reads the event');
   assert.match(matrix, /'\["ubuntu-latest"\]'/, 'a pull request gets ubuntu only');
   assert.match(matrix, /'\["ubuntu-latest", "macos-latest"\]'/, 'a push to main still gets macOS');
-  assert.doesNotMatch(job, /^ {6}- if:/m, 'the legs leave the matrix instead of being skipped step by step: a skipped step still needs a macOS runner to start the job');
+  assert.doesNotMatch(job, /^\s+if:/m, 'the legs leave the matrix instead of being skipped step by step: a skipped step still needs a macOS runner to start the job');
 });
 
 test('the release workflow builds in one job with read access, and publishes and attests in another', () => {

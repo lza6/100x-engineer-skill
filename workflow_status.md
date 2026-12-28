@@ -219,6 +219,7 @@
 | P2-101 | 手写 red 71 → 20：51 条换成 `verify mutate --replace-red` 生成（工具生成 91/111）；剩 13 lifecycle + 3 no-code + 4 killed-0 | 完成（带边界） | `evidence/P2-101.json` |
 | P2-105 | 收尾：fast 1279/1226/0/53（748 s）；eslint 0；validate --prose ok；9 项只读 9/9；verify status exit 0 | 完成 | `evidence/P2-105.json` |
 
-- P2-101 执行记录：`verify mutate --all --replace-red --max 30 --jobs 2` 在 group 30/98 后中断（taskkill）；停在 group 31 `survives-wipe`（lifecycle 行在 Windows 上 baseline 红，每个 600 s 超时）。已完成组当场落盘（red / mutation / history）。余下 18 条非 lifecycle 手写行逐条 `verify mutate <id> --replace-red --max 30 --jobs 2`：14 条换成工具生成，4 条 killed 0（red 未写），3 条 refused（covers 只在 test/ 或 workflow 文件）。
+- P2-101 执行记录：`verify mutate --all --replace-red --max 30 --jobs 2` 在 group 30/98 后中断（taskkill）；停在 group 31 `survives-wipe`（lifecycle 行在 Windows 上 baseline 红，每个 600 s 超时）。已完成组当场落盘（red / mutation / history）。余下 18 条非 lifecycle 手写行逐条 `verify mutate <id> --replace-red --max 30 --jobs 2`：11 条换成工具生成（加上 `--all` 的 40 条共 51 条），4 条 killed 0（red 未写），3 条 refused（covers 只在 test/ 或 workflow 文件）。
 - 未做：P3-101 bakeoff、P3-102 发版（Q1）、P3-103 到 P3-106。
 - CI 观察（push `27b6f04`，ci run 52331493734，event push）：ubuntu 22/24、windows 22、lint、skill-lint、scorecard、coderabbit success；`test (macos-latest, 22)` cancelled（runner 容量）、`test (macos-latest, 24)` success → `ci-green` failure（与 68f20a1 同因，fork 环境）。第一版（step 级 `if` 跳过 PR 上的 macos 步骤）无效：被跳过的步骤仍要 macOS runner 起 job；改为 matrix 级 `fromJSON`（PR 的 os 列表只有 ubuntu），push to main 仍照旧跑 macOS 腿。pages / audit-status / scorecard workflow success。
+- CI 观察（push `08bd35a`，ci run 52341614741）：同 27b6f04（macos-latest 22 cancelled、24 success → ci-green failure）；matrix 级 fromJSON 在 push 上解析正常（5 条 test 腿都在）。
