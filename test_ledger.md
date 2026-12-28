@@ -41,3 +41,19 @@
 | L-12 | 生命周期（WSL Linux） | 模型检查 | `node verify/lifecycle.mjs --property …` ×13 | 1884 步 104.9 s，全 green | 2026-12-28 | `evidence/P1-001.json` |
 
 未覆盖：覆盖率（本仓无覆盖率仪表，null）；bakeoff（P3-002，未做，需要 Cursor SDK）。
+
+---
+
+# test_ledger.md — 第四轮执行（v0.2.2 证据强度与 CI 治理，2026-12-28）
+
+| ID | 名称 | 类型 | 命令 | 结果 | 日期 | 证据 |
+|---|---|---|---|---|---|---|
+| R-01 | engine 2 升级（P2-102） | 模型检查 | `node verify/final-message.check.mjs` | 9223 states / 149780 transitions，全 pass；pinned:set opt-out | 2026-12-28 | `evidence/P2-102.json` |
+| R-02 | 13 条 msg-* 行重跑 + sync | 台账 | `node bin/100x.mjs verify run <id>` + `verify sync` ×13 | 13 pass + synced | 2026-12-28 | 同上 |
+| R-03 | workflow 门禁（P2-103） | 单测 | `node --test test/workflows.test.mjs` | 14/14（+1 新断言：macos PR 门禁） | 2026-12-28 | `evidence/P2-103.json` |
+| R-04 | 404 heading 门禁（P2-104） | 静态 | `cd site && npm run build && node scripts/verify-static.mjs` | 43 页 / 42 路由 / 1970 内链 / ok；负例 h1→h3 fail | 2026-12-28 | `evidence/P2-104.json` |
+| R-05 | 手写 red 替换（P2-101） | 台账 | `verify mutate --all --replace-red --max 30 --jobs 2` 加 18 条逐条 | 手写 71 → 20；工具生成 91/111 | 2026-12-28 | `evidence/P2-101.json` |
+| R-06 | 全量 fast | 单测 | `X100_FAST=1 node --test --test-concurrency=2 test/*.test.mjs` | 1279 tests / 1226 pass / 0 fail / 53 skip / 748 s | 2026-12-28 | `evidence/P2-105.json` |
+| R-07 | lint 与 prose | 静态 | `npx eslint .`；`node bin/100x.mjs validate --prose` | 0 错误 / ok | 2026-12-28 | 同上 |
+| R-08 | 9 项只读校验 | 静态 | stamp / plugin / vendor / skill-lint / harnesses / message / badges / tidy / social 各 `--check` | 9/9 exit 0 | 2026-12-28 | 同上 |
+| R-09 | 台账门禁 | 台账 | `node bin/100x.mjs verify status` | exit 0；110 holds + 4 waived；手写 note 20/110 | 2026-12-28 | 同上 |

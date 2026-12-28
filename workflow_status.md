@@ -194,3 +194,30 @@
 | 用户 2026-12-28 AskUserQuestion 拍板「归档并删除全部」→ 5 份归档 `docs/archive/plans/20261228/`（`archive-manifest.md`，`cmp` 5/5 一致）→ 删原文件与 `计划书/`、`tasks/`、`docs/计划书/` | 完成 | `docs/archive/plans/20261228/` |
 | 活引用改 archive 路径（`project_specs.md`、`.agent/memory`、`.agent/skills`、`workflow_status.md`、`reports/change-report-*.html`）；历史证据不改 | 完成 | 见审计报告 §6 |
 | `lib/validate.mjs`：`docs/archive/` 豁免 long-dash/placeholder（同 `docs/i18n/` 先例）；`validate --prose` ok；`test/validate.test.mjs` 29/29 | 完成 | 命令输出 |
+
+---
+
+# workflow_status.md — 第四轮规划（2026-12-28，仅文档）
+
+| 项 | 状态 | 证据 |
+|---|---|---|
+| 事实基线（只读）：validate --prose、9 项只读校验、eslint、readme 10 pass、verify status exit 0（110 holds + 4 waived） | 完成 | `docs/计划书/下一步改进指南.md` §1.3 |
+| 新发现：verify status 两条 note（71 条手写 red；`verify/final-message.check.mjs` engine 1 共 13 行） | 记录 | 指南 §1.4 |
+| 指南 `docs/计划书/下一步改进指南.md`（19 章；P2-101 到 P2-104，ACC-101 到 ACC-110） | 完成 | 文件 |
+| 任务记录 `tasks/riper5_20261228_203811.md`、周报 `tasks/weekly.md`、`project_specs.md`、`.agent/memory/*` | 完成 | 文件 |
+| 未做（等执行模式）：P2-101 到 P2-105 | 待执行 | 指南 §8.3 |
+
+---
+
+# workflow_status.md — 第四轮执行（v0.2.2 证据强度与 CI 治理，2026-12-28 晚）
+
+| 编号 | 项 | 状态 | 证据 |
+|---|---|---|---|
+| P2-102 | `verify/final-message.check.mjs` 换 engine 2（9223 states / 149780 transitions 全 pass；`set` 加 `pinned` 说明）；13 条 msg-* 行 run + sync | 完成 | `evidence/P2-102.json` |
+| P2-104 | 404.html 并入 heading 跳级门禁（`headingJumps` 抽出共用）；build 43 页 + verify-static ok；负例 h1→h3 fail | 完成 | `evidence/P2-104.json` |
+| P2-103 | `ci.yml` test job：PR 上 macos 步骤跳过（step 级 if，push to main 仍跑）；`test/workflows.test.mjs` 14/14 | 完成（本地） | `evidence/P2-103.json` |
+| P2-101 | 手写 red 71 → 20：51 条换成 `verify mutate --replace-red` 生成（工具生成 91/111）；剩 13 lifecycle + 3 no-code + 4 killed-0 | 完成（带边界） | `evidence/P2-101.json` |
+| P2-105 | 收尾：fast 1279/1226/0/53（748 s）；eslint 0；validate --prose ok；9 项只读 9/9；verify status exit 0 | 完成 | `evidence/P2-105.json` |
+
+- P2-101 执行记录：`verify mutate --all --replace-red --max 30 --jobs 2` 在 group 30/98 后中断（taskkill）；停在 group 31 `survives-wipe`（lifecycle 行在 Windows 上 baseline 红，每个 600 s 超时）。已完成组当场落盘（red / mutation / history）。余下 18 条非 lifecycle 手写行逐条 `verify mutate <id> --replace-red --max 30 --jobs 2`：14 条换成工具生成，4 条 killed 0（red 未写），3 条 refused（covers 只在 test/ 或 workflow 文件）。
+- 未做：P3-101 bakeoff、P3-102 发版（Q1）、P3-103 到 P3-106。

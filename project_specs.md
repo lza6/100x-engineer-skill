@@ -1,7 +1,7 @@
 # project_specs.md
 
-> 任务追踪权威来源。最近更新：2026-12-28（全部执行完成）。
-> 详细依据见 `docs/archive/plans/20261228/下一步改进指南.md`（§0.5 执行结果）与 `workflow_status.md`。
+> 任务追踪权威来源。最近更新：2026-12-28（第四轮规划，仅文档）。
+> 详细依据见 `docs/archive/plans/20261228/下一步改进指南.md`（§0.5 执行结果）、`docs/计划书/下一步改进指南.md`（第四轮，v0.2.2 批次）与 `workflow_status.md`。
 
 ## 项目
 
@@ -13,6 +13,7 @@
 ## 当前目标
 
 - v0.2.1 修补批次：**已完成**（台账清零 + README 源对齐 + 英文归档 + 静态守卫 + 收尾验证）。
+- v0.2.2 证据强度与 CI 治理批次：**已完成**（P2-101 到 P2-105；见 `docs/计划书/下一步改进指南.md` §0.5 与 `evidence/P2-*.json`）。
 - v0.3.0 证据批次：bakeoff + benchmark（未做，需 Cursor SDK 机时）。
 
 ## 任务清单
@@ -73,3 +74,23 @@
 | tag `site-v1.0.0` + release；Pages workflow（main-only、action SHA 固定）；部署 `e9e103d` / `5f8b34f` success | 完成 | `evidence/V12-release.json`；`gh run list` |
 | 收菜轮：`.agent/rules.md`、`.agent/skills/`×8、`.agent/memory/`×7、`reports/change-report-2026-12-28.html`、`evidence/V18-harvest.json` | 完成 | 本次提交 |
 | 未做/限制 | 统计未启用（无账号）；Search Console 未提交；`ci-green` 红（macOS runner 容量，环境）；见 `.agent/memory/known-issues.md` |
+
+## 下一轮改进计划（2026-12-28 第四轮规划，仅文档）
+
+> 指南：`docs/计划书/下一步改进指南.md`（v0.2.2 证据强度与 CI 治理批次，19 章）。任务记录：`tasks/riper5_20261228_203811.md`；周报：`tasks/weekly.md`。基线 `4929e8d`。
+
+| ID | 优先级 | 目标 | 状态 | 依赖 | 验收 |
+|---|---|---|---|---|---|
+| P2-101 | P2 | 71 条手写 red 换 `100x verify mutate <id> --replace-red` 工具生成 | 完成（71→20，带边界） | - | ACC-101 |
+| P2-102 | P2 | `verify/final-message.check.mjs` 升 engine 2，重跑 13 条 `msg-*` 行 | 完成 | - | ACC-102 |
+| P2-103 | P2 | CI：`macos-latest` 移出 PR 门禁（push-to-main 保留） | 完成（本地；CI 观察见 workflow_status） | - | ACC-103 |
+| P2-104 | P2 | 404.html 并入 `verify-static` heading 跳级门禁 | 完成 | - | ACC-104 |
+| P2-105 | P2 | 收尾全量回归 | 完成 | P2-101 到 P2-104 | ACC-105 到 ACC-108 |
+| P3-101 | P3 | bakeoff + benchmark（v0.3.0） | 阻塞（无 CURSOR_API_KEY） | - | ACC-109 |
+| P3-102 | P3 | 发版（v0.2.2 / v0.3.0） | 待拍板 Q1 | - | ACC-110 |
+| P3-103 | P3 | 研究 backlog 9 条 | 未排期 | - | - |
+| P3-104 | P3 | 站点遗留（BASE 硬编码 / astro check / JS 预算 / LCP / INP / 读屏 / 真机） | 未排期 | - | - |
+| P3-105 | P3 | 账号类（Plausible / Search Console） | 待拍板 Q4 | - | - |
+| P3-106 | P3 | 环境限制（test:fast 并发 / Windows kill / 无 sh 回退） | 记录 | - | - |
+
+待拍板：Q1 发版、Q2 bakeoff 凭据、Q3 macos 门禁取舍、Q4 账号类、Q5 孤儿 `verify/red/readme-locales.txt`（指南 §12.4）。

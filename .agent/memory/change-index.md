@@ -35,3 +35,13 @@
 | `workflow_status.md` / `test_ledger.md` | VIBE 任务台账（含并发会话续写段落） |
 | `evidence/V4…V17-*.json`、`evidence/verify-*.txt`、`evidence/lighthouse.json`、`evidence/npm-audit.txt`、`evidence/screenshots/` | 证据 |
 | `.agent/**`、`reports/change-report-2026-12-28.html`、`evidence/V18-harvest.json` | 收菜轮（阶段 6–7）新增 |
+
+## 第四轮规划文档（2026-12-28，仅文档）
+
+| 路径 | 职责 |
+|---|---|
+| `docs/计划书/下一步改进指南.md` | 第四轮改进指南（v0.2.2 批次，19 章）：事实基线、P2-101 到 P2-104 任务、ACC-101 到 ACC-110 |
+| `tasks/riper5_20261228_203811.md` | 第四轮 RIPER-5 任务记录 |
+| `tasks/weekly.md` | 周报（W52 第四轮） |
+| `project_specs.md` | 追加「下一轮改进计划（2026-12-28 第四轮规划，仅文档）」段 |
+| `.agent/memory/{decisions,change-index,known-issues}.md` | 本轮记录 |

@@ -25,5 +25,7 @@
 
 ## 待办（P3 / backlog）
 
+- 第四轮（v0.2.2）已执行（2026-12-28 晚）：`verify/final-message.check.mjs` 升 engine 2（13 条 msg-* 行已 sync）、404 heading 门禁、ci macos PR 门禁（本地）、手写 red 71 → 20。剩 20 条手写 red：13 条 lifecycle（Windows 上 baseline 红 / 6 个 600 s 超时）、3 条 no-code（covers 只在 test/ 或 workflow 文件，要 `--edits`）、4 条 killed-0（printed-text-from-outside-has-no-line-break、trust-run-notes、msg-locale、deadline-is-a-time）。见 `evidence/P2-101.json`。
+- mutate 暴露的弱检查（survivor 多，本轮未修）：audit-evaluate 1/30、scorecard 2/30、audit-pass 3/30、msg-precondition 1/30 等。后续批次读 `verify/mutation/*.txt`。
 - 研究方向 backlog 见 `optimization-log.md`（Agent 搜实践收菜轮）。
 - `P3-002 bakeoff`（v0.3.0，需 Cursor SDK 机时，阻塞：`100x helper login` 未批准）。
