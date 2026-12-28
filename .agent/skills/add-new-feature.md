@@ -8,7 +8,7 @@
 ## 前置读取
 - `.agent/memory/` 全套（尤其 `tested-scope.md`、`decisions.md`、`known-issues.md`）。
 - 待改文件 + 其调用方 + 其测试；`site/scripts/sync-content.mjs`、`verify-*.mjs` 的相关段落。
-- `计划书/VIBE_UIUX_Framer_SEO_执行指南_v1.0_2026-12-28.md` 的视觉/动效/SEO 约定（§12–§14）。
+- `docs/archive/plans/20261228/VIBE_UIUX_Framer_SEO_执行指南_v1.0_2026-12-28.md` 的视觉/动效/SEO 约定（§12–§14）。
 
 ## 步骤
 1. **想清楚成功标准**：写下 2–4 条可验证断言（如「CTA 点击落到 /docs/install/」「threeAt > loadAt」）。

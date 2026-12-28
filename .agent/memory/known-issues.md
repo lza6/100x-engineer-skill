@@ -19,10 +19,11 @@
 
 ## 并发会话遗留
 
-- `site/scripts/verify-ui-deep.mjs`、`evidence/ui-deep-*.{json,md,png}`、`evidence/D-FIX.json` 等属并发会话，2026-12-28 17:30 仍未提交；`eslint.config.mjs` 已把 verify-ui-deep 列入 browser globals，等其提交。
+- `site/scripts/verify-ui-deep.mjs`、`evidence/ui-deep-*.{json,md,png}`、`evidence/D-FIX.json` 已随 `68f20a1` 提交（2026-12-28 18:0x）；`evidence/D-FIX.json`、`evidence/ui-deep-review.{json,md}` 在库。
 - `workflow_status.md` / `test_ledger.md` 为两会话共享；提交时只加自己的段落，不改对方内容。
+- 并发会话的 `verify` 修复轮遗留限制：Windows 上 `runRow` 超时 `taskkill /T` 只覆盖 sh 的直接子进程（node 检查）；MSYS sh 的 `&` 子 shell 父链在 Windows 进程表里断掉，杀不净（已记 D-FIX.json / 指南 §0.6）。
 
 ## 待办（P3 / backlog）
 
 - 研究方向 backlog 见 `optimization-log.md`（Agent 搜实践收菜轮）。
-- `P3-002 bakeoff`（v0.3.0，需 Cursor SDK 机时，阻塞）。
+- `P3-002 bakeoff`（v0.3.0，需 Cursor SDK 机时，阻塞：`100x helper login` 未批准）。

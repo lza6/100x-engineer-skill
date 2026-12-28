@@ -18,3 +18,11 @@
 ## 并发会话（v0.2.1 台账/README 批次，同一工作树）
 
 - `0d35061`、`dbdf108`、`6889fa0` 等：ledger 清零、README spec 对齐、`verify` 子命令（spawnShell / killTree）、verify-ui-deep 深审（7 页 149 交互元素）。审计结论见其 `evidence/P1-*.json`、`evidence/ui-deep-review.md`。
+- 处刑审查修复 `68f20a1`（D-01..D-04）：msg-copies 句子 amend、数字对齐（1278/1270、1225 fast、6、16）、readme-spec 顺序断言、runRow 超时杀树 + POSIX SIGINT 转发；独立复审 R1 Request Changes → 修 → R2 **Approve**（`evidence/REVIEW.md`、`evidence/D-FIX.json`）。
+- UI 深审：`evidence/ui-deep-review.{json,md}`（e9e103d 7 页 149 个去重可见链接 0 失败，mobileNav 开合 ok）；`1dd627c` 记 CI 结果（macos runner 容量 → ci-green 红，其余全绿）。
+
+## 2026-12-28 · 计划文档闭环审计与清理（提示词 §10）
+
+- 扫描 `*.md` → 计划类候选 5 份（2 份指南 + 1 份收官报告 + 2 份 tasks 日志）；任务台账见 `reports/plan-doc-audit-2026-12-28.md`。
+- 判定：VIBE 指南 25 项、下一步改进指南 12 项 → 已闭环 36、阻塞 1（P3-002 bakeoff）；另有 4 项限制/需用户决策（Q6 统计账号、Search Console、BASE 硬编码、astro check）；无伪闭环/未闭环。
+- 用户 2026-12-28 AskUserQuestion 拍板「归档并删除全部」→ 5 份归档到 `docs/archive/plans/20261228/`（`archive-manifest.md`，cmp 一致），删除原文件与空目录（`计划书/`、`tasks/`、`docs/计划书/`）；活引用改 archive 路径。

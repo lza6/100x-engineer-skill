@@ -18,3 +18,4 @@
 | 12 | 统计（Q6）只留 `PUBLIC_PLAUSIBLE_DOMAIN` 开关，不启用 | 无 Plausible 账号；默认 0 第三方脚本 | 需账号后接 |
 | 13 | 并发会话共树：不提交对方文件；`workflow_status.md`/`test_ledger.md` 可携带对方已写段落 | 两会话同时改 README/verify；用户要求互不覆盖 | 对方未提交文件可能引用未跟踪证据 |
 | 14 | 收菜轮新增 `.agent/`、`reports/change-report-*.html`、`evidence/V18-harvest.json` | 主控提示词阶段 6–7 要求；`package.json files` 白名单不会把 `.agent/` 打进 npm 包 | — |
+| 15 | 计划文档：5 份（VIBE 指南/收官报告/下一步改进指南/tasks 日志）归档到 `docs/archive/plans/20261228/` 并删除原位 | 用户 2026-12-28 AskUserQuestion 拍板「归档并删除全部」；§10.4 要求含需用户决策项的文档先经用户决定归档；活引用改 archive 路径，历史证据不改 | 回滚：从 archive 复制回或 git revert |

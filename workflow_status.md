@@ -95,7 +95,7 @@
 
 ## 任务契约
 
-- 目标：执行 `docs/计划书/下一步改进指南.md` §8 的 P0→全部完成：P1-001 验证台账清零、P1-002 README 源全量对齐中文 README、P2-001 / P2-003、P3-001、§8.6 收尾验收；真实运行测试与验收。
+- 目标：执行 `docs/archive/plans/20261228/下一步改进指南.md` §8 的 P0→全部完成：P1-001 验证台账清零、P1-002 README 源全量对齐中文 README、P2-001 / P2-003、P3-001、§8.6 收尾验收；真实运行测试与验收。
 - 授权：用户 2026-12-28 全量授权（含提交并推送 `main`）。
 - 约束：不删测试、不放宽断言、不改 `verify/red/*`；ledger 只经 `verify` 子命令写入；不把 `verify status` 挂进 CI 红线；不触碰并发会话的未提交文件。
 
@@ -182,3 +182,15 @@
 | 采纳项：axe 加 `best-practice` 标签（verify-e2e ×2）+ `sync-content` 空表头 `sr-only` 标签（6 处）+ `.sr-only` 样式 | 完成；e2e 40/40 复验 | `evidence/verify-e2e.txt`、`evidence/V18-harvest.json` |
 | `project_specs.md` 增 VIBE 文档站批次表 | 完成 | 文件 |
 | 校验：`validate --prose` ok；HTML 渲染截图复核；`npx eslint .` 0 err | 完成 | 命令输出 |
+
+---
+
+# workflow_status.md — 计划文档闭环审计与清理（2026-12-28，提示词 §10）
+
+| 项 | 状态 | 证据 |
+|---|---|---|
+| 扫描 `*.md` 候选 5 份（2 份指南 + 1 份收官报告 + 2 份 tasks 日志）；任务台账 | 完成 | `reports/plan-doc-audit-2026-12-28.md` |
+| 闭环判定：VIBE 指南 25 项 + 下一步改进指南 12 项 → 已闭环 36、阻塞 1（P3-002 bakeoff）、限制/需用户决策 4；无伪闭环/未闭环 | 完成 | 同上 |
+| 用户 2026-12-28 AskUserQuestion 拍板「归档并删除全部」→ 5 份归档 `docs/archive/plans/20261228/`（`archive-manifest.md`，`cmp` 5/5 一致）→ 删原文件与 `计划书/`、`tasks/`、`docs/计划书/` | 完成 | `docs/archive/plans/20261228/` |
+| 活引用改 archive 路径（`project_specs.md`、`.agent/memory`、`.agent/skills`、`workflow_status.md`、`reports/change-report-*.html`）；历史证据不改 | 完成 | 见审计报告 §6 |
+| `lib/validate.mjs`：`docs/archive/` 豁免 long-dash/placeholder（同 `docs/i18n/` 先例）；`validate --prose` ok；`test/validate.test.mjs` 29/29 | 完成 | 命令输出 |

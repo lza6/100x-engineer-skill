@@ -1,6 +1,6 @@
 # tested-scope.md — 已测试范围与未测边界（避免重复劳动）
 
-> 最近更新：2026-12-28 17:30。跑过且通过的不要重跑；改动触及相关路径才重跑。
+> 最近更新：2026-12-28 18:55（加入 verify 台账修复轮）。跑过且通过的不要重跑；改动触及相关路径才重跑。
 
 ## 已测（2026-12-28，v2.2）
 
@@ -16,7 +16,12 @@
 | readme 守卫 | `node --test test/readme-spec.test.mjs test/readme-links.test.mjs` + 5 个 `--check` | 10 pass / exit 0 | 改 README/spec |
 | workflow 测试 | `node --test test/workflows.test.mjs` | 13/13 | 改 `.github/workflows/*` |
 | prose 校验 | `node bin/100x.mjs validate --prose` | ok | 改文档字样 |
-| 全量 fast | `X100_FAST=1 node --test --test-concurrency=2 test/*.test.mjs` | 1276/1223 pass/0 fail/53 skip | 发版前 |
+| 全量 fast | `X100_FAST=1 node --test --test-concurrency=2 test/*.test.mjs` | 1278/1225 pass/0 fail/53 skip（D 修复后，412 s） | 发版前 |
+| 全量 | `npm test` | 1278 / 1270 pass / 0 fail / 8 skip（D 修复后，462 s） | 发版前 |
+| 台账 gate | `node bin/100x.mjs verify status` | exit 0，110 holds + 4 waived | 改被 covers 的代码或 test 后必跑 |
+| verify 单测 | `node --test test/verify.test.mjs` | 16 pass（含超时杀树；改 lib/verify.mjs 后重跑） | 改 `lib/verify.mjs` |
+| readme-spec 守卫 | `node --test test/readme-spec.test.mjs` | 6 pass（含顺序断言） | 改 spec/README |
+| UI 深审（线上） | `node site/scripts/verify-ui-deep.mjs` | 7 页 149 个去重可见链接 0 失败；mobileNav 开合 ok | 改站点交互/线上部署后 |
 
 ## 未测 / 只做静态确认
 

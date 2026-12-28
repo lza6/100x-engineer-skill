@@ -5,7 +5,7 @@
 - 大版本收尾、被审查打回、交接前。
 
 ## 前置读取
-- `.agent/memory/` 全套；`project_specs.md`；`workflow_status.md`；`test_ledger.md`；`evidence/` 最新一份；`docs/计划书/*`。
+- `.agent/memory/` 全套；`project_specs.md`；`workflow_status.md`；`test_ledger.md`；`evidence/` 最新一份；`docs/archive/plans/*`（归档计划文档）。
 - 项目结构（排除 `node_modules/`、`dist/`、`.git/`、缓存）。
 
 ## 步骤

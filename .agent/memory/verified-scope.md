@@ -22,8 +22,13 @@
 | `node --test test/readme-spec.test.mjs test/readme-links.test.mjs` | 10 pass | 命令输出 |
 | `node scripts/readme-message.mjs --check`（等 5 个 `--check`） | exit 0 | `evidence/V16-v21-closure.json` |
 | `test/workflows.test.mjs` | 13/13 | 同上 |
-| `npx eslint .`（含新 site 脚本） | 0 错误（并发会话 verify-ui-deep.mjs 待其提交后复核） | 命令输出 |
-| 全量 fast 套件（并发会话跑） | 1276 / 1223 pass / 0 fail / 53 skip | `test_ledger.md` T-10 |
+| `npx eslint .`（含 verify-ui-deep.mjs） | 0 错误（68f20a1 后 2026-12-28 18:35 复核） | 命令输出 |
+| 全量 fast 套件（D 修复后） | 1278 / 1225 pass / 0 fail / 53 skip（412 s） | `test_ledger.md` T-10 |
+| 全量 `npm test`（D 修复后） | 1278 / 1270 pass / 0 fail / 8 skip（462 s） | `test_ledger.md` L-02 |
+| `node bin/100x.mjs verify status` | exit 0，110 holds + 4 waived | `evidence/D-FIX.json` |
+| `node --test test/verify.test.mjs` | 16 pass（超时杀树测试先红后绿） | `evidence/D-FIX.json` |
+| `node --test test/readme-spec.test.mjs` | 6 pass（含顺序断言） | `evidence/D-FIX.json` |
+| 线上 UI 深审 `site/scripts/verify-ui-deep.mjs`（e9e103d） | 7 页 149 个去重可见链接，0 失败（hash 21 / 站内 108 / 外链 5）；mobileNav 开合 ok | `evidence/ui-deep-review.{json,md}` |
 
 ## 部署 / 发布
 

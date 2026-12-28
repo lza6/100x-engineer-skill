@@ -29,8 +29,9 @@
 | `docs/i18n/README.en.md` | `## Docs` 补英文在线站点行（`e9e103d`） |
 | `eslint.config.mjs` | ignores 加 site/dist、site/.astro；browser globals（verify-e2e、verify-ui-deep、PerformanceObserver、location） |
 | `tsconfig.json` | 删除（空转） |
-| `计划书/VIBE_UIUX_Framer_SEO_执行指南_v1.0_2026-12-28.md` | v2.2，§11–§21 |
-| `计划书/VIBE_UIUX_docs_site_验收与收官报告_v1.0_2026-12-28.md` | 13 节收官报告 |
+| `docs/archive/plans/20261228/VIBE_UIUX_Framer_SEO_执行指南_v1.0_2026-12-28.md` | v2.2，§11–§21（2026-12-28 归档，原 `计划书/`） |
+| `docs/archive/plans/20261228/VIBE_UIUX_docs_site_验收与收官报告_v1.0_2026-12-28.md` | 13 节收官报告（2026-12-28 归档） |
+| `docs/archive/plans/20261228/下一步改进指南.md` 等 3 份 | 计划文档归档 + `archive-manifest.md`（v0.2.1 批次） |
 | `workflow_status.md` / `test_ledger.md` | VIBE 任务台账（含并发会话续写段落） |
 | `evidence/V4…V17-*.json`、`evidence/verify-*.txt`、`evidence/lighthouse.json`、`evidence/npm-audit.txt`、`evidence/screenshots/` | 证据 |
 | `.agent/**`、`reports/change-report-2026-12-28.html`、`evidence/V18-harvest.json` | 收菜轮（阶段 6–7）新增 |

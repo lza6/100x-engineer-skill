@@ -1,7 +1,7 @@
 # project_specs.md
 
 > 任务追踪权威来源。最近更新：2026-12-28（全部执行完成）。
-> 详细依据见 `docs/计划书/下一步改进指南.md`（§0.5 执行结果）与 `workflow_status.md`。
+> 详细依据见 `docs/archive/plans/20261228/下一步改进指南.md`（§0.5 执行结果）与 `workflow_status.md`。
 
 ## 项目
 
@@ -29,15 +29,27 @@
 | P2-002 | P2 | 本机安装对齐检出（Q3） | 完成 | - | Doctor 27/27 ok |
 | P2-003 | P2 | 新增 `test/readme-spec.test.mjs` 静态守卫 | 完成 | P1-002 | ACC-004 |
 | P3-001 | P3 | 清理未跟踪 `graft/`（或加 .gitignore） | 完成（并发会话 .gitignore） | - | ACC-010 |
-| P3-002 | P3 | bakeoff + README benchmark 节（v0.3.0） | 未做（可选项） | P3-001 | ACC-014 |
+| P3-002 | P3 | bakeoff + README benchmark 节（v0.3.0） | 阻塞（Cursor SDK 登录未批准） | P3-001 | ACC-014 |
 | P3-003 | P3 | 全量回归验收 | 完成 | 全部 | ACC-004..015（除 014） |
-| WIN-FIX | P1 | Windows：`verify/mutate` 用 `shellInvocation`；watchdog check 用 `pathToFileURL` | 完成 | - | test/verify.test.mjs 14 pass |
+| WIN-FIX | P1 | Windows：`verify/mutate` 用 `shellInvocation`；watchdog check 用 `pathToFileURL` | 完成 | - | test/verify.test.mjs 16 pass |
 
 ## 执行结果（2026-12-28）
 
 - `node bin/100x.mjs verify status` → **exit 0**，110 holds + 4 waived（88 stale 清零，1 行 retired）。
-- `npm run test:fast` 1273 / 1220 pass / 0 fail / 53 skip；`npm test` 1273 / 1265 pass / 0 fail / 8 skip。
+- 初版：`npm run test:fast` 1273 / 1220 pass / 0 fail / 53 skip；`npm test` 1273 / 1265 pass / 0 fail / 8 skip。D 修复后复跑：`test:fast` 1278 / 1225 pass / 0 fail / 53 skip；`npm test` 1278 / 1270 pass / 0 fail / 8 skip（462 s）。
 - `npm run lint` exit 0；`validate --prose` ok；9 项只读校验 exit 0；`validate:spec` 14 skills valid；readme-diagrams 无 diff。
+
+## 处刑审查修复（D-01..D-04）与 UI 深审（2026-12-28，commit 68f20a1）
+
+| 项 | 状态 | 证据 |
+|---|---|---|
+| D-01 `msg-copies` 句子改正（README.md + docs/i18n/README.en.md + docs/pipeline.md），amend→run→sync | 完成 | `verify/ledger.tsv:18`；`evidence/D-FIX.json` |
+| D-02 数字/状态对齐（1278/1270、1278/1225、readme-spec 6、verify 16；指南 20 处未完成标记清零） | 完成 | `evidence/D-FIX.json` |
+| D-03 `readme-spec` 游标顺序断言 + 对调负例 | 完成 | `test/readme-spec.test.mjs` |
+| D-04 `runRow` 超时杀整树（POSIX 进程组 / Windows taskkill /T /F）+ SIGINT 转发 + 2 s SIGKILL | 完成（Windows MSYS 子 shell 限制） | `evidence/D-FIX.json` |
+| UI 深审：线上 e9e103d 7 页 149 个去重可见链接逐个点击 0 失败 + 读图 | 完成 | `evidence/ui-deep-review.{json,md}` |
+| 独立复审 Round1 Request Changes → Round2 Approve | 完成 | `evidence/REVIEW.md` |
+| P3-002 bakeoff | 阻塞 | Cursor SDK 登录未批准 |
 
 ## 现状约定
 
@@ -46,11 +58,11 @@
 ## 最近一次事实基线（2026-12-28 执行后）
 
 - 通过：全部（见上）。
-- 未做：P3-002 bakeoff；tag/发行版；部署（不适用）。
+- 阻塞：P3-002 bakeoff（Cursor SDK 登录未批准）；未做：tag/发行版；部署（不适用）。
 
 ## VIBE 文档站批次（2026-12-28，本会话）
 
-> 详细依据：`计划书/VIBE_UIUX_Framer_SEO_执行指南_v1.0_2026-12-28.md`（v2.2，§11–§21）、`计划书/VIBE_UIUX_docs_site_验收与收官报告_v1.0_2026-12-28.md`、`.agent/memory/*`。
+> 详细依据：`docs/archive/plans/20261228/VIBE_UIUX_Framer_SEO_执行指南_v1.0_2026-12-28.md`（v2.2，§11–§21）、`docs/archive/plans/20261228/VIBE_UIUX_docs_site_验收与收官报告_v1.0_2026-12-28.md`、`.agent/memory/*`。
 
 | 项 | 状态 | 证据 |
 |---|---|---|

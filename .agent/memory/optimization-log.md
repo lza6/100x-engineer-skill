@@ -41,3 +41,17 @@ explorer 子代理 1 轮（WebSearch 在本环境无结果，WebFetch 官方文�
 | 6 | CSP meta 不支持 `frame-ancestors`（点击劫持防护在 Pages 上无解） | MDN CSP/frame-ancestors（last modified 2026-08-27） | S · 仅记录 | 记录到 `known-issues.md`；不为此加脚手架 |
 | 7 | SRI | MDN Subresource Integrity（2026-04-14） | — | 跳过：同源资源 SRI 无意义；ES module 无 integrity 语义；误加会断脚本 |
 | 8 | i18n / sitemap hreflang | Astro sitemap 文档、Google Search Central | — | 已满足（zh-CN/en/x-default 三组） |
+
+## 研究 backlog 第 2 轮（Agent 管理 Agent，主控，2026-12-28）
+
+explorer 子代理 1 轮（WebSearch/WebFetch），7 条。本轮只记录（不碰 `.github/workflows`：与并发会话 archive 轮同树，改 CI 要同步 `test/workflows.test.mjs` 断言，留独立批次）。
+
+| # | 发现 | 来源 | 评估 | 处置 |
+|---|---|---|---|---|
+| 1 | ci 的 `macos-latest` 移出 PR 门禁（只在 push-to-main / 周跑）；PR 门禁留 ubuntu 22/24 | docs.github.com/actions runners | S · 高适用（正对 fork 环境 macos runner 容量红） | **backlog**：改 `ci.yml` + `test/workflows.test.mjs` |
+| 2 | 可选 Node 26 job：`--test-randomize` / `--test-forbid-only` / 显式 `--test-concurrency` | nodejs.org/api/test.html | S · 中高（105 test files，顺序依赖未测） | **backlog**：Node 26 本机没有，先在 nightly 试 |
+| 3 | 周跑 Playwright+axe 对 `dist`（continue-on-error） | axe-core / lighthouse-ci | M · 中（a11y 目前只在本地跑） | **backlog** |
+| 4 | release 产物加 SBOM：`npm sbom --sbom-format=cyclonedx` | scorecard docs | S · 中 | **backlog**（release 维护者流程未动） |
+| 5 | `--experimental-test-coverage` + `lineCoverage` 门禁 | nodejs.org/api/test.html | S-M | **backlog only**（阈值会抖） |
+| 6 | OpenSSF Best Practices badge（CII） | scorecard docs | M · 低中 | **backlog only**（外部申请） |
+| 7 | fast-check shrinking / Stryker `--since` | fast-check / stryker | L · 低 | 跳过：已有 Jazzer fuzzing + 40+ `verify/mutation/*.txt` |
