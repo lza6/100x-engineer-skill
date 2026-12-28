@@ -64,10 +64,12 @@
 - 第 1 轮（审查 `3dd5b63`）：Verdict **Request Changes**。阻塞：`docs/built-with` 10 张截图 404 + verify-static 相对路径漏检；另有 hreflang/sitemap 不一致、根 tsconfig 空转、侧栏 h2 在 h1 前、pages.yml 任意 ref 可部署且不跑静态门禁、E2E 弱断言等 → 全部修复于 `9b556b2`（详见计划书 §18）。
 - 第 2 轮（审查 `9b556b2`）：**Approve**。7 条发现全部核实修复，无新阻塞；唯一遗留：evidence 里 1236 文本残留 → 已改 1248。
 - CI 回归：`scorecard` job `Vulnerabilities scores 0`（astro 5.18.2 的 13 条 OSV 漏洞 + 6 条传递依赖）→ 升 `astro 7.5.3` + `@astrojs/react 7.1.11` + overrides（css-what 8.1.0 / domutils 4.1.2）→ `npm audit --omit=dev` **0 vulnerabilities**，build/static/e2e 复验全过（计划书 §19）。
+- CI 复跑（76340f3）：scorecard success、ubuntu/windows/lint/skill-lint/coderabbit success；macos-latest 两个 job 因 runner 容量未领取被取消（环境）→ ci-green 失败，非本次改动。
+- 线上复跑（76340f3 部署后）：verify-online **57/57**。
 
 ## 阻塞项
 
-- `ci` workflow：scorecard 因 astro 5.18.2 漏洞失败 → 已升 astro 7.5.3 + overrides，等待新一轮 CI 复跑确认。
+- `ci` workflow（frozen 于 76340f3）：`scorecard` 已恢复 success，ubuntu/windows/lint/skill-lint/coderabbit 全 success；两个 `test (macos-latest, *)` 因 GitHub 托管 macOS arm64 runner 容量（job 15 分钟未被领取）取消 → 矩阵与 `ci-green` 失败，环境问题，非本次改动。
 - `npm audit` 已清零（0 vulnerabilities）。
 
 ## 下一步

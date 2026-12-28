@@ -1,19 +1,19 @@
 {
   "task_id": "V11-online",
   "status": "passed",
-  "timestamp": "2026-12-28T12:46:00+08:00",
+  "timestamp": "2026-12-28T14:12:00+08:00",
   "commands_executed": [
     {
       "cmd": "cd site && node scripts/verify-online.mjs",
       "exit_code": 0,
-      "raw_output_tail": "{ total: 56, passed: 56, failed: [] }"
+      "raw_output_tail": "{ total: 57, passed: 57, failed: [] }"
     }
   ],
   "online": {
     "base": "https://lza6.github.io/100x-engineer-skill/",
-    "pages_workflow": "pages #52225508542 success 49s",
-    "checks": 56,
-    "passed": 56,
+    "pages_workflow": "pages success (49s on 3dd5b63; 43s on 9b556b2; 47s on caceb1f; 48s on 76340f3)",
+    "checks": 57,
+    "passed": 57,
     "failed": 0,
     "pages_verified": [
       "/",
@@ -26,13 +26,20 @@
       "/en/docs/examples/fix-receipt/"
     ],
     "per_page": ["200", "html lang", "title", "h1", "canonical", "3 hreflang"],
-    "extra": ["robots.txt 200 + sitemap line", "sitemap-index 200", "sitemap-0 42 locs + 84 alternates", "og image 200", "unknown path 404"]
+    "extra": [
+      "robots.txt 200 + sitemap line",
+      "sitemap-index 200",
+      "sitemap-0 42 locs + 84 alternates (hreflang zh-CN / en)",
+      "og image 200",
+      "built-with screenshot 200 (/img/readme/pictures/shot-boneworks.jpg)",
+      "unknown path 404"
+    ]
   },
   "files_changed": [],
   "tests": [
     { "name": "verify-online", "type": "e2e-online", "status": "passed", "evidence": "evidence/verify-online.txt" }
   ],
-  "coverage_summary": "56/56 online checks against GitHub Pages",
+  "coverage_summary": "57/57 online checks against GitHub Pages (after astro 7.5.3 deploy)",
   "seams_touched": [],
   "mock_scenarios_covered": [],
   "browser_validation": "HTTP checks with Node fetch (no browser); local Playwright E2E covers rendered behaviour",

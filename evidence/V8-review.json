@@ -1,0 +1,48 @@
+{
+  "task_id": "V8-review",
+  "status": "passed",
+  "timestamp": "2026-12-28T13:45:00+08:00",
+  "type": "independent read-only subagent review (2 rounds)",
+  "rounds": [
+    {
+      "round": 1,
+      "reviewed_commit": "3dd5b63",
+      "verdict": "Request Changes",
+      "findings": [
+        "BLOCKING: docs/built-with 10 screenshots 404 (readme/pictures not rewritten/copied); verify-static missed relative paths",
+        "HTML hreflang en vs sitemap en-US mismatch",
+        "root tsconfig.json no-op pass",
+        "sidebar h2 before h1; mobile nav before article",
+        "pages.yml: dispatch any ref; no verify-static; concurrency per ref",
+        "E2E weak asserts: cards motion hydration, axe only serious/critical, load p95 no gate",
+        "suggestions: TechArticle isPartOf language, 404 canonical, dead code, theme-color"
+      ]
+    },
+    {
+      "round": 2,
+      "reviewed_commit": "9b556b2",
+      "verdict": "Approve",
+      "notes": "all round-1 findings verified fixed; local reruns of verify-static (42 routes / 1248 links) and workflows.test (13/13) pass; one non-blocking evidence text residue (1236) fixed afterwards"
+    }
+  ],
+  "files_changed": [
+    "site/scripts/sync-content.mjs",
+    "site/scripts/verify-static.mjs",
+    "site/scripts/verify-e2e.mjs",
+    "site/scripts/verify-load.mjs",
+    "site/scripts/verify-online.mjs",
+    "site/astro.config.mjs",
+    "site/src/layouts/BaseLayout.astro",
+    "site/src/components/DocsSidebar.astro",
+    "site/src/components/DocPage.astro",
+    "site/src/lib/manifest.ts",
+    "site/src/styles/global.css",
+    ".github/workflows/pages.yml",
+    "test/workflows.test.mjs",
+    "tsconfig.json (removed)"
+  ],
+  "limitations": [
+    "reviewer was a read-only subagent in the same session, not an external auditor",
+    "suggested follow-ups: workflow order assertion for verify:static before upload; axe-core upgrade sensitivity"
+  ]
+}

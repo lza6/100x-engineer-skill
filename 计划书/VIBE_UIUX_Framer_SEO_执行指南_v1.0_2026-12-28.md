@@ -530,4 +530,6 @@ Tokens（`site/src/styles/global.css`，`prefers-color-scheme` 切换）：
 - **修复**：`astro 5.18.2 → 7.5.3`；`@astrojs/react 4.4.2 → 7.1.11`（peer 要 astro ^7.4.9，补 `@types/react` 19.3.4、`@types/react-dom` 19.3.0、`oxc-transform-react` 0.156.0）；`overrides` 把 svgo 传递链的 `css-what → 8.1.0`、`domutils → 4.1.2`。
 - **升级后回归**：`npm audit --omit=dev` → **0 vulnerabilities**；build 43 页；verify-static ok（42 路由 / 1248 内链 / 0 锚点）；verify-e2e **32/32**（3D WebGL、motion inline style、axe 0 违例、reduced-motion、移动端、深色均不变）；verify-load ok；verify-online 待新一轮 pages 部署后复跑。
 - **教训**：新增依赖前先跑 `npm audit` / OSV；本仓 scorecard 的 `Vulnerabilities` floor 是 10，lockfile 里任何已知漏洞都会把 CI 拉红。
+- **CI 复跑（`76340f3`）**：`scorecard` 恢复 **success**；`lint`、`skill-lint`、`coderabbit`、`test (ubuntu-latest, 22)`、`test (ubuntu-latest, 24)`、`test (windows-latest, 22)` 全部 success；两个 `test (macos-latest, *)` 报 `The job was not acquired by Runner of type hosted … Due to capacity constraints, jobs targeting macOS arm64 runners may experience longer queue times` 被取消 → `test` 矩阵与 `ci-green` 因此失败，属 GitHub 托管 macOS runner 容量的环境问题（此前提交同样；另一会话亦有记录），与本次改动无关。
+- 线上验证复跑（`76340f3` 部署后）：`verify-online.mjs` **57/57**。
 
