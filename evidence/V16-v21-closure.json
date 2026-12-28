@@ -1,0 +1,49 @@
+{
+  "task_id": "V16-v21-closure",
+  "status": "passed",
+  "timestamp": "2026-12-28T16:20:00+08:00",
+  "reason": "executioner review verdict: fix-and-ship (D-01..D-14)",
+  "commit": "51b8a5b",
+  "commands_executed": [
+    { "cmd": "cd site && npm run build", "exit_code": 0, "raw_output_tail": "43 page(s) built" },
+    { "cmd": "cd site && node scripts/verify-static.mjs", "exit_code": 0, "raw_output_tail": "{routes:42, htmlFiles:43, internalLinks:1970, anchorMissCount:0, failures:[], ok:true}" },
+    { "cmd": "cd site && node scripts/verify-e2e.mjs", "exit_code": 0, "raw_output_tail": "{total:39, passed:39, failed:[]}" },
+    { "cmd": "cd site && node scripts/lighthouse.mjs", "exit_code": 0, "raw_output_tail": "4 targets: a11y 100 / seo 100 / best-practices 100 / perf 90-100" },
+    { "cmd": "cd site && node scripts/verify-load.mjs", "exit_code": 0, "raw_output_tail": "gate errors==0 && p95<=100ms ok" },
+    { "cmd": "cd site && node scripts/verify-online.mjs", "exit_code": 0, "raw_output_tail": "{total:59, passed:59, failed:[]}" },
+    { "cmd": "cd site && npm audit --omit=dev --registry=https://registry.npmjs.org", "exit_code": 0, "raw_output_tail": "found 0 vulnerabilities" },
+    { "cmd": "node --test test/readme-spec.test.mjs", "exit_code": 0, "raw_output_tail": "6 pass" },
+    { "cmd": "node scripts/readme-tidy.mjs --check / readme-message / trust-badges / harnesses-docs / social-card", "exit_code": 0, "raw_output_tail": "all exit 0" },
+    { "cmd": "node bin/100x.mjs validate --prose", "exit_code": 0, "raw_output_tail": "validate ok. prose lint ok" }
+  ],
+  "files_changed": [
+    "site/scripts/sync-content.mjs (task list -> ☑/☐; heading normalize; stats; GROUPS guard; link title kept)",
+    "site/scripts/verify-e2e.mjs (axe all 42 routes; three defer assert; CTA/TOC; mobile details nav + no canvas; focus/404/en/dark screenshots)",
+    "site/scripts/lighthouse.mjs (new), site/scripts/playwright.mjs (new), site/scripts/verify-online.mjs (+2 design checks)",
+    "site/src/components/Scene3D.tsx (hero defer until load+idle; innerWidth<820 gate)",
+    "site/src/components/DocPage.astro (details.mobile-nav), site/src/styles/global.css (mobile nav styles)",
+    "site/src/components/Home.astro (stats from manifest), site/src/lib/manifest.ts (stats type)",
+    "site/package.json (playwright 1.65.1, lighthouse, chrome-launcher), site/package-lock.json (registry.npmjs.org, 399 resolved)",
+    "README.md + docs/readme/readme.spec.json (docs site link)",
+    "eslint.config.mjs (browser globals PerformanceObserver/location; verify-ui-deep in browser files)",
+    "计划书/VIBE_UIUX_Framer_SEO_执行指南_v1.0_2026-12-28.md (v2.1, §20)",
+    "workflow_status.md, test_ledger.md, evidence/*"
+  ],
+  "tests": [
+    { "name": "verify-static", "type": "integration", "status": "passed", "evidence": "evidence/verify-static.txt" },
+    { "name": "verify-e2e", "type": "e2e", "status": "passed", "evidence": "evidence/verify-e2e.txt" },
+    { "name": "lighthouse", "type": "perf-a11y-seo", "status": "passed", "evidence": "evidence/lighthouse.json" },
+    { "name": "verify-load", "type": "load", "status": "passed", "evidence": "evidence/verify-load.txt" },
+    { "name": "verify-online", "type": "e2e-online", "status": "passed", "evidence": "evidence/verify-online.txt" }
+  ],
+  "coverage_summary": "D-01..D-14 addressed; e2e 39/39; axe 42/42 routes 0 violations; lighthouse a11y 100 seo 100; online 59/59",
+  "seams_touched": ["docs -> site sync", "e2e script", "package-lock registry", "README/spec", "eslint config"],
+  "mock_scenarios_covered": [],
+  "browser_validation": "Playwright 1.65.1 chromium; Lighthouse 13.9.1 via chrome-launcher + same chromium",
+  "limitations": [
+    "Lighthouse LCP varied 0.76-3.3s across runs on the loaded machine (one outlier perf 80)",
+    "D-10 astro check not added (recorded limitation)",
+    "D-13 BASE hardcoded still (P3)",
+    "D-04 plausible not enabled (no account)"
+  ]
+}

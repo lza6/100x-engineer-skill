@@ -1,22 +1,37 @@
 {
   "task_id": "V7-static",
   "status": "passed",
-  "timestamp": "2026-12-28T12:26:00+08:00",
+  "timestamp": "2026-12-28T15:50:00+08:00",
   "commands_executed": [
     {
       "cmd": "cd site && node scripts/verify-static.mjs",
       "exit_code": 0,
-      "raw_output_tail": "{ routes: 42, htmlFiles: 43, internalLinks: 1236, anchorMisses: [], anchorMissCount: 0, failures: [], ok: true }"
+      "raw_output_tail": "{ routes: 42, htmlFiles: 43, internalLinks: 1970, anchorMisses: [], anchorMissCount: 0, failures: [], ok: true }"
     }
   ],
   "assertions": {
     "routes": 42,
     "htmlFiles": 43,
-    "internalLinks": 1248,
+    "internalLinks": 1970,
     "anchorMissCount": 0,
     "failures": [],
-    "perRoute": ["title", "meta description", "canonical==site+base+route", "hreflang zh-CN/en/x-default pair", "single h1", "html lang", "og:title/og:url/og:image absolute + file exists", "JSON-LD parses"],
-    "extra": ["404.html noindex + h1", "robots.txt sitemap line", "sitemap-0.xml 42 locs + 84 alternates", "no link without base", "no broken internal href/src"]
+    "perRoute": [
+      "title",
+      "meta description",
+      "canonical==site+base+route",
+      "hreflang zh-CN/en/x-default pair",
+      "single h1",
+      "html lang",
+      "og:title/og:url/og:image absolute + file exists",
+      "JSON-LD parses"
+    ],
+    "extra": [
+      "404.html noindex + h1",
+      "robots.txt sitemap line",
+      "sitemap-0.xml 42 locs + 84 alternates",
+      "no link without base",
+      "no broken internal href/src"
+    ]
   },
   "files_changed": [],
   "tests": [
@@ -27,7 +42,7 @@
       "evidence": "evidence/verify-static.txt"
     }
   ],
-  "coverage_summary": "42/42 routes; 1248 internal links; 0 anchor misses",
+  "coverage_summary": "42/42 routes; 1970 internal links (incl mobile-nav duplicated sidebar); 0 anchor misses",
   "seams_touched": [],
   "mock_scenarios_covered": [],
   "browser_validation": "n/a (static HTML assertions)",

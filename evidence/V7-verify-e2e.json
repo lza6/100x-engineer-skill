@@ -1,12 +1,12 @@
 {
   "task_id": "V7-e2e",
   "status": "passed",
-  "timestamp": "2026-12-28T12:26:00+08:00",
+  "timestamp": "2026-12-28T15:50:00+08:00",
   "commands_executed": [
     {
       "cmd": "cd site && node scripts/verify-e2e.mjs",
       "exit_code": 0,
-      "raw_output_tail": "{ total: 32, passed: 32, failed: [] }"
+      "raw_output_tail": "{ total: 39, passed: 39, failed: [] }"
     }
   ],
   "browser_validation": {
@@ -14,27 +14,38 @@
     "viewport": "1280x900 desktop; 390x844 mobile isMobile dpr2; reducedMotion=reduce context; colorScheme=dark context",
     "checks": [
       "zh home 200, title, html lang=zh-CN, h1, canonical, 3 hreflang",
-      "hero 3D canvas mounts with WebGL context; width/height > 0",
-      "feature cards hydrated by motion (inline style opacity 1 / transform none) and visible after scroll",
+      "hero 3D canvas mounts with WebGL after load; three loaded only after page load (threeAt > loadAt)",
+      "feature cards hydrated by motion and visible after scroll",
       "docs index h1 + 19 doc cards",
-      "doc page h1, prose headings, code blocks, TOC links, sidebar aria-current",
-      "language switch -> /en/docs/install/ with h1 'Install, in full'",
-      "404 status 404 + body text",
-      "first Tab focuses skip link",
-      "no console errors (before 404 and after returning home)",
-      "axe (wcag2a/2aa/21a/21aa): home, doc, home-en — 0 violations at any impact level",
-      "reduced-motion: no canvas, fallback data attr, cards visible, pipeline fallback",
-      "mobile 390: no horizontal overflow (home + doc), side padding 16px, header 60px",
-      "dark scheme: body background rgb(11, 18, 32)"
+      "doc page h1, prose headings (no h1->h3 jump), code blocks, TOC links, TOC anchor click jumps to heading",
+      "sidebar marks current page; language switch -> /en/docs/install/ h1 Install, in full",
+      "404 status 404 + body + screenshot",
+      "CTA 快速上手 -> /docs/install/, CTA 浏览文档 -> /docs/",
+      "first Tab focuses skip link; focus screenshot",
+      "en home lang + h1 + screenshot",
+      "no console errors",
+      "axe all 42 routes: 0 wcag violations (reduced-motion emulated)",
+      "reduced-motion: no canvas, fallback set, cards visible, pipeline fallback",
+      "mobile 390: no horizontal overflow, side padding, header 60, no WebGL canvas, details nav visible/opens with 19 links and navigates",
+      "dark scheme: body bg rgb(11,18,32) + dark doc screenshot"
     ],
-    "perf_observed": { "jsFiles": 8, "jsBytes": 1331469, "cssBytes": 10267 },
+    "perf_observed": {
+      "jsFiles": 8,
+      "jsBytes": 1331469,
+      "cssBytes": 10267
+    },
     "screenshots": [
       "evidence/screenshots/home-zh.png",
       "evidence/screenshots/home-zh-dark.png",
       "evidence/screenshots/docs-index.png",
       "evidence/screenshots/doc-install-zh.png",
+      "evidence/screenshots/doc-install-dark.png",
       "evidence/screenshots/home-mobile.png",
-      "evidence/screenshots/doc-mobile.png"
+      "evidence/screenshots/doc-mobile.png",
+      "evidence/screenshots/doc-mobile-nav.png",
+      "evidence/screenshots/404.png",
+      "evidence/screenshots/focus-skip-link.png",
+      "evidence/screenshots/home-en.png"
     ]
   },
   "files_changed": [],
@@ -46,11 +57,11 @@
       "evidence": "evidence/verify-e2e.txt"
     }
   ],
-  "coverage_summary": "32/32 E2E checks",
+  "coverage_summary": "39/39 E2E checks (axe on all 42 routes, three deferred after load, CTA/TOC clicks, mobile details nav)",
   "seams_touched": [],
   "mock_scenarios_covered": [],
   "limitations": [
-    "Lighthouse not run",
-    "axe covers wcag2a/2aa/21a/21aa automated rules only; manual screen-reader pass not done"
+    "Lighthouse now covered separately in evidence/lighthouse.json",
+    "axe covers automated wcag2a/2aa/21a/21aa rules only; no manual screen-reader pass"
   ]
 }

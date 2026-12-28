@@ -54,9 +54,11 @@ PASS sitemap-0 42 locs — 42
 PASS sitemap-0 84 alternates — 84
 PASS og image 200
 PASS built-with screenshot 200 — status 200
+PASS design task list rendered as text (no unlabeled <input>)
+PASS en design task list rendered as text (no unlabeled <input>)
 PASS unknown path 404 — status 404
 {
-  "total": 57,
-  "passed": 57,
+  "total": 59,
+  "passed": 59,
   "failed": []
 }
