@@ -1,11 +1,13 @@
 {
   "concurrency": 20,
-  "durationSeconds": 5,
-  "requests": 14353,
+  "durationSeconds": 5.01,
+  "requests": 3606,
   "errors": 0,
-  "qps": 2869,
-  "p50ms": 5.89,
-  "p95ms": 13.51,
-  "p99ms": 19.59,
-  "maxMs": 34.58
+  "qps": 720,
+  "p50ms": 23,
+  "p95ms": 51.1,
+  "p99ms": 85.47,
+  "maxMs": 177.6,
+  "gate": "errors == 0 && p95 <= 100ms",
+  "ok": true
 }

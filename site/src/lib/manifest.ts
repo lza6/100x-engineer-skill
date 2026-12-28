@@ -18,10 +18,3 @@ export interface Manifest {
 }
 
 export const manifest = raw as Manifest;
-
-export const allItems: ManifestItem[] = manifest.groups.flatMap(
-  (group) => group.items,
-);
-
-export const findItem = (slug: string): ManifestItem | undefined =>
-  allItems.find((item) => item.slug === slug);

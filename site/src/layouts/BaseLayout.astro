@@ -60,10 +60,10 @@ const csp = [
     <meta http-equiv="Content-Security-Policy" content={csp} />
     <title>{title}</title>
     <meta name="description" content={description} />
-    <link rel="canonical" href={canonical} />
-    {zhUrl && <link rel="alternate" hreflang="zh-CN" href={zhUrl} />}
-    {enUrl && <link rel="alternate" hreflang="en" href={enUrl} />}
-    {zhUrl && <link rel="alternate" hreflang="x-default" href={zhUrl} />}
+    {!noindex && <link rel="canonical" href={canonical} />}
+    {!noindex && zhUrl && <link rel="alternate" hreflang="zh-CN" href={zhUrl} />}
+    {!noindex && enUrl && <link rel="alternate" hreflang="en" href={enUrl} />}
+    {!noindex && zhUrl && <link rel="alternate" hreflang="x-default" href={zhUrl} />}
     {noindex && <meta name="robots" content="noindex" />}
     <meta property="og:type" content={ogType} />
     <meta property="og:site_name" content={siteName} />
@@ -79,7 +79,8 @@ const csp = [
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImage} />
-    <meta name="theme-color" content="#0B1220" />
+    <meta name="theme-color" content="#f5f2ea" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0b1220" media="(prefers-color-scheme: dark)" />
     <meta name="color-scheme" content="light dark" />
     <link rel="icon" type="image/png" href={`${BASE}/img/brand/mask.png`} />
     {jsonLdText && <script type="application/ld+json" set:html={jsonLdText} />}

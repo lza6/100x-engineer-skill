@@ -14,7 +14,7 @@ const { lang, current } = Astro.props;
   {
     manifest.groups.map((group) => (
       <div class="side-group">
-        <h2 class="side-title">{group.label[lang]}</h2>
+        <p class="side-title">{group.label[lang]}</p>
         <ul>
           {group.items.map((item) => (
             <li>

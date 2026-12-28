@@ -12,7 +12,7 @@
   "assertions": {
     "routes": 42,
     "htmlFiles": 43,
-    "internalLinks": 1236,
+    "internalLinks": 1248,
     "anchorMissCount": 0,
     "failures": [],
     "perRoute": ["title", "meta description", "canonical==site+base+route", "hreflang zh-CN/en/x-default pair", "single h1", "html lang", "og:title/og:url/og:image absolute + file exists", "JSON-LD parses"],
@@ -27,7 +27,7 @@
       "evidence": "evidence/verify-static.txt"
     }
   ],
-  "coverage_summary": "42/42 routes; 1236 internal links; 0 anchor misses",
+  "coverage_summary": "42/42 routes; 1248 internal links; 0 anchor misses",
   "seams_touched": [],
   "mock_scenarios_covered": [],
   "browser_validation": "n/a (static HTML assertions)",

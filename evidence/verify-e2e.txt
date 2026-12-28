@@ -5,8 +5,8 @@ PASS zh home h1
 PASS zh home canonical — https://lza6.github.io/100x-engineer-skill/
 PASS zh home hreflang x3
 PASS hero 3D canvas mounts with WebGL
-PASS feature cards visible after scroll (motion) — [1,1,1]
-perf: {"jsFiles":8,"jsBytes":1331469,"cssBytes":10267}
+PASS feature cards hydrated by motion and visible after scroll — [{"opacity":1,"style":"opacity: 1; transform: none;"},{"opacity":1,"style":"opacity: 1; transform: none;"},{"opacity":1,"style":"opacity: 1; transform: none;"}]
+perf: {"jsFiles":8,"jsBytes":1331469,"cssBytes":10335}
 PASS docs index h1
 PASS docs index lists 19 docs — 19
 PASS doc page h1
@@ -21,9 +21,9 @@ PASS 404 body
 PASS return home 200
 PASS first Tab focuses skip link — 跳到正文
 PASS no console errors (home)
-PASS axe home: no serious/critical violations — []
-PASS axe doc: no serious/critical violations — []
-PASS axe home-en: no serious/critical violations — []
+PASS axe home: no violations (wcag2a/2aa/21a/21aa) — []
+PASS axe doc: no violations (wcag2a/2aa/21a/21aa) — []
+PASS axe home-en: no violations (wcag2a/2aa/21a/21aa) — []
 PASS reduced-motion: hero fallback, no canvas — {"canvases":0,"fallback":1}
 PASS reduced-motion: cards visible — [1,1,1]
 PASS reduced-motion: pipeline fallback, no canvas — {"canvases":0,"fallback":2}

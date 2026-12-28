@@ -100,6 +100,9 @@ const elapsed = (performance.now() - startedAt) / 1000;
 latencies.sort((a, b) => a - b);
 const pct = (p) => latencies[Math.min(latencies.length - 1, Math.floor(latencies.length * p))] ?? 0;
 
+const p95 = pct(0.95);
+const ok = errors === 0 && p95 <= 100;
+
 const report = {
   concurrency: CONCURRENCY,
   durationSeconds: Number(elapsed.toFixed(2)),
@@ -107,12 +110,14 @@ const report = {
   errors,
   qps: Math.round(requests / elapsed),
   p50ms: Number(pct(0.5).toFixed(2)),
-  p95ms: Number(pct(0.95).toFixed(2)),
+  p95ms: Number(p95.toFixed(2)),
   p99ms: Number(pct(0.99).toFixed(2)),
   maxMs: Number((latencies[latencies.length - 1] ?? 0).toFixed(2)),
+  gate: "errors == 0 && p95 <= 100ms",
+  ok,
 };
 
 console.log(JSON.stringify(report, null, 2));
 server.close();
 agent.destroy();
-process.exit(errors ? 1 : 0);
+process.exit(ok ? 0 : 1);

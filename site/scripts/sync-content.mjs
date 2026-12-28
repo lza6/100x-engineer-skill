@@ -75,7 +75,7 @@ const EN_ANCHOR_FIX = {
 };
 
 function sourcePath(slug, lang) {
-  const rel = slug.startsWith('examples/') ? `docs/${slug}` : `docs/${slug}`;
+  const rel = `docs/${slug}`;
   return path.join(REPO, `${rel}${lang === 'en' ? '.en' : ''}.md`);
 }
 
@@ -128,11 +128,16 @@ function rewriteBody(body, ctx) {
       const mapped = mapLink(target, ctx);
       return mapped === null ? full : `](${mapped})`;
     });
-    return withLinks.replace(/(src|srcset)="(img\/[^"]*)"/g, (full, attr, value) => {
-      const urls = value.split(',').map((part) => {
-        const [url, ...rest] = part.trim().split(/\s+/);
-        return [`${BASE}/${url}`, ...rest].join(' ');
-      });
+    return withLinks.replace(
+      /(src|srcset)="((?:img|readme\/pictures)\/[^"]*)"/g,
+      (full, attr, value) => {
+        const urls = value.split(',').map((part) => {
+          const [url, ...rest] = part.trim().split(/\s+/);
+          const prefixed = url.startsWith('readme/pictures/')
+            ? `${BASE}/img/${url}`
+            : `${BASE}/${url}`;
+          return [prefixed, ...rest].join(' ');
+        });
       return `${attr}="${urls.join(', ')}"`;
     });
   });
@@ -187,6 +192,12 @@ function main() {
 
   fs.rmSync(PUBLIC_IMG, { recursive: true, force: true });
   fs.cpSync(path.join(REPO, 'docs', 'img'), PUBLIC_IMG, { recursive: true });
+  // docs/built-with.md 的截图引用 readme/pictures/…，落到 public/img/readme/pictures。
+  fs.cpSync(
+    path.join(REPO, 'docs', 'readme', 'pictures'),
+    path.join(PUBLIC_IMG, 'readme', 'pictures'),
+    { recursive: true },
+  );
 
   const count = manifest.groups.reduce((n, g) => n + g.items.length, 0);
   console.log(`sync-content: ${count} docs x 2 langs -> ${path.relative(SITE, CONTENT_OUT)}; images -> ${path.relative(SITE, PUBLIC_IMG)}`);

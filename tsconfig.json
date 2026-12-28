@@ -1,9 +1,0 @@
-{
-  "compilerOptions": {
-    "noEmit": true,
-    "skipLibCheck": true,
-    "allowJs": false,
-    "types": []
-  },
-  "include": ["site/src/env.d.ts"]
-}

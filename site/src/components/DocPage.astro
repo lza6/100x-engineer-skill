@@ -39,7 +39,11 @@ const jsonLd = [
     inLanguage: zh ? "zh-CN" : "en",
     url: absUrl(path),
     mainEntityOfPage: absUrl(path),
-    isPartOf: { "@type": "WebSite", name: siteName, url: `${SITE}${BASE}/` },
+    isPartOf: {
+      "@type": "WebSite",
+      name: siteName,
+      url: absUrl(langPath(lang, "/")),
+    },
   },
   {
     "@context": "https://schema.org",

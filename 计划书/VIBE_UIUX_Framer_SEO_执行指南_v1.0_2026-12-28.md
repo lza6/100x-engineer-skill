@@ -392,7 +392,7 @@ Q3 中英双语 + Q5 GitHub Pages 子路径，追加：
 
 - hub：`/docs/` 索引 → 19 篇；侧边栏每页全列 4 组 19 条；面包屑回 `/docs/`；prev / next 按 manifest 顺序。
 - 改写规则（`sync-content.mjs`）：`*.md` 互链 → `${base}${langPrefix}/docs/<slug>/#hash`；`../README.md` → 首页；其它仓库文件 → `https://github.com/lza6/100x-engineer-skill/blob/main/...`；`img/...` → `${base}/img/...`；只改代码块之外的链接。
-- 实测：站内链接 1236 条 0 失效；锚点 0 缺失（补了 2 条英文页残留中文锚点的映射：长时间运行与上下文→`long-runs-and-context`、检查发布包的构建来源→`check-where-a-release-was-built`）；孤儿页 0。
+- 实测：站内链接 1248 条 0 失效；锚点 0 缺失（补了 2 条英文页残留中文锚点的映射：长时间运行与上下文→`long-runs-and-context`、检查发布包的构建来源→`check-where-a-release-was-built`）；孤儿页 0。
 
 ---
 
@@ -455,9 +455,9 @@ Tokens（`site/src/styles/global.css`，`prefers-color-scheme` 切换）：
 | 检查 | 结果 | 证据 |
 |---|---|---|
 | `npm run build` | 43 page(s) built，Complete | `evidence/V4-site-build.json` |
-| `verify-static.mjs` | 42 路由 / 43 html / 1236 内链 / 0 锚点缺失 / failures [] / ok | `evidence/verify-static.txt` |
+| `verify-static.mjs` | 42 路由 / 43 html / 1248 内链 / 0 锚点缺失 / failures [] / ok | `evidence/verify-static.txt` |
 | `verify-e2e.mjs`（Playwright 1.65.1 chromium） | **32/32 pass** | `evidence/verify-e2e.txt` |
-| axe（wcag2a/2aa/21a/21aa）：首页、文档页、英文首页 | 0 serious / 0 critical | 同上 |
+| axe（wcag2a/2aa/21a/21aa）：首页、文档页、英文首页 | 0 violations（全级别） | 同上 |
 | 移动端 390×844 | 首页 / 文档页无横向溢出；侧边距 16px；header 60px | 同上 |
 | 深色主题 | body bg `rgb(11,18,32)` | 同上 |
 | 键盘 | 首 Tab → skip link | 同上 |
@@ -485,7 +485,7 @@ Tokens（`site/src/styles/global.css`，`prefers-color-scheme` 切换）：
 
 ## 17. 全部完成判据（DoD）核对与已知限制
 
-已满足：P1–P6 交付物齐备；页面清单 42 路由全部上线（线上抽样 8 页 + sitemap 全量覆盖）；WCAG AA 对比度数值达标、axe 0 serious/critical、reduced-motion 生效；SEO 技术项（canonical / hreflang / sitemap / robots / OG / JSON-LD / 404）；CSP meta；子路径链接 1236 条 0 失效；文档与证据落盘；push / 上线 / tag / release 完成。
+已满足：P1–P6 交付物齐备；页面清单 42 路由全部上线（线上抽样 8 页 + sitemap 全量覆盖）；WCAG AA 对比度数值达标、axe 0 violations、reduced-motion 生效；SEO 技术项（canonical / hreflang / sitemap / robots / OG / JSON-LD / 404）；CSP meta；子路径链接 1248 条 0 失效；文档与证据落盘；push / 上线 / tag / release 完成。
 
 已知限制（如实记录）：
 
@@ -498,4 +498,26 @@ Tokens（`site/src/styles/global.css`，`prefers-color-scheme` 切换）：
 7. **GitHub Pages 不能设响应头**：CSP 只能走 `<meta>`（`unsafe-inline` 是 Astro 内联引导脚本 / shiki 内联样式所需）；无 HSTS 等头。
 8. **覆盖率无仪表**：占比数字填 null（`policy.md` 已写明）。
 9. **Search Console 未提交**（无域名验证）；axe 只覆盖自动化规则，无人工读屏走查。
+
+---
+
+## 18. 独立审查回填（2026-12-28，第 1 轮 Request Changes → 修复 → 复验）
+
+独立只读审查子代理审查 `3dd5b63`：**Verdict: Request Changes**。逐条处理：
+
+| 编号 | 审查发现 | 处理 |
+|---|---|---|
+| C-1（阻塞） | `docs/built-with` 中英各 5 张截图 404：`src="readme/pictures/…"` 不在改写范围，`docs/readme/pictures/` 也没复制；verify-static 对相对路径漏检 | `sync-content.mjs` 增 `readme/pictures/` 改写（→ `${base}/img/readme/pictures/…`）+ 复制到 `public/img/readme/pictures`；`verify-static.mjs` 对非外部协议、非 base 前缀的 `href/src/srcset`（含 srcset 拆分）一律 fail；内链 1248 条、0 失败 |
+| R-2 | HTML `hreflang="en"` 与 sitemap `en-US` 不一致 | sitemap i18n locales 改 `{ zh: 'zh-CN', en: 'en' }`；实测 sitemap 42 × `en` + 42 × `zh-CN` |
+| R-3 | 根 `tsconfig.json` 空转（只 include env.d.ts） | `git rm tsconfig.json`（不引入假通过）；`astro check` 未接，记限制 |
+| R-4 | 侧边栏 4 个 `<h2>` 在唯一 `<h1>` 之前；移动端 19 条导航挡在正文前 | 侧栏分组名改 `<p class="side-title">`；≤820px `.doc-grid` flex、`.doc{order:1}`、`.sidebar{order:2}` + `align-items: stretch`（否则 `align-items:start` 让内容溢出，被 E2E 抓出） |
+| R-5 | pages.yml：dispatch 可在任意 ref 部署；构建后不跑 verify-static；concurrency 按 ref 分组 | build/deploy 加 `if: github.ref == 'refs/heads/main'`；build 加 `npm run verify:static` 步；`group: pages`；`workflows.test.mjs` 加 4 条断言（guard ×2 / verify:static / concurrency） |
+| R-6 | E2E 弱断言：卡片未证明 motion hydrate；axe 只判 serious/critical；压测 p95 不设门 | 卡片断言要求 inline style（实测 `opacity: 1; transform: none;`）；axe 任意级别违例即 fail（实测 3 页 0 违例）；`verify-load.mjs` 加 `errors == 0 && p95 <= 100ms` 门并写入 exit code |
+| S-1 | `TechArticle.isPartOf.url` 恒为中文首页 | 按语言指 `${langPath(lang, "/")}` |
+| S-2 | 404 输出 canonical/hreflang 指向不存在 URL | `noindex` 页不输出 canonical 与 hreflang（`og:url` 保留） |
+| S-3 | 死代码 | 删 `sync-content.mjs` 相同三元、`manifest.ts` 未用导出 |
+| S-4 | `theme-color` 单值 | 拆 `prefers-color-scheme: light` / `dark` 两条带 media |
+| S-5 | verify-e2e 的 playwright 来自 `~/.100x` | 保留（README 已写明）；记限制 |
+
+复验（2026-12-28 13:18–13:26 实测）：build 43 页；verify-static ok（42 路由 / 1248 内链 / 0 锚点缺失）；verify-e2e **32/32**（axe 全级别 0 违例、卡片 inline style 断言通过）；verify-load ok（gate 生效，p95 51.1ms，机器空时 11.31ms）；`node --test test/workflows.test.mjs` 13/13；`npx eslint .` clean；`validate --prose` ok。
 

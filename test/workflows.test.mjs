@@ -137,6 +137,11 @@ function problemsOf(name, text) {
   if (name === 'pages.yml') {
     if (JSON.stringify(Object.entries(jobs.deploy ?? {}).sort()) !== JSON.stringify([['id-token', 'write'], ['pages', 'write']])) out.push('pages.yml: the deploy job must hold pages write and id-token write, and nothing else');
     if (jobs.build && writes(jobs.build).length) out.push('pages.yml: the build job grants write');
+    const build = jobBlock(text, 'build');
+    if (!/^ {4}if: github\.ref == 'refs\/heads\/main'$/m.test(build)) out.push('pages.yml: the build job runs on a ref other than main');
+    if (!/^ {4}if: github\.ref == 'refs\/heads\/main'$/m.test(jobBlock(text, 'deploy'))) out.push('pages.yml: the deploy job runs on a ref other than main');
+    if (!/run: npm run verify:static/.test(build)) out.push('pages.yml: the build job uploads without running verify:static');
+    if (!/^concurrency:\n {2}group: pages\n {2}cancel-in-progress: false$/m.test(text)) out.push('pages.yml: no single pages concurrency group');
   }
   return out;
 }

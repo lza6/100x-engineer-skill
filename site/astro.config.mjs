@@ -16,7 +16,7 @@ export default defineConfig({
     sitemap({
       i18n: {
         defaultLocale: 'zh',
-        locales: { zh: 'zh-CN', en: 'en-US' },
+        locales: { zh: 'zh-CN', en: 'en' },
       },
     }),
   ],

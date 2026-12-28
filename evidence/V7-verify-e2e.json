@@ -15,14 +15,14 @@
     "checks": [
       "zh home 200, title, html lang=zh-CN, h1, canonical, 3 hreflang",
       "hero 3D canvas mounts with WebGL context; width/height > 0",
-      "feature cards visible after scroll (motion whileInView, opacity 1)",
+      "feature cards hydrated by motion (inline style opacity 1 / transform none) and visible after scroll",
       "docs index h1 + 19 doc cards",
       "doc page h1, prose headings, code blocks, TOC links, sidebar aria-current",
       "language switch -> /en/docs/install/ with h1 'Install, in full'",
       "404 status 404 + body text",
       "first Tab focuses skip link",
       "no console errors (before 404 and after returning home)",
-      "axe (wcag2a/2aa/21a/21aa): home, doc, home-en — 0 serious/critical violations",
+      "axe (wcag2a/2aa/21a/21aa): home, doc, home-en — 0 violations at any impact level",
       "reduced-motion: no canvas, fallback data attr, cards visible, pipeline fallback",
       "mobile 390: no horizontal overflow (home + doc), side padding 16px, header 60px",
       "dark scheme: body background rgb(11, 18, 32)"

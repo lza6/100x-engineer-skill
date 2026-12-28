@@ -160,15 +160,23 @@ const targetFile = (pathname) => {
 
 for (const file of allHtml) {
   const html = fs.readFileSync(file, "utf8");
-  for (const match of html.matchAll(/(?:href|src)="([^"]+)"/g)) {
+  for (const match of html.matchAll(/(?:href|src|srcset)="([^"]+)"/g)) {
     const raw = match[1];
     if (/^(?:https?:|mailto:|tel:|#|data:)/.test(raw)) continue;
-    if (raw.startsWith(BASE)) {
+    const candidates = raw
+      .split(",")
+      .map((part) => part.trim().split(/\s+/)[0])
+      .filter(Boolean);
+    for (const candidate of candidates) {
+      if (!candidate.startsWith(BASE)) {
+        fail(`link without base (relative or root) on ${path.relative(DIST, file)}: ${candidate}`);
+        continue;
+      }
       internalLinks += 1;
-      const [pathname, hash] = raw.split("#");
+      const [pathname, hash] = candidate.split("#");
       const target = targetFile(pathname);
       if (!exists(target)) {
-        fail(`broken internal link on ${path.relative(DIST, file)}: ${raw}`);
+        fail(`broken internal link on ${path.relative(DIST, file)}: ${candidate}`);
         continue;
       }
       if (hash) {
@@ -176,11 +184,9 @@ for (const file of allHtml) {
         const needle = `id="${decodeURIComponent(hash)}"`;
         const needleRaw = `id="${hash}"`;
         if (!targetHtml.includes(needle) && !targetHtml.includes(needleRaw)) {
-          anchorMisses.push(`${path.relative(DIST, file)} -> ${raw}`);
+          anchorMisses.push(`${path.relative(DIST, file)} -> ${candidate}`);
         }
       }
-    } else if (raw.startsWith("/")) {
-      fail(`link without base on ${path.relative(DIST, file)}: ${raw}`);
     }
   }
 }

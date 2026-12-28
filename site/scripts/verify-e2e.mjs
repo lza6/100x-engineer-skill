@@ -108,13 +108,17 @@ try {
 
   await page.locator(".cards").scrollIntoViewIfNeeded();
   await page.waitForTimeout(900);
-  const cardOpacity = await page.$$eval(".cards .card", (els) =>
-    els.map((el) => Number.parseFloat(getComputedStyle(el).opacity)),
+  const cardState = await page.$$eval(".cards .card", (els) =>
+    els.map((el) => ({
+      opacity: Number.parseFloat(getComputedStyle(el).opacity),
+      style: el.getAttribute("style") ?? "",
+    })),
   );
   check(
-    "feature cards visible after scroll (motion)",
-    cardOpacity.length === 3 && cardOpacity.every((o) => o > 0.9),
-    JSON.stringify(cardOpacity),
+    "feature cards hydrated by motion and visible after scroll",
+    cardState.length === 3 &&
+      cardState.every((c) => c.opacity > 0.9 && /opacity/.test(c.style)),
+    JSON.stringify(cardState),
   );
 
   const perf = await page.evaluate(() => {
@@ -198,8 +202,7 @@ try {
         help: v.help,
       }));
     });
-    const blocking = result.filter((v) => v.impact === "serious" || v.impact === "critical");
-    check(`axe ${label}: no serious/critical violations`, blocking.length === 0, JSON.stringify(blocking));
+    check(`axe ${label}: no violations (wcag2a/2aa/21a/21aa)`, result.length === 0, JSON.stringify(result));
     if (result.length) console.log(`axe ${label} all:`, JSON.stringify(result));
     return result;
   };
