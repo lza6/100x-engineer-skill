@@ -20,7 +20,8 @@
     "p50_ms": 5.48,
     "p95_ms": 11.31,
     "p99_ms": 14.81,
-    "max_ms": 29.36
+    "max_ms": 29.36,
+    "rerun_after_csp": { "requests": 14353, "errors": 0, "qps": 2869, "p50_ms": 5.89, "p95_ms": 13.51, "p99_ms": 19.59, "max_ms": 34.58 }
   },
   "files_changed": [],
   "tests": [

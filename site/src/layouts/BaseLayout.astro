@@ -36,6 +36,20 @@ const ogImage = `${SITE}${BASE}/img/brand/social-preview.png`;
 const ogLocale = lang === "zh" ? "zh_CN" : "en_US";
 const ogLocaleAlt = lang === "zh" ? "en_US" : "zh_CN";
 const jsonLdText = jsonLd ? JSON.stringify(jsonLd).replace(/</g, "\\u003c") : null;
+
+// Q6 轻量统计（Plausible 类）：没有账号时不加载任何第三方脚本，只留环境变量开关。
+const plausibleDomain = import.meta.env.PUBLIC_PLAUSIBLE_DOMAIN ?? "";
+const csp = [
+  "default-src 'self'",
+  `script-src 'self' 'unsafe-inline'${plausibleDomain ? " https://plausible.io" : ""}`,
+  "style-src 'self' 'unsafe-inline'",
+  "img-src 'self' data:",
+  "font-src 'self'",
+  `connect-src 'self'${plausibleDomain ? " https://plausible.io" : ""}`,
+  "object-src 'none'",
+  "base-uri 'self'",
+  "form-action 'self'",
+].join("; ");
 ---
 
 <!doctype html>
@@ -43,6 +57,7 @@ const jsonLdText = jsonLd ? JSON.stringify(jsonLd).replace(/</g, "\\u003c") : nu
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta http-equiv="Content-Security-Policy" content={csp} />
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
@@ -68,6 +83,15 @@ const jsonLdText = jsonLd ? JSON.stringify(jsonLd).replace(/</g, "\\u003c") : nu
     <meta name="color-scheme" content="light dark" />
     <link rel="icon" type="image/png" href={`${BASE}/img/brand/mask.png`} />
     {jsonLdText && <script type="application/ld+json" set:html={jsonLdText} />}
+    {
+      plausibleDomain && (
+        <script
+          defer
+          data-domain={plausibleDomain}
+          src="https://plausible.io/js/script.js"
+        />
+      )
+    }
     <ClientRouter />
   </head>
   <body>

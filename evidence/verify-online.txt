@@ -1,0 +1,61 @@
+PASS / 200 — status 200
+PASS / html lang
+PASS / title
+PASS / h1
+PASS / canonical
+PASS / hreflang x3
+PASS /en/ 200 — status 200
+PASS /en/ html lang
+PASS /en/ title
+PASS /en/ h1
+PASS /en/ canonical
+PASS /en/ hreflang x3
+PASS /docs/ 200 — status 200
+PASS /docs/ html lang
+PASS /docs/ title
+PASS /docs/ h1
+PASS /docs/ canonical
+PASS /docs/ hreflang x3
+PASS /en/docs/ 200 — status 200
+PASS /en/docs/ html lang
+PASS /en/docs/ title
+PASS /en/docs/ h1
+PASS /en/docs/ canonical
+PASS /en/docs/ hreflang x3
+PASS /docs/install/ 200 — status 200
+PASS /docs/install/ html lang
+PASS /docs/install/ title
+PASS /docs/install/ h1
+PASS /docs/install/ canonical
+PASS /docs/install/ hreflang x3
+PASS /en/docs/install/ 200 — status 200
+PASS /en/docs/install/ html lang
+PASS /en/docs/install/ title
+PASS /en/docs/install/ h1
+PASS /en/docs/install/ canonical
+PASS /en/docs/install/ hreflang x3
+PASS /docs/examples/fix-receipt/ 200 — status 200
+PASS /docs/examples/fix-receipt/ html lang
+PASS /docs/examples/fix-receipt/ title
+PASS /docs/examples/fix-receipt/ h1
+PASS /docs/examples/fix-receipt/ canonical
+PASS /docs/examples/fix-receipt/ hreflang x3
+PASS /en/docs/examples/fix-receipt/ 200 — status 200
+PASS /en/docs/examples/fix-receipt/ html lang
+PASS /en/docs/examples/fix-receipt/ title
+PASS /en/docs/examples/fix-receipt/ h1
+PASS /en/docs/examples/fix-receipt/ canonical
+PASS /en/docs/examples/fix-receipt/ hreflang x3
+PASS robots.txt 200
+PASS robots.txt sitemap — User-agent: *
+PASS sitemap-index 200 — status 200
+PASS sitemap-0 200 — status 200
+PASS sitemap-0 42 locs — 42
+PASS sitemap-0 84 alternates — 84
+PASS og image 200
+PASS unknown path 404 — status 404
+{
+  "total": 56,
+  "passed": 56,
+  "failed": []
+}

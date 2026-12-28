@@ -86,6 +86,12 @@ site/
 - 降级：`prefers-reduced-motion: reduce` 或低性能设备（`hardwareConcurrency ≤ 2`、`deviceMemory ≤ 2`、`saveData`）→ 不建 WebGL 上下文，保留静态渐变背景（`.scene--*`）；DPR 上限 2。
 - 页面转场：`<ClientRouter />`；`prefers-reduced-motion` 下 CSS 关闭 view-transition 动画。
 
+## 安全
+
+- CSP 走 `<meta http-equiv="Content-Security-Policy">`（GitHub Pages 不能设响应头）：`default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'`。`unsafe-inline` 是 Astro 岛内联引导脚本与 shiki 内联样式所需。
+- 统计：默认不加载任何第三方脚本；设置 `PUBLIC_PLAUSIBLE_DOMAIN=<domain>` 时才注入 `https://plausible.io/js/script.js` 并把该域加进 `script-src` / `connect-src`。
+- 无表单、无用户输入、无服务端；外链一律 `rel="noopener noreferrer"`。
+
 ## 部署
 
 `.github/workflows/pages.yml`：push 到 `main` 时在 `site/` 里 `npm ci && npm run build`，用 `actions/upload-pages-artifact` + `actions/deploy-pages` 发布到 GitHub Pages（`base` = `/100x-engineer-skill`）。所有 action 固定在 commit SHA，工作流级权限只有 `contents: read`，deploy job 才拿 `pages: write` + `id-token: write`。

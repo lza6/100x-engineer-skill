@@ -1,0 +1,40 @@
+{
+  "task_id": "V11-online",
+  "status": "passed",
+  "timestamp": "2026-12-28T12:46:00+08:00",
+  "commands_executed": [
+    {
+      "cmd": "cd site && node scripts/verify-online.mjs",
+      "exit_code": 0,
+      "raw_output_tail": "{ total: 56, passed: 56, failed: [] }"
+    }
+  ],
+  "online": {
+    "base": "https://lza6.github.io/100x-engineer-skill/",
+    "pages_workflow": "pages #52225508542 success 49s",
+    "checks": 56,
+    "passed": 56,
+    "failed": 0,
+    "pages_verified": [
+      "/",
+      "/en/",
+      "/docs/",
+      "/en/docs/",
+      "/docs/install/",
+      "/en/docs/install/",
+      "/docs/examples/fix-receipt/",
+      "/en/docs/examples/fix-receipt/"
+    ],
+    "per_page": ["200", "html lang", "title", "h1", "canonical", "3 hreflang"],
+    "extra": ["robots.txt 200 + sitemap line", "sitemap-index 200", "sitemap-0 42 locs + 84 alternates", "og image 200", "unknown path 404"]
+  },
+  "files_changed": [],
+  "tests": [
+    { "name": "verify-online", "type": "e2e-online", "status": "passed", "evidence": "evidence/verify-online.txt" }
+  ],
+  "coverage_summary": "56/56 online checks against GitHub Pages",
+  "seams_touched": [],
+  "mock_scenarios_covered": [],
+  "browser_validation": "HTTP checks with Node fetch (no browser); local Playwright E2E covers rendered behaviour",
+  "limitations": []
+}

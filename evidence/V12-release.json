@@ -1,0 +1,28 @@
+{
+  "task_id": "V12-release",
+  "status": "passed",
+  "timestamp": "2026-12-28T12:50:00+08:00",
+  "commands_executed": [
+    {
+      "cmd": "git tag -a site-v1.0.0 -m \"100x docs site v1.0.0\" && git push origin site-v1.0.0",
+      "exit_code": 0,
+      "raw_output_tail": "* [new tag] site-v1.0.0 -> site-v1.0.0"
+    },
+    {
+      "cmd": "gh release create site-v1.0.0 --title \"100x 文档站 v1.0.0\" --notes ...",
+      "exit_code": 0,
+      "raw_output_tail": "https://github.com/lza6/100x-engineer-skill/releases/tag/site-v1.0.0"
+    }
+  ],
+  "tag": "site-v1.0.0",
+  "tag_sha": "51e6b3889df7a80d494bc296796da767b2d4e7ed",
+  "commit": "3dd5b63f0c48535830ee923d5773b5567057845a",
+  "release_url": "https://github.com/lza6/100x-engineer-skill/releases/tag/site-v1.0.0",
+  "files_changed": [],
+  "tests": [],
+  "coverage_summary": "tag + release created; tag name does not start with v so release.yml (v* tags) is not triggered",
+  "seams_touched": [],
+  "mock_scenarios_covered": [],
+  "browser_validation": "n/a",
+  "limitations": ["repo semver not bumped (v0.2.0 untouched) so skill stamps stay valid; site tagged separately as site-v1.0.0"]
+}

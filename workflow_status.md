@@ -16,11 +16,11 @@
 | A-03 | E2E 32/32：双语、3D 挂载、reduced-motion、移动端、深色、键盘、axe | 通过 | `evidence/verify-e2e.txt`、`evidence/screenshots/` |
 | A-04 | 本地压测 errors=0、p95 ≤ 100ms | 通过（3193 QPS / p95 11.31ms） | `evidence/verify-load.txt` |
 | A-05 | 仓库门禁：validate / validate --prose / skill-lint / eslint / workflows.test | 通过 | 见 `test_ledger.md` T-06..T-09 |
-| A-06 | GitHub Pages workflow 已加；Pages 已启用（build_type=workflow）；push 后部署成功 | 进行中 | — |
-| A-07 | 线上 URL 200 验证（zh / en / 文档触发） | 待 | — |
-| A-08 | tag + release | 待 | — |
-| A-09 | 独立审查 Approve | 待 | — |
-| A-10 | 全量 fast 套件（test:fast 等价） | 进行中 | `T-10` |
+| A-06 | GitHub Pages workflow 已加；Pages 已启用（build_type=workflow）；push 后部署成功 | 通过（pages success 49s） | `evidence/V10-push.json` |
+| A-07 | 线上 URL 200 验证（zh / en / 文档触发） | 通过（56/56） | `evidence/verify-online.txt` |
+| A-08 | tag + release | 通过（`site-v1.0.0`） | `evidence/V12-release.json` |
+| A-09 | 独立审查 Approve | 审查中 | — |
+| A-10 | 全量 fast 套件（test:fast 等价） | 通过（1273 tests / 1220 pass / 0 fail / 53 skip） | `test_ledger.md` T-10 |
 
 ## 任务表
 
@@ -34,12 +34,12 @@
 | V5 | 页面 / 组件 / 3D / 动效实现 | V4 | 完成 | site/src |
 | V6 | SEO 技术项（sitemap / robots / canonical / hreflang / OG / JSON-LD / 404） | V4 | 完成 | `evidence/V7-verify-static.json` |
 | V7 | 本地验证（build + static + E2E + axe + 压测） | V5,V6 | 完成 | `evidence/V7-*.json` |
-| V8 | 独立审查 + 修复 | V7 | 待 | — |
+| V8 | 独立审查 + 修复 | V7 | 进行中 | 独立审查子代理已启动（只读） |
 | V9 | GitHub Pages workflow + 启用 Pages | V6 | 完成（enable）/ workflow 已写 | `pages` API build_type=workflow |
-| V10 | 提交推送 + CI 观察 | V7,V9 | 待 | — |
-| V11 | 线上验证 | V10 | 待 | — |
-| V12 | tag + release | V10 | 待 | — |
-| V13 | 文档收尾（计划书 v2.0、workflow_status、evidence） | 全部 | 待 | — |
+| V10 | 提交推送 + CI 观察 | V7,V9 | 完成（ci 排队中） | `evidence/V10-push.json`、`3dd5b63` |
+| V11 | 线上验证 | V10 | 完成（56/56） | `evidence/V11-online.json` |
+| V12 | tag + release | V10 | 完成 | `evidence/V12-release.json` |
+| V13 | 文档收尾（计划书 v2.0、workflow_status、evidence） | 全部 | 完成 | 计划书 §11–§17 |
 
 ## 技能检查记录
 
@@ -51,19 +51,23 @@
 
 - 2026-12-28 11:00–12:30：构建 43 页 → verify-static ok（42 路由 / 1236 内链 / 0 锚点缺失）→ verify-e2e 32/32 → verify-load 20 并发 5s 无错（QPS 3193, p95 11.31ms）。
 - 2026-12-28 12:20：validate ok、validate --prose ok、skill-lint ok、eslint clean、workflows.test 13/13。
-- 2026-12-28 12:15：`npm run test:fast` 首轮因机器内存不足（spawn UNKNOWN / Zone Allocation failed，环境问题）大面积报错 → 改用 `--test-concurrency=2` 重跑。
+- 2026-12-28 12:15：`npm run test:fast` 首轮因机器内存不足（spawn UNKNOWN / Zone Allocation failed，环境问题）大面积报错 → 改用 `--test-concurrency=2` 重跑 → 1273 tests / 1220 pass / 0 fail / 53 skip（1367s）。
+- 2026-12-28 12:37：push `3dd5b63` → pages success 49s、scorecard success、audit-status success；ci queued。
+- 2026-12-28 12:45：线上 `verify-online.mjs` 56/56；12:50 tag `site-v1.0.0` + release；12:51 加 CSP meta + 统计环境变量开关后重跑 static ok / e2e 32/32。
+- 2026-12-28 12:55：`npm audit --omit=dev`（npmjs registry）9 条告警（astro 5.18.2 等；修复需 astro 7 破坏性升级）→ 记 §17 限制。
 
 ## 审查发现
 
-（等独立审查回填）
+- 独立审查（只读子代理）进行中，结果回填后更新此节。
 
 ## 阻塞项
 
-- 无（待 push 后观察 CI / Pages 结果）
+- `ci` workflow 报告时仍 queued（本地 fast 套件等价通过）。
+- `npm audit` 9 条：astro 5.18.2 已知问题，静态站不触发其服务端路径；升 astro 7 列 P3。
 
 ## 下一步
 
-push → 观察 pages / ci workflow → 线上验证 → tag + release → 独立审查 → 计划书 v2.0 → 收尾提交。
+等待独立审查结果 → 若有阻塞项修复 → 收尾提交（c2：CSP + 计划书 v2.0 + evidence）→ 回填审查结论。
 
 ---
 
