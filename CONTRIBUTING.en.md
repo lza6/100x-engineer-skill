@@ -84,9 +84,9 @@ Be kind, stay on the work, and assume good intent. The [code of conduct](CODE_OF
 
 By contributing, you agree that your work is released under the [MIT license](LICENSE), like the rest of the project.
 
-## Change the English README
+## Change the README
 
-Edit [readme.spec.json](docs/readme/readme.spec.json). The English README, three local fallback badges, the Trendshift award picture `docs/img/badges/trendshift.webp` and the SVGs in `docs/img/readme` are generated. All three sizes of the two buttons and the eight tiles come from deadinternet.com. Readers without picture support see the checked-in release, Node and license badges. Use a separate local checkout of the studio's `github-readmes-system` project beside this repository. The generator is not distributed through a package registry.
+Edit [readme.spec.json](docs/readme/readme.spec.json). `README.md` (the Chinese text), three local fallback badges, the Trendshift award picture `docs/img/badges/trendshift.webp` and the SVGs in `docs/img/readme` are generated. All three sizes of the two buttons and the eight tiles come from deadinternet.com. Readers without picture support see the checked-in release, Node and license badges. Use a separate local checkout of the studio's `github-readmes-system` project beside this repository. The generator is not distributed through a package registry. The English archive `docs/i18n/README.en.md` is not built by the generator; keep it in step by hand as "Translate the README" below says.
 
 ```sh
 node ../github-readmes-system/scripts/studio-build.mjs .
@@ -99,10 +99,9 @@ Check the small and wide pictures, including reduced motion. Leave final periods
 
 ## Translate the README
 
-Edit the matching JSON file in [docs/readme/locales](docs/readme/locales). Run `node scripts/readme-locales.mjs --source` to see the English text, the words on the cards (`artwork`) and the revision. After reviewing changes, translate the affected entries and update the source hash. Keep command names, inline code and link targets intact. Use repository-relative links and English anchors in the JSON. The build adjusts both for the destination page. The translated pages use the English SVG layouts and localize the lettering, including the still frames.
+`README.md` is the Chinese text, and the English original is archived at [docs/i18n/README.en.md](docs/i18n/README.en.md). When a sentence changes, change both: the Chinese page uses the pictures in `docs/img/readme/zh/` and `docs/img/banners/zh/`, the English archive uses those in `docs/img/readme/` and `docs/img/banners/`; the links in each file are relative to its own folder, and the anchors point at the headings that file actually has.
 
-    node scripts/readme-locales.mjs
     node scripts/trust-badges.mjs --check
     node --test test/readme*.test.mjs
 
-Check the rendered text in both banner sizes. Commit the locale file, its generated README and the matching artwork together. The translation build runs locally with Node.js. It never calls a translation service.
+Check the rendered text in both banner sizes. Commit the changed README, the English archive and the matching artwork together.

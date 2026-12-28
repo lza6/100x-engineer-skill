@@ -1,0 +1,40 @@
+{
+  "task_id": "P1-001",
+  "status": "passed",
+  "timestamp": "2026-12-28T12:30:00+08:00",
+  "commands_executed": [
+    {"cmd": "node bin/100x.mjs verify status (before)", "exit_code": 1, "raw_output_tail": "88 stale / 23 holds / 4 waived; readme-locales covered path is gone"},
+    {"cmd": "node bin/100x.mjs verify run <id>  (87 rows) + verify sync <id> --note ...", "exit_code": 0, "raw_output_tail": "all pass; each synced: 'synced <id> to the code as it is now'"},
+    {"cmd": "node bin/100x.mjs verify retire readme-locales --why ...", "exit_code": 0, "raw_output_tail": "retired readme-locales. verify/history.tsv keeps the row"},
+    {"cmd": "node bin/100x.mjs verify status (after)", "exit_code": 0, "raw_output_tail": "110 holds + 4 waived; exit 0"},
+    {"cmd": "node verify/watchdog-gate.check.mjs gate", "exit_code": 0, "raw_output_tail": "ok gate. 84 states, 10 allowed, 74 refused. EXHAUSTIVE over the model"},
+    {"cmd": "wsl bash -lc 'node verify/lifecycle.mjs --property survives-wipe'", "exit_code": 0, "raw_output_tail": "1884 real steps run in 104.9 s; pass survives-wipe. 1482 states ... 0 failures"},
+    {"cmd": "wsl bash -lc 'for id in 13 lifecycle rows: verify run $id; verify sync $id'", "exit_code": 0, "raw_output_tail": "13x pass + synced"}
+  ],
+  "files_changed": [
+    "verify/ledger.tsv",
+    "verify/history.tsv",
+    "lib/verify.mjs",
+    "lib/mutate.mjs",
+    "test/verify.test.mjs",
+    "verify/watchdog-gate.check.mjs"
+  ],
+  "tests": [
+    {"name": "test/verify.test.mjs", "type": "unit", "status": "pass", "evidence": "14 tests pass, incl. new test: 'a row command is written for sh: a variable set before the command reaches it under the shell the tool finds, on every system'"},
+    {"name": "node verify/watchdog-gate.check.mjs gate", "type": "model check", "status": "pass", "evidence": "84 states, 10 allowed, 74 refused"},
+    {"name": "node verify/lifecycle.mjs (WSL, 13 properties)", "type": "bounded state search", "status": "pass", "evidence": "1884 steps in 104.9 s, 0 failures"},
+    {"name": "node bin/100x.mjs verify status", "type": "ledger gate", "status": "pass", "evidence": "exit 0; 110 holds + 4 waived"}
+  ],
+  "coverage_summary": null,
+  "seams_touched": [
+    "lib/verify.mjs runRow -> lib/proc.mjs shellInvocation (POSIX sh on Windows via Git sh)",
+    "lib/mutate.mjs runCommand -> shellInvocation + spawn(shell.file, shell.args)",
+    "verify/watchdog-gate.check.mjs dynamic import -> pathToFileURL(...).href"
+  ],
+  "mock_scenarios_covered": null,
+  "browser_validation": null,
+  "limitations": [
+    "13 lifecycle rows were run and synced from WSL (Ubuntu, Node v22.23.2) because verify/lifecycle.mjs states its own assumption: 'macOS or Linux paths, no Windows'. On native Windows the same check took 1480 s and failed because the installed ~/.local/bin/100x is a sh launcher, not a JS file.",
+    "verify run timeout is 600 s (runRow default); a timed-out run leaves grandchildren alive on Windows (spawnSync kills only the direct child). Two orphan lifecycle runs were killed manually."
+  ]
+}

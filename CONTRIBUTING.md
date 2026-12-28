@@ -84,9 +84,9 @@ node bin/100x.mjs validate --prose # skill structure, links, command names, pros
 
 通过做贡献，你同意你的工作按 [MIT 许可证](LICENSE) 发布，与项目其余部分一样。
 
-## 修改英文 README
+## 修改 README
 
-编辑 [readme.spec.json](docs/readme/readme.spec.json)。英文 README、三个本地回退徽章、Trendshift 奖图片 `docs/img/badges/trendshift.webp` 和 `docs/img/readme` 中的 SVG 都是生成的。两个按钮的三种尺寸和八个图块都来自 deadinternet.com。没有图片支持的读者会看到检入的发布、Node 和许可证徽章。在本仓库旁边使用该工作室 `github-readmes-system` 项目的单独本地检出。生成器不通过包注册表分发。
+编辑 [readme.spec.json](docs/readme/readme.spec.json)。`README.md`（中文正文）、三个本地回退徽章、Trendshift 奖图片 `docs/img/badges/trendshift.webp` 和 `docs/img/readme` 中的 SVG 都是生成的。两个按钮的三种尺寸和八个图块都来自 deadinternet.com。没有图片支持的读者会看到检入的发布、Node 和许可证徽章。在本仓库旁边使用该工作室 `github-readmes-system` 项目的单独本地检出。生成器不通过包注册表分发。英文归档 `docs/i18n/README.en.md` 不由构建器生成，按下面的「翻译 README」手工同步。
 
 ```sh
 node ../github-readmes-system/scripts/studio-build.mjs .

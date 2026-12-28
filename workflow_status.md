@@ -64,3 +64,54 @@
 ## 下一步
 
 push → 观察 pages / ci workflow → 线上验证 → tag + release → 独立审查 → 计划书 v2.0 → 收尾提交。
+
+---
+
+# workflow_status.md — v0.2.1 台账/README 源批次（另会话，2026-12-28）
+
+## 任务契约
+
+- 目标：执行 `docs/计划书/下一步改进指南.md` §8 的 P0→全部完成：P1-001 验证台账清零、P1-002 README 源全量对齐中文 README、P2-001 / P2-003、P3-001、§8.6 收尾验收；真实运行测试与验收。
+- 授权：用户 2026-12-28 全量授权（含提交并推送 `main`）。
+- 约束：不删测试、不放宽断言、不改 `verify/red/*`；ledger 只经 `verify` 子命令写入；不把 `verify status` 挂进 CI 红线；不触碰并发会话的未提交文件。
+
+## 验收标准表
+
+| 编号 | 标准 | 状态 | 证据 |
+|---|---|---|---|
+| P1-001 | `node bin/100x.mjs verify status` 退出 0；stale = 0；broken = 0 | 通过 | 110 holds + 4 waived，exit 0（证据 evidence/P1-001.json） |
+| P1-002 | `readme.spec.json` 29 文本块对齐中文 README；`claims.json` 无死引用；`CONTRIBUTING.md` 措辞同步 | 通过 | `test/readme-spec.test.mjs` 3 项通过；`trust-badges --check` 通过 |
+| P2-001 | `CONTRIBUTING.en.md` / `docs/readme/benchmark.en.md` 无 `readme-locales` 引用 | 通过 | `rg` 无输出 |
+| P2-002 | 本机安装指向本检出 | 已通过（上一轮 Q3） | `~/.100x/repo` = 本检出；Doctor 27/27 ok |
+| P2-003 | 新增 `test/readme-spec.test.mjs` 静态守卫 | 通过 | 3 tests pass |
+| P3-001 | `graft/` 不再显示为未跟踪 | 通过（本会话 .gitignore 已加） | `git status` 无 `?? graft/` |
+| P3-002 | bakeoff + benchmark（v0.3.0，可选） | 未做（非本轮范围） | 见「边界」 |
+| P3-003 | 收尾：test:fast、npm test 全量、lint、validate --prose、9 项只读校验、readme-diagrams、validate:spec、git status | 通过 | 见验证日志 |
+
+## 验证日志（本批次）
+
+| 时间 (UTC+8) | 命令 | 结果 |
+|---|---|---|
+| 11:53–12:18 | `node verify/lifecycle.mjs`（Windows 直跑） | 1480 s 后 FAIL（Windows launcher 非 JS；检查自述假设 no Windows） |
+| 12:0x–12:2x | 88 条 stale：`verify run <id>` → `verify sync <id> --note …`（含 5 条 watchdog 重跑、13 条 lifecycle 在 WSL） | 全 pass |
+| 12:2x | `node bin/100x.mjs verify retire readme-locales --why …` | retired |
+| 12:3x | `node bin/100x.mjs verify status` | **exit 0**：110 holds + 4 waived |
+| 12:3x | `npm run lint` | exit 0 |
+| 12:3x | `npm run test:fast` | 1273 tests / 1220 pass / 0 fail / 53 skip / 346 s |
+| 12:4x–12:5x | `npm test`（全量含浏览器） | 1273 / 1265 pass / 0 fail / 8 skip / 494 s |
+| 12:5x | `node bin/100x.mjs validate --prose`；9 项只读校验 | 全 exit 0 |
+| 12:5x | `node scripts/readme-diagrams.mjs && git diff --exit-code docs/img/diagrams` | exit 0，无 diff |
+| 12:5x | `node scripts/validate-spec.mjs`（npx skills-ref） | exit 0，14 skills valid |
+| 12:5x | WSL `node verify/lifecycle.mjs --property survives-wipe` | 1884 步 104.9 s，green；13 行同批 sync |
+
+## 修掉的 Windows 缺陷
+
+- `lib/verify.mjs` `runRow` 与 `lib/mutate.mjs` `runCommand`：`shell: true` 在 Windows 走 cmd.exe，跑不了 `X100_FAST=1 node …`；改 `lib/proc.mjs` 的 `shellInvocation`（Git sh）；`test/verify.test.mjs` 加 1 条测试。
+- `verify/watchdog-gate.check.mjs`：`import(path.join(...))` 在 Windows 报 `ERR_UNSUPPORTED_ESM_URL_SCHEME`；改 `pathToFileURL(...).href`。
+- 13 条 lifecycle 行：`verify/lifecycle.mjs` ASSUMES 写明「macOS or Linux paths, no Windows」；改在 WSL(Ubuntu, Node 22.23.2) 里 `verify run` + `verify sync`。
+
+## 边界
+
+- P3-002 bakeoff：需 Cursor SDK 与评审模型机时，v0.3.0 可选项，未做。
+- tag / 发行版：需按 `docs/contributing.md` 的 release 流程（CI 构建 tgz → 校验和钉 `docs/install.md` → push tag），属维护者流程，未做。
+- 部署热更新：本项目无服务器/线上环境，不适用。

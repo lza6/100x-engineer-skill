@@ -1,0 +1,18 @@
+{
+  "task_id": "P2-001",
+  "status": "passed",
+  "timestamp": "2026-12-28T12:35:00+08:00",
+  "commands_executed": [
+    {"cmd": "rg -n 'readme-locales|readme/locales' CONTRIBUTING.en.md docs/readme/benchmark.en.md", "exit_code": 1, "raw_output_tail": "(no output: no reference to the removed locale pipeline)"}
+  ],
+  "files_changed": [
+    "CONTRIBUTING.en.md",
+    "docs/readme/benchmark.en.md"
+  ],
+  "tests": [],
+  "coverage_summary": null,
+  "seams_touched": ["English archive docs kept in step with the Chinese text (Q2: 持续同步的译文)"],
+  "mock_scenarios_covered": null,
+  "browser_validation": null,
+  "limitations": []
+}

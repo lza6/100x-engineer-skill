@@ -70,6 +70,17 @@ test('a change to covered code makes the property stale, and only a fresh green 
   box.cleanup();
 });
 
+test('a row command is written for sh: a variable set before the command reaches it under the shell the tool finds, on every system', () => {
+  const box = sandbox();
+  write(path.join(box.project, 'src', 'env.mjs'), 'process.exit(process.env.X100_VERIFY_ENV === "1" ? 0 : 4);\n');
+  const added = verify(box, 'add', 'env-prefix', '--kind', 'invariant', '--property', 'The check sees the variable its command sets before it starts', '--covers', 'src/env.mjs', '--command', 'X100_VERIFY_ENV=1 node src/env.mjs', '--level', 'sampled');
+  assert.equal(added.code, 0, added.err);
+  const run = verify(box, 'run', 'env-prefix');
+  assert.equal(run.code, 0, run.out);
+  assert.match(run.out, /^pass {2}env-prefix\. invariant, sampled, exit 0/m);
+  box.cleanup();
+});
+
 test('a failing check is broken, and an exhaustive claim is refused when the checker says it was bounded', () => {
   const { box, add } = project();
   add();

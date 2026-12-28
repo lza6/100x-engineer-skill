@@ -1,0 +1,26 @@
+{
+  "task_id": "P1-002",
+  "status": "passed",
+  "timestamp": "2026-12-28T12:35:00+08:00",
+  "commands_executed": [
+    {"cmd": "node scripts/trust-badges.mjs --check", "exit_code": 0, "raw_output_tail": "The studio badges match docs/readme/checks.md."},
+    {"cmd": "node --test test/readme*.test.mjs test/sponsors.test.mjs test/readme-spec.test.mjs", "exit_code": 0, "raw_output_tail": "63 + 3 tests, 0 fail"},
+    {"cmd": "rg -n 'README\\.(ar|bn|de|es|fr|hi|id|it|ja|ko|nl|pl|pt|ru|th|tr|uk|vi|zh)\\.md' docs/readme/readme.spec.json docs/readme/claims.json", "exit_code": 1, "raw_output_tail": "(no output: no removed-locale README is named; exit 1 is rg's no-match)"}
+  ],
+  "files_changed": [
+    "docs/readme/readme.spec.json",
+    "docs/readme/claims.json",
+    "CONTRIBUTING.md"
+  ],
+  "tests": [
+    {"name": "test/readme-spec.test.mjs", "type": "static guard", "status": "pass", "evidence": "3 tests pass: paths exist; no removed locale; language switch equals README's <sub> line"},
+    {"name": "test/readme.test.mjs / readme-links / sponsors / trust-badges / readme-top / validate", "type": "static", "status": "pass", "evidence": "all pass"}
+  ],
+  "coverage_summary": null,
+  "seams_touched": ["README spec builder (external github-readmes-system) reads readme.spec.json; 29 markdown blocks replaced with README.md Chinese lines by the same line spans (old README and zh README are both 439 lines, same structure); {{release}} tokens kept in the badges block"],
+  "mock_scenarios_covered": null,
+  "browser_validation": null,
+  "limitations": [
+    "The external generator github-readmes-system is not checked out on this machine, so a rebuild was not run; the alignment is verified by line-span mapping against README.md and by the repo's own tests."
+  ]
+}

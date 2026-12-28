@@ -37,3 +37,44 @@
 
 - 用户 2026-12-28 显式授权：可提交并推送 `main`（禁止 force push）、可建 tag / release。
 - 只暂存本任务文件；不碰其它会话的 `docs/计划书/`、`tasks/`、`project_specs.md`、`.ignore`、`.gitignore` 改动。
+
+---
+
+# policy.md — v0.2.1 台账/README 源批次（另会话，2026-12-28）
+
+## 数字门禁
+
+| 门禁 | 数值 |
+|---|---|
+| `npm run test:fast` | 0 failed（skip ≤ 53） |
+| `npm test` | 0 failed |
+| `node bin/100x.mjs validate --prose` | exit 0 |
+| 9 项只读校验（stamp / build-claude-plugin / vendor-companions / skill-lint / harnesses-docs / readme-message / trust-badges / readme-tidy / social-card 的 `--check`） | 每项 exit 0 |
+| `node bin/100x.mjs verify status` | exit 0；stale = 0；broken = 0 |
+| `npm run lint` | exit 0；error = 0 |
+| `node scripts/readme-diagrams.mjs` + `git diff --exit-code docs/img/diagrams` | exit 0，无 diff |
+
+- 覆盖率：本仓 `node --test` 不带覆盖率仪表，不宣称覆盖率（证据里填 null）。
+- 付费 API：0 次（本项目没有付费 API）。
+
+## 任务分级
+
+- P0：构建/启动失败、核心链路不可用、数据损坏、安全漏洞。
+- P1：主要缺陷、证据链失效、契约错误。
+- P2：一致性、文档、测试缺口。
+- P3：增强、长期演进。
+
+## 审查门禁
+
+- 任务标 Done 需要：本轮真实命令通过 + `evidence/<task_id>.json` 存在 + 独立只读复查无阻塞项；最多 3 轮。
+
+## 证据门禁
+
+- 没有真实执行过的命令不得写「通过」；不得伪造 exit code、输出、覆盖率。
+- 每条「通过」须有：命令、exit code、输出摘要。
+
+## 版本控制
+
+- 只 stage 本批次改动的文件；不 stage 并发会话的未提交文件（`site/` 之外的 `test/workflows.test.mjs` 已由其提交）。
+- 禁止 force push；禁止改写已发布历史；本地门禁通过后才 commit 并 push 到 `origin main`。
+- 不打 tag、不发布 release、不部署（见 workflow_status.md 的边界）。

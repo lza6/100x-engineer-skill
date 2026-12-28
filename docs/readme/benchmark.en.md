@@ -6,7 +6,7 @@ To fill it in:
 
 1. Put the pictures in `docs/readme/pictures/`, 800 px wide or less, WebP or JPEG, about 20 KB each. The page and everything it links may weigh 600 KB.
 2. Paste the section below into the `markdown` of the block named `benchmark` in `docs/readme/readme.spec.json`, in place of the marker, with the real words and numbers.
-3. Build the README, then add a key for each new line to `scripts/readme-locales.mjs`.
+3. Build the README, then add the same section to the English archive `docs/i18n/README.en.md`.
 
 Say what was the same (model, effort, prompt, app), what each run cost, and where 100x was not better. A table with one honest loss is believed more than a clean sweep.
 

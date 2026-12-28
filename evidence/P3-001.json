@@ -1,0 +1,16 @@
+{
+  "task_id": "P3-001",
+  "status": "passed",
+  "timestamp": "2026-12-28T12:20:00+08:00",
+  "commands_executed": [
+    {"cmd": "git status --porcelain | grep graft", "exit_code": 1, "raw_output_tail": "(no output: graft/ no longer listed as untracked)"},
+    {"cmd": "git diff HEAD~1 -- .gitignore", "exit_code": 0, "raw_output_tail": "+/graft/ (added by the parallel session; .ignore re-admits graft to ripgrep)"}
+  ],
+  "files_changed": [],
+  "tests": [],
+  "coverage_summary": null,
+  "seams_touched": [],
+  "mock_scenarios_covered": null,
+  "browser_validation": null,
+  "limitations": ["Handled by the parallel session in commit 3dd5b63 (via .gitignore); this session only verified the result. The graft/ directory itself still exists."]
+}

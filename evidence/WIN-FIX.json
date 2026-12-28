@@ -1,0 +1,21 @@
+{
+  "task_id": "WIN-FIX",
+  "status": "passed",
+  "timestamp": "2026-12-28T12:15:00+08:00",
+  "commands_executed": [
+    {"cmd": "node bin/100x.mjs verify run msg-precondition (before fix)", "exit_code": 0, "raw_output_tail": "FAIL msg-precondition ... 'X100_FAST' is not recognized as an internal or external command (cmd.exe cannot runVAR=1 prefixes)"},
+    {"cmd": "node bin/100x.mjs verify run msg-precondition (after fix)", "exit_code": 0, "raw_output_tail": "pass msg-precondition. precondition, sampled, exit 0"},
+    {"cmd": "node verify/watchdog-gate.check.mjs gate (before fix)", "exit_code": 1, "raw_output_tail": "ERR_UNSUPPORTED_ESM_URL_SCHEME ... Received protocol 'c:'"},
+    {"cmd": "node verify/watchdog-gate.check.mjs gate (after fix)", "exit_code": 0, "raw_output_tail": "ok gate. 84 states, 10 allowed, 74 refused. EXHAUSTIVE over the model"},
+    {"cmd": "node --test test/verify.test.mjs", "exit_code": 0, "raw_output_tail": "14 tests, 14 pass"}
+  ],
+  "files_changed": ["lib/verify.mjs", "lib/mutate.mjs", "test/verify.test.mjs", "verify/watchdog-gate.check.mjs"],
+  "tests": [
+    {"name": "test/verify.test.mjs (new test)", "type": "unit", "status": "pass", "evidence": "a row command is written for sh: a variable set before the command reaches it under the shell the tool finds, on every system"}
+  ],
+  "coverage_summary": null,
+  "seams_touched": ["lib/verify.mjs runRow", "lib/mutate.mjs runCommand", "verify/watchdog-gate.check.mjs dynamic import"],
+  "mock_scenarios_covered": null,
+  "browser_validation": null,
+  "limitations": ["verify run timeout (600 s) is not configurable from the CLI; lifecycle rows exceed it on native Windows."]
+}

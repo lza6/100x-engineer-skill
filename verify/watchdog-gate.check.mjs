@@ -24,13 +24,14 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import crypto from 'node:crypto';
-import { fileURLToPath } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const home = fs.mkdtempSync(path.join(os.tmpdir(), 'x100-watchdog-model-'));
 process.env.X100_HOME = home;
-const { watchdogEnd, requireEnd, record, clear, tickPrompt, recordFile } = await import(path.join(here, '..', 'lib', 'watchdog.mjs'));
-const { startNight, endNight } = await import(path.join(here, '..', 'lib', 'night.mjs'));
+const lib = (name) => pathToFileURL(path.join(here, '..', 'lib', name)).href;
+const { watchdogEnd, requireEnd, record, clear, tickPrompt, recordFile } = await import(lib('watchdog.mjs'));
+const { startNight, endNight } = await import(lib('night.mjs'));
 
 const NOW = new Date('2026-11-29T22:00:00.000Z');
 const at = (hours) => new Date(NOW.getTime() + hours * 3600000);
