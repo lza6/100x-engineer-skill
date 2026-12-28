@@ -124,6 +124,12 @@
 - Round 2：**Approve**（无 Critical / Required）。记录：`evidence/REVIEW.md`。
 - 未处理（不阻塞）：无 sh 的 Windows 上 `runRow` 仍静默回退 cmd.exe（建议 requireSh / NO_SH 提示）；块匹配为子串级。
 
+## CI 观察（fork lza6，commit 0d35061 的 ci run 52228220552）
+
+- 绿：`test (ubuntu-latest, 22/24)`、`test (windows-latest, 22)`、`lint`、`skill-lint`、`coderabbit`。
+- 红（fork 环境）：`scorecard` → `Vulnerabilities scores 0, below the floor 10`（fork 的 Dependabot/OSV 数据不适用）；`test (macos-latest, 22/24)` → `The job was not acquired by Runner of type hosted even after multiple attempts`（macOS runner capacity）。→ `ci-green` 随之红。
+- 结论：非代码回归；上游 `DeadInternetStudios/100x-engineer-skill` 上应正常。最新 push（dbdf108）的 ci 仍 queued。
+
 ## 边界
 
 - P3-002 bakeoff：需 Cursor SDK 与评审模型机时，v0.3.0 可选项，未做。
