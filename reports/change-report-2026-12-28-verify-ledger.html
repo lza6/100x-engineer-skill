@@ -82,7 +82,7 @@ ledger 行：covers_hash 对 covers 字节；ran_hash 对最后一次 run 的字
 
 UI 深审：site/scripts/verify-ui-deep.mjs
   线上站 e9e103d ← 7 页：/ /en/ /docs/ /docs/install/ /en/docs/install/ /docs/examples/fix-receipt/ /does-not-exist/
-    a[href] 去重 149：hash 21（比 location.hash）· 站内 108（waitForURL + request.get 200）· 外链 5（fetch 200）
+    a[href] 去重 149：hash 21（比 location.hash）· 站内 108（waitForURL + request.get 200）· 外链 5 去重（按页 20 次，fetch 200）
     details.mobile-nav summary 点开 → open true → 再点 → false</pre>
 </section>
 
@@ -99,7 +99,7 @@ UI 深审：site/scripts/verify-ui-deep.mjs
 <tr><td><code>node scripts/readme-message.mjs --check</code></td><td>exit 0</td></tr>
 <tr><td><code>grep translations verify/ledger.tsv</code></td><td>无输出（0）</td></tr>
 <tr><td><code>grep -c 待执行 …下一步改进指南.md</code></td><td>0</td></tr>
-<tr><td><code>node site/scripts/verify-ui-deep.mjs</code>（线上 e9e103d）</td><td>7 页 / 149 个去重可见链接：hash 21、站内 108、外链 5、失败 <span class="ok">0</span>；mobileNav open true → false</td></tr>
+<tr><td><code>node site/scripts/verify-ui-deep.mjs</code>（线上 e9e103d）</td><td>7 页 / 149 个去重可见链接：hash 21、站内 108、外链 5（去重，按页 20）、失败 <span class="ok">0</span>；mobileNav open true → false</td></tr>
 </table>
 <p class="meta">证据文件：<code>evidence/D-FIX.json</code>、<code>evidence/ui-deep-review.json/.md</code>、<code>evidence/REVIEW.md</code>、<code>verify/history.tsv</code>、<code>verify/ledger.tsv</code>。</p>
 </section>

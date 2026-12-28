@@ -17,7 +17,7 @@
 
 ## 并发会话（v0.2.1 台账/README 批次，同一工作树）
 
-- `0d35061`、`dbdf108`、`6889fa0` 等：ledger 清零、README spec 对齐、`verify` 子命令（spawnShell / killTree）、verify-ui-deep 深审（7 页 149 交互元素）。审计结论见其 `evidence/P1-*.json`、`evidence/ui-deep-review.md`。
+- `0d35061`、`dbdf108`、`6889fa0` 等：ledger 清零、README spec 对齐、`verify` 子命令（spawnShell / killTree）、verify-ui-deep 深审（7 页 149 个去重可见链接）。审计结论见其 `evidence/P1-*.json`、`evidence/ui-deep-review.md`。
 - 处刑审查修复 `68f20a1`（D-01..D-04）：msg-copies 句子 amend、数字对齐（1278/1270、1225 fast、6、16）、readme-spec 顺序断言、runRow 超时杀树 + POSIX SIGINT 转发；独立复审 R1 Request Changes → 修 → R2 **Approve**（`evidence/REVIEW.md`、`evidence/D-FIX.json`）。
 - UI 深审：`evidence/ui-deep-review.{json,md}`（e9e103d 7 页 149 个去重可见链接 0 失败，mobileNav 开合 ok）；`1dd627c` 记 CI 结果（macos runner 容量 → ci-green 红，其余全绿）。
 

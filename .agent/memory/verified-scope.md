@@ -1,6 +1,6 @@
 # verified-scope.md — 已验证范围（有命令、有结果）
 
-> 最近更新：2026-12-28 17:30（v2.2 / `e9e103d`+`5f8b34f` 之后）。未在此列的 = 未验证。
+> 最近更新：2026-12-28 19:20（v2.2 / `e9e103d` 之后；加入 `68f20a1` D 修复轮与 `8b8d039` 归档轮）。未在此列的 = 未验证。
 
 ## 站点（site/，Astro 7.5.3，线上 https://lza6.github.io/100x-engineer-skill/）
 
@@ -28,7 +28,7 @@
 | `node bin/100x.mjs verify status` | exit 0，110 holds + 4 waived | `evidence/D-FIX.json` |
 | `node --test test/verify.test.mjs` | 16 pass（超时杀树测试先红后绿） | `evidence/D-FIX.json` |
 | `node --test test/readme-spec.test.mjs` | 6 pass（含顺序断言） | `evidence/D-FIX.json` |
-| 线上 UI 深审 `site/scripts/verify-ui-deep.mjs`（e9e103d） | 7 页 149 个去重可见链接，0 失败（hash 21 / 站内 108 / 外链 5）；mobileNav 开合 ok | `evidence/ui-deep-review.{json,md}` |
+| 线上 UI 深审 `site/scripts/verify-ui-deep.mjs`（e9e103d） | 7 页 149 个去重可见链接，0 失败（hash 21 / 站内 108 / 外链 5 去重，按页 20）；mobileNav 开合 ok | `evidence/ui-deep-review.{json,md}` |
 
 ## 部署 / 发布
 

@@ -13,7 +13,7 @@
 | `site/scripts/verify-online.mjs` | 线上 59 项 |
 | `site/scripts/verify-load.mjs` | 本地压测 20 并发×5s，p95≤100ms 门禁 |
 | `site/scripts/lighthouse.mjs` / `playwright.mjs` | Lighthouse 4 targets；playwright 加载 helper（本地优先 + ~/.100x 兜底） |
-| `site/scripts/verify-ui-deep.mjs` | 并发会话的 UI 深审（未提交时属对方） |
+| `site/scripts/verify-ui-deep.mjs` | 线上 UI 深审（`68f20a1` 提交）：7 页 149 个去重可见链接逐一点击 + mobile details 开合 |
 | `site/src/layouts/BaseLayout.astro` | canonical/hreflang/OG/JSON-LD/CSP meta/ClientRouter/统计开关 |
 | `site/src/components/Home.astro`, `FeatureCards.tsx`, `Scene3D.tsx`, `DocPage.astro`, `DocsSidebar.astro`, `DocsIndex.astro`, `Header.astro`, `Footer.astro` | 首页/动效/3D/文档页/侧栏/索引/头尾 |
 | `site/src/pages/**`, `site/src/lib/{site,manifest}.ts`, `site/src/styles/global.css` | 路由、manifest 类型、样式 tokens |
