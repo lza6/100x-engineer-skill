@@ -1,0 +1,23 @@
+---
+import { REPO_URL, withBase, type Lang } from "../lib/site";
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const zh = lang === "zh";
+---
+
+<footer class="site-footer">
+  <div class="wrap footer-row">
+    <p>{zh ? "100x 工程技能 · MIT 许可" : "100x Engineer Skill · MIT licensed"}</p>
+    <nav aria-label={zh ? "页脚导航" : "Footer navigation"}>
+      <a href={withBase(zh ? "/docs/" : "/en/docs/")}>{zh ? "文档" : "Docs"}</a>
+      <a href={REPO_URL} rel="noopener noreferrer">GitHub</a>
+      <a href={`${REPO_URL}/blob/main/docs/verification.md`} rel="noopener noreferrer">
+        {zh ? "形式化验证" : "Verification"}
+      </a>
+    </nav>
+  </div>
+</footer>

@@ -1,0 +1,35 @@
+{
+  "task_id": "V7-static",
+  "status": "passed",
+  "timestamp": "2026-12-28T12:26:00+08:00",
+  "commands_executed": [
+    {
+      "cmd": "cd site && node scripts/verify-static.mjs",
+      "exit_code": 0,
+      "raw_output_tail": "{ routes: 42, htmlFiles: 43, internalLinks: 1236, anchorMisses: [], anchorMissCount: 0, failures: [], ok: true }"
+    }
+  ],
+  "assertions": {
+    "routes": 42,
+    "htmlFiles": 43,
+    "internalLinks": 1236,
+    "anchorMissCount": 0,
+    "failures": [],
+    "perRoute": ["title", "meta description", "canonical==site+base+route", "hreflang zh-CN/en/x-default pair", "single h1", "html lang", "og:title/og:url/og:image absolute + file exists", "JSON-LD parses"],
+    "extra": ["404.html noindex + h1", "robots.txt sitemap line", "sitemap-0.xml 42 locs + 84 alternates", "no link without base", "no broken internal href/src"]
+  },
+  "files_changed": [],
+  "tests": [
+    {
+      "name": "verify-static",
+      "type": "integration",
+      "status": "passed",
+      "evidence": "evidence/verify-static.txt"
+    }
+  ],
+  "coverage_summary": "42/42 routes; 1236 internal links; 0 anchor misses",
+  "seams_touched": [],
+  "mock_scenarios_covered": [],
+  "browser_validation": "n/a (static HTML assertions)",
+  "limitations": []
+}

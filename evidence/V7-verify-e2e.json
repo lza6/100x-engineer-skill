@@ -1,0 +1,56 @@
+{
+  "task_id": "V7-e2e",
+  "status": "passed",
+  "timestamp": "2026-12-28T12:26:00+08:00",
+  "commands_executed": [
+    {
+      "cmd": "cd site && node scripts/verify-e2e.mjs",
+      "exit_code": 0,
+      "raw_output_tail": "{ total: 32, passed: 32, failed: [] }"
+    }
+  ],
+  "browser_validation": {
+    "engine": "Playwright 1.65.1 chromium headless (from ~/.100x/node_modules), local static server 127.0.0.1",
+    "viewport": "1280x900 desktop; 390x844 mobile isMobile dpr2; reducedMotion=reduce context; colorScheme=dark context",
+    "checks": [
+      "zh home 200, title, html lang=zh-CN, h1, canonical, 3 hreflang",
+      "hero 3D canvas mounts with WebGL context; width/height > 0",
+      "feature cards visible after scroll (motion whileInView, opacity 1)",
+      "docs index h1 + 19 doc cards",
+      "doc page h1, prose headings, code blocks, TOC links, sidebar aria-current",
+      "language switch -> /en/docs/install/ with h1 'Install, in full'",
+      "404 status 404 + body text",
+      "first Tab focuses skip link",
+      "no console errors (before 404 and after returning home)",
+      "axe (wcag2a/2aa/21a/21aa): home, doc, home-en — 0 serious/critical violations",
+      "reduced-motion: no canvas, fallback data attr, cards visible, pipeline fallback",
+      "mobile 390: no horizontal overflow (home + doc), side padding 16px, header 60px",
+      "dark scheme: body background rgb(11, 18, 32)"
+    ],
+    "perf_observed": { "jsFiles": 8, "jsBytes": 1331469, "cssBytes": 10267 },
+    "screenshots": [
+      "evidence/screenshots/home-zh.png",
+      "evidence/screenshots/home-zh-dark.png",
+      "evidence/screenshots/docs-index.png",
+      "evidence/screenshots/doc-install-zh.png",
+      "evidence/screenshots/home-mobile.png",
+      "evidence/screenshots/doc-mobile.png"
+    ]
+  },
+  "files_changed": [],
+  "tests": [
+    {
+      "name": "verify-e2e",
+      "type": "e2e",
+      "status": "passed",
+      "evidence": "evidence/verify-e2e.txt"
+    }
+  ],
+  "coverage_summary": "32/32 E2E checks",
+  "seams_touched": [],
+  "mock_scenarios_covered": [],
+  "limitations": [
+    "Lighthouse not run",
+    "axe covers wcag2a/2aa/21a/21aa automated rules only; manual screen-reader pass not done"
+  ]
+}

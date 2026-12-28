@@ -1,0 +1,33 @@
+---
+import { manifest } from "../lib/manifest";
+import { docPath, withBase, type Lang } from "../lib/site";
+
+interface Props {
+  lang: Lang;
+  current?: string;
+}
+
+const { lang, current } = Astro.props;
+---
+
+<nav class="sidebar" aria-label={lang === "zh" ? "文档导航" : "Docs navigation"}>
+  {
+    manifest.groups.map((group) => (
+      <div class="side-group">
+        <h2 class="side-title">{group.label[lang]}</h2>
+        <ul>
+          {group.items.map((item) => (
+            <li>
+              <a
+                href={withBase(docPath(lang, item.slug))}
+                aria-current={item.slug === current ? "page" : undefined}
+              >
+                {item.title[lang]}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    ))
+  }
+</nav>

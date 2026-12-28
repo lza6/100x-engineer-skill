@@ -1,0 +1,44 @@
+---
+import { REPO_URL, withBase, type Lang } from "../lib/site";
+
+interface Props {
+  lang: Lang;
+  path: string;
+  altPath?: string | null;
+}
+
+const { lang, path, altPath = null } = Astro.props;
+const zh = lang === "zh";
+const homeHref = withBase(zh ? "/" : "/en/");
+const docsHref = withBase(zh ? "/docs/" : "/en/docs/");
+const docsActive = path.includes("/docs/");
+const otherLang = zh ? "en" : "zh";
+const otherHref = altPath ? withBase(altPath) : null;
+---
+
+<header class="site-header">
+  <div class="wrap header-row">
+    <a class="brand" href={homeHref}>
+      <span class="brand-mark" aria-hidden="true">100</span>
+      <span>{zh ? "100x 工程技能" : "100x Engineer Skill"}</span>
+    </a>
+    <nav class="nav" aria-label={zh ? "主导航" : "Main navigation"}>
+      <a href={docsHref} aria-current={docsActive ? "page" : undefined}>
+        {zh ? "文档" : "Docs"}
+      </a>
+      <a href={REPO_URL} rel="noopener noreferrer">GitHub</a>
+      {
+        otherHref && (
+          <a
+            class="lang-switch"
+            href={otherHref}
+            hreflang={otherLang === "zh" ? "zh-CN" : "en"}
+            lang={otherLang === "zh" ? "zh-CN" : "en"}
+          >
+            {zh ? "English" : "中文"}
+          </a>
+        )
+      }
+    </nav>
+  </div>
+</header>

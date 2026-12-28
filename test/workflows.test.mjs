@@ -134,11 +134,15 @@ function problemsOf(name, text) {
     if (/pull_request_target/.test(text)) out.push('release.yml: runs on pull_request_target');
   }
   if (/secrets\.(?!GITHUB_TOKEN)/.test(text)) out.push(`${name}: reads a secret other than the workflow token`);
+  if (name === 'pages.yml') {
+    if (JSON.stringify(Object.entries(jobs.deploy ?? {}).sort()) !== JSON.stringify([['id-token', 'write'], ['pages', 'write']])) out.push('pages.yml: the deploy job must hold pages write and id-token write, and nothing else');
+    if (jobs.build && writes(jobs.build).length) out.push('pages.yml: the build job grants write');
+  }
   return out;
 }
 
 test('every workflow pins every action to a commit, and holds only the permissions its steps need', () => {
-  assert.deepEqual(files(), ['audit-status.yml', 'ci.yml', 'fuzz.yml', 'release.yml', 'scorecard.yml']);
+  assert.deepEqual(files(), ['audit-status.yml', 'ci.yml', 'fuzz.yml', 'pages.yml', 'release.yml', 'scorecard.yml']);
   for (const name of files()) assert.deepEqual(problemsOf(name, read(name)), [], name);
   for (const name of files()) assert.ok(usesOf(read(name)).length > 0, `${name} uses at least one action, so the pin check has something to read`);
 });
@@ -279,7 +283,7 @@ test('planted: a Scorecard workflow that breaks the publishing rules, and an aud
 test('the only workflow jobs with write access are the release publish and npm jobs, the audit-status job and the Scorecard job, each for what it must write', () => {
   const holders = [];
   for (const name of files()) for (const [job, own] of Object.entries(permissionsOf(read(name)).jobs)) if (writes(own).length) holders.push(`${name}:${job}:${writes(own).sort().join('+')}`);
-  assert.deepEqual(holders.sort(), ['audit-status.yml:audit:contents', 'release.yml:npm:id-token', 'release.yml:publish:attestations+contents+id-token', 'scorecard.yml:analysis:id-token+security-events']);
+  assert.deepEqual(holders.sort(), ['audit-status.yml:audit:contents', 'pages.yml:deploy:id-token+pages', 'release.yml:npm:id-token', 'release.yml:publish:attestations+contents+id-token', 'scorecard.yml:analysis:id-token+security-events']);
 });
 
 test('the ci workflow starts again when a draft is marked ready, cancels an older pull request run, and tells the CodeRabbit gate about drafts', () => {

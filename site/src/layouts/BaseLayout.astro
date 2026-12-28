@@ -1,0 +1,83 @@
+---
+import "../styles/global.css";
+import { ClientRouter } from "astro:transitions";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import { BASE, SITE, absUrl, type Lang } from "../lib/site";
+
+interface Props {
+  lang: Lang;
+  title: string;
+  description: string;
+  path: string;
+  altPath?: string | null;
+  ogType?: string;
+  jsonLd?: Record<string, unknown> | Record<string, unknown>[];
+  noindex?: boolean;
+}
+
+const {
+  lang,
+  title,
+  description,
+  path,
+  altPath = null,
+  ogType = "website",
+  jsonLd,
+  noindex = false,
+} = Astro.props;
+
+const htmlLang = lang === "zh" ? "zh-CN" : "en";
+const siteName = lang === "zh" ? "100x 工程技能" : "100x Engineer Skill";
+const canonical = absUrl(path);
+const zhUrl = lang === "zh" ? canonical : altPath ? absUrl(altPath) : null;
+const enUrl = lang === "en" ? canonical : altPath ? absUrl(altPath) : null;
+const ogImage = `${SITE}${BASE}/img/brand/social-preview.png`;
+const ogLocale = lang === "zh" ? "zh_CN" : "en_US";
+const ogLocaleAlt = lang === "zh" ? "en_US" : "zh_CN";
+const jsonLdText = jsonLd ? JSON.stringify(jsonLd).replace(/</g, "\\u003c") : null;
+---
+
+<!doctype html>
+<html lang={htmlLang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {zhUrl && <link rel="alternate" hreflang="zh-CN" href={zhUrl} />}
+    {enUrl && <link rel="alternate" hreflang="en" href={enUrl} />}
+    {zhUrl && <link rel="alternate" hreflang="x-default" href={zhUrl} />}
+    {noindex && <meta name="robots" content="noindex" />}
+    <meta property="og:type" content={ogType} />
+    <meta property="og:site_name" content={siteName} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:locale" content={ogLocale} />
+    <meta property="og:locale:alternate" content={ogLocaleAlt} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1280" />
+    <meta property="og:image:height" content="640" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+    <meta name="theme-color" content="#0B1220" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" type="image/png" href={`${BASE}/img/brand/mask.png`} />
+    {jsonLdText && <script type="application/ld+json" set:html={jsonLdText} />}
+    <ClientRouter />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">
+      {lang === "zh" ? "跳到正文" : "Skip to content"}
+    </a>
+    <Header lang={lang} path={path} altPath={altPath} />
+    <main id="main" tabindex="-1">
+      <slot />
+    </main>
+    <Footer lang={lang} />
+  </body>
+</html>

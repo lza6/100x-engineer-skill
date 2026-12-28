@@ -1,0 +1,39 @@
+{
+  "task_id": "V7-load",
+  "status": "passed",
+  "timestamp": "2026-12-28T12:26:00+08:00",
+  "commands_executed": [
+    {
+      "cmd": "cd site && node scripts/verify-load.mjs",
+      "exit_code": 0,
+      "raw_output_tail": "{ concurrency: 20, durationSeconds: 5, requests: 15969, errors: 0, qps: 3193, p50ms: 5.48, p95ms: 11.31, p99ms: 14.81, maxMs: 29.36 }"
+    }
+  ],
+  "load_test": {
+    "environment": "local 127.0.0.1 static server over site/dist (node http, keep-alive)",
+    "concurrency": 20,
+    "duration_seconds": 5,
+    "paths": ["/", "/en/", "/docs/", "/docs/install/", "/docs/verification/", "/img/brand/mask.png"],
+    "requests": 15969,
+    "errors": 0,
+    "qps": 3193,
+    "p50_ms": 5.48,
+    "p95_ms": 11.31,
+    "p99_ms": 14.81,
+    "max_ms": 29.36
+  },
+  "files_changed": [],
+  "tests": [
+    {
+      "name": "verify-load",
+      "type": "load",
+      "status": "passed",
+      "evidence": "evidence/verify-load.txt"
+    }
+  ],
+  "coverage_summary": "20 concurrent x 5s, 0 errors, p95 11.31ms <= 100ms gate",
+  "seams_touched": [],
+  "mock_scenarios_covered": [],
+  "browser_validation": "n/a",
+  "limitations": ["static node http server, not the GitHub Pages CDN; numbers measure the artifact, not the CDN edge"]
+}

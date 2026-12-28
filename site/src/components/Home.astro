@@ -1,0 +1,164 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Scene3D from "./Scene3D";
+import FeatureCards from "./FeatureCards";
+import { manifest } from "../lib/manifest";
+import { docPath, langPath, altLang, withBase, absUrl, type Lang } from "../lib/site";
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const zh = lang === "zh";
+const path = langPath(lang, "/");
+const altPath = langPath(altLang(lang), "/");
+
+const siteName = zh ? "100x 工程技能" : "100x Engineer Skill";
+const title = zh
+  ? "100x 工程技能 · 一句话进去，成品出来"
+  : "100x Engineer Skill · One line in. A finished thing out.";
+const description = zh
+  ? "100x 是给编程智能体的技能套件：一句话进去，成品出来，并拿出它能用的证据。涵盖安装、流水线、形式化验证与 CLI。"
+  : "100x is a skill set for coding agents: one line in, a finished thing out — and the proof to back it up. Install, pipeline, formal verification and CLI.";
+
+const copy = zh
+  ? {
+      eyebrow: "100x 工程技能 · 给编程智能体的技能套件",
+      h1a: "一句话进去，",
+      h1b: "成品出来。",
+      lede: "100x 让你的编程智能体把活干完，并拿出它能用的证据。",
+      ctaInstall: "快速上手",
+      ctaDocs: "浏览文档",
+      proofTitle: "智能体说做完了。你要它证明。",
+      proofBody:
+        "100x 不只让智能体写出代码。它按你的要求构建，像你一样实际使用，再由独立的评审挑毛病——一轮又一轮，直到有人说可以发布了。",
+      pipelineTitle: "一次运行，八个步骤",
+      pipelineBody:
+        "从开启到收尾，每个阶段都有清楚的结束条件；<code>100x finish</code> 会检查它到底证明过什么。",
+      pipelineCta: "读流水线文档",
+      verificationCta: "六类性质是什么",
+      stats: [
+        ["技能", "14"],
+        ["命令", "33"],
+        ["测试文件", "97"],
+        ["类性质", "6"],
+      ],
+      startTitle: "从这里开始",
+      startBody: "四条线，按需浏览。",
+    }
+  : {
+      eyebrow: "100x Engineer Skill · a skill set for coding agents",
+      h1a: "One line in.",
+      h1b: "A finished thing out.",
+      lede: "100x makes your coding agent finish the job — and show you the proof.",
+      ctaInstall: "Get started",
+      ctaDocs: "Browse the docs",
+      proofTitle: "Your agent says it's done. Ask for proof.",
+      proofBody:
+        "100x does more than have the agent write code. It builds to your request, uses the thing like a user would, then a separate reviewer pokes holes in it — round after round, until someone says it is ready to ship.",
+      pipelineTitle: "One run, eight steps",
+      pipelineBody:
+        "Every stage has a clear finish condition; <code>100x finish</code> checks what was actually proven.",
+      pipelineCta: "Read the pipeline docs",
+      verificationCta: "What the six properties are",
+      stats: [
+        ["skills", "14"],
+        ["commands", "33"],
+        ["test files", "97"],
+        ["property families", "6"],
+      ],
+      startTitle: "Start here",
+      startBody: "Four tracks. Read what you need.",
+    };
+
+const docsIndex = withBase(zh ? "/docs/" : "/en/docs/");
+const installHref = withBase(docPath(lang, "install"));
+const pipelineHref = withBase(docPath(lang, "pipeline"));
+const verificationHref = withBase(docPath(lang, "verification"));
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  name: siteName,
+  url: absUrl(path),
+  inLanguage: zh ? "zh-CN" : "en",
+  description,
+};
+---
+
+<BaseLayout
+  lang={lang}
+  title={title}
+  description={description}
+  path={path}
+  altPath={altPath}
+  jsonLd={jsonLd}
+>
+  <section class="hero">
+    <div class="hero-scene">
+      <Scene3D client:idle variant="hero" />
+    </div>
+    <div class="wrap hero-inner">
+      <p class="eyebrow">{copy.eyebrow}</p>
+      <h1>
+        {copy.h1a}
+        <br />
+        {copy.h1b}
+      </h1>
+      <p class="lede">{copy.lede}</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href={installHref}>{copy.ctaInstall}</a>
+        <a class="btn" href={docsIndex}>{copy.ctaDocs}</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap section">
+    <h2>{copy.proofTitle}</h2>
+    <p>{copy.proofBody}</p>
+    <FeatureCards client:visible lang={lang} />
+  </section>
+
+  <section class="wrap section">
+    <div class="pipeline-split">
+      <div>
+        <h2>{copy.pipelineTitle}</h2>
+        <p set:html={copy.pipelineBody} />
+        <p><a href={pipelineHref}>{copy.pipelineCta} →</a></p>
+        <p><a href={verificationHref}>{copy.verificationCta} →</a></p>
+      </div>
+      <div class="pipeline-scene">
+        <Scene3D client:visible variant="pipeline" />
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap section">
+    <dl class="stat-row">
+      {
+        copy.stats.map(([label, value]) => (
+          <div class="stat">
+            <dt>{label}</dt>
+            <dd>{value}</dd>
+          </div>
+        ))
+      }
+    </dl>
+  </section>
+
+  <section class="wrap section">
+    <h2>{copy.startTitle}</h2>
+    <p>{copy.startBody}</p>
+    <div class="start-grid">
+      {
+        manifest.groups.map((group) => (
+          <a class="start-card" href={withBase(docPath(lang, group.items[0].slug))}>
+            <h3>{group.label[lang]}</h3>
+            <p>{group.items.slice(0, 3).map((item) => item.title[lang]).join(" · ")}</p>
+          </a>
+        ))
+      }
+    </div>
+  </section>
+</BaseLayout>

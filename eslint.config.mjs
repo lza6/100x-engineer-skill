@@ -9,7 +9,7 @@ const pageScript = { ...browser, localStorage: "readonly", sessionStorage: "read
 
 export default [
   // Vendored third-party code is kept as its authors wrote it, so the repo's own style does not apply to it.
-  { ignores: ['vendor/**'] },
+  { ignores: ['vendor/**', 'site/dist/**', 'site/.astro/**'] },
   js.configs.recommended,
   {
     files: ['**/*.mjs'],
@@ -20,7 +20,7 @@ export default [
     },
   },
   {
-    files: ['lib/matrix.mjs', 'lib/page-checks.mjs', 'scripts/readme-banners.mjs', 'scripts/readme-picture.mjs', 'test/morning.test.mjs', 'test/report-page.test.mjs'],
+    files: ['lib/matrix.mjs', 'lib/page-checks.mjs', 'scripts/readme-banners.mjs', 'scripts/readme-picture.mjs', 'test/morning.test.mjs', 'test/report-page.test.mjs', 'site/scripts/verify-e2e.mjs'],
     languageOptions: { globals: browser },
   },
   {

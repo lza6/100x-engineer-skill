@@ -1,0 +1,67 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Scene3D from "./Scene3D";
+import { manifest } from "../lib/manifest";
+import { docPath, langPath, altLang, withBase, absUrl, type Lang } from "../lib/site";
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const zh = lang === "zh";
+const path = langPath(lang, "/docs/");
+const altPath = langPath(altLang(lang), "/docs/");
+const siteName = zh ? "100x 工程技能" : "100x Engineer Skill";
+const title = zh ? `文档 · ${siteName}` : `Documentation · ${siteName}`;
+const description = zh
+  ? "100x 工程技能的全部文档：安装、支持的智能体、流水线、形式化验证、CLI 与文件位置、设置、示例。"
+  : "All of the 100x Engineer Skill documentation: install, harnesses, the pipeline, formal verification, CLI and file layout, settings, examples.";
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  name: title,
+  description,
+  inLanguage: zh ? "zh-CN" : "en",
+  url: absUrl(path),
+};
+---
+
+<BaseLayout
+  lang={lang}
+  title={title}
+  description={description}
+  path={path}
+  altPath={altPath}
+  jsonLd={jsonLd}
+>
+  <section class="docs-head">
+    <div class="docs-head-scene">
+      <Scene3D client:visible variant="docs" />
+    </div>
+    <div class="wrap">
+      <h1>{zh ? "文档" : "Documentation"}</h1>
+      <p class="lede">{description}</p>
+    </div>
+  </section>
+  <div class="wrap docs-index">
+    {
+      manifest.groups.map((group) => (
+        <section class="docs-group">
+          <h2>{group.label[lang]}</h2>
+          <ul class="doc-card-list">
+            {group.items.map((item) => (
+              <li>
+                <a href={withBase(docPath(lang, item.slug))}>
+                  <span class="doc-card-title">{item.title[lang]}</span>
+                  <span class="doc-card-desc">{item.description[lang]}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))
+    }
+  </div>
+</BaseLayout>

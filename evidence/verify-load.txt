@@ -1,0 +1,11 @@
+{
+  "concurrency": 20,
+  "durationSeconds": 5,
+  "requests": 15969,
+  "errors": 0,
+  "qps": 3193,
+  "p50ms": 5.48,
+  "p95ms": 11.31,
+  "p99ms": 14.81,
+  "maxMs": 29.36
+}
