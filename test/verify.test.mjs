@@ -4,6 +4,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import test from 'node:test';
 import { addRow, amendRow, checkLedger, checkRow, hashCovers, readHistory, readLedger, rowState, runRow, syncRow, verdictOf, waive } from '../lib/verify.mjs';
+import { findSh, shellEnv } from '../lib/proc.mjs';
 import { cli, ROOT, sandbox, write } from './helpers.mjs';
 
 const CHECKER = path.join(ROOT, 'skills', '100x', 'assets', 'property-checker.mjs');
@@ -70,7 +71,7 @@ test('a change to covered code makes the property stale, and only a fresh green 
   box.cleanup();
 });
 
-test('a row command is written for sh: a variable set before the command reaches it under the shell the tool finds, on every system', () => {
+test('a row command is written for sh: a variable set before the command reaches it under the shell the tool finds, on every system', { skip: findSh() ? false : 'no POSIX shell on this machine' }, () => {
   const box = sandbox();
   write(path.join(box.project, 'src', 'env.mjs'), 'process.exit(process.env.X100_VERIFY_ENV === "1" ? 0 : 4);\n');
   const added = verify(box, 'add', 'env-prefix', '--kind', 'invariant', '--property', 'The check sees the variable its command sets before it starts', '--covers', 'src/env.mjs', '--command', 'X100_VERIFY_ENV=1 node src/env.mjs', '--level', 'sampled');
@@ -79,6 +80,21 @@ test('a row command is written for sh: a variable set before the command reaches
   assert.equal(run.code, 0, run.out);
   assert.match(run.out, /^pass {2}env-prefix\. invariant, sampled, exit 0/m);
   box.cleanup();
+});
+
+test('a POSIX shell on Windows gets its own folder first on PATH, so the tools it calls (tee, cat, sleep) are found outside Git Bash', () => {
+  const base = { PATH: 'C:\\Windows' };
+  const sh = findSh();
+  if (process.platform === 'win32') {
+    assert.equal(shellEnv(process.env.ComSpec || 'cmd.exe', base), base, 'cmd.exe takes the env as given');
+    if (sh) {
+      const env = shellEnv(sh, base);
+      assert.ok(env.PATH.startsWith(path.dirname(sh) + path.delimiter), 'the sh folder comes first on PATH');
+      assert.ok(env.PATH.endsWith(base.PATH), 'the old PATH stays behind it');
+    }
+  } else {
+    assert.equal(shellEnv('sh', base), base, 'other systems take the env as given');
+  }
 });
 
 test('a failing check is broken, and an exhaustive claim is refused when the checker says it was bounded', () => {

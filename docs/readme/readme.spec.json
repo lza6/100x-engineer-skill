@@ -4,7 +4,7 @@
     "accent": "#60A5FF",
     "surface": "slate"
   },
-  "dir": "docs/img/readme",
+  "dir": "docs/img/readme/zh",
   "claims": "claims.json",
   "vars": {
     "release": {
@@ -21,8 +21,8 @@
         "layout": "social",
         "name": "100x Engineer Skill",
         "tagline": {
-          "headline": "One sentence in, finished product out",
-          "credit": "18 months of R&D at Cursor/SpaceXSI"
+          "headline": "一句话进去，成品出来",
+          "credit": "在 Cursor/SpaceXSI 研发了 18 个月"
         }
       },
       "look": {
@@ -49,15 +49,15 @@
             "motion": "still"
           },
           "props": {
-            "title": "What you typed",
+            "title": "你输入的内容",
             "items": [
               {
                 "icon": "app-browser",
-                "title": "A booking app"
+                "title": "一个预约应用"
               },
               {
                 "icon": "user",
-                "title": "For my barbershop"
+                "title": "给我的理发店用"
               }
             ]
           }
@@ -70,37 +70,37 @@
             "motion": "still"
           },
           "props": {
-            "title": "What it also has to handle",
+            "title": "它还得兼顾的事情",
             "items": [
               {
                 "icon": "users",
-                "title": "Two people, one slot",
-                "text": "Only one of them gets it"
+                "title": "两个人抢一个时段",
+                "text": "只有一个人能约上"
               },
               {
                 "icon": "wifi",
-                "title": "A dropped signal",
-                "text": "Nothing they typed is lost"
+                "title": "信号中断",
+                "text": "他们输入的内容一点都不会丢"
               },
               {
                 "icon": "lock",
-                "title": "Someone else’s bookings",
-                "text": "Nobody can read or change them"
+                "title": "别人的预约",
+                "text": "谁都读不到，也改不了"
               },
               {
                 "icon": "mail",
-                "title": "A forgotten password",
-                "text": "There’s a way back in"
+                "title": "忘了密码",
+                "text": "总有办法找回来"
               },
               {
                 "icon": "phone",
-                "title": "A new customer on a phone",
-                "text": "It’s clear what to do first"
+                "title": "用手机的新顾客",
+                "text": "第一步该做什么一目了然"
               },
               {
                 "icon": "folder",
-                "title": "A fresh copy of the code",
-                "text": "The README gets it running"
+                "title": "一份全新的代码副本",
+                "text": "照着 README 就能跑起来"
               }
             ]
           }
@@ -117,23 +117,23 @@
         "steps": [
           {
             "icon": "plan",
-            "label": "List",
-            "text": "What a finished app needs"
+            "label": "清单",
+            "text": "成品应用需要什么"
           },
           {
             "icon": "build",
-            "label": "Build",
-            "text": "All of it, not a demo"
+            "label": "构建",
+            "text": "全部做完，不是演示"
           },
           {
             "icon": "review",
-            "label": "Break",
-            "text": "A fresh judge attacks it"
+            "label": "攻破",
+            "text": "新评审来攻破它"
           },
           {
             "icon": "report",
-            "label": "Repeat",
-            "text": "Until a judge says ship"
+            "label": "重复",
+            "text": "直到评审说可以发布"
           }
         ]
       }
@@ -158,9 +158,9 @@
             "motion": "replay"
           },
           "props": {
-            "title": "A backwards coupon",
+            "title": "算反了的优惠券",
             "fail": {
-              "text": "SAVE10 took a $49.00 cart to $53.90",
+              "text": "SAVE10 把 $49.00 的购物车变成了 $53.90",
               "detail": "the output lacks \"$44.10\""
             },
             "fix": {
@@ -169,7 +169,7 @@
               "add": "sum - (sum * percent) / 100"
             },
             "pass": {
-              "text": "SAVE10 takes the same cart to $44.10"
+              "text": "SAVE10 把同一个购物车变成了 $44.10"
             }
           }
         },
@@ -181,22 +181,22 @@
             "motion": "still"
           },
           "props": {
-            "title": "You get no receipt if",
+            "title": "这些情况下没有回执",
             "items": [
               {
                 "icon": "x",
-                "title": "The bug was never shown",
-                "text": "A fix for a bug nobody saw proves nothing"
+                "title": "从未展示过这个 bug",
+                "text": "没人见过的 bug，修好了也证明不了什么"
               },
               {
                 "icon": "x",
-                "title": "Something still fails",
-                "text": "One failing check is enough"
+                "title": "仍有检查失败",
+                "text": "只要有一项检查失败就不行"
               },
               {
                 "icon": "x",
-                "title": "The code changed since",
-                "text": "It has to be tried again"
+                "title": "之后代码又改了",
+                "text": "必须重新试一遍"
               }
             ]
           }
@@ -282,7 +282,7 @@
         "motion": "still"
       },
       "props": {
-        "text": "[[Star]] this repo to find it again",
+        "text": "给这个仓库点星，方便下次再找到",
         "style": "sparks"
       }
     }

@@ -1,25 +1,27 @@
 {
   "task_id": "P3-003",
   "status": "passed",
-  "timestamp": "2026-12-28T12:55:00+08:00",
+  "timestamp": "2026-12-28T13:50:00+08:00",
   "commands_executed": [
-    {"cmd": "npm run test:fast", "exit_code": 0, "raw_output_tail": "tests 1273 | pass 1220 | fail 0 | skipped 53 | duration_ms 346249"},
-    {"cmd": "npm test", "exit_code": 0, "raw_output_tail": "tests 1273 | pass 1265 | fail 0 | skipped 8 | duration_ms 493587"},
+    {"cmd": "npm run test:fast (first pass)", "exit_code": 0, "raw_output_tail": "tests 1273 | pass 1220 | fail 0 | skipped 53 | duration_ms 346249"},
+    {"cmd": "npm test (first pass)", "exit_code": 0, "raw_output_tail": "tests 1273 | pass 1265 | fail 0 | skipped 8 | duration_ms 493587"},
+    {"cmd": "npm run test:fast (after review fixes)", "exit_code": 0, "raw_output_tail": "tests 1276 | pass 1223 | fail 0 | skipped 53 | duration_ms 343378"},
+    {"cmd": "npm test (after review fixes)", "exit_code": 0, "raw_output_tail": "tests 1276 | pass 1268 | fail 0 | skipped 8 | duration_ms 433108"},
     {"cmd": "npm run lint", "exit_code": 0, "raw_output_tail": "eslint . -> no output (exit 0)"},
     {"cmd": "node bin/100x.mjs validate --prose", "exit_code": 0, "raw_output_tail": "validate ok. prose lint ok"},
-    {"cmd": "node scripts/stamp-skills.mjs --check; build-claude-plugin --check; vendor-companions --check; skill-lint; harnesses-docs --check; readme-message --check; trust-badges --check; readme-tidy --check; social-card --check", "exit_code": 0, "raw_output_tail": "all 9 exit 0 (e.g. 'every skill already carries the stamp', 'plugins/100x is current', 'ok unslop-text 0.1.0 at 9755684', 'validate ok')"},
+    {"cmd": "node scripts/stamp-skills.mjs --check; build-claude-plugin --check; vendor-companions --check; skill-lint; harnesses-docs --check; readme-message --check; trust-badges --check; readme-tidy --check; social-card --check", "exit_code": 0, "raw_output_tail": "all 9 exit 0"},
     {"cmd": "node scripts/readme-diagrams.mjs && git diff --exit-code docs/img/diagrams", "exit_code": 0, "raw_output_tail": "drew the diagrams; no diff"},
     {"cmd": "node scripts/validate-spec.mjs", "exit_code": 0, "raw_output_tail": "Valid skill: ... (14 skills, npx skills-ref)"},
     {"cmd": "node bin/100x.mjs verify status", "exit_code": 0, "raw_output_tail": "110 holds + 4 waived; exit 0"}
   ],
   "files_changed": [],
   "tests": [
-    {"name": "npm run test:fast", "type": "unit+integration", "status": "pass", "evidence": "1273 tests, 1220 pass, 0 fail, 53 skip"},
-    {"name": "npm test", "type": "unit+integration+browser", "status": "pass", "evidence": "1273 tests, 1265 pass, 0 fail, 8 skip"}
+    {"name": "npm run test:fast", "type": "unit+integration", "status": "pass", "evidence": "1276 tests, 1223 pass, 0 fail, 53 skip"},
+    {"name": "npm test", "type": "unit+integration+browser", "status": "pass", "evidence": "1276 tests, 1268 pass, 0 fail, 8 skip"}
   ],
   "coverage_summary": null,
   "seams_touched": [],
   "mock_scenarios_covered": null,
-  "browser_validation": "npm test includes the 53 browser-lane cases; full run: 1265 pass / 0 fail / 8 skip",
-  "limitations": ["coverage is not instrumented by this repo's node --test setup; null."]
+  "browser_validation": "npm test includes the 53 browser-lane cases; full run: 1268 pass / 0 fail / 8 skip",
+  "limitations": ["coverage is not instrumented by this repo's node --test setup; null.", "one first-pass npm test under heavy load had a single ordering flake in test/mutate.test.mjs ('a long failing run ...'); re-run in isolation and the whole file passed (31 pass / 1 skip / 0 fail), and the clean full re-run passed 1268 / 0 fail."]
 }

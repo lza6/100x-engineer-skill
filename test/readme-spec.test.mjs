@@ -36,3 +36,29 @@ test('the language switch in the spec is the line the Chinese README shows, and 
   assert.match(sponsor, /docs\/img\/banners\/zh\/sponsors\.png/);
   assert.match(sponsor, /href="#寻找赞助商"/);
 });
+
+test('the README can be rebuilt from the spec: every markdown block is in README.md as it is, and the pictures come from the zh folder', () => {
+  const readme = read('README.md');
+  const version = JSON.parse(read('package.json')).version;
+  for (const block of SPEC.blocks) {
+    const text = (block.markdown ?? '').replaceAll('{{release}}', version);
+    if (text.trim()) assert.ok(readme.includes(text), 'a markdown block is not in README.md: ' + text.slice(0, 60));
+  }
+  assert.ok(readme.includes(`${SPEC.dir}/100x.sm.svg`), 'the spec dir is the zh pictures folder the README uses');
+});
+
+test('the copy in the component blocks is the Chinese copy README.md shows', () => {
+  const readme = read('README.md');
+  const leaves = [];
+  const named = [];
+  const walk = (v, key) => {
+    if (typeof v === 'string') { leaves.push(v); if (['title', 'text', 'label'].includes(key)) named.push(v); }
+    else if (Array.isArray(v)) v.forEach((x) => walk(x, key));
+    else if (v && typeof v === 'object') Object.entries(v).forEach(([k, x]) => walk(x, k));
+  };
+  for (const block of SPEC.blocks) if (!(block.markdown ?? '').trim()) walk(block.row ?? block.props ?? {}, '');
+  const cjk = leaves.filter((s) => /[\u4e00-\u9fff]/.test(s));
+  assert.ok(cjk.length > 20, 'the component blocks carry Chinese copy');
+  for (const s of cjk) assert.ok(readme.includes(s), 'not in README.md: ' + s);
+  for (const s of named) assert.match(s, /[\u4e00-\u9fff]/, 'a title, text or label is still English: ' + s);
+});
