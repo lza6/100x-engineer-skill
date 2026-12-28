@@ -26,3 +26,21 @@ Round 2 之后的低优先级建议（已顺手处理）：
 - `test/verify.test.mjs` shellEnv 测试：Windows 分支先断言 cmd.exe；只有 findSh() 找到 shell 才断言 PATH 前置；非 Windows 才断言 env 原样。
 - `test/readme-spec.test.mjs`：另断言每个 `title`/`text`/`label` 叶都含 CJK（防英文残留）。
 - 未处理（不阻塞）：`runRow` 在无 sh 的 Windows 上仍静默回退 cmd.exe（建议 requireSh/NO_SH 提示）；块匹配是子串级别。记录在案。
+
+---
+
+## 处刑审查修复复验（2026-12-28，第二轮）
+
+审查者：只读审查子代理（general-purpose）。对象：处刑审查 D-01..D-04 的修复 + UI 深审证据（`evidence/D-FIX.json`、`evidence/ui-deep-review.*`）。
+
+### Round 1 — Verdict: Request Changes
+
+- blocking：`verify status` exit 1 —— `test/verify.test.mjs` 改写后 `ledger-states` 变 stale（修：重跑 + `verify sync`，7 行）。
+- required：Windows 上 `taskkill /T` 杀不到 MSYS sh 的 `&` 子 shell（限制记入 D-FIX / workflow_status / §0.6）；测试改成 sh→node 子进程形态（137.42 命令行标记）。
+- required：POSIX `detached` 后 Ctrl+C 不到子进程 —— `runRow` 加 SIGINT/SIGTERM 转发（killTree + exit 130）与 2 s 后组 SIGKILL 兜底。
+- required：计数漂移（P1-002 / P2-003 / P1-001 / guide §0.6 仍是 5 / 24 / 15）—— 改 6 / 25 / 16；全量 1278 / 1270（462 s），fast 1278 / 1225（412 s）。
+- suggestion：`grep -c 待执行` 自引用 —— 改措辞后 0；"可交互元素" 措辞 —— 改 "可见链接"。
+
+### Round 2 — Verdict: Approve
+
+复验：`verify status` exit 0（110 holds + 4 waived）；`node --test test/readme-spec.test.mjs` 6/6；timeout test 通过（node 子进程 137.42 标记）；`runRow` SIGINT/SIGTERM 注册与注销、2 s 后组 SIGKILL 兜底；P1-001/P1-002/P2-003、test_ledger、guide §0.6、workflow_status 计数一致（6 / 16 / 1278 / 1270）；`grep -c 待执行` 0；Windows MSYS 子 shell 限制已记；"可见链接" 措辞已改。唯一 suggestion：ui-deep-review.json 无 commit 字段（已补 `deployCommit: e9e103d`）。

@@ -1,0 +1,137 @@
+{
+  "generatedAt": "2026-12-28T09:42:38.019Z",
+  "origin": "https://lza6.github.io/100x-engineer-skill",
+  "deployCommit": "e9e103d",
+  "pages": [
+    {
+      "name": "home-zh",
+      "path": "/",
+      "status": 200,
+      "anchors": 16,
+      "visible": 16,
+      "checked": 11,
+      "hashOk": 1,
+      "internalOk": 8,
+      "external": 2,
+      "failed": []
+    },
+    {
+      "name": "home-en",
+      "path": "/en/",
+      "status": 200,
+      "anchors": 16,
+      "visible": 16,
+      "checked": 11,
+      "hashOk": 1,
+      "internalOk": 8,
+      "external": 2,
+      "failed": []
+    },
+    {
+      "name": "docs-index",
+      "path": "/docs/",
+      "status": 200,
+      "anchors": 27,
+      "visible": 27,
+      "checked": 25,
+      "hashOk": 1,
+      "internalOk": 22,
+      "external": 2,
+      "failed": []
+    },
+    {
+      "name": "doc-install-zh",
+      "path": "/docs/install/",
+      "status": 200,
+      "anchors": 61,
+      "visible": 42,
+      "checked": 35,
+      "hashOk": 8,
+      "internalOk": 22,
+      "external": 5,
+      "failed": []
+    },
+    {
+      "name": "doc-install-en",
+      "path": "/en/docs/install/",
+      "status": 200,
+      "anchors": 61,
+      "visible": 42,
+      "checked": 34,
+      "hashOk": 7,
+      "internalOk": 22,
+      "external": 5,
+      "failed": []
+    },
+    {
+      "name": "doc-receipt-zh",
+      "path": "/docs/examples/fix-receipt/",
+      "status": 200,
+      "anchors": 51,
+      "visible": 32,
+      "checked": 26,
+      "hashOk": 2,
+      "internalOk": 22,
+      "external": 2,
+      "failed": []
+    },
+    {
+      "name": "not-found",
+      "path": "/does-not-exist/",
+      "status": 404,
+      "anchors": 11,
+      "visible": 11,
+      "checked": 7,
+      "hashOk": 1,
+      "internalOk": 4,
+      "external": 2,
+      "failed": []
+    }
+  ],
+  "external": [
+    {
+      "href": "https://github.com/lza6/100x-engineer-skill",
+      "status": 200
+    },
+    {
+      "href": "https://github.com/lza6/100x-engineer-skill/blob/main/docs/verification.md",
+      "status": 200
+    },
+    {
+      "href": "https://github.com/lza6/100x-engineer-skill/blob/main/.github/workflows/release.yml",
+      "status": 200
+    },
+    {
+      "href": "https://github.com/lza6/100x-engineer-skill/blob/main/SECURITY.md",
+      "status": 200
+    },
+    {
+      "href": "https://skills.sh",
+      "status": 200
+    }
+  ],
+  "mobileNav": {
+    "before": {
+      "exists": true,
+      "open": false,
+      "linkVisible": true,
+      "sidebarVisible": false,
+      "sidebarHeight": 0,
+      "viewportHeight": 844
+    },
+    "opened": {
+      "open": true,
+      "linkVisible": true
+    },
+    "closed": false
+  },
+  "totals": {
+    "pages": 7,
+    "anchors": 243,
+    "checked": 149,
+    "hashOk": 21,
+    "internalOk": 108,
+    "external": 20,
+    "failed": 0
+  }
+}

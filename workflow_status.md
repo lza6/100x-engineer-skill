@@ -20,7 +20,7 @@
 | A-07 | 线上 URL 200 验证（zh / en / 文档触发） | 通过（59/59） | `evidence/verify-online.txt` |
 | A-08 | tag + release | 通过（`site-v1.0.0`） | `evidence/V12-release.json` |
 | A-09 | 独立审查 Approve | 第 2 轮 Approve；处刑审查 D-01…D-14 已修（§20）→ 第 3 轮 **Request Changes**（1×P2：normalizeHeadingLevels 回归）→ 修 `e9e103d` → 第 3 轮复核 **Approve**（§21） | 计划书 §18/§19/§20/§21 |
-| A-10 | 全量 fast 套件（test:fast 等价） | 通过（1276 tests / 1223 pass / 0 fail / 53 skip） | `test_ledger.md` T-10 |
+| A-10 | 全量 fast 套件（test:fast 等价） | 通过（1278 tests / 1225 pass / 0 fail / 53 skip） | `test_ledger.md` T-10 |
 | A-11 | Lighthouse 4 targets：a11y 100 / SEO 100 | 通过（perf 90–100，LCP 0.76–1.33s，CLS 0） | `evidence/lighthouse.json` |
 | A-12 | 处刑审查 D-01…D-14 闭环 | 通过（§20 表） | 计划书 §20 |
 
@@ -54,7 +54,7 @@
 
 - 2026-12-28 11:00–12:30：构建 43 页 → verify-static ok（42 路由 / 1236 内链 / 0 锚点缺失）→ verify-e2e 32/32 → verify-load 20 并发 5s 无错（QPS 3193, p95 11.31ms）。
 - 2026-12-28 12:20：validate ok、validate --prose ok、skill-lint ok、eslint clean、workflows.test 13/13。
-- 2026-12-28 12:15：`npm run test:fast` 首轮因机器内存不足（spawn UNKNOWN / Zone Allocation failed，环境问题）大面积报错 → 改用 `--test-concurrency=2` 重跑 → 复审修复后复跑 1276 tests / 1223 pass / 0 fail / 53 skip（343s）。
+- 2026-12-28 12:15：`npm run test:fast` 首轮因机器内存不足（spawn UNKNOWN / Zone Allocation failed，环境问题）大面积报错 → 改用 `--test-concurrency=2` 重跑 → D 修复后复跑 1278 tests / 1225 pass / 0 fail / 53 skip（412s）。
 - 2026-12-28 12:37：push `3dd5b63` → pages success 49s、scorecard success、audit-status success；ci queued。
 - 2026-12-28 12:45：线上 `verify-online.mjs` 56/56；12:50 tag `site-v1.0.0` + release；12:51 加 CSP meta + 统计环境变量开关后重跑 static ok / e2e 32/32。
 - 2026-12-28 12:55：`npm audit --omit=dev`（npmjs registry）9 条告警（astro 5.18.2 等；修复需 astro 7 破坏性升级）→ 记 §17 限制。
@@ -121,8 +121,8 @@
 | 12:2x | `node bin/100x.mjs verify retire readme-locales --why …` | retired |
 | 12:3x | `node bin/100x.mjs verify status` | **exit 0**：110 holds + 4 waived |
 | 12:3x | `npm run lint` | exit 0 |
-| 12:3x，复审后复跑 | `npm run test:fast` | 1276 tests / 1223 pass / 0 fail / 53 skip / 343 s |
-| 12:4x–12:5x，复审后复跑 | `npm test`（全量含浏览器） | 1276 / 1268 pass / 0 fail / 8 skip / 433 s |
+| D 修复后复跑 | `npm run test:fast` | 1278 tests / 1225 pass / 0 fail / 53 skip / 412 s |
+| D 修复后复跑 | `npm test`（全量含浏览器） | 1278 / 1270 pass / 0 fail / 8 skip / 462 s |
 | 12:5x | `node bin/100x.mjs validate --prose`；9 项只读校验 | 全 exit 0 |
 | 12:5x | `node scripts/readme-diagrams.mjs && git diff --exit-code docs/img/diagrams` | exit 0，无 diff |
 | 12:5x | `node scripts/validate-spec.mjs`（npx skills-ref） | exit 0，14 skills valid |
@@ -160,10 +160,23 @@
 | 编号 | 项 | 状态 | 证据 |
 |---|---|---|---|
 | D-01 | ledger `msg-copies` 句子改为 README.md + docs/i18n/README.en.md + docs/pipeline.md；`verify amend → run → sync`；`readme-message.mjs` 头注释同步 | 通过 | `verify/ledger.tsv:18`；`evidence/D-FIX.json` |
-| D-02 | 数字对齐：test_ledger T-10 / L-01..L-04、workflow_status、指南 20 处「待执行」→ 0、P1-002 / P2-003 / P1-001 计数 | 通过 | `grep 1273\|1220\|1265` 无命中；`grep -c 待执行` = 0 |
+| D-02 | 数字对齐：test_ledger T-10 / L-01..L-04、workflow_status、指南 20 处未完成标记改为完成、P1-002 / P2-003 / P1-001 计数 | 通过 | 全量 1278 tests / 1270 pass；readme-spec 6；verify 16；旧计数三个数字 grep 均无命中 |
 | D-03 | `test/readme-spec.test.mjs` 游标式顺序断言 `firstOutOfOrder` + 对调负例 | 通过 | 6 tests；对调 spec 两块 → 失败，恢复 → 通过 |
-| D-04 | `lib/verify.mjs` `runRow` 改 `spawnShell` + `killTree`（POSIX 进程组 / Windows taskkill /T /F）；`lib/commands/verify.mjs` await | 通过 | `test/verify.test.mjs` 16 pass（新测试先红后绿）；10 条覆盖行重跑 sync；`verify status` exit 0 |
+| D-04 | `lib/verify.mjs` `runRow` 改 `spawnShell` + `killTree`（POSIX 进程组 / Windows taskkill /T /F），POSIX 下 SIGINT/SIGTERM 转发给子进程组 + 2 s 后 SIGKILL 兜底；`lib/commands/verify.mjs` await | 通过 | `test/verify.test.mjs` 16 pass（新测试先红后绿）；覆盖行重跑 sync；`verify status` exit 0；限制：Windows 下 MSYS sh 的 `&` 子 shell 不在 taskkill /T 的树里 |
 | D-05 | 9 项只读校验复跑补记 | 通过 | 验证日志表 |
 | D-06 / D-07 | sync 备注组模板 / lifecycle 行无平台列 → 已知限制 | 记录 | — |
-| UI 深审 | `site/scripts/verify-ui-deep.mjs`：线上 51b8a5b，7 页 149 个去重可交互元素逐一点击，hash 21/21、站内 108/108 到 200、外链 5/5 200、失败 0；移动端 `details.mobile-nav` 开合正常 | 通过 | `evidence/ui-deep-review.json` / `.md`、`evidence/screenshots/ui-deep-*.png` |
+| UI 深审 | `site/scripts/verify-ui-deep.mjs`：线上 e9e103d，7 页 149 个去重可见链接逐一点击，hash 21/21、站内 108/108 到 200、外链 5/5 200、失败 0；移动端 `details.mobile-nav` 开合正常 | 通过 | `evidence/ui-deep-review.json` / `.md`、`evidence/screenshots/ui-deep-*.png` |
 | P3-002 bakeoff | @cursor/sdk 已装；`100x helper login` 未批准 → 阻塞 | 阻塞 | `helper models` 报 no valid login |
+
+---
+
+# workflow_status.md — 收菜轮：阶段 6–7 资产落盘（2026-12-28，VIBE 文档站）
+
+| 项 | 状态 | 证据 |
+|---|---|---|
+| `.agent/rules.md` + `.agent/skills/` ×8（add-new-api / add-new-feature / release-checklist / incident-rollback / verification-matrix / code-review-checklist / project-audit-sop / high-concurrency-checklist） | 完成 | `.agent/` |
+| `.agent/memory/` ×7（audit-history / verified-scope / known-issues / optimization-log / change-index / decisions / tested-scope） | 完成 | `.agent/memory/` |
+| `reports/change-report-2026-12-28.html`（8 节 + 10 题测验） | 完成；自测 10/10（100%） | `reports/`、`evidence/screenshots/change-report.png` |
+| Agent 搜实践（explorer 1 轮 → backlog） | 完成 | `.agent/memory/optimization-log.md` §研究 backlog |
+| `project_specs.md` 增 VIBE 文档站批次表 | 完成 | 文件 |
+| 校验：`validate --prose` ok；HTML 渲染截图复核 | 完成 | 命令输出 |

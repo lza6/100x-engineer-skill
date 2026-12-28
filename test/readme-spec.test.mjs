@@ -14,6 +14,18 @@ const CLAIMS = JSON.parse(read('docs/readme/claims.json'));
 const PATH = /(?:^|[^\w./-])((?:docs|scripts|skills|test|lib|bin|evals|verify|plugins|dsh|vendor)\/[A-Za-z0-9_./-]+\.(?:md|mjs|json|png|svg|webp|jpg|jpeg|sh|tsv|html|js|yml|yaml))/g;
 const REMOVED_LANGUAGES = /README\.(?:ar|bn|de|es|fr|hi|id|it|ja|ko|nl|pl|pt|ru|th|tr|uk|vi|zh)\.md/;
 
+// Every block has to be found after the one before it ends, not just somewhere in the page: a spec whose blocks were
+// shuffled still passes an includes check, and a rebuilt README would come out in the wrong order.
+function firstOutOfOrder(page, texts) {
+  let at = 0;
+  for (const text of texts) {
+    const found = page.indexOf(text, at);
+    if (found < 0) return text;
+    at = found + text.length;
+  }
+  return null;
+}
+
 test('every repository path the README spec or its claims name exists', () => {
   const named = new Set();
   for (const hit of JSON.stringify(SPEC).matchAll(PATH)) named.add(hit[1]);
@@ -61,4 +73,15 @@ test('the copy in the component blocks is the Chinese copy README.md shows', () 
   assert.ok(cjk.length > 20, 'the component blocks carry Chinese copy');
   for (const s of cjk) assert.ok(readme.includes(s), 'not in README.md: ' + s);
   for (const s of named) assert.match(s, /[\u4e00-\u9fff]/, 'a title, text or label is still English: ' + s);
+});
+
+test('the markdown blocks appear in README.md in the spec order, and two swapped blocks fail the order check', () => {
+  const version = JSON.parse(read('package.json')).version;
+  const texts = SPEC.blocks.map((block) => (block.markdown ?? '').replaceAll('{{release}}', version)).filter((text) => text.trim());
+  assert.equal(firstOutOfOrder(read('README.md'), texts), null, 'a markdown block is not in README.md after the block before it');
+  assert.equal(firstOutOfOrder('x block one y block two z', ['block one', 'block two']), null);
+  assert.equal(firstOutOfOrder('x block two y block one z', ['block one', 'block two']), 'block two');
+  const swapped = [...texts];
+  [swapped[1], swapped[2]] = [swapped[2], swapped[1]];
+  assert.notEqual(firstOutOfOrder(read('README.md'), swapped), null, 'swapping two adjacent blocks must be caught');
 });

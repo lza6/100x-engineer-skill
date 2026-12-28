@@ -11,7 +11,7 @@
 | T-07 | skill-lint | 静态 | `node scripts/skill-lint.mjs` | ok（6 rules） | 2026-12-28 | 命令输出 |
 | T-08 | eslint | 静态 | `npx eslint .` | 0 错误（新增 site/scripts 用 browser globals、忽略 site/dist） | 2026-12-28 | 命令输出 |
 | T-09 | workflows 测试 | 单元 | `node --test test/workflows.test.mjs` | 13/13 pass（新增 pages.yml 的 pin/permission 规则） | 2026-12-28 | 命令输出 |
-| T-10 | 全量 fast 套件 | 单元 | `X100_FAST=1 node --test --test-concurrency=2 test/*.test.mjs` | 1276 tests / 1223 pass / 0 fail / 53 skip / 343 s（首轮默认并发因机器内存不足 OOM，改 `--test-concurrency=2`；复审修复后复跑） | 2026-12-28 | `evidence/P3-003.json` |
+| T-10 | 全量 fast 套件 | 单元 | `X100_FAST=1 node --test --test-concurrency=2 test/*.test.mjs` | 1278 tests / 1225 pass / 0 fail / 53 skip / 412 s（首轮默认并发因机器内存不足 OOM，改 `--test-concurrency=2`；D 修复后复跑） | 2026-12-28 | `evidence/P3-003.json` |
 | T-11 | CI | CI | push 后 GitHub Actions | pages/scorecard/audit-status/lint/skill-lint/4×test 过；scorecard 曾因 astro 5.18.2 漏洞判 0 → 升 astro 7.5.3 后 76340f3 scorecard success（macos runner 容量为 fork 环境问题） | 2026-12-28 | `evidence/V10-push.json` |
 | T-12 | 线上验证 | E2E | `node site/scripts/verify-online.mjs` | 57/57 → v2.1 后 59/59（+design 页面无 `<input>` ×2） | 2026-12-28 | `evidence/verify-online.txt` |
 | T-13 | 依赖审计 | 静态 | `npm audit --omit=dev --registry=https://registry.npmjs.org` | 初 9 vulnerabilities → astro 7.5.3 + overrides 后 **0 vulnerabilities**；lock 399 条 resolved 全 registry.npmjs.org | 2026-12-28 | `evidence/npm-audit.txt` |
@@ -27,8 +27,8 @@
 
 | ID | 名称 | 类型 | 命令 | 结果 | 日期 | 证据 |
 |---|---|---|---|---|---|---|
-| L-01 | 快速测试 | 单元 | `npm run test:fast` | 1276 tests / 1223 pass / 0 fail / 53 skip / 343 s | 2026-12-28 | `evidence/P3-003.json` |
-| L-02 | 全量测试（含浏览器） | E2E | `npm test` | 1276 / 1268 pass / 0 fail / 8 skip / 433 s | 2026-12-28 | `evidence/P3-003.json` |
+| L-01 | 快速测试 | 单元 | `npm run test:fast` | 1278 tests / 1225 pass / 0 fail / 53 skip / 412 s | 2026-12-28 | `evidence/P3-003.json` |
+| L-02 | 全量测试（含浏览器） | E2E | `npm test` | 1278 / 1270 pass / 0 fail / 8 skip / 462 s | 2026-12-28 | `evidence/P3-003.json` |
 | L-03 | 新增 readme-spec 守卫 | 静态 | `node --test test/readme-spec.test.mjs` | 6 pass（含 D-03 顺序断言） | 2026-12-28 | `evidence/P2-003.json` |
 | L-04 | 新增 verify sh 命令测试 | 单元 | `node --test test/verify.test.mjs` | 16 pass（含新增 3 条：sh 写行、shellEnv、超时杀整树） | 2026-12-28 | `evidence/P1-001.json` |
 | L-05 | watchdog gate 检查 | 模型检查 | `node verify/watchdog-gate.check.mjs gate` | 84 states / 10 allowed / 74 refused | 2026-12-28 | `evidence/P1-001.json` |

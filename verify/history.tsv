@@ -1798,3 +1798,40 @@ ts	id	event	commit	hash	note	result
 2026-12-28T05:20:24Z	release-dispatch	sync	41131bc	560cb98ba418eb3f	Read the latest change to test/workflows.test.mjs: the pages.yml cases now also pin main-only build/deploy, verify:static in build and a single pages concurrency group (parallel session); release.yml unchanged. Check rerun green.	holds
 2026-12-28T05:33:31Z	ledger-states	run	9b556b2	677711fb92bed50c	exit 0, 14.4 s	holds
 2026-12-28T05:33:45Z	ledger-states	sync	9b556b2	677711fb92bed50c	Read the change: test/verify.test.mjs's shellEnv test now asserts cmd.exe on Windows first and only asserts the prepend when findSh() found a shell; no change to lib/verify.mjs. Check rerun green.	holds
+2026-12-28T06:46:03Z	msg-copies	amend	2009bb8	e751958c0feb0c9a	was {"property":"The message in the README, its 19 translations and docs/pipeline.md is exactly what the code prints for the sample run","covers":"scripts/readme-message.mjs,scripts/readme-sample.mjs","command":"node scripts/readme-message.mjs --check","level":"sampled"} evidence: 3842333 removed the 19 translations; docs/i18n holds only README.en.md, which scripts/readme-message.mjs reads with README.md and docs/pipeline.md	unchecked
+2026-12-28T06:46:03Z	msg-copies	run	2009bb8	e751958c0feb0c9a	exit 0, 0.4 s	holds
+2026-12-28T06:46:34Z	msg-copies	sync	2009bb8	e751958c0feb0c9a	Read readme-message.mjs: it compares README.md, docs/i18n/README.en.md and docs/pipeline.md with chatSummary(SAMPLE); --check exits 0 after the wording fix	holds
+2026-12-28T07:27:47Z	ledger-states	run	2009bb8	de843cd6673f25cd	exit 0, 19.6 s	holds
+2026-12-28T07:28:28Z	ledger-states	sync	2009bb8	de843cd6673f25cd	read lib/verify.mjs runRow: now spawns the shell and kills the whole process tree on timeout; reran green on the new code	holds
+2026-12-28T07:28:28Z	red-proof	run	2009bb8	b75969c383d108ae	exit 0, 16.1 s	holds
+2026-12-28T07:28:45Z	red-proof	sync	2009bb8	b75969c383d108ae	read lib/verify.mjs runRow: now spawns the shell and kills the whole process tree on timeout; reran green on the new code	holds
+2026-12-28T07:28:45Z	verify-help	run	2009bb8	db2594a852ec08c8	exit 0, 20.1 s	holds
+2026-12-28T07:29:06Z	verify-help	sync	2009bb8	db2594a852ec08c8	read lib/verify.mjs runRow: now spawns the shell and kills the whole process tree on timeout; reran green on the new code	holds
+2026-12-28T07:29:06Z	mutate-all-refusals	run	2009bb8	404e3b4339f80804	exit 0, 8 s	holds
+2026-12-28T07:29:15Z	mutate-all-refusals	sync	2009bb8	404e3b4339f80804	read lib/verify.mjs runRow: now spawns the shell and kills the whole process tree on timeout; reran green on the new code	holds
+2026-12-28T07:29:16Z	mutate-copies	run	2009bb8	356682ce61105dd4	exit 0, 22.3 s	holds
+2026-12-28T07:29:39Z	mutate-copies	sync	2009bb8	356682ce61105dd4	read lib/verify.mjs runRow: now spawns the shell and kills the whole process tree on timeout; reran green on the new code	holds
+2026-12-28T07:29:39Z	ledger-history-grows	run	2009bb8	fdbfdbc0cd6a5e3c	exit 0, 3.8 s	holds
+2026-12-28T07:29:43Z	ledger-history-grows	sync	2009bb8	fdbfdbc0cd6a5e3c	read lib/verify.mjs runRow: now spawns the shell and kills the whole process tree on timeout; reran green on the new code	holds
+2026-12-28T07:29:44Z	ledger-sync-twice	run	2009bb8	cac0316c3779c7e1	exit 0, 2.7 s	holds
+2026-12-28T07:29:47Z	ledger-sync-twice	sync	2009bb8	cac0316c3779c7e1	read lib/verify.mjs runRow: now spawns the shell and kills the whole process tree on timeout; reran green on the new code	holds
+2026-12-28T07:29:47Z	ledger-status-exit	run	2009bb8	fdbfdbc0cd6a5e3c	exit 0, 6.3 s	holds
+2026-12-28T07:29:54Z	ledger-status-exit	sync	2009bb8	fdbfdbc0cd6a5e3c	read lib/verify.mjs runRow: now spawns the shell and kills the whole process tree on timeout; reran green on the new code	holds
+2026-12-28T07:29:54Z	ledger-stale-by-bytes	run	2009bb8	54ea07356ec5fb6f	exit 0, 2.5 s	holds
+2026-12-28T07:29:57Z	ledger-stale-by-bytes	sync	2009bb8	54ea07356ec5fb6f	read lib/verify.mjs runRow: now spawns the shell and kills the whole process tree on timeout; reran green on the new code	holds
+2026-12-28T07:29:57Z	ledger-text-roundtrip	run	2009bb8	21bf4099bf1d5bb9	exit 0, 1.7 s	holds
+2026-12-28T07:29:59Z	ledger-text-roundtrip	sync	2009bb8	21bf4099bf1d5bb9	read lib/verify.mjs runRow: now spawns the shell and kills the whole process tree on timeout; reran green on the new code	holds
+2026-12-28T09:29:46Z	ledger-states	run	5f8b34f	932987ab9af77b66	exit 0, 12.1 s	holds
+2026-12-28T09:29:59Z	ledger-states	sync	5f8b34f	932987ab9af77b66	read lib/verify.mjs runRow: detached group signal pass-through and SIGKILL fallback added; reran green on the new code	holds
+2026-12-28T09:29:59Z	red-proof	run	5f8b34f	8f3449ff85a106ed	exit 0, 7.4 s	holds
+2026-12-28T09:30:07Z	red-proof	sync	5f8b34f	8f3449ff85a106ed	read lib/verify.mjs runRow: detached group signal pass-through and SIGKILL fallback added; reran green on the new code	holds
+2026-12-28T09:30:07Z	ledger-history-grows	run	5f8b34f	d21861dfae7ca805	exit 0, 3 s	holds
+2026-12-28T09:30:10Z	ledger-history-grows	sync	5f8b34f	d21861dfae7ca805	read lib/verify.mjs runRow: detached group signal pass-through and SIGKILL fallback added; reran green on the new code	holds
+2026-12-28T09:30:11Z	ledger-sync-twice	run	5f8b34f	61f2ee8c05339c0e	exit 0, 2.1 s	holds
+2026-12-28T09:30:13Z	ledger-sync-twice	sync	5f8b34f	61f2ee8c05339c0e	read lib/verify.mjs runRow: detached group signal pass-through and SIGKILL fallback added; reran green on the new code	holds
+2026-12-28T09:30:13Z	ledger-status-exit	run	5f8b34f	d21861dfae7ca805	exit 0, 5.4 s	holds
+2026-12-28T09:30:19Z	ledger-status-exit	sync	5f8b34f	d21861dfae7ca805	read lib/verify.mjs runRow: detached group signal pass-through and SIGKILL fallback added; reran green on the new code	holds
+2026-12-28T09:30:20Z	ledger-stale-by-bytes	run	5f8b34f	5b9d1bfea46a2fc9	exit 0, 2.9 s	holds
+2026-12-28T09:30:23Z	ledger-stale-by-bytes	sync	5f8b34f	5b9d1bfea46a2fc9	read lib/verify.mjs runRow: detached group signal pass-through and SIGKILL fallback added; reran green on the new code	holds
+2026-12-28T09:30:23Z	ledger-text-roundtrip	run	5f8b34f	55d0223fe8beb6c3	exit 0, 1.9 s	holds
+2026-12-28T09:30:25Z	ledger-text-roundtrip	sync	5f8b34f	55d0223fe8beb6c3	read lib/verify.mjs runRow: detached group signal pass-through and SIGKILL fallback added; reran green on the new code	holds

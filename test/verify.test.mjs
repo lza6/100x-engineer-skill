@@ -133,7 +133,7 @@ test('amend needs evidence, keeps the old wording in the log and leaves the prop
   box.cleanup();
 });
 
-test('a row that is wrong is refused in a sentence that says what to do, and a run, a sync and a waiver leave the record they should', () => {
+test('a row that is wrong is refused in a sentence that says what to do, and a run, a sync and a waiver leave the record they should', async () => {
   const box = sandbox();
   const root = box.project;
   write(path.join(root, 'src', 'pay.mjs'), 'export const pay = 1;\n');
@@ -164,13 +164,13 @@ test('a row that is wrong is refused in a sentence that says what to do, and a r
   const note = 'read the change, only a comment moved';
   assert.deepEqual(syncRow(root, row, 'short').errors, ['--note must say what you read and why the property still describes the code']);
   assert.deepEqual(syncRow(root, row, note).errors, ['the last run of pay-rule is unchecked. Run it and get green before moving the sync forward']);
-  assert.equal(runRow(root, row).ok, true);
+  assert.equal((await runRow(root, row)).ok, true);
   assert.equal(row.status, 'holds');
   const pay = path.join(root, 'src', 'pay.mjs');
   fs.appendFileSync(pay, '// a later edit\n');
   assert.deepEqual(syncRow(root, row, note).errors, ['the covered code changed after the last green run of pay-rule. Run it again on the code as it is now, then sync']);
   assert.equal(rowState(root, row).state, 'stale');
-  assert.equal(runRow(root, row).ok, true);
+  assert.equal((await runRow(root, row)).ok, true);
   assert.deepEqual(syncRow(root, row, note).errors, []);
   assert.equal(row.covers_hash, hashCovers(root, ['src/pay.mjs']).hash, 'the sync moved to the code as it is');
   assert.equal(rowState(root, row).state, 'unproven', 'green and current, but it has never failed on a defect');
@@ -184,7 +184,7 @@ test('a row that is wrong is refused in a sentence that says what to do, and a r
   assert.match(amendRow(root, row, { level: 'proved' }, 'a test shows what the check does').errors.join(' '), /^level must be one of exhaustive, bounded, sampled\./, 'a change that would make the row wrong is refused with the reason');
   assert.deepEqual(amendRow(root, row, { command: 'node src/fail.mjs' }, 'the check now fails on purpose, for this test').errors, []);
   assert.equal(row.status, 'unchecked');
-  const failed = runRow(root, row);
+  const failed = await runRow(root, row);
   assert.deepEqual([failed.ok, failed.note, row.status], [false, 'exit 3', 'broken']);
   assert.match(rowState(root, row).why, /^the last run failed at /);
   assert.deepEqual(readHistory(root).map((line) => [line.event, line.result]), [['add', 'unchecked'], ['run', 'holds'], ['run', 'holds'], ['sync', 'holds'], ['amend', 'unchecked'], ['run', 'broken']]);
@@ -344,5 +344,35 @@ test('finish asks for a ledger row by default, accepts a waiver with its reason,
   const off = cli(['finish', '--check'], { cwd: box.project, env: box.env });
   assert.doesNotMatch(off.out + off.err, /ledger\.tsv is empty/);
   assert.match(off.out + off.err, /property checks are switched off \(verify\.enabled false\), so nothing was verified/);
+  box.cleanup();
+});
+
+test('a run that times out stops the whole process tree it started, not only the shell', { skip: findSh() ? false : 'no POSIX shell on this machine' }, async () => {
+  const box = sandbox();
+  const root = box.project;
+  write(path.join(root, 'src', 'pay.mjs'), 'export const pay = 1;\n');
+  // The check is a node child of the sh, like the lifecycle rows, with a marker in its command line: a process left behind is found
+  // from its command line alone, not from a file it may or may not have had time to write when the timer fires late under load.
+  const marker = '137.42';
+  const command = `node -e "require('fs').writeFileSync('started.txt', 'x'); setTimeout(() => {}, 60000)" ${marker}`;
+  assert.deepEqual(addRow(root, { id: 'slow-rule', kind: 'invariant', property: 'A slow check ends when its time is up', covers: 'src/pay.mjs', command, level: 'sampled' }).errors, []);
+  const row = readLedger(root).find((one) => one.id === 'slow-rule');
+  const result = await runRow(root, row, { timeoutMs: 1500 });
+  assert.equal(result.ok, false);
+  assert.match(result.note, /timed out/);
+  assert.ok(fs.existsSync(path.join(root, 'started.txt')), 'the check started its node child before the timeout');
+  const leftover = () => {
+    if (process.platform === 'win32') {
+      const out = spawnSync('powershell.exe', ['-NoProfile', '-Command', `(Get-CimInstance Win32_Process -Filter "Name='node.exe'" | Where-Object { $_.CommandLine -like '*${marker}*' } | Measure-Object).Count`], { encoding: 'utf8' }).stdout.trim();
+      return /^\d+$/.test(out) ? Number(out) : -1;
+    }
+    return spawnSync('ps', ['-eo', 'args'], { encoding: 'utf8' }).stdout.split('\n').filter((line) => line.includes(marker)).length;
+  };
+  let count = leftover();
+  for (let i = 0; i < 10 && count !== 0; i += 1) {
+    await new Promise((resolve) => setTimeout(resolve, 300));
+    count = leftover();
+  }
+  assert.equal(count, 0, 'a child the check started survived the timeout');
   box.cleanup();
 });

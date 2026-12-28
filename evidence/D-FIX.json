@@ -1,0 +1,59 @@
+{
+  "task_id": "D-FIX",
+  "status": "passed",
+  "timestamp": "2026-12-28T16:00:00+08:00",
+  "round": "处刑审查（模式 B，2026-12-28）裁定 ⚠️ 修了再上：D-01(P1)、D-02(P2)、D-03(P2)、D-04(P2) 修复；D-05 补记；D-06/D-07 记入已知限制",
+  "commands_executed": [
+    {"cmd": "node bin/100x.mjs verify amend msg-copies --property \"The message in the README, the English archive docs/i18n/README.en.md and docs/pipeline.md is exactly what the code prints for the sample run\" --evidence \"3842333 removed the 19 translations; docs/i18n holds only README.en.md, which scripts/readme-message.mjs reads with README.md and docs/pipeline.md\"", "exit_code": 0, "raw_output_tail": "amended msg-copies, and it is unchecked until it runs again. The old wording is in verify/history.tsv"},
+    {"cmd": "node bin/100x.mjs verify run msg-copies", "exit_code": 0, "raw_output_tail": "pass  msg-copies. invariant, sampled, exit 0"},
+    {"cmd": "node bin/100x.mjs verify sync msg-copies --note \"…\"", "exit_code": 0, "raw_output_tail": "synced msg-copies to the code as it is now"},
+    {"cmd": "grep -n translations verify/ledger.tsv", "exit_code": 1, "raw_output_tail": "(no output: the property no longer claims 19 translations)"},
+    {"cmd": "node scripts/readme-message.mjs --check", "exit_code": 0, "raw_output_tail": "(no output, exit 0)"},
+    {"cmd": "node --test test/readme.test.mjs", "exit_code": 0, "raw_output_tail": "tests 7, pass 7, fail 0"},
+    {"cmd": "node --test test/readme-spec.test.mjs (after the order guard; swap two adjacent spec blocks, then restored)", "exit_code": 1, "raw_output_tail": "after swapping two adjacent markdown blocks in readme.spec.json the test fails: the markdown blocks appear in README.md in the spec order; restored from backup -> tests 6, pass 6, fail 0"},
+    {"cmd": "node --test test/verify.test.mjs (before the runRow fix, the first timeout-test shape with a grandchild.txt marker)", "exit_code": 1, "raw_output_tail": "FAIL a grandchild the check started survived the timeout: true !== false"},
+    {"cmd": "node --test test/verify.test.mjs (after the runRow fix; the test now uses a node -e child with the 137.42 marker in its command line)", "exit_code": 0, "raw_output_tail": "tests 16, pass 16, fail 0"},
+    {"cmd": "node bin/100x.mjs verify run <id> + verify sync <id> (rows covering lib/verify.mjs after runRow changed, then after the signal pass-through edit)", "exit_code": 0, "raw_output_tail": "10 rows then 7 rows, all pass and sync; verify status exit 0"},
+    {"cmd": "node bin/100x.mjs verify status", "exit_code": 0, "raw_output_tail": "110 holds + 4 waived"},
+    {"cmd": "grep -n '1273\\|1220\\|1265' test_ledger.md workflow_status.md", "exit_code": 1, "raw_output_tail": "(no output: the stale numbers are gone)"},
+    {"cmd": "grep -c 待执行 docs/计划书/下一步改进指南.md", "exit_code": 1, "raw_output_tail": "0"},
+    {"cmd": "node --test test/readme*.test.mjs test/sponsors.test.mjs test/readme-spec.test.mjs", "exit_code": 0, "raw_output_tail": "tests 25, pass 25, fail 0"},
+    {"cmd": "npm test (after the D-04 test rewrite and the SIGINT pass-through)", "exit_code": 0, "raw_output_tail": "tests 1278, pass 1270, fail 0, skipped 8, duration_ms 462515"},
+    {"cmd": "node bin/100x.mjs validate --prose", "exit_code": 0, "raw_output_tail": "validate ok. prose lint ok"}
+  ],
+  "files_changed": [
+    "lib/verify.mjs",
+    "lib/commands/verify.mjs",
+    "test/verify.test.mjs",
+    "test/readme-spec.test.mjs",
+    "scripts/readme-message.mjs",
+    "verify/ledger.tsv",
+    "verify/history.tsv",
+    "test_ledger.md",
+    "workflow_status.md",
+    "docs/计划书/下一步改进指南.md",
+    "evidence/P1-001.json",
+    "evidence/P1-002.json",
+    "evidence/P2-003.json"
+  ],
+  "tests": [
+    {"name": "test/verify.test.mjs: a run that times out stops the whole process tree it started, not only the shell", "type": "unit (timeout tree kill)", "status": "pass", "evidence": "red before the fix, green after (spawnShell + killTree); the test uses a node -e child with a 137.42 command-line marker so it does not race the timer under load"},
+    {"name": "test/readme-spec.test.mjs: the markdown blocks appear in README.md in the spec order, and two swapped blocks fail the order check", "type": "static guard", "status": "pass", "evidence": "cursor walk firstOutOfOrder + swapped-blocks negative case; swap of readme.spec.json adjacent blocks fails the suite, restore passes"},
+    {"name": "test/readme.test.mjs / test/verify.test.mjs / test/readme-spec.test.mjs", "type": "unit + static", "status": "pass", "evidence": "7 + 16 + 6 tests, 0 fail"}
+  ],
+  "coverage_summary": null,
+  "seams_touched": [
+    "lib/verify.mjs runRow: spawnSync -> spawnShell + killTree (POSIX detached process group / Windows taskkill /T /F), returns Promise; lib/commands/verify.mjs awaits it",
+    "lib/verify.mjs covers rows: 10 ledger rows re-run and synced after the code change",
+    "scripts/readme-message.mjs header comment updated to the files the check reads",
+    "docs/计划书/下一步改进指南.md §9 statuses 待执行 -> 已完成 (except P3-002 blocked), §16 heading renamed 验收项清单, decision rows updated"
+  ],
+  "mock_scenarios_covered": null,
+  "browser_validation": null,
+  "limitations": [
+    "D-06 (94 sync notes from 34 group templates) and D-07 (lifecycle rows have no platform column) stay as known limits; they are ledger-format limits, recorded in workflow_status.",
+    "P3-002 bakeoff blocked: @cursor/sdk 1.4.2 installed via 100x helper setup, but 100x helper login was cancelled/not approved and CURSOR_API_KEY is unset.",
+    "Windows: taskkill /T reaches the sh's direct children (the node checks, as the lifecycle rows spawn them). MSYS sh's own fork children (&, subshells) do not hang off the sh in the Windows process table, so those are not killed by taskkill /T; the timeout test covers the sh -> node shape only.",
+    "POSIX: the child runs in its own process group; Ctrl+C is passed through to the group by a SIGINT/SIGTERM handler in runRow (killTree, then exit 130), and a group SIGKILL follows 2 s after the SIGTERM if the child has not closed."
+  ]
+}

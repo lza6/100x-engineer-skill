@@ -4,7 +4,7 @@
   "timestamp": "2026-12-28T12:35:00+08:00",
   "commands_executed": [
     {"cmd": "node scripts/trust-badges.mjs --check", "exit_code": 0, "raw_output_tail": "The studio badges match docs/readme/checks.md."},
-    {"cmd": "node --test test/readme*.test.mjs test/sponsors.test.mjs test/readme-spec.test.mjs", "exit_code": 0, "raw_output_tail": "63 + 3 tests, 0 fail"},
+    {"cmd": "node --test test/readme*.test.mjs test/sponsors.test.mjs test/readme-spec.test.mjs", "exit_code": 0, "raw_output_tail": "tests 25, pass 25, fail 0, skipped 0"},
     {"cmd": "rg -n 'README\\.(ar|bn|de|es|fr|hi|id|it|ja|ko|nl|pl|pt|ru|th|tr|uk|vi|zh)\\.md' docs/readme/readme.spec.json docs/readme/claims.json", "exit_code": 1, "raw_output_tail": "(no output: no removed-locale README is named; exit 1 is rg's no-match)"}
   ],
   "files_changed": [
@@ -13,7 +13,7 @@
     "CONTRIBUTING.md"
   ],
   "tests": [
-    {"name": "test/readme-spec.test.mjs", "type": "static guard", "status": "pass", "evidence": "3 tests pass: paths exist; no removed locale; language switch equals README's <sub> line"},
+    {"name": "test/readme-spec.test.mjs", "type": "static guard", "status": "pass", "evidence": "6 tests pass: paths exist; no removed locale; language switch equals README's <sub> line; every markdown block is in README.md; the component copy is Chinese; the blocks appear in README.md in the spec order"},
     {"name": "test/readme.test.mjs / readme-links / sponsors / trust-badges / readme-top / validate", "type": "static", "status": "pass", "evidence": "all pass"}
   ],
   "coverage_summary": null,

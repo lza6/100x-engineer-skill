@@ -3,11 +3,11 @@
   "status": "passed",
   "timestamp": "2026-12-28T12:35:00+08:00",
   "commands_executed": [
-    {"cmd": "node --test test/readme-spec.test.mjs", "exit_code": 0, "raw_output_tail": "3 tests, 3 pass, 0 fail (every repository path ... exists | links to the English archive and to no removed language | the language switch ... is the line the Chinese README shows)"}
+    {"cmd": "node --test test/readme-spec.test.mjs", "exit_code": 0, "raw_output_tail": "6 tests, 6 pass, 0 fail (every repository path ... exists | links to the English archive and to no removed language | the language switch ... is the line the Chinese README shows | every markdown block is in README.md | the component copy is Chinese | the markdown blocks appear in README.md in the spec order)"}
   ],
   "files_changed": ["test/readme-spec.test.mjs"],
   "tests": [
-    {"name": "test/readme-spec.test.mjs", "type": "static guard", "status": "pass", "evidence": "3 pass in ~1.7 s"}
+    {"name": "test/readme-spec.test.mjs", "type": "static guard", "status": "pass", "evidence": "6 pass"}
   ],
   "coverage_summary": null,
   "seams_touched": ["guards docs/readme/readme.spec.json + claims.json against dead paths and removed-locale links on npm run test:fast"],

@@ -1,4 +1,4 @@
-// The final message of a made-up run appears as plain text in the README, in the 19 translated READMEs and in docs/pipeline.md. The code prints it, so
+// The final message of a made-up run appears as plain text in the README, in the English archive under docs/i18n and in docs/pipeline.md. The code prints it, so
 // these copies are written from the code and never by hand, and test/readme.test.mjs fails when one of them differs.
 //
 //   node scripts/readme-message.mjs            write the message into every copy

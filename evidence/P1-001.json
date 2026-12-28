@@ -20,7 +20,7 @@
     "verify/watchdog-gate.check.mjs"
   ],
   "tests": [
-    {"name": "test/verify.test.mjs", "type": "unit", "status": "pass", "evidence": "14 tests pass, incl. new test: 'a row command is written for sh: a variable set before the command reaches it under the shell the tool finds, on every system'"},
+    {"name": "test/verify.test.mjs", "type": "unit", "status": "pass", "evidence": "16 tests pass, incl. new tests: 'a row command is written for sh: a variable set before the command reaches it under the shell the tool finds, on every system'; 'a POSIX shell on Windows gets its own folder first on PATH, so the tools it calls (tee, cat, sleep) are found outside Git Bash'; 'a run that times out stops the whole process tree it started, not only the shell'"},
     {"name": "node verify/watchdog-gate.check.mjs gate", "type": "model check", "status": "pass", "evidence": "84 states, 10 allowed, 74 refused"},
     {"name": "node verify/lifecycle.mjs (WSL, 13 properties)", "type": "bounded state search", "status": "pass", "evidence": "1884 steps in 104.9 s, 0 failures"},
     {"name": "node bin/100x.mjs verify status", "type": "ledger gate", "status": "pass", "evidence": "exit 0; 110 holds + 4 waived"}
