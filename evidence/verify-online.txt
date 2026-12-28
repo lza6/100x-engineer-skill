@@ -53,9 +53,10 @@ PASS sitemap-0 200 — status 200
 PASS sitemap-0 42 locs — 42
 PASS sitemap-0 84 alternates — 84
 PASS og image 200
+PASS built-with screenshot 200 — status 200
 PASS unknown path 404 — status 404
 {
-  "total": 56,
-  "passed": 56,
+  "total": 57,
+  "passed": 57,
   "failed": []
 }

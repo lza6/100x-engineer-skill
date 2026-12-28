@@ -12,14 +12,14 @@
 | ID | 标准 | 状态 | 证据 |
 |---|---|---|---|
 | A-01 | 42 条路由构建；title / description / canonical / hreflang / OG / JSON-LD 全过 | 通过 | `evidence/verify-static.txt` |
-| A-02 | 站内链接 1236 条 0 失效；锚点 0 缺失 | 通过 | `evidence/verify-static.txt` |
+| A-02 | 站内链接 1248 条 0 失效；锚点 0 缺失 | 通过 | `evidence/verify-static.txt` |
 | A-03 | E2E 32/32：双语、3D 挂载、reduced-motion、移动端、深色、键盘、axe | 通过 | `evidence/verify-e2e.txt`、`evidence/screenshots/` |
 | A-04 | 本地压测 errors=0、p95 ≤ 100ms | 通过（3193 QPS / p95 11.31ms） | `evidence/verify-load.txt` |
 | A-05 | 仓库门禁：validate / validate --prose / skill-lint / eslint / workflows.test | 通过 | 见 `test_ledger.md` T-06..T-09 |
 | A-06 | GitHub Pages workflow 已加；Pages 已启用（build_type=workflow）；push 后部署成功 | 通过（pages success 49s） | `evidence/V10-push.json` |
-| A-07 | 线上 URL 200 验证（zh / en / 文档触发） | 通过（56/56） | `evidence/verify-online.txt` |
+| A-07 | 线上 URL 200 验证（zh / en / 文档触发） | 通过（57/57） | `evidence/verify-online.txt` |
 | A-08 | tag + release | 通过（`site-v1.0.0`） | `evidence/V12-release.json` |
-| A-09 | 独立审查 Approve | 审查中 | — |
+| A-09 | 独立审查 Approve | 第 1 轮 Request Changes → 已修（`9b556b2`）→ 第 2 轮复验中 | 计划书 §18 |
 | A-10 | 全量 fast 套件（test:fast 等价） | 通过（1273 tests / 1220 pass / 0 fail / 53 skip） | `test_ledger.md` T-10 |
 
 ## 任务表
@@ -34,10 +34,10 @@
 | V5 | 页面 / 组件 / 3D / 动效实现 | V4 | 完成 | site/src |
 | V6 | SEO 技术项（sitemap / robots / canonical / hreflang / OG / JSON-LD / 404） | V4 | 完成 | `evidence/V7-verify-static.json` |
 | V7 | 本地验证（build + static + E2E + axe + 压测） | V5,V6 | 完成 | `evidence/V7-*.json` |
-| V8 | 独立审查 + 修复 | V7 | 进行中 | 独立审查子代理已启动（只读） |
+| V8 | 独立审查 + 修复 | V7 | 第 1 轮 Request Changes → 修复 `9b556b2` → 第 2 轮复验中 | 计划书 §18 |
 | V9 | GitHub Pages workflow + 启用 Pages | V6 | 完成（enable）/ workflow 已写 | `pages` API build_type=workflow |
 | V10 | 提交推送 + CI 观察 | V7,V9 | 完成（ci 排队中） | `evidence/V10-push.json`、`3dd5b63` |
-| V11 | 线上验证 | V10 | 完成（56/56） | `evidence/V11-online.json` |
+| V11 | 线上验证 | V10 | 完成（57/57） | `evidence/V11-online.json` |
 | V12 | tag + release | V10 | 完成 | `evidence/V12-release.json` |
 | V13 | 文档收尾（计划书 v2.0、workflow_status、evidence） | 全部 | 完成 | 计划书 §11–§17 |
 
@@ -55,10 +55,14 @@
 - 2026-12-28 12:37：push `3dd5b63` → pages success 49s、scorecard success、audit-status success；ci queued。
 - 2026-12-28 12:45：线上 `verify-online.mjs` 56/56；12:50 tag `site-v1.0.0` + release；12:51 加 CSP meta + 统计环境变量开关后重跑 static ok / e2e 32/32。
 - 2026-12-28 12:55：`npm audit --omit=dev`（npmjs registry）9 条告警（astro 5.18.2 等；修复需 astro 7 破坏性升级）→ 记 §17 限制。
+- 2026-12-28 13:15：独立审查第 1 轮 → **Request Changes**（built-with 截图 404、hreflang 不一致、tsconfig 空转、heading 顺序、pages.yml 守卫、E2E 弱断言等）。
+- 2026-12-28 13:18–13:26：逐条修复 → build 43 页；verify-static ok（1248 内链）；verify-e2e 32/32（axe 全级别 0 违例）；verify-load ok（p95 51.1ms）；workflows.test 13/13；eslint clean。push `9b556b2` → pages success 43s。
+- 2026-12-28 13:35：线上 `verify-online.mjs` 57/57（含 built-with 截图 200）；第 2 轮审查子代理已启动。
 
 ## 审查发现
 
-- 独立审查（只读子代理）进行中，结果回填后更新此节。
+- 第 1 轮（审查 `3dd5b63`）：Verdict **Request Changes**。阻塞：`docs/built-with` 10 张截图 404 + verify-static 相对路径漏检；另有 hreflang/sitemap 不一致、根 tsconfig 空转、侧栏 h2 在 h1 前、pages.yml 任意 ref 可部署且不跑静态门禁、E2E 弱断言等 → 全部修复于 `9b556b2`（详见计划书 §18）。
+- 第 2 轮：复验中。
 
 ## 阻塞项
 
@@ -67,7 +71,7 @@
 
 ## 下一步
 
-等待独立审查结果 → 若有阻塞项修复 → 收尾提交（c2：CSP + 计划书 v2.0 + evidence）→ 回填审查结论。
+第 2 轮审查结果 → 收尾提交（verify-online 文件名修正 + workflow_status 回填）→ 汇总报告。
 
 ---
 
@@ -113,6 +117,12 @@
 - `lib/verify.mjs` `runRow` 与 `lib/mutate.mjs` `runCommand`：`shell: true` 在 Windows 走 cmd.exe，跑不了 `X100_FAST=1 node …`；改 `lib/proc.mjs` 的 `shellInvocation`（Git sh）；`test/verify.test.mjs` 加 1 条测试。
 - `verify/watchdog-gate.check.mjs`：`import(path.join(...))` 在 Windows 报 `ERR_UNSUPPORTED_ESM_URL_SCHEME`；改 `pathToFileURL(...).href`。
 - 13 条 lifecycle 行：`verify/lifecycle.mjs` ASSUMES 写明「macOS or Linux paths, no Windows」；改在 WSL(Ubuntu, Node 22.23.2) 里 `verify run` + `verify sync`。
+
+## 独立审查（本批次）
+
+- Round 1：Request Changes（无 Blocking）— 2 条 Required：① `shellInvocation` 未带 `withToolsOnPath`（Windows PowerShell 下 Git 工具不在 PATH，`| tee` 类命令 exit 127）② spec 的 5 个 component/row block 仍英文、`dir` 非 zh。已修：`lib/proc.mjs` 导出 `shellEnv`（`spawnShell` / `runRow` / `runCommand` 共用）+ `windowsHide`；component/row 文案中译 + `dir=docs/img/readme/zh`；`test/readme-spec.test.mjs` +2、`test/verify.test.mjs` 加 shellEnv 测试与 skip；29 条覆盖行重跑 + sync。
+- Round 2：**Approve**（无 Critical / Required）。记录：`evidence/REVIEW.md`。
+- 未处理（不阻塞）：无 sh 的 Windows 上 `runRow` 仍静默回退 cmd.exe（建议 requireSh / NO_SH 提示）；块匹配为子串级。
 
 ## 边界
 

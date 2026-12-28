@@ -62,7 +62,7 @@ check("sitemap-0 84 alternates", alternates === 84, String(alternates));
 const og = await get("/img/brand/social-preview.png");
 check("og image 200", og.status === 200);
 
-const shot = await fetch(`${ORIGIN}/img/readme/pictures/shot-bonworks.jpg`, { method: "HEAD" });
+const shot = await fetch(`${ORIGIN}/img/readme/pictures/shot-boneworks.jpg`, { method: "HEAD" });
 check("built-with screenshot 200", shot.status === 200, `status ${shot.status}`);
 
 const missing = await get("/definitely-not-a-page/");
