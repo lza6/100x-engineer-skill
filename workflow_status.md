@@ -167,6 +167,7 @@
 | D-06 / D-07 | sync 备注组模板 / lifecycle 行无平台列 → 已知限制 | 记录 | — |
 | UI 深审 | `site/scripts/verify-ui-deep.mjs`：线上 e9e103d，7 页 149 个去重可见链接逐一点击，hash 21/21、站内 108/108 到 200、外链 5/5 200、失败 0；移动端 `details.mobile-nav` 开合正常 | 通过 | `evidence/ui-deep-review.json` / `.md`、`evidence/screenshots/ui-deep-*.png` |
 | P3-002 bakeoff | @cursor/sdk 已装；`100x helper login` 未批准 → 阻塞 | 阻塞 | `helper models` 报 no valid login |
+| CI 68f20a1 | ci：lint / ubuntu-22 / ubuntu-24 / windows-22 / coderabbit / skill-lint / scorecard success；`test (macos-latest, 22)` 与 `(macos-latest, 24)` 被取消（runner 容量，fork 环境）→ ci-green 失败；pages success、audit-status success、scorecard success | 记录（环境） | `gh run list` 52273229857 |
 
 ---
 
