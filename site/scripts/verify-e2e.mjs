@@ -262,7 +262,7 @@ try {
     await page.addScriptTag({ path: axePath });
     const violations = await page.evaluate(async () => {
       const res = await window.axe.run(document, {
-        runOnly: { type: "tag", values: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"] },
+        runOnly: { type: "tag", values: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "best-practice"] },
       });
       return res.violations.map((v) => ({ id: v.id, impact: v.impact, nodes: v.nodes.length }));
     });
@@ -372,7 +372,7 @@ try {
   await mpage.addScriptTag({ path: path.join(SITE, "node_modules", "axe-core", "axe.min.js") });
   const mobileAxe = await mpage.evaluate(async () => {
     const res = await window.axe.run(document, {
-      runOnly: { type: "tag", values: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"] },
+      runOnly: { type: "tag", values: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "best-practice"] },
     });
     return res.violations.map((v) => ({ id: v.id, impact: v.impact, nodes: v.nodes.length }));
   });

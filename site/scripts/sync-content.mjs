@@ -162,12 +162,28 @@ function normalizeHeadingLevels(body) {
   );
 }
 
+// 空表头单元格（plans-and-setup 的 `| | 常规与 lite | …`）会被 axe best-practice 的
+// empty-table-header 告警；给屏幕阅读器一个列名，视觉上仍是空表头。
+function labelEmptyTableHeaders(body, lang) {
+  const label = lang === 'en' ? 'Item' : '项目';
+  return mapOutsideCode(body, (chunk) => {
+    const lines = chunk.split('\n');
+    for (let i = 0; i + 1 < lines.length; i += 1) {
+      if (/^\|\s*\|/.test(lines[i]) && /^\|[\s:|-]+\|\s*$/.test(lines[i + 1])) {
+        lines[i] = lines[i].replace(/^\|\s*\|/, `| <span class="sr-only">${label}</span> |`);
+      }
+    }
+    return lines.join('\n');
+  });
+}
+
 function writeDoc(lang, slug, groupId, order, desc) {
   const file = sourcePath(slug, lang);
   const { title, body } = parseDoc(file);
   const sourceDir = slug.startsWith('examples/') ? 'docs/examples' : 'docs';
-  const rewritten = rewriteTaskLists(
-    normalizeHeadingLevels(rewriteBody(body, { lang, sourceDir, slugs: ALL_SLUGS })),
+  const rewritten = labelEmptyTableHeaders(
+    rewriteTaskLists(normalizeHeadingLevels(rewriteBody(body, { lang, sourceDir, slugs: ALL_SLUGS }))),
+    lang,
   );
   const front = [
     '---',

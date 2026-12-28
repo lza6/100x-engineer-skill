@@ -47,3 +47,17 @@
 
 - 通过：全部（见上）。
 - 未做：P3-002 bakeoff；tag/发行版；部署（不适用）。
+
+## VIBE 文档站批次（2026-12-28，本会话）
+
+> 详细依据：`计划书/VIBE_UIUX_Framer_SEO_执行指南_v1.0_2026-12-28.md`（v2.2，§11–§21）、`计划书/VIBE_UIUX_docs_site_验收与收官报告_v1.0_2026-12-28.md`、`.agent/memory/*`。
+
+| 项 | 状态 | 证据 |
+|---|---|---|
+| 双语 Astro 文档站 `site/`（42 路由 + 404），线上 https://lza6.github.io/100x-engineer-skill/ | 完成 | `evidence/verify-online.txt` 59/59；`evidence/V4-site-build.json` |
+| 四类验收：UI 截图 / 真实调用 / 真实 E2E / 独立复审 | 完成 | 计划书 §20/§21；`evidence/V17-round3.json` |
+| 门禁：e2e 40/40、static 42 路由 / 1970 内链 / 0 heading 跳级、Lighthouse a11y/SEO 100、load gate ok、npm audit 0 | 完成 | `evidence/verify-*.txt`、`evidence/lighthouse.json`、`evidence/npm-audit.txt` |
+| 独立审查：R1 Request Changes → R2 Approve → 处刑审查 D-01…D-14 → R3 Request Changes → 修 `e9e103d` → R3 复核 Approve | 完成 | 计划书 §18–§21 |
+| tag `site-v1.0.0` + release；Pages workflow（main-only、action SHA 固定）；部署 `e9e103d` / `5f8b34f` success | 完成 | `evidence/V12-release.json`；`gh run list` |
+| 收菜轮：`.agent/rules.md`、`.agent/skills/`×8、`.agent/memory/`×7、`reports/change-report-2026-12-28.html`、`evidence/V18-harvest.json` | 完成 | 本次提交 |
+| 未做/限制 | 统计未启用（无账号）；Search Console 未提交；`ci-green` 红（macOS runner 容量，环境）；见 `.agent/memory/known-issues.md` |

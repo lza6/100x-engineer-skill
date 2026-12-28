@@ -1,0 +1,20 @@
+# decisions.md — 关键决策与理由（ADR 摘要）
+
+> 最近更新：2026-12-28。
+
+| # | 决策 | 理由 | 备选/代价 |
+|---|---|---|---|
+| 1 | 站点：Astro 7.5.3 + React 岛（motion、three），不用整站 SPA | Q2 已确认；内容站零 JS 基线 + 局部交互；SEO 静态输出 | 首屏 JS 137.4KB 超 120KB 预算（React DOM） |
+| 2 | 部署 GitHub Pages 子路径 `base=/100x-engineer-skill`，`pages.yml` workflow 构建 | Q5 已确认；零服务端；免费 | 不能设响应头 → CSP 用 `<meta>` + `unsafe-inline` |
+| 3 | 内容唯一真源 `docs/*.md`(+`.en.md`)，`sync-content.mjs` 构建期改写 | 避免手工双维护；校验 GROUPS 防漏页 | sync 规则改动要重扫全部产物（见 §21 事故） |
+| 4 | frontmatter 用 `docSlug` 不用 `slug` | Astro glob loader 把 `slug` 当 entry id，zh/en 同 slug 撞 id 丢 19 页 | — |
+| 5 | GFM 任务列表改写为 `☑/☐` | 无 label checkbox 触发 axe `label` 违例 | 不能用 `<input>` 的源码语义 |
+| 6 | 「无 `##` 才上提标题」按整篇（去代码块）判定 | 按代码块分段判定会把 `### cursor…pi` 误上提为 `##`（已上线事故） | 加 `verify-static` heading 跳级门禁兜底 |
+| 7 | 3D：hero 在 `load`+`requestIdleCallback` 后加载；`innerWidth <= 820` 不建；同时最多 1 个活动场景 | 首屏不做 752KB 下载；移动端不建 WebGL；与 CSS `max-width:820px` 对齐 | Lighthouse LCP 负载时仍会波动 |
+| 8 | a11y 门禁：axe 全 42 路由（wcag2a/2aa/21a/21aa）+ `emulateMedia reducedMotion`；移动端 details 展开后再跑一次；heading-order 用静态跳级门禁补 | axe WCAG 标签不含 best-practice；动画中途量对比度会 flake | 无人工读屏 |
+| 9 | playwright 固定 `1.65.1`（devDep，本地优先，`~/.100x` 兜底） | 1.66.x 需 chromium-1260（未装）；精确版本与 chromium-1255 匹配 | 升级需同步 `npx playwright install` |
+| 10 | 依赖安全：升 astro 7.5.3 + `@astrojs/react` 7.1.11 + overrides `css-what@8.1.0`/`domutils@4.1.2`；lock 用 npmjs 重装 | scorecard Vulnerabilities floor=10（13 OSV） | 破坏性升级：需全量复验（已做） |
+| 11 | 独立审查：只读子代理，最多 3 轮，未关闭 P1 不得判过；处刑审查单列 | 用户要求；抓出 2 个真实缺陷类（axe 抽样、heading 分段回归） | — |
+| 12 | 统计（Q6）只留 `PUBLIC_PLAUSIBLE_DOMAIN` 开关，不启用 | 无 Plausible 账号；默认 0 第三方脚本 | 需账号后接 |
+| 13 | 并发会话共树：不提交对方文件；`workflow_status.md`/`test_ledger.md` 可携带对方已写段落 | 两会话同时改 README/verify；用户要求互不覆盖 | 对方未提交文件可能引用未跟踪证据 |
+| 14 | 收菜轮新增 `.agent/`、`reports/change-report-*.html`、`evidence/V18-harvest.json` | 主控提示词阶段 6–7 要求；`package.json files` 白名单不会把 `.agent/` 打进 npm 包 | — |

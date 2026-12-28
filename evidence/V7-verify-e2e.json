@@ -1,7 +1,7 @@
 {
   "task_id": "V7-e2e",
   "status": "passed",
-  "timestamp": "2026-12-28T17:15:00+08:00",
+  "timestamp": "2026-12-28T18:10:00+08:00",
   "commands_executed": [
     {
       "cmd": "cd site && node scripts/verify-e2e.mjs",
@@ -24,11 +24,11 @@
       "first Tab focuses skip link; focus screenshot",
       "en home lang + h1 + screenshot",
       "no console errors",
-      "axe all 42 routes: 0 wcag violations (reduced-motion emulated)",
+      "axe all 42 routes: 0 violations (wcag + best-practice; reduced-motion emulated)",
       "reduced-motion: no canvas, fallback set, cards visible, pipeline fallback",
       "mobile 390: no horizontal overflow, side padding, header 60, no WebGL canvas, details nav visible/opens with 19 links and navigates",
       "dark scheme: body bg rgb(11,18,32) + dark doc screenshot",
-      "axe mobile doc page with details nav open: 0 wcag violations"
+      "axe mobile doc page with details nav open: 0 violations (wcag + best-practice)"
     ],
     "perf_observed": {
       "jsFiles": 10,
@@ -58,7 +58,7 @@
       "evidence": "evidence/verify-e2e.txt"
     }
   ],
-  "coverage_summary": "40/40 E2E checks (axe on all 42 routes + mobile details-open, three deferred after load, CTA/TOC clicks, mobile nav)",
+  "coverage_summary": "40/40 E2E checks (axe on all 42 routes + mobile details-open, wcag + best-practice tags; three deferred after load, CTA/TOC clicks, mobile nav)",
   "seams_touched": [],
   "mock_scenarios_covered": [],
   "limitations": [

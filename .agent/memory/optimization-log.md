@@ -1,0 +1,43 @@
+# optimization-log.md — 优化记录、压测基线、研究 backlog
+
+> 最近更新：2026-12-28。
+
+## 性能基线（本地，v2.1/v2.2）
+
+| 指标 | 值 | 时点/条件 |
+|---|---|---|
+| 首屏 JS（请求总和） | 10 文件 / 1,314,289 bytes（约 137.4KB gz） | `verify-e2e` 实测（`evidence/verify-e2e.txt` `perf:` 行） |
+| 首屏 CSS | 10,467 bytes | 同上 |
+| three 加载 | 仅 window load 后 + requestIdleCallback；实测 loadAt ~103–285ms → threeAt ~160–382ms | verify-e2e 断言 `threeAt > loadAt` |
+| 压测（20 并发 × 5s，本地静态） | 3193 QPS / p95 11.31ms（空载）；2869/13.51；720/51.1（机器忙）；gate errors 0 && p95≤100ms | `evidence/verify-load.txt` |
+| Lighthouse（4 targets） | a11y 100 / SEO 100 / best-practices 100 / perf 90–100；LCP 0.76–1.33s；CLS 0；TBT 0–202ms | `evidence/lighthouse.json`（v2.1 时点） |
+| npm audit | 0 vulnerabilities（astro 7.5.3 + overrides） | `evidence/npm-audit.txt` |
+
+## 已做优化
+
+- astro 5.18.2 → 7.5.3 + `@astrojs/react` 7.1.11 + overrides：清 scorecard Vulnerabilities（13 OSV → 0）。
+- three.js 从首屏延迟到 `load`+idle；新增 `innerWidth <= 820` 门；同时最多 1 个 WebGL 场景。
+- 任务列表符号化（去 28 个无 label checkbox）；`github-dark-default` 主题（注释对比度 3.62 → 6.15）。
+- heading 层级规范化（整篇判定）+ `verify-static` 跳级门禁。
+- `sync-content` 计算 stats（14/33/98）替代首页硬编码 97。
+
+## 未做 / 不适用
+
+- 图片格式优化（WebP/AVIF）：站点图片为文档截图，已有 `loading` 属性由 Astro 输出；收益不确定，未做。
+- CDN / 缓存头：GitHub Pages 托管，无控制权，不适用。
+- 服务端限流 / 熔断 / 队列：无服务端，不适用。
+
+## 研究 backlog（Agent 搜实践收菜轮，2026-12-28）
+
+explorer 子代理 1 轮（WebSearch 在本环境无结果，WebFetch 官方文档）。8 条 → 采纳 1、仅记录 1、跳过 2、backlog 4。
+
+| # | 发现 | 来源 | 评估 | 处置 |
+|---|---|---|---|---|
+| 1 | axe 补 `best-practice` 标签（之前只跑 WCAG 标签：heading-order、region、empty-table-header 等从未被检查） | axe-core rule-descriptions | S · 低风险 · 高适用 | **已采纳**：`verify-e2e` 两处 axe 加 `best-practice`；扫出 `/docs/plans-and-setup/`×2 共 6 个空表头 → `sync-content` 的 `labelEmptyTableHeaders` 给空表头格加 `<span class="sr-only">项目/Item</span>` + `.sr-only` 样式；e2e 40/40 复验 |
+| 2 | Lighthouse 加 LCP≤2500 / CLS≤0.1 / TBT≤200 预算门禁 | lighthouse-ci configuration | S · 低风险 | **backlog**：本机负载时 LCP 曾 3.3s、TBT 202ms → 硬门禁会假红；先把 lighthouse 放进独立/CI 机再开 |
+| 3 | 外链定期检查（lychee-action，周跑 warn 级） | lycheeverse/lychee | S · 低风险 | **backlog**：需新增 workflow → 要改 `test/workflows.test.mjs` 白名单；外网抖动，留待单独批次 |
+| 4 | ClientRouter 客户端导航回归 E2E（脚本重挂 / 主题 / 滚动位置） | docs.astro.build view-transitions | S · 低风险 | **backlog**：加 1 条 e2e 即可，v0.3 可选 |
+| 5 | release-please 自动版本 / CHANGELOG | googleapis/release-please | M | **backlog**：站点发布目前靠 tag 手工约定，非阻塞 |
+| 6 | CSP meta 不支持 `frame-ancestors`（点击劫持防护在 Pages 上无解） | MDN CSP/frame-ancestors（last modified 2026-08-27） | S · 仅记录 | 记录到 `known-issues.md`；不为此加脚手架 |
+| 7 | SRI | MDN Subresource Integrity（2026-04-14） | — | 跳过：同源资源 SRI 无意义；ES module 无 integrity 语义；误加会断脚本 |
+| 8 | i18n / sitemap hreflang | Astro sitemap 文档、Google Search Central | — | 已满足（zh-CN/en/x-default 三组） |

@@ -177,6 +177,7 @@
 | `.agent/rules.md` + `.agent/skills/` ×8（add-new-api / add-new-feature / release-checklist / incident-rollback / verification-matrix / code-review-checklist / project-audit-sop / high-concurrency-checklist） | 完成 | `.agent/` |
 | `.agent/memory/` ×7（audit-history / verified-scope / known-issues / optimization-log / change-index / decisions / tested-scope） | 完成 | `.agent/memory/` |
 | `reports/change-report-2026-12-28.html`（8 节 + 10 题测验） | 完成；自测 10/10（100%） | `reports/`、`evidence/screenshots/change-report.png` |
-| Agent 搜实践（explorer 1 轮 → backlog） | 完成 | `.agent/memory/optimization-log.md` §研究 backlog |
+| Agent 搜实践（explorer 1 轮，8 条 → 采纳 1 / 记录 1 / 跳过 2 / backlog 4） | 完成 | `.agent/memory/optimization-log.md` §研究 backlog |
+| 采纳项：axe 加 `best-practice` 标签（verify-e2e ×2）+ `sync-content` 空表头 `sr-only` 标签（6 处）+ `.sr-only` 样式 | 完成；e2e 40/40 复验 | `evidence/verify-e2e.txt`、`evidence/V18-harvest.json` |
 | `project_specs.md` 增 VIBE 文档站批次表 | 完成 | 文件 |
-| 校验：`validate --prose` ok；HTML 渲染截图复核 | 完成 | 命令输出 |
+| 校验：`validate --prose` ok；HTML 渲染截图复核；`npx eslint .` 0 err | 完成 | 命令输出 |

@@ -1,0 +1,36 @@
+# change-index.md — 文件 / 模块变更索引（VIBE 文档站批次）
+
+> 最近更新：2026-12-28。commit 序：`3dd5b63`（站）→ `41131bc` → `9b556b2` → `caceb1f` → `76340f3` → `2009bb8` → `51b8a5b` → `10a4a39` → `e9e103d` → `5f8b34f` → 收菜轮提交。
+
+## site/（新建）
+
+| 路径 | 职责 |
+|---|---|
+| `site/astro.config.mjs` | site/base、i18n、sitemap（zh-CN/en）、shiki 主题 |
+| `site/scripts/sync-content.mjs` | docs → content collection；链接/图片改写；任务列表→☑/☐；heading 规范化；stats；GROUPS 守卫 |
+| `site/scripts/verify-static.mjs` | 42 路由断言、canonical/hreflang/OG/JSON-LD、链接+锚点、heading 跳级门禁 |
+| `site/scripts/verify-e2e.mjs` | Playwright 40 项：双语、3D 延迟、CTA/TOC、移动端 details、axe 42 路由 + 移动端展开态、截图 11 张 |
+| `site/scripts/verify-online.mjs` | 线上 59 项 |
+| `site/scripts/verify-load.mjs` | 本地压测 20 并发×5s，p95≤100ms 门禁 |
+| `site/scripts/lighthouse.mjs` / `playwright.mjs` | Lighthouse 4 targets；playwright 加载 helper（本地优先 + ~/.100x 兜底） |
+| `site/scripts/verify-ui-deep.mjs` | 并发会话的 UI 深审（未提交时属对方） |
+| `site/src/layouts/BaseLayout.astro` | canonical/hreflang/OG/JSON-LD/CSP meta/ClientRouter/统计开关 |
+| `site/src/components/Home.astro`, `FeatureCards.tsx`, `Scene3D.tsx`, `DocPage.astro`, `DocsSidebar.astro`, `DocsIndex.astro`, `Header.astro`, `Footer.astro` | 首页/动效/3D/文档页/侧栏/索引/头尾 |
+| `site/src/pages/**`, `site/src/lib/{site,manifest}.ts`, `site/src/styles/global.css` | 路由、manifest 类型、样式 tokens |
+| `site/package.json`, `site/package-lock.json`, `site/README.md` | 依赖（astro 7.5.3、playwright 1.65.1 等）、lock 全 npmjs、站点说明 |
+
+## 仓库级
+
+| 路径 | 变更 |
+|---|---|
+| `.github/workflows/pages.yml` | 新增：SHA 固定 action、最小权限、main-only、concurrency pages、上传前 `verify:static` |
+| `test/workflows.test.mjs` | 登记 pages.yml 的触发/权限/守卫断言 |
+| `README.md` + `docs/readme/readme.spec.json` | 「## 文档」加在线站点行（spec 与 README 同步） |
+| `docs/i18n/README.en.md` | `## Docs` 补英文在线站点行（`e9e103d`） |
+| `eslint.config.mjs` | ignores 加 site/dist、site/.astro；browser globals（verify-e2e、verify-ui-deep、PerformanceObserver、location） |
+| `tsconfig.json` | 删除（空转） |
+| `计划书/VIBE_UIUX_Framer_SEO_执行指南_v1.0_2026-12-28.md` | v2.2，§11–§21 |
+| `计划书/VIBE_UIUX_docs_site_验收与收官报告_v1.0_2026-12-28.md` | 13 节收官报告 |
+| `workflow_status.md` / `test_ledger.md` | VIBE 任务台账（含并发会话续写段落） |
+| `evidence/V4…V17-*.json`、`evidence/verify-*.txt`、`evidence/lighthouse.json`、`evidence/npm-audit.txt`、`evidence/screenshots/` | 证据 |
+| `.agent/**`、`reports/change-report-2026-12-28.html`、`evidence/V18-harvest.json` | 收菜轮（阶段 6–7）新增 |

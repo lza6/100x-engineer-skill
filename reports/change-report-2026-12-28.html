@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>变更报告 — 100x-engineer-skill 双语文档站（2026-12-28）</title>
+<style>
+  :root{
+    --bg:#f7f6f2; --fg:#1c2330; --muted:#5b6473; --card:#ffffff; --line:#d9dce3;
+    --accent:#1f5eff; --ok:#0f7a3d; --warn:#9a6200; --bad:#b3261e; --code:#f0f1f5;
+    --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{ --bg:#0d1117; --fg:#e6edf3; --muted:#8b949e; --card:#161b22; --line:#30363d;
+      --accent:#6ea8fe; --ok:#3fb950; --warn:#d29922; --bad:#f85149; --code:#1f2630; }
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.65 system-ui,-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+  main{max-width:900px;margin:0 auto;padding:32px 20px 80px}
+  header{border-bottom:2px solid var(--line);padding-bottom:20px;margin-bottom:8px}
+  h1{font-size:28px;line-height:1.25;margin:0 0 8px}
+  h2{font-size:21px;margin:44px 0 12px;padding-top:8px;border-top:1px solid var(--line)}
+  h3{font-size:17px;margin:24px 0 8px}
+  p,li{color:var(--fg)}
+  .meta{color:var(--muted);font-size:14px}
+  .meta a{color:var(--accent)}
+  code{font-family:var(--mono);font-size:.9em;background:var(--code);padding:1px 5px;border-radius:4px}
+  pre{font-family:var(--mono);font-size:13px;line-height:1.5;background:var(--code);border:1px solid var(--line);border-radius:8px;padding:14px 16px;overflow-x:auto}
+  table{border-collapse:collapse;width:100%;margin:12px 0;font-size:14.5px;background:var(--card)}
+  th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+  th{background:var(--code);font-weight:600}
+  .ok{color:var(--ok);font-weight:600}
+  .warn{color:var(--warn);font-weight:600}
+  .bad{color:var(--bad);font-weight:600}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin:14px 0}
+  ol.q{padding-left:22px}
+  ol.q>li{margin:14px 0}
+  .opts{list-style:none;padding-left:0;margin:6px 0 0}
+  .opts li{padding:2px 0}
+  details{margin-top:6px}
+  summary{cursor:pointer;color:var(--accent);font-size:14px}
+  .ans{margin-top:6px;padding:8px 12px;border-left:3px solid var(--ok);background:var(--card);font-size:14.5px}
+  .tag{display:inline-block;font-size:12px;border:1px solid var(--line);border-radius:999px;padding:0 8px;margin-right:6px;color:var(--muted)}
+  footer{margin-top:48px;color:var(--muted);font-size:13px;border-top:1px solid var(--line);padding-top:14px}
+  @media (max-width:640px){ main{padding:20px 14px 60px} h1{font-size:22px} table{font-size:13px} }
+</style>
+</head>
+<body>
+<main>
+<header>
+  <h1>变更报告：100x-engineer-skill 双语文档站 + 四类验收闭环</h1>
+  <p class="meta">
+    日期：2026-12-28 ｜ 仓库：<code>lza6/100x-engineer-skill</code> ｜ 线上：<a href="https://lza6.github.io/100x-engineer-skill/">https://lza6.github.io/100x-engineer-skill/</a><br>
+    关键提交：<code>3dd5b63</code> → <code>9b556b2</code> → <code>76340f3</code> → <code>51b8a5b</code> → <code>10a4a39</code> → <code>e9e103d</code> → <code>5f8b34f</code> ｜ tag <code>site-v1.0.0</code>
+  </p>
+</header>
+
+<section>
+<h2>1. 上下文：为什么做这次变更</h2>
+<p>仓库的 README 与 <code>docs/</code> 是产品的主要说明面，但此前只有 GitHub 上的 Markdown 阅读。用户（经 Q1–Q6 确认）要求把它做成一个可索引、可分享、中英双语的静态文档站：Astro + React 岛、多区域 3D 动效、GitHub Pages 子路径部署、轻量统计开关，并按 P0–P6 走完「发现 → IA → 视觉 → 动效 → 实现 → QA → 上线」。</p>
+<p>交付后又经历两轮对抗式审查：处刑审查（D-01…D-14，全部关闭）和第 3 轮独立复审（Request Changes → 修复 <code>e9e103d</code> → 复核 Approve）。本次收菜轮把「阶段 6–7」要求的仓库内记忆、技能、规则与 HTML 变更报告补齐落盘。</p>
+</section>
+
+<section>
+<h2>2. 直觉：关键决策与取舍</h2>
+<ul>
+  <li><b>内容唯一真源是 <code>docs/*.md</code></b>：<code>site/scripts/sync-content.mjs</code> 在构建期改写（链接、图片、任务列表、标题层级、stats），不手工维护第二份内容。</li>
+  <li><b>零 JS 基线 + 局部孤岛</b>：静态 HTML 可被爬虫直读；交互（motion 卡片）与 3D（three）只在客户端按需挂载——hero 场景等到 <code>window.load</code> + <code>requestIdleCallback</code> 才 <code>import()</code>，且 <code>innerWidth &lt;= 820</code> 不建 WebGL。</li>
+  <li><b>可证伪的门禁</b>：<code>verify-static</code> 断言 42 路由元数据 + 链接/锚点 + <b>heading 跳级</b>；<code>verify-e2e</code> 40 项含 42 路由 axe 与移动端展开态 axe；<code>verify-load</code> 把 <code>p95 ≤ 100ms</code> 写进 exit code；<code>verify-online</code> 59 项打线上。</li>
+  <li><b>代价</b>：首屏 JS 137.4KB gz 超 120KB 预算（React DOM 所致）——记为已知取舍而非缺陷；Lighthouse LCP 在机器负载时波动。</li>
+  <li><b>部署选 GitHub Pages 子路径</b>：零服务端、免费；代价是无法设响应头，CSP 只能用 <code>&lt;meta&gt;</code> 且必须 <code>'unsafe-inline'</code>（Astro 内联引导）。</li>
+</ul>
+</section>
+
+<section>
+<h2>3. 做了什么</h2>
+<table>
+  <tr><th>批次</th><th>内容</th><th>提交</th></tr>
+  <tr><td>站点 P0–P6</td><td><code>site/</code>（Astro 7 + React 岛 + three.js）、sync 脚本、verify-* 脚本、pages.yml、README/spec 站链接</td><td><code>3dd5b63</code> <code>41131bc</code></td></tr>
+  <tr><td>R1 修复</td><td>built-with 截图 404、hreflang/sitemap 对齐、heading 顺序、pages.yml 守卫、E2E 弱断言</td><td><code>9b556b2</code> <code>caceb1f</code></td></tr>
+  <tr><td>依赖安全</td><td>astro 5.18.2 → 7.5.3，@astrojs/react 7.1.11，overrides css-what 8.1.0 / domutils 4.1.2，lock 全 npmjs</td><td><code>76340f3</code></td></tr>
+  <tr><td>处刑审查 D-01…D-14</td><td>任务列表→☑/☐（axe 全 42 路由）、three 延迟 + 宽度门、GROUPS 守卫、移动端 <code>&lt;details&gt;</code> 导航、stats 实时算、playwright 1.65.1 devDep、lighthouse 脚本、link title 保留</td><td><code>51b8a5b</code> <code>10a4a39</code></td></tr>
+  <tr><td>第 3 轮复审修复</td><td><code>normalizeHeadingLevels</code> 改整篇判定（修 judge-commands 的 <code>### → ##</code> 误上提）；verify-static 加 heading 跳级门禁；verify-e2e 加移动端展开态 axe（40 项）；Scene3D 门 <code>&lt;= 820</code>；README.en 站链接</td><td><code>e9e103d</code> <code>5f8b34f</code></td></tr>
+  <tr><td>收菜轮（阶段 6–7）</td><td><code>.agent/rules.md</code>、<code>.agent/skills/</code> ×8、<code>.agent/memory/</code> ×7、本报告、<code>evidence/V18-harvest.json</code>；Agent 搜实践 1 轮 → 采纳 axe <code>best-practice</code> 标签（修 6 处空表头 <code>sr-only</code> 标签）</td><td>（本次提交）</td></tr>
+</table>
+</section>
+
+<section>
+<h2>4. 架构 / 链路图</h2>
+<pre>
+docs/*.md + *.en.md + examples/*.md
+        │  site/scripts/sync-content.mjs   （链接/图片改写 · 任务列表 ☑/☐ · heading 整篇规范化 · stats · GROUPS 守卫）
+        ▼
+site/src/content/docs/{zh,en}/*.md + src/generated/manifest.json + public/img/**
+        │  astro build（Astro 7.5.3 · React 岛 · sitemap i18n zh-CN/en · shiki github-dark-default）
+        ▼
+site/dist/（42 路由 + 404.html）
+        │  node scripts/verify-static.mjs   ← 路由/OG/JSON-LD/链接/锚点/heading 跳级
+        ▼
+.github/workflows/pages.yml（main-only · SHA 固定 action · concurrency: pages）
+        │  upload-pages-artifact ──► deploy-pages ──► https://lza6.github.io/100x-engineer-skill/
+        ▼
+node scripts/verify-online.mjs（59 项）   ← push 后线上复验
+
+QA 旁路：verify-e2e.mjs（Playwright 40 项含 axe×42+移动端展开态）· lighthouse.mjs（4 targets）
+        · verify-load.mjs（20 并发×5s，p95≤100ms 门禁）· npm audit
+</pre>
+</section>
+
+<section>
+<h2>5. 验证证据</h2>
+<table>
+  <tr><th>检查</th><th>结果</th><th>证据</th></tr>
+  <tr><td><code>cd site &amp;&amp; npm run build</code></td><td class="ok">43 页 built</td><td><code>evidence/V4-site-build.json</code></td></tr>
+  <tr><td><code>node scripts/verify-static.mjs</code></td><td class="ok">42 路由 / 1970 内链 / 0 锚点缺失 / 0 heading 跳级</td><td><code>evidence/verify-static.txt</code></td></tr>
+  <tr><td><code>node scripts/verify-e2e.mjs</code></td><td class="ok">40/40（42 路由 axe 含 wcag+best-practice 0 违例 + 移动端展开态 axe 0 违例 + threeAt&gt;loadAt）</td><td><code>evidence/verify-e2e.txt</code></td></tr>
+  <tr><td><code>node scripts/verify-online.mjs</code></td><td class="ok">59/59</td><td><code>evidence/verify-online.txt</code></td></tr>
+  <tr><td><code>node scripts/lighthouse.mjs</code></td><td class="ok">a11y 100 / SEO 100 / bp 100 / perf 90–100 / LCP 0.76–1.33s / CLS 0</td><td><code>evidence/lighthouse.json</code></td></tr>
+  <tr><td><code>node scripts/verify-load.mjs</code></td><td class="ok">20 并发×5s：errors 0，p95 11.31–51.1ms，gate ok</td><td><code>evidence/verify-load.txt</code></td></tr>
+  <tr><td><code>npm audit --omit=dev</code></td><td class="ok">0 vulnerabilities（lock 399 条全 registry.npmjs.org）</td><td><code>evidence/npm-audit.txt</code></td></tr>
+  <tr><td>readme 守卫 / workflows / validate --prose / eslint</td><td class="ok">10 pass · 13/13 · ok · 0 err</td><td><code>evidence/V16-v21-closure.json</code>、<code>V17-round3.json</code></td></tr>
+  <tr><td>第 3 轮独立复审</td><td class="ok">Request Changes → 修 <code>e9e103d</code> → 复核 Approve（五点修复核实，无新发现）</td><td><code>evidence/V17-round3.json</code></td></tr>
+</table>
+<p>压测原始数据（本地静态服务，20 并发 × 5s）：空载 3193 QPS / p95 11.31ms；2869 QPS / 13.51ms；机器忙时 720 QPS / 51.1ms。Lighthouse 4 targets 为 home/doc × desktop/mobile。</p>
+<p>收菜调研（explorer 1 轮，8 条）：采纳 1（axe <code>best-practice</code> + 空表头修复）；backlog 4（Lighthouse 预算门禁——本机负载时曾 LCP 3.3s/TBT 202ms 会假红；lychee 外链定时检查——需改 workflow 白名单；ClientRouter 客户端导航回归 E2E；release-please）；仅记录 1（CSP <code>frame-ancestors</code> 在 <code>&lt;meta&gt;</code> 不受支持）；跳过 2（SRI；i18n 已满足）。详见 <code>.agent/memory/optimization-log.md</code>。</p>
+</section>
+
+<section>
+<h2>6. 风险与回滚</h2>
+<table>
+  <tr><th>风险</th><th>级别</th><th>回滚 / 处理</th></tr>
+  <tr><td>线上页面回归（如 heading 错层）</td><td class="warn">中</td><td><code>git revert &lt;sha&gt;</code> → push → pages 重建（约 1–3 分钟）→ <code>verify-online</code> 59/59 复验；禁 force push</td></tr>
+  <tr><td>依赖升级破坏（astro 7）</td><td class="warn">中</td><td>已全量复验（build/static/e2e/online）；回滚 = revert <code>76340f3</code> + 重装 lock（会带回 scorecard 红）</td></tr>
+  <tr><td>CI <code>ci-green</code> 红（macOS runner 容量）</td><td class="ok">环境</td><td>不改代码；看 job 明细确认是 cancelled 而非 fail</td></tr>
+  <tr><td>统计 / Search Console 未启用</td><td class="ok">低</td><td>开关 <code>PUBLIC_PLAUSIBLE_DOMAIN</code> 已留；域名验证需账号</td></tr>
+</table>
+</section>
+
+<section>
+<h2>7. 已知限制</h2>
+<ul>
+  <li>Lighthouse LCP 机器负载时波动（见过 3.3s / perf 80）；INP 未单独测（用 TBT 代替）；无人工读屏。</li>
+  <li>首屏 JS 137.4KB gz 超 120KB 预算（React DOM 121.7KB）；<code>three</code> 已延后。</li>
+  <li>CSP 为 <code>&lt;meta&gt;</code> + <code>'unsafe-inline'</code>（Pages 不能设响应头，Astro 内联引导必需），<code>frame-ancestors</code> 在 meta 中不受支持（点击劫持防护无解）；无 <code>astro check</code>；<code>BASE</code> 硬编码 7 处。</li>
+  <li>统计未启用（无账号）；Search Console 未提交；真实用户路径（搜索进入、分享卡片）未实测。</li>
+  <li>404.html 不在 verify-static 的 routes 循环内；axe 已含 wcag + best-practice 自动规则，仍无人工读屏。</li>
+  <li>并发会话的 <code>verify-ui-deep.mjs</code> 等未提交文件不在本报告范围。</li>
+</ul>
+</section>
+
+<section>
+<h2>8. 测验</h2>
+<p class="meta">共 10 题（单选 5、判断 3、简答 2）。通过线：≥ 8/10（80%）。答案与解析在每题下方，点开查看。</p>
+
+<h3>选择题</h3>
+<ol class="q">
+  <li>构建产物按 manifest 是 42 条路由，但 <code>verify-static</code> 报告 <code>htmlFiles: 43</code>，多出来的是什么？
+    <ul class="opts"><li>A. 404.html</li><li>B. sitemap 的 XML 被算成了 html</li><li>C. /en/ 首页被算了两次</li><li>D. 一个草稿页</li></ul>
+    <details><summary>答案</summary><div class="ans">A。43 = 42 路由 + 根目录 404.html（单独检查 noindex 与 h1）。</div></details>
+  </li>
+  <li>为什么 frontmatter 用 <code>docSlug</code> 而不是 <code>slug</code>？
+    <ul class="opts"><li>A. Astro 不允许 slug 字段</li><li>B. glob loader 把 slug 当 entry id，zh/en 同 slug 撞 id 丢 19 页</li><li>C. slug 是保留给 sitemap 的</li><li>D. 只是风格偏好</li></ul>
+    <details><summary>答案</summary><div class="ans">B。Astro content layer 的 glob loader 把 frontmatter <code>slug</code> 当 entry id；中英两套同 slug 会冲突，只建出 24 页。改名 <code>docSlug</code> 后 43 页。</div></details>
+  </li>
+  <li>hero 的 three.js 什么时候才会加载？
+    <ul class="opts"><li>A. 首屏 HTML 里直接 &lt;script&gt;</li><li>B. DOMContentLoaded 立刻</li><li>C. window load 之后 + requestIdleCallback 空闲时</li><li>D. 滚动到 hero 时</li></ul>
+    <details><summary>答案</summary><div class="ans">C。且 <code>innerWidth &lt;= 820</code> 或低端设备不建 WebGL；e2e 用 PerformanceObserver 断言 <code>threeAt &gt; loadAt</code>。</div></details>
+  </li>
+  <li>第 3 轮复审发现的回归：<code>docs/judge-commands</code> 的 <code>### cursor…pi</code> 被误上提为 <code>##</code>，根因是？
+    <ul class="opts"><li>A. Markdown 源文件写错了</li><li>B. hasH2 判定写在按代码块分段的 <code>mapOutsideCode</code> 回调里，判定范围被缩小到一个非代码块片段</li><li>C. Astro 的 markdown 插件 bug</li><li>D. TOC 组件的问题</li></ul>
+    <details><summary>答案</summary><div class="ans">B。chunk 以代码块为界拆分；<code>### claude</code> 那段前有 <code>##</code> 于是不动，后面被代码块隔开的 <code>### cursor…pi</code> 所在的 chunk 里没有 <code>##</code>，被上提。改成按整篇（去代码块）判定一次。</div></details>
+  </li>
+  <li>线上站点要回滚，正确做法是？
+    <ul class="opts"><li>A. git reset --hard 再 force push</li><li>B. git revert &lt;bad-sha&gt; 后 push，等 pages success 再 verify-online</li><li>C. 在 GitHub 网页上删掉 workflow</li><li>D. 手动改 dist 文件上传</li></ul>
+    <details><summary>答案</summary><div class="ans">B。禁 force push；revert 产生可追溯的新提交，push 触发 pages 重建。</div></details>
+  </li>
+</ol>
+
+<h3>判断题</h3>
+<ol class="q" start="6">
+  <li><code>verify-e2e</code> 共 40 项检查，包含 42 路由 axe 与移动端展开态 axe。
+    <details><summary>答案</summary><div class="ans">对。第 3 轮修复后 39 → 40（新增「mobile: axe with nav open」）。</div></details>
+  </li>
+  <li><code>ci-green</code> 红说明有测试失败，必须修代码。
+    <details><summary>答案</summary><div class="ans">错。本仓库多次是托管 macOS runner 容量不足导致 <code>test (macos-latest, *)</code> 被 cancelled；ubuntu/windows/lint/skill-lint/scorecard 全绿。先看 job 明细再判断。</div></details>
+  </li>
+  <li>axe 的 wcag2a / wcag2aa / wcag21a / wcag21aa 标签已经包含 heading-order 规则。
+    <details><summary>答案</summary><div class="ans">错。heading-order 属 best-practice，不在 WCAG 标签内；本仓库用 <code>verify-static</code> 的 heading 跳级门禁补。</div></details>
+  </li>
+</ol>
+
+<h3>简答题</h3>
+<ol class="q" start="9">
+  <li>一个读者如何从仓库找到在线文档站？至少列出两条入口。
+    <details><summary>答案</summary><div class="ans">① <code>README.md</code>「## 文档」下的在线站点行（与 <code>docs/readme/readme.spec.json</code> 同步，readme-spec 测试守卫）；② GitHub 仓库主页的 homepage 链接（<code>gh api PATCH ... homepage</code> 已设）；③ <code>docs/i18n/README.en.md</code> 的 <code>## Docs</code> 英文行。</div></details>
+  </li>
+  <li><code>verify-load</code> 的 <code>p95 ≤ 100ms</code> 门禁是怎么起作用的？
+    <details><summary>答案</summary><div class="ans"><code>verify-load.mjs</code> 对本地静态服务发 20 并发 × 5s 请求，统计 errors 与 p95；<code>errors === 0 &amp;&amp; p95 &lt;= 100</code> 时 exit 0，否则非 0——门禁在 exit code 里，不只是打印。</div></details>
+  </li>
+</ol>
+
+<div class="card">
+  <b>自测记录</b>：主控按闭卷独立作答 10 题 → <span class="ok">10/10（100%）</span>，高于通过线 8/10。自测可在下次会话暂停 24h 后重做一遍（见 <code>.agent/memory/tested-scope.md</code>）。<br>
+  <span class="tag">日期 2026-12-28</span><span class="tag">作答：主控（主会话）</span><span class="tag">结果 10/10</span>
+</div>
+</section>
+
+<footer>
+  本报告为静态 HTML，无外部依赖。证据文件位于仓库 <code>evidence/</code>；计划书 <code>计划书/VIBE_UIUX_Framer_SEO_执行指南_v1.0_2026-12-28.md</code>（v2.2，§11–§21）；收官报告 <code>计划书/VIBE_UIUX_docs_site_验收与收官报告_v1.0_2026-12-28.md</code>。
+</footer>
+</main>
+</body>
+</html>
