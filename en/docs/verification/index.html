@@ -1,0 +1,275 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'"><title>Formal verification · 100x Engineer Skill</title><meta name="description" content="The six properties, the ledger, and what “verified” means."><link rel="canonical" href="https://lza6.github.io/100x-engineer-skill/en/docs/verification/"><link rel="alternate" hreflang="zh-CN" href="https://lza6.github.io/100x-engineer-skill/docs/verification/"><link rel="alternate" hreflang="en" href="https://lza6.github.io/100x-engineer-skill/en/docs/verification/"><link rel="alternate" hreflang="x-default" href="https://lza6.github.io/100x-engineer-skill/docs/verification/"><meta property="og:type" content="article"><meta property="og:site_name" content="100x Engineer Skill"><meta property="og:title" content="Formal verification · 100x Engineer Skill"><meta property="og:description" content="The six properties, the ledger, and what “verified” means."><meta property="og:url" content="https://lza6.github.io/100x-engineer-skill/en/docs/verification/"><meta property="og:locale" content="en_US"><meta property="og:locale:alternate" content="zh_CN"><meta property="og:image" content="https://lza6.github.io/100x-engineer-skill/img/brand/social-preview.png"><meta property="og:image:width" content="1280"><meta property="og:image:height" content="640"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Formal verification · 100x Engineer Skill"><meta name="twitter:description" content="The six properties, the ledger, and what “verified” means."><meta name="twitter:image" content="https://lza6.github.io/100x-engineer-skill/img/brand/social-preview.png"><meta name="theme-color" content="#f5f2ea" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#0b1220" media="(prefers-color-scheme: dark)"><meta name="color-scheme" content="light dark"><link rel="icon" type="image/png" href="/100x-engineer-skill/img/brand/mask.png"><script type="application/ld+json">[{"@context":"https://schema.org","@type":"TechArticle","headline":"Formal verification","description":"The six properties, the ledger, and what “verified” means.","inLanguage":"en","url":"https://lza6.github.io/100x-engineer-skill/en/docs/verification/","mainEntityOfPage":"https://lza6.github.io/100x-engineer-skill/en/docs/verification/","isPartOf":{"@type":"WebSite","name":"100x Engineer Skill","url":"https://lza6.github.io/100x-engineer-skill/en/"}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"100x Engineer Skill","item":"https://lza6.github.io/100x-engineer-skill/en/"},{"@type":"ListItem","position":2,"name":"Docs","item":"https://lza6.github.io/100x-engineer-skill/en/docs/"},{"@type":"ListItem","position":3,"name":"Formal verification","item":"https://lza6.github.io/100x-engineer-skill/en/docs/verification/"}]}]</script><meta name="astro-view-transitions-enabled" content="true"><meta name="astro-view-transitions-fallback" content="animate"><script type="module" src="/100x-engineer-skill/_astro/ClientRouter.astro_astro_type_script_index_0_lang.BAKxR_9d.js"></script><link rel="stylesheet" href="/100x-engineer-skill/_astro/BaseLayout.CtPXB-aV.css"></head><body><a class="skip-link" href="#main">Skip to content</a><header class="site-header"><div class="wrap header-row"><a class="brand" href="/100x-engineer-skill/en/"><span class="brand-mark" aria-hidden="true">100</span><span>100x Engineer Skill</span></a><nav class="nav" aria-label="Main navigation"><a href="/100x-engineer-skill/en/docs/" aria-current="page">Docs</a><a href="https://github.com/lza6/100x-engineer-skill" rel="noopener noreferrer">GitHub</a><a class="lang-switch" href="/100x-engineer-skill/docs/verification/" hreflang="zh-CN" lang="zh-CN">中文</a></nav></div></header><main id="main" tabindex="-1"><div class="wrap doc-grid"><nav class="sidebar" aria-label="Docs navigation"><div class="side-group"><p class="side-title">Getting started</p><ul><li><a href="/100x-engineer-skill/en/docs/install/">Install, in full</a></li><li><a href="/100x-engineer-skill/en/docs/harnesses/">Harnesses</a></li><li><a href="/100x-engineer-skill/en/docs/using/">Using 100x</a></li></ul></div><div class="side-group"><p class="side-title">Core</p><ul><li><a href="/100x-engineer-skill/en/docs/pipeline/">The pipeline</a></li><li><a href="/100x-engineer-skill/en/docs/verification/" aria-current="page">Formal verification</a></li><li><a href="/100x-engineer-skill/en/docs/plans-and-setup/">Setup and plans</a></li><li><a href="/100x-engineer-skill/en/docs/settings/">Settings</a></li></ul></div><div class="side-group"><p class="side-title">Reference</p><ul><li><a href="/100x-engineer-skill/en/docs/cli/">The CLI and where things live</a></li><li><a href="/100x-engineer-skill/en/docs/judge-commands/">The judge as a command (author notes)</a></li><li><a href="/100x-engineer-skill/en/docs/judge-agy/">The agy judge command</a></li><li><a href="/100x-engineer-skill/en/docs/dsh/">DeepSeek Harness</a></li><li><a href="/100x-engineer-skill/en/docs/upstream/">Upstream</a></li><li><a href="/100x-engineer-skill/en/docs/design/">The design of 100x</a></li><li><a href="/100x-engineer-skill/en/docs/built-with/">Built with 100x</a></li><li><a href="/100x-engineer-skill/en/docs/contributing/">Inside the skills, and verifying the repo</a></li></ul></div><div class="side-group"><p class="side-title">Examples</p><ul><li><a href="/100x-engineer-skill/en/docs/examples/fix-receipt/">A real receipt from a fix</a></li><li><a href="/100x-engineer-skill/en/docs/examples/stock-comparison-prompt/">What 100x writes from a one-line request</a></li><li><a href="/100x-engineer-skill/en/docs/examples/budget-app-prompt/">What 100x does with a very bad prompt</a></li><li><a href="/100x-engineer-skill/en/docs/examples/readme-review/">A real review: this README</a></li></ul></div></nav><details class="mobile-nav"><summary>Docs navigation</summary><nav class="sidebar" aria-label="Docs navigation"><div class="side-group"><p class="side-title">Getting started</p><ul><li><a href="/100x-engineer-skill/en/docs/install/">Install, in full</a></li><li><a href="/100x-engineer-skill/en/docs/harnesses/">Harnesses</a></li><li><a href="/100x-engineer-skill/en/docs/using/">Using 100x</a></li></ul></div><div class="side-group"><p class="side-title">Core</p><ul><li><a href="/100x-engineer-skill/en/docs/pipeline/">The pipeline</a></li><li><a href="/100x-engineer-skill/en/docs/verification/" aria-current="page">Formal verification</a></li><li><a href="/100x-engineer-skill/en/docs/plans-and-setup/">Setup and plans</a></li><li><a href="/100x-engineer-skill/en/docs/settings/">Settings</a></li></ul></div><div class="side-group"><p class="side-title">Reference</p><ul><li><a href="/100x-engineer-skill/en/docs/cli/">The CLI and where things live</a></li><li><a href="/100x-engineer-skill/en/docs/judge-commands/">The judge as a command (author notes)</a></li><li><a href="/100x-engineer-skill/en/docs/judge-agy/">The agy judge command</a></li><li><a href="/100x-engineer-skill/en/docs/dsh/">DeepSeek Harness</a></li><li><a href="/100x-engineer-skill/en/docs/upstream/">Upstream</a></li><li><a href="/100x-engineer-skill/en/docs/design/">The design of 100x</a></li><li><a href="/100x-engineer-skill/en/docs/built-with/">Built with 100x</a></li><li><a href="/100x-engineer-skill/en/docs/contributing/">Inside the skills, and verifying the repo</a></li></ul></div><div class="side-group"><p class="side-title">Examples</p><ul><li><a href="/100x-engineer-skill/en/docs/examples/fix-receipt/">A real receipt from a fix</a></li><li><a href="/100x-engineer-skill/en/docs/examples/stock-comparison-prompt/">What 100x writes from a one-line request</a></li><li><a href="/100x-engineer-skill/en/docs/examples/budget-app-prompt/">What 100x does with a very bad prompt</a></li><li><a href="/100x-engineer-skill/en/docs/examples/readme-review/">A real review: this README</a></li></ul></div></nav></details><article class="doc"><nav class="breadcrumb" aria-label="Breadcrumb"><a href="/100x-engineer-skill/en/docs/">Docs</a><span aria-hidden="true">/</span><span>Formal verification</span></nav><h1>Formal verification</h1><div class="prose"><p>How 100x pulls checkable properties out of software, checks them, and keeps them true. Back to the <a href="/100x-engineer-skill/en/">README</a>.</p>
+<h2 id="the-idea">The idea</h2>
+<p>You cannot formally verify an arbitrary program as a whole. You can pull formally checkable properties out of almost any software that is well defined enough to describe. So 100x does not try to prove the whole app. It cuts the work into small blocks, states six kinds of property for each block, checks them, then checks the blocks together.</p>
+<h2 id="the-six-properties">The six properties</h2>
+<p>For a tip splitter, one block:</p>
+<table>
+<thead>
+<tr>
+<th>Ask</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>State</td>
+<td>a bill in cents, a number of people, a tip percent, and either no result yet or one share per person</td>
+</tr>
+<tr>
+<td>Transitions</td>
+<td>set the bill, set the people, set the tip, compute</td>
+</tr>
+<tr>
+<td>Preconditions</td>
+<td>compute needs a bill of at least one cent and at least one person</td>
+</tr>
+<tr>
+<td>Postconditions</td>
+<td>after compute, the shares add up to the bill plus the tip, one share per person</td>
+</tr>
+<tr>
+<td>Invariants</td>
+<td>no share is negative, and two shares never differ by more than one cent</td>
+</tr>
+<tr>
+<td>Liveness</td>
+<td>from any state with a valid bill and people, a result is eventually computed, if the caller keeps asking</td>
+</tr>
+</tbody>
+</table>
+<p>Each one has to be something that can be false. “Money is handled correctly” is not a property. “Shares add up to the bill plus the tip, to the cent” is.</p>
+<h2 id="the-checker">The checker</h2>
+<p><code>skills/100x/assets/property-checker.mjs</code> is a small explicit-state checker with no dependencies. You give it a model: the start state, the steps with their preconditions and postconditions, the invariants and the liveness lines. Each step calls your project’s own function. The checker then:</p>
+<ul>
+<li>visits every reachable state and checks the invariants on each</li>
+<li>runs the real function on every allowed case and every refused case. It fails when the code and the spec disagree about when a step may run (the <code>guard</code> lines). The model says how a refusal looks: an error (<code>refuses: 'throw'</code>), the state back as it was (<code>'unchanged'</code>), or either</li>
+<li>checks each postcondition on every step it finds. A postcondition is one function or a list of clauses</li>
+<li>asks two questions about the model itself:
+<ul>
+<li><code>values:&lt;step&gt;</code> fails when the values a step is tried with leave out a zero, a negative, a fraction or a value past a limit. A value counts in the states where the step can run, because a refusal in a state where nothing is allowed says nothing about the value. A null, an undefined or a word that the model refuses is a probe of the type test: it does not count, and it does not switch the question off, so the numbers of the list are still asked about. A step that the model lets take a word is not a step on numbers, and these questions are not asked of it</li>
+<li><code>pinned:&lt;step&gt;</code> fails when a step changes a field and every check would still pass with another value in it. It asks about a sample, not about every value: up to eight others for each field, the neighbours of the one the step made and the numbers and words that the postconditions and the invariants write out. So its pass is <code>sampled</code>, and the result says how many values it was asked against</li>
+</ul>
+</li>
+<li>reports a deadlock, and any step that was never possible</li>
+<li>decides each liveness line under a named fairness: every step that stays possible is eventually taken</li>
+<li>prints the shortest steps to a failure</li>
+</ul>
+<p>If the search stops at a limit, it says BOUNDED and decides no liveness line.</p>
+<p>To watch it work, run the example the file ships with: <code>node skills/100x/assets/property-checker.mjs</code>. It checks a small order workflow, prints one line per check and exits 0. Copy the file, take the <code>Number.isInteger</code> test out of the function <code>pay</code> in the copy and run the copy. It exits 1 with <code>FAIL guard:pay</code>, naming <code>pay(1.5)</code>. That was issue 26: the old example never tried a fraction, so it passed.</p>
+<p>The checker follows a step that the code accepts against the model, and marks it with a <code>!</code>. The invariants then judge what the code really does. A missing guard can open an endless set of those states, such as a payment that may be negative. The checker follows 2000 of them (<code>MAX_OFF_MODEL</code>), says BOUNDED, and still fails <code>guard:&lt;step&gt;</code> with the value that got through. A long run prints a progress line on stderr every 15 seconds. <code>PROGRESS_SECONDS</code> changes that, and 0 turns it off. A limit that is not a number stops the run with exit 2 and says which one, so a typo in <code>MAX_STATES</code> cannot turn into a run with no limit.</p>
+<p>A postcondition or an invariant that throws is a failed check, and its message names the error. A <code>pre</code>, <code>params</code>, <code>init</code>, <code>terminal</code> or liveness test that throws, or a model of the wrong shape, stops the run with exit 2 and says where, since nothing after it could be trusted.</p>
+<p>The two questions about the model fail by default, because a gap that nobody sees is the expensive kind. Each has a way out that costs one sentence, and the run prints that sentence with the result as an assumption. The three ways out:</p>
+<ul>
+<li><code>leavesOut</code> on a step, for the values</li>
+<li><code>free</code>, for a field the invariants judge</li>
+<li><code>pinned</code> on a step or on the model, when its steps only build input</li>
+</ul>
+<p>A bare <code>true</code> or <code>false</code> in place of the sentence stops the run with exit 2.</p>
+<h2 id="what-a-pass-can-hide">What a pass can hide</h2>
+<p>A check that passes says little until you have seen it fail. <a href="https://plainreckoner.com/blog/100x-engineer-skill-formal-verification-test/">Plain Reckoner</a> tested this skill from outside. Its report planted 92 single-edit defects in a run of 100x, and the checks caught 85 and missed 7. It also traced one miss to the shipped example. That example let a fractional payment through and never tried one, so removing its <code>Number.isInteger</code> test still passed (<a href="https://github.com/DeadInternetStudios/100x-engineer-skill/issues/26">issue 26</a>). The seven came in three shapes.</p>
+<p align="center">
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="/100x-engineer-skill/img/readme/payment.still.svg">
+    <img src="/100x-engineer-skill/img/readme/payment.svg" width="400" align="top" alt="A fractional payment. Without the whole-number check, the order accepts pay(1.5). With the check restored, the order refuses it">
+  </picture>
+  <img src="/100x-engineer-skill/img/readme/defects.svg" width="400" align="top" alt="Planted defects caught. Original checker 77 / 95. Revised checker 95 / 95. Same order example, same set of edits">
+</p>
+<table>
+<thead>
+<tr>
+<th>What passed</th>
+<th>Why</th>
+<th>What now catches it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Two defects</td>
+<td>the values that expose them were never tried</td>
+<td><code>values:&lt;step&gt;</code> names the kinds a list is missing</td>
+</tr>
+<tr>
+<td>One defect</td>
+<td>no postcondition named the status that a step changes</td>
+<td><code>pinned:&lt;step&gt;</code> names the field and a value that would pass, and the example has one clause per field</td>
+</tr>
+<tr>
+<td>Four defects</td>
+<td>a silent no-op counted as a refusal</td>
+<td><code>refuses: 'throw'</code>, which the example now says</td>
+</tr>
+</tbody>
+</table>
+<p>The measure is a command anyone can rerun. Keep a copy of the example in a project as <code>verify/check.mjs</code>, with a row called <code>order</code> that runs <code>node verify/check.mjs</code>. Then <code>100x verify mutate order --file verify/check.mjs --lines &lt;from&gt;-&lt;to&gt;</code> plants every single edit it can make between the line <code>The implementation under test</code> and the line <code>The model</code>, and runs the row’s command on each:</p>
+<table>
+<thead>
+<tr>
+<th>Checker</th>
+<th>Planted</th>
+<th>Caught</th>
+<th>Alive</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>as 0.1.4 shipped it</td>
+<td>95</td>
+<td>77</td>
+<td>18, among them the whole-number test of issue 26, a part payment that cancels the order, and the refusals turned into a quiet return</td>
+</tr>
+<tr>
+<td>this version</td>
+<td>95</td>
+<td>95</td>
+<td>0</td>
+</tr>
+</tbody>
+</table>
+<p><code>test/property-checker-strength.test.mjs</code> holds both rows. The first row runs a frozen copy of the 0.1.4 file from <code>test/fixtures/</code>. Read the second row with care. The example’s author knew its 18 survivors first, so 95 of 95 shows that those holes are closed and says nothing about the holes nobody has found. Measure the checker of a project you did not write.</p>
+<h3 id="six-steps">Six steps</h3>
+<ol>
+<li><strong>Read the values you try.</strong> A guard is checked only against a value somebody listed.</li>
+<li><strong>Write one postcondition for each field a step changes.</strong></li>
+<li><strong>Say how a refusal fails.</strong> A model that says nothing accepts a function that quietly hands the state back.</li>
+<li><strong>Keep a few whole-result tests.</strong> A model proves the code against the model. A test that compares a whole result with a literal catches the field nobody modelled.</li>
+<li><strong>Read the evidence files.</strong> A failing run typed by hand is as easy to write as a real one.</li>
+<li><strong>Run the measure and read every survivor.</strong></li>
+</ol>
+<p>The option names and the command for each step are in <a href="https://github.com/lza6/100x-engineer-skill/blob/main/skills/100x/references/properties.md">the skill’s guide</a>.</p>
+<p>A project keeps the checker it copied. It meets <code>values:</code> and <code>pinned:</code> only when you replace everything below the <code>// ---- ENGINE.</code> line of its copy with the same part of <code>skills/100x/assets/property-checker.mjs</code>. Its old model then fails until each field has a clause, or a sentence that says why not.</p>
+<p><code>100x verify status</code> names each check file that carries an older engine than the skill ships. It lists the rows that run on that file and says what the newer engine adds. It is a note and not a failure, because an old copy keeps checking what it checked.</p>
+<h3 id="100x-verify-mutate"><code>100x verify mutate</code></h3>
+<pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#f0f6fc; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>$ 100x verify mutate order --file verify/check.mjs --lines 51-76</span></span>
+<span class="line"><span>mutate order</span></span>
+<span class="line"><span>files verify/check.mjs (lines 51 to 76)</span></span>
+<span class="line"><span>planted 95 edits, every one this command can make here.</span></span>
+<span class="line"><span>killed    95. The check failed on a planted defect.</span></span>
+<span class="line"><span>survived  0. The check passed with the defect in place.</span></span>
+<span class="line"><span>invalid   0. The edit left code that does not parse, so it was not run.</span></span>
+<span class="line"><span>score     95 of 95 caught of the defects that ran, 100%.</span></span></code></pre>
+<p>It copies the project into the temp folder, once for each of <code>--jobs</code>, and plants one edit at a time in a copy. The tool does not touch the project’s own files. A copy holds the files git lists (the tracked ones and the untracked ones that git does not ignore), with <code>node_modules</code> linked. A check that reads a file that git ignores is red in the copy and green in the project, and the refusal names the ignored files that the copy lacks. <code>--keep</code> leaves the copies in place and the report says where, so that one defect can be run by hand. Delete that folder afterwards.</p>
+<p>The edits are the ones a person makes by hand:</p>
+<ul>
+<li>a comparison turned over</li>
+<li><code>&amp;&amp;</code> for <code>||</code></li>
+<li>a number off by one</li>
+<li>a test dropped from a chain</li>
+<li>an <code>if</code> that is always true or false</li>
+<li>a <code>throw</code> deleted or turned into a quiet <code>return</code></li>
+<li>a quoted word swapped for another that the same lines use</li>
+</ul>
+<p>It runs the row’s command on each copy with a time limit: three times the clean run plus five seconds, and <code>--timeout</code> changes it to any whole number of seconds from 1 to 600. A defect counts as killed when the command exits non-zero, times out, prints a <code>FAIL</code> line, or reports BOUNDED against an <code>exhaustive</code> row. A defect that was caught only by the timeout counts as caught, as it does in other mutation tools, and the report prints the score without those defects beside the score. <code>--min</code> goes by the lower one. It refuses to measure when the command is red on the code as it is.</p>
+<p>It prints a line on stderr about every five seconds: the defects run so far, how many are alive, and the seconds since it started. A report with survivors ends with a <code>next.</code> line that says what to do with them. The exit code is 0 until you pass <code>--min</code>, because only a reader can tell a gap from an equivalent edit.</p>
+<p>It writes three things in the project, and only these.</p>
+<ul>
+<li>The report of every defect goes to <code>verify/mutation/&lt;id&gt;.txt</code>.</li>
+<li>The first defect the check caught becomes <code>verify/red/&lt;id&gt;.txt</code>. A header holds the command, the defect, the exit code and a digest of the output. <code>status</code> refuses the file when it names another command, or when someone edited the output.</li>
+<li>A line goes to <code>verify/history.tsv</code>.</li>
+</ul>
+<p>A failing run that someone typed stays in place unless you pass <code>--replace-red</code>.</p>
+<p>The output in <code>verify/red/&lt;id&gt;.txt</code> is the end of the run: 200 lines at most, 20 KB at most. The tool writes the places it puts in a check’s way as words before it cuts. The copy and the project that its <code>node_modules</code> links to are <code>&lt;project&gt;</code>, the folder above the copy and the system’s temp folder are <code>&lt;tmp&gt;</code>, and the home folder is <code>~</code>. The file then reads the same on every machine and names none of those folders. Whatever else a check prints, such as the name of the machine or the folder of the node binary, is kept as printed.</p>
+<p><code>100x verify mutate --all</code> measures every row of the ledger and writes one more report, <code>verify/mutation/_all.txt</code>. The report holds:</p>
+<ul>
+<li>a table from the weakest check to the strongest</li>
+<li>every survivor of every run</li>
+<li>the rows it could not measure, and why: waived, no JavaScript or TypeScript to edit, or a red check</li>
+</ul>
+<p>Rows with the same command, the same covered code and the same level are one run. Each of them still gets its own report, history line and failing run, so no row rests on a file made for another. It takes <code>--max</code>, <code>--seed</code>, <code>--jobs</code>, <code>--timeout</code>, <code>--min</code> and <code>--replace-red</code> as one row does. It runs the command of every row on copies, so a long ledger takes the sum of those runs, and <code>--max</code> and <code>--jobs</code> shorten it. The exit code is 1 when a check is red as it stands or a run scores under <code>--min</code>.</p>
+<p>What it cannot show:</p>
+<ul>
+<li><strong>Equivalent defects.</strong> An edit that changes nothing a person could see, such as <code>&gt;=</code> for <code>&gt;</code> where the two never differ, survives for a good reason. Only a reader can tell a gap from an equivalent, so the report lists every survivor and counts none as a miss.</li>
+<li><strong>A sample.</strong> The tool plants at most 300 edits, chosen by <code>--seed</code>, and the same seed picks the same ones. A count is about the defects planted and nothing else.</li>
+<li><strong>Single edits.</strong> The tool does not measure a defect that needs two edits at once.</li>
+<li><strong>A busy machine.</strong> A defect that runs past the time limit counts as caught. On a busy machine that can add to the count, so the report names how many were caught by a timeout and what the score is without them, and <code>--min</code> goes by that score. <code>--timeout</code> raises the limit.</li>
+<li><strong>Other languages.</strong> The automatic edits read JavaScript and TypeScript. For any other language, <code>--edits &lt;file&gt;</code> takes a list of <code>{ "file", "find", "replace", "why" }</code> that you wrote, and the tool runs and counts those.</li>
+<li><strong>Whether the model says the right thing.</strong> The measure shows what the check misses in the code. A model that states the wrong promise passes it.</li>
+</ul>
+<h2 id="blocks-and-the-system">Blocks and the system</h2>
+<p>A block is a small piece of software with a clear contract: what it needs, and what it guarantees. 100x gives each block its own ledger row and its own failing run on a planted bug. Then it checks the whole:</p>
+<ol>
+<li><strong>The seams.</strong> Where block A hands a value to block B, A’s guarantee has to meet B’s precondition. In the system model this is B’s <code>pre</code> and a guard line, so a disagreement fails as a named property.</li>
+<li><strong>The system model.</strong> One model whose steps call the real functions of several blocks in the order the product uses them. The checker visits every state of that model, so a bad interaction between blocks shows up as a short list of steps.</li>
+<li><strong>A row for the system.</strong> The system model is one more ledger row that covers every block it calls, so a change to any of them makes it stale.</li>
+</ol>
+<p>What this does not do: it does not prove properties you never wrote down, and a system model leaves out what it does not model, such as concurrent callers, the clock or the network. The assumptions are printed with every result.</p>
+<h2 id="the-ledger">The ledger</h2>
+<p><code>verify/ledger.tsv</code> and <code>verify/history.tsv</code> live in the project, tracked by git, so they travel with every branch.</p>
+<table>
+<thead>
+<tr>
+<th>Column</th>
+<th>What it holds</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>id, kind, property</td>
+<td>the name, which of the six, and one plain sentence</td>
+</tr>
+<tr>
+<td>covers, covers_hash</td>
+<td>the files or folders the property is about, and a hash of their contents</td>
+</tr>
+<tr>
+<td>command, level</td>
+<td>how to check it, and what the check really does: exhaustive, bounded or sampled</td>
+</tr>
+<tr>
+<td>red</td>
+<td>the failing run on a planted bug, which must hold a FAIL line. <code>100x verify mutate</code> writes it with a header that binds it to the command, and a file typed by hand is accepted and named as typed by hand</td>
+</tr>
+<tr>
+<td>status, checked_at, commit</td>
+<td>the last result, when, and at which commit</td>
+</tr>
+</tbody>
+</table>
+<p>A row is <strong>holds</strong> (green, current, and it has failed once on a planted bug), <strong>stale</strong> (the covered code changed after the last sync), <strong>broken</strong> (the last run failed), <strong>unproven</strong> (green but never seen failing) or <strong>unchecked</strong> (never run). A green run does not move the sync. Only <code>100x verify sync</code> does, and only after a green run on the code as it is now and a written note.</p>
+<table>
+<thead>
+<tr>
+<th>Command</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>100x verify status</code></td>
+<td>state of every row, exit 1 unless all hold. It also names a check file with an older engine than the skill ships</td>
+</tr>
+<tr>
+<td><code>100x verify cover &lt;path&gt;</code></td>
+<td>which rule covers this code, or NO RULE</td>
+</tr>
+<tr>
+<td><code>100x verify gaps</code></td>
+<td>every code file with no rule and no waiver</td>
+</tr>
+<tr>
+<td><code>100x verify add</code>, <code>run</code>, <code>sync</code></td>
+<td>record a property, run it, move its sync forward</td>
+</tr>
+<tr>
+<td><code>100x verify mutate</code></td>
+<td>plant single-edit defects in copies of the covered code, run the property’s command on each, and say how many the check noticed. <code>--all</code> does it for every row. See above</td>
+</tr>
+<tr>
+<td><code>100x verify amend</code>, <code>retire</code></td>
+<td>change a promise on purpose, or drop it, with the reason in the log</td>
+</tr>
+<tr>
+<td><code>100x verify waive</code></td>
+<td>record that some code has nothing to state, with the reason</td>
+</tr>
+</tbody>
+</table>
+<p><code>run</code> executes the command of each row, like <code>npm test</code> runs a script of package.json. <code>mutate</code> executes the same command many times on copies. Read the ledger of a project you did not write before you run either. <code>status</code>, <code>cover</code> and <code>gaps</code> run nothing.</p>
+<p><code>status</code> names the rows that hold on a failing run typed by hand, and <code>100x finish</code> repeats it as a warning. Such a run still counts, because most rows of most projects rest on one and nothing can tell it from a real one. Replace it with <code>100x verify mutate &lt;id&gt; --replace-red</code>.</p>
+<p>The digest in a file the tool made shows an edit. It proves nothing about the person who made the file, so the ledger is evidence for a reader and not a signature.</p>
+<h2 id="when-there-is-no-rule">When there is no rule</h2>
+<p>Before an agent builds or changes code that carries logic, it runs <code>100x verify cover</code>. NO RULE starts the procedure. Write the six properties and check them with the checker or a tool that fits. Record each one, then show it fail on planted bugs with <code>100x verify mutate</code>. Code with nothing to state, such as layout or copy, gets a waiver and a reason. <code>100x finish</code> refuses an empty, stale, broken or never-failed ledger, and names the code each waiver excuses.</p>
+<h2 id="turning-it-off">Turning it off</h2>
+<p>It is on by default. Say <code>no verification</code> in the brief for one run, run <code>100x config set verify.enabled false --local</code> for one project, or <code>--global</code> for all of them. The <code>100x-mockup</code> mode skips it. When it is off, the report says nothing was verified.</p>
+<h2 id="other-tools">Other tools</h2>
+<p>The checker is the cheapest tool that can fail. When events can happen in a bad order across several actors, a model checker such as TLA+ fits better, and when a property must hold at every size, a prover does. The ledger takes any command, so those checks are recorded the same way. The procedure and the choice between them are in <a href="https://github.com/lza6/100x-engineer-skill/blob/main/skills/100x/references/properties.md">the skill’s guide</a>.</p>
+</div><nav class="pager" aria-label="Adjacent docs"><a class="pager-prev" href="/100x-engineer-skill/en/docs/pipeline/"><span>Previous</span><strong>The pipeline</strong></a><a class="pager-next" href="/100x-engineer-skill/en/docs/plans-and-setup/"><span>Next</span><strong>Setup and plans</strong></a></nav></article><aside class="toc" aria-label="On this page"><p class="toc-title">On this page</p><ul><li class="toc-2"><a href="#the-idea">The idea</a></li><li class="toc-2"><a href="#the-six-properties">The six properties</a></li><li class="toc-2"><a href="#the-checker">The checker</a></li><li class="toc-2"><a href="#what-a-pass-can-hide">What a pass can hide</a></li><li class="toc-3"><a href="#six-steps">Six steps</a></li><li class="toc-3"><a href="#100x-verify-mutate">100x verify mutate</a></li><li class="toc-2"><a href="#blocks-and-the-system">Blocks and the system</a></li><li class="toc-2"><a href="#the-ledger">The ledger</a></li><li class="toc-2"><a href="#when-there-is-no-rule">When there is no rule</a></li><li class="toc-2"><a href="#turning-it-off">Turning it off</a></li><li class="toc-2"><a href="#other-tools">Other tools</a></li></ul></aside></div></main><footer class="site-footer"><div class="wrap footer-row"><p>100x Engineer Skill · MIT licensed</p><nav aria-label="Footer navigation"><a href="/100x-engineer-skill/en/docs/">Docs</a><a href="https://github.com/lza6/100x-engineer-skill" rel="noopener noreferrer">GitHub</a><a href="https://github.com/lza6/100x-engineer-skill/blob/main/docs/verification.md" rel="noopener noreferrer">Verification</a></nav></div></footer></body></html>

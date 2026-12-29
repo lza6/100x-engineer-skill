@@ -1,0 +1,157 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'"><title>CLI 与文件位置 · 100x 工程技能</title><meta name="description" content="每个 100x 命令，以及文件存放的位置。"><link rel="canonical" href="https://lza6.github.io/100x-engineer-skill/docs/cli/"><link rel="alternate" hreflang="zh-CN" href="https://lza6.github.io/100x-engineer-skill/docs/cli/"><link rel="alternate" hreflang="en" href="https://lza6.github.io/100x-engineer-skill/en/docs/cli/"><link rel="alternate" hreflang="x-default" href="https://lza6.github.io/100x-engineer-skill/docs/cli/"><meta property="og:type" content="article"><meta property="og:site_name" content="100x 工程技能"><meta property="og:title" content="CLI 与文件位置 · 100x 工程技能"><meta property="og:description" content="每个 100x 命令，以及文件存放的位置。"><meta property="og:url" content="https://lza6.github.io/100x-engineer-skill/docs/cli/"><meta property="og:locale" content="zh_CN"><meta property="og:locale:alternate" content="en_US"><meta property="og:image" content="https://lza6.github.io/100x-engineer-skill/img/brand/social-preview.png"><meta property="og:image:width" content="1280"><meta property="og:image:height" content="640"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="CLI 与文件位置 · 100x 工程技能"><meta name="twitter:description" content="每个 100x 命令，以及文件存放的位置。"><meta name="twitter:image" content="https://lza6.github.io/100x-engineer-skill/img/brand/social-preview.png"><meta name="theme-color" content="#f5f2ea" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#0b1220" media="(prefers-color-scheme: dark)"><meta name="color-scheme" content="light dark"><link rel="icon" type="image/png" href="/100x-engineer-skill/img/brand/mask.png"><script type="application/ld+json">[{"@context":"https://schema.org","@type":"TechArticle","headline":"CLI 与文件位置","description":"每个 100x 命令，以及文件存放的位置。","inLanguage":"zh-CN","url":"https://lza6.github.io/100x-engineer-skill/docs/cli/","mainEntityOfPage":"https://lza6.github.io/100x-engineer-skill/docs/cli/","isPartOf":{"@type":"WebSite","name":"100x 工程技能","url":"https://lza6.github.io/100x-engineer-skill/"}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"100x 工程技能","item":"https://lza6.github.io/100x-engineer-skill/"},{"@type":"ListItem","position":2,"name":"文档","item":"https://lza6.github.io/100x-engineer-skill/docs/"},{"@type":"ListItem","position":3,"name":"CLI 与文件位置","item":"https://lza6.github.io/100x-engineer-skill/docs/cli/"}]}]</script><meta name="astro-view-transitions-enabled" content="true"><meta name="astro-view-transitions-fallback" content="animate"><script type="module" src="/100x-engineer-skill/_astro/ClientRouter.astro_astro_type_script_index_0_lang.BAKxR_9d.js"></script><link rel="stylesheet" href="/100x-engineer-skill/_astro/BaseLayout.CtPXB-aV.css"></head><body><a class="skip-link" href="#main">跳到正文</a><header class="site-header"><div class="wrap header-row"><a class="brand" href="/100x-engineer-skill/"><span class="brand-mark" aria-hidden="true">100</span><span>100x 工程技能</span></a><nav class="nav" aria-label="主导航"><a href="/100x-engineer-skill/docs/" aria-current="page">文档</a><a href="https://github.com/lza6/100x-engineer-skill" rel="noopener noreferrer">GitHub</a><a class="lang-switch" href="/100x-engineer-skill/en/docs/cli/" hreflang="en" lang="en">English</a></nav></div></header><main id="main" tabindex="-1"><div class="wrap doc-grid"><nav class="sidebar" aria-label="文档导航"><div class="side-group"><p class="side-title">入门</p><ul><li><a href="/100x-engineer-skill/docs/install/">完整安装</a></li><li><a href="/100x-engineer-skill/docs/harnesses/">支持的应用</a></li><li><a href="/100x-engineer-skill/docs/using/">使用 100x</a></li></ul></div><div class="side-group"><p class="side-title">核心</p><ul><li><a href="/100x-engineer-skill/docs/pipeline/">流水线</a></li><li><a href="/100x-engineer-skill/docs/verification/">形式化验证</a></li><li><a href="/100x-engineer-skill/docs/plans-and-setup/">设置与套餐</a></li><li><a href="/100x-engineer-skill/docs/settings/">设置</a></li></ul></div><div class="side-group"><p class="side-title">参考</p><ul><li><a href="/100x-engineer-skill/docs/cli/" aria-current="page">CLI 与文件位置</a></li><li><a href="/100x-engineer-skill/docs/judge-commands/">作为命令的评审（作者笔记）</a></li><li><a href="/100x-engineer-skill/docs/judge-agy/">agy 评审命令</a></li><li><a href="/100x-engineer-skill/docs/dsh/">DeepSeek Harness</a></li><li><a href="/100x-engineer-skill/docs/upstream/">上游</a></li><li><a href="/100x-engineer-skill/docs/design/">100x 的设计</a></li><li><a href="/100x-engineer-skill/docs/built-with/">用 100x 构建</a></li><li><a href="/100x-engineer-skill/docs/contributing/">技能内部与仓库验证</a></li></ul></div><div class="side-group"><p class="side-title">示例</p><ul><li><a href="/100x-engineer-skill/docs/examples/fix-receipt/">一次修复的真实回执</a></li><li><a href="/100x-engineer-skill/docs/examples/stock-comparison-prompt/">100x 从一句请求写出什么</a></li><li><a href="/100x-engineer-skill/docs/examples/budget-app-prompt/">100x 面对一条很糟的提示词会怎么做</a></li><li><a href="/100x-engineer-skill/docs/examples/readme-review/">一次真实的评审：这份 README</a></li></ul></div></nav><details class="mobile-nav"><summary>文档导航</summary><nav class="sidebar" aria-label="文档导航"><div class="side-group"><p class="side-title">入门</p><ul><li><a href="/100x-engineer-skill/docs/install/">完整安装</a></li><li><a href="/100x-engineer-skill/docs/harnesses/">支持的应用</a></li><li><a href="/100x-engineer-skill/docs/using/">使用 100x</a></li></ul></div><div class="side-group"><p class="side-title">核心</p><ul><li><a href="/100x-engineer-skill/docs/pipeline/">流水线</a></li><li><a href="/100x-engineer-skill/docs/verification/">形式化验证</a></li><li><a href="/100x-engineer-skill/docs/plans-and-setup/">设置与套餐</a></li><li><a href="/100x-engineer-skill/docs/settings/">设置</a></li></ul></div><div class="side-group"><p class="side-title">参考</p><ul><li><a href="/100x-engineer-skill/docs/cli/" aria-current="page">CLI 与文件位置</a></li><li><a href="/100x-engineer-skill/docs/judge-commands/">作为命令的评审（作者笔记）</a></li><li><a href="/100x-engineer-skill/docs/judge-agy/">agy 评审命令</a></li><li><a href="/100x-engineer-skill/docs/dsh/">DeepSeek Harness</a></li><li><a href="/100x-engineer-skill/docs/upstream/">上游</a></li><li><a href="/100x-engineer-skill/docs/design/">100x 的设计</a></li><li><a href="/100x-engineer-skill/docs/built-with/">用 100x 构建</a></li><li><a href="/100x-engineer-skill/docs/contributing/">技能内部与仓库验证</a></li></ul></div><div class="side-group"><p class="side-title">示例</p><ul><li><a href="/100x-engineer-skill/docs/examples/fix-receipt/">一次修复的真实回执</a></li><li><a href="/100x-engineer-skill/docs/examples/stock-comparison-prompt/">100x 从一句请求写出什么</a></li><li><a href="/100x-engineer-skill/docs/examples/budget-app-prompt/">100x 面对一条很糟的提示词会怎么做</a></li><li><a href="/100x-engineer-skill/docs/examples/readme-review/">一次真实的评审：这份 README</a></li></ul></div></nav></details><article class="doc"><nav class="breadcrumb" aria-label="面包屑"><a href="/100x-engineer-skill/docs/">文档</a><span aria-hidden="true">/</span><span>CLI 与文件位置</span></nav><h1>CLI 与文件位置</h1><div class="prose"><p>回到 <a href="/100x-engineer-skill/">README</a>。</p>
+<h2 id="cli">CLI</h2>
+<p><code>100x help &lt;command&gt;</code> 会列出各命令的旗标。</p>
+<table>
+<thead>
+<tr>
+<th>命令</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>init</code></td>
+<td>在项目中生成 <code>.100x/</code> 脚手架，使其不进入 git，并检测技术栈。</td>
+</tr>
+<tr>
+<td><code>prompt</code></td>
+<td>检查 <code>project.md</code> 中的提示词，或将其作为一段文本打印出来，以便粘贴到另一个对话中。</td>
+</tr>
+<tr>
+<td><code>proof</code></td>
+<td>证明某一项修复或功能确实有效，并写入回执。它会亲自运行每条命令，对比修改前后，并在以下情况拒绝通过：某项检查失败、自上次尝试后文件有变化，或某项功能没有经过第二人查看。</td>
+</tr>
+<tr>
+<td><code>verify</code></td>
+<td>把代码已验证的性质保存在项目内的台账（<code>verify/ledger.tsv</code>，由 git 跟踪）中，运行这些检查，并说明哪条规则覆盖某段代码。</td>
+</tr>
+<tr>
+<td><code>ref</code></td>
+<td>按名称打印套件中一份共享参考文件，例如 <code>100x ref apps</code>。单独安装的技能通过这种方式读取它们。用标题中的词时只打印该部分，<code>contents</code> 会列出所有标题。</td>
+</tr>
+<tr>
+<td><code>install</code></td>
+<td>链接技能并初始化 <code>~/.100x</code>，或撤销这些操作。<code>--also &lt;id&gt;</code> 用于某个应用自己的目录，<code>--also all</code> 用于本机的每个应用，<code>--project</code> 用于某个代码检出。</td>
+</tr>
+<tr>
+<td><code>config</code></td>
+<td>查看或修改设置。<code>config preset lite</code>、<code>medium</code> 或 <code>full</code> 设定一次运行获得多少打磨和评审，<code>config preset standard</code> 恢复标准值，<code>--keep-mine</code> 保留你设定的数值。</td>
+</tr>
+<tr>
+<td><code>log</code></td>
+<td>追加一行决策记录，或显示最近的记录。</td>
+</tr>
+<tr>
+<td><code>status</code></td>
+<td>本次运行所处的状态，以及是否已结束。只有 <code>100x finish</code> 才会结束一次运行。</td>
+</tr>
+<tr>
+<td><code>handoff</code></td>
+<td>记录一个边界和可选的上下文读数，写入交接说明并对其做门禁检查，或在全新会话中恢复。<code>check [used]</code>、<code>request [--note] [--cancel]</code>、<code>done</code>、<code>resume</code>、<code>status</code>。默认关闭；见 <code>context.handoffAt</code> 和 <code>context.handoffAfter</code> 设置。</td>
+</tr>
+<tr>
+<td><code>run</code></td>
+<td>设置并推送 <code>run.json</code> 中的运行事实，无需手动编辑 JSON。</td>
+</tr>
+<tr>
+<td><code>shots</code></td>
+<td>对不同分辨率和状态下的页面截图并检查。</td>
+</tr>
+<tr>
+<td><code>port</code></td>
+<td>为开发服务器打印一个空闲的本地端口。</td>
+</tr>
+<tr>
+<td><code>brief</code></td>
+<td>开启下一轮评审，并根据项目自身文件和之前的轮次撰写其任务书。</td>
+</tr>
+<tr>
+<td><code>clock</code></td>
+<td>维护一个截止时间并说明还剩多少时间。<code>--fill</code> 会用满全部时间，<code>finish</code> 在工作时间结束前会拒绝通过。</td>
+</tr>
+<tr>
+<td><code>night</code></td>
+<td>规划、投喂并读取一个包含多份任务书的夜晚。</td>
+</tr>
+<tr>
+<td><code>review-call</code></td>
+<td>说明评审者如何启动：作为命令、通过应用的子智能体工具，或尚未选择。</td>
+</tr>
+<tr>
+<td><code>review-run</code></td>
+<td>以 shell 命令的形式在后台启动、检查或停止评审者。</td>
+</tr>
+<tr>
+<td><code>review-verify</code></td>
+<td>根据应用自身的日志，说明应用实际为某个帮手运行了哪个模型，若不是你要求的模型则以 1 退出。</td>
+</tr>
+<tr>
+<td><code>helper</code></td>
+<td>通过 Cursor SDK 在 Cursor 模型上启动帮手（评审、bake-off 分支或子智能体），这是 Cursor 中启动帮手的唯一方式。<code>helper models</code> 列出该账号的模型及其参数，<code>helper login</code> 让本机登录，<code>helper run</code> 打印请求的模型和 SDK 报告的模型，两者不同时以 3 退出。</td>
+</tr>
+<tr>
+<td><code>eval</code></td>
+<td>基于纯文件的两项评估。<code>eval triggers</code> 编排并给路由测试打分：只读技能名称和描述的模型能否选对技能。<code>eval bakeoff</code> 运行盲测的技能关闭对技能开启对比，只有当精确符号检验和对照检查允许时才说“领先”。<code>eval bakeoff score</code> 和 <code>gallery</code> 在暂不给出判定时以 2 退出，使 shell 命令链停下。</td>
+</tr>
+<tr>
+<td><code>solo</code></td>
+<td>用于 <code>100x-solo</code> 运行：按模板写出某阶段的挑战文件，并检查本次运行应交付的每项挑战是否都通过。不启动任何模型。</td>
+</tr>
+<tr>
+<td><code>triage</code></td>
+<td>检查每条发现是否都有决定和理由。通过的 triage 会关闭评审轮次。</td>
+</tr>
+<tr>
+<td><code>report</code></td>
+<td>根据运行事实重建报告。</td>
+</tr>
+<tr>
+<td><code>finish</code></td>
+<td>校验并结束一次运行，写出报告并登记。</td>
+</tr>
+<tr>
+<td><code>registry</code></td>
+<td>列出或清理已结束的运行。</td>
+</tr>
+<tr>
+<td><code>morning</code></td>
+<td>写出画廊页面（卡片会复制运行命令），或为其提供服务，让 Run 和 Stop 能启动原型。</td>
+</tr>
+<tr>
+<td><code>watchdog</code></td>
+<td>定时消息的文本，以及发布该消息的任务记录。</td>
+</tr>
+<tr>
+<td><code>upstream</code></td>
+<td>列出比 100x 构建所基于的提交更新的 pstack 提交。</td>
+</tr>
+<tr>
+<td><code>browsers</code></td>
+<td>若缺少 Playwright 和 Chromium 则安装。</td>
+</tr>
+<tr>
+<td><code>text</code></td>
+<td>用 <code>vendor/</code> 中固定版本的 <code>unslop-text</code> 对文案做 lint 和检查。</td>
+</tr>
+<tr>
+<td><code>doctor</code></td>
+<td>检查安装情况。</td>
+</tr>
+<tr>
+<td><code>validate</code></td>
+<td>检查技能文件。<code>--prose</code> 还会运行 <code>unslop-text</code> lint。</td>
+</tr>
+</tbody>
+</table>
+<h2 id="文件位置">文件位置</h2>
+<pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#f0f6fc; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>~/.100x/                 global: bin/100x, repo, config.json, profile.md, runs.jsonl, morning/, install.json</span></span>
+<span class="line"><span>  pkg/                   a copy of the package, made by `100x install --copy`, or by an install that runs from npm's npx cache; the links point here</span></span>
+<span class="line"><span>&lt;project&gt;/.100x/         per project, kept out of git</span></span>
+<span class="line"><span>  project.md             brief, Asks ledger, moment, must not break, stack</span></span>
+<span class="line"><span>  decisions.tsv          one row per decision</span></span>
+<span class="line"><span>  STATE.md               stage and next step, the resume anchor</span></span>
+<span class="line"><span>  shots/&lt;stage&gt;/         screenshots, matrix.json, contact-sheet.png and .html</span></span>
+<span class="line"><span>  must-not-break/ review/ loops/   must-not-break checks, brief, findings, triage, loop judges</span></span>
+<span class="line"><span>  run.json REPORT.html   the facts and the report of a run, as a page and as REPORT.md</span></span>
+<span class="line"><span>  finished.json          written by 100x finish and nothing else</span></span></code></pre>
+</div><nav class="pager" aria-label="相邻文档"><a class="pager-prev" href="/100x-engineer-skill/docs/settings/"><span>上一篇</span><strong>设置</strong></a><a class="pager-next" href="/100x-engineer-skill/docs/judge-commands/"><span>下一篇</span><strong>作为命令的评审（作者笔记）</strong></a></nav></article><aside class="toc" aria-label="本页目录"><p class="toc-title">本页目录</p><ul><li class="toc-2"><a href="#cli">CLI</a></li><li class="toc-2"><a href="#文件位置">文件位置</a></li></ul></aside></div></main><footer class="site-footer"><div class="wrap footer-row"><p>100x 工程技能 · MIT 许可</p><nav aria-label="页脚导航"><a href="/100x-engineer-skill/docs/">文档</a><a href="https://github.com/lza6/100x-engineer-skill" rel="noopener noreferrer">GitHub</a><a href="https://github.com/lza6/100x-engineer-skill/blob/main/docs/verification.md" rel="noopener noreferrer">形式化验证</a></nav></div></footer></body></html>

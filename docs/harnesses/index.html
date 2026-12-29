@@ -1,0 +1,567 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'"><title>支持的应用 · 100x 工程技能</title><meta name="description" content="每个能加载 SKILL.md 的应用、它的技能文件夹，以及它如何调用技能。"><link rel="canonical" href="https://lza6.github.io/100x-engineer-skill/docs/harnesses/"><link rel="alternate" hreflang="zh-CN" href="https://lza6.github.io/100x-engineer-skill/docs/harnesses/"><link rel="alternate" hreflang="en" href="https://lza6.github.io/100x-engineer-skill/en/docs/harnesses/"><link rel="alternate" hreflang="x-default" href="https://lza6.github.io/100x-engineer-skill/docs/harnesses/"><meta property="og:type" content="article"><meta property="og:site_name" content="100x 工程技能"><meta property="og:title" content="支持的应用 · 100x 工程技能"><meta property="og:description" content="每个能加载 SKILL.md 的应用、它的技能文件夹，以及它如何调用技能。"><meta property="og:url" content="https://lza6.github.io/100x-engineer-skill/docs/harnesses/"><meta property="og:locale" content="zh_CN"><meta property="og:locale:alternate" content="en_US"><meta property="og:image" content="https://lza6.github.io/100x-engineer-skill/img/brand/social-preview.png"><meta property="og:image:width" content="1280"><meta property="og:image:height" content="640"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="支持的应用 · 100x 工程技能"><meta name="twitter:description" content="每个能加载 SKILL.md 的应用、它的技能文件夹，以及它如何调用技能。"><meta name="twitter:image" content="https://lza6.github.io/100x-engineer-skill/img/brand/social-preview.png"><meta name="theme-color" content="#f5f2ea" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#0b1220" media="(prefers-color-scheme: dark)"><meta name="color-scheme" content="light dark"><link rel="icon" type="image/png" href="/100x-engineer-skill/img/brand/mask.png"><script type="application/ld+json">[{"@context":"https://schema.org","@type":"TechArticle","headline":"支持的应用","description":"每个能加载 SKILL.md 的应用、它的技能文件夹，以及它如何调用技能。","inLanguage":"zh-CN","url":"https://lza6.github.io/100x-engineer-skill/docs/harnesses/","mainEntityOfPage":"https://lza6.github.io/100x-engineer-skill/docs/harnesses/","isPartOf":{"@type":"WebSite","name":"100x 工程技能","url":"https://lza6.github.io/100x-engineer-skill/"}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"100x 工程技能","item":"https://lza6.github.io/100x-engineer-skill/"},{"@type":"ListItem","position":2,"name":"文档","item":"https://lza6.github.io/100x-engineer-skill/docs/"},{"@type":"ListItem","position":3,"name":"支持的应用","item":"https://lza6.github.io/100x-engineer-skill/docs/harnesses/"}]}]</script><meta name="astro-view-transitions-enabled" content="true"><meta name="astro-view-transitions-fallback" content="animate"><script type="module" src="/100x-engineer-skill/_astro/ClientRouter.astro_astro_type_script_index_0_lang.BAKxR_9d.js"></script><link rel="stylesheet" href="/100x-engineer-skill/_astro/BaseLayout.CtPXB-aV.css"></head><body><a class="skip-link" href="#main">跳到正文</a><header class="site-header"><div class="wrap header-row"><a class="brand" href="/100x-engineer-skill/"><span class="brand-mark" aria-hidden="true">100</span><span>100x 工程技能</span></a><nav class="nav" aria-label="主导航"><a href="/100x-engineer-skill/docs/" aria-current="page">文档</a><a href="https://github.com/lza6/100x-engineer-skill" rel="noopener noreferrer">GitHub</a><a class="lang-switch" href="/100x-engineer-skill/en/docs/harnesses/" hreflang="en" lang="en">English</a></nav></div></header><main id="main" tabindex="-1"><div class="wrap doc-grid"><nav class="sidebar" aria-label="文档导航"><div class="side-group"><p class="side-title">入门</p><ul><li><a href="/100x-engineer-skill/docs/install/">完整安装</a></li><li><a href="/100x-engineer-skill/docs/harnesses/" aria-current="page">支持的应用</a></li><li><a href="/100x-engineer-skill/docs/using/">使用 100x</a></li></ul></div><div class="side-group"><p class="side-title">核心</p><ul><li><a href="/100x-engineer-skill/docs/pipeline/">流水线</a></li><li><a href="/100x-engineer-skill/docs/verification/">形式化验证</a></li><li><a href="/100x-engineer-skill/docs/plans-and-setup/">设置与套餐</a></li><li><a href="/100x-engineer-skill/docs/settings/">设置</a></li></ul></div><div class="side-group"><p class="side-title">参考</p><ul><li><a href="/100x-engineer-skill/docs/cli/">CLI 与文件位置</a></li><li><a href="/100x-engineer-skill/docs/judge-commands/">作为命令的评审（作者笔记）</a></li><li><a href="/100x-engineer-skill/docs/judge-agy/">agy 评审命令</a></li><li><a href="/100x-engineer-skill/docs/dsh/">DeepSeek Harness</a></li><li><a href="/100x-engineer-skill/docs/upstream/">上游</a></li><li><a href="/100x-engineer-skill/docs/design/">100x 的设计</a></li><li><a href="/100x-engineer-skill/docs/built-with/">用 100x 构建</a></li><li><a href="/100x-engineer-skill/docs/contributing/">技能内部与仓库验证</a></li></ul></div><div class="side-group"><p class="side-title">示例</p><ul><li><a href="/100x-engineer-skill/docs/examples/fix-receipt/">一次修复的真实回执</a></li><li><a href="/100x-engineer-skill/docs/examples/stock-comparison-prompt/">100x 从一句请求写出什么</a></li><li><a href="/100x-engineer-skill/docs/examples/budget-app-prompt/">100x 面对一条很糟的提示词会怎么做</a></li><li><a href="/100x-engineer-skill/docs/examples/readme-review/">一次真实的评审：这份 README</a></li></ul></div></nav><details class="mobile-nav"><summary>文档导航</summary><nav class="sidebar" aria-label="文档导航"><div class="side-group"><p class="side-title">入门</p><ul><li><a href="/100x-engineer-skill/docs/install/">完整安装</a></li><li><a href="/100x-engineer-skill/docs/harnesses/" aria-current="page">支持的应用</a></li><li><a href="/100x-engineer-skill/docs/using/">使用 100x</a></li></ul></div><div class="side-group"><p class="side-title">核心</p><ul><li><a href="/100x-engineer-skill/docs/pipeline/">流水线</a></li><li><a href="/100x-engineer-skill/docs/verification/">形式化验证</a></li><li><a href="/100x-engineer-skill/docs/plans-and-setup/">设置与套餐</a></li><li><a href="/100x-engineer-skill/docs/settings/">设置</a></li></ul></div><div class="side-group"><p class="side-title">参考</p><ul><li><a href="/100x-engineer-skill/docs/cli/">CLI 与文件位置</a></li><li><a href="/100x-engineer-skill/docs/judge-commands/">作为命令的评审（作者笔记）</a></li><li><a href="/100x-engineer-skill/docs/judge-agy/">agy 评审命令</a></li><li><a href="/100x-engineer-skill/docs/dsh/">DeepSeek Harness</a></li><li><a href="/100x-engineer-skill/docs/upstream/">上游</a></li><li><a href="/100x-engineer-skill/docs/design/">100x 的设计</a></li><li><a href="/100x-engineer-skill/docs/built-with/">用 100x 构建</a></li><li><a href="/100x-engineer-skill/docs/contributing/">技能内部与仓库验证</a></li></ul></div><div class="side-group"><p class="side-title">示例</p><ul><li><a href="/100x-engineer-skill/docs/examples/fix-receipt/">一次修复的真实回执</a></li><li><a href="/100x-engineer-skill/docs/examples/stock-comparison-prompt/">100x 从一句请求写出什么</a></li><li><a href="/100x-engineer-skill/docs/examples/budget-app-prompt/">100x 面对一条很糟的提示词会怎么做</a></li><li><a href="/100x-engineer-skill/docs/examples/readme-review/">一次真实的评审：这份 README</a></li></ul></div></nav></details><article class="doc"><nav class="breadcrumb" aria-label="面包屑"><a href="/100x-engineer-skill/docs/">文档</a><span aria-hidden="true">/</span><span>支持的应用</span></nav><h1>支持的应用</h1><div class="prose"><p>100x 就是技能文件夹加一个命令行工具，所以凡是能加载 <code>SKILL.md</code> 文件夹、能执行 shell 命令的应用都能运行它。
+本页列出本仓库可安装的 72 个应用。它由 <code>lib/apps.mjs</code> 生成，所以不会出现某一行和表格说法不一致的情况。</p>
+<p>这些应用全部通过 <code>100x install</code> 触达：23 个读取 <code>~/.agents/skills</code>，每次安装都会写这个文件夹；其余 49 个用自己的文件夹，用 <code>--also &lt;id&gt;</code> 或 <code>--also all</code> 建链接。</p>
+<h2 id="这里的兼容指什么">这里的兼容指什么</h2>
+<ul>
+<li><strong>文件夹。</strong> 技能就是一个含 <code>SKILL.md</code> 的文件夹。应用要么读取共享的 <code>~/.agents/skills</code> 文件夹，要么读取自己的文件夹，下面的表格写明是哪一种。</li>
+<li><strong>调用。</strong> 技能用斜杠（<code>/100x</code>）、美元符（<code>$100x</code>）、@ 符（<code>@100x</code>）或 Pi 使用的 <code>/skill:</code> 前缀启动。调用一列链接到说明调用形式的那一页：应用自己的页面有写就用它，没写就用公开指南；没有任何来源说明时，行里直接这么写，不做猜测。</li>
+<li><strong>格式。</strong> 这里每个技能都是纯 <code>SKILL.md</code>：front matter 里有 <code>name</code> 和 <code>description</code>，正文少于 500 行，description 的前 200 个字符里带着触发它的词。不用任何应用专属的键，也不用 <code>allowed-tools</code>（它的工具名各应用不同，还有的应用根本不读它）。</li>
+<li><strong>工具。</strong> 技能调用 <code>100x</code>，它需要 Node 22 或更新版本以及 git，不依赖任何应用注入的东西。评审或帮手是独立进程，所以跑不了命令的应用也就跑不了 100x。</li>
+</ul>
+<h3 id="不能跨应用使用的前置字段">不能跨应用使用的前置字段</h3>
+<p>技能文件夹可以带一些只有部分应用才会读的键。这里的技能一个都不带，因为应用忽略的键等于一个被悄悄打破的承诺：</p>
+<table>
+<thead>
+<tr>
+<th>键</th>
+<th>谁来读</th>
+<th>为什么这里不用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>allowed-tools</code></td>
+<td>除 Kiro CLI 和 Zencoder 之外的所有应用</td>
+<td>工具名各应用不同（Bash、run_shell_command、terminal），为某个应用写的列表换个应用就是错的。</td>
+</tr>
+<tr>
+<td><code>model</code></td>
+<td>Claude Code，且仅限本地技能，MCP 服务器提供的技能不读；开放标准没有定义它</td>
+<td>模型名是一个厂商的 id，为某个应用写的值在别的应用里什么也不是。100x 用 100x-setup 技能来选模型，不写在 front matter 里。</td>
+</tr>
+<tr>
+<td><code>context: fork</code></td>
+<td>仅 Claude Code</td>
+<td>需要独立上下文窗口的技能，就是只能在一种应用里跑的技能。</td>
+</tr>
+<tr>
+<td><code>hooks</code></td>
+<td>仅 Claude Code、Cline 和 Kiro CLI</td>
+<td>hook 是技能依赖的行为，忽略它的应用照样会跑这个技能，只是没有 hook。</td>
+</tr>
+</tbody>
+</table>
+<p>这些技能实际带的 front matter 是 <code>name</code>、<code>description</code>、<code>license</code>、<code>compatibility</code>、<code>metadata</code>，表格里的每个应用都读它们。</p>
+<h2 id="安装如何触达一个应用">安装如何触达一个应用</h2>
+<table>
+<thead>
+<tr>
+<th>途径</th>
+<th>做什么</th>
+<th>适用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>100x install</code></td>
+<td>把每个技能链接进 <code>~/.agents/skills</code></td>
+<td>读取共享文件夹的应用</td>
+</tr>
+<tr>
+<td><code>100x install --also &lt;id&gt;</code></td>
+<td>同时链接进该应用自己的文件夹</td>
+<td>读取自己文件夹的应用</td>
+</tr>
+<tr>
+<td><code>100x install --also all</code></td>
+<td>本机上存在其文件夹的每个应用</td>
+<td>装了多个应用的机器</td>
+</tr>
+<tr>
+<td><code>100x install --also-dir &lt;folder&gt;</code></td>
+<td>按路径处理该应用读取的任意文件夹</td>
+<td>本表未收录的应用</td>
+</tr>
+<tr>
+<td><code>100x install --project [&lt;dir&gt;]</code></td>
+<td>把它们复制到 <code>&lt;dir&gt;/.agents/skills</code></td>
+<td>读取仓库的云端或沙箱智能体</td>
+</tr>
+<tr>
+<td><code>100x install --project --project-apps &lt;id,...&gt;</code></td>
+<td>复制到该应用在仓库内读取的文件夹，例如 <code>.claude/skills</code></td>
+<td>打开在检出目录上、其仓库文件夹不是共享文件夹的应用</td>
+</tr>
+</tbody>
+</table>
+<p>id 就是下面表格里的那些。<code>100x install --dry-run</code> 会打印它打算在哪里建什么链接；一台有三十个应用文件夹的机器，结尾只点名三个，其余给个数量。</p>
+<h2 id="有自己的技能文件夹的应用">有自己的技能文件夹的应用</h2>
+<table>
+<thead>
+<tr>
+<th>应用</th>
+<th>调用</th>
+<th>技能文件夹</th>
+<th>文件夹出处</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Adal (<code>adal</code>)</td>
+<td>没有出处说明</td>
+<td><code>~/.adal/skills</code></td>
+<td>共享表</td>
+</tr>
+<tr>
+<td>AiderDesk (<code>aider</code>)</td>
+<td>没有出处说明</td>
+<td><code>~/.aider-desk/skills</code></td>
+<td>共享表</td>
+</tr>
+<tr>
+<td>Amp, Replit and Universal (<code>amp</code>)</td>
+<td>没有出处说明</td>
+<td><code>~/.config/agents/skills</code></td>
+<td>共享表</td>
+</tr>
+<tr>
+<td>Antigravity (<code>antigravity</code>)</td>
+<td>没有出处说明</td>
+<td><code>~/.gemini/config/skills</code></td>
+<td>共享表</td>
+</tr>
+<tr>
+<td>AstrBot (<code>astrbot</code>)</td>
+<td>没有出处说明</td>
+<td><code>~/.astrbot/data/skills</code></td>
+<td>共享表</td>
+</tr>
+<tr>
+<td>Autohand Code (<code>autohand</code>)</td>
+<td>没有出处说明</td>
+<td><code>~/.autohand/skills</code></td>
+<td>共享表</td>
+</tr>
+<tr>
+<td>Bob (<code>bob</code>)</td>
+<td>没有出处说明</td>
+<td><code>~/.bob/skills</code></td>
+<td>共享表</td>
+</tr>
+<tr>
+<td>Claude Code (<code>claude</code>)</td>
+<td><a href="https://code.claude.com/docs/en/skills"><code>/100x</code></a></td>
+<td><code>~/.claude/skills</code></td>
+<td>其自身的文档</td>
+</tr>
+<tr>
+<td>Code Studio (<code>codestudio</code>)</td>
+<td>没有出处说明</td>
+<td><code>~/.codestudio/skills</code></td>
+<td>共享表</td>
+</tr>
+<tr>
+<td>CodeArts Agent (<code>codearts</code>)</td>
+<td>没有出处说明</td>
+<td><code>~/.codeartsdoer/skills</code></td>
+<td>共享表</td>
+</tr>
+<tr>
+<td>CodeBuddy (<code>codebuddy</code>)</td>
+<td>没有出处说明</td>
+<td><code>~/.codebuddy/skills</code></td>
+<td>共享表</td>
+</tr>
+<tr>
+<td>Codemaker (<code>codemaker</code>)</td>
+<td>没有出处说明</td>
+<td><code>~/.codemaker/skills</code></td>
+<td>共享表</td>
+</tr>
+<tr>
+<td>Command Code (<code>commandcode</code>)</td>
+<td>没有出处说明</td>
+<td><code>~/.commandcode/skills</code></td>
+<td>共享表</td>
+</tr>
+<tr>
+<td>Continue (<code>continue</code>)</td>
+<td>没有出处说明</td>
+<td><code>~/.continue/skills</code></td>
+<td>共享表</td>
+</tr>
+<tr>
+<td>Cortex (<code>cortex</code>)</td>
+<td>没有出处说明</td>
+<td><code>~/.snowflake/cortex/skills</code></td>
+<td>共享表</td>
+</tr>
+<tr>
+<td>Crush (<code>crush</code>)</td>
+<td>没有出处说明</td>
+<td><code>~/.config/crush/skills</code></td>
+<td>共享表</td>
+</tr>
+<tr>
+<td>Deep Agents (<code>deepagents</code>)</td>
+<td>没有出处说明</td>
+<td><code>~/.deepagents/agent/skills</code></td>
+<td>共享表</td>
+</tr>
+<tr>
+<td>Firebender (<code>firebender</code>)</td>
+<td>没有出处说明</td>
+<td><code>~/.firebender/skills</code></td>
+<td>共享表</td>
+</tr>
+<tr>
+<td>ForgeCode (<code>forge</code>)</td>
+<td>没有出处说明</td>
+<td><code>~/.forge/skills</code></td>
+<td>共享表</td>
+</tr>
+<tr>
+<td>Hermes Agent (<code>hermes</code>)</td>
+<td>没有出处说明</td>
+<td><code>~/.hermes/skills</code></td>
+<td>共享表</td>
+</tr>
+<tr>
+<td>iFlow CLI (<code>iflow</code>)</td>
+<td>没有出处说明</td>
+<td><code>~/.iflow/skills</code></td>
+<td>共享表</td>
+</tr>
+<tr>
+<td>inference.sh (<code>inferencesh</code>)</td>
+<td>没有出处说明</td>
+<td><code>~/.inferencesh/skills</code></td>
+<td>共享表</td>
+</tr>
+<tr>
+<td>Jazz (<code>jazz</code>)</td>
+<td>没有出处说明</td>
+<td><code>~/.jazz/skills</code></td>
+<td>共享表</td>
+</tr>
+<tr>
+<td>Junie (<code>junie</code>)</td>
+<td>没有出处说明</td>
+<td><code>~/.junie/skills</code></td>
+<td>共享表</td>
+</tr>
+<tr>
+<td>Kimchi (<code>kimchi</code>)</td>
+<td>没有出处说明</td>
+<td><code>~/.config/kimchi/harness/skills</code></td>
+<td>共享表</td>
+</tr>
+<tr>
+<td>Kode (<code>kode</code>)</td>
+<td>没有出处说明</td>
+<td><code>~/.kode/skills</code></td>
+<td>共享表</td>
+</tr>
+<tr>
+<td>Lingma (<code>lingma</code>)</td>
+<td>没有出处说明</td>
+<td><code>~/.lingma/skills</code></td>
+<td>共享表</td>
+</tr>
+<tr>
+<td>MCPJam (<code>mcpjam</code>)</td>
+<td>没有出处说明</td>
+<td><code>~/.mcpjam/skills</code></td>
+<td>共享表</td>
+</tr>
+<tr>
+<td>MiniMax Code (<code>minimax</code>)</td>
+<td>没有出处说明</td>
+<td><code>~/.minimax/skills</code></td>
+<td>共享表</td>
+</tr>
+<tr>
+<td>Mistral Vibe (<code>vibe</code>)</td>
+<td>没有出处说明</td>
+<td><code>~/.vibe/skills</code></td>
+<td>共享表</td>
+</tr>
+<tr>
+<td>Moxby (<code>moxby</code>)</td>
+<td>没有出处说明</td>
+<td><code>~/.moxby/skills</code></td>
+<td>共享表</td>
+</tr>
+<tr>
+<td>Mux (<code>mux</code>)</td>
+<td>没有出处说明</td>
+<td><code>~/.mux/skills</code></td>
+<td>共享表</td>
+</tr>
+<tr>
+<td>Neovate (<code>neovate</code>)</td>
+<td>没有出处说明</td>
+<td><code>~/.neovate/skills</code></td>
+<td>共享表</td>
+</tr>
+<tr>
+<td>Ona (<code>ona</code>)</td>
+<td>没有出处说明</td>
+<td><code>~/.ona/skills</code></td>
+<td>共享表</td>
+</tr>
+<tr>
+<td>OpenClaw (<code>openclaw</code>)</td>
+<td>没有出处说明</td>
+<td><code>~/.openclaw/skills</code></td>
+<td>共享表</td>
+</tr>
+<tr>
+<td>OpenHands (<code>openhands</code>)</td>
+<td>没有出处说明</td>
+<td><code>~/.openhands/skills</code></td>
+<td>共享表</td>
+</tr>
+<tr>
+<td>Pochi (<code>pochi</code>)</td>
+<td>没有出处说明</td>
+<td><code>~/.pochi/skills</code></td>
+<td>共享表</td>
+</tr>
+<tr>
+<td>Posit Assistant (<code>posit</code>)</td>
+<td>没有出处说明</td>
+<td><code>~/.posit/assistant/skills</code></td>
+<td>共享表</td>
+</tr>
+<tr>
+<td>Qoder (<code>qoder</code>)</td>
+<td>没有出处说明</td>
+<td><code>~/.qoder/skills</code></td>
+<td>共享表</td>
+</tr>
+<tr>
+<td>Qoder CN (<code>qodercn</code>)</td>
+<td>没有出处说明</td>
+<td><code>~/.qoder-cn/skills</code></td>
+<td>共享表</td>
+</tr>
+<tr>
+<td>Reasonix (<code>reasonix</code>)</td>
+<td>没有出处说明</td>
+<td><code>~/.reasonix/skills</code></td>
+<td>共享表</td>
+</tr>
+<tr>
+<td>Roo Code (<code>roo</code>)</td>
+<td>没有出处说明</td>
+<td><code>~/.roo/skills</code></td>
+<td>共享表</td>
+</tr>
+<tr>
+<td>Rovo CLI (<code>rovodev</code>)</td>
+<td>没有出处说明</td>
+<td><code>~/.rovo/skills</code></td>
+<td>其自身的文档</td>
+</tr>
+<tr>
+<td>Tabnine CLI (<code>tabnine</code>)</td>
+<td>没有出处说明</td>
+<td><code>~/.tabnine/agent/skills</code></td>
+<td>共享表</td>
+</tr>
+<tr>
+<td>Terramind (<code>terramind</code>)</td>
+<td>没有出处说明</td>
+<td><code>~/.terramind/skills</code></td>
+<td>共享表</td>
+</tr>
+<tr>
+<td>Tinycloud (<code>tinycloud</code>)</td>
+<td>没有出处说明</td>
+<td><code>~/.tinycloud/skills</code></td>
+<td>共享表</td>
+</tr>
+<tr>
+<td>Trae (<code>trae</code>)</td>
+<td>没有出处说明</td>
+<td><code>~/.trae/skills</code></td>
+<td>共享表</td>
+</tr>
+<tr>
+<td>Trae CN (<code>traecn</code>)</td>
+<td>没有出处说明</td>
+<td><code>~/.trae-cn/skills</code></td>
+<td>共享表</td>
+</tr>
+<tr>
+<td>ZCode (<code>zcode</code>)</td>
+<td>没有出处说明</td>
+<td><code>~/.zcode/skills</code></td>
+<td>共享表</td>
+</tr>
+</tbody>
+</table>
+<h2 id="读取-agentsskills-的应用">读取 <code>~/.agents/skills</code> 的应用</h2>
+<p>这些不需要任何旗标：每次安装都会写那个文件夹，工具最后也会说它已经触达了它们。</p>
+<table>
+<thead>
+<tr>
+<th>应用</th>
+<th>调用</th>
+<th>技能文件夹</th>
+<th>文件夹出处</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Augment (<code>augment</code>)</td>
+<td><a href="https://docs.augmentcode.com/cli/skills"><code>/skill:100x</code></a></td>
+<td><code>~/.agents/skills</code></td>
+<td>其自身的文档</td>
+</tr>
+<tr>
+<td>Cline (<code>cline</code>)</td>
+<td><a href="https://docs.cline.bot/customization/skills"><code>/100x</code></a></td>
+<td><code>~/.agents/skills</code></td>
+<td>共享表</td>
+</tr>
+<tr>
+<td>Codex (<code>codex</code>)</td>
+<td><a href="https://learn.chatgpt.com/docs/build-skills"><code>$100x</code></a></td>
+<td><code>~/.agents/skills</code></td>
+<td>其自身的文档</td>
+</tr>
+<tr>
+<td>Cursor (<code>cursor</code>)</td>
+<td><a href="https://cubic.dev/blog/cursor-skills"><code>/100x</code></a></td>
+<td><code>~/.agents/skills</code></td>
+<td>其自身的文档</td>
+</tr>
+<tr>
+<td>Devin Desktop and CLI (<code>devin</code>)</td>
+<td><a href="https://docs.devin.ai/desktop/devin-local/customizations"><code>/100x</code></a></td>
+<td><code>~/.agents/skills</code></td>
+<td>其自身的文档</td>
+</tr>
+<tr>
+<td>Dexto (<code>dexto</code>)</td>
+<td>没有出处说明</td>
+<td><code>~/.agents/skills</code></td>
+<td>共享表</td>
+</tr>
+<tr>
+<td>Droid (<code>droid</code>)</td>
+<td>没有出处说明</td>
+<td><code>~/.agents/skills</code></td>
+<td>共享表</td>
+</tr>
+<tr>
+<td>fx (<code>fx</code>)</td>
+<td>没有出处说明</td>
+<td><code>~/.agents/skills</code></td>
+<td>共享表</td>
+</tr>
+<tr>
+<td>Gemini CLI (<code>gemini</code>)</td>
+<td><a href="https://github.com/google-gemini/gemini-cli/blob/main/docs/cli/skills.md"><code>/100x</code></a></td>
+<td><code>~/.agents/skills</code></td>
+<td>其自身的文档</td>
+</tr>
+<tr>
+<td>GitHub Copilot (<code>copilot</code>)</td>
+<td><a href="https://github.com/github/awesome-copilot/blob/main/website/src/content/docs/learning-hub/creating-effective-skills.md"><code>/100x</code></a></td>
+<td><code>~/.agents/skills</code></td>
+<td>其自身的文档</td>
+</tr>
+<tr>
+<td>Goose (<code>goose</code>)</td>
+<td><a href="https://github.com/block/goose/blob/main/documentation/docs/guides/context-engineering/using-skills.md"><code>100x</code></a></td>
+<td><code>~/.agents/skills</code></td>
+<td>共享表</td>
+</tr>
+<tr>
+<td>Grok (<code>grok</code>)</td>
+<td><a href="https://docs.grok.com/build/features/skills-plugins-marketplaces"><code>/100x</code></a></td>
+<td><code>~/.agents/skills</code></td>
+<td>共享表</td>
+</tr>
+<tr>
+<td>Kilo Code (<code>kilo</code>)</td>
+<td>没有出处说明</td>
+<td><code>~/.agents/skills</code></td>
+<td>共享表</td>
+</tr>
+<tr>
+<td>Kimi Code CLI (<code>kimi</code>)</td>
+<td>没有出处说明</td>
+<td><code>~/.agents/skills</code></td>
+<td>共享表</td>
+</tr>
+<tr>
+<td>Kiro CLI (<code>kiro</code>)</td>
+<td><a href="https://kiro.dev/docs/skills/"><code>/100x</code></a></td>
+<td><code>~/.agents/skills</code></td>
+<td>共享表</td>
+</tr>
+<tr>
+<td>Loaf (<code>loaf</code>)</td>
+<td>没有出处说明</td>
+<td><code>~/.agents/skills</code></td>
+<td>共享表</td>
+</tr>
+<tr>
+<td>OpenCode (<code>opencode</code>)</td>
+<td><a href="https://opencode.ai/docs/skills/"><code>@100x</code></a></td>
+<td><code>~/.agents/skills</code></td>
+<td>其自身的文档</td>
+</tr>
+<tr>
+<td>Pi (<code>pi</code>)</td>
+<td><a href="https://github.com/badlogic/pi-mono/blob/main/packages/coding-agent/docs/skills.md"><code>/skill:100x</code></a></td>
+<td><code>~/.agents/skills</code></td>
+<td>共享表</td>
+</tr>
+<tr>
+<td>Qwen Code (<code>qwen</code>)</td>
+<td><a href="https://github.com/QwenLM/qwen-code/blob/main/docs/users/features/skills.md"><code>/100x</code></a></td>
+<td><code>~/.agents/skills</code></td>
+<td>共享表</td>
+</tr>
+<tr>
+<td>Sarvam Code (<code>sarvam</code>)</td>
+<td>没有出处说明</td>
+<td><code>~/.agents/skills</code></td>
+<td>共享表</td>
+</tr>
+<tr>
+<td>Warp (<code>warp</code>)</td>
+<td>没有出处说明</td>
+<td><code>~/.agents/skills</code></td>
+<td>共享表</td>
+</tr>
+<tr>
+<td>Zed (<code>zed</code>)</td>
+<td><a href="https://github.com/zed-industries/zed/blob/main/docs/src/ai/skills.md"><code>/100x</code></a></td>
+<td><code>~/.agents/skills</code></td>
+<td>共享表</td>
+</tr>
+<tr>
+<td>Zencoder and Zenflow (<code>zencoder</code>)</td>
+<td>没有出处说明</td>
+<td><code>~/.agents/skills</code></td>
+<td>共享表</td>
+</tr>
+</tbody>
+</table>
+<h2 id="项目级与云端智能体">项目级与云端智能体</h2>
+<p>云端智能体、CI 任务或容器通常读仓库而不是主目录。<code>100x install --project [&lt;dir&gt;]</code> 把每个技能复制到 <code>&lt;dir&gt;/.agents/skills</code>，这是共享智能体标准指定的文件夹，并记录自己做的每一份复制。<code>100x install --uninstall</code> 会移除整个安装，包括这些副本，但留下你改过的副本和不是它创建的文件夹。之所以复制而不链接，是因为仓库会在别的机器上打开。</p>
+<p>Eve 和 PromptScript 只支持项目级。它们在共享表里根本没有全局文件夹，所以项目副本是唯一的进入方式：PromptScript 读 <code>.agents/skills</code>，由 <code>--project</code> 写入；Eve 读 <code>agent/skills</code>，由 <code>--project --project-apps eve</code> 写入。</p>
+<p>skills CLI 对其中一些应用的命名与本表不同。<code>--also</code> 两种拼法都接受，所以 <code>--also claude-code</code> 和 <code>--also claude</code> 链接的是同一个文件夹。你找到的页面用 skills CLI 的 id 称呼某个应用时，下面就是对应行：<code>claude-code</code> 对应 Claude Code、<code>gemini-cli</code> 对应 Gemini CLI、<code>github-copilot</code> 对应 GitHub Copilot、<code>qwen-code</code> 对应 Qwen Code、<code>kiro-cli</code> 对应 Kiro CLI、<code>mistral-vibe</code> 对应 Mistral Vibe、<code>aider-desk</code> 对应 AiderDesk、<code>tabnine-cli</code> 对应 Tabnine CLI、<code>minimax-code</code> 对应 MiniMax Code、<code>posit-assistant</code> 对应 Posit Assistant，其余的在 <code>lib/apps.mjs</code> 里。</p>
+<p>其中 13 个的仓库文件夹就是共享文件夹。其余 53 个在检出里读取自己的文件夹，还有 8 个压根不写仓库文件夹。<code>--project</code> 写共享文件夹；<code>--project --project-apps &lt;id,...&gt;</code> 还会写那个应用读取的文件夹，<code>--project-apps all</code> 则写出共享文件夹以外的每一个。</p>
+<h2 id="这里不声称什么">这里不声称什么</h2>
+<ul>
+<li><strong>在这里跑过。</strong> 作者在 Cursor 和 Claude Code 里跑过完整的 100x 流程。本机上有某个文件夹只能证明安装器写对了路径，不能证明 100x 在那个应用里用过。文件夹出处来自文档的，最后一列会写明是哪份文档。</li>
+<li><strong>每个应用版本。</strong> 文件夹会在版本之间搬家。本页于 2026 年 12 月 9 日对照下面的来源核对过。某一行看起来不对时，以该应用自己的页面为准。</li>
+<li><strong>Windows 和 Linux。</strong> 这里所有路径都相对主目录，所以各系统上路径一致。只有链接本身是应用相关的部分，而它在 Windows 上本来就会变成 junction。</li>
+</ul>
+<h2 id="来源">来源</h2>
+<p>标为「其自身的文档」的 9 行读自该应用自己的页面。其余来自共享表，有对应行时对照过兼容矩阵。它们全部在 2026 年 12 月 9 日读取：</p>
+<ul>
+<li><a href="https://raw.githubusercontent.com/vercel-labs/skills/main/docs/agents.md%EF%BC%9A%E5%90%84%E5%BA%94%E7%94%A8%E7%9A%84%E6%96%87%E4%BB%B6%E5%A4%B9%E8%A1%A8%EF%BC%8C%E5%87%A1%E6%9C%AA%E6%A0%87%E3%80%8C%E5%85%B6%E8%87%AA%E8%BA%AB%E7%9A%84%E6%96%87%E6%A1%A3%E3%80%8D%E7%9A%84%E8%A1%8C%E9%83%BD%E5%87%BA%E8%87%AA%E8%BF%99%E9%87%8C">https://raw.githubusercontent.com/vercel-labs/skills/main/docs/agents.md：各应用的文件夹表，凡未标「其自身的文档」的行都出自这里</a></li>
+<li><a href="https://agentskills.io/specification%EF%BC%9A%E6%AF%8F%E4%B8%80%E8%A1%8C%E9%83%BD%E4%BE%9D%E8%B5%96%E7%9A%84">https://agentskills.io/specification：每一行都依赖的</a> <code>SKILL.md</code> 约定</li>
+<li><a href="https://codylindley.github.io/ai-harness-engineering-compatibility-matrix/%EF%BC%9A%E6%89%80%E5%88%97%E4%BA%A7%E5%93%81%E4%B8%AD%E5%93%AA%E4%BA%9B%E8%AF%BB%E5%8F%96">https://codylindley.github.io/ai-harness-engineering-compatibility-matrix/：所列产品中哪些读取</a> <code>.agents/skills</code>、<code>.claude/skills</code>、<code>.cursor/skills</code> 和 <code>.codex/skills</code></li>
+<li><a href="https://raw.githubusercontent.com/google-gemini/gemini-cli/main/docs/cli/creating-skills.md%EF%BC%9AGemini">https://raw.githubusercontent.com/google-gemini/gemini-cli/main/docs/cli/creating-skills.md：Gemini</a> CLI 及其 <code>.agents/skills</code> 别名</li>
+<li><a href="https://opencode.ai/docs/skills/%EF%BC%9AOpenCode">https://opencode.ai/docs/skills/：OpenCode</a> 及其兼容文件夹</li>
+</ul>
+</div><nav class="pager" aria-label="相邻文档"><a class="pager-prev" href="/100x-engineer-skill/docs/install/"><span>上一篇</span><strong>完整安装</strong></a><a class="pager-next" href="/100x-engineer-skill/docs/using/"><span>下一篇</span><strong>使用 100x</strong></a></nav></article><aside class="toc" aria-label="本页目录"><p class="toc-title">本页目录</p><ul><li class="toc-2"><a href="#这里的兼容指什么">这里的兼容指什么</a></li><li class="toc-3"><a href="#不能跨应用使用的前置字段">不能跨应用使用的前置字段</a></li><li class="toc-2"><a href="#安装如何触达一个应用">安装如何触达一个应用</a></li><li class="toc-2"><a href="#有自己的技能文件夹的应用">有自己的技能文件夹的应用</a></li><li class="toc-2"><a href="#读取-agentsskills-的应用">读取 ~/.agents/skills 的应用</a></li><li class="toc-2"><a href="#项目级与云端智能体">项目级与云端智能体</a></li><li class="toc-2"><a href="#这里不声称什么">这里不声称什么</a></li><li class="toc-2"><a href="#来源">来源</a></li></ul></aside></div></main><footer class="site-footer"><div class="wrap footer-row"><p>100x 工程技能 · MIT 许可</p><nav aria-label="页脚导航"><a href="/100x-engineer-skill/docs/">文档</a><a href="https://github.com/lza6/100x-engineer-skill" rel="noopener noreferrer">GitHub</a><a href="https://github.com/lza6/100x-engineer-skill/blob/main/docs/verification.md" rel="noopener noreferrer">形式化验证</a></nav></div></footer></body></html>

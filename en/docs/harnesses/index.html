@@ -1,0 +1,567 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'"><title>Harnesses · 100x Engineer Skill</title><meta name="description" content="Every app that loads SKILL.md, its skills folder, and how it calls the skills."><link rel="canonical" href="https://lza6.github.io/100x-engineer-skill/en/docs/harnesses/"><link rel="alternate" hreflang="zh-CN" href="https://lza6.github.io/100x-engineer-skill/docs/harnesses/"><link rel="alternate" hreflang="en" href="https://lza6.github.io/100x-engineer-skill/en/docs/harnesses/"><link rel="alternate" hreflang="x-default" href="https://lza6.github.io/100x-engineer-skill/docs/harnesses/"><meta property="og:type" content="article"><meta property="og:site_name" content="100x Engineer Skill"><meta property="og:title" content="Harnesses · 100x Engineer Skill"><meta property="og:description" content="Every app that loads SKILL.md, its skills folder, and how it calls the skills."><meta property="og:url" content="https://lza6.github.io/100x-engineer-skill/en/docs/harnesses/"><meta property="og:locale" content="en_US"><meta property="og:locale:alternate" content="zh_CN"><meta property="og:image" content="https://lza6.github.io/100x-engineer-skill/img/brand/social-preview.png"><meta property="og:image:width" content="1280"><meta property="og:image:height" content="640"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Harnesses · 100x Engineer Skill"><meta name="twitter:description" content="Every app that loads SKILL.md, its skills folder, and how it calls the skills."><meta name="twitter:image" content="https://lza6.github.io/100x-engineer-skill/img/brand/social-preview.png"><meta name="theme-color" content="#f5f2ea" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#0b1220" media="(prefers-color-scheme: dark)"><meta name="color-scheme" content="light dark"><link rel="icon" type="image/png" href="/100x-engineer-skill/img/brand/mask.png"><script type="application/ld+json">[{"@context":"https://schema.org","@type":"TechArticle","headline":"Harnesses","description":"Every app that loads SKILL.md, its skills folder, and how it calls the skills.","inLanguage":"en","url":"https://lza6.github.io/100x-engineer-skill/en/docs/harnesses/","mainEntityOfPage":"https://lza6.github.io/100x-engineer-skill/en/docs/harnesses/","isPartOf":{"@type":"WebSite","name":"100x Engineer Skill","url":"https://lza6.github.io/100x-engineer-skill/en/"}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"100x Engineer Skill","item":"https://lza6.github.io/100x-engineer-skill/en/"},{"@type":"ListItem","position":2,"name":"Docs","item":"https://lza6.github.io/100x-engineer-skill/en/docs/"},{"@type":"ListItem","position":3,"name":"Harnesses","item":"https://lza6.github.io/100x-engineer-skill/en/docs/harnesses/"}]}]</script><meta name="astro-view-transitions-enabled" content="true"><meta name="astro-view-transitions-fallback" content="animate"><script type="module" src="/100x-engineer-skill/_astro/ClientRouter.astro_astro_type_script_index_0_lang.BAKxR_9d.js"></script><link rel="stylesheet" href="/100x-engineer-skill/_astro/BaseLayout.CtPXB-aV.css"></head><body><a class="skip-link" href="#main">Skip to content</a><header class="site-header"><div class="wrap header-row"><a class="brand" href="/100x-engineer-skill/en/"><span class="brand-mark" aria-hidden="true">100</span><span>100x Engineer Skill</span></a><nav class="nav" aria-label="Main navigation"><a href="/100x-engineer-skill/en/docs/" aria-current="page">Docs</a><a href="https://github.com/lza6/100x-engineer-skill" rel="noopener noreferrer">GitHub</a><a class="lang-switch" href="/100x-engineer-skill/docs/harnesses/" hreflang="zh-CN" lang="zh-CN">中文</a></nav></div></header><main id="main" tabindex="-1"><div class="wrap doc-grid"><nav class="sidebar" aria-label="Docs navigation"><div class="side-group"><p class="side-title">Getting started</p><ul><li><a href="/100x-engineer-skill/en/docs/install/">Install, in full</a></li><li><a href="/100x-engineer-skill/en/docs/harnesses/" aria-current="page">Harnesses</a></li><li><a href="/100x-engineer-skill/en/docs/using/">Using 100x</a></li></ul></div><div class="side-group"><p class="side-title">Core</p><ul><li><a href="/100x-engineer-skill/en/docs/pipeline/">The pipeline</a></li><li><a href="/100x-engineer-skill/en/docs/verification/">Formal verification</a></li><li><a href="/100x-engineer-skill/en/docs/plans-and-setup/">Setup and plans</a></li><li><a href="/100x-engineer-skill/en/docs/settings/">Settings</a></li></ul></div><div class="side-group"><p class="side-title">Reference</p><ul><li><a href="/100x-engineer-skill/en/docs/cli/">The CLI and where things live</a></li><li><a href="/100x-engineer-skill/en/docs/judge-commands/">The judge as a command (author notes)</a></li><li><a href="/100x-engineer-skill/en/docs/judge-agy/">The agy judge command</a></li><li><a href="/100x-engineer-skill/en/docs/dsh/">DeepSeek Harness</a></li><li><a href="/100x-engineer-skill/en/docs/upstream/">Upstream</a></li><li><a href="/100x-engineer-skill/en/docs/design/">The design of 100x</a></li><li><a href="/100x-engineer-skill/en/docs/built-with/">Built with 100x</a></li><li><a href="/100x-engineer-skill/en/docs/contributing/">Inside the skills, and verifying the repo</a></li></ul></div><div class="side-group"><p class="side-title">Examples</p><ul><li><a href="/100x-engineer-skill/en/docs/examples/fix-receipt/">A real receipt from a fix</a></li><li><a href="/100x-engineer-skill/en/docs/examples/stock-comparison-prompt/">What 100x writes from a one-line request</a></li><li><a href="/100x-engineer-skill/en/docs/examples/budget-app-prompt/">What 100x does with a very bad prompt</a></li><li><a href="/100x-engineer-skill/en/docs/examples/readme-review/">A real review: this README</a></li></ul></div></nav><details class="mobile-nav"><summary>Docs navigation</summary><nav class="sidebar" aria-label="Docs navigation"><div class="side-group"><p class="side-title">Getting started</p><ul><li><a href="/100x-engineer-skill/en/docs/install/">Install, in full</a></li><li><a href="/100x-engineer-skill/en/docs/harnesses/" aria-current="page">Harnesses</a></li><li><a href="/100x-engineer-skill/en/docs/using/">Using 100x</a></li></ul></div><div class="side-group"><p class="side-title">Core</p><ul><li><a href="/100x-engineer-skill/en/docs/pipeline/">The pipeline</a></li><li><a href="/100x-engineer-skill/en/docs/verification/">Formal verification</a></li><li><a href="/100x-engineer-skill/en/docs/plans-and-setup/">Setup and plans</a></li><li><a href="/100x-engineer-skill/en/docs/settings/">Settings</a></li></ul></div><div class="side-group"><p class="side-title">Reference</p><ul><li><a href="/100x-engineer-skill/en/docs/cli/">The CLI and where things live</a></li><li><a href="/100x-engineer-skill/en/docs/judge-commands/">The judge as a command (author notes)</a></li><li><a href="/100x-engineer-skill/en/docs/judge-agy/">The agy judge command</a></li><li><a href="/100x-engineer-skill/en/docs/dsh/">DeepSeek Harness</a></li><li><a href="/100x-engineer-skill/en/docs/upstream/">Upstream</a></li><li><a href="/100x-engineer-skill/en/docs/design/">The design of 100x</a></li><li><a href="/100x-engineer-skill/en/docs/built-with/">Built with 100x</a></li><li><a href="/100x-engineer-skill/en/docs/contributing/">Inside the skills, and verifying the repo</a></li></ul></div><div class="side-group"><p class="side-title">Examples</p><ul><li><a href="/100x-engineer-skill/en/docs/examples/fix-receipt/">A real receipt from a fix</a></li><li><a href="/100x-engineer-skill/en/docs/examples/stock-comparison-prompt/">What 100x writes from a one-line request</a></li><li><a href="/100x-engineer-skill/en/docs/examples/budget-app-prompt/">What 100x does with a very bad prompt</a></li><li><a href="/100x-engineer-skill/en/docs/examples/readme-review/">A real review: this README</a></li></ul></div></nav></details><article class="doc"><nav class="breadcrumb" aria-label="Breadcrumb"><a href="/100x-engineer-skill/en/docs/">Docs</a><span aria-hidden="true">/</span><span>Harnesses</span></nav><h1>Harnesses</h1><div class="prose"><p>100x is skill folders plus one command line tool, so it runs in any app that loads <code>SKILL.md</code> folders and can run shell commands.
+This page lists the 72 apps this repo installs into. It is generated from <code>lib/apps.mjs</code>, so a row cannot say one thing while the table says another.</p>
+<p>Every one of them is reached by <code>100x install</code>: 23 read <code>~/.agents/skills</code>, which every install writes, and the other 49 take a link in their own folder with <code>--also &lt;id&gt;</code> or <code>--also all</code>.</p>
+<h2 id="what-compatibility-means-here">What compatibility means here</h2>
+<ul>
+<li><strong>The folder.</strong> A skill is a folder with a <code>SKILL.md</code> in it. The app either reads the shared <code>~/.agents/skills</code> folder or its own, and the tables below say which.</li>
+<li><strong>The call.</strong> A skill starts with a slash (<code>/100x</code>), a dollar sign (<code>$100x</code>), an at sign (<code>@100x</code>) or the <code>/skill:</code> prefix that Pi uses. The Call column links the page that states the form, which is the app’s own page where it states one and a published guide where it does not; where no source states one, the row says so instead of guessing.</li>
+<li><strong>The format.</strong> Every skill here is plain <code>SKILL.md</code>: <code>name</code> and <code>description</code> in the front matter, a body under 500 lines, and the first 200 characters of the description carrying the words that make it fire. No harness-specific key, and no <code>allowed-tools</code>, whose tool names differ from app to app and which some apps do not read.</li>
+<li><strong>The tool.</strong> The skills call <code>100x</code>, which needs Node 22 or newer and git, and nothing an app injects. A judge or a helper is a separate process, so an app that cannot run commands cannot run 100x.</li>
+</ul>
+<h3 id="front-matter-that-does-not-travel">Front matter that does not travel</h3>
+<p>A skill folder can carry keys that only some apps read. None of the skills here carries one, because a key an app ignores is a promise the skill breaks silently:</p>
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Who reads it</th>
+<th>Why it is not used here</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>allowed-tools</code></td>
+<td>every app except Kiro CLI and Zencoder</td>
+<td>The tool names differ from app to app (Bash, run_shell_command, terminal), so a list written for one app is wrong in another.</td>
+</tr>
+<tr>
+<td><code>model</code></td>
+<td>Claude Code, for a local skill but not one an MCP server supplies; the open standard does not define it</td>
+<td>A model name is one vendor id, so a value written for one app names nothing in another. 100x picks its models with the 100x-setup skill, not in front matter.</td>
+</tr>
+<tr>
+<td><code>context: fork</code></td>
+<td>Claude Code only</td>
+<td>A skill that needs its own context window is a skill that only runs in one app.</td>
+</tr>
+<tr>
+<td><code>hooks</code></td>
+<td>Claude Code, Cline and Kiro CLI only</td>
+<td>A hook is a behaviour the skill depends on, and the apps that ignore it run the skill anyway, without the hook.</td>
+</tr>
+</tbody>
+</table>
+<p>The front matter these skills do carry is <code>name</code>, <code>description</code>, <code>license</code>, <code>compatibility</code>, <code>metadata</code>, which every app in the tables reads.</p>
+<h2 id="how-the-install-reaches-an-app">How the install reaches an app</h2>
+<table>
+<thead>
+<tr>
+<th>Route</th>
+<th>What it does</th>
+<th>For</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>100x install</code></td>
+<td>Links every skill into <code>~/.agents/skills</code></td>
+<td>an app that reads the shared folder</td>
+</tr>
+<tr>
+<td><code>100x install --also &lt;id&gt;</code></td>
+<td>Links them into that app’s own folder too</td>
+<td>an app that reads its own folder</td>
+</tr>
+<tr>
+<td><code>100x install --also all</code></td>
+<td>Every app whose folder is on this machine</td>
+<td>a machine with several apps</td>
+</tr>
+<tr>
+<td><code>100x install --also-dir &lt;folder&gt;</code></td>
+<td>Any folder an app reads, by path</td>
+<td>an app this table does not list</td>
+</tr>
+<tr>
+<td><code>100x install --project [&lt;dir&gt;]</code></td>
+<td>Copies them into <code>&lt;dir&gt;/.agents/skills</code></td>
+<td>a cloud or sandboxed agent that reads the repository</td>
+</tr>
+<tr>
+<td><code>100x install --project --project-apps &lt;id,...&gt;</code></td>
+<td>Copies them into the folder that app reads inside a repository, such as <code>.claude/skills</code></td>
+<td>an app opened on a checkout, whose repository folder is not the shared one</td>
+</tr>
+</tbody>
+</table>
+<p>The ids are the ones in the tables below. <code>100x install --dry-run</code> prints what it would link where, and a machine with thirty app folders gets a closing line that names three and counts the rest.</p>
+<h2 id="apps-with-their-own-skills-folder">Apps with their own skills folder</h2>
+<table>
+<thead>
+<tr>
+<th>App</th>
+<th>Call</th>
+<th>Skills folder</th>
+<th>Folder from</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Adal (<code>adal</code>)</td>
+<td>not stated by a source</td>
+<td><code>~/.adal/skills</code></td>
+<td>the shared table</td>
+</tr>
+<tr>
+<td>AiderDesk (<code>aider</code>)</td>
+<td>not stated by a source</td>
+<td><code>~/.aider-desk/skills</code></td>
+<td>the shared table</td>
+</tr>
+<tr>
+<td>Amp, Replit and Universal (<code>amp</code>)</td>
+<td>not stated by a source</td>
+<td><code>~/.config/agents/skills</code></td>
+<td>the shared table</td>
+</tr>
+<tr>
+<td>Antigravity (<code>antigravity</code>)</td>
+<td>not stated by a source</td>
+<td><code>~/.gemini/config/skills</code></td>
+<td>the shared table</td>
+</tr>
+<tr>
+<td>AstrBot (<code>astrbot</code>)</td>
+<td>not stated by a source</td>
+<td><code>~/.astrbot/data/skills</code></td>
+<td>the shared table</td>
+</tr>
+<tr>
+<td>Autohand Code (<code>autohand</code>)</td>
+<td>not stated by a source</td>
+<td><code>~/.autohand/skills</code></td>
+<td>the shared table</td>
+</tr>
+<tr>
+<td>Bob (<code>bob</code>)</td>
+<td>not stated by a source</td>
+<td><code>~/.bob/skills</code></td>
+<td>the shared table</td>
+</tr>
+<tr>
+<td>Claude Code (<code>claude</code>)</td>
+<td><a href="https://code.claude.com/docs/en/skills"><code>/100x</code></a></td>
+<td><code>~/.claude/skills</code></td>
+<td>its own docs</td>
+</tr>
+<tr>
+<td>Code Studio (<code>codestudio</code>)</td>
+<td>not stated by a source</td>
+<td><code>~/.codestudio/skills</code></td>
+<td>the shared table</td>
+</tr>
+<tr>
+<td>CodeArts Agent (<code>codearts</code>)</td>
+<td>not stated by a source</td>
+<td><code>~/.codeartsdoer/skills</code></td>
+<td>the shared table</td>
+</tr>
+<tr>
+<td>CodeBuddy (<code>codebuddy</code>)</td>
+<td>not stated by a source</td>
+<td><code>~/.codebuddy/skills</code></td>
+<td>the shared table</td>
+</tr>
+<tr>
+<td>Codemaker (<code>codemaker</code>)</td>
+<td>not stated by a source</td>
+<td><code>~/.codemaker/skills</code></td>
+<td>the shared table</td>
+</tr>
+<tr>
+<td>Command Code (<code>commandcode</code>)</td>
+<td>not stated by a source</td>
+<td><code>~/.commandcode/skills</code></td>
+<td>the shared table</td>
+</tr>
+<tr>
+<td>Continue (<code>continue</code>)</td>
+<td>not stated by a source</td>
+<td><code>~/.continue/skills</code></td>
+<td>the shared table</td>
+</tr>
+<tr>
+<td>Cortex (<code>cortex</code>)</td>
+<td>not stated by a source</td>
+<td><code>~/.snowflake/cortex/skills</code></td>
+<td>the shared table</td>
+</tr>
+<tr>
+<td>Crush (<code>crush</code>)</td>
+<td>not stated by a source</td>
+<td><code>~/.config/crush/skills</code></td>
+<td>the shared table</td>
+</tr>
+<tr>
+<td>Deep Agents (<code>deepagents</code>)</td>
+<td>not stated by a source</td>
+<td><code>~/.deepagents/agent/skills</code></td>
+<td>the shared table</td>
+</tr>
+<tr>
+<td>Firebender (<code>firebender</code>)</td>
+<td>not stated by a source</td>
+<td><code>~/.firebender/skills</code></td>
+<td>the shared table</td>
+</tr>
+<tr>
+<td>ForgeCode (<code>forge</code>)</td>
+<td>not stated by a source</td>
+<td><code>~/.forge/skills</code></td>
+<td>the shared table</td>
+</tr>
+<tr>
+<td>Hermes Agent (<code>hermes</code>)</td>
+<td>not stated by a source</td>
+<td><code>~/.hermes/skills</code></td>
+<td>the shared table</td>
+</tr>
+<tr>
+<td>iFlow CLI (<code>iflow</code>)</td>
+<td>not stated by a source</td>
+<td><code>~/.iflow/skills</code></td>
+<td>the shared table</td>
+</tr>
+<tr>
+<td>inference.sh (<code>inferencesh</code>)</td>
+<td>not stated by a source</td>
+<td><code>~/.inferencesh/skills</code></td>
+<td>the shared table</td>
+</tr>
+<tr>
+<td>Jazz (<code>jazz</code>)</td>
+<td>not stated by a source</td>
+<td><code>~/.jazz/skills</code></td>
+<td>the shared table</td>
+</tr>
+<tr>
+<td>Junie (<code>junie</code>)</td>
+<td>not stated by a source</td>
+<td><code>~/.junie/skills</code></td>
+<td>the shared table</td>
+</tr>
+<tr>
+<td>Kimchi (<code>kimchi</code>)</td>
+<td>not stated by a source</td>
+<td><code>~/.config/kimchi/harness/skills</code></td>
+<td>the shared table</td>
+</tr>
+<tr>
+<td>Kode (<code>kode</code>)</td>
+<td>not stated by a source</td>
+<td><code>~/.kode/skills</code></td>
+<td>the shared table</td>
+</tr>
+<tr>
+<td>Lingma (<code>lingma</code>)</td>
+<td>not stated by a source</td>
+<td><code>~/.lingma/skills</code></td>
+<td>the shared table</td>
+</tr>
+<tr>
+<td>MCPJam (<code>mcpjam</code>)</td>
+<td>not stated by a source</td>
+<td><code>~/.mcpjam/skills</code></td>
+<td>the shared table</td>
+</tr>
+<tr>
+<td>MiniMax Code (<code>minimax</code>)</td>
+<td>not stated by a source</td>
+<td><code>~/.minimax/skills</code></td>
+<td>the shared table</td>
+</tr>
+<tr>
+<td>Mistral Vibe (<code>vibe</code>)</td>
+<td>not stated by a source</td>
+<td><code>~/.vibe/skills</code></td>
+<td>the shared table</td>
+</tr>
+<tr>
+<td>Moxby (<code>moxby</code>)</td>
+<td>not stated by a source</td>
+<td><code>~/.moxby/skills</code></td>
+<td>the shared table</td>
+</tr>
+<tr>
+<td>Mux (<code>mux</code>)</td>
+<td>not stated by a source</td>
+<td><code>~/.mux/skills</code></td>
+<td>the shared table</td>
+</tr>
+<tr>
+<td>Neovate (<code>neovate</code>)</td>
+<td>not stated by a source</td>
+<td><code>~/.neovate/skills</code></td>
+<td>the shared table</td>
+</tr>
+<tr>
+<td>Ona (<code>ona</code>)</td>
+<td>not stated by a source</td>
+<td><code>~/.ona/skills</code></td>
+<td>the shared table</td>
+</tr>
+<tr>
+<td>OpenClaw (<code>openclaw</code>)</td>
+<td>not stated by a source</td>
+<td><code>~/.openclaw/skills</code></td>
+<td>the shared table</td>
+</tr>
+<tr>
+<td>OpenHands (<code>openhands</code>)</td>
+<td>not stated by a source</td>
+<td><code>~/.openhands/skills</code></td>
+<td>the shared table</td>
+</tr>
+<tr>
+<td>Pochi (<code>pochi</code>)</td>
+<td>not stated by a source</td>
+<td><code>~/.pochi/skills</code></td>
+<td>the shared table</td>
+</tr>
+<tr>
+<td>Posit Assistant (<code>posit</code>)</td>
+<td>not stated by a source</td>
+<td><code>~/.posit/assistant/skills</code></td>
+<td>the shared table</td>
+</tr>
+<tr>
+<td>Qoder (<code>qoder</code>)</td>
+<td>not stated by a source</td>
+<td><code>~/.qoder/skills</code></td>
+<td>the shared table</td>
+</tr>
+<tr>
+<td>Qoder CN (<code>qodercn</code>)</td>
+<td>not stated by a source</td>
+<td><code>~/.qoder-cn/skills</code></td>
+<td>the shared table</td>
+</tr>
+<tr>
+<td>Reasonix (<code>reasonix</code>)</td>
+<td>not stated by a source</td>
+<td><code>~/.reasonix/skills</code></td>
+<td>the shared table</td>
+</tr>
+<tr>
+<td>Roo Code (<code>roo</code>)</td>
+<td>not stated by a source</td>
+<td><code>~/.roo/skills</code></td>
+<td>the shared table</td>
+</tr>
+<tr>
+<td>Rovo CLI (<code>rovodev</code>)</td>
+<td>not stated by a source</td>
+<td><code>~/.rovo/skills</code></td>
+<td>its own docs</td>
+</tr>
+<tr>
+<td>Tabnine CLI (<code>tabnine</code>)</td>
+<td>not stated by a source</td>
+<td><code>~/.tabnine/agent/skills</code></td>
+<td>the shared table</td>
+</tr>
+<tr>
+<td>Terramind (<code>terramind</code>)</td>
+<td>not stated by a source</td>
+<td><code>~/.terramind/skills</code></td>
+<td>the shared table</td>
+</tr>
+<tr>
+<td>Tinycloud (<code>tinycloud</code>)</td>
+<td>not stated by a source</td>
+<td><code>~/.tinycloud/skills</code></td>
+<td>the shared table</td>
+</tr>
+<tr>
+<td>Trae (<code>trae</code>)</td>
+<td>not stated by a source</td>
+<td><code>~/.trae/skills</code></td>
+<td>the shared table</td>
+</tr>
+<tr>
+<td>Trae CN (<code>traecn</code>)</td>
+<td>not stated by a source</td>
+<td><code>~/.trae-cn/skills</code></td>
+<td>the shared table</td>
+</tr>
+<tr>
+<td>ZCode (<code>zcode</code>)</td>
+<td>not stated by a source</td>
+<td><code>~/.zcode/skills</code></td>
+<td>the shared table</td>
+</tr>
+</tbody>
+</table>
+<h2 id="apps-that-read-agentsskills">Apps that read <code>~/.agents/skills</code></h2>
+<p>These need no flag: every install writes that folder, and the tool says at the end that it reaches them already.</p>
+<table>
+<thead>
+<tr>
+<th>App</th>
+<th>Call</th>
+<th>Skills folder</th>
+<th>Folder from</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Augment (<code>augment</code>)</td>
+<td><a href="https://docs.augmentcode.com/cli/skills"><code>/skill:100x</code></a></td>
+<td><code>~/.agents/skills</code></td>
+<td>its own docs</td>
+</tr>
+<tr>
+<td>Cline (<code>cline</code>)</td>
+<td><a href="https://docs.cline.bot/customization/skills"><code>/100x</code></a></td>
+<td><code>~/.agents/skills</code></td>
+<td>the shared table</td>
+</tr>
+<tr>
+<td>Codex (<code>codex</code>)</td>
+<td><a href="https://learn.chatgpt.com/docs/build-skills"><code>$100x</code></a></td>
+<td><code>~/.agents/skills</code></td>
+<td>its own docs</td>
+</tr>
+<tr>
+<td>Cursor (<code>cursor</code>)</td>
+<td><a href="https://cubic.dev/blog/cursor-skills"><code>/100x</code></a></td>
+<td><code>~/.agents/skills</code></td>
+<td>its own docs</td>
+</tr>
+<tr>
+<td>Devin Desktop and CLI (<code>devin</code>)</td>
+<td><a href="https://docs.devin.ai/desktop/devin-local/customizations"><code>/100x</code></a></td>
+<td><code>~/.agents/skills</code></td>
+<td>its own docs</td>
+</tr>
+<tr>
+<td>Dexto (<code>dexto</code>)</td>
+<td>not stated by a source</td>
+<td><code>~/.agents/skills</code></td>
+<td>the shared table</td>
+</tr>
+<tr>
+<td>Droid (<code>droid</code>)</td>
+<td>not stated by a source</td>
+<td><code>~/.agents/skills</code></td>
+<td>the shared table</td>
+</tr>
+<tr>
+<td>fx (<code>fx</code>)</td>
+<td>not stated by a source</td>
+<td><code>~/.agents/skills</code></td>
+<td>the shared table</td>
+</tr>
+<tr>
+<td>Gemini CLI (<code>gemini</code>)</td>
+<td><a href="https://github.com/google-gemini/gemini-cli/blob/main/docs/cli/skills.md"><code>/100x</code></a></td>
+<td><code>~/.agents/skills</code></td>
+<td>its own docs</td>
+</tr>
+<tr>
+<td>GitHub Copilot (<code>copilot</code>)</td>
+<td><a href="https://github.com/github/awesome-copilot/blob/main/website/src/content/docs/learning-hub/creating-effective-skills.md"><code>/100x</code></a></td>
+<td><code>~/.agents/skills</code></td>
+<td>its own docs</td>
+</tr>
+<tr>
+<td>Goose (<code>goose</code>)</td>
+<td><a href="https://github.com/block/goose/blob/main/documentation/docs/guides/context-engineering/using-skills.md"><code>100x</code></a></td>
+<td><code>~/.agents/skills</code></td>
+<td>the shared table</td>
+</tr>
+<tr>
+<td>Grok (<code>grok</code>)</td>
+<td><a href="https://docs.grok.com/build/features/skills-plugins-marketplaces"><code>/100x</code></a></td>
+<td><code>~/.agents/skills</code></td>
+<td>the shared table</td>
+</tr>
+<tr>
+<td>Kilo Code (<code>kilo</code>)</td>
+<td>not stated by a source</td>
+<td><code>~/.agents/skills</code></td>
+<td>the shared table</td>
+</tr>
+<tr>
+<td>Kimi Code CLI (<code>kimi</code>)</td>
+<td>not stated by a source</td>
+<td><code>~/.agents/skills</code></td>
+<td>the shared table</td>
+</tr>
+<tr>
+<td>Kiro CLI (<code>kiro</code>)</td>
+<td><a href="https://kiro.dev/docs/skills/"><code>/100x</code></a></td>
+<td><code>~/.agents/skills</code></td>
+<td>the shared table</td>
+</tr>
+<tr>
+<td>Loaf (<code>loaf</code>)</td>
+<td>not stated by a source</td>
+<td><code>~/.agents/skills</code></td>
+<td>the shared table</td>
+</tr>
+<tr>
+<td>OpenCode (<code>opencode</code>)</td>
+<td><a href="https://opencode.ai/docs/skills/"><code>@100x</code></a></td>
+<td><code>~/.agents/skills</code></td>
+<td>its own docs</td>
+</tr>
+<tr>
+<td>Pi (<code>pi</code>)</td>
+<td><a href="https://github.com/badlogic/pi-mono/blob/main/packages/coding-agent/docs/skills.md"><code>/skill:100x</code></a></td>
+<td><code>~/.agents/skills</code></td>
+<td>the shared table</td>
+</tr>
+<tr>
+<td>Qwen Code (<code>qwen</code>)</td>
+<td><a href="https://github.com/QwenLM/qwen-code/blob/main/docs/users/features/skills.md"><code>/100x</code></a></td>
+<td><code>~/.agents/skills</code></td>
+<td>the shared table</td>
+</tr>
+<tr>
+<td>Sarvam Code (<code>sarvam</code>)</td>
+<td>not stated by a source</td>
+<td><code>~/.agents/skills</code></td>
+<td>the shared table</td>
+</tr>
+<tr>
+<td>Warp (<code>warp</code>)</td>
+<td>not stated by a source</td>
+<td><code>~/.agents/skills</code></td>
+<td>the shared table</td>
+</tr>
+<tr>
+<td>Zed (<code>zed</code>)</td>
+<td><a href="https://github.com/zed-industries/zed/blob/main/docs/src/ai/skills.md"><code>/100x</code></a></td>
+<td><code>~/.agents/skills</code></td>
+<td>the shared table</td>
+</tr>
+<tr>
+<td>Zencoder and Zenflow (<code>zencoder</code>)</td>
+<td>not stated by a source</td>
+<td><code>~/.agents/skills</code></td>
+<td>the shared table</td>
+</tr>
+</tbody>
+</table>
+<h2 id="project-and-cloud-agents">Project and cloud agents</h2>
+<p>A cloud agent, a CI job or a container usually reads the repository and not the home folder. <code>100x install --project [&lt;dir&gt;]</code> copies every skill into <code>&lt;dir&gt;/.agents/skills</code>, the folder the shared-agents standard names, and records each copy it made. <code>100x install --uninstall</code> removes the whole install, these copies with it, and leaves a copy you edited and a folder it did not make. A copy and not a link, because a repository is opened on other machines.</p>
+<p>Eve and PromptScript are project-only. Their row in the shared table has no global folder at all, so a project copy is the only way in: PromptScript reads <code>.agents/skills</code>, which <code>--project</code> writes, and Eve reads <code>agent/skills</code>, which <code>--project --project-apps eve</code> writes.</p>
+<p>The skills CLI names some of these apps differently from this table. <code>--also</code> takes either spelling, so <code>--also claude-code</code> and <code>--also claude</code> link the same folder. When a page you found names an app by its skills CLI id, one of these is the row: <code>claude-code</code> for Claude Code, <code>gemini-cli</code> for Gemini CLI, <code>github-copilot</code> for GitHub Copilot, <code>qwen-code</code> for Qwen Code, <code>kiro-cli</code> for Kiro CLI, <code>mistral-vibe</code> for Mistral Vibe, <code>aider-desk</code> for AiderDesk, <code>tabnine-cli</code> for Tabnine CLI, <code>minimax-code</code> for MiniMax Code, <code>posit-assistant</code> for Posit Assistant, and the rest are in <code>lib/apps.mjs</code>.</p>
+<p>A repository folder is the shared one for 13 of them. The other 53 read a folder of their own inside a checkout, and 8 name no repository folder at all. <code>--project</code> writes the shared folder; <code>--project --project-apps &lt;id,...&gt;</code> writes the folder that app reads as well, and <code>--project-apps all</code> writes every folder that is not the shared one.</p>
+<h2 id="what-is-not-claimed">What is not claimed</h2>
+<ul>
+<li><strong>Run here.</strong> Cursor and Claude Code have had full 100x runs by the author. A folder on this machine proves the installer writes the right path, not that 100x was used inside the app. Where the folder comes from a document, the last column says which document.</li>
+<li><strong>Every app version.</strong> A folder can move between releases. This page was checked against the sources below on 9 December 2026. When a row looks wrong, that app’s own page is the one to read.</li>
+<li><strong>Windows and Linux.</strong> Every path here is relative to the home folder, so the same path holds on each system. The link itself is the only app-specific part, and it already becomes a junction on Windows.</li>
+</ul>
+<h2 id="sources">Sources</h2>
+<p>The 9 rows marked “its own docs” were read from that app’s own page. The rest come from the shared table, checked against the compatibility matrix where it has a row. All of them were read on 9 December 2026:</p>
+<ul>
+<li><a href="https://raw.githubusercontent.com/vercel-labs/skills/main/docs/agents.md">https://raw.githubusercontent.com/vercel-labs/skills/main/docs/agents.md</a>, the per-app folder table: every row not marked “its own docs”</li>
+<li><a href="https://agentskills.io/specification">https://agentskills.io/specification</a>, the <code>SKILL.md</code> contract every row depends on</li>
+<li><a href="https://codylindley.github.io/ai-harness-engineering-compatibility-matrix/">https://codylindley.github.io/ai-harness-engineering-compatibility-matrix/</a>, which of the listed products read <code>.agents/skills</code>, <code>.claude/skills</code>, <code>.cursor/skills</code> and <code>.codex/skills</code></li>
+<li><a href="https://raw.githubusercontent.com/google-gemini/gemini-cli/main/docs/cli/creating-skills.md">https://raw.githubusercontent.com/google-gemini/gemini-cli/main/docs/cli/creating-skills.md</a>, Gemini CLI and its <code>.agents/skills</code> alias</li>
+<li><a href="https://opencode.ai/docs/skills/">https://opencode.ai/docs/skills/</a>, OpenCode and its compatibility folders</li>
+</ul>
+</div><nav class="pager" aria-label="Adjacent docs"><a class="pager-prev" href="/100x-engineer-skill/en/docs/install/"><span>Previous</span><strong>Install, in full</strong></a><a class="pager-next" href="/100x-engineer-skill/en/docs/using/"><span>Next</span><strong>Using 100x</strong></a></nav></article><aside class="toc" aria-label="On this page"><p class="toc-title">On this page</p><ul><li class="toc-2"><a href="#what-compatibility-means-here">What compatibility means here</a></li><li class="toc-3"><a href="#front-matter-that-does-not-travel">Front matter that does not travel</a></li><li class="toc-2"><a href="#how-the-install-reaches-an-app">How the install reaches an app</a></li><li class="toc-2"><a href="#apps-with-their-own-skills-folder">Apps with their own skills folder</a></li><li class="toc-2"><a href="#apps-that-read-agentsskills">Apps that read ~/.agents/skills</a></li><li class="toc-2"><a href="#project-and-cloud-agents">Project and cloud agents</a></li><li class="toc-2"><a href="#what-is-not-claimed">What is not claimed</a></li><li class="toc-2"><a href="#sources">Sources</a></li></ul></aside></div></main><footer class="site-footer"><div class="wrap footer-row"><p>100x Engineer Skill · MIT licensed</p><nav aria-label="Footer navigation"><a href="/100x-engineer-skill/en/docs/">Docs</a><a href="https://github.com/lza6/100x-engineer-skill" rel="noopener noreferrer">GitHub</a><a href="https://github.com/lza6/100x-engineer-skill/blob/main/docs/verification.md" rel="noopener noreferrer">Verification</a></nav></div></footer></body></html>

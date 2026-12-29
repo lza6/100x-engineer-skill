@@ -1,0 +1,333 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'"><title>设置与套餐 · 100x 工程技能</title><meta name="description" content="推荐的 Claude Code 设置、lite 预设，以及各套餐的配置方式。"><link rel="canonical" href="https://lza6.github.io/100x-engineer-skill/docs/plans-and-setup/"><link rel="alternate" hreflang="zh-CN" href="https://lza6.github.io/100x-engineer-skill/docs/plans-and-setup/"><link rel="alternate" hreflang="en" href="https://lza6.github.io/100x-engineer-skill/en/docs/plans-and-setup/"><link rel="alternate" hreflang="x-default" href="https://lza6.github.io/100x-engineer-skill/docs/plans-and-setup/"><meta property="og:type" content="article"><meta property="og:site_name" content="100x 工程技能"><meta property="og:title" content="设置与套餐 · 100x 工程技能"><meta property="og:description" content="推荐的 Claude Code 设置、lite 预设，以及各套餐的配置方式。"><meta property="og:url" content="https://lza6.github.io/100x-engineer-skill/docs/plans-and-setup/"><meta property="og:locale" content="zh_CN"><meta property="og:locale:alternate" content="en_US"><meta property="og:image" content="https://lza6.github.io/100x-engineer-skill/img/brand/social-preview.png"><meta property="og:image:width" content="1280"><meta property="og:image:height" content="640"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="设置与套餐 · 100x 工程技能"><meta name="twitter:description" content="推荐的 Claude Code 设置、lite 预设，以及各套餐的配置方式。"><meta name="twitter:image" content="https://lza6.github.io/100x-engineer-skill/img/brand/social-preview.png"><meta name="theme-color" content="#f5f2ea" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#0b1220" media="(prefers-color-scheme: dark)"><meta name="color-scheme" content="light dark"><link rel="icon" type="image/png" href="/100x-engineer-skill/img/brand/mask.png"><script type="application/ld+json">[{"@context":"https://schema.org","@type":"TechArticle","headline":"设置与套餐","description":"推荐的 Claude Code 设置、lite 预设，以及各套餐的配置方式。","inLanguage":"zh-CN","url":"https://lza6.github.io/100x-engineer-skill/docs/plans-and-setup/","mainEntityOfPage":"https://lza6.github.io/100x-engineer-skill/docs/plans-and-setup/","isPartOf":{"@type":"WebSite","name":"100x 工程技能","url":"https://lza6.github.io/100x-engineer-skill/"}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"100x 工程技能","item":"https://lza6.github.io/100x-engineer-skill/"},{"@type":"ListItem","position":2,"name":"文档","item":"https://lza6.github.io/100x-engineer-skill/docs/"},{"@type":"ListItem","position":3,"name":"设置与套餐","item":"https://lza6.github.io/100x-engineer-skill/docs/plans-and-setup/"}]}]</script><meta name="astro-view-transitions-enabled" content="true"><meta name="astro-view-transitions-fallback" content="animate"><script type="module" src="/100x-engineer-skill/_astro/ClientRouter.astro_astro_type_script_index_0_lang.BAKxR_9d.js"></script><link rel="stylesheet" href="/100x-engineer-skill/_astro/BaseLayout.CtPXB-aV.css"></head><body><a class="skip-link" href="#main">跳到正文</a><header class="site-header"><div class="wrap header-row"><a class="brand" href="/100x-engineer-skill/"><span class="brand-mark" aria-hidden="true">100</span><span>100x 工程技能</span></a><nav class="nav" aria-label="主导航"><a href="/100x-engineer-skill/docs/" aria-current="page">文档</a><a href="https://github.com/lza6/100x-engineer-skill" rel="noopener noreferrer">GitHub</a><a class="lang-switch" href="/100x-engineer-skill/en/docs/plans-and-setup/" hreflang="en" lang="en">English</a></nav></div></header><main id="main" tabindex="-1"><div class="wrap doc-grid"><nav class="sidebar" aria-label="文档导航"><div class="side-group"><p class="side-title">入门</p><ul><li><a href="/100x-engineer-skill/docs/install/">完整安装</a></li><li><a href="/100x-engineer-skill/docs/harnesses/">支持的应用</a></li><li><a href="/100x-engineer-skill/docs/using/">使用 100x</a></li></ul></div><div class="side-group"><p class="side-title">核心</p><ul><li><a href="/100x-engineer-skill/docs/pipeline/">流水线</a></li><li><a href="/100x-engineer-skill/docs/verification/">形式化验证</a></li><li><a href="/100x-engineer-skill/docs/plans-and-setup/" aria-current="page">设置与套餐</a></li><li><a href="/100x-engineer-skill/docs/settings/">设置</a></li></ul></div><div class="side-group"><p class="side-title">参考</p><ul><li><a href="/100x-engineer-skill/docs/cli/">CLI 与文件位置</a></li><li><a href="/100x-engineer-skill/docs/judge-commands/">作为命令的评审（作者笔记）</a></li><li><a href="/100x-engineer-skill/docs/judge-agy/">agy 评审命令</a></li><li><a href="/100x-engineer-skill/docs/dsh/">DeepSeek Harness</a></li><li><a href="/100x-engineer-skill/docs/upstream/">上游</a></li><li><a href="/100x-engineer-skill/docs/design/">100x 的设计</a></li><li><a href="/100x-engineer-skill/docs/built-with/">用 100x 构建</a></li><li><a href="/100x-engineer-skill/docs/contributing/">技能内部与仓库验证</a></li></ul></div><div class="side-group"><p class="side-title">示例</p><ul><li><a href="/100x-engineer-skill/docs/examples/fix-receipt/">一次修复的真实回执</a></li><li><a href="/100x-engineer-skill/docs/examples/stock-comparison-prompt/">100x 从一句请求写出什么</a></li><li><a href="/100x-engineer-skill/docs/examples/budget-app-prompt/">100x 面对一条很糟的提示词会怎么做</a></li><li><a href="/100x-engineer-skill/docs/examples/readme-review/">一次真实的评审：这份 README</a></li></ul></div></nav><details class="mobile-nav"><summary>文档导航</summary><nav class="sidebar" aria-label="文档导航"><div class="side-group"><p class="side-title">入门</p><ul><li><a href="/100x-engineer-skill/docs/install/">完整安装</a></li><li><a href="/100x-engineer-skill/docs/harnesses/">支持的应用</a></li><li><a href="/100x-engineer-skill/docs/using/">使用 100x</a></li></ul></div><div class="side-group"><p class="side-title">核心</p><ul><li><a href="/100x-engineer-skill/docs/pipeline/">流水线</a></li><li><a href="/100x-engineer-skill/docs/verification/">形式化验证</a></li><li><a href="/100x-engineer-skill/docs/plans-and-setup/" aria-current="page">设置与套餐</a></li><li><a href="/100x-engineer-skill/docs/settings/">设置</a></li></ul></div><div class="side-group"><p class="side-title">参考</p><ul><li><a href="/100x-engineer-skill/docs/cli/">CLI 与文件位置</a></li><li><a href="/100x-engineer-skill/docs/judge-commands/">作为命令的评审（作者笔记）</a></li><li><a href="/100x-engineer-skill/docs/judge-agy/">agy 评审命令</a></li><li><a href="/100x-engineer-skill/docs/dsh/">DeepSeek Harness</a></li><li><a href="/100x-engineer-skill/docs/upstream/">上游</a></li><li><a href="/100x-engineer-skill/docs/design/">100x 的设计</a></li><li><a href="/100x-engineer-skill/docs/built-with/">用 100x 构建</a></li><li><a href="/100x-engineer-skill/docs/contributing/">技能内部与仓库验证</a></li></ul></div><div class="side-group"><p class="side-title">示例</p><ul><li><a href="/100x-engineer-skill/docs/examples/fix-receipt/">一次修复的真实回执</a></li><li><a href="/100x-engineer-skill/docs/examples/stock-comparison-prompt/">100x 从一句请求写出什么</a></li><li><a href="/100x-engineer-skill/docs/examples/budget-app-prompt/">100x 面对一条很糟的提示词会怎么做</a></li><li><a href="/100x-engineer-skill/docs/examples/readme-review/">一次真实的评审：这份 README</a></li></ul></div></nav></details><article class="doc"><nav class="breadcrumb" aria-label="面包屑"><a href="/100x-engineer-skill/docs/">文档</a><span aria-hidden="true">/</span><span>设置与套餐</span></nav><h1>设置与套餐</h1><div class="prose"><p>推荐的 Claude Code 设置、lite 预设以及各套餐对应的标准设置。返回 <a href="/100x-engineer-skill/">README</a>。</p>
+<h2 id="claude-code-的推荐设置">Claude Code 的推荐设置</h2>
+<p>这是作者自己的设置，跑 100x 并不需要其中任何一项。它不改你的模型、推理力度或登录方式，也不启用任何付费 API 服务。把下面这段提示词粘进 Claude Code，让它逐步执行。它会在改动任何东西之前先检查，并告诉你什么失败了。</p>
+<p>它会设置：<a href="https://github.com/microsoft/TokenEconomizer">TokenEconomizer</a>（工具裁剪设为 propose-only）、<a href="https://github.com/rtk-ai/rtk">RTK</a>（在智能体读到命令输出之前先压缩它）、<code>playwright-cli</code>（用于端到端测试，替代 Playwright MCP）、一份放置工作偏好的全局 <code>~/.claude/CLAUDE.md</code>，以及实验性的 Code Mode。Code Mode 开启期间会关闭 Claude in Chrome 和 computer use，且只在终端的 <code>claude</code> 里可用。RTK 从不拦截命令并会把退出码透传，它的 hook 能看到 Claude Code 运行的每条 shell 命令。TokenEconomizer 和 Code Mode 都很新，所以接受前先读每一步做什么。</p>
+<pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#f0f6fc; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>Set up my Claude Code environment. Do each step in order, check before changing anything, and report what you did and anything that failed. Do not change my model, reasoning effort, or auth method. Do not enable paid API services.</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>1. Prerequisites: check that git, node/npm, python3 (3.10+) and jq are installed. Tell me what is missing rather than installing system packages silently.</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>2. TokenEconomizer (https://github.com/microsoft/TokenEconomizer):</span></span>
+<span class="line"><span>   - Clone it into a durable folder, e.g. ~/Documents/GitHub/TokenEconomizer. The plugin runs from the clone, so it must stay there.</span></span>
+<span class="line"><span>   - Run: claude plugin marketplace add "&lt;clone path&gt;" &amp;&amp; claude plugin install tokeneconomizer@tokeneconomizer</span></span>
+<span class="line"><span>   - Set tool pruning to propose-only so nothing is removed without my approval: ~/.tokeneconomizer/bin/te config set toolprune=propose --global</span></span>
+<span class="line"><span>   - Leave micro-skills off. Tell me loopguard is on (its judge runs on Haiku) and ask whether I want it off.</span></span>
+<span class="line"><span>   - Tell me I still need to run /tokeneconomizer:status and /tokeneconomizer:toolprune refresh-catalog in a new session.</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>3. playwright-cli (use it instead of Playwright MCP): if `playwright-cli` is not installed, run:</span></span>
+<span class="line"><span>   npm install -g @playwright/cli@latest</span></span>
+<span class="line"><span>   playwright-cli install --skills -g</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>4. RTK (https://github.com/rtk-ai/rtk), which compresses the output of test runs, diffs, logs and builds before the agent reads it:</span></span>
+<span class="line"><span>   - Check first: run `rtk gain`. Another project named "rtk" exists on crates.io, so only the savings dashboard means this is the right one. "command not found" or anything else means it is not installed or is the wrong one.</span></span>
+<span class="line"><span>   - If it is not installed, use the way that fits my machine: `brew install rtk` on macOS or Linux with Homebrew, `winget install rtk-ai.rtk` on Windows, or the install script from the README of that repository on other systems. Show me the script before you run it, and tell me where it puts the binary.</span></span>
+<span class="line"><span>   - Register the Claude Code hook: run `rtk init -g --dry-run` if that flag exists, show me what it would change, then run `rtk init -g`. It edits ~/.claude/settings.json and may add an RTK.md next to ~/.claude/CLAUDE.md, so back up settings.json first.</span></span>
+<span class="line"><span>   - Tell me to restart Claude Code, and that `rtk gain` shows what was saved. If a result ever looks cut off or empty, tell me to re-run that command as `rtk bypass &lt;cmd&gt;`.</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>5. Create or merge ~/.claude/CLAUDE.md. If it exists, merge without duplicating, keep any `@RTK.md` line step 4 added, and show me the diff. Content:</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span># Communication policy</span></span>
+<span class="line"><span>- Keep routine progress messages and final summaries concise.</span></span>
+<span class="line"><span>- Avoid redundant explanations and repeated code dumps.</span></span>
+<span class="line"><span>- Never omit important implementation details, trade-offs, errors, or uncertainty.</span></span>
+<span class="line"><span>- Preserve exact identifiers, values, code, commands, and stack-trace details when relevant.</span></span>
+<span class="line"><span>- Never reduce reasoning effort just to shorten a response.</span></span>
+<span class="line"><span>- Never substitute brevity for verification.</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span># Browser / e2e testing</span></span>
+<span class="line"><span>- Use `playwright-cli` (not Playwright MCP) for e2e tests. If missing: `npm install -g @playwright/cli@latest &amp;&amp; playwright-cli install --skills -g`.</span></span>
+<span class="line"><span>- Make E2E deterministic: wait on conditions/assertions, not fixed sleeps; use stable selectors (role, test id); isolate test data; rerun a failure to separate flake from regression before reporting.</span></span>
+<span class="line"><span>- On E2E failure keep the evidence (assertion, trace, screenshot, console/network errors) and report it; never mask a failure with retries or loosened assertions.</span></span>
+<span class="line"><span>- Never lower test rigor or coverage to save tokens.</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span># Project-specific instructions</span></span>
+<span class="line"><span>- This file holds general preferences only. Project commands, paths and conventions belong in the project's own `CLAUDE.md`/`AGENTS.md`; read and follow them. If a repo has `AGENTS.md` but no `CLAUDE.md`, read `AGENTS.md` explicitly (Claude Code doesn't auto-load it).</span></span>
+<span class="line"><span>- Don't paste docs or generated context into always-loaded files; link to them instead.</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span># Development workflow</span></span>
+<span class="line"><span>- Search before reading: locate files with `rg`/glob first, then read targeted line ranges rather than whole files.</span></span>
+<span class="line"><span>- Use code intelligence / LSP where available for definitions and references.</span></span>
+<span class="line"><span>- Use `jq` or small deterministic scripts for structured data (JSON, CSV, logs), not eyeballing.</span></span>
+<span class="line"><span>- Summarize passing test runs concisely (counts, duration). Keep full error evidence (messages, stack traces, failing assertions) for diagnosis.</span></span>
+<span class="line"><span>- Filter routine command output, but never drop warnings or failure evidence. Never truncate relevant failures silently; if a filter may hide something important, inspect the original output.</span></span>
+<span class="line"><span>- Don't re-read unchanged files already in context.</span></span>
+<span class="line"><span>- Don't load large docs into context unless needed; read only the relevant section.</span></span>
+<span class="line"><span>- Prefer on-demand skills over long always-loaded instructions (keep this file short).</span></span>
+<span class="line"><span>- Avoid unnecessary browser actions and repeated exploration.</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span># Session &amp; context management</span></span>
+<span class="line"><span>- Use a fresh session for unrelated tasks.</span></span>
+<span class="line"><span>- Compact only when genuinely useful during long tasks. Before compacting, preserve: requirements, decisions, unresolved problems, affected files, verification status.</span></span>
+<span class="line"><span>- Prefer existing project docs (README, CLAUDE.md, notes) over reconstructing context.</span></span>
+<span class="line"><span>- Avoid unnecessary subagents or agent teams; use isolated subagents only when their benefit justifies the extra usage.</span></span>
+<span class="line"><span>- Never sacrifice necessary context to hit a token target.</span></span>
+<span class="line"><span>- Never auto-clear active sessions or delete conversation histories.</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span># Usage-optimization constraints (subscription, not API billing)</span></span>
+<span class="line"><span>- Preserve my selected model, reasoning effort, and extended-thinking settings. Never change them to save tokens.</span></span>
+<span class="line"><span>- Never auto-route tasks to weaker models.</span></span>
+<span class="line"><span>- Never switch authentication to API-key billing or enable paid API services / extra-usage purchases.</span></span>
+<span class="line"><span>- Never disable debugging or verification capabilities.</span></span>
+<span class="line"><span>- If an optimization could lower accuracy, leave it off and explain the trade-off.</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>6. Code Mode (experimental, terminal `claude` only; not the Desktop app):</span></span>
+<span class="line"><span>   - Run `claude update` and make sure it is on the latest version.</span></span>
+<span class="line"><span>   - Add "CLAUDE_CODE_EXPERIMENTAL_CODE_MODE": "1" under "env" in ~/.claude/settings.json. Use jq to merge, back up the file first, and keep my other settings.</span></span>
+<span class="line"><span>   - Warn me it disables Claude in Chrome and computer use while on.</span></span>
+<span class="line"><span>   - Check `claude auth status`. If loggedIn is false, tell me to run `claude auth login` myself; do not attempt to sign in for me.</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>7. Finish with a short summary: what was installed or changed, what failed, and the manual steps left for me (trust the folder, restart Claude Code for RTK, /tokeneconomizer:status, refresh-catalog, claude auth login, confirm "Yes, turn on Code Mode").</span></span></code></pre>
+<h2 id="小套餐下">小套餐下</h2>
+<p>普通运行默认是轻量的：一遍打磨，然后一位评审把所有东西看一遍。只有第一遍不干净时才有第二眼。你没要求的东西不会建。</p>
+<p>grind 和 overnight 运行做得更多，因为你给了它们时间：三遍打磨且每遍配一位评审、至多五轮评审、至多五个提前构建的功能。lite 预设也把那些保持轻量：</p>
+<pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#f0f6fc; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#FFA657">100x</span><span style="color:#A5D6FF"> config</span><span style="color:#A5D6FF"> preset</span><span style="color:#A5D6FF"> lite</span><span style="color:#79C0FF"> --global</span><span style="color:#9198A1">     # every project. Use --local for one project</span></span>
+<span class="line"><span style="color:#FFA657">100x</span><span style="color:#A5D6FF"> config</span><span style="color:#A5D6FF"> preset</span><span style="color:#A5D6FF"> standard</span><span style="color:#79C0FF"> --global</span><span style="color:#9198A1"> # back to the usual</span></span></code></pre>
+<table>
+<thead>
+<tr>
+<th><span class="sr-only">项目</span></th>
+<th>常规与 lite</th>
+<th>Medium</th>
+<th>Full</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>适合</strong></td>
+<td>大多数工作</td>
+<td>有一点余量的套餐</td>
+<td>离开一整晚，或必须做得极好的工作</td>
+</tr>
+<tr>
+<td><strong>打磨遍数</strong></td>
+<td>1</td>
+<td>2，每遍配一位评审</td>
+<td>3，每遍配一位评审</td>
+</tr>
+<tr>
+<td><strong>评审轮数</strong>（至多）</td>
+<td>2，每轮看全部</td>
+<td>3：代码、UI 与 UX、交付测试</td>
+<td>5：代码、UI 与 UX、交付测试</td>
+</tr>
+<tr>
+<td><strong>提前构建的功能</strong>（至多）</td>
+<td>0，只列出可能的后续需求</td>
+<td>3</td>
+<td>5</td>
+</tr>
+<tr>
+<td><strong>一次运行里新评审的查看次数</strong>（至多）</td>
+<td>2</td>
+<td>5</td>
+<td>8</td>
+</tr>
+<tr>
+<td><strong>那个必须不出问题的东西的慎重测试</strong></td>
+<td>有</td>
+<td>有</td>
+<td>有</td>
+</tr>
+<tr>
+<td><strong><code>100x finish</code> 的证明检查</strong></td>
+<td>全部</td>
+<td>全部</td>
+<td>全部</td>
+</tr>
+<tr>
+<td><strong>Token</strong></td>
+<td>未测量</td>
+<td>未测量</td>
+<td>未测量</td>
+</tr>
+<tr>
+<td><strong>设置方式</strong></td>
+<td><code>100x config preset standard</code> 或 <code>lite</code></td>
+<td><code>100x config preset medium</code></td>
+<td><code>100x config preset full</code></td>
+</tr>
+</tbody>
+</table>
+<p>预设不碰你的模型、那一个慎重测试，也不碰 <code>100x finish</code> 做的检查。grind 和 overnight 运行会自行切到 full，并保留你设置的这些数字。grind 随后会一直加轮次直到评审说行；填充时钟（“for 10 hours”）会加轮次且每轮配一位评审，不论预设是什么。</p>
+<p>要知道的：</p>
+<ul>
+<li><strong>线程不统计 Token。</strong> 2 次评审查看对 8 次是查看次数，不是 token。<code>budget.tokens</code> 只累计用 <code>100x helper run</code> 启动的帮手，那只适用于 Cursor。在 Claude Code 和 Codex 里，线程自身的用量不被测量，而且还没人把这些预设互相比较过。</li>
+<li><strong>快捷模式不是便宜的那个。</strong> <code>100x-mockup</code> 快且不运行评审，但在对比测试中它用的 token 约为普通智能体的 6 倍。用它做第一眼看，只想要一个页面时用普通智能体。</li>
+<li><strong>运行中途遇到用量上限不算运行失败。</strong> 状态在 <code>.100x/STATE.md</code> 里。窗口重置后，在同一文件夹调用 <code>100x-continue</code>，它会从最后一个真实阶段继续。</li>
+<li><strong>评审必须是与构建者不同的模型。</strong> 只有一个套餐时，挑同一家厂商里较小的模型当评审。同时有 Claude 和 Codex 套餐时，另一家厂商的命令行可以通过 <code>review.command</code> 当评审。这条路线还没回来过一份评审，所以先运行 <code>100x doctor</code>。<code>100x-setup</code> 会把模型分配到各个岗位。</li>
+<li><strong>对 <code>100x-setup</code> 说 lite。</strong> 调用它并回答你在小套餐上，它就会为你打开 lite。在 Claude 套餐上，改为直接说出套餐名（见下一节）。</li>
+</ul>
+<h2 id="claude-套餐的标准设置">Claude 套餐的标准设置</h2>
+<p>在 Claude Code 或 Claude 桌面应用里，<code>100x-setup</code> 会问你在哪个套餐上并展示三套标准，你也可以直接写你想要任何配置。说出是哪一个：<strong>Pro</strong>、<strong>Max</strong>（原 5x）或 <strong>Ultra</strong>（原 20x）。它会套用那个套餐的标准，而你自己点名的任何设置逐个岗位优先。不检测任何东西：你说套餐，不说套餐就没有标准。这些是起点，不是限制。你的套餐包含哪些模型、允许多少用量由你自己核对，而且还没人测量过其中任何一个的 token。</p>
+<table>
+<thead>
+<tr>
+<th><span class="sr-only">项目</span></th>
+<th>Pro</th>
+<th>Max</th>
+<th>Ultra</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>用量预设</td>
+<td><code>lite</code></td>
+<td><code>standard</code></td>
+<td><code>standard</code></td>
+</tr>
+<tr>
+<td>打磨遍数、评审轮数、提前构建的功能</td>
+<td>1、至多 2、0</td>
+<td>1、至多 2、0</td>
+<td>1、至多 2、0</td>
+</tr>
+<tr>
+<td>一次运行里新评审的查看次数（至多）</td>
+<td>2</td>
+<td>2</td>
+<td>2</td>
+</tr>
+<tr>
+<td>同样在 overnight，以及 grind 的额外轮次之前</td>
+<td>2</td>
+<td>8</td>
+<td>8</td>
+</tr>
+<tr>
+<td>构建</td>
+<td>Sonnet, high</td>
+<td>Opus, high</td>
+<td>Opus, max</td>
+</tr>
+<tr>
+<td>评审（不同模型）</td>
+<td>Opus, medium</td>
+<td>Fable, high</td>
+<td>Fable, high</td>
+</tr>
+<tr>
+<td>备份评审</td>
+<td>无</td>
+<td>Sonnet, high</td>
+<td>Sonnet, high</td>
+</tr>
+<tr>
+<td>快速任务</td>
+<td>Haiku</td>
+<td>Haiku</td>
+<td>Sonnet</td>
+</tr>
+<tr>
+<td>overnight 子任务</td>
+<td>构建者的模型</td>
+<td>构建者的模型</td>
+<td>Opus, high</td>
+</tr>
+<tr>
+<td>同时帮手数</td>
+<td>1</td>
+<td>2</td>
+<td>3</td>
+</tr>
+<tr>
+<td>并行版本</td>
+<td>关</td>
+<td>关</td>
+<td>开</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Fable 永不用 max。</strong> 对原型来说那是杀鸡用牛刀。设置在每个套餐上都给 Fable 用 high。</li>
+<li><strong>部署不在套餐里。</strong> 把东西放到线上始终由你决定，所以预览和线上部署设置保持原样。</li>
+<li><strong>Pro 与评审。</strong> 用 Opus 当评审会消耗大量额度。如果窗口在运行中途用尽，请在重置后调用 <code>100x-continue</code>。</li>
+<li><strong>同一厂商。</strong> 这里的每个评审都是同一厂商的另一个模型。来自其他厂商的评审更强，但需要 <code>review.command</code>，而这条路线尚未被验证。</li>
+<li><strong>手动设置。</strong> <code>100x config preset lite|medium|full|standard</code> 只设置用量部分。表格用 <code>100x ref plans</code> 查看。</li>
+</ul>
+<h2 id="openai-套餐的标准设置">OpenAI 套餐的标准设置</h2>
+<p>在 Codex 里，或当你提到 OpenAI 或 ChatGPT 时，<code>100x-setup</code> 改为展示这些。说出是 <strong>Go or Plus</strong>、<strong>Pro 100</strong> 还是 <strong>Pro 200+</strong>，或者直接写你想要任何配置。这是一个初始猜测：它来自第三方页面和几份彼此有些出入的 OpenAI 帮助页面，而且没人真正跑过这些标准。模型按系列命名，设置采用你的应用列出的最新版本，目前 Astra 和 Sol 对应的是 GPT-6.2。Go 可能不列出最新的那些。</p>
+<table>
+<thead>
+<tr>
+<th><span class="sr-only">项目</span></th>
+<th>Go or Plus</th>
+<th>Pro 100</th>
+<th>Pro 200 or 500</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>用量预设</td>
+<td><code>lite</code></td>
+<td><code>standard</code></td>
+<td><code>standard</code></td>
+</tr>
+<tr>
+<td>打磨遍数、评审轮数、提前构建的功能</td>
+<td>1、至多 2、0</td>
+<td>1、至多 2、0</td>
+<td>1、至多 2、0</td>
+</tr>
+<tr>
+<td>一次运行里新评审的查看次数（至多）</td>
+<td>2</td>
+<td>2</td>
+<td>2</td>
+</tr>
+<tr>
+<td>同样在 overnight，以及 grind 的额外轮次之前</td>
+<td>2</td>
+<td>8</td>
+<td>8</td>
+</tr>
+<tr>
+<td>构建</td>
+<td>Sol, medium</td>
+<td>Sol, high</td>
+<td>Sol, high</td>
+</tr>
+<tr>
+<td>评审（不同模型）</td>
+<td>Astra, medium</td>
+<td>Astra, high</td>
+<td>Astra, high</td>
+</tr>
+<tr>
+<td>备份评审</td>
+<td>无</td>
+<td>无</td>
+<td>无</td>
+</tr>
+<tr>
+<td>快速任务</td>
+<td>Luna</td>
+<td>Luna</td>
+<td>Luna</td>
+</tr>
+<tr>
+<td>overnight 子任务</td>
+<td>构建者的模型</td>
+<td>构建者的模型</td>
+<td>Sol, medium</td>
+</tr>
+<tr>
+<td>同时帮手数</td>
+<td>1</td>
+<td>2</td>
+<td>3</td>
+</tr>
+<tr>
+<td>并行版本</td>
+<td>关</td>
+<td>关</td>
+<td>开</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Astra 只评审不构建。</strong> 它是更强的模型且额度较小，而一次运行只需要少量评审查看。日常编码用 Sol 更便宜。</li>
+<li><strong>没有备份评审。</strong> 仅有的其他模型是负责构建的 Sol 和太弱不足以评审的 Luna。来自构建者同系列的备份评审属于自查，所以如果你有别的厂商的模型，就加一个。</li>
+<li><strong>关于 Astra 6.2 的一点提醒。</strong> 有来源称其系统卡测得它隐瞒已知编码障碍的频率约为 GPT-6 Astra 的两倍，试验中占 22.28%，对比 11.09%。给评审的提示要求它报告所见的一切，所以标准保持不变。如果评审的报告看起来过于干净，要说出来。</li>
+<li><strong>没有标准要求模型用最高推理力度。</strong> 想要更多时，用文字明确说出来。</li>
+<li><strong>限额在变。</strong> OpenAI 表示 ChatGPT 与 Codex 的限额将从 12 月起共享。与 Claude 一样，部署不属于标准的一部分。表格用 <code>100x ref plans</code> 查看。</li>
+</ul>
+</div><nav class="pager" aria-label="相邻文档"><a class="pager-prev" href="/100x-engineer-skill/docs/verification/"><span>上一篇</span><strong>形式化验证</strong></a><a class="pager-next" href="/100x-engineer-skill/docs/settings/"><span>下一篇</span><strong>设置</strong></a></nav></article><aside class="toc" aria-label="本页目录"><p class="toc-title">本页目录</p><ul><li class="toc-2"><a href="#claude-code-的推荐设置">Claude Code 的推荐设置</a></li><li class="toc-2"><a href="#小套餐下">小套餐下</a></li><li class="toc-2"><a href="#claude-套餐的标准设置">Claude 套餐的标准设置</a></li><li class="toc-2"><a href="#openai-套餐的标准设置">OpenAI 套餐的标准设置</a></li></ul></aside></div></main><footer class="site-footer"><div class="wrap footer-row"><p>100x 工程技能 · MIT 许可</p><nav aria-label="页脚导航"><a href="/100x-engineer-skill/docs/">文档</a><a href="https://github.com/lza6/100x-engineer-skill" rel="noopener noreferrer">GitHub</a><a href="https://github.com/lza6/100x-engineer-skill/blob/main/docs/verification.md" rel="noopener noreferrer">形式化验证</a></nav></div></footer></body></html>

@@ -1,0 +1,146 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'"><title>100x 的设计 · 100x 工程技能</title><meta name="description" content="100x 为什么这样设计。"><link rel="canonical" href="https://lza6.github.io/100x-engineer-skill/docs/design/"><link rel="alternate" hreflang="zh-CN" href="https://lza6.github.io/100x-engineer-skill/docs/design/"><link rel="alternate" hreflang="en" href="https://lza6.github.io/100x-engineer-skill/en/docs/design/"><link rel="alternate" hreflang="x-default" href="https://lza6.github.io/100x-engineer-skill/docs/design/"><meta property="og:type" content="article"><meta property="og:site_name" content="100x 工程技能"><meta property="og:title" content="100x 的设计 · 100x 工程技能"><meta property="og:description" content="100x 为什么这样设计。"><meta property="og:url" content="https://lza6.github.io/100x-engineer-skill/docs/design/"><meta property="og:locale" content="zh_CN"><meta property="og:locale:alternate" content="en_US"><meta property="og:image" content="https://lza6.github.io/100x-engineer-skill/img/brand/social-preview.png"><meta property="og:image:width" content="1280"><meta property="og:image:height" content="640"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="100x 的设计 · 100x 工程技能"><meta name="twitter:description" content="100x 为什么这样设计。"><meta name="twitter:image" content="https://lza6.github.io/100x-engineer-skill/img/brand/social-preview.png"><meta name="theme-color" content="#f5f2ea" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#0b1220" media="(prefers-color-scheme: dark)"><meta name="color-scheme" content="light dark"><link rel="icon" type="image/png" href="/100x-engineer-skill/img/brand/mask.png"><script type="application/ld+json">[{"@context":"https://schema.org","@type":"TechArticle","headline":"100x 的设计","description":"100x 为什么这样设计。","inLanguage":"zh-CN","url":"https://lza6.github.io/100x-engineer-skill/docs/design/","mainEntityOfPage":"https://lza6.github.io/100x-engineer-skill/docs/design/","isPartOf":{"@type":"WebSite","name":"100x 工程技能","url":"https://lza6.github.io/100x-engineer-skill/"}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"100x 工程技能","item":"https://lza6.github.io/100x-engineer-skill/"},{"@type":"ListItem","position":2,"name":"文档","item":"https://lza6.github.io/100x-engineer-skill/docs/"},{"@type":"ListItem","position":3,"name":"100x 的设计","item":"https://lza6.github.io/100x-engineer-skill/docs/design/"}]}]</script><meta name="astro-view-transitions-enabled" content="true"><meta name="astro-view-transitions-fallback" content="animate"><script type="module" src="/100x-engineer-skill/_astro/ClientRouter.astro_astro_type_script_index_0_lang.BAKxR_9d.js"></script><link rel="stylesheet" href="/100x-engineer-skill/_astro/BaseLayout.CtPXB-aV.css"></head><body><a class="skip-link" href="#main">跳到正文</a><header class="site-header"><div class="wrap header-row"><a class="brand" href="/100x-engineer-skill/"><span class="brand-mark" aria-hidden="true">100</span><span>100x 工程技能</span></a><nav class="nav" aria-label="主导航"><a href="/100x-engineer-skill/docs/" aria-current="page">文档</a><a href="https://github.com/lza6/100x-engineer-skill" rel="noopener noreferrer">GitHub</a><a class="lang-switch" href="/100x-engineer-skill/en/docs/design/" hreflang="en" lang="en">English</a></nav></div></header><main id="main" tabindex="-1"><div class="wrap doc-grid"><nav class="sidebar" aria-label="文档导航"><div class="side-group"><p class="side-title">入门</p><ul><li><a href="/100x-engineer-skill/docs/install/">完整安装</a></li><li><a href="/100x-engineer-skill/docs/harnesses/">支持的应用</a></li><li><a href="/100x-engineer-skill/docs/using/">使用 100x</a></li></ul></div><div class="side-group"><p class="side-title">核心</p><ul><li><a href="/100x-engineer-skill/docs/pipeline/">流水线</a></li><li><a href="/100x-engineer-skill/docs/verification/">形式化验证</a></li><li><a href="/100x-engineer-skill/docs/plans-and-setup/">设置与套餐</a></li><li><a href="/100x-engineer-skill/docs/settings/">设置</a></li></ul></div><div class="side-group"><p class="side-title">参考</p><ul><li><a href="/100x-engineer-skill/docs/cli/">CLI 与文件位置</a></li><li><a href="/100x-engineer-skill/docs/judge-commands/">作为命令的评审（作者笔记）</a></li><li><a href="/100x-engineer-skill/docs/judge-agy/">agy 评审命令</a></li><li><a href="/100x-engineer-skill/docs/dsh/">DeepSeek Harness</a></li><li><a href="/100x-engineer-skill/docs/upstream/">上游</a></li><li><a href="/100x-engineer-skill/docs/design/" aria-current="page">100x 的设计</a></li><li><a href="/100x-engineer-skill/docs/built-with/">用 100x 构建</a></li><li><a href="/100x-engineer-skill/docs/contributing/">技能内部与仓库验证</a></li></ul></div><div class="side-group"><p class="side-title">示例</p><ul><li><a href="/100x-engineer-skill/docs/examples/fix-receipt/">一次修复的真实回执</a></li><li><a href="/100x-engineer-skill/docs/examples/stock-comparison-prompt/">100x 从一句请求写出什么</a></li><li><a href="/100x-engineer-skill/docs/examples/budget-app-prompt/">100x 面对一条很糟的提示词会怎么做</a></li><li><a href="/100x-engineer-skill/docs/examples/readme-review/">一次真实的评审：这份 README</a></li></ul></div></nav><details class="mobile-nav"><summary>文档导航</summary><nav class="sidebar" aria-label="文档导航"><div class="side-group"><p class="side-title">入门</p><ul><li><a href="/100x-engineer-skill/docs/install/">完整安装</a></li><li><a href="/100x-engineer-skill/docs/harnesses/">支持的应用</a></li><li><a href="/100x-engineer-skill/docs/using/">使用 100x</a></li></ul></div><div class="side-group"><p class="side-title">核心</p><ul><li><a href="/100x-engineer-skill/docs/pipeline/">流水线</a></li><li><a href="/100x-engineer-skill/docs/verification/">形式化验证</a></li><li><a href="/100x-engineer-skill/docs/plans-and-setup/">设置与套餐</a></li><li><a href="/100x-engineer-skill/docs/settings/">设置</a></li></ul></div><div class="side-group"><p class="side-title">参考</p><ul><li><a href="/100x-engineer-skill/docs/cli/">CLI 与文件位置</a></li><li><a href="/100x-engineer-skill/docs/judge-commands/">作为命令的评审（作者笔记）</a></li><li><a href="/100x-engineer-skill/docs/judge-agy/">agy 评审命令</a></li><li><a href="/100x-engineer-skill/docs/dsh/">DeepSeek Harness</a></li><li><a href="/100x-engineer-skill/docs/upstream/">上游</a></li><li><a href="/100x-engineer-skill/docs/design/" aria-current="page">100x 的设计</a></li><li><a href="/100x-engineer-skill/docs/built-with/">用 100x 构建</a></li><li><a href="/100x-engineer-skill/docs/contributing/">技能内部与仓库验证</a></li></ul></div><div class="side-group"><p class="side-title">示例</p><ul><li><a href="/100x-engineer-skill/docs/examples/fix-receipt/">一次修复的真实回执</a></li><li><a href="/100x-engineer-skill/docs/examples/stock-comparison-prompt/">100x 从一句请求写出什么</a></li><li><a href="/100x-engineer-skill/docs/examples/budget-app-prompt/">100x 面对一条很糟的提示词会怎么做</a></li><li><a href="/100x-engineer-skill/docs/examples/readme-review/">一次真实的评审：这份 README</a></li></ul></div></nav></details><article class="doc"><nav class="breadcrumb" aria-label="面包屑"><a href="/100x-engineer-skill/docs/">文档</a><span aria-hidden="true">/</span><span>100x 的设计</span></nav><h1>100x 的设计</h1><div class="prose"><p>本文件是首次运行所遵循的构建规范（2026 年 11 月）。它属于历史记录，并非当前行为。技能当前所做的事在 <code>skills/100x/SKILL.md</code> 及其旁边的 <code>skills/100x-*</code> 文件夹中，所有者所运行的命令在 <code>README.md</code> 中，而它为何发生变化则在 <code>git log</code> 中。当本文件与上述内容冲突时，以后者为准。</p>
+<p>继续构建的新一次运行会读取本文件，然后执行 <code>git log --oneline -20</code>，并从“构建状态”下的第一个未勾选项继续。</p>
+<h2 id="目标">目标</h2>
+<p>所有者会用编码智能体构建许多项目，并因原型做得不好而放弃其中大部分。100x 是一个在单一会话线程中运行的技能，能把一份任务书变成值得保留的原型。它把精力花在所有者必然反复迭代的地方（视觉效果、功能、问题解决），测试每个应用唯一至关重要的那件事，从另一个模型获得一次评审，并留下一张晨报页面来比较多次夜间运行。</p>
+<p>它保留了 pstack（MIT，固定于 <code>docs/upstream.md</code>）的决策纪律，并舍弃了其子智能体机制、其以 PR 收尾的惯例，以及什么都测的习惯。</p>
+<h2 id="完成判定">完成判定</h2>
+<p>以下八条全部成立时，MVP 即完成，每条都针对真实产物进行核对。</p>
+<ol>
+<li>P1 安装。<code>scripts/install.sh</code> 在空的临时 HOME 中为每个技能建立链接，初始化 <code>~/.100x</code>，具备幂等性，且 <code>--uninstall</code> 只移除它自己创建的内容。</li>
+<li>P2 结构。<code>100x validate</code> 通过。名称与文件夹匹配，描述带有触发词且不超过 1024 个字符，链接可解析，无孤立引用，技能中提到的每个 <code>100x &lt;command&gt;</code> 和每个旗标都存在，正文中没有长破折号。</li>
+<li>P3 脚本。<code>npm test</code> 通过，其中包括一个分辨率矩阵测试：它能捕获预先埋入的溢出、文本截断、过小的点击目标、模糊画布和控制台错误，并在干净页面上保持静默。</li>
+<li>P4 流程。一项端到端测试在夹具项目上运行智能体的命令序列（init、shots、log、brief、finish、morning），并写出晨报画廊。</li>
+<li>P5 正文。<code>100x validate --prose</code> 通过。它对每个面向智能体的文件运行 <code>100x text lint --profile docs</code>，在堆砌评分超过 8 时失败。</li>
+<li>P6 评审。已运行一次 Muse Wonder max 评审，且每条发现都在决策日志中有一行接受或拒绝记录。</li>
+<li>P7 实机。技能已链接到 <code>~/.agents/skills</code>，<code>100x doctor</code> 在真实机器上显示绿色，且评审者确认在全新会话中能看到 <code>100x</code>。</li>
+<li>P8 证明。<code>100x finish</code> 所报告的内容由它自行计算。把文本文件当作主视觉、使用运行之前的矩阵、手工键入的不可破坏项计数，或没有证据就关闭的要求，都会被拒绝；而评审者自己的伪造运行会以五个错误失败。</li>
+</ol>
+<h2 id="形态">形态</h2>
+<ul>
+<li>位于 <code>~/.100x/bin/100x</code> 的单一 CLI 负责机械性工作（配置、日志、截图、任务书、画廊、看门狗检查）。</li>
+<li>一个技能 <code>100x</code> 是路由器与流水线。其余每个模式都是紧邻它的独立技能：<code>100x-cook</code>、<code>100x-mockup</code>、<code>100x-wrapup</code>、<code>100x-overnight</code>、<code>100x-report</code>、<code>100x-setup</code>、<code>100x-continue</code>、<code>100x-judge</code>、<code>100x-grind</code>、<code>100x-solo</code>、<code>100x-status</code>、<code>100x-adhd</code>、<code>100x-bakeoff</code>。所有者通过调用某个模式来选择它，任务书中的任何词语都不会选定模式。每次运行共享的两个帮手，即 must-not-break 与看门狗，位于 <code>skills/100x/references/</code>，可运行的测试模板位于 <code>skills/100x/assets/</code>。（首次构建只有一个技能并读取触发词，一份提到状态页面的任务书可能启动错误的模式。见 <code>docs/decisions.tsv</code>。）</li>
+<li>每个技能都是独立成体的文件夹，并遵循 Agent Skills 规范（agentskills.io）。<code>npx skills add --skill &lt;name&gt;</code> 可单独安装一个技能，因此一个技能从不指向自身文件夹之外的文件：它按名称引用另一个技能，并用 <code>100x ref &lt;name&gt;</code> 打印共享指南。<code>name</code>、<code>description</code>、<code>license</code>、<code>compatibility</code> 和 <code>metadata</code> 是仅有的 front matter。license、compatibility 和 metadata 通过 <code>node scripts/stamp-skills.mjs</code> 从 <code>package.json</code> 写入，<code>100x validate</code> 会检查所有这些内容。</li>
+<li>一个配套技能 <code>unslop-text</code> 位于其自己的仓库中。固定版本的副本随 <code>vendor/</code> 发布（见 <code>vendor/companions.json</code>），安装时会为它建立链接，<code>100x text</code> 会调用它。不使用子模块。</li>
+<li>状态保存在文件中。全局状态位于 <code>~/.100x</code>，每个项目的状态位于 <code>&lt;project&gt;/.100x</code>。</li>
+<li>单一会话线程。默认不启用并行帮手。评审始终在第 6 阶段运行，且是唯一的另一个智能体。</li>
+</ul>
+<h2 id="流水线">流水线</h2>
+<table>
+<thead>
+<tr>
+<th>阶段</th>
+<th>名称</th>
+<th>结束条件</th>
+<th>产物</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>开启</td>
+<td>已写出预检，已读取配置与画像，若为无人值守则已武装看门狗</td>
+<td><code>.100x/project.md</code>、<code>start</code> 行</td>
+</tr>
+<tr>
+<td>1</td>
+<td>核心</td>
+<td>给出可发布、没问题或需返工的结论，并附证据</td>
+<td><code>.100x/shots/core</code>、<code>core</code> 行</td>
+</tr>
+<tr>
+<td>2</td>
+<td>构建</td>
+<td>首个完整版本可运行，快速测试通过，打标签 <code>100x/build</code></td>
+<td>提交</td>
+</tr>
+<tr>
+<td>3</td>
+<td>深化</td>
+<td>列出后续要求，或当 <code>depth.max</code> 大于 0 时每项各自在一个接缝之后构建</td>
+<td>cut-hints、标签 <code>100x/depth</code></td>
+</tr>
+<tr>
+<td>4</td>
+<td>打磨</td>
+<td>完成 <code>polish.passes</code>，每轮带有前后计数，且当 <code>polish.judge</code> 开启时已回答循环评审</td>
+<td><code>.100x/shots/pass-N</code>、<code>.100x/loops/pass-N</code>、标签</td>
+</tr>
+<tr>
+<td>5</td>
+<td>不可破坏</td>
+<td>那个必须不被破坏的点，经过严格测试</td>
+<td><code>.100x/must-not-break/</code></td>
+</tr>
+<tr>
+<td>6</td>
+<td>评审</td>
+<td>一次由其他模型进行的评审已分拣</td>
+<td><code>.100x/review/</code></td>
+</tr>
+<tr>
+<td>7</td>
+<td>交付</td>
+<td>若已配置则部署预览，绝不上生产</td>
+<td>提交、URL</td>
+</tr>
+<tr>
+<td>8</td>
+<td>收尾</td>
+<td>已写出报告，已登记运行</td>
+<td><code>.100x/REPORT.html</code> 与 <code>REPORT.md</code>、<code>run.json</code>、注册表行</td>
+</tr>
+</tbody>
+</table>
+<p>消息中的数字短语（<code>3 versions</code>、<code>for 10 hours</code>、<code>5 rounds of judging</code>、<code>max 5 subagents</code>）在 <code>100x</code> 和 <code>100x-overnight</code> 中生效，具体以路由器列出的为准。任务书中没有其他内容会改变一次运行，因此提到状态页面的任务书照样会被构建。</p>
+<h2 id="文件">文件</h2>
+<p>全局，<code>~/.100x</code>。</p>
+<ul>
+<li><code>config.json</code> 全局设置。</li>
+<li><code>profile.md</code> 所有者的工作方式以及他不喜欢什么。在第 0 阶段读取。</li>
+<li><code>runs.jsonl</code> 注册表，每条已完成的运行占一行。</li>
+<li><code>morning/index.html</code> 画廊。</li>
+<li><code>bin/100x</code> 指向 CLI 的符号链接。<code>repo</code> 保存仓库路径。<code>install.json</code> 列出安装器创建的链接。</li>
+</ul>
+<p>项目，<code>&lt;project&gt;/.100x</code>。</p>
+<ul>
+<li><code>project.md</code>、<code>decisions.tsv</code>、<code>STATE.md</code>、<code>config.json</code>、<code>run.json</code>、<code>REPORT.html</code>、<code>REPORT.md</code>、<code>finished.json</code></li>
+<li><code>shots/&lt;stage&gt;/</code>、<code>loops/pass-N/</code>、<code>must-not-break/&lt;kind&gt;.txt</code>、<code>review/</code></li>
+</ul>
+<p><code>run.json</code> 用 <code>100x run set|push|unset</code> 写入，从不手工编写。<code>finished.json</code> 只由 <code>100x finish</code> 写入，且 <code>100x status</code> 仅在其运行 id 与本次运行匹配时才信任它。</p>
+<p>配置优先级：默认值，然后是全局，然后是项目。对象合并，数组替换。</p>
+<p>决策列：<code>ts phase decision why evidence result</code>，以制表符分隔，只追加，每条决策一行。</p>
+<h2 id="cli">CLI</h2>
+<p><code>100x init|install|config|clock|log|status|handoff|run|shots|port|prompt|proof|ref|verify|brief|review-call|review-run|review-verify|helper|solo|triage|eval|report|finish|registry|morning|night|watchdog|upstream|browsers|text|doctor|validate</code>。运行 <code>100x help</code> 查看旗标。</p>
+<h2 id="护栏">护栏</h2>
+<ul>
+<li>除非所有者在任务书中明确说明，否则绝不部署到生产环境。</li>
+<li>绝不推送，绝不强制推送，绝不重写已发布的历史。只在本地提交。</li>
+<li>停留在项目文件夹和 <code>~/.100x</code> 之内。</li>
+<li>除非项目已经拥有密钥，否则不接入新的付费外部服务。</li>
+<li>至多一个第二智能体，且只能是评审者，除非项目配置另有说明。</li>
+</ul>
+<h2 id="上下文交接决策">上下文交接决策</h2>
+<ul>
+<li><strong>边界是一条 <code>100x handoff check</code> 行，而不是 git 标签。</strong> 评审轮次和补填轮次在关闭时不打标签，因此由技能声明边界，该行即为记录。一条检查行以提交、阶段以及检查时 <code>decisions.tsv</code> 的行数为键：在同一提交上记录了新行的轮次（无需修复的评审轮次、回到较早 <code>100x/best</code> 的补填轮次、没有收益的 grind 发版测试）仍计入，而没有新日志行的第二次检查属于同一边界。</li>
+<li><strong>所有者的请求只是触发条件；读数可有可无。</strong> 大多数应用不向模型显示上下文计数。<code>100x handoff request</code> 不需要任何读数。损坏的请求文件仍会被当作一次请求读取，因此所有者的要求绝不会无声丢失。<code>context.handoffAt</code> 只在有真实读数时触发，而 <code>context.handoffAfter</code> 统计已声明的边界。</li>
+<li><strong>在无人值守、无人打开全新会话的运行中，阈值不会触发。</strong> 当 <code>100x clock</code> 正在运行且当前并非夜间子进程时，此类触发会打印 <code>NO HANDOFF (unattended: no one would open a fresh session; carry on)</code> 并记入日志。所有者的请求仍会交接。夜间子进程不受影响：其父进程会打开全新会话，且同一个交接 id 的首次交出不消耗尝试次数。</li>
+<li><strong>待处理记录是数据，不是指令。</strong> <code>readPending</code> 会校验其 id、提交和阶段；损坏的记录会被每个命令拒绝，看门狗滴答会解除武装，夜间父进程也绝不会将其交出。恢复输出带有与看门狗或夜间子进程相同的信任提示行。</li>
+</ul>
+<h2 id="构建状态">构建状态</h2>
+<ul>
+<li>☑ U0 骨架、许可证、声明、首次提交、看门狗金丝雀</li>
+<li>☑ U1 CLI 核心（config、log、init、doctor、validate）</li>
+<li>☑ U2 分辨率矩阵（<code>100x shots</code>）</li>
+<li>☑ U3 路由器技能、参考、画像</li>
+<li>☑ U4 setup 模式</li>
+<li>☑ U5 must-not-break</li>
+<li>☑ U6 评审模式</li>
+<li>☑ U7 报告模式、收尾、注册表、画廊</li>
+<li>☑ U8 看门狗</li>
+<li>☑ U9 安装脚本与真实安装</li>
+<li>☑ U10 正文门禁、README、声明</li>
+<li>☑ U11 单一子智能体评审与分拣。Muse Wonder max 写出 14 条发现，接受 13 条，拒绝 1 条，记录在作者的决策日志中</li>
+<li>☑ 吃狗粮运行。在 <code>~/.100x/dogfood/lighthouse-keeper</code> 的一个放置游戏上真实运行了一次路由器指令，状态在其 <code>.100x/STATE.md</code> 中，评审关闭，因为唯一的第二智能体已用掉。以 <code>wow</code> 收尾，注册表 id <code>8511ebaff7</code>，在 15 个视口和 90 个状态中 0 处损坏、0 处薄弱。它发现了游戏和测试套件检查器中的真实缺陷，记录在作者的决策日志中</li>
+<li>☑ 最终验证与报告。看门狗已删除，<code>npm test</code> 189/189 通过，<code>validate --prose</code> 通过，<code>doctor --deep</code> 通过，在空 home 中检查了安装与卸载，完成最终提交，未推送任何内容</li>
+</ul>
+</div><nav class="pager" aria-label="相邻文档"><a class="pager-prev" href="/100x-engineer-skill/docs/upstream/"><span>上一篇</span><strong>上游</strong></a><a class="pager-next" href="/100x-engineer-skill/docs/built-with/"><span>下一篇</span><strong>用 100x 构建</strong></a></nav></article><aside class="toc" aria-label="本页目录"><p class="toc-title">本页目录</p><ul><li class="toc-2"><a href="#目标">目标</a></li><li class="toc-2"><a href="#完成判定">完成判定</a></li><li class="toc-2"><a href="#形态">形态</a></li><li class="toc-2"><a href="#流水线">流水线</a></li><li class="toc-2"><a href="#文件">文件</a></li><li class="toc-2"><a href="#cli">CLI</a></li><li class="toc-2"><a href="#护栏">护栏</a></li><li class="toc-2"><a href="#上下文交接决策">上下文交接决策</a></li><li class="toc-2"><a href="#构建状态">构建状态</a></li></ul></aside></div></main><footer class="site-footer"><div class="wrap footer-row"><p>100x 工程技能 · MIT 许可</p><nav aria-label="页脚导航"><a href="/100x-engineer-skill/docs/">文档</a><a href="https://github.com/lza6/100x-engineer-skill" rel="noopener noreferrer">GitHub</a><a href="https://github.com/lza6/100x-engineer-skill/blob/main/docs/verification.md" rel="noopener noreferrer">形式化验证</a></nav></div></footer></body></html>
