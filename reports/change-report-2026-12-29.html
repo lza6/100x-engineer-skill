@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>变更报告 — v0.2.2 处刑审查修复与 gh-pages 部署（2026-12-29）</title>
+<style>
+  :root{
+    --bg:#f7f6f2; --fg:#1c2330; --muted:#5b6473; --card:#ffffff; --line:#d9dce3;
+    --accent:#1f5eff; --ok:#0f7a3d; --warn:#9a6200; --bad:#b3261e; --code:#f0f1f5;
+    --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{ --bg:#0d1117; --fg:#e6edf3; --muted:#8b949e; --card:#161b22; --line:#30363d;
+      --accent:#6ea8fe; --ok:#3fb950; --warn:#d29922; --bad:#f85149; --code:#1f2630; }
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.65 system-ui,-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+  main{max-width:900px;margin:0 auto;padding:32px 20px 80px}
+  header{border-bottom:2px solid var(--line);padding-bottom:20px;margin-bottom:8px}
+  h1{font-size:28px;line-height:1.25;margin:0 0 8px}
+  h2{font-size:21px;margin:44px 0 12px;padding-top:8px;border-top:1px solid var(--line)}
+  h3{font-size:17px;margin:24px 0 8px}
+  p,li{color:var(--fg)}
+  .meta{color:var(--muted);font-size:14px}
+  .meta a{color:var(--accent)}
+  code{font-family:var(--mono);font-size:.9em;background:var(--code);padding:1px 5px;border-radius:4px}
+  pre{font-family:var(--mono);font-size:13px;line-height:1.5;background:var(--code);border:1px solid var(--line);border-radius:8px;padding:14px 16px;overflow-x:auto}
+  table{border-collapse:collapse;width:100%;margin:12px 0;font-size:14.5px;background:var(--card)}
+  th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+  th{background:var(--code);font-weight:600}
+  .ok{color:var(--ok);font-weight:600}
+  .warn{color:var(--warn);font-weight:600}
+  .bad{color:var(--bad);font-weight:600}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin:14px 0}
+  ol.q{padding-left:22px}
+  ol.q>li{margin:14px 0}
+  .opts{list-style:none;padding-left:0;margin:6px 0 0}
+  .opts li{padding:2px 0}
+  details{margin-top:6px}
+  summary{cursor:pointer;color:var(--accent);font-size:14px}
+  .ans{margin-top:6px;padding:8px 12px;border-left:3px solid var(--ok);background:var(--card);font-size:14.5px}
+  footer{margin-top:48px;color:var(--muted);font-size:13px;border-top:1px solid var(--line);padding-top:14px}
+  @media (max-width:640px){ main{padding:20px 14px 60px} h1{font-size:22px} table{font-size:13px} }
+</style>
+</head>
+<body>
+<main>
+<header>
+  <h1>变更报告：v0.2.2 处刑审查修复、gh-pages 临时部署与复审闭环</h1>
+  <p class="meta">
+    日期：2026-12-29 ｜ 仓库：<code>lza6/100x-engineer-skill</code> ｜ 线上：<a href="https://lza6.github.io/100x-engineer-skill/">https://lza6.github.io/100x-engineer-skill/</a><br>
+    关键提交：<code>502f232</code> → <code>49c0cdc</code> → <code>d2d73a3</code> → <code>457f0e1</code> → <code>1786c48</code> ｜ 版本 <code>0.2.2</code> ｜ gh-pages <code>9ed0193</code>
+  </p>
+</header>
+
+<section>
+<h2>1. 上下文：为什么做这次变更</h2>
+<p>v0.2.2 发布（<code>4fb2351</code> / <code>56909f0</code>）之后，一次处刑式审查裁定「⚠️ 修了再上」：</p>
+<ul>
+  <li><b>D-01（P0）</b>：<code>docs/install.md</code> / <code>docs/install.en.md</code> 的 v0.2.2 下载 URL 指向上游 <code>DeadInternetStudios</code>（它最新只到 v0.2.0）→ <code>curl</code> 404；实际 release 在 fork <code>lza6</code>。</li>
+  <li><b>D-02（P1）</b>：GitHub Actions 被 GitHub 禁用（dispatch 422）→ <code>pages.yml</code> 不跑（线上仍 0.2.0）、ci 不跑、v0.2.2 无 attestation。</li>
+  <li><b>D-03（P1）</b>：独立审查的 Approve 停在 <code>08bd35a</code>，其后 8 个提交无复审。</li>
+  <li><b>D-04..D-07（P2）</b>：P2-2 证据「72」应为 84、计数口径、过期文字、四层沉淀、bump 后全量测试证据。</li>
+</ul>
+</section>
+
+<section>
+<h2>2. 直觉与关键决策</h2>
+<ul>
+  <li><b>install 页 URL 改 lza6</b>：release 在谁那里发，就写谁。8 处（下载 URL ×2、<code>gh attestation --repo/--signer-workflow</code> 两段、<code>npx skills</code> 两行）全改，并给 <code>test/install-pin.test.mjs</code> 加 host 断言——原来测试只否定插件 README 含 URL，从不校验 install 页等于它。</li>
+  <li><b>Actions 被禁的替代</b>：<code>pages.yml</code> 跑不了 → 把 <code>site/dist</code>（main <code>49c0cdc</code> 的构建 + <code>.nojekyll</code>）推到 <code>gh-pages</code> 分支，<code>PUT /pages</code> <code>build_type=legacy, source=gh-pages</code>，<code>POST /pages/builds</code>。可逆：恢复命令写在 workflow_status 与 known-issues。</li>
+  <li><b>不假装：「0.2.2 也是手工构建、无 attestation」</b>写进两页的 attestation 段（reviewer 第一轮的 Required 1）。</li>
+  <li><b>复审两轮</b>：只读 reviewer 审 <code>08bd35a..HEAD</code> → Request Changes（4 Required）→ <code>457f0e1</code> → Approve。</li>
+</ul>
+</section>
+
+<section>
+<h2>3. 做了什么</h2>
+<table>
+  <tr><th>项</th><th>改动</th><th>提交</th></tr>
+  <tr><td>D-01 安装 URL</td><td>install 两页 8 处 host → <code>lza6/100x-engineer-skill</code>；install-pin 加 <code>RELEASE_REPO</code> + URL/--repo/--signer-workflow 断言（8→9 测试）</td><td><code>49c0cdc</code> <code>457f0e1</code></td></tr>
+  <tr><td>D-02 线上 0.2.2</td><td>gh-pages 分支 legacy 部署；live <code>/docs/install/</code> 0.2.2；verify-online 59/59；verify-ui-deep 149/149</td><td><code>d2d73a3</code> <code>457f0e1</code></td></tr>
+  <tr><td>D-03 复审</td><td>Round 1 Request Changes → 修 → Round 2 Approve；记录 <code>evidence/REVIEW-postrelease.md</code></td><td><code>457f0e1</code> <code>1786c48</code></td></tr>
+  <tr><td>D-04 计数</td><td>72→84；按 111 报告 1446/3223=44.9%，按 99 独立测量 1434/2863=50.1%</td><td><code>49c0cdc</code></td></tr>
+  <tr><td>D-05 过期文字</td><td>known-issues:18/:41、project_specs:3/:8/:62/:105、指南 §0.3；reviewer 补：decisions 72、known-issues:28、日期、基线 49c0cdc</td><td><code>49c0cdc</code> <code>457f0e1</code></td></tr>
+  <tr><td>D-06 沉淀</td><td>memoir +4 概念；编码规则 KB 加「七」；<code>~/.claude/skills/100x-verify-ledger</code> 第 5 节；release-checklist 加 URL 实测与 gh-pages 替代</td><td>—</td></tr>
+  <tr><td>D-07 测试证据</td><td><code>evidence/V20-postrelease.json</code>（1279/1271/0/8 → 1280/1272/0/8 344.6 s、e2e 40/40、eslint 0、validate ok、verify status exit 0）</td><td><code>49c0cdc</code></td></tr>
+  <tr><td>attestation 句</td><td>两页补「0.2.2 也手工构建（Actions 被禁），无 attestation，只用校验和」</td><td><code>457f0e1</code></td></tr>
+  <tr><td>陌生人走查</td><td>v0.2.2 tgz 解包到沙箱 HOME → <code>install</code> ok（24 events），<code>doctor</code> 26 项 22 ok / 4 warn（沙箱预期）</td><td>本轮</td></tr>
+</table>
+</section>
+
+<section>
+<h2>4. 架构 / 链路图</h2>
+<pre>
+main (1786c48) ──push──► origin/main
+   │
+   ├─ docs/install.md + install.en.md ──sync-content──► site/dist ──► gh-pages (9ed0193) ──Pages legacy──► https://lza6.github.io/100x-engineer-skill/
+   │        │  (URL = github.com/lza6/.../releases/download/v0.2.2/<tgz>)
+   │        └─ test/install-pin.test.mjs (RELEASE_REPO=lza6; URL ×2, --repo, --signer-workflow ×2)
+   │
+   └─ GitHub Release v0.2.2 (tag 56909f0): 100x-engineer-skill-0.2.2.tgz (690986 B, sha256 9403f542…) + SHA256SUMS
+
+Actions (GitHub) = disabled ⇒ pages.yml / ci.yml / release.yml 不跑
+      ├─ 替代: gh-pages legacy（上面）
+      ├─ CI：无 run（阻塞）
+      └─ attestation：无（0.2.2 手工构建）
+</pre>
+</section>
+
+<section>
+<h2>5. 验证证据</h2>
+<table>
+  <tr><th>命令</th><th>结果</th></tr>
+  <tr><td><code>curl -fsSLO &lt;install 页 URL&gt; &amp;&amp; sha256sum -c</code></td><td class="ok">OK，690986 B，9403f542…（DeadInternetStudios URL = 404）</td></tr>
+  <tr><td><code>node --test test/install-pin.test.mjs</code></td><td class="ok">9/9</td></tr>
+  <tr><td><code>npm test</code>（D-01 后）</td><td class="ok">1280 tests / 1272 pass / 0 fail / 8 skip，344.6 s，exit 0</td></tr>
+  <tr><td><code>npx eslint .</code>、<code>validate --prose</code></td><td class="ok">0；validate ok</td></tr>
+  <tr><td><code>node bin/100x.mjs verify status</code></td><td class="ok">exit 0；110 holds + 4 waived；无 hand note</td></tr>
+  <tr><td><code>site: npm run build &amp;&amp; verify-static</code></td><td class="ok">43 页；ok:true</td></tr>
+  <tr><td><code>site: verify-e2e</code></td><td class="ok">40/40</td></tr>
+  <tr><td><code>site: verify-online</code>（0.2.2 线上）</td><td class="ok">59/59</td></tr>
+  <tr><td><code>site: verify-ui-deep</code>（0.2.2 线上）</td><td class="ok">7 页 / 149 链接 / 0 失败</td></tr>
+  <tr><td>陌生人：tarball → 沙箱 <code>install</code> → <code>doctor</code></td><td class="ok">install ok（24 events）；doctor 26 项 22 ok / 4 warn</td></tr>
+  <tr><td>独立复审 <code>evidence/REVIEW-postrelease.md</code></td><td class="ok">R1 Request Changes → R2 Approve</td></tr>
+</table>
+</section>
+
+<section>
+<h2>6. 风险与回滚</h2>
+<ul>
+  <li><b>Actions 仍被禁</b>：CI 零运行、attestation 无；只有 owner 能在 Settings → Actions 重新启用。恢复后把 Pages 切回 workflow：<code>gh api -X PUT repos/lza6/100x-engineer-skill/pages --input -</code> <code>{"build_type":"workflow"}</code>，dispatch <code>pages.yml</code>，删 <code>gh-pages</code>。</li>
+  <li><b>gh-pages 是临时快照</b>：Actions 禁用期间 push main 不会自动更新站点；<code>gh-pages</code> 分支被 force-update 过一次（自建产物分支；main 全程 fast-forward）。</li>
+  <li><b>回滚</b>：<code>git revert 49c0cdc d2d73a3 457f0e1 1786c48</code>（按需）；Pages 可 <code>PUT /pages {"build_type":"workflow"}</code> 回到原机制。</li>
+  <li><b>未做</b>：v0.3.0 bakeoff（Cursor 登录）；P2-2 剩余 84 个测量；P3 研究 backlog。</li>
+</ul>
+</section>
+
+<section>
+<h2>7. 已知限制</h2>
+<ul>
+  <li>attestation 段：0.2.2 手工构建，<code>gh attestation verify</code> 无物可验（页面已写明）；「通常 404」的措辞对 0.2.2 不够精确（reviewer 备注，未改）。</li>
+  <li>README 的版本徽章仍链到上游 releases（<code>scripts/trust-badges.mjs:111</code>），该处无 v0.2.2（P3 记账）。</li>
+  <li>CI 上 macOS 已按 Q3 移除（覆盖损失已知）；lifecycle 检查仍假设 macOS/Linux 路径。</li>
+</ul>
+</section>
+
+<section>
+<h2>8. 测验</h2>
+<p class="meta">通过标准：≥ 80%（8 题对 7 题以上）。作者自测：8/8。</p>
+<ol class="q">
+  <li><b>选择题：</b>v0.2.2 的 <code>docs/install.md</code> 里下载 URL 指向哪个仓库？
+    <ul class="opts">
+      <li>A. DeadInternetStudios/100x-engineer-skill</li>
+      <li>B. lza6/100x-engineer-skill</li>
+      <li>C. npmjs.com/package/100x-engineer-skill</li>
+    </ul>
+    <details><summary>答案</summary><div class="ans">B。上游最新只到 v0.2.0，v0.2.2 在 fork lza6；D-01 就是因为写成 A 而 404。</div></details>
+  </li>
+  <li><b>判断题：</b>D-01 修完后，<code>install-pin.test.mjs</code> 只断言了 URL 出现两次。
+    <details><summary>答案</summary><div class="ans">错。还断言了 <code>--repo lza6/…</code>、<code>--signer-workflow lza6/…</code> 出现两次、以及不含 DeadInternetStudios 的下载 URL。</div></details>
+  </li>
+  <li><b>选择题：</b>Actions 被 GitHub 禁用时，本轮把线上站更新为 0.2.2 用的方法是？
+    <ul class="opts">
+      <li>A. <code>gh workflow run pages.yml</code></li>
+      <li>B. 把 <code>site/dist</code> 推到 <code>gh-pages</code> 分支并改 Pages 为 <code>build_type=legacy</code>，再 <code>POST /pages/builds</code></li>
+      <li>C. 等 owner 启用 Actions</li>
+    </ul>
+    <details><summary>答案</summary><div class="ans">B。A 返回 422；C 是阻塞项。恢复要把 build_type 切回 workflow 并删 gh-pages。</div></details>
+  </li>
+  <li><b>判断题：</b>v0.2.2 有 GitHub 签名的 build provenance attestation。
+    <details><summary>答案</summary><div class="ans">错。0.2.2 是手工构建（<code>evidence/V19-release.json</code>: attestation none），install 页已写明。</div></details>
+  </li>
+  <li><b>选择题：</b>P2-2 证据里「killed 1446 / planted 3223 = 44.9%」的统计口径是？
+    <ul class="opts">
+      <li>A. 99 个独立测量</li>
+      <li>B. 111 份报告（13 条 msg-* 共用同一测量，重复计 13 次）</li>
+      <li>C. 114 行 ledger</li>
+    </ul>
+    <details><summary>答案</summary><div class="ans">B。按 99 个独立测量是 1434/2863 = 50.1%；evidence 两个数都写了。</div></details>
+  </li>
+  <li><b>判断题：</b>D-03 的独立复审是 Round 1 Approve 一次通过。
+    <details><summary>答案</summary><div class="ans">错。Round 1 Request Changes（4 条 Required：attestation 句、悬空指针、72→84、过期头/基线）→ 修 457f0e1 → Round 2 Approve。</div></details>
+  </li>
+  <li><b>选择题：</b>要回到「actions/deploy-pages」的正常 CI 部署，第一步是？
+    <ul class="opts">
+      <li>A. 删 gh-pages 分支</li>
+      <li>B. <code>gh api -X PUT repos/lza6/100x-engineer-skill/pages --input -</code> 改 <code>build_type=workflow</code>，再 dispatch pages.yml</li>
+      <li>C. 改 <code>pages.yml</code> 的 <code>if</code></li>
+    </ul>
+    <details><summary>答案</summary><div class="ans">B。切回前 pages.yml 的 deploy job 会与 legacy 源冲突。</div></details>
+  </li>
+  <li><b>简答题：</b>为什么说「install-pin 测试原来只守了一半」？（一句话）
+    <details><summary>答案</summary><div class="ans">它只为「插件 README 不得含 URL」做否定断言，从不校验 install 页的下载 URL 等于测试算出的 URL，所以 bump 时 host 漂移（D-01）没人红。</div></details>
+  </li>
+</ol>
+</section>
+
+<footer>
+  生成：2026-12-29 · 证据：<code>evidence/V20-postrelease.json</code>、<code>evidence/REVIEW-postrelease.md</code>、<code>evidence/V19-release.json</code>、<code>workflow_status.md</code>「处刑审查修复」段。
+</footer>
+</main>
+</body>
+</html>

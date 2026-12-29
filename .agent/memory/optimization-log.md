@@ -55,3 +55,20 @@ explorer 子代理 1 轮（WebSearch/WebFetch），7 条。本轮只记录（不
 | 5 | `--experimental-test-coverage` + `lineCoverage` 门禁 | nodejs.org/api/test.html | S-M | **backlog only**（阈值会抖） |
 | 6 | OpenSSF Best Practices badge（CII） | scorecard docs | M · 低中 | **backlog only**（外部申请） |
 | 7 | fast-check shrinking / Stryker `--since` | fast-check / stryker | L · 低 | 跳过：已有 Jazzer fuzzing + 40+ `verify/mutation/*.txt` |
+
+## 研究 backlog 第 3 轮（explorer 子代理，2026-12-29；WebSearch 空结果，WebFetch 官方文档可用）
+
+> 10 条候选（不与前两轮重复）。本轮处置：**全部记 backlog，未执行**——Actions 被禁 → CI 类无法在 CI 验证；axe/astro check 类需重跑 e2e / 改 lockfile，留作单独批次。停止条件：到达轮次上限。
+
+| # | 实践 | 来源 | 适用性 / 收益 | 成本 · 风险 | 验证方式 | 结果 |
+|---|---|---|---|---|---|---|
+| 1 | axe 加 `wcag22aa` 标签并显式启用 `target-size`（默认 disabled） | w3.org WAI WCAG 2.2；deque target-size | verify-e2e 只跑 wcag2a/2aa/21a/21aa/best-practice → SC 2.5.8 未跑；axe-core 4.14.1 已装 | S · 中（可能揪出 <24px 目标） | 跑 verify-e2e 看新 axe 行 | backlog |
+| 2 | `actions/dependency-review-action` 作为 PR job（fail-on-severity high，不改权限） | docs.github.com dependency review | dependabot 4 生态 PR 无漏洞门；只有 Scorecard 仓库级 | S · 低（需同步 ci-green.needs / workflows.test 断言） | workflows.test 绿 + 一个含漏洞的 PR 红 | backlog |
+| 3 | zizmor 审 `.github/workflows`（模板注入/artipacked/权限等） | docs.zizmor.sh | 现状只靠手写 regex 断言；zizmor 独立审计 | S-M · 低中（新 workflow 会破 workflows.test 文件清单） | `zizmor .github/workflows` exit 0 | backlog |
+| 4 | immutable releases（draft→upload→publish） | docs.github.com immutable-releases | release.yml 已 attest；锁 tag+assets 防换包 | S-M · 中（改 release 步骤顺序，workflows.test 断言） | `gh release view --json isImmutable` = true | backlog |
+| 5 | `@astrojs/check` + typescript → `astro check` | docs.astro.build typescript | site tsconfig strict 但没类型检查（known-issues/P3-104 已有） | S-M · 低中（lockfile churn） | `npx astro check` exit 0 | backlog |
+| 6 | `node --test --test-shard=i/n` 分片（矩阵内加 shard 维） | nodejs.org/api/cli --test-shard | ~105 test 文件；macOS 移除后每腿变慢；workflows.test 禁 `if:` | S · 低中（跨文件临时状态可能撞） | 两片 pass 数并集 == 全量 | backlog |
+| 7 | dependabot 加 `npm /site` 条目 | docs.github.com dependabot | site lock（astro/react/three/playwright/axe）无版本更新 PR | S · 低（workflows.test 断言生态列表数 4→5） | 合并后 ≤1 PR/周 | backlog |
+| 8 | 把 `verify-online.mjs` 接进 workflow（schedule/after deploy，continue-on-error） | repo 脚本 + GitHub schedule 文档 | 59 项线上检查从未自动跑；现在只手跑 | S · 低（网络抖 → continue-on-error） | workflow_dispatch 后 job summary 59 PASS | backlog |
+| 9 | CLI UX：未知命令/参数给 nearest suggestion、usage 错误 exit 2 | clig.dev | lib/cli.mjs 现在 exit 1 且只提示 help；scripts/release-pin.mjs 已用 exit 2 | S · 低（errors.test 文本断言要改） | help.test 新 case 绿 | backlog |
+| 10 | 非 CliError 崩溃写 Node diagnostic report（本地、exclude-env） | nodejs.org/api/report | bin/100x.mjs 现在只打印 message | S-M · 中（隐私/落盘） | 模拟 throw → report.json + 无 env 值 | backlog |

@@ -58,3 +58,14 @@
 | `docs/计划书/下一步改进指南.md` | 追加 §0.7 发布后跟进 |
 | `workflow_status.md` | 追加「v0.2.2 发布后跟进」段 |
 | `project_specs.md`、`tasks/weekly.md` | 追加发布后跟进记录 |
+
+## 2026-12-29 晚 · 处刑审查修复（终局）
+
+| 路径 | 职责 |
+|---|---|
+| `docs/install.md`、`docs/install.en.md` | release host → lza6；attestation 句（0.2.2 也是手工构建） |
+| `test/install-pin.test.mjs` | `RELEASE_REPO` + URL/--repo/--signer-workflow 断言（9 测试） |
+| `evidence/V20-postrelease.json`、`evidence/REVIEW-postrelease.md`、`evidence/ui-deep-review.*` | 验证、复审、线上深审记录 |
+| `reports/change-report-2026-12-29.html` | 本轮变更报告 + 测验（8 题） |
+| `.agent/skills/release-checklist.md` | install URL 实测、gh-pages 替代、macOS 矩阵已删 |
+| `workflow_status.md` | 「处刑审查修复」「D-02 替代部署记录」「终局审计与收口」段 |

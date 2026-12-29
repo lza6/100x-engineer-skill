@@ -32,3 +32,10 @@
 - `astro check` —— 未接。
 - 大规模并发 / 持续压测 —— 只有 20 并发 × 5s 本地。
 - 无数据库、无 API 服务端：SQL/迁移/事务/队列/缓存一致性类检查不适用。
+
+## 2026-12-29 晚 · 处刑审查修复与终局审计复核
+
+- `npm test`（D-01 后）1280 / 1272 pass / 0 fail / 8 skip（344.6 s）；`node --test test/install-pin.test.mjs` 9/9；`npx eslint .` 0；`validate --prose` ok；`verify status` exit 0。
+- site：build 43 + verify-static ok；verify-e2e 40/40；verify-online（0.2.2 线上）59/59；verify-ui-deep 7 页 149 链接 0 失败。
+- 陌生人：v0.2.2 tarball → 沙箱 HOME `install` ok（24 events）；`doctor` 26 项 22 ok / 4 warn（沙箱预期：PATH / judge / unslop / playwright）。
+- `curl -fsSLO` install 页 URL → 690986 B，sha256 `9403f542…` 与页面一致。

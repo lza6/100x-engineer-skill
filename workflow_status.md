@@ -269,3 +269,17 @@
 - 验证：live `/docs/install/` 200 且 0.2.2（`32950 B`）；`node site/scripts/verify-online.mjs` 59/59；`node site/scripts/verify-ui-deep.mjs` 7 页 149 链接 0 失败（`evidence/ui-deep-review.json/.md` 更新）。
 - 回滚/恢复：Actions 可用后切回并重跑 workflow：`gh api -X PUT repos/lza6/100x-engineer-skill/pages --input - <<< '{"build_type":"workflow"}'`（再 dispatch `pages.yml`）；`git push origin :gh-pages` 删分支。切回前 `pages.yml` 的 deploy job 会与 legacy 源冲突（Actions 恢复后必做）。
 - 风险：Actions 仍禁 → 下次 push main 不会自动更新站点；`gh-pages` 只反映本次构建。
+
+---
+
+# workflow_status.md — 终局审计与收口（2026-12-29 深夜）
+
+| 项 | 结果 | 证据 |
+|---|---|---|
+| 事实基线 | HEAD `1786c48`；工作树 clean；`verify status` exit 0（110 holds + 4 waived）；线上 0.2.2（gh-pages `9ed0193`） | 本轮输出 |
+| 陌生人走查 | v0.2.2 tgz → 沙箱 HOME：`install` ok（24 events）；`doctor` 26 项 22 ok / 4 warn（沙箱预期：PATH / judge / unslop / playwright） | 本轮输出 |
+| 变更报告 + 测验 | `reports/change-report-2026-12-29.html`（8 节 + 8 题，自测 8/8 ≥ 80% 通过线） | 文件 |
+| 技能沉淀 | `.agent/skills/release-checklist.md`：加 install URL 实测、gh-pages 替代、macOS 矩阵已删 | 文件 |
+| 记忆更新 | audit-history / tested-scope / change-index / decisions 追加本轮；optimization-log 追加第 3 轮研究 backlog | 文件 |
+| 复审 | `evidence/REVIEW-postrelease.md` Round 2 **Approve** | 文件 |
+| 阻塞（不变） | Actions 被 GitHub 禁用（需 owner 在 Settings→Actions 重新启用）；v0.3.0 bakeoff 需 Cursor 登录 | — |
