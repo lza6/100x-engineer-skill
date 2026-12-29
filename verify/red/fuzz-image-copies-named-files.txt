@@ -1,13 +1,44 @@
-Seeded defects in the Dockerfile of the fuzz image, each run against test/fuzz-targets.test.mjs. First the two policy files are no longer copied, then the whole repository is copied again.
-## defect 1: no COPY of .github/scorecard-policy.json and .github/skills-audit-policy.json
-FAIL every fuzz target runs from only the files the Dockerfile copies into the image (7524.101917ms)
+# made by 100x verify mutate
+# command: X100_FAST=1 node --test test/fuzz-targets.test.mjs
+# defect: .clusterfuzzlite/Dockerfile:10 edit: the image copies the whole repository again
+# exit: 1
+# digest: 6a3cf591a94fb3cf
+FAIL  fuzz-image-copies-named-files. a planted defect made the check fail at .clusterfuzzlite/Dockerfile:10: edit: the image copies the whole repository again (exit 1)
+✔ the fuzz targets are the ones the build script and the seeds expect (21.7273ms)
+✔ the base image of the fuzz build is pinned by digest, and Jazzer.js by version and lock file (1.4012ms)
+✖ every fuzz target runs from only the files the Dockerfile copies into the image (0.826ms)
+✔ fuzz_deadline takes its seeds and the inputs that once broke it without failing (6.9668ms)
+✔ fuzz_helper_starts takes its seeds and the inputs that once broke it without failing (2.0534ms)
+✔ fuzz_ready_line takes its seeds and the inputs that once broke it without failing (2.6014ms)
+✔ fuzz_review_output takes its seeds and the inputs that once broke it without failing (11.3247ms)
+✔ fuzz_skill_frontmatter takes its seeds and the inputs that once broke it without failing (3.8833ms)
+✔ fuzz_skill_lint takes its seeds and the inputs that once broke it without failing (5.1451ms)
+✔ fuzz_trust_gates takes its seeds and the inputs that once broke it without failing (4.9586ms)
+ℹ tests 10
+ℹ suites 0
 ℹ pass 9
 ℹ fail 1
-FAIL every fuzz target runs from only the files the Dockerfile copies into the image (7524.101917ms)
-  AssertionError [ERR_ASSERTION]: fuzz_trust_gates fails when it has only the files the Dockerfile copies:
-## defect 2: one line, COPY . $SRC/100x-engineer-skill, as the Dockerfile had before, on top of the named copies
-FAIL every fuzz target runs from only the files the Dockerfile copies into the image (13.101334ms)
-ℹ pass 9
-ℹ fail 1
-FAIL every fuzz target runs from only the files the Dockerfile copies into the image (13.101334ms)
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 350.4216
+
+✖ failing tests:
+
+test at test\fuzz-targets.test.mjs:89:1
+✖ every fuzz target runs from only the files the Dockerfile copies into the image (0.826ms)
   AssertionError [ERR_ASSERTION]: the Dockerfile does not copy the whole repository
+      at TestContext.<anonymous> (file://<project>/test/fuzz-targets.test.mjs:92:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }

@@ -1,5 +1,10 @@
-Seeded defect in a throwaway copy of HEAD: a span too long to be a date goes back as an invalid Date instead of a CliError.
-FAIL a span too long to be a date is refused in words, not turned into an invalid date (2.35575ms)
+# made by 100x verify mutate
+# command: X100_FAST=1 node --test --test-name-pattern="too long to be a date" test/clock.test.mjs
+# defect: lib/clock.mjs:28 edit: a span too long to be a date gives an invalid date instead of a refusal
+# exit: 1
+# digest: 3242e6be3b8e3548
+FAIL  deadline-is-a-time. a planted defect made the check fail at lib/clock.mjs:28: edit: a span too long to be a date gives an invalid date instead of a refusal (exit 1)
+✖ a span too long to be a date is refused in words, not turned into an invalid date (1.2948ms)
 ℹ tests 1
 ℹ suites 0
 ℹ pass 0
@@ -7,15 +12,15 @@ FAIL a span too long to be a date is refused in words, not turned into an invali
 ℹ cancelled 0
 ℹ skipped 0
 ℹ todo 0
-ℹ duration_ms 488.16225
+ℹ duration_ms 299.1434
 
-FAIL failing tests:
+✖ failing tests:
 
-test at test/clock.test.mjs:32:1
-FAIL a span too long to be a date is refused in words, not turned into an invalid date (2.35575ms)
+test at test\clock.test.mjs:32:1
+✖ a span too long to be a date is refused in words, not turned into an invalid date (1.2948ms)
   AssertionError [ERR_ASSERTION]: Missing expected exception.
-      at TestContext.<anonymous> (file:///private/tmp/red/test/clock.test.mjs:34:10)
-      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at TestContext.<anonymous> (file://<project>/test/clock.test.mjs:34:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
       at Test.run (node:internal/test_runner/test:1402:25)
       at Test.start (node:internal/test_runner/test:1262:17)
       at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17) {

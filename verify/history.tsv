@@ -1934,3 +1934,11 @@ ts	id	event	commit	hash	note	result
 2026-12-29T05:18:32Z	release-dispatch	run	4ba2f71	60a6e09545b4273b	exit 0, 0.4 s	holds
 2026-12-29T05:18:32Z	release-pin	sync	4ba2f71	f4b714141f67257a	ci.yml 删 macOS 矩阵 + workflows 守卫改写后重跑通过	holds
 2026-12-29T05:18:33Z	release-dispatch	sync	4ba2f71	60a6e09545b4273b	ci.yml 删 macOS 矩阵 + workflows 守卫改写后重跑通过	holds
+2026-12-29T06:43:08Z	fuzz-image-copies-named-files	mutate	c1e4afb	e4ffa3c82d228bf4	killed 1, survived 0, invalid 0. 1 planted. Report in verify/mutation/fuzz-image-copies-named-files.txt	killed 1 of 1
+2026-12-29T06:43:47Z	fuzz-targets-hold	mutate	c1e4afb	4ebf70b01072301a	killed 1, survived 0, invalid 0. 1 planted. Report in verify/mutation/fuzz-targets-hold.txt	killed 1 of 1
+2026-12-29T06:43:50Z	release-dispatch	mutate	c1e4afb	60a6e09545b4273b	killed 1, survived 0, invalid 0. 1 planted. Report in verify/mutation/release-dispatch.txt	killed 1 of 1
+2026-12-29T06:50:54Z	deadline-is-a-time	mutate	c1e4afb	d4b29793f8ce003a	killed 1, survived 0, invalid 0. 1 planted. Report in verify/mutation/deadline-is-a-time.txt	killed 1 of 1
+2026-12-29T06:50:58Z	trust-run-notes	mutate	c1e4afb	7c270e761029e7d5	killed 1, survived 0, invalid 0. 1 planted. Report in verify/mutation/trust-run-notes.txt	killed 1 of 1
+2026-12-29T06:51:00Z	printed-text-from-outside-has-no-line-break	mutate	c1e4afb	2c7ee0528183dd95	killed 0, survived 1, invalid 0. 1 planted. Report in verify/mutation/printed-text-from-outside-has-no-line-break.txt	killed 0 of 1
+2026-12-29T06:51:04Z	msg-locale	mutate	c1e4afb	3786edeb60acd46d	killed 1, survived 0, invalid 0. 1 planted. Report in verify/mutation/msg-locale.txt	killed 1 of 1
+2026-12-29T06:51:50Z	printed-text-from-outside-has-no-line-break	mutate	c1e4afb	2c7ee0528183dd95	killed 1, survived 0, invalid 0. 1 planted. Report in verify/mutation/printed-text-from-outside-has-no-line-break.txt	killed 1 of 1

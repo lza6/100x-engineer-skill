@@ -1,44 +1,37 @@
-Seeded defect in a throwaway copy of HEAD: the three library fixes the fuzz targets found are taken out, and each target that found one fails on the input that did.
-✔ the fuzz targets are the ones the build script and the seeds expect (1.107208ms)
-✔ the base image of the fuzz build is pinned by digest, and Jazzer.js by version and lock file (0.8015ms)
-FAIL fuzz_deadline takes its seeds and the inputs that once broke it without failing (2.7935ms)
-✔ fuzz_helper_starts takes its seeds and the inputs that once broke it without failing (1.081417ms)
-✔ fuzz_ready_line takes its seeds and the inputs that once broke it without failing (2.65325ms)
-FAIL fuzz_review_output takes its seeds and the inputs that once broke it without failing (7.100042ms)
-FAIL fuzz_skill_frontmatter takes its seeds and the inputs that once broke it without failing (2.966334ms)
-✔ fuzz_skill_lint takes its seeds and the inputs that once broke it without failing (4.923708ms)
-✔ fuzz_trust_gates takes its seeds and the inputs that once broke it without failing (2.220208ms)
-ℹ tests 9
+# made by 100x verify mutate
+# command: X100_FAST=1 node --test test/fuzz-targets.test.mjs
+# defect: test/fuzz/fuzz_deadline.js:14 edit: a refused deadline now reaches the owner as a crash
+# exit: 1
+# digest: 148f2f8b535bc485
+FAIL  fuzz-targets-hold. a planted defect made the check fail at test/fuzz/fuzz_deadline.js:14: edit: a refused deadline now reaches the owner as a crash (exit 1)
+✔ the fuzz targets are the ones the build script and the seeds expect (25.9857ms)
+✔ the base image of the fuzz build is pinned by digest, and Jazzer.js by version and lock file (1.6642ms)
+✔ every fuzz target runs from only the files the Dockerfile copies into the image (1251.1366ms)
+✖ fuzz_deadline takes its seeds and the inputs that once broke it without failing (7.7531ms)
+✔ fuzz_helper_starts takes its seeds and the inputs that once broke it without failing (3.3596ms)
+✔ fuzz_ready_line takes its seeds and the inputs that once broke it without failing (3.9733ms)
+✔ fuzz_review_output takes its seeds and the inputs that once broke it without failing (15.1683ms)
+✔ fuzz_skill_frontmatter takes its seeds and the inputs that once broke it without failing (4.2236ms)
+✔ fuzz_skill_lint takes its seeds and the inputs that once broke it without failing (6.5392ms)
+✔ fuzz_trust_gates takes its seeds and the inputs that once broke it without failing (5.8213ms)
+ℹ tests 10
 ℹ suites 0
-ℹ pass 6
-ℹ fail 3
+ℹ pass 9
+ℹ fail 1
 ℹ cancelled 0
 ℹ skipped 0
 ℹ todo 0
-ℹ duration_ms 433.292333
+ℹ duration_ms 1730.1004
 
-FAIL failing tests:
+✖ failing tests:
 
-test at test/fuzz-targets.test.mjs:58:3
-FAIL fuzz_deadline takes its seeds and the inputs that once broke it without failing (2.7935ms)
-  Error: "2555555555555552m22m" gave a deadline that is not a time
-      at fuzz (file:///private/tmp/red/fuzz/fuzz_deadline.js:17:78)
-      at TestContext.<anonymous> (file:///private/tmp/red/test/fuzz-targets.test.mjs:63:33)
+test at test\fuzz-targets.test.mjs:113:3
+✖ fuzz_deadline takes its seeds and the inputs that once broke it without failing (7.7531ms)
+  Error: "2555555555555552m22m" is too far away to be a deadline.
+      at parseDeadline (file://<project>/lib/clock.mjs:28:45)
+      at fuzz (file://<project>/test/fuzz/fuzz_deadline.js:12:16)
+      at TestContext.<anonymous> (file://<project>/test/fuzz-targets.test.mjs:118:33)
       at async Test.run (node:internal/test_runner/test:1409:7)
-      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
-
-test at test/fuzz-targets.test.mjs:58:3
-FAIL fuzz_review_output takes its seeds and the inputs that once broke it without failing (7.100042ms)
-  Error: "f2" is not a finding id
-      at fuzz (file:///private/tmp/red/fuzz/fuzz_review_output.js:19:35)
-      at TestContext.<anonymous> (file:///private/tmp/red/test/fuzz-targets.test.mjs:63:33)
-      at async Test.run (node:internal/test_runner/test:1409:7)
-      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
-
-test at test/fuzz-targets.test.mjs:58:3
-FAIL fuzz_skill_frontmatter takes its seeds and the inputs that once broke it without failing (2.966334ms)
-  Error: "the key constructor is given twice" but the front matter does not hold constructor twice
-      at fuzz (file:///private/tmp/red/fuzz/fuzz_skill_frontmatter.js:18:124)
-      at TestContext.<anonymous> (file:///private/tmp/red/test/fuzz-targets.test.mjs:63:33)
-      at async Test.run (node:internal/test_runner/test:1409:7)
-      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    exitCode: 1
+  }
