@@ -35,6 +35,7 @@ test('the install page downloads the pinned release from the repository that pub
     const text = read(rel);
     assert.equal(text.split(URL).length - 1, 2, `${rel} names the pinned download URL once for bash and once for PowerShell`);
     assert.ok(text.includes(`--repo ${RELEASE_REPO}`), `${rel} checks provenance against the same repository`);
+    assert.equal(text.split(`--signer-workflow ${RELEASE_REPO}/.github/workflows/release.yml`).length - 1, 2, `${rel} names the release workflow of the same repository`);
     assert.ok(!text.includes('DeadInternetStudios/100x-engineer-skill/releases/download'), `${rel} downloads from no other repository`);
   }
 });

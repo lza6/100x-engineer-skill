@@ -7,7 +7,7 @@
 
 - 名称：`100x-engineer-skill`（v0.2.2，MIT，Node ≥ 22）
 - 仓库：`C:\Users\Administrator.DESKTOP-EGNE9ND\Desktop\100x\100x-engineer-skill`
-- 基线：`main` = `origin/main` = `3842333`（2026-12-28 01:02 +0800）；之后并入并发会话提交 `3dd5b63`（site）
+- 基线：`main` = `origin/main` = `49c0cdc`（2026-12-29，v0.2.2 后的处刑审查修复）；此前 2026-12-28 的基线为 `3842333`（之后并入并发会话提交 `3dd5b63`（site））
 - 数据库：无（`db_structure.md` 不适用）
 
 ## 当前目标

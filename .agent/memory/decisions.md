@@ -1,6 +1,6 @@
 # decisions.md — 关键决策与理由（ADR 摘要）
 
-> 最近更新：2026-12-28。
+> 最近更新：2026-12-29。
 
 | # | 决策 | 理由 | 备选/代价 |
 |---|---|---|---|
@@ -23,4 +23,4 @@
 | 17 | 2026-12-29 拍板：Q1 发 v0.2.2；Q3 从 CI 矩阵彻底删 macOS；Q5 删孤儿 red；Q6 补跑 npm test + site e2e；Q2 发版后再批；Q4 暂缓 | 用户 AskUserQuestion | Q3 代价：丢 macOS 覆盖换 ci-green 可绿 |
 | 18 | 2026-12-29 Actions 被 GitHub 禁用 → 按用户拍板绕过手工发版：WSL Ubuntu Node 22 `npm pack` + `gh release create v0.2.2`（tgz + SHA256SUMS，无 attestation） | dispatch 422「Actions has been disabled for this repository」；用户 AskUserQuestion 选「绕过 Actions 手工发版」 | Actions 恢复后可补 attestation 的 patch 版本 |
 | 19 | 2026-12-29 晚 P2-1：13 条 lifecycle 手写 red 用 `verify mutate <id> --replace-red --edits <json>`（WSL）复刻原手写缺陷，13/13 killed 1/1；自动采样对 lifecycle 行无效（2 个采样编辑 0 抓到） | 用户拍板「P2-1 + P2-2 都做」；lifecycle 检查假设 macOS/Linux 路径（lifecycle.mjs:60），Windows 不可跑 | WSL 曾 MCE kernel panic 3 次（硬件），本轮 13 次运行未再发生 |
-| 20 | 2026-12-29 晚 P2-2：mutation survivor 只做抽样 triage（最弱 15 个独立测量 / 23 行），结论全部为属性等价编辑，无检查缺口，不改检查 | 111 报告 / 99 独立测量 / 1446 of 3223（44.9%）；低分来自单编辑采样落在属性不涉及的代码 | 未 triage 的 72 个测量留待后续；msg-state 的 work.minutes 固定 120（未试值）记为 next |
+| 20 | 2026-12-29 晚 P2-2：mutation survivor 只做抽样 triage（最弱 15 个独立测量 / 23 行），结论全部为属性等价编辑，无检查缺口，不改检查 | 111 报告 / 99 独立测量 / 1446 of 3223（44.9%）；低分来自单编辑采样落在属性不涉及的代码 | 未 triage 的 84 个测量留待后续；msg-state 的 work.minutes 固定 120（未试值）记为 next |

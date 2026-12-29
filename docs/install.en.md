@@ -80,7 +80,7 @@ gh attestation verify 100x-engineer-skill-<version>.tgz \
 
 The file for 0.1.4 was added to that release after it was published. It is the attestation the workflow made when it built that release, taken with `gh attestation download`.
 
-What it proves: this file was built by that workflow from that commit. What it does not prove: that the code at that commit is safe or reviewed. It is the same provenance claim any other release makes, and the code is public so you can read it. Releases built by hand have none. That is every release up to and including 0.1.3, and for those the command fails, usually with an HTTP 404 error. Use the checksum above.
+What it proves: this file was built by that workflow from that commit. What it does not prove: that the code at that commit is safe or reviewed. It is the same provenance claim any other release makes, and the code is public so you can read it. Releases built by hand have none: that is every release up to and including 0.1.3, and the pinned 0.2.2 too (Actions is disabled for this repository, so the release workflow could not run). For those the command fails, usually with an HTTP 404 error. Use the checksum above.
 
 The workflow builds with `npm pack` and refuses to publish a file whose SHA-256 differs from the one on this page. [SECURITY.md](../SECURITY.md) says what is checked and what is not.
 
