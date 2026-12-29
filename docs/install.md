@@ -30,25 +30,25 @@
 
 每个发布包只有一个文件，`100x-engineer-skill-<version>.tgz`。本页列出了当前发布包的 SHA-256，你可以在 npm 运行其中任何东西之前先核对它。无需克隆。
 
-- Version: `0.2.0`
+- Version: `0.2.2`
 - SHA-256: `cac676c7317f21c1a6bfa846460b706181edfcc3fbe3ac9e8b719312a50d8ed1`
 
 在 macOS 和 Linux 上：
 
 ```bash
-curl -fsSLO https://github.com/DeadInternetStudios/100x-engineer-skill/releases/download/v0.2.0/100x-engineer-skill-0.2.0.tgz &&
-echo "cac676c7317f21c1a6bfa846460b706181edfcc3fbe3ac9e8b719312a50d8ed1  100x-engineer-skill-0.2.0.tgz" | shasum -a 256 -c - &&
-npm install -g ./100x-engineer-skill-0.2.0.tgz &&
+curl -fsSLO https://github.com/DeadInternetStudios/100x-engineer-skill/releases/download/v0.2.2/100x-engineer-skill-0.2.2.tgz &&
+echo "cac676c7317f21c1a6bfa846460b706181edfcc3fbe3ac9e8b719312a50d8ed1  100x-engineer-skill-0.2.2.tgz" | shasum -a 256 -c - &&
+npm install -g ./100x-engineer-skill-0.2.2.tgz &&
 100x install
 ```
 
-校验会打印 `100x-engineer-skill-0.2.0.tgz: OK`。每一行只有在前一行成功时才会运行，因此校验和不正确会中断整条链，什么都不会安装。如果校验失败，无论在哪一个系统上，都请删除该文件并重新下载。如果再次失败，就不要运行它，并提交一个 issue。
+校验会打印 `100x-engineer-skill-0.2.2.tgz: OK`。每一行只有在前一行成功时才会运行，因此校验和不正确会中断整条链，什么都不会安装。如果校验失败，无论在哪一个系统上，都请删除该文件并重新下载。如果再次失败，就不要运行它，并提交一个 issue。
 
 在 Windows 上，在 PowerShell 中：
 
 ```powershell
-curl.exe -fsSLO https://github.com/DeadInternetStudios/100x-engineer-skill/releases/download/v0.2.0/100x-engineer-skill-0.2.0.tgz
-if ((Get-FileHash .\100x-engineer-skill-0.2.0.tgz -Algorithm SHA256).Hash -eq 'cac676c7317f21c1a6bfa846460b706181edfcc3fbe3ac9e8b719312a50d8ed1') { npm install -g .\100x-engineer-skill-0.2.0.tgz; if ($LASTEXITCODE -eq 0) { 100x install } } else { Write-Error 'The checksum does not match. Nothing was installed.' }
+curl.exe -fsSLO https://github.com/DeadInternetStudios/100x-engineer-skill/releases/download/v0.2.2/100x-engineer-skill-0.2.2.tgz
+if ((Get-FileHash .\100x-engineer-skill-0.2.2.tgz -Algorithm SHA256).Hash -eq 'cac676c7317f21c1a6bfa846460b706181edfcc3fbe3ac9e8b719312a50d8ed1') { npm install -g .\100x-engineer-skill-0.2.2.tgz; if ($LASTEXITCODE -eq 0) { 100x install } } else { Write-Error 'The checksum does not match. Nothing was installed.' }
 ```
 
 安装那一行会把工具放到 PATH 上，技能则来自包内。`100x install` 从那里执行上面安装器所做的事。若要更新，用同样的方式安装更新的发布包，并使用本页为其列出的校验和，然后再次运行 `100x install`。`npm update -g` 不会查找发布包，因为该包来自一个文件。
