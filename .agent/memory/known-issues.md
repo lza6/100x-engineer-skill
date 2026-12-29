@@ -34,3 +34,9 @@
 
 - lza6/100x-engineer-skill 的 Actions 被 GitHub 禁用：`gh workflow run` 返回 422 "Actions has been disabled for this repository"；push 不再创建 run（最后 run 是 4ba2f71，2026-12-28T17:21:22Z）。`repos/.../actions/permissions` 仍返回 enabled=true、工作流全部 active；PUT permissions / PUT workflow enable 均 204 后 dispatch 仍 422；同账号 CF-Bypass-Research 正常（账号级没禁）。需要仓库 owner 在 GitHub 设置里重新启用（Settings → Actions）。
 - 后果：v0.2.2 release 由 WSL Ubuntu Node 22 构建、`gh release create` 手工发布，**无 attestation**；`d9b5fe8`、`4fb2351`、`56909f0` 的 push 没有 CI run（Q3 的矩阵改动只有 workflows.test 单测覆盖）。macOS 已从 CI 矩阵删掉（Q3 拍板）。
+
+## 发布后跟进（2026-12-29 晚）
+
+- 手写 red 清零：20 条手写 red 在 2026-12-29 全部换成工具生成（P2-101 换 7 条 + P2-1 换 13 条 lifecycle，WSL `verify mutate --replace-red --edits`，13/13 killed 1/1）；`verify/red` 110/110 工具生成；`verify status` exit 0，hand note 消失。
+- mutation survivor（P2-2）：抽样 triage 最弱 15 个独立测量（23 行）→ 全部属性等价编辑，无检查缺口，未改检查；未 triage 的 72 个测量仍在。next：msg-state 的 work.minutes 固定 120（`lib/report.mjs` workText 90 边界未试）等，见 `evidence/P2-2-survivors.json`。
+- v0.3.0 bakeoff：用户已批准但阻塞于 Cursor 登录（`100x helper models` → no valid login；`helper login` 需浏览器批准，20 分钟超时 cancelled）；需用户点浏览器批准或设 `CURSOR_API_KEY`。

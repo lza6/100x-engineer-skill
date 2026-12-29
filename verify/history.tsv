@@ -1942,3 +1942,17 @@ ts	id	event	commit	hash	note	result
 2026-12-29T06:51:00Z	printed-text-from-outside-has-no-line-break	mutate	c1e4afb	2c7ee0528183dd95	killed 0, survived 1, invalid 0. 1 planted. Report in verify/mutation/printed-text-from-outside-has-no-line-break.txt	killed 0 of 1
 2026-12-29T06:51:04Z	msg-locale	mutate	c1e4afb	3786edeb60acd46d	killed 1, survived 0, invalid 0. 1 planted. Report in verify/mutation/msg-locale.txt	killed 1 of 1
 2026-12-29T06:51:50Z	printed-text-from-outside-has-no-line-break	mutate	c1e4afb	2c7ee0528183dd95	killed 1, survived 0, invalid 0. 1 planted. Report in verify/mutation/printed-text-from-outside-has-no-line-break.txt	killed 1 of 1
+2026-12-29T07:24:19Z	survives-wipe	mutate	52a9995	29ffbeaf7a59c785	killed 0, survived 2, invalid 0. 2 planted of 3754 possible, seed 1. Report in verify/mutation/survives-wipe.txt	killed 0 of 2
+2026-12-29T07:55:35Z	survives-wipe	mutate	52a9995	29ffbeaf7a59c785	killed 1, survived 0, invalid 0. 1 planted. Report in verify/mutation/survives-wipe.txt	killed 1 of 1
+2026-12-29T07:58:44Z	links-into-copy	mutate	52a9995	29ffbeaf7a59c785	killed 1, survived 0, invalid 0. 1 planted. Report in verify/mutation/links-into-copy.txt	killed 1 of 1
+2026-12-29T08:02:15Z	no-cache-links	mutate	52a9995	29ffbeaf7a59c785	killed 1, survived 0, invalid 0. 1 planted. Report in verify/mutation/no-cache-links.txt	killed 1 of 1
+2026-12-29T08:05:51Z	clone-leaves-pkg	mutate	52a9995	29ffbeaf7a59c785	killed 1, survived 0, invalid 0. 1 planted. Report in verify/mutation/clone-leaves-pkg.txt	killed 1 of 1
+2026-12-29T08:09:29Z	dry-run-writes-nothing	mutate	52a9995	29ffbeaf7a59c785	killed 1, survived 0, invalid 0. 1 planted. Report in verify/mutation/dry-run-writes-nothing.txt	killed 1 of 1
+2026-12-29T08:13:24Z	copy-whole	mutate	52a9995	29ffbeaf7a59c785	killed 1, survived 0, invalid 0. 1 planted. Report in verify/mutation/copy-whole.txt	killed 1 of 1
+2026-12-29T08:16:35Z	ends-honestly	mutate	52a9995	29ffbeaf7a59c785	killed 1, survived 0, invalid 0. 1 planted. Report in verify/mutation/ends-honestly.txt	killed 1 of 1
+2026-12-29T08:20:49Z	failed-copy-leaves-old-install	mutate	52a9995	29ffbeaf7a59c785	killed 1, survived 0, invalid 0. 1 planted. Report in verify/mutation/failed-copy-leaves-old-install.txt	killed 1 of 1
+2026-12-29T08:25:21Z	keeps-owners-files	mutate	52a9995	29ffbeaf7a59c785	killed 1, survived 0, invalid 0. 1 planted. Report in verify/mutation/keeps-owners-files.txt	killed 1 of 1
+2026-12-29T08:28:34Z	rerun-changes-nothing	mutate	52a9995	29ffbeaf7a59c785	killed 1, survived 0, invalid 0. 1 planted. Report in verify/mutation/rerun-changes-nothing.txt	killed 1 of 1
+2026-12-29T08:32:09Z	uninstall-restores	mutate	52a9995	29ffbeaf7a59c785	killed 1, survived 0, invalid 0. 1 planted. Report in verify/mutation/uninstall-restores.txt	killed 1 of 1
+2026-12-29T08:36:08Z	uninstall-twice-changes-nothing	mutate	52a9995	29ffbeaf7a59c785	killed 1, survived 0, invalid 0. 1 planted. Report in verify/mutation/uninstall-twice-changes-nothing.txt	killed 1 of 1
+2026-12-29T08:40:27Z	writes-only-its-roots	mutate	52a9995	29ffbeaf7a59c785	killed 1, survived 0, invalid 0. 1 planted. Report in verify/mutation/writes-only-its-roots.txt	killed 1 of 1

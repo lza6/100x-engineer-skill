@@ -1,0 +1,196 @@
+{
+  "task_id": "P2-2",
+  "status": "triaged (weakest 15 unique measurements, 23 ledger rows)",
+  "timestamp": "2026-12-29T17:00:00+08:00",
+  "round": "v0.2.2 发布后跟进（P2-1 生命周期手写 red；P2-2 mutation survivor triage）",
+  "scope": "Read the survivors of the weakest mutation reports (verify/mutation/*.txt) and judge, per survivor, whether the check has a gap or the edit is equivalent for the property.",
+  "totals_after_p2_1": {
+    "reports": 111,
+    "unique_measurements": 99,
+    "killed": 1446,
+    "planted": 3223,
+    "percent": 44.9
+  },
+  "method": "Uniqueness: reports that say \"measured together ... full report in <id>.txt\" count once (13 msg-* rows = 1 measurement). Triage set: the 15 weakest unique measurements (1/30 .. 3/30), 23 ledger rows. Every survivor line in those 15 reports was read against the code it edits and the check that runs.",
+  "entries": [
+    {
+      "id": "audit-evaluate-covers-every-pair-and-changes-nothing",
+      "rows": 1,
+      "check": "node verify/gates.check.mjs --only audit-evaluate-covers-every-pair-and-changes-nothing",
+      "covered": [
+        "scripts/audit-status.mjs"
+      ],
+      "score": "1/30",
+      "class": "property-holds",
+      "disposition": "The check calls audit.evaluate() on 8 combos (0..3 skills x audits yes/no) and asserts: rows = skills x partners, pairs unique, input unchanged, two runs equal. Survivors are in date/badge/CLI/parseArgs code the check never calls (lines 152-295), or in evaluate()/statusOf/verdictOfEntry branches its inputs never reach (every row is pass; pending/unknown/warn paths never run). Under each edit the property sentence still holds."
+    },
+    {
+      "id": "brief-markers",
+      "rows": 1,
+      "check": "X100_FAST=1 node --test --test-name-pattern=\"no line of project text reaches the brief\" test/trust.test.mjs",
+      "covered": [
+        "lib/review.mjs",
+        "lib/trust.mjs"
+      ],
+      "score": "1/30",
+      "class": "out-of-subject",
+      "disposition": "The check runs `100x brief` on a marked project and asserts every mark that reaches the brief sits inside a fenced block. Survivors are in the review-notes parser (lib/review.mjs 40-70, 87-114), loop/night functions (400-501), verdict word sets (19, 28, 146, 150) - none of it runs in `100x brief`; the fencing is untouched."
+    },
+    {
+      "id": "msg-state",
+      "rows": 13,
+      "check": "node verify/final-message.check.mjs",
+      "covered": [
+        "lib/report.mjs"
+      ],
+      "score": "1/30",
+      "class": "out-of-subject + 1 untried value",
+      "disposition": "Same measurement serves the 13 msg-* rows. The model checker imports chatSummary(entry) and checks message invariants over its state model. Survivors at lib/report.mjs lines 47-152 sit in reportModel/checkRows/buildReport (the page report, not chatSummary) or in text helpers no model state varies (mockup mode, polishText). One (line 21 workText 90->91) is on the chat path but the model fixes work.minutes=120, so the boundary never varies. Under each edit chatSummary still satisfies every invariant the model states."
+    },
+    {
+      "id": "msg-precondition",
+      "rows": 1,
+      "check": "X100_FAST=1 node --test --test-name-pattern=\"finish refuses (a missing moment|a verdict outside the three words|too few try-first steps|a title that is a sentence|a run command that runs 100x)\" test/finish.test.mjs",
+      "covered": [
+        "lib/finish.mjs"
+      ],
+      "score": "1/30",
+      "class": "out-of-subject",
+      "disposition": "The test calls `100x finish` on bad runs and asserts the refusals. Survivors are the rest of lib/finish.mjs (rounds/loops/ship/watchdog/git, lines 102-402) that this test never calls; the 1 killed is at line 290 (utf8)."
+    },
+    {
+      "id": "msg-step-cap",
+      "rows": 1,
+      "check": "X100_FAST=1 node --test --test-name-pattern=\"finish refuses too many try-first steps\" test/finish.test.mjs",
+      "covered": [
+        "lib/finish.mjs"
+      ],
+      "score": "1/30",
+      "class": "out-of-subject",
+      "disposition": "Same file, same seed => the same 30 sampled edits as msg-precondition (report body identical apart from the id); survivors are the same finish helpers this test never calls."
+    },
+    {
+      "id": "skill-frontmatter-keys-own",
+      "rows": 1,
+      "check": "X100_FAST=1 node --test --test-name-pattern=\"named like something on Object.prototype\" test/skill-spec.test.mjs",
+      "covered": [
+        "lib/skill-spec.mjs"
+      ],
+      "score": "1/30",
+      "class": "out-of-subject",
+      "disposition": "The test exercises only the frontmatter key rule for names that exist on Object.prototype. Survivors are the other skill-spec rules (license, compatibility, metadata, body line limit, spec-escape, name-matches-folder, allowed-tools)."
+    },
+    {
+      "id": "triage-id-case",
+      "rows": 1,
+      "check": "X100_FAST=1 node --test --test-name-pattern=\"names the finding in lowercase\" test/review.test.mjs",
+      "covered": [
+        "lib/review.mjs"
+      ],
+      "score": "1/30",
+      "class": "out-of-subject",
+      "disposition": "The test checks a finding id is lowercased. Survivors are the review-notes parser, brief and loop/night helpers in the same file."
+    },
+    {
+      "id": "brief-boundary",
+      "rows": 1,
+      "check": "X100_FAST=1 node --test --test-name-pattern=\"the review brief puts its own rule first|a round after the first|the judge tasks and the night child task\" test/trust.test.mjs",
+      "covered": [
+        "lib/night.mjs",
+        "lib/review.mjs",
+        "lib/trust.mjs"
+      ],
+      "score": "2/30",
+      "class": "out-of-subject",
+      "disposition": "Three brief-related tests; survivors are night.mjs task builders and review.mjs helpers not on the brief path."
+    },
+    {
+      "id": "finding-detail-own",
+      "rows": 1,
+      "check": "node verify/recipe.check.mjs findings",
+      "covered": [
+        "lib/review.mjs"
+      ],
+      "score": "2/30",
+      "class": "out-of-subject",
+      "disposition": "verify/recipe.check.mjs findings; same sampled edits as triage-id-case (same file, same seed), so the same survivors: notes parser, brief, loop code. 2 killed (lines 26, 49)."
+    },
+    {
+      "id": "scorecard-no-pass-below-a-floor",
+      "rows": 1,
+      "check": "node verify/gates.check.mjs --only scorecard-no-pass-below-a-floor",
+      "covered": [
+        "scripts/scorecard-gate.mjs"
+      ],
+      "score": "2/30",
+      "class": "out-of-subject",
+      "disposition": "The check calls scorecard.judge only; the 2 caught are inside judge (lines 33, 38). Survivors are the CLI/fetch/tar/exit part of scripts/scorecard-gate.mjs (56-152), which the check never runs."
+    },
+    {
+      "id": "svg-hostile",
+      "rows": 1,
+      "check": "node verify/svg-root.check.mjs hostile",
+      "covered": [
+        "skills/100x/assets/asset-check.mjs"
+      ],
+      "score": "2/30",
+      "class": "out-of-subject",
+      "disposition": "The check feeds 8 hostile SVGs to the real asset-check script. Survivors are in the PNG/GIF/JPEG/WebP sniffing code (lines 26-45), the audio/glb checks (100-160) and options that SVG inputs never reach; the SVG root check itself is the killed one."
+    },
+    {
+      "id": "svg-reads-only",
+      "rows": 1,
+      "check": "node verify/svg-root.check.mjs readonly",
+      "covered": [
+        "skills/100x/assets/asset-check.mjs"
+      ],
+      "score": "2/30",
+      "class": "out-of-subject",
+      "disposition": "Same 30 sampled edits as svg-hostile (same file, same seed), same survivor set; the check asserts the script leaves the folder untouched."
+    },
+    {
+      "id": "version-names-its-own-commit",
+      "rows": 1,
+      "check": "node --test --test-name-pattern=\"someone else\" test/doctor.test.mjs",
+      "covered": [
+        "lib/version.mjs"
+      ],
+      "score": "2/30",
+      "class": "out-of-subject",
+      "disposition": "The test checks a copy inside someone else's git repository prints the number only. Survivors edit git argument words and error fallbacks: each still ends in ownsRepository() false or a failed comparison, so `version` prints the number alone; the positive test belongs to another row."
+    },
+    {
+      "id": "audit-pass-needs-fresh-known-green",
+      "rows": 1,
+      "check": "node verify/gates.check.mjs --only audit-pass-needs-fresh-known-green",
+      "covered": [
+        "scripts/audit-status.mjs"
+      ],
+      "score": "3/30",
+      "class": "out-of-subject",
+      "disposition": "gates.check for audit.pass; 3 caught (verdictOfEntry/evaluate). Survivors are the badge/date/CLI code and the pending branches its inputs never reach."
+    },
+    {
+      "id": "msg-picture",
+      "rows": 1,
+      "check": "X100_FAST=1 node --test --test-name-pattern=\"the picture of the final message says exactly\" test/readme.test.mjs",
+      "covered": [
+        "scripts/readme-diagrams.mjs",
+        "scripts/readme-sample.mjs"
+      ],
+      "score": "3/30",
+      "class": "out-of-subject",
+      "disposition": "The test compares the committed docs/img/diagrams/final-message.svg <desc> with chatSummary(SAMPLE); SAMPLE comes from scripts/readme-sample.mjs. The survivors are in scripts/readme-diagrams.mjs, the drawing script the test never imports, so neither side of the comparison changes."
+    }
+  ],
+  "conclusion": "No gap in a check found in the triaged sample: every survivor is an edit that leaves the property sentence true (code the row's check never runs, or a branch its inputs never reach) or is an equivalent edit. The low scores of these rows come from single-edit sampling over whole covered files, while each row's property is one narrow sentence. No check was changed, no property sentence was rewritten, and no product code was touched.",
+  "next_if_reopened": [
+    "msg-state: work.minutes is fixed at 120 in the model (lib/report.mjs workText 90-boundary is never tried). Adding more work values would change the model and needs a re-run of the 13 msg-* rows.",
+    "audit-evaluate: check only asserts row shape/determinism; value assertions (statuses/verdicts) would be new claims beyond the property sentence.",
+    "the 72 unique measurements not triaged here keep their reports as evidence; no --min is set on any row."
+  ],
+  "limitations": [
+    "A reader triage of 15 of 99 unique measurements, not all 99.",
+    "Sampled edits (max 30, seed 1) are one sample; another seed plants other defects."
+  ]
+}

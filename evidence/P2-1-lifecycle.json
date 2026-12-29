@@ -1,0 +1,176 @@
+{
+  "task_id": "P2-1 (follow-up to P2-101)",
+  "status": "passed",
+  "timestamp": "2026-12-29T16:40:27+08:00",
+  "round": "v0.2.2 发布后跟进（P2-1 生命周期手写 red；P2-2 mutation survivor triage）",
+  "summary": "The 13 lifecycle rows whose red file was typed by hand are now tool-made: for each row `node bin/100x.mjs verify mutate <id> --replace-red --edits <json>` planted one hand-written defect that matches the old hand-typed red and the check failed on it (killed 1 of 1 in all 13). `verify status` exits 0 and no longer prints the hand note; verify/red holds 110 files, all tool-made.",
+  "environment": "WSL Ubuntu, Node v22.23.2; the lifecycle check assumes macOS or Linux paths (verify/lifecycle.mjs line 60); WSL uid 1000, so the npx-v2-unreadable step (chmod 000) runs. Loop 15:51:41 -> 16:40:27 local, one row at a time, ~3.5-4 min per row (baseline search + one defect run).",
+  "command": "For each id: node bin/100x.mjs verify mutate <id> --replace-red --edits <p2edits2>/<id>.json  (run in /mnt/c/.../100x-engineer-skill)",
+  "rows": [
+    {
+      "id": "survives-wipe",
+      "red_header": "# made by 100x verify mutate\n# command: node verify/lifecycle.mjs --property survives-wipe\n# defect: lib/commands/install.mjs:156 edit: install never copies the package out of npm's npx folder, so every link points into it\n# exit: 1\n# digest: ddb7d3842a41136a",
+      "score": "1/1",
+      "edit": {
+        "file": "lib/commands/install.mjs",
+        "find": "(values.copy || inLauncherCache())",
+        "replace": "(values.copy || false)",
+        "why": "install never copies the package out of npm's npx folder, so every link points into it"
+      }
+    },
+    {
+      "id": "links-into-copy",
+      "red_header": "# made by 100x verify mutate\n# command: node verify/lifecycle.mjs --property links-into-copy\n# defect: lib/commands/install.mjs:156 edit: install never copies the package out of npm's npx folder, so every link points into it\n# exit: 1\n# digest: 4a01763d261d0d0c",
+      "score": "1/1",
+      "edit": {
+        "file": "lib/commands/install.mjs",
+        "find": "(values.copy || inLauncherCache())",
+        "replace": "(values.copy || false)",
+        "why": "install never copies the package out of npm's npx folder, so every link points into it"
+      }
+    },
+    {
+      "id": "no-cache-links",
+      "red_header": "# made by 100x verify mutate\n# command: node verify/lifecycle.mjs --property no-cache-links\n# defect: lib/commands/install.mjs:156 edit: install never copies the package out of npm's npx folder, so every link points into it\n# exit: 1\n# digest: 0321200ab06f867c",
+      "score": "1/1",
+      "edit": {
+        "file": "lib/commands/install.mjs",
+        "find": "(values.copy || inLauncherCache())",
+        "replace": "(values.copy || false)",
+        "why": "install never copies the package out of npm's npx folder, so every link points into it"
+      }
+    },
+    {
+      "id": "clone-leaves-pkg",
+      "red_header": "# made by 100x verify mutate\n# command: node verify/lifecycle.mjs --property clone-leaves-pkg\n# defect: lib/commands/install.mjs:156 edit: an install from a clone also copies the package into pkg\n# exit: 1\n# digest: 9e4be5e8171ede45",
+      "score": "1/1",
+      "edit": {
+        "file": "lib/commands/install.mjs",
+        "find": "(values.copy || inLauncherCache())",
+        "replace": "(values.copy || true)",
+        "why": "an install from a clone also copies the package into pkg"
+      }
+    },
+    {
+      "id": "dry-run-writes-nothing",
+      "red_header": "# made by 100x verify mutate\n# command: node verify/lifecycle.mjs --property dry-run-writes-nothing\n# defect: lib/commands/install.mjs:157 edit: a dry run out of the npx folder copies the package\n# exit: 1\n# digest: 590ef26c03f7f090",
+      "score": "1/1",
+      "edit": {
+        "file": "lib/commands/install.mjs",
+        "find": "if (copying && !values['dry-run']) {",
+        "replace": "if (copying) {",
+        "why": "a dry run out of the npx folder copies the package"
+      }
+    },
+    {
+      "id": "copy-whole",
+      "red_header": "# made by 100x verify mutate\n# command: node verify/lifecycle.mjs --property copy-whole\n# defect: lib/package-copy.mjs:109 edit: the copy drops the last file of the package\n# exit: 1\n# digest: 290c90b7249060f0",
+      "score": "1/1",
+      "edit": {
+        "file": "lib/package-copy.mjs",
+        "find": "for (const rel of packageFiles(from)) {",
+        "replace": "for (const rel of packageFiles(from).slice(0, -1)) {",
+        "why": "the copy drops the last file of the package"
+      }
+    },
+    {
+      "id": "ends-honestly",
+      "red_header": "# made by 100x verify mutate\n# command: node verify/lifecycle.mjs --property ends-honestly\n# defect: lib/package-copy.mjs:95 edit: the copy step reads a field of nothing, a crash the maker never meant to show\n# exit: 1\n# digest: 4465c38f9cd23ddc",
+      "score": "1/1",
+      "edit": {
+        "file": "lib/package-copy.mjs",
+        "find": "  const state = lstat(dir);\n  if (state?.isSymbolicLink())",
+        "replace": "  const state = lstat(dir);\n  state.isDirectory();\n  if (state?.isSymbolicLink())",
+        "why": "the copy step reads a field of nothing, a crash the maker never meant to show"
+      }
+    },
+    {
+      "id": "failed-copy-leaves-old-install",
+      "red_header": "# made by 100x verify mutate\n# command: node verify/lifecycle.mjs --property failed-copy-leaves-old-install\n# defect: lib/package-copy.mjs:107 edit: the copy removes the old copy before it has made the new one\n# exit: 1\n# digest: 110d56ec3811e42b",
+      "score": "1/1",
+      "edit": {
+        "file": "lib/package-copy.mjs",
+        "find": "  const fresh = `${dir}.new-${process.pid}`;\n  try {",
+        "replace": "  fs.rmSync(dir, { recursive: true, force: true });\n  const fresh = `${dir}.new-${process.pid}`;\n  try {",
+        "why": "the copy removes the old copy before it has made the new one"
+      }
+    },
+    {
+      "id": "keeps-owners-files",
+      "red_header": "# made by 100x verify mutate\n# command: node verify/lifecycle.mjs --property keeps-owners-files\n# defect: lib/install.mjs:415 edit: uninstall removes the home folder with everything the owner made in it\n# exit: 1\n# digest: 8af0ecd16054d57f",
+      "score": "1/1",
+      "edit": {
+        "file": "lib/install.mjs",
+        "find": "  const removed = new Set();",
+        "replace": "  const removed = new Set();\n  if (!o.dryRun) fs.rmSync(o.home, { recursive: true, force: true });",
+        "why": "uninstall removes the home folder with everything the owner made in it"
+      }
+    },
+    {
+      "id": "rerun-changes-nothing",
+      "red_header": "# made by 100x verify mutate\n# command: node verify/lifecycle.mjs --property rerun-changes-nothing\n# defect: lib/package-copy.mjs:99 edit: every copy stamps pkg with the time and never says unchanged\n# exit: 1\n# digest: e39a71e4e7d3c456",
+      "score": "1/1",
+      "edit": {
+        "file": "lib/package-copy.mjs",
+        "find": "  if (state && sameFiles(dir, from)) return { event: event('unchanged', `the same files as ${named(from)}`), made: madeBefore };",
+        "replace": "  if (state && sameFiles(dir, from)) { fs.writeFileSync(path.join(dir, '.stamp'), String(Date.now())); return { event: event('updated', `a copy of ${named(from)}`), made: madeBefore }; }",
+        "why": "every copy stamps pkg with the time and never says unchanged"
+      }
+    },
+    {
+      "id": "uninstall-restores",
+      "red_header": "# made by 100x verify mutate\n# command: node verify/lifecycle.mjs --property uninstall-restores\n# defect: lib/package-copy.mjs:224 edit: uninstall keeps the copy\n# exit: 1\n# digest: 0fde3be8be77516c",
+      "score": "1/1",
+      "edit": {
+        "file": "lib/package-copy.mjs",
+        "find": "  if (!dryRun) fs.rmSync(dir, { recursive: true, force: true });",
+        "replace": "  if (!dryRun) void 0;",
+        "why": "uninstall keeps the copy"
+      }
+    },
+    {
+      "id": "uninstall-twice-changes-nothing",
+      "red_header": "# made by 100x verify mutate\n# command: node verify/lifecycle.mjs --property uninstall-twice-changes-nothing\n# defect: lib/install.mjs:413 edit: uninstall fails when there is nothing recorded to remove\n# exit: 1\n# digest: f0d5148ff836dbff",
+      "score": "1/1",
+      "edit": {
+        "file": "lib/install.mjs",
+        "find": "  if (!manifest) return { ok: true, dryRun: o.dryRun, home: o.home, events: [{ kind: 'manifest', status: 'none', path: path.join(o.home, MANIFEST), detail: 'nothing to remove, this install is not recorded' }] };",
+        "replace": "  if (!manifest) throw new CliError('nothing recorded to remove');",
+        "why": "uninstall fails when there is nothing recorded to remove"
+      }
+    },
+    {
+      "id": "writes-only-its-roots",
+      "red_header": "# made by 100x verify mutate\n# command: node verify/lifecycle.mjs --property writes-only-its-roots\n# defect: lib/commands/install.mjs:154 edit: install stamps the package folder it runs from, which is npm's npx folder\n# exit: 1\n# digest: a5212ce39c6c2ec3",
+      "score": "1/1",
+      "edit": {
+        "file": "lib/commands/install.mjs",
+        "find": "    const home = path.resolve(values.home ?? globalDir());",
+        "replace": "    (await import('node:fs')).writeFileSync(path.join(REPO_ROOT, '.install-stamp'), String(Date.now()));\n    const home = path.resolve(values.home ?? globalDir());",
+        "why": "install stamps the package folder it runs from, which is npm's npx folder"
+      }
+    }
+  ],
+  "after": {
+    "verify_status": "exit 0; no \"typed by hand\" note",
+    "red_files": 110,
+    "red_tool_made": 110,
+    "red_hand": 0,
+    "mutation_reports": 111,
+    "mutation_killed": 1446,
+    "mutation_planted": 3223,
+    "mutation_percent": 44.9,
+    "history_tsv_added": 14
+  },
+  "notes": [
+    "The 13 edits are the same seeded defects the hand reds described, expressed as --edits entries (find must occur once in the covered file).",
+    "Automatic sampled edits do not work on these rows: the WSL pilot planted 2 of 3754 sampled edits in survives-wipe and caught 0 (the sampled word edits land in code the property does not speak about). --edits targets the defect the row is about.",
+    "WSL booted and ran all 13 without a machine-check panic this time (earlier 3 panics on 2026-12-29 during other WSL runs were MCE hardware errors, not caused by the check).",
+    "The edit JSON files lived in the Windows temp folder and are quoted inline (find/replace) so the run can be repeated without them."
+  ],
+  "artifacts": [
+    "verify/red/*.txt (13 replaced)",
+    "verify/mutation/*.txt (13 new reports)",
+    "verify/history.tsv (14 lines)"
+  ]
+}

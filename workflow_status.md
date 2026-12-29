@@ -237,3 +237,13 @@
 | P0-4 | tgz 由 tag 树在 WSL Ubuntu（Node 22.23.2 / npm 10.9.8）`npm pack --ignore-scripts` 构建：SHA-256 `9403f542…`；钉 `docs/install.md` + `docs/install.en.md`；install-pin 8/8 | 完成 | `56909f0` |
 | P0-5 | tag `v0.2.2` + `gh release create v0.2.2`（tgz 690986 B + SHA256SUMS）；重下载校验一致 | 完成 | https://github.com/lza6/100x-engineer-skill/releases/tag/v0.2.2 |
 | 阻塞 | GitHub Actions 在 lza6/100x-engineer-skill 被 GitHub 禁用（dispatch 422 "Actions has been disabled for this repository"；push 不再建 run；同账号其他仓库正常；repo / workflow API 显示 enabled）；用户 2026-12-29 拍板绕过手工发版 → v0.2.2 无 attestation | 记录 | `evidence/V19-release.json` |
+
+---
+
+# workflow_status.md — v0.2.2 发布后跟进（2026-12-29 晚：P2-1 / P2-2）
+
+| 编号 | 项 | 状态 | 证据 |
+|---|---|---|---|
+| P2-1 | 13 条 lifecycle 手写 red 换工具生成：WSL（Node 22.23.2，uid 1000）逐行 `verify mutate <id> --replace-red --edits <json>`，13/13 killed 1/1；red 110/110 工具生成；`verify status` exit 0、hand note 消失 | 完成 | `evidence/P2-1-lifecycle.json` |
+| P2-2 | mutation survivor 抽样 triage：111 报告 / 99 独立测量 / killed 1446 of 3223（44.9%）；最弱 15 个独立测量（23 行，含 13 条 msg-*）逐条 disposition，全部属性等价，无检查缺口；未改检查 | 完成（triaged） | `evidence/P2-2-survivors.json` |
+| P3-101 | v0.3.0 bakeoff | 阻塞：无 Cursor 登录（需浏览器批准或 `CURSOR_API_KEY`） | — |

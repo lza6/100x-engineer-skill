@@ -23,3 +23,10 @@
 - 执行：`d9b5fe8` 删 macOS 矩阵 + 删 `verify/red/readme-locales.txt`；`npm test` 1279/1271/0/8（395 s）+ e2e 40/40；`4fb2351` 版本 0.2.2 bump（43 文件）；WSL Ubuntu Node 22 构建 tgz（SHA-256 9403f542…）；`56909f0` pin install 页；tag `v0.2.2` + `gh release create`（tgz + SHA256SUMS）。
 - 阻塞：GitHub Actions 对 lza6/100x-engineer-skill 被 GitHub 禁用（dispatch 422；push 不建 run）；用户拍板绕过 Actions 手工发版 → 无 attestation。
 - 证据：`evidence/V19-release.json`；`workflow_status.md`「v0.2.2 发布执行」段。
+
+### 第五轮续（2026-12-29 晚）：发布后跟进 P2-1 / P2-2
+
+- 拍板：P2-1 + P2-2 都做；现在批准 → 跑 v0.3.0 bakeoff（凭据未就绪，阻塞）。
+- P2-1：13 条 lifecycle 手写 red → WSL `verify mutate <id> --replace-red --edits <json>`（按原手写 red 复刻缺陷），13/13 killed 1/1；red 110/110 工具生成；`verify status` exit 0，hand note 消失。证据 `evidence/P2-1-lifecycle.json`。
+- P2-2：mutation survivor 抽样 triage（最弱 15 个独立测量 / 23 行）：全部属性等价，无检查缺口，未改检查。证据 `evidence/P2-2-survivors.json`。
+- 阻塞：v0.3.0 bakeoff 需 Cursor 登录（`100x helper login` 需浏览器批准，或 `CURSOR_API_KEY`）。

@@ -103,3 +103,9 @@
 - **阻塞**：GitHub Actions 对 lza6/100x-engineer-skill 被禁用（422 Actions has been disabled；push 不建 run；同账号其他仓库正常）→ v0.2.2 无 attestation；用户拍板绕过 Actions 手工发版。
 
 待拍板：Q1 发版、Q2 bakeoff 凭据、Q3 macos 门禁取舍、Q4 账号类、Q5 孤儿 `verify/red/readme-locales.txt`（指南 §12.4）。
+
+## v0.2.2 发布后跟进（2026-12-29 晚）
+
+- P2-1：13 条 lifecycle 手写 red 全部换成 WSL 下 `verify mutate --replace-red --edits` 的工具生成 red（13/13 killed 1/1）；`verify/red` 110/110 工具生成；`verify status` exit 0，无 hand note。证据 `evidence/P2-1-lifecycle.json`。
+- P2-2：mutation survivor 抽样 triage（最弱 15 个独立测量 / 23 行）→ 全部为属性等价的编辑，无检查缺口，未改检查。证据 `evidence/P2-2-survivors.json`。
+- P3-101 bakeoff：仍阻塞于 Cursor 登录（需浏览器批准或 `CURSOR_API_KEY`）。

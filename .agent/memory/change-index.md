@@ -45,3 +45,16 @@
 | `tasks/weekly.md` | 周报（W52 第四轮） |
 | `project_specs.md` | 追加「下一轮改进计划（2026-12-28 第四轮规划，仅文档）」段 |
 | `.agent/memory/{decisions,change-index,known-issues}.md` | 本轮记录 |
+
+## 发布后跟进（2026-12-29 晚，P2-1 / P2-2）
+
+| 路径 | 职责 |
+|---|---|
+| `verify/red/*.txt`（13 条 lifecycle） | 手写 → 工具生成（`# made by 100x verify mutate` 头，digest；13/13 killed 1/1）；`verify/red` 110/110 工具生成 |
+| `verify/mutation/*.txt`（13 份新报告 + 其余更新） | 13 条 lifecycle 的 `--edits` 变异报告（各 1/1） |
+| `verify/history.tsv` | +14 行 mutate 记录 |
+| `evidence/P2-1-lifecycle.json` | P2-1 证据：13 行表（red header、score、edit find/replace/why）、环境、after 计数 |
+| `evidence/P2-2-survivors.json` | P2-2 证据：汇总计数、最弱 15 个独立测量（23 行）逐条 disposition |
+| `docs/计划书/下一步改进指南.md` | 追加 §0.7 发布后跟进 |
+| `workflow_status.md` | 追加「v0.2.2 发布后跟进」段 |
+| `project_specs.md`、`tasks/weekly.md` | 追加发布后跟进记录 |
