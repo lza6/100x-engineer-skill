@@ -245,5 +245,19 @@
 | 编号 | 项 | 状态 | 证据 |
 |---|---|---|---|
 | P2-1 | 13 条 lifecycle 手写 red 换工具生成：WSL（Node 22.23.2，uid 1000）逐行 `verify mutate <id> --replace-red --edits <json>`，13/13 killed 1/1；red 110/110 工具生成；`verify status` exit 0、hand note 消失 | 完成 | `evidence/P2-1-lifecycle.json` |
-| P2-2 | mutation survivor 抽样 triage：111 报告 / 99 独立测量 / killed 1446 of 3223（44.9%）；最弱 15 个独立测量（23 行，含 13 条 msg-*）逐条 disposition，全部属性等价，无检查缺口；未改检查 | 完成（triaged） | `evidence/P2-2-survivors.json` |
+| P2-2 | mutation survivor 抽样 triage：111 报告 / 99 独立测量 / killed 1446 of 3223（44.9%，按报告求和；独立测量 1434/2863 = 50.1%）；最弱 15 个独立测量（23 行，含 13 条 msg-*）逐条 disposition，全部属性等价，无检查缺口；未改检查 | 完成（triaged） | `evidence/P2-2-survivors.json` |
 | P3-101 | v0.3.0 bakeoff | 阻塞：无 Cursor 登录（需浏览器批准或 `CURSOR_API_KEY`） | — |
+
+---
+
+# workflow_status.md — 处刑审查修复（2026-12-29 晚，S1–S3）
+
+| 缺陷 | 优先级 | 处置 | 状态 | 证据 |
+|---|---|---|---|---|
+| D-01 install 页 v0.2.2 下载 URL 404 | P0 | `docs/install(.en).md` 8 处改 `lza6/100x-engineer-skill`；`test/install-pin.test.mjs` 加 `RELEASE_REPO` + URL 断言（8→9）；实测 `curl -fsSLO` 下载 sha 与页面一致 | 已修 | `evidence/V20-postrelease.json` |
+| D-04 P2-2 数字（72→84；计数口径） | P2 | `evidence/P2-1-lifecycle.json` / `P2-2-survivors.json` 加 counting；指南 §0.7 / workflow_status / verified-scope 加独立口径 1434/2863 = 50.1% | 已修 | 同上 |
+| D-05 过期文字 | P2 | known-issues:18/:41、project_specs:3/:8/:62/:105、指南 §0.3 订正 | 已修 | 同上 |
+| D-06 四层沉淀 | P2 | memoir `100x-verify-ledger` +4 概念；编码规则 KB 加「七、v0.2.2 发布与处刑审查」；`~/.claude/skills/100x-verify-ledger` 加第 5 节 | 已修 | — |
+| D-07 bump 后全量测试证据 | P2 | 审查复跑 1279/1271/0/8（323.6 s）；D-01 后重跑 1280/1272/0/8（344.6 s）；e2e 40/40；eslint 0；validate ok；verify status exit 0 | 已修 | `evidence/V20-postrelease.json` |
+| D-02 Actions 被禁 → live 0.2.0 / 零 CI / 无 attestation | P1 | 阻塞：dispatch 仍 422；需 owner 在 Settings→Actions 重新启用 | 阻塞 | `evidence/V19-release.json` |
+| D-03 08bd35a..HEAD 无独立复审 | P1 | 只读 reviewer 复审（见 `evidence/REVIEW-postrelease.md`） | 进行中 | — |

@@ -36,7 +36,7 @@
 在 macOS 和 Linux 上：
 
 ```bash
-curl -fsSLO https://github.com/DeadInternetStudios/100x-engineer-skill/releases/download/v0.2.2/100x-engineer-skill-0.2.2.tgz &&
+curl -fsSLO https://github.com/lza6/100x-engineer-skill/releases/download/v0.2.2/100x-engineer-skill-0.2.2.tgz &&
 echo "9403f542bbb7ee9e181c5c15bc33e48edb774b9b16a7a6145da7b9d77c198882  100x-engineer-skill-0.2.2.tgz" | shasum -a 256 -c - &&
 npm install -g ./100x-engineer-skill-0.2.2.tgz &&
 100x install
@@ -47,7 +47,7 @@ npm install -g ./100x-engineer-skill-0.2.2.tgz &&
 在 Windows 上，在 PowerShell 中：
 
 ```powershell
-curl.exe -fsSLO https://github.com/DeadInternetStudios/100x-engineer-skill/releases/download/v0.2.2/100x-engineer-skill-0.2.2.tgz
+curl.exe -fsSLO https://github.com/lza6/100x-engineer-skill/releases/download/v0.2.2/100x-engineer-skill-0.2.2.tgz
 if ((Get-FileHash .\100x-engineer-skill-0.2.2.tgz -Algorithm SHA256).Hash -eq '9403f542bbb7ee9e181c5c15bc33e48edb774b9b16a7a6145da7b9d77c198882') { npm install -g .\100x-engineer-skill-0.2.2.tgz; if ($LASTEXITCODE -eq 0) { 100x install } } else { Write-Error 'The checksum does not match. Nothing was installed.' }
 ```
 
@@ -63,8 +63,8 @@ if ((Get-FileHash .\100x-engineer-skill-0.2.2.tgz -Algorithm SHA256).Hash -eq '9
 
 ```bash
 gh attestation verify 100x-engineer-skill-<version>.tgz \
-  --repo DeadInternetStudios/100x-engineer-skill \
-  --signer-workflow DeadInternetStudios/100x-engineer-skill/.github/workflows/release.yml
+  --repo lza6/100x-engineer-skill \
+  --signer-workflow lza6/100x-engineer-skill/.github/workflows/release.yml
 ```
 
 它会报告文件来自何处，在没有匹配的证明时以错误退出。被你改动过的文件，或者由其他仓库或工作流构建的文件，都不会匹配。提交记录就在证明中：加上 `--format json` 可以读取完整的已验证结果。
@@ -73,8 +73,8 @@ gh attestation verify 100x-engineer-skill-<version>.tgz \
 
 ```bash
 gh attestation verify 100x-engineer-skill-<version>.tgz \
-  --repo DeadInternetStudios/100x-engineer-skill \
-  --signer-workflow DeadInternetStudios/100x-engineer-skill/.github/workflows/release.yml \
+  --repo lza6/100x-engineer-skill \
+  --signer-workflow lza6/100x-engineer-skill/.github/workflows/release.yml \
   --bundle 100x-engineer-skill-<version>.intoto.jsonl
 ```
 
@@ -115,8 +115,8 @@ gh attestation verify 100x-engineer-skill-<version>.tgz \
 [skills.sh](https://skills.sh) 是一个技能目录，也是一个命令行工具 `skills`，它会把技能复制到你使用的应用中。无需提交任何东西：一旦有人用该工具安装某个仓库，它就会被列出。
 
 ```bash
-npx skills add DeadInternetStudios/100x-engineer-skill --skill '*' -g   # all thirteen skills, copied into your global skills folder (-g, or `100x install` does not see them)
-npx skills add DeadInternetStudios/100x-engineer-skill --list         # what is in the repo, installing nothing
+npx skills add lza6/100x-engineer-skill --skill '*' -g   # all thirteen skills, copied into your global skills folder (-g, or `100x install` does not see them)
+npx skills add lza6/100x-engineer-skill --list         # what is in the repo, installing nothing
 npx skills update -g                                                  # bring the copies up to date
 ```
 

@@ -4,7 +4,7 @@
 
 ## 环境性（非代码缺陷）
 
-- `ci-green` 红：fork 仓库托管 macOS runner 容量不足，`test (macos-latest, 22/24)` 被取消 → `ci-green` 失败。`e9e103d` run 52262739265：ubuntu/windows/lint/skill-lint/coderabbit/scorecard 全 success，只有 macos 取消。
+- `ci-green` 红：fork 仓库托管 macOS runner 容量不足，`test (macos-latest, 22/24)` 被取消 → `ci-green` 失败。`e9e103d` run 52262739265：ubuntu/windows/lint/skill-lint/coderabbit/scorecard 全 success，只有 macos 取消。（2026-12-29 Q3 已把 macOS 移出矩阵；Actions 被禁期间没有 run）
 - `npm run test:fast` 默认并发在本机会 OOM → 用 `--test-concurrency=2`（`test_ledger.md` T-10）。
 
 ## 站点限制（v2.2 收尾时明确保留）
@@ -15,7 +15,7 @@
 - Search Console 未提交（需域名验证）；repo homepage 已设。
 - CSP 是 `<meta>`（Pages 不能设响应头），`script-src 'unsafe-inline'` 是 Astro 内联引导必需；`frame-ancestors` 在 `<meta>` 中不受支持（MDN）→ 点击劫持防护在 Pages 上无解（记录，不为此加脚手架）。
 - 无 `astro check`；`BASE` 硬编码 7 处（P3）；axe 仅自动规则，无人工读屏走查。
-- 404.html 不在 verify-static 的 routes 循环内（heading 门禁不扫它）。
+- 404.html 原来不在 verify-static 的 routes 循环内；2026-12-28 的 P2-104 已把它并入 heading 跳级门禁（`headingJumps`，`site/scripts/verify-static.mjs`）。
 
 ## 并发会话遗留
 
@@ -38,5 +38,5 @@
 ## 发布后跟进（2026-12-29 晚）
 
 - 手写 red 清零：20 条手写 red 在 2026-12-29 全部换成工具生成（P2-101 换 7 条 + P2-1 换 13 条 lifecycle，WSL `verify mutate --replace-red --edits`，13/13 killed 1/1）；`verify/red` 110/110 工具生成；`verify status` exit 0，hand note 消失。
-- mutation survivor（P2-2）：抽样 triage 最弱 15 个独立测量（23 行）→ 全部属性等价编辑，无检查缺口，未改检查；未 triage 的 72 个测量仍在。next：msg-state 的 work.minutes 固定 120（`lib/report.mjs` workText 90 边界未试）等，见 `evidence/P2-2-survivors.json`。
+- mutation survivor（P2-2）：抽样 triage 最弱 15 个独立测量（23 行）→ 全部属性等价编辑，无检查缺口，未改检查；未 triage 的 84 个测量仍在。next：msg-state 的 work.minutes 固定 120（`lib/report.mjs` workText 90 边界未试）等，见 `evidence/P2-2-survivors.json`。
 - v0.3.0 bakeoff：用户已批准但阻塞于 Cursor 登录（`100x helper models` → no valid login；`helper login` 需浏览器批准，20 分钟超时 cancelled）；需用户点浏览器批准或设 `CURSOR_API_KEY`。

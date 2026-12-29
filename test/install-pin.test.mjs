@@ -9,9 +9,13 @@ import { ROOT } from './helpers.mjs';
 const read = (rel) => fs.readFileSync(path.join(ROOT, rel), 'utf8');
 const { version } = JSON.parse(read('package.json'));
 const FILE = `100x-engineer-skill-${version}.tgz`;
-const URL = `https://github.com/DeadInternetStudios/100x-engineer-skill/releases/download/v${version}/${FILE}`;
+// The repo that publishes the release the page pins. A version whose download
+// URL names another repo is a 404: v0.2.2 was cut in this fork, not upstream.
+const RELEASE_REPO = 'lza6/100x-engineer-skill';
+const URL = `https://github.com/${RELEASE_REPO}/releases/download/v${version}/${FILE}`;
 const PLUGIN_README = `${PLUGIN_DIR}/README.md`;
 const INSTALL_PAGE = 'docs/install.md';
+const INSTALL_PAGE_EN = 'docs/install.en.md';
 const SHA256 = /\b[0-9a-f]{64}\b/g;
 const checksums = (rel) => [...new Set(read(rel).match(SHA256) ?? [])];
 
@@ -24,6 +28,15 @@ test('the install step in the plugin README points to the install page and carri
   assert.ok(!readme.includes(URL), 'the plugin README names no release download');
   assert.doesNotMatch(readme, /\bcurl\b|\bnpm (install|i|add) -g|releases\/download/, 'no download or global install in the plugin README');
   assert.match(read(INSTALL_PAGE), /^### 安装固定版本的发布包$/m, 'and that link lands on a heading');
+});
+
+test('the install page downloads the pinned release from the repository that published it', () => {
+  for (const rel of [INSTALL_PAGE, INSTALL_PAGE_EN]) {
+    const text = read(rel);
+    assert.equal(text.split(URL).length - 1, 2, `${rel} names the pinned download URL once for bash and once for PowerShell`);
+    assert.ok(text.includes(`--repo ${RELEASE_REPO}`), `${rel} checks provenance against the same repository`);
+    assert.ok(!text.includes('DeadInternetStudios/100x-engineer-skill/releases/download'), `${rel} downloads from no other repository`);
+  }
 });
 
 test('the install page carries one checksum, in the shape of SHA-256', () => {

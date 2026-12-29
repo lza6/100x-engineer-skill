@@ -9,7 +9,8 @@
     "unique_measurements": 99,
     "killed": 1446,
     "planted": 3223,
-    "percent": 44.9
+    "percent": 44.9,
+    "counting": "killed and planted are summed over the 111 reports; the 13 msg-* rows share one measurement, so it counts 13 times. Over the 99 unique measurements: killed 1434 of planted 2863 (50.1%)."
   },
   "method": "Uniqueness: reports that say \"measured together ... full report in <id>.txt\" count once (13 msg-* rows = 1 measurement). Triage set: the 15 weakest unique measurements (1/30 .. 3/30), 23 ledger rows. Every survivor line in those 15 reports was read against the code it edits and the check that runs.",
   "entries": [
@@ -187,7 +188,7 @@
   "next_if_reopened": [
     "msg-state: work.minutes is fixed at 120 in the model (lib/report.mjs workText 90-boundary is never tried). Adding more work values would change the model and needs a re-run of the 13 msg-* rows.",
     "audit-evaluate: check only asserts row shape/determinism; value assertions (statuses/verdicts) would be new claims beyond the property sentence.",
-    "the 72 unique measurements not triaged here keep their reports as evidence; no --min is set on any row."
+    "the 84 unique measurements not triaged here keep their reports as evidence; no --min is set on any row."
   ],
   "limitations": [
     "A reader triage of 15 of 99 unique measurements, not all 99.",

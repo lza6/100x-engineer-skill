@@ -160,6 +160,7 @@
     "mutation_killed": 1446,
     "mutation_planted": 3223,
     "mutation_percent": 44.9,
+    "mutation_counting": "summed over the 111 reports; the 13 msg-* rows share one measurement. Over the 99 unique measurements: killed 1434 of planted 2863 (50.1%).",
     "history_tsv_added": 14
   },
   "notes": [

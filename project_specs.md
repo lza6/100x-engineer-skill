@@ -1,11 +1,11 @@
 # project_specs.md
 
-> 任务追踪权威来源。最近更新：2026-12-28（第四轮规划，仅文档）。
+> 任务追踪权威来源。最近更新：2026-12-29（v0.2.2 发布；处刑审查修复 D-01…D-07）。
 > 详细依据见 `docs/archive/plans/20261228/下一步改进指南.md`（§0.5 执行结果）、`docs/计划书/下一步改进指南.md`（第四轮，v0.2.2 批次）与 `workflow_status.md`。
 
 ## 项目
 
-- 名称：`100x-engineer-skill`（v0.2.0，MIT，Node ≥ 22）
+- 名称：`100x-engineer-skill`（v0.2.2，MIT，Node ≥ 22）
 - 仓库：`C:\Users\Administrator.DESKTOP-EGNE9ND\Desktop\100x\100x-engineer-skill`
 - 基线：`main` = `origin/main` = `3842333`（2026-12-28 01:02 +0800）；之后并入并发会话提交 `3dd5b63`（site）
 - 数据库：无（`db_structure.md` 不适用）
@@ -59,7 +59,7 @@
 ## 最近一次事实基线（2026-12-28 执行后）
 
 - 通过：全部（见上）。
-- 阻塞：P3-002 bakeoff（Cursor SDK 登录未批准）；未做：tag/发行版；部署（不适用）。
+- 阻塞：P3-002 bakeoff（Cursor SDK 登录未批准）；未做：tag/发行版；部署（不适用）。（2026-12-29：v0.2.2 已发，见下节）
 
 ## VIBE 文档站批次（2026-12-28，本会话）
 
@@ -102,7 +102,7 @@
 - 验证：`npm test` 1279 / 1271 pass / 0 fail / 8 skip；site build 43 + static ok + e2e 40/40；verify status exit 0；validate --prose ok；eslint 0；install-pin 8/8；workflows 14/14。
 - **阻塞**：GitHub Actions 对 lza6/100x-engineer-skill 被禁用（422 Actions has been disabled；push 不建 run；同账号其他仓库正常）→ v0.2.2 无 attestation；用户拍板绕过 Actions 手工发版。
 
-待拍板：Q1 发版、Q2 bakeoff 凭据、Q3 macos 门禁取舍、Q4 账号类、Q5 孤儿 `verify/red/readme-locales.txt`（指南 §12.4）。
+拍板记录（2026-12-29）：Q1 发 v0.2.2、Q2 发版后批（已批准，阻塞 Cursor 登录）、Q3 删 macOS、Q4 账号类暂缓、Q5 删孤儿 `verify/red/readme-locales.txt`、Q6 补跑 npm test + site e2e（指南 §12.4）。
 
 ## v0.2.2 发布后跟进（2026-12-29 晚）
 

@@ -36,7 +36,7 @@ Each release has one file, `100x-engineer-skill-<version>.tgz`. This page names 
 On macOS and Linux:
 
 ```bash
-curl -fsSLO https://github.com/DeadInternetStudios/100x-engineer-skill/releases/download/v0.2.2/100x-engineer-skill-0.2.2.tgz &&
+curl -fsSLO https://github.com/lza6/100x-engineer-skill/releases/download/v0.2.2/100x-engineer-skill-0.2.2.tgz &&
 echo "9403f542bbb7ee9e181c5c15bc33e48edb774b9b16a7a6145da7b9d77c198882  100x-engineer-skill-0.2.2.tgz" | shasum -a 256 -c - &&
 npm install -g ./100x-engineer-skill-0.2.2.tgz &&
 100x install
@@ -47,7 +47,7 @@ The check prints `100x-engineer-skill-0.2.2.tgz: OK`. Each line runs only if the
 On Windows, in PowerShell:
 
 ```powershell
-curl.exe -fsSLO https://github.com/DeadInternetStudios/100x-engineer-skill/releases/download/v0.2.2/100x-engineer-skill-0.2.2.tgz
+curl.exe -fsSLO https://github.com/lza6/100x-engineer-skill/releases/download/v0.2.2/100x-engineer-skill-0.2.2.tgz
 if ((Get-FileHash .\100x-engineer-skill-0.2.2.tgz -Algorithm SHA256).Hash -eq '9403f542bbb7ee9e181c5c15bc33e48edb774b9b16a7a6145da7b9d77c198882') { npm install -g .\100x-engineer-skill-0.2.2.tgz; if ($LASTEXITCODE -eq 0) { 100x install } } else { Write-Error 'The checksum does not match. Nothing was installed.' }
 ```
 
@@ -63,8 +63,8 @@ The checksum says the file is the one this page names. It does not say who built
 
 ```bash
 gh attestation verify 100x-engineer-skill-<version>.tgz \
-  --repo DeadInternetStudios/100x-engineer-skill \
-  --signer-workflow DeadInternetStudios/100x-engineer-skill/.github/workflows/release.yml
+  --repo lza6/100x-engineer-skill \
+  --signer-workflow lza6/100x-engineer-skill/.github/workflows/release.yml
 ```
 
 It reports where the file came from, and exits with an error when no attestation matches. A file you changed, or one that another repository or workflow built, does not match. The commit is in the attestation: add `--format json` to read the whole verified result.
@@ -73,8 +73,8 @@ Since 0.1.4 the release also holds the attestation as a file, `100x-engineer-ski
 
 ```bash
 gh attestation verify 100x-engineer-skill-<version>.tgz \
-  --repo DeadInternetStudios/100x-engineer-skill \
-  --signer-workflow DeadInternetStudios/100x-engineer-skill/.github/workflows/release.yml \
+  --repo lza6/100x-engineer-skill \
+  --signer-workflow lza6/100x-engineer-skill/.github/workflows/release.yml \
   --bundle 100x-engineer-skill-<version>.intoto.jsonl
 ```
 
@@ -115,8 +115,8 @@ A `git pull` in this repo updates the install, because the junctions and launche
 [skills.sh](https://skills.sh) is a directory of skills and a command line tool, `skills`, that copies them into the apps you use. There is nothing to submit: a repo is listed once people install it with that tool.
 
 ```bash
-npx skills add DeadInternetStudios/100x-engineer-skill --skill '*' -g   # all thirteen skills, copied into your global skills folder (-g, or `100x install` does not see them)
-npx skills add DeadInternetStudios/100x-engineer-skill --list         # what is in the repo, installing nothing
+npx skills add lza6/100x-engineer-skill --skill '*' -g   # all thirteen skills, copied into your global skills folder (-g, or `100x install` does not see them)
+npx skills add lza6/100x-engineer-skill --list         # what is in the repo, installing nothing
 npx skills update -g                                                  # bring the copies up to date
 ```
 

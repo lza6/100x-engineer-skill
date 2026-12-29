@@ -67,5 +67,5 @@
 |---|---|---|---|
 | P2-1 lifecycle 13 条 red | WSL：`node bin/100x.mjs verify mutate <id> --replace-red --edits <json>` ×13 | 13/13 killed 1 of 1；red 110/110 工具生成 | `evidence/P2-1-lifecycle.json` |
 | verify status | `node bin/100x.mjs verify status` | exit 0；110 holds + 4 waived；无 hand note | 本轮输出 |
-| mutation 汇总 | 读 `verify/mutation/*.txt` | 111 报告 / 99 独立测量 / killed 1446 of 3223（44.9%） | `evidence/P2-2-survivors.json` |
+| mutation 汇总 | 读 `verify/mutation/*.txt` | 111 报告 / 99 独立测量 / killed 1446 of 3223（44.9%，按报告求和；独立测量 1434/2863 = 50.1%） | `evidence/P2-2-survivors.json` |
 | P2-2 triage | 最弱 15 个独立测量（23 行）逐条读 survivor | 全部属性等价；无检查缺口；未改检查 | `evidence/P2-2-survivors.json` |
