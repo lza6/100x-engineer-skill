@@ -260,7 +260,7 @@
 | D-06 四层沉淀 | P2 | memoir `100x-verify-ledger` +4 概念；编码规则 KB 加「七、v0.2.2 发布与处刑审查」；`~/.claude/skills/100x-verify-ledger` 加第 5 节 | 已修 | — |
 | D-07 bump 后全量测试证据 | P2 | 审查复跑 1279/1271/0/8（323.6 s）；D-01 后重跑 1280/1272/0/8（344.6 s）；e2e 40/40；eslint 0；validate ok；verify status exit 0 | 已修 | `evidence/V20-postrelease.json` |
 | D-02 Actions 被禁 → live 0.2.0 / 零 CI / 无 attestation | P1 | 部分缓解：dispatch 仍 422（需 owner 在 Settings→Actions 重新启用）。live 改从 `gh-pages` 分支（legacy）部署：推 dist（源 main `49c0cdc`，gh-pages commit `895e58fa`）+ `PUT /pages` build_type=legacy source=gh-pages + `POST /pages/builds` → live install 0.2.2 → verify-online 59/59 → verify-ui-deep 149/149。CI/attestation 仍阻塞 | 部分完成 | `evidence/V20-postrelease.json` |
-| D-03 08bd35a..HEAD 无独立复审 | P1 | 只读 reviewer 复审（见 `evidence/REVIEW-postrelease.md`） | 进行中 | — |
+| D-03 08bd35a..HEAD 无独立复审 | P1 | 只读 reviewer 复审 08bd35a..HEAD：Round 1 Request Changes（4 条 Required）→ 修复 `457f0e1` → Round 2 **Approve**（`evidence/REVIEW-postrelease.md`） | 已修（Approve） | `evidence/REVIEW-postrelease.md` |
 
 ## D-02 替代部署记录（2026-12-29 20:05）
 

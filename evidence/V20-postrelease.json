@@ -63,6 +63,11 @@
       "cmd": "cd site && node scripts/verify-ui-deep.mjs (after redeploy)",
       "exit_code": 0,
       "raw_output_tail": "totals pages 7 anchors 243 checked 149 hashOk 21 internalOk 108 external 20 failed 0"
+    },
+    {
+      "cmd": "site rebuild after the attestation-sentence fix, gh-pages updated (9ed0193), verify-online",
+      "exit_code": 0,
+      "raw_output_tail": "live /docs/install/ contains the new sentence; verify-online total 59, passed 59, failed []"
     }
   ],
   "files_changed": [
@@ -109,7 +114,7 @@
     "D-02 partially mitigated: GitHub Actions is still disabled (dispatch 422). Pages was switched to the gh-pages branch (legacy build; gh-pages commit 895e58faf041 built from main 49c0cdc) and a build requested; live install page now shows 0.2.2; verify-online 59/59; verify-ui-deep 149/149 0 failed.",
     "Before Actions is re-enabled the one must-do step: gh api -X PUT repos/lza6/100x-engineer-skill/pages --input - (build_type workflow), then dispatch pages.yml; gh-pages branch can be deleted. Until then pages.yml deploy job would conflict with a branch source.",
     "While Actions stays disabled: no CI runs, no attestation for v0.2.2, push to main does not update the site (gh-pages is a one-off build).",
-    "D-03 independent review of 08bd35a..HEAD: see evidence/REVIEW-postrelease.md.",
+    "D-03: independent reviewer over 08bd35a..HEAD: Round 1 Request Changes (4 Required) -> fixed in 457f0e1 -> Round 2 Approve (evidence/REVIEW-postrelease.md).",
     "bakeoff still blocked on Cursor login (CURSOR_API_KEY)."
   ]
 }

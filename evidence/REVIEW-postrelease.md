@@ -21,4 +21,8 @@ Suggestions（采纳情况）：
 - `workflow_status.md` D-06 证据栏「—」： memoir / `~/.claude/skills` 在 repo 外，不可在 repo 内审。
 - macOS 从 CI 矩阵移除是全事件覆盖损失（Q3 已定，不算缺陷）。
 
-## Round 2 — 复验（待 reviewer 回复后回填）
+## Round 2 — Verdict: Approve
+
+复验 `457f0e1`（7 文件，32 插入）：Round 1 的 4 条 Required 与 `--signer-workflow` 建议全部核实已修，无新缺陷；实际重跑 `node --test test/install-pin.test.mjs` 9/9；抽查线上 `/docs/install/` 200 且含新句子（「本页钉住的 0.2.2 也如此…」）。
+
+Suggestions（未阻塞）：两页在把 0.2.2 加进手工构建集合后仍写「通常报 HTTP 404 错误」——0.2.2 的失败是"找不到证明"而非 404；有 usually 兜着，可日后改准。
