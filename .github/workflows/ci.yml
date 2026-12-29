@@ -28,9 +28,9 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        # The hosted macOS runners are often not acquired for this fork's pull requests, and a job that never gets a runner is cancelled,
-        # which fails ci-green. So a pull request runs the matrix without macOS, and a push to main still runs every leg.
-        os: ${{ fromJSON(github.event_name == 'pull_request' && '["ubuntu-latest"]' || '["ubuntu-latest", "macos-latest"]') }}
+        # The hosted macOS runners are not acquired for this fork, and a job that never gets one is cancelled, which fails ci-green.
+        # macOS left the matrix on 2026-12-29: ubuntu-latest (node 22 and 24) and windows-latest (node 22) remain.
+        os: [ubuntu-latest]
         node: [22, 24]
         include:
           - os: windows-latest

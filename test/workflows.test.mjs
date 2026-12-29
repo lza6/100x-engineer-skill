@@ -152,14 +152,13 @@ test('every workflow pins every action to a commit, and holds only the permissio
   for (const name of files()) assert.ok(usesOf(read(name)).length > 0, `${name} uses at least one action, so the pin check has something to read`);
 });
 
-test('the macOS legs of the test job are out of the pull request gate and still run on a push to main', () => {
+test('the test job runs on ubuntu and windows only, with no condition taking a leg out', () => {
   const job = jobBlock(read('ci.yml'), 'test');
-  const matrix = /^ {8}os: (.+)$/m.exec(job)?.[1] ?? '';
-  assert.match(matrix, /fromJSON\(/, 'the matrix reads the event and turns the list into a JSON array');
-  assert.match(matrix, /github\.event_name == 'pull_request'/, 'the matrix reads the event');
-  assert.match(matrix, /'\["ubuntu-latest"\]'/, 'a pull request gets ubuntu only');
-  assert.match(matrix, /'\["ubuntu-latest", "macos-latest"\]'/, 'a push to main still gets macOS');
-  assert.doesNotMatch(job, /^\s+if:/m, 'the legs leave the matrix instead of being skipped step by step: a skipped step still needs a macOS runner to start the job');
+  const code = job.split('\n').filter((line) => !line.trim().startsWith('#')).join('\n');
+  assert.doesNotMatch(code, /macos/i, 'the test job names no macOS runner');
+  assert.doesNotMatch(code, /^\s+if:/m, 'no step or job condition stands in for the matrix');
+  assert.match(code, /^ {8}os: \[ubuntu-latest\]$/m, 'the matrix keeps ubuntu-latest');
+  assert.match(code, /^ {10}- os: windows-latest$/m, 'the matrix keeps windows-latest');
 });
 
 test('the release workflow builds in one job with read access, and publishes and attests in another', () => {

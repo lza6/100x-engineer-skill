@@ -1930,3 +1930,7 @@ ts	id	event	commit	hash	note	result
 2026-12-28T17:17:23Z	release-dispatch	run	08bd35a	0774d299543653f6	exit 0, 0.5 s	holds
 2026-12-28T17:17:23Z	release-pin	sync	08bd35a	235d9072407d09ca	workflows 守卫改 doesNotMatch(/^\s+if:/m) 后再跑通过	holds
 2026-12-28T17:17:24Z	release-dispatch	sync	08bd35a	0774d299543653f6	workflows 守卫改 doesNotMatch(/^\s+if:/m) 后再跑通过	holds
+2026-12-29T05:18:31Z	release-pin	run	4ba2f71	f4b714141f67257a	exit 0, 0.8 s	holds
+2026-12-29T05:18:32Z	release-dispatch	run	4ba2f71	60a6e09545b4273b	exit 0, 0.4 s	holds
+2026-12-29T05:18:32Z	release-pin	sync	4ba2f71	f4b714141f67257a	ci.yml 删 macOS 矩阵 + workflows 守卫改写后重跑通过	holds
+2026-12-29T05:18:33Z	release-dispatch	sync	4ba2f71	60a6e09545b4273b	ci.yml 删 macOS 矩阵 + workflows 守卫改写后重跑通过	holds
