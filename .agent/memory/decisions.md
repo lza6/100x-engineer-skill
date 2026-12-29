@@ -20,3 +20,5 @@
 | 14 | 收菜轮新增 `.agent/`、`reports/change-report-*.html`、`evidence/V18-harvest.json` | 主控提示词阶段 6–7 要求；`package.json files` 白名单不会把 `.agent/` 打进 npm 包 | — |
 | 15 | 计划文档：5 份（VIBE 指南/收官报告/下一步改进指南/tasks 日志）归档到 `docs/archive/plans/20261228/` 并删除原位 | 用户 2026-12-28 AskUserQuestion 拍板「归档并删除全部」；§10.4 要求含需用户决策项的文档先经用户决定归档；活引用改 archive 路径，历史证据不改 | 回滚：从 archive 复制回或 git revert |
 | 16 | 第四轮规划（2026-12-28，仅文档）：新建 `docs/计划书/下一步改进指南.md`、`tasks/riper5_20261228_203811.md`、`tasks/weekly.md`，回写 `project_specs.md` | 用户 2026-12-28 再次投喂《主控代理提示词 v2.0》；按 §5.1 默认路径新建；上一轮归档的 `docs/archive/plans/20261228/` 保持不动 | 若要并入归档：移入 `docs/archive/plans/<日期>/` 并写 manifest |
+| 17 | 2026-12-29 拍板：Q1 发 v0.2.2；Q3 从 CI 矩阵彻底删 macOS；Q5 删孤儿 red；Q6 补跑 npm test + site e2e；Q2 发版后再批；Q4 暂缓 | 用户 AskUserQuestion | Q3 代价：丢 macOS 覆盖换 ci-green 可绿 |
+| 18 | 2026-12-29 Actions 被 GitHub 禁用 → 按用户拍板绕过手工发版：WSL Ubuntu Node 22 `npm pack` + `gh release create v0.2.2`（tgz + SHA256SUMS，无 attestation） | dispatch 422「Actions has been disabled for this repository」；用户 AskUserQuestion 选「绕过 Actions 手工发版」 | Actions 恢复后可补 attestation 的 patch 版本 |

@@ -1,0 +1,47 @@
+{
+  "task_id": "V19-release",
+  "status": "passed_with_limits",
+  "timestamp": "2026-12-29T14:20:00+08:00",
+  "round": "v0.2.2 发布（Q1 发 v0.2.2 / Q3 删 macOS / Q5 删孤儿 / Q6 补跑）",
+  "release": {
+    "tag": "v0.2.2",
+    "url": "https://github.com/lza6/100x-engineer-skill/releases/tag/v0.2.2",
+    "assets": ["100x-engineer-skill-0.2.2.tgz (690986 B)", "SHA256SUMS (96 B)"],
+    "sha256": "9403f542bbb7ee9e181c5c15bc33e48edb774b9b16a7a6145da7b9d77c198882",
+    "built": "WSL Ubuntu, Node v22.23.2, npm 10.9.8, git archive of the tag tree -> npm pack --ignore-scripts",
+    "attestation": "none: GitHub Actions is disabled for this repository, so the release workflow could not run"
+  },
+  "commits": ["d9b5fe8", "4fb2351", "56909f0"],
+  "commands_executed": [
+    {"cmd": "edit ci.yml test job matrix -> os: [ubuntu-latest] + include windows-latest 22; edit test/workflows.test.mjs guard", "exit_code": 0, "raw_output_tail": "node --test test/workflows.test.mjs: tests 14, pass 14, fail 0"},
+    {"cmd": "git rm verify/red/readme-locales.txt", "exit_code": 0},
+    {"cmd": "node bin/100x.mjs verify run release-pin; verify run release-dispatch; verify sync both", "exit_code": 0, "raw_output_tail": "pass + synced; verify status exit 0"},
+    {"cmd": "git push origin main (d9b5fe8)", "exit_code": 0, "raw_output_tail": "4ba2f71..d9b5fe8; no CI run was created for the push"},
+    {"cmd": "npm test", "exit_code": 0, "raw_output_tail": "tests 1279, pass 1271, fail 0, skipped 8, duration_ms 395249"},
+    {"cmd": "cd site && npm run build && node scripts/verify-static.mjs && node scripts/verify-e2e.mjs", "exit_code": 0, "raw_output_tail": "43 pages; static ok (failures []); e2e 40/40"},
+    {"cmd": "version bump 0.2.0 -> 0.2.2: package.json, package-lock.json, 7 plugin manifests, README.md, docs/i18n/README.en.md, docs/install(.en).md version, docs/img/badges/release.svg; npm run stamp; npm run plugin", "exit_code": 0, "raw_output_tail": "stamped 14 skills; plugins/100x: wrote 15; 43 files changed (commit 4fb2351)"},
+    {"cmd": "WSL: git archive HEAD | tar -x; npm pack --ignore-scripts; sha256sum *.tgz", "exit_code": 0, "raw_output_tail": "9403f542bbb7ee9e181c5c15bc33e48edb774b9b16a7a6145da7b9d77c198882  100x-engineer-skill-0.2.2.tgz (rebuilt from 56909f0: same sha)"},
+    {"cmd": "docs/install.md + docs/install.en.md: replace the old checksum with the new one; node --test test/install-pin.test.mjs; test/workflows.test.mjs", "exit_code": 0, "raw_output_tail": "install-pin 8/8, workflows 14/14 (commit 56909f0)"},
+    {"cmd": "git tag v0.2.2 && git push origin v0.2.2", "exit_code": 0, "raw_output_tail": "* [new tag] v0.2.2 -> v0.2.2"},
+    {"cmd": "gh release create v0.2.2 --title v0.2.2 --notes-file notes.md 100x-engineer-skill-0.2.2.tgz SHA256SUMS", "exit_code": 0, "raw_output_tail": "https://github.com/lza6/100x-engineer-skill/releases/tag/v0.2.2"},
+    {"cmd": "gh release view v0.2.2 (assets)", "exit_code": 0, "raw_output_tail": "assets: 100x-engineer-skill-0.2.2.tgz 690986, SHA256SUMS 96; isDraft false"},
+    {"cmd": "gh release download v0.2.2 --pattern 100x-engineer-skill-0.2.2.tgz && sha256sum", "exit_code": 0, "raw_output_tail": "9403f542bbb7ee9e181c5c15bc33e48edb774b9b16a7a6145da7b9d77c198882 (matches the pin)"},
+    {"cmd": "node bin/100x.mjs verify status; validate --prose; npx eslint .; 9 read-only checks; node --test readme-spec readme-links install-pin workflows", "exit_code": 0, "raw_output_tail": "verify status exit 0; prose ok; eslint 0; 9/9 exit 0; tests 32 pass / 0 fail"}
+  ],
+  "blocker": {
+    "what": "GitHub Actions is disabled for lza6/100x-engineer-skill",
+    "evidence": [
+      "push of d9b5fe8 at 2026-12-29T05:20Z created no workflow run (newest run stays 4ba2f71, 2026-12-28T17:21:22Z)",
+      "gh workflow run pages.yml --ref main -> HTTP 422: Actions has been disabled for this repository",
+      "GET /repos/lza6/100x-engineer-skill/actions/permissions -> enabled:true; workflows all state=active; PUT permissions enabled=true -> 204; PUT workflow enable -> 204; dispatch retried -> still 422",
+      "the same account's other repo lza6/CF-Bypass-Research ran a workflow at 2026-12-29T05:32Z, so the account is not disabled"
+    ],
+    "user_decision": "2026-12-29 AskUserQuestion: bypass Actions and release by hand"
+  },
+  "limitations": [
+    "no attestation file for v0.2.2: the release workflow could not run; gh attestation verify has nothing to check",
+    "the checksum is from a local WSL Ubuntu (Node 22.23.2, npm 10.9.8) build of the tag tree, not from the release workflow; the same tree rebuilt twice gave the same sha",
+    "no CI run exists for d9b5fe8, 4fb2351, 56909f0: the Q3 matrix change is covered by node --test test/workflows.test.mjs only until Actions is re-enabled",
+    "the pull request path stays test-covered only (no live pull_request run)"
+  ]
+}

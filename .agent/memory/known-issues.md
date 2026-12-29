@@ -29,3 +29,8 @@
 - mutate 暴露的弱检查（survivor 多，本轮未修）：audit-evaluate 1/30、scorecard 2/30、audit-pass 3/30、msg-precondition 1/30 等。后续批次读 `verify/mutation/*.txt`。
 - 研究方向 backlog 见 `optimization-log.md`（Agent 搜实践收菜轮）。
 - `P3-002 bakeoff`（v0.3.0，需 Cursor SDK 机时，阻塞：`100x helper login` 未批准）。
+
+## GitHub Actions 被禁（2026-12-29）
+
+- lza6/100x-engineer-skill 的 Actions 被 GitHub 禁用：`gh workflow run` 返回 422 "Actions has been disabled for this repository"；push 不再创建 run（最后 run 是 4ba2f71，2026-12-28T17:21:22Z）。`repos/.../actions/permissions` 仍返回 enabled=true、工作流全部 active；PUT permissions / PUT workflow enable 均 204 后 dispatch 仍 422；同账号 CF-Bypass-Research 正常（账号级没禁）。需要仓库 owner 在 GitHub 设置里重新启用（Settings → Actions）。
+- 后果：v0.2.2 release 由 WSL Ubuntu Node 22 构建、`gh release create` 手工发布，**无 attestation**；`d9b5fe8`、`4fb2351`、`56909f0` 的 push 没有 CI run（Q3 的矩阵改动只有 workflows.test 单测覆盖）。macOS 已从 CI 矩阵删掉（Q3 拍板）。

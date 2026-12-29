@@ -13,7 +13,7 @@
 ## 当前目标
 
 - v0.2.1 修补批次：**已完成**（台账清零 + README 源对齐 + 英文归档 + 静态守卫 + 收尾验证）。
-- v0.2.2 证据强度与 CI 治理批次：**已完成**（P2-101 到 P2-105；见 `docs/计划书/下一步改进指南.md` §0.5 与 `evidence/P2-*.json`）。
+- v0.2.2 证据强度与 CI 治理批次：**已完成并发布 v0.2.2**（2026-12-29；P2-101 到 P2-105 + 发布 P0-1 到 P0-5；见 `evidence/P2-*.json`、`evidence/V19-release.json`）。
 - v0.3.0 证据批次：bakeoff + benchmark（未做，需 Cursor SDK 机时）。
 
 ## 任务清单
@@ -87,10 +87,19 @@
 | P2-104 | P2 | 404.html 并入 `verify-static` heading 跳级门禁 | 完成 | - | ACC-104 |
 | P2-105 | P2 | 收尾全量回归 | 完成 | P2-101 到 P2-104 | ACC-105 到 ACC-108 |
 | P3-101 | P3 | bakeoff + benchmark（v0.3.0） | 阻塞（无 CURSOR_API_KEY） | - | ACC-109 |
-| P3-102 | P3 | 发版（v0.2.2 / v0.3.0） | 待拍板 Q1 | - | ACC-110 |
+| P3-102 | P3 | 发版（v0.2.2 / v0.3.0） | 完成（v0.2.2 已发，2026-12-29） | - | ACC-110 |
 | P3-103 | P3 | 研究 backlog 9 条 | 未排期 | - | - |
 | P3-104 | P3 | 站点遗留（BASE 硬编码 / astro check / JS 预算 / LCP / INP / 读屏 / 真机） | 未排期 | - | - |
 | P3-105 | P3 | 账号类（Plausible / Search Console） | 待拍板 Q4 | - | - |
 | P3-106 | P3 | 环境限制（test:fast 并发 / Windows kill / 无 sh 回退） | 记录 | - | - |
+
+## v0.2.2 发布（2026-12-29）
+
+> 记录见 `workflow_status.md`「v0.2.2 发布执行」段、`evidence/V19-release.json`。拍板：Q1 发 v0.2.2、Q3 删 macOS、Q5 删孤儿、Q6 补跑；Q2 发版后批、Q4 暂缓。
+
+- 提交：`d9b5fe8`（删 macOS 矩阵 + 删孤儿 red）、`4fb2351`（版本 0.2.2 bump）、`56909f0`（pin install 页）；tag `v0.2.2`；release https://github.com/lza6/100x-engineer-skill/releases/tag/v0.2.2 （tgz + SHA256SUMS）。
+- SHA-256：`9403f542bbb7ee9e181c5c15bc33e48edb774b9b16a7a6145da7b9d77c198882`（WSL Ubuntu Node 22.23.2 / npm 10.9.8 从 tag 树 `npm pack --ignore-scripts` 构建）。
+- 验证：`npm test` 1279 / 1271 pass / 0 fail / 8 skip；site build 43 + static ok + e2e 40/40；verify status exit 0；validate --prose ok；eslint 0；install-pin 8/8；workflows 14/14。
+- **阻塞**：GitHub Actions 对 lza6/100x-engineer-skill 被禁用（422 Actions has been disabled；push 不建 run；同账号其他仓库正常）→ v0.2.2 无 attestation；用户拍板绕过 Actions 手工发版。
 
 待拍板：Q1 发版、Q2 bakeoff 凭据、Q3 macos 门禁取舍、Q4 账号类、Q5 孤儿 `verify/red/readme-locales.txt`（指南 §12.4）。

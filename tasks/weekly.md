@@ -16,3 +16,10 @@
 - **P3**：bakeoff 阻塞（无 CURSOR_API_KEY）、发版待拍板、研究 backlog 9 条、站点遗留、账号类、环境限制。
 - **交付**：`docs/计划书/下一步改进指南.md`（19 章）、`tasks/riper5_20261228_203811.md`、`tasks/weekly.md`、`project_specs.md`、`.agent/memory/*`；仅文档，未改代码。
 - **下一步**：执行模式 → 指南 §8.3 从 P2-101 开始。
+
+### 第五轮（2026-12-29）：v0.2.2 发布
+
+- 拍板：Q1 发 v0.2.2；Q3 从 CI 矩阵彻底删 macOS；Q5 删孤儿 red；Q6 补跑 npm test + site e2e；Q2 bakeoff 发版后再批；Q4 账号类暂缓。
+- 执行：`d9b5fe8` 删 macOS 矩阵 + 删 `verify/red/readme-locales.txt`；`npm test` 1279/1271/0/8（395 s）+ e2e 40/40；`4fb2351` 版本 0.2.2 bump（43 文件）；WSL Ubuntu Node 22 构建 tgz（SHA-256 9403f542…）；`56909f0` pin install 页；tag `v0.2.2` + `gh release create`（tgz + SHA256SUMS）。
+- 阻塞：GitHub Actions 对 lza6/100x-engineer-skill 被 GitHub 禁用（dispatch 422；push 不建 run）；用户拍板绕过 Actions 手工发版 → 无 attestation。
+- 证据：`evidence/V19-release.json`；`workflow_status.md`「v0.2.2 发布执行」段。

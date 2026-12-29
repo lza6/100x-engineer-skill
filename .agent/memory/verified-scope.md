@@ -48,3 +48,15 @@
 | 全量 fast | `X100_FAST=1 node --test --test-concurrency=2 test/*.test.mjs` | 1279 tests / 1226 pass / 0 fail / 53 skip / 748 s | `evidence/P2-105.json` |
 | lint / prose / 9 项只读 / verify status | `npx eslint .`；`validate --prose`；9 个 `--check`；`verify status` | 全 exit 0；110 holds + 4 waived；手写 note 20/110 | 同上 |
 | CI push 27b6f04 | run 52331493734 | ubuntu 22/24、windows 22、lint、skill-lint、scorecard、coderabbit success；macos-latest 22 cancelled、24 success → ci-green failure（fork runner 容量） | `workflow_status.md` |
+
+## v0.2.2 发布（2026-12-29）
+
+| 项 | 命令 | 结果 | 证据 |
+|---|---|---|---|
+| CI 矩阵删 macOS（Q3） | `node --test test/workflows.test.mjs` | 14/14 | `d9b5fe8` |
+| 全量 npm test（Q6） | `npm test` | 1279 / 1271 pass / 0 fail / 8 skip（395 s） | 本轮输出 |
+| 站点 e2e（Q6） | `cd site && npm run build && node scripts/verify-static.mjs && node scripts/verify-e2e.mjs` | 43 页 / static ok / e2e 40/40 | 本轮输出 |
+| 版本 0.2.2 | `npm run stamp`；`npm run plugin` | 14 skills / plugins/100x 15 | `4fb2351` |
+| tgz + 校验和 | WSL Ubuntu Node 22.23.2 / npm 10.9.8：`git archive HEAD \| tar -x` → `npm pack --ignore-scripts` → sha256sum | `9403f542bbb7ee9e181c5c15bc33e48edb774b9b16a7a6145da7b9d77c198882` | `evidence/V19-release.json` |
+| install 页 pin | `node --test test/install-pin.test.mjs` | 8/8 | `56909f0` |
+| tag + release | `git tag v0.2.2` → `gh release create v0.2.2` → `gh release download` 对比 sha256 | assets tgz 690986 B + SHA256SUMS；sha 一致 | https://github.com/lza6/100x-engineer-skill/releases/tag/v0.2.2 |

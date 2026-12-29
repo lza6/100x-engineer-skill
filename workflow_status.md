@@ -223,3 +223,17 @@
 - 未做：P3-101 bakeoff、P3-102 发版（Q1）、P3-103 到 P3-106。
 - CI 观察（push `27b6f04`，ci run 52331493734，event push）：ubuntu 22/24、windows 22、lint、skill-lint、scorecard、coderabbit success；`test (macos-latest, 22)` cancelled（runner 容量）、`test (macos-latest, 24)` success → `ci-green` failure（与 68f20a1 同因，fork 环境）。第一版（step 级 `if` 跳过 PR 上的 macos 步骤）无效：被跳过的步骤仍要 macOS runner 起 job；改为 matrix 级 `fromJSON`（PR 的 os 列表只有 ubuntu），push to main 仍照旧跑 macOS 腿。pages / audit-status / scorecard workflow success。
 - CI 观察（push `08bd35a`，ci run 52341614741）：同 27b6f04（macos-latest 22 cancelled、24 success → ci-green failure）；matrix 级 fromJSON 在 push 上解析正常（5 条 test 腿都在）。
+
+---
+
+# workflow_status.md — v0.2.2 发布执行（2026-12-29）
+
+| 编号 | 项 | 状态 | 证据 |
+|---|---|---|---|
+| P0-1 | CI test 矩阵删 macOS（ubuntu 22/24 + windows 22）；workflows 守卫改写 | 完成（本地）；CI 运行被 Actions 禁用阻断 | `d9b5fe8`；`node --test test/workflows.test.mjs` 14/14 |
+| P1-1 | 删孤儿 `verify/red/readme-locales.txt` | 完成 | `d9b5fe8` |
+| P0-2 | Q6 补跑：`npm test` 1279 / 1271 pass / 0 fail / 8 skip（395 s）；site build 43 + verify-static ok + verify-e2e 40/40 | 完成 | 本轮输出 |
+| P0-3 | 版本 0.2.2 bump（43 文件：manifest ×7、README / README.en 徽章、install 两页、stamp 14 skills、plugins/100x 15、release.svg、package / lock） | 完成 | `4fb2351` |
+| P0-4 | tgz 由 tag 树在 WSL Ubuntu（Node 22.23.2 / npm 10.9.8）`npm pack --ignore-scripts` 构建：SHA-256 `9403f542…`；钉 `docs/install.md` + `docs/install.en.md`；install-pin 8/8 | 完成 | `56909f0` |
+| P0-5 | tag `v0.2.2` + `gh release create v0.2.2`（tgz 690986 B + SHA256SUMS）；重下载校验一致 | 完成 | https://github.com/lza6/100x-engineer-skill/releases/tag/v0.2.2 |
+| 阻塞 | GitHub Actions 在 lza6/100x-engineer-skill 被 GitHub 禁用（dispatch 422 "Actions has been disabled for this repository"；push 不再建 run；同账号其他仓库正常；repo / workflow API 显示 enabled）；用户 2026-12-29 拍板绕过手工发版 → v0.2.2 无 attestation | 记录 | `evidence/V19-release.json` |
