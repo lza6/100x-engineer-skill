@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-12-28T09:42:38.019Z",
+  "generatedAt": "2026-12-29T12:05:39.778Z",
   "origin": "https://lza6.github.io/100x-engineer-skill",
-  "deployCommit": "e9e103d",
+  "deploy": { "branch": "gh-pages", "commit": "895e58faf041", "sourceMain": "49c0cdc" },
   "pages": [
     {
       "name": "home-zh",

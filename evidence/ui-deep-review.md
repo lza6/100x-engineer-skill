@@ -2,6 +2,7 @@
 
 - 对象：<https://lza6.github.io/100x-engineer-skill/>（部署 commit `e9e103d`，pages success）
 - 时间：2026-12-28 17:42（本地；同一脚本 16:23 对 51b8a5b 跑过一次，计数相同）
+- 2026-12-29 20:05 复跑（0.2.2 部署：gh-pages 分支，main 49c0cdc）：同脚本，7 页 149 个链接 0 失败（totals 同上）；`ui-deep-review.json` 的 generatedAt 已更新
 - 脚本：`site/scripts/verify-ui-deep.mjs`（Playwright + Chromium headless，1280×900 桌面与 390×844 移动）
 - 数据：`evidence/ui-deep-review.json`；截图：`evidence/screenshots/ui-deep-*.png`
 

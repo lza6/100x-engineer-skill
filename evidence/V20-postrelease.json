@@ -48,6 +48,21 @@
       "cmd": "npm test (before D-01 fix, review re-run)",
       "exit_code": 0,
       "raw_output_tail": "tests 1279, pass 1271, fail 0, skipped 8, duration_ms 323609"
+    },
+    {
+      "cmd": "push gh-pages branch (site/dist from main 49c0cdc + .nojekyll) + gh api -X PUT repos/lza6/100x-engineer-skill/pages {\"build_type\":\"legacy\",\"source\":{\"branch\":\"gh-pages\",\"path\":\"/\"}} + POST /pages/builds",
+      "exit_code": 0,
+      "raw_output_tail": "gh-pages 895e58faf041; pages build queued -> live /docs/install/ 200, 0.2.2 x6 (was 0.2.0)"
+    },
+    {
+      "cmd": "cd site && node scripts/verify-online.mjs (after redeploy)",
+      "exit_code": 0,
+      "raw_output_tail": "total 59, passed 59, failed []"
+    },
+    {
+      "cmd": "cd site && node scripts/verify-ui-deep.mjs (after redeploy)",
+      "exit_code": 0,
+      "raw_output_tail": "totals pages 7 anchors 243 checked 149 hashOk 21 internalOk 108 external 20 failed 0"
     }
   ],
   "files_changed": [
@@ -91,9 +106,10 @@
   "mock_scenarios_covered": [],
   "browser_validation": "verify-e2e 40/40 on local build (Playwright; axe all 42 routes)",
   "limitations": [
-    "D-02 not fixed: GitHub Actions is still disabled for lza6/100x-engineer-skill (dispatch 422); pages/workflows cannot run; live site still serves 0.2.0 (last pages run 4ba2f71). Only the owner can re-enable Actions (Settings -> Actions).",
+    "D-02 partially mitigated: GitHub Actions is still disabled (dispatch 422). Pages was switched to the gh-pages branch (legacy build; gh-pages commit 895e58faf041 built from main 49c0cdc) and a build requested; live install page now shows 0.2.2; verify-online 59/59; verify-ui-deep 149/149 0 failed.",
+    "Before Actions is re-enabled the one must-do step: gh api -X PUT repos/lza6/100x-engineer-skill/pages --input - (build_type workflow), then dispatch pages.yml; gh-pages branch can be deleted. Until then pages.yml deploy job would conflict with a branch source.",
+    "While Actions stays disabled: no CI runs, no attestation for v0.2.2, push to main does not update the site (gh-pages is a one-off build).",
     "D-03 independent review of 08bd35a..HEAD: see evidence/REVIEW-postrelease.md.",
-    "live site (0.2.2) not deployed: pending Actions or an alternative pages source decision.",
     "bakeoff still blocked on Cursor login (CURSOR_API_KEY)."
   ]
 }

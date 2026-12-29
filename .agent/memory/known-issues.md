@@ -40,3 +40,9 @@
 - 手写 red 清零：20 条手写 red 在 2026-12-29 全部换成工具生成（P2-101 换 7 条 + P2-1 换 13 条 lifecycle，WSL `verify mutate --replace-red --edits`，13/13 killed 1/1）；`verify/red` 110/110 工具生成；`verify status` exit 0，hand note 消失。
 - mutation survivor（P2-2）：抽样 triage 最弱 15 个独立测量（23 行）→ 全部属性等价编辑，无检查缺口，未改检查；未 triage 的 84 个测量仍在。next：msg-state 的 work.minutes 固定 120（`lib/report.mjs` workText 90 边界未试）等，见 `evidence/P2-2-survivors.json`。
 - v0.3.0 bakeoff：用户已批准但阻塞于 Cursor 登录（`100x helper models` → no valid login；`helper login` 需浏览器批准，20 分钟超时 cancelled）；需用户点浏览器批准或设 `CURSOR_API_KEY`。
+
+## Pages 部署被切到 gh-pages 分支（2026-12-29 20:05，临时）
+
+- Actions 被禁 → `pages.yml` 不能跑；为把 0.2.2 送上线，Pages 源临时改为分支：`build_type: legacy`、`source: gh-pages /`（`gh-pages` = main `49c0cdc` 的 `site/dist` + `.nojekyll`，commit `895e58faf041`）。live install 页已 0.2.2；verify-online 59/59；verify-ui-deep 149/149。
+- **Actions 可用后必须切回**：`gh api -X PUT repos/lza6/100x-engineer-skill/pages --input - <<< '{"build_type":"workflow"}'`，再 dispatch `pages.yml`；`gh-pages` 分支可删（`git push origin :gh-pages`）。切回前 pages.yml 的 deploy job 会与 legacy 源冲突。
+- 现状风险：Actions 仍禁时，push main 不会自动更新站点（gh-pages 不会自己更新）。
