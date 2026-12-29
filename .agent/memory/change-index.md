@@ -69,3 +69,9 @@
 | `reports/change-report-2026-12-29.html` | 本轮变更报告 + 测验（8 题） |
 | `.agent/skills/release-checklist.md` | install URL 实测、gh-pages 替代、macOS 矩阵已删 |
 | `workflow_status.md` | 「处刑审查修复」「D-02 替代部署记录」「终局审计与收口」段 |
+
+## 2026-12-30 · 指南归档
+
+| 路径 | 职责 |
+|---|---|
+| `docs/archive/plans/20261230/下一步改进指南.md` + `archive-manifest.md` | v0.2.2 指南归档（用户拍板，原 `docs/计划书/下一步改进指南.md` 已删） |

@@ -291,3 +291,5 @@
 - 扫描 127 个 `*.md`（排除 node_modules/site/vendor/plugins/graft）；计划/指南类命中：`docs/计划书/下一步改进指南.md`、`tasks/riper5_20261228_203811.md`、`tasks/weekly.md`、`reports/plan-doc-audit-2026-12-28.md`（报告）、`docs/archive/plans/20261228/`（已归档）。
 - 指南任务台账：P2-101..P2-105、处刑 D-01..D-07、Q1..Q6、ACC-101..ACC-108 = 已闭环；P3-101 阻塞（Cursor 登录）、P3-103 / P3-104 未排期、P3-105 待用户（Q4 暂缓）、ACC-109 阻塞、ACC-110 部分（attestation 缺）。
 - 结论：仍含未闭环 → **不可归档删除**，保留；本轮无归档/删除动作。报告：`reports/plan-doc-audit-2026-12-29.md`；指南 §0.4 / §0.5 两处 stale 已订正。
+
+- 2026-12-30：用户拍板「归档 + 删除」→ `docs/计划书/下一步改进指南.md` 归档到 `docs/archive/plans/20261230/`（`archive-manifest.md`，sha256 `16aeec40…`）并删除原文件；未闭环 4 条 P3 仍由 `project_specs.md:89-94` 追踪；`project_specs.md` 两处活引用改指归档路径。

@@ -45,3 +45,8 @@
 - 扫描 127 个 *.md；计划/指南类：指南 `docs/计划书/下一步改进指南.md`、`tasks/riper5_20261228_203811.md`、`tasks/weekly.md`、`reports/plan-doc-audit-2026-12-28.md`（报告）、`docs/archive/plans/20261228/`（已归档）。
 - 指南台账：已闭环 P2-101..105 / D-01..07（D-02 部分）/ Q1..Q6 / ACC-101..108；未闭环 P3-101（阻塞）、P3-103/104（未排期）、P3-105（待用户）、ACC-109（阻塞）、ACC-110（部分，attestation 缺）。
 - 结论：不可归档删除，保留；无删除动作。报告 `reports/plan-doc-audit-2026-12-29.md`；指南 §0.4 / §0.5 stale 订正。
+
+## 2026-12-30 · 用户拍板：指南归档 + 删除
+
+- `docs/计划书/下一步改进指南.md` → `docs/archive/plans/20261230/下一步改进指南.md`（cmp 一致，sha256 16aeec40…）+ `archive-manifest.md`；删除原文件与空的 `docs/计划书/`。
+- 未闭环 4 条 P3（P3-101 阻塞、P3-103/P3-104 未排期、P3-105 待用户）继续由 `project_specs.md:89-94` 追踪；`project_specs.md` 两处引用改指归档路径；历史记录保持原样。

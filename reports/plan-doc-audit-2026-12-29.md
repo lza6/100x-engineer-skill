@@ -65,3 +65,10 @@
 ## 7. 回滚
 
 - 本轮只有 md 增改（本报告 + 指南两处订正）；`git revert <本轮 commit>` 即回滚。
+
+## 8. 后记（2026-12-30）：用户拍板归档 + 删除
+
+- 用户 2026-12-30 经 AskUserQuestion 拍板「归档 + 删除」（未闭环的 4 条 P3 继续由 `project_specs.md:89-94` 追踪）。
+- 执行：`docs/计划书/下一步改进指南.md` → `docs/archive/plans/20261230/下一步改进指南.md`（`cmp` 一致；sha256 `16aeec40…`）+ `docs/archive/plans/20261230/archive-manifest.md` + 删除原文件（`docs/计划书/` 目录随之移除）。
+- 活引用改指归档路径：`project_specs.md` 两处。历史记录（`workflow_status.md` 历次段、`tasks/`、`evidence/*.json`）保持原样。
+- 回滚：`cp docs/archive/plans/20261230/下一步改进指南.md docs/计划书/下一步改进指南.md` 或 `git revert <删除提交>`。
