@@ -39,3 +39,9 @@
 - 复审：只读 reviewer 审 `08bd35a..HEAD`：R1 Request Changes → R2 Approve（`evidence/REVIEW-postrelease.md`）。
 - 终局审计：陌生人走查（v0.2.2 tarball → 沙箱 HOME：install ok 24 events，doctor 26 项 22 ok / 4 warn 沙箱预期）；变更报告 `reports/change-report-2026-12-29.html`（8 题自测 8/8）；`.agent/skills/release-checklist.md` 更新。
 - 阻塞：Actions 被 GitHub 禁用（dispatch 422）→ CI/attestation 仍缺；v0.3.0 bakeoff 需 Cursor 登录。
+
+## 2026-12-29 终局 · 计划文档闭环审计（§10）
+
+- 扫描 127 个 *.md；计划/指南类：指南 `docs/计划书/下一步改进指南.md`、`tasks/riper5_20261228_203811.md`、`tasks/weekly.md`、`reports/plan-doc-audit-2026-12-28.md`（报告）、`docs/archive/plans/20261228/`（已归档）。
+- 指南台账：已闭环 P2-101..105 / D-01..07（D-02 部分）/ Q1..Q6 / ACC-101..108；未闭环 P3-101（阻塞）、P3-103/104（未排期）、P3-105（待用户）、ACC-109（阻塞）、ACC-110（部分，attestation 缺）。
+- 结论：不可归档删除，保留；无删除动作。报告 `reports/plan-doc-audit-2026-12-29.md`；指南 §0.4 / §0.5 stale 订正。

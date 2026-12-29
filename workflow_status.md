@@ -283,3 +283,11 @@
 | 记忆更新 | audit-history / tested-scope / change-index / decisions 追加本轮；optimization-log 追加第 3 轮研究 backlog | 文件 |
 | 复审 | `evidence/REVIEW-postrelease.md` Round 2 **Approve** | 文件 |
 | 阻塞（不变） | Actions 被 GitHub 禁用（需 owner 在 Settings→Actions 重新启用）；v0.3.0 bakeoff 需 Cursor 登录 | — |
+
+---
+
+# workflow_status.md — 计划文档闭环审计（2026-12-29 终局审计）
+
+- 扫描 127 个 `*.md`（排除 node_modules/site/vendor/plugins/graft）；计划/指南类命中：`docs/计划书/下一步改进指南.md`、`tasks/riper5_20261228_203811.md`、`tasks/weekly.md`、`reports/plan-doc-audit-2026-12-28.md`（报告）、`docs/archive/plans/20261228/`（已归档）。
+- 指南任务台账：P2-101..P2-105、处刑 D-01..D-07、Q1..Q6、ACC-101..ACC-108 = 已闭环；P3-101 阻塞（Cursor 登录）、P3-103 / P3-104 未排期、P3-105 待用户（Q4 暂缓）、ACC-109 阻塞、ACC-110 部分（attestation 缺）。
+- 结论：仍含未闭环 → **不可归档删除**，保留；本轮无归档/删除动作。报告：`reports/plan-doc-audit-2026-12-29.md`；指南 §0.4 / §0.5 两处 stale 已订正。
