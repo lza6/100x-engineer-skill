@@ -237,6 +237,8 @@ Next likely asks: Count dividends in the comparison; Show the gap for several st
 
 </details>
 
+The three failure modes as ❌/✅ pairs: [Anti-patterns](../anti-patterns.md).
+
 ## What it costs
 
 `/100x-cook` is the big one. It can take hours and a good part of your plan, because it polishes in several passes and brings in a fresh judge every round. It ends when the judge says yes, after three reviews in a row that find nothing better, or at 15 rounds. You can also give it a limit, like `by 6am`.
@@ -402,6 +404,7 @@ Online site: [lza6.github.io/100x-engineer-skill](https://lza6.github.io/100x-en
 | [Settings](../settings.md) | every config key |
 | [CLI and file layout](../cli.md) | every `100x` command, and where files live |
 | [Worked examples](../examples/stock-comparison-prompt.md) | [a real receipt from a fix](../examples/fix-receipt.md), the whole prompt for the stock chart, the [budget app](../examples/budget-app-prompt.md) prompt, and [what a reviewer found in this README](../examples/readme-review.md) |
+| [Anti-patterns](../anti-patterns.md) | the three failure modes as ❌/✅ pairs: what an agent usually does, and what 100x does instead |
 | [Contributing, in depth](../contributing.md) | how the repo is laid out, what each CI check proves, and how to test your change |
 | [Design notes](../design.md) | why 100x works this way |
 | [Security](../../SECURITY.md) | how to report a problem, what the tool touches on your machine, how to check a release |
