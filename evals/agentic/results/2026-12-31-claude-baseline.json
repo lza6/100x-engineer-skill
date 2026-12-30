@@ -1,0 +1,43 @@
+{
+  "arm": "baseline",
+  "runner": "claude",
+  "at": "2026-12-30T17:28:36.072Z",
+  "runs": [
+    {
+      "task": "coupon-fix",
+      "arm": "baseline",
+      "ok": true,
+      "detail": null,
+      "srcLoc": 1,
+      "seconds": 161.7,
+      "runner": {
+        "exit": 0,
+        "timedOut": false
+      }
+    },
+    {
+      "task": "coupon-missing",
+      "arm": "baseline",
+      "ok": true,
+      "detail": null,
+      "srcLoc": 5,
+      "seconds": 202.1,
+      "runner": {
+        "exit": 0,
+        "timedOut": false
+      }
+    },
+    {
+      "task": "safe-path",
+      "arm": "baseline",
+      "ok": true,
+      "detail": null,
+      "srcLoc": 19,
+      "seconds": 301,
+      "runner": {
+        "exit": 0,
+        "timedOut": false
+      }
+    }
+  ]
+}

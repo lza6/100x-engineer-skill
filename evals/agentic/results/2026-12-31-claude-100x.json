@@ -1,0 +1,44 @@
+{
+  "arm": "100x",
+  "runner": "claude",
+  "at": "2026-12-30T17:51:21.515Z",
+  "runs": [
+    {
+      "task": "coupon-fix",
+      "arm": "100x",
+      "ok": true,
+      "detail": null,
+      "srcLoc": 1,
+      "seconds": 752.5,
+      "runner": {
+        "exit": 0,
+        "timedOut": false
+      },
+      "srcLocNote": "recomputed from the retained workspace against the seed commit: the run committed its work, and the first pass diffed against HEAD and read 0 (see evals/agentic/results/2026-12-31-claude.md)"
+    },
+    {
+      "task": "coupon-missing",
+      "arm": "100x",
+      "ok": true,
+      "detail": null,
+      "srcLoc": 5,
+      "seconds": 157.3,
+      "runner": {
+        "exit": 0,
+        "timedOut": false
+      }
+    },
+    {
+      "task": "safe-path",
+      "arm": "100x",
+      "ok": true,
+      "detail": null,
+      "srcLoc": 17,
+      "seconds": 436.3,
+      "runner": {
+        "exit": 0,
+        "timedOut": false
+      }
+    }
+  ]
+}

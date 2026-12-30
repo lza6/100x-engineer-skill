@@ -1,0 +1,23 @@
+{
+  "arm": "model-check",
+  "runner": "claude",
+  "at": "2026-12-30T18:01:14.263Z",
+  "runs": [
+    {
+      "task": "coupon-fix",
+      "arm": "model-check",
+      "ok": true,
+      "detail": null,
+      "srcLoc": 1,
+      "seconds": 223.7,
+      "runner": {
+        "exit": 0,
+        "timedOut": false,
+        "model": "claude-opus-5",
+        "costUsd": 0.7579079,
+        "turns": 6,
+        "durationMs": 209852
+      }
+    }
+  ]
+}
