@@ -46,7 +46,7 @@ npm run lint                       # the JavaScript against eslint.config.mjs
 node bin/100x.mjs validate --prose # skill structure, links, command names, prose
 ```
 
-然后开一个 pull request。保持只改一件事，并说明你如何检查的。CI 在 Ubuntu 和 macOS 上用 Node 22 和 24 运行快速测试和验证器，并在 Ubuntu 上用 Node 22 运行 linter。影响使用者行为的改动写进 `CHANGELOG.md` 的「未发布」一节。
+然后开一个 pull request。保持只改一件事，并说明你如何检查的。CI 在 Ubuntu 和 macOS 上用 Node 22 和 24 运行快速测试和验证器，并在 Ubuntu 上用 Node 22 运行 linter。影响使用者行为的改动写进 `CHANGELOG.md` 的 `[Unreleased]` 一节。
 
 ## 各部分的位置
 
