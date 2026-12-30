@@ -2030,3 +2030,29 @@ ts	id	event	commit	hash	note	result
 2026-12-30T18:51:35Z	audit-pass-needs-fresh-known-green	sync	e13f102	8e15f60ea3131307	scripts/audit-status.mjs comment dropped the removed 100x-bakeoff example; the verdict logic is unchanged, gates check passes	holds
 2026-12-30T18:51:36Z	audit-headline-pass-only-when-every-required-audit-passes	sync	e13f102	8e15f60ea3131307	scripts/audit-status.mjs comment dropped the removed 100x-bakeoff example; the verdict logic is unchanged, gates check passes	holds
 2026-12-30T18:51:36Z	audit-evaluate-covers-every-pair-and-changes-nothing	sync	e13f102	8e15f60ea3131307	scripts/audit-status.mjs comment dropped the removed 100x-bakeoff example; the verdict logic is unchanged, gates check passes	holds
+2026-12-30T19:06:16Z	survives-wipe	run	f7da82b	e198146a5d0f0b26	exit 0, 78.8 s	holds
+2026-12-30T19:07:35Z	survives-wipe	sync	f7da82b	e198146a5d0f0b26	lib/doctor.mjs dropped the helper-lock and provenance checks with the Cursor helper stack; lifecycle property re-run green under WSL Node 22	holds
+2026-12-30T19:07:35Z	no-cache-links	run	f7da82b	e198146a5d0f0b26	exit 0, 0 s	holds
+2026-12-30T19:07:35Z	no-cache-links	sync	f7da82b	e198146a5d0f0b26	lib/doctor.mjs dropped the helper-lock and provenance checks with the Cursor helper stack; lifecycle property re-run green under WSL Node 22	holds
+2026-12-30T19:07:36Z	links-into-copy	run	f7da82b	e198146a5d0f0b26	exit 0, 0 s	holds
+2026-12-30T19:07:36Z	links-into-copy	sync	f7da82b	e198146a5d0f0b26	lib/doctor.mjs dropped the helper-lock and provenance checks with the Cursor helper stack; lifecycle property re-run green under WSL Node 22	holds
+2026-12-30T19:07:36Z	copy-whole	run	f7da82b	e198146a5d0f0b26	exit 0, 0 s	holds
+2026-12-30T19:07:36Z	copy-whole	sync	f7da82b	e198146a5d0f0b26	lib/doctor.mjs dropped the helper-lock and provenance checks with the Cursor helper stack; lifecycle property re-run green under WSL Node 22	holds
+2026-12-30T19:07:36Z	clone-leaves-pkg	run	f7da82b	e198146a5d0f0b26	exit 0, 0.1 s	holds
+2026-12-30T19:07:36Z	clone-leaves-pkg	sync	f7da82b	e198146a5d0f0b26	lib/doctor.mjs dropped the helper-lock and provenance checks with the Cursor helper stack; lifecycle property re-run green under WSL Node 22	holds
+2026-12-30T19:07:36Z	dry-run-writes-nothing	run	f7da82b	e198146a5d0f0b26	exit 0, 0 s	holds
+2026-12-30T19:07:36Z	dry-run-writes-nothing	sync	f7da82b	e198146a5d0f0b26	lib/doctor.mjs dropped the helper-lock and provenance checks with the Cursor helper stack; lifecycle property re-run green under WSL Node 22	holds
+2026-12-30T19:07:37Z	rerun-changes-nothing	run	f7da82b	e198146a5d0f0b26	exit 0, 0 s	holds
+2026-12-30T19:07:37Z	rerun-changes-nothing	sync	f7da82b	e198146a5d0f0b26	lib/doctor.mjs dropped the helper-lock and provenance checks with the Cursor helper stack; lifecycle property re-run green under WSL Node 22	holds
+2026-12-30T19:07:37Z	uninstall-restores	run	f7da82b	e198146a5d0f0b26	exit 0, 0.1 s	holds
+2026-12-30T19:07:37Z	uninstall-restores	sync	f7da82b	e198146a5d0f0b26	lib/doctor.mjs dropped the helper-lock and provenance checks with the Cursor helper stack; lifecycle property re-run green under WSL Node 22	holds
+2026-12-30T19:07:37Z	ends-honestly	run	f7da82b	e198146a5d0f0b26	exit 0, 0.1 s	holds
+2026-12-30T19:07:37Z	ends-honestly	sync	f7da82b	e198146a5d0f0b26	lib/doctor.mjs dropped the helper-lock and provenance checks with the Cursor helper stack; lifecycle property re-run green under WSL Node 22	holds
+2026-12-30T19:07:37Z	keeps-owners-files	run	f7da82b	e198146a5d0f0b26	exit 0, 0 s	holds
+2026-12-30T19:07:38Z	keeps-owners-files	sync	f7da82b	e198146a5d0f0b26	lib/doctor.mjs dropped the helper-lock and provenance checks with the Cursor helper stack; lifecycle property re-run green under WSL Node 22	holds
+2026-12-30T19:07:38Z	writes-only-its-roots	run	f7da82b	e198146a5d0f0b26	exit 0, 0.1 s	holds
+2026-12-30T19:07:38Z	writes-only-its-roots	sync	f7da82b	e198146a5d0f0b26	lib/doctor.mjs dropped the helper-lock and provenance checks with the Cursor helper stack; lifecycle property re-run green under WSL Node 22	holds
+2026-12-30T19:07:38Z	failed-copy-leaves-old-install	run	f7da82b	e198146a5d0f0b26	exit 0, 0 s	holds
+2026-12-30T19:07:38Z	failed-copy-leaves-old-install	sync	f7da82b	e198146a5d0f0b26	lib/doctor.mjs dropped the helper-lock and provenance checks with the Cursor helper stack; lifecycle property re-run green under WSL Node 22	holds
+2026-12-30T19:07:38Z	uninstall-twice-changes-nothing	run	f7da82b	e198146a5d0f0b26	exit 0, 0 s	holds
+2026-12-30T19:07:38Z	uninstall-twice-changes-nothing	sync	f7da82b	e198146a5d0f0b26	lib/doctor.mjs dropped the helper-lock and provenance checks with the Cursor helper stack; lifecycle property re-run green under WSL Node 22	holds
