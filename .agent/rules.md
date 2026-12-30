@@ -1,10 +1,10 @@
 # .agent/rules.md — 本仓库的 Agent 工作规则
 
-> 最近更新：2026-12-28（VIBE 文档站收尾轮）。新会话开始先读本文件与 `.agent/memory/`，再读实际代码。
+> 最近更新：2026-12-31（skill-writing-guide 分支轮：加 `.agent/memory/index.md` 入口）。新会话开始先读本文件与 `.agent/memory/`，再读实际代码。
 
 ## 1. 先记忆、后动手
 
-1. 先读 `.agent/memory/audit-history.md`、`verified-scope.md`、`known-issues.md`、`tested-scope.md`、`decisions.md`，看「最近更新」判断是否过时。
+1. 先读 `.agent/memory/index.md`（一屏索引），再按它打开 `audit-history.md`、`verified-scope.md`、`known-issues.md`、`tested-scope.md`、`decisions.md`，看「最近更新」判断是否过时。
 2. 已过时的条目以实际文件/运行结果为准，并当场更新记忆；未过时的已验证项不重复跑。
 3. 先读 `.agent/skills/` 中匹配的技能（新增功能/发布/回滚/审查/审计/高并发），按其中的验收标准走。
 4. 所有任务以 `project_specs.md`、`workflow_status.md`、`test_ledger.md`、`verify/*.tsv` 为追踪与台账来源；不另起一套账。
