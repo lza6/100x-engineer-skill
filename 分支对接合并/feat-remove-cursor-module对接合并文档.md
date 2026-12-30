@@ -10,7 +10,7 @@
 | 仓库 / 工作树 | `C:\Users\Administrator.DESKTOP-EGNE9ND\Desktop\100x\.worktrees\remove-cursor-module`（worktree 在仓库外，主工作树 `Desktop\100x\100x-engineer-skill` 未动） |
 | 分支 | `feat/remove-cursor-module` |
 | merge-base（分支基点） | `da77a367f98de24217b683698b69482aabdbc91a` docs(plans): archive and remove the v0.2.2 guide after the user's decision |
-| `main` 在分支创建后的前进 | **5 个 commit**（2026-12-31 复核）：`abf17ad`（去原作者痕迹 + update guide）、`658fcdb`（copy install 修正 + 完成 de-brand）、`186e946`（rebrand 审计报告/证据）、`536556c`（**Release 0.2.3**：version + stamps + plugin copy）、`640285e`（install 页钉 0.2.3 校验和）。**当前 main HEAD = `640285e`**；冲突预演已按它复核（§7 冲突清单不变） |
+| `main` 在分支创建后的前进 | **5 个 commit**（2026-12-31 复核）：`abf17ad`（去原作者痕迹 + update guide）、`658fcdb`（copy install 修正 + 完成 de-brand）、`186e946`（rebrand 审计报告/证据）、`536556c`（**Release 0.2.3**：version + stamps + plugin copy）、`640285e`（install 页钉 0.2.3 校验和）。**核对时 main HEAD = `640285e`**；冲突预演已按它复核（§7 冲突清单不变）。提交收尾时 main 再前进 1 个 commit：`0aaa773` docs(audit) v0.2.3 release records（只动 `.agent/memory/`、`evidence/`、`project_specs.md`、`reports/`、`workflow_status.md`）；再跑预演冲突清单仍为 11 文件、合并树仍 0.2.3。**合并时以 §6 第 1 步重跑的 `merge-tree` 为准** |
 | 分支 commit（旧 → 新） | `e76b805` docs(plan): state guide through B-P1-1 · `e13f102` test(isolation): isolation-law 静态法则（B-P1-1）· `f7da82b` refactor: remove the Cursor helper stack, bakeoff and evals（B-P1-2 主体）· `1f48552` chore(verify): re-run the lifecycle rows · `dbaea4f` chore: restore the evidence screenshots the site e2e rewrote · `00cc7ba` docs: align the remaining 14-skill and helper wording with the removal（Critic 整改 + 分支对接文档与状态指南首次提交）· 本文件的 docs commit（审查记录回填 + main/版本引用刷新）为分支最后一个 commit |
 | 改动规模（`da77a36..dbaea4f`，不含本目录与状态指南） | 132 文件，+1242 −8133；`41 D / 89 M / 2 A`（新增 2 个文件 = `test/isolation-law.test.mjs`、`Agent工具链参考的结果计划指南.md`） |
 | 本分支覆盖的批次 | **B-P1-1**（测试隔离自检，L1）+ **B-P1-2**（彻底摘除 Cursor helper 栈，L3，用户拍板选项 1） |
@@ -280,7 +280,7 @@ git merge-tree --write-tree --name-only feat/remove-cursor-module main
 
 - 退出码 1（有冲突）；合并树可构建，**冲突文件 11 个**：`README.md`、`SECURITY.md`、`SECURITY.en.md`、`docs/design.md`、`docs/design.en.md`、`docs/i18n/README.en.md`、`docs/readme/readme.spec.json`、`lib/commands/index.mjs`、`skills/100x-bakeoff/SKILL.md`、`plugins/100x/skills/100x-bakeoff/SKILL.md`、`test/package.test.mjs`。
 - 其余全部自动合并（`docs/cli*`、`docs/settings*`、`docs/install*`、`docs/dsh*`、`docs/judge-commands*`、`docs/contributing*`、`docs/using*`、`docs/plans-and-setup*`、`docs/pipeline.en.md`、`.github/skills-audit-policy.json`、`package.json`、`skills/**`、`lib/**` 等 Auto-merging 成功）。
-- 2026-12-31 对 main=`640285e` 的复核：冲突文件仍为上述 11 个；合并树里 `package.json` 版本 = **0.2.3**（main 的 Release 0.2.3 自动合并；本分支没碰 `version` 字段），skills 的 `version: 0.2.3` stamps 与 `plugins/100x` 也自动合并。0.2.3 发布包构建于 `536556c`、**不含本分支**（见 §9）。
+- 2026-12-31 对 main=`640285e` / `0aaa773` 的复核：冲突文件仍为上述 11 个；合并树里 `package.json` 版本 = **0.2.3**（main 的 Release 0.2.3 自动合并；本分支没碰 `version` 字段），skills 的 `version: 0.2.3` stamps 与 `plugins/100x` 也自动合并。0.2.3 发布包构建于 `536556c`、**不含本分支**（见 §9）。
 
 ### 逐文件整合指引
 

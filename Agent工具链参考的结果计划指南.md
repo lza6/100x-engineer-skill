@@ -290,7 +290,7 @@
 | B-P1-2 台账处置 | verify | 40 stale：26 本地 run+sync；13 WSL lifecycle run+sync（完整搜索 1482 states）；closing-helpers retire + red 删除；fuzz-targets-hold amend covers；closing-shape/solo/words amend property；二次 8 行 run+sync；终态 `verify status` exit 0（109 holds / 4 waived / 0 stale） | 通过 | §6.3b；对接文档 §5.3 / 附录 A |
 | B-P1-2 只读静态门 | scripts | build-claude-plugin --check（current）、vendor-companions --check、harnesses-docs --check、readme-message --check、trust-badges --check、validate-spec 均 exit 0；`trust.mjs` skill-lint pass（audit-status 需联网 unverified、scorecard 未装 skipped） | 通过（2 项环境限制） | 本轮输出（2026-12-31） |
 | B-P1-2 文档站 | build + verify | `cd site && npm run build`（43 pages）；`verify-static` ok（42 routes / 1970 links / 0 anchor miss）；`verify-e2e` 40/40 | 通过 | 本轮输出（2026-12-31） |
-| B-P1-2 冲突预演 | merge-tree | 对 main=`640285e`（2026-12-31 复核；更早对 `658fcdb` 结果相同）：11 个冲突文件 + 逐文件整合指引 | 记录 | 对接文档 §7 |
+| B-P1-2 冲突预演 | merge-tree | 对 main=`0aaa773`（2026-12-31 最终核对；此前 `640285e`/`658fcdb` 结果相同）：11 个冲突文件 + 逐文件整合指引 | 记录 | 对接文档 §7 |
 | B-P1-2 Critic / Evaluator | 子 Agent | 见 §Review Findings | 见下 | §Review Findings |
 
 ## Review Findings
@@ -325,7 +325,7 @@
 - 已完成：B0（2026-12-30）；B-P1-1 DONE；**B-P1-2 DONE**（分支 `feat/remove-cursor-module`：`f7da82b` 主体、`1f48552` 台账、`dbaea4f` 截图还原、docs commit；全部门禁通过，见 §6.3b 与 Validation Matrix）。
 - 下一步动作：**等用户合并指令**。合并步骤、11 个冲突文件预演与逐文件整合办法、回滚、上线注意都在 `分支对接合并/feat-remove-cursor-module对接合并文档.md`（§6 合并步骤、§7 冲突预判）。
 - 停点：用户明确说「合并」后，按对接文档 §6 在 main 上 merge、解冲突、复跑门禁；**在此之前不合并、不 push**。
-- 合并后口径提醒：main 的 `abf17ad` 已删 `upstream` 命令（`658fcdb` 完成 de-brand；`186e946/536556c/640285e` 是审计与 0.2.3 发版，不动命令面），合并后 CLI 为 **29 个命令**（本文件 §6.3b 的「30」是分支口径）。
+- 合并后口径提醒：main 的 `abf17ad` 已删 `upstream` 命令（`658fcdb` 完成 de-brand；`186e946/536556c/640285e/0aaa773` 是审计与 0.2.3 发版记录，不动命令面），合并后 CLI 为 **29 个命令**（本文件 §6.3b 的「30」是分支口径）。
 
 ---
 
@@ -621,7 +621,7 @@
 - **行为结论**：CLI 33→30（合并 main 后 **29**，main 已删 `upstream`）；skills 14→13；settings 删 `helper.only`/`helper.ceiling`/`budget.tokens`（旧配置 `helper` 段 → `config validate` 输出 `warn helper unknown setting, ignored`，不生效不崩溃；`config set helper.*` 被拒）；`review-call` 不再有 `startInCursor` 行、接受 `contextWindow=1m`；closing line 无 helper 计数（普通运行恒 `no helpers`，只记 judge）；`status` 无 spend 行；`solo-check` 不读 `helpers.jsonl`；pins 仅 Playwright；dsh 无 `X100_CURSOR_LOGS`。
 - **台账（实测 40 行 stale，超过 §6.3a 预估 31 行——test/ 文件也在多行 covers 里）**：26 行本地 `verify run`+`sync`；13 行 lifecycle 在 WSL Ubuntu（Node v22.23.2，分支 clone）`run`+`sync`（首个属性跑完整搜索 1482 states，其余 12 项命中 `verify/.cache` 缓存；13/13 pass）；`closing-helpers` retire（`verify/red/closing-helpers.txt` 同删）；`fuzz-targets-hold` amend covers；`closing-shape/solo/words` amend property；`verify/closing-line.check.mjs` 重写为 helper-free（网格 73080→66360 例，5 组全过）；最后文案改动后二次 8 行（trust-×5、audit-×3）`run`+`sync`。终态 `node bin/100x.mjs verify status` → **exit 0：109 holds / 4 waived / 0 stale / 0 broken**。
 - **验证（实跑）**：`X100_FAST=1 node --test --test-concurrency=2 test/*.test.mjs` → tests 1124 / pass 1073 / fail 0 / skip 51 / exit 0；`npx eslint .` exit 0；`validate` 与 `validate --prose` ok；定向 `apps` 7/7、`dsh-plugin+trust+security-doc+trust-audit-status` 48/48；静态门 6 项 exit 0（plugin current / vendor-companions / harnesses-docs / readme-message / trust-badges / validate-spec）+ `trust.mjs` skill-lint pass（audit-status 需联网 unverified、scorecard 未装 skipped）；site：build 43 pages、verify-static ok（42 routes / 1970 links / 0 anchor miss）、verify-e2e 40/40。
-- **文档**：`分支对接合并/README.md`（命名规则 + 10 章规范）+ `分支对接合并/feat-remove-cursor-module对接合并文档.md`（10 章 + 附录；含 `merge-tree` 对 main=`640285e` 的 **11 个冲突文件**预演与逐文件整合指引、合并步骤、回滚、上线注意、已知限制）。
+- **文档**：`分支对接合并/README.md`（命名规则 + 10 章规范）+ `分支对接合并/feat-remove-cursor-module对接合并文档.md`（10 章 + 附录；含 `merge-tree` 对 main=`0aaa773` 的 **11 个冲突文件**预演与逐文件整合指引、合并步骤、回滚、上线注意、已知限制）。
 - **故意保留**：`lib/apps.mjs` 的 `cursor` 安装目标行；`100x` 永不读 `CURSOR_API_KEY` 的承诺 + trust.test 扫描；SECURITY 历史审计标题；历史日志/归档/审计快照 fixtures 中的 `100x-bakeoff` 字样（详见对接文档 §10）。
 - **未做 / 限制**：分支不 bump 版本号（合并时 main 已发 0.2.3，**不含本分支**；合并后发版须 bump 0.2.4，见对接文档 §9）、不发布、不部署、不 push（等用户合并指令）；非 fast 全量 `npm test` 未跑；`trust.mjs` 两项环境限制；CRLF/编码等基线约定未动。
 - **回滚**：不合并即回滚；`git revert -m 1 <merge commit>`（对接文档 §8）。
@@ -692,7 +692,7 @@
 > 2026-12-31 状态：**B-P1-1 DONE；B-P1-2 DONE**（分支 `feat/remove-cursor-module`，全部验收通过，见 §6.3b）；**停在合并门，等用户合并指令**。
 
 1. **当前状态**：分支工作完成；未合并、未 push。用户一声「合并」→ 按 `分支对接合并/feat-remove-cursor-module对接合并文档.md` §6 在 main 合并。
-2. **合并入口**：对接文档 §6（合并步骤）+ §7（`merge-tree` 对 main=`640285e` 的 11 个冲突文件与逐文件整合指引）。**合并后 CLI = 29 命令**（main 的 `abf17ad` 已删 `upstream`，与本分支删的 3 个叠加）。**版本注意**：main 已发 0.2.3（不含本分支）；合并后发版须 bump 0.2.4 并更新 install 页校验和（对接文档 §9）。
+2. **合并入口**：对接文档 §6（合并步骤）+ §7（`merge-tree` 对 main=`0aaa773` 的 11 个冲突文件与逐文件整合指引；合并时按 §6 第 1 步重跑）。**合并后 CLI = 29 命令**（main 的 `abf17ad` 已删 `upstream`，与本分支删的 3 个叠加）。**版本注意**：main 已发 0.2.3（不含本分支）；合并后发版须 bump 0.2.4 并更新 install 页校验和（对接文档 §9）。
 3. **合并后必须复跑**：fast 全量测试、eslint、validate + prose、`verify status`（exit 0）、6 项静态门、site build + verify-static；重跑 E2E 后记得还原 `evidence/screenshots`。
 4. **回滚**：不合并即回滚；合并后 `git revert -m 1 <merge commit>`（对接文档 §8）。
 5. **需用户拍板**：只剩合并（及是否 push / 发版 bump 0.3.0，属发布流程，不在本分支）。
