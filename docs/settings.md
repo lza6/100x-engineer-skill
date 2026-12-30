@@ -11,7 +11,7 @@
 | `review.enabled` | `true` | 运行第二模型评审。 |
 | `review.provider`, `review.model` | 无，无 | 由谁评审。100x 不硬编码任何厂商。`100x-setup` 会从你应用自身的模型列表中推荐一个。模型会变，所以这是配置项，绝不硬编码在技能里。 |
 | `review.options` | 无 | 原样传给评审者。可以是模型接受的任意键。 |
-| `review.command` | 无 | 评审者作为 shell 命令的写法，适用于任何带命令行的应用。仅限全局配置。Claude Code、Cursor CLI、Codex、Gemini CLI 和 opencode 的命令模板在[评审命令页面](judge-commands.md)中，该页面不随插件发布。在 Cursor 上使用该页面中的 SDK 命令行，而不是 Cursor CLI 那一行。Antigravity 的命令行在 [agy 页面](judge-agy.md)中，同样不放进技能内。 |
+| `review.command` | 无 | 评审者作为 shell 命令的写法，适用于任何带命令行的应用。仅限全局配置。Claude Code、Cursor CLI、Codex、Gemini CLI 和 opencode 的命令模板在[评审命令页面](judge-commands.md)中，该页面不随插件发布。Antigravity 的命令行在 [agy 页面](judge-agy.md)中，同样不放进技能内。 |
 | `review.fallbackModel`, `review.fallbackOptions` | 无，无 | 当第一个评审者无法启动时尝试使用，带自己的选项。 |
 | `review.rounds` | `2` | 评审轮数上限。为 1 或 2 时，每轮查看所有内容，且第一轮无问题就会结束评审。为 3 或以上时，审查视角先覆盖代码，再覆盖 UI 和 UX，最后一轮始终是发布测试。某一轮无问题会跳过该视角剩余的轮次。只要还有计划中的轮次未运行，`100x finish` 就会拒绝，除非时间已经不够。 |
 | `review.grind` | `false` | 为 `true` 时，只要还没有评审者表示已可发布且没有阻塞项和重大发现，就会在常规轮次之后继续规划一次发布测试。`100x-grind` 技能会为项目设置它。连续三次发布测试都没有带来比目前最好的结果更好的改动时停止，或在 15 轮时停止。只要还有计划中的轮次，`100x finish` 就会拒绝，除非时间已经不够。 |

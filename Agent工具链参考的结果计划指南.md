@@ -3,7 +3,7 @@
 > 本任务是《单仓库参考对标、差距审计与渐进改造工作流（最终优化版 v2）》的 Phase A 产物。
 > 主项目：`100x-engineer-skill` v0.2.2 — `C:\Users\Administrator.DESKTOP-EGNE9ND\Desktop\100x\100x-engineer-skill`
 > 参考仓库：`https://github.com/rtk-ai/rtk` @ `develop` `71ee8894753c3069f1d7170af8018e20cae2e998`
-> 阶段：Phase A（ANALYSIS_ONLY）· 2026-12-30 · 本文件不含密码、令牌、密钥、Cookie 或个人信息。
+> 阶段：Phase A（ANALYSIS_ONLY）· 2026-12-30 → Phase B 分支实施（branch `feat/remove-cursor-module`：B-P1-1 + B-P1-2 均 DONE，独立 Critic + Evaluator 已过，**等用户合并指令**）· 2026-12-31 · 本文件不含密码、令牌、密钥、Cookie 或个人信息。
 
 ---
 
@@ -18,18 +18,19 @@
 - 克隆时间：2026-12-30 14:08 (+0800)
 - 临时克隆目录：`C:\Users\Administrator.DESKTOP-EGNE9ND\AppData\Local\Temp\ref-repo-audit-rtk`（Git Bash：`/tmp/ref-repo-audit-rtk`，不在主项目内）
 - 是否浅克隆：**是**（`git clone --depth 50`；`git rev-parse --is-shallow-repository` = `true`；因 merge 图带入 2749 个可见 commit。**限制**：更早历史与早期 tag 不可见，结论全部基于 HEAD 树）
-- 当前阶段：Phase A → B0 拍板 → **B-P1-1 DONE（Critic R3 Approve；Evaluator PASS）**；**B-P1-2 已按选项 1「彻底摘除」批准，实施前输出见 §6.3a，状态 READY（未开始代码改动）**。
+- 当前阶段：Phase A → B0 拍板 → B-P1-1 DONE → **B-P1-2 DONE（分支 `feat/remove-cursor-module`，工作树 `Desktop\100x\.worktrees\remove-cursor-module`；结果见 §6.3b）**；**停在「等用户合并指令」**（未合并 main、未 push；对接文档 `分支对接合并/feat-remove-cursor-module对接合并文档.md`）。
 - B0 拍板记录（2026-12-30，AskUserQuestion 四问）：① **批准 B-P1-1**（测试隔离自检，L1，仅 `test/` 新增 1 个测试文件）；② **对标意图 = 借工程纪律**（不把 token 压缩/hook 改写当作 100x 要补的功能差距）；③ **Actions 不恢复**，门禁全部本地跑；④ **Cursor/bakeoff 模块移除、不再排期**（新批次 B-P1-2；原「bakeoff 阻塞（Cursor 登录）」与 B-P2-1 口径页随之作废）。
-- 当前授权（B0 后）：B-P1-1 范围内修改 `test/`（新增 1 文件）；不改 lib/、docs/、配置、CI。B-P1-2 范围待边界拍板后执行。不修改参考仓库；不提交、不推送、不发布、不部署。
+- 当前授权（2026-12-30 起）：Phase B 分支实施全量授权（B-P1-1 + B-P1-2 选项 1 彻底摘除；分支内可 commit）；**不 push、不合并 main、不发布、不部署**——用户原话「最后等我合并指令哈」。
 - 成功标准：九部分报告 + 附录完整落盘于本文件；主要结论带证据（file:line / 命令输出）与置信度（DIRECT / INFERENCE / UNVERIFIED）；停在实施审批门（B0）。
-- 停止条件：Phase A 完成即停；未获用户批准不进入 Phase B。
+- Phase B 成功标准（2026-12-31 达成）：B-P1-1 与 B-P1-2 的验收标准逐条有实跑证据（§Validation Matrix / §6.3b），独立 Critic + Evaluator 通过，`分支对接合并/feat-remove-cursor-module对接合并文档.md` 写全（含 merge-tree 冲突预演）；合并本身等用户指令。
+- 停止条件：Phase A 完成即停；Phase B 批次完成并出新分支对接文档后停在合并门。
 - 动态状态文件名与领域关键词：`Agent工具链参考的结果计划指南.md` / 领域关键词 `Agent工具链`
 - 已避让的其他 `*参考的结果计划指南.md`：**无**（`find Desktop/100x -maxdepth 2 -name '*参考的结果计划指南*'` 零命中；本目录此前不存在任何此类文件）
 
 ## State File Naming
 
 - 本次领域关键词：`Agent工具链`（两个仓库同属 AI 编程代理的工具链：CLI + 多代理分发 + 文档 + 证据/统计）
-- 本任务状态文件路径：`C:\Users\Administrator.DESKTOP-EGNE9ND\Desktop\100x\100x-engineer-skill\Agent工具链参考的结果计划指南.md`
+- 本任务状态文件路径：分支工作树 `C:\Users\Administrator.DESKTOP-EGNE9ND\Desktop\100x\.worktrees\remove-cursor-module\Agent工具链参考的结果计划指南.md`（合并后落在主项目根同名路径）
 - 已发现的其他分析指南及避让说明：无。检查范围：`Desktop\100x\` 下一层（`100x-engineer-skill/`、`_scratch/`、`graft/`、`proofwall/`）与本项目根目录。
 - 是否存在命名冲突及处理方式：无冲突，直接使用 `<领域关键词>参考的结果计划指南.md`，未加日期后缀。
 
@@ -46,18 +47,20 @@
 | A6 | 协调者 | 差距分析与迁移分级 | A5 | §4 / §5 | 每条差距先核对主项目等价实现 | DONE |
 | A7 | 协调者 | 路线图与全栈方案 | A6 | §6 / §7 | 批次可回滚、可验证 | DONE |
 | A8 | 协调者 | 九部分报告与附录落盘，停审批门 | A7 | 本文件（Phase A 全文） | `rg '__PART'` 零残留；`wc -l` 记录 | DONE |
-| B0 | 用户 | 批准/否决实施批次 | A8 | 批准范围 | 用户明确答复 | PENDING |
-| B-P1-1 | Builder（获批后） | 测试隔离自检静态守卫（候选，见 §6） | B0 | test/ 新增守卫测试 | 见 Validation Matrix | PENDING |
-| B-P2-* | - | 仅记录项（口径页 / 产品向），默认不排期 | B0 | - | - | PENDING |
+| B0 | 用户 | 批准/否决实施批次 | A8 | 批准范围 | 用户明确答复（2026-12-30 四问 + 边界选项 1） | DONE |
+| B-P1-1 | Builder | 测试隔离自检静态守卫 | B0 | `test/isolation-law.test.mjs`（205 行） | 见 Validation Matrix | DONE（Critic R3 Approve；Evaluator PASS） |
+| B-P1-2 | Builder | 移除 Cursor helper 栈 / bakeoff / eval（彻底摘除） | 选项 1 拍板 + 分支指令 | 分支 `feat/remove-cursor-module`（132 文件 +1242 −8133；见 §6.3b） | 见 Validation Matrix / §6.3b | DONE（Critic + Evaluator 见 §Review Findings；停在合并门） |
+| B-P2-* | - | 仅记录项（B-P2-1 已 CANCELLED；B-P3-1 产品向） | B0 | - | - | CANCELLED / 记录 |
 
 ## End-to-End Plan
 
 | 阶段/批次 | 优先级 | 目标 | 依赖 | 涉及模块 | 验收标准 | 回滚方式 | 状态 |
 |---|---|---|---|---|---|---|---|
 | Phase A | P0（流程） | 分析、对标、差距、路线图 | - | 全仓库 | 九部分报告 + 状态文件（本文件） | 不修改源码；删除本文件即完全回滚 | DONE |
-| B0 | 审批 | 用户确认实施范围 | Phase A | - | 用户明确批准 | 不进入 Phase B | PENDING |
-| B-P1-1 | P1 | 测试隔离自检（候选：sandbox 自扫描守卫） | B0 | `test/`（新增 1 文件） | 新测试单文件通过 + 负例失败 + 既有测试不受影响 | 删除新增文件 / `git revert` | PENDING |
-| B-P2-1 | P2 | 文档口径页（v0.3.0 bakeoff 数字落地时再写）——仅记录，不排期 | B0 + bakeoff 解锁 | `docs/` | - | - | PENDING（记录） |
+| B0 | 审批 | 用户确认实施范围 | Phase A | - | 用户明确批准 | 不进入 Phase B | DONE |
+| B-P1-1 | P1 | 测试隔离自检（sandbox 自扫描守卫） | B0 | `test/isolation-law.test.mjs` | 新测试单文件通过 + 负例失败 + 既有测试不受影响 | 删除新增文件 / `git revert` | DONE（e13f102） |
+| B-P1-2 | P1 | 彻底摘除 Cursor helper 栈 / bakeoff / eval + 引用方重写 | 选项 1 拍板 | 132 文件（41 D / 89 M / 2 A） | 见 §6.3b、§5 | `git revert` / 不合并即回滚 | DONE（分支 `feat/remove-cursor-module`，等用户合并指令） |
+| B-P2-1 | P2 | 文档口径页——**CANCELLED**（依赖 bakeoff 数字；用户裁定移除 Cursor/bakeoff） | — | `docs/` | - | - | CANCELLED |
 | B-P3-1 | P3 | 产品向参考（editions 分层 / learn / discover）——仅记录 | — | — | — | — | PENDING（记录） |
 
 > 规则：P0 未闭环不得跳过先做 P2。本表 P0 无实施项（见 §6：参考仓库未暴露主项目 P0 级缺陷），B0 批准后可直接进入 B-P1-1。
@@ -257,7 +260,7 @@
 | 批次 | 目标 | 优先级 | 涉及文件 | 依赖 | 风险 | 回滚 | 当前状态 |
 |---|---|---|---|---|---|---|---|
 | B-P1-1 | 测试隔离自检（sandbox 自扫描守卫）：`test/*.test.mjs` 里每个 `cli()` 调用必须带 env（sandbox）；只读命令（help/version/ref/--help）豁免；直接 `spawn(...BIN...)` 必须带 env；扫描器自带正反例自测；扫描器把自身文件跳过；词法掩码（注释/引号/模板/正则） | P1 | `test/isolation-law.test.mjs`（新文件，205 行）；不改 lib/ 与既有测试 | B0 批准（2026-12-30） | L1 | 删除新增文件 / `git revert` | **DONE**：Critic R1 Approve→R2 Request Changes（正则掩码 BLOCKER）→修复→R3 Approve；Evaluator PASS |
-| B-P1-2 | 移除 Cursor SDK 相关模块（helper / cursor-sdk / helper-lock / provenance / review-verify / delegate / receipt / eval 整套 / 100x-bakeoff 技能 及引用方重写） | P1 | 用户已拍板选项 1「彻底摘除」；实施前输出见 §6.3a（删 ~24 文件 + 改 ~20 引用方 + 6 skills + docs 双语 + plugins/site 重建 + 台账 31 行处置） | 用户选项 1 拍板（2026-12-30） | L3 | `git checkout -- . && git clean -fd` / 逐文件 restore | **READY**（已授权，未开始代码改动） |
+| B-P1-2 | 移除 Cursor helper 栈 / bakeoff / eval 整套（彻底摘除）并重写引用方 | P1 | 分支 `feat/remove-cursor-module`：41 文件删除（lib 10 + commands 3 + eval/9 + skills/evals/scripts + 测试 13 + red 1）、89 文件修改、2 文件新增；结果与数字见 §6.3b | 用户选项 1 拍板 + 分支指令（2026-12-30/31） | L3 | `git revert`（见对接文档 §8）/ 不合并 | **DONE**：分支上所有门禁通过（§6.3b、Validation Matrix）；Critic + Evaluator 见 §Review Findings；**等用户合并指令** |
 | B-P2-1 | ~~v0.3.0 benchmark 口径页~~ **CANCELLED**（依赖 bakeoff 数字；用户裁定移除 Cursor/bakeoff） | — | — | — | — | — | CANCELLED |
 | B-P3-1 | 产品向参考（editions 分层 / learn / discover）仅记录，不排期 | P3 | — | — | — | — | PENDING（记录） |
 
@@ -280,6 +283,15 @@
 | B-P1-1 掩码失明量化 | node -e | `codeOnly` 统计 98 文件：702 `cli(`，masked 0（修复前 253/702）；codeOnly 长度 1:1 | 通过 | 本轮输出（2026-12-30） |
 | B-P1-1 Critic | 独立子 Agent | R1 Approve；R2 Request Changes（BLOCKER 已修）；R3 Approve | 通过（3 轮闭环） | §Review Findings |
 | B-P1-1 启发式探针 | node -e | `return /x/`、`a / b`、`x => /re/`、`) / 2`、regex+--help 5 例 | ok 5/5 | 本轮输出（2026-12-30） |
+| B-P1-2 全量 fast 测试 | node:test | `X100_FAST=1 node --test --test-concurrency=2 test/*.test.mjs` | tests 1124 / pass 1073 / fail 0 / skip 51，exit 0（~16 min） | 本轮输出（2026-12-31） |
+| B-P1-2 lint / validate | eslint / validate | `npx eslint .` exit 0；`node bin/100x.mjs validate` ok；`validate --prose` ok | 通过 | 本轮输出（2026-12-31） |
+| B-P1-2 定向测试 | node:test | `test/apps.test.mjs` 7/7；`dsh-plugin+trust+security-doc+trust-audit-status` 48/48 | 通过 | 本轮输出（2026-12-31） |
+| B-P1-2 closing-line 检查器 | check 脚本 | `node verify/closing-line.check.mjs`：light/shape/words/pure 各 66360 例、solo 22120 例，全 pass | 通过 | 本轮输出（2026-12-31） |
+| B-P1-2 台账处置 | verify | 40 stale：26 本地 run+sync；13 WSL lifecycle run+sync（完整搜索 1482 states）；closing-helpers retire + red 删除；fuzz-targets-hold amend covers；closing-shape/solo/words amend property；二次 8 行 run+sync；终态 `verify status` exit 0（109 holds / 4 waived / 0 stale） | 通过 | §6.3b；对接文档 §5.3 / 附录 A |
+| B-P1-2 只读静态门 | scripts | build-claude-plugin --check（current）、vendor-companions --check、harnesses-docs --check、readme-message --check、trust-badges --check、validate-spec 均 exit 0；`trust.mjs` skill-lint pass（audit-status 需联网 unverified、scorecard 未装 skipped） | 通过（2 项环境限制） | 本轮输出（2026-12-31） |
+| B-P1-2 文档站 | build + verify | `cd site && npm run build`（43 pages）；`verify-static` ok（42 routes / 1970 links / 0 anchor miss）；`verify-e2e` 40/40 | 通过 | 本轮输出（2026-12-31） |
+| B-P1-2 冲突预演 | merge-tree | 对 main=658fcdb：11 个冲突文件 + 逐文件整合指引 | 记录 | 对接文档 §7 |
+| B-P1-2 Critic / Evaluator | 子 Agent | 见 §Review Findings | 见下 | §Review Findings |
 
 ## Review Findings
 
@@ -298,11 +310,16 @@
 - Evaluator **PASS**（见 §6.2）。
 - 残余 NOTE：上述两条启发式边界；全量 `npm test` 未跑（L1 范围）。
 
+**B-P1-2（2026-12-31，分支 `feat/remove-cursor-module`）**
+
+<!-- __B12REVIEW__ -->
+
 ## Next Gate
 
-- 已完成：B0 四问拍板（2026-12-30）；**B-P1-1 DONE**（Critic R3 Approve、Evaluator PASS）；B-P1-2 用户已选「选项 1 彻底摘除」，实施前输出固化于 §6.3a。
-- 下一步动作：**执行 B-P1-2**（按 §6.3a 的 Stage 1→6 顺序；含 31 行台账处置、13 行 lifecycle 需 WSL 重跑）。无需再问用户（选项 1 即授权）。
-- 停点：B-P1-2 完成后按其验收（受影响测试单文件 → 收尾全量 `npm run test:fast` → 9 项只读校验 → `verify status` exit 0 → plugins/site 重建）走 Critic → Evaluator → 更新本文件。
+- 已完成：B0（2026-12-30）；B-P1-1 DONE；**B-P1-2 DONE**（分支 `feat/remove-cursor-module`：`f7da82b` 主体、`1f48552` 台账、`dbaea4f` 截图还原、docs commit；全部门禁通过，见 §6.3b 与 Validation Matrix）。
+- 下一步动作：**等用户合并指令**。合并步骤、11 个冲突文件预演与逐文件整合办法、回滚、上线注意都在 `分支对接合并/feat-remove-cursor-module对接合并文档.md`（§6 合并步骤、§7 冲突预判）。
+- 停点：用户明确说「合并」后，按对接文档 §6 在 main 上 merge、解冲突、复跑门禁；**在此之前不合并、不 push**。
+- 合并后口径提醒：main 的 `abf17ad/658fcdb` 已删 `upstream` 命令，合并后 CLI 为 **29 个命令**（本文件 §6.3b 的「30」是分支口径）。
 
 ---
 
@@ -509,8 +526,8 @@
 | 0 | Phase A | 流程 | 分析/对标/差距/路线图（本文件 §1–§9） | — | — | **DONE** |
 | 1 | B0 | 审批门 | 2026-12-30 AskUserQuestion 四问拍板：批准 B-P1-1；意图=借工程纪律；Actions 不恢复；Cursor/bakeoff 移除 | Phase A | — | **DONE** |
 | 2 | B-P1-1 | P1 | 测试隔离自检静态守卫（`test/isolation-law.test.mjs`） | B0 | L1 | **DONE**（Critic R3 Approve；Evaluator PASS） |
-| 3 | B-P1-2 | P1 | 移除 Cursor SDK 相关模块（彻底摘除） | 用户选项 1 拍板 | L3 | **READY**（已授权；实施前输出 §6.3a；未开始代码改动） |
-| 4 | 收尾 | — | 最终验收（§6.6）+ 交付摘要写入本文件 | 所有被批准批次 DONE | — | PENDING |
+| 3 | B-P1-2 | P1 | 移除 Cursor helper 栈 / bakeoff / eval（彻底摘除 + 引用方重写） | 用户选项 1 拍板 + 分支指令 | L3 | **DONE**（分支 `feat/remove-cursor-module`；§6.3b；等合并指令） |
+| 4 | 收尾 | — | 最终验收（§6.6）+ 交付摘要写入本文件 + 对接文档 `分支对接合并/` | 所有被批准批次 DONE | — | **DONE**（2026-12-31；停在合并门） |
 | — | B-P2-1 口径页 | P2 | **CANCELLED**（依赖 bakeoff 数字；用户裁定移除 Cursor/bakeoff） | — | — | CANCELLED |
 | — | B-P3-1 | P3 | editions/learn/discover 等——仅记录，不排期 | — | — | 记录 |
 
@@ -538,7 +555,7 @@
 
 **其他 P1 候选（落选，记录原因）**：check-test-presence 照搬 → 否决（无 PR、Actions 已裁定不恢复、26/111 按名口径）；文档示例即测试 → 已具备（readme-spec + validate；fix-receipt 是历史快照）；capability 矩阵 shell 列 → 否决（72 app 调研成本高、不可验证措辞违背仓库纪律）。
 
-### 6.3 P1 —— B-P1-2 移除 Cursor SDK 相关模块（用户裁定：选项 1 彻底摘除；READY）
+### 6.3 P1 —— B-P1-2 移除 Cursor SDK 相关模块（用户裁定：选项 1 彻底摘除；**DONE**，结果见 §6.3b）
 
 - **做什么**（依据用户 2026-12-30 裁定）：把 Cursor 相关模块从项目移除、不再排期。
 - **只读盘点（2026-12-30，DIRECT）**：
@@ -549,9 +566,9 @@
   - 选项 1「彻底摘除」：删 helper 命令 + cursor-sdk + helper-lock + provenance + review-verify + eval 整套 + 100x-bakeoff 技能，重写 config/doctor/delegate/receipt/review 引用方。L2→L3；验证=受影响测试单文件 + eslint + `validate --prose` + `verify status` + plugins/site 重建；回滚=git revert。
   - 选项 2「只摘评估面」：删 eval 命令 + lib/eval + evals/ + 100x-bakeoff 技能 + 相关测试/文档；保留 helper/provenance。L2。
   - 选项 3「只停排期」：不动代码，仅在计划/文档标记移除。L0。
-- **拍板（2026-12-30）**：用户选 **选项 1「彻底摘除」** → 状态 **READY（已授权，未开始代码改动）**。
+- **拍板（2026-12-30）**：用户选 **选项 1「彻底摘除」** → 在分支 `feat/remove-cursor-module` 实施，**DONE**（实绩见 §6.3b）。
 
-### 6.3a B-P1-2 实施前输出（B2，2026-12-30）
+### 6.3a B-P1-2 实施前输出（B2，2026-12-30；计划留存，实绩见 §6.3b）
 
 **目标**：把 Cursor SDK 相关模块从项目彻底摘除并重写引用方，让 `node --test`、`validate --prose`、`verify status` 复绿。
 
@@ -591,6 +608,18 @@
 
 **验证方式 / 回滚**：见上；回滚 `git checkout -- . && git clean -fd`（或逐文件 restore）。**风险等级 L3**。**需额外审批**：否（选项 1 已批）。
 
+### 6.3b B-P1-2 结果（2026-12-31，分支 `feat/remove-cursor-module`）
+
+- **分支与提交**：worktree `Desktop\100x\.worktrees\remove-cursor-module`（基线 `da77a36`，仓库外 worktree，主工作树未动）；commit 链：`e76b805`（状态指南到 B-P1-1）→ `e13f102`（B-P1-1 isolation-law）→ `f7da82b`（B-P1-2 主体）→ `1f48552`（lifecycle 台账刷新）→ `dbaea4f`（还原 site e2e 改写的 6 张 evidence 截图）→ docs commit（本文件 + `分支对接合并/`）。**未合并 main、未 push**。
+- **实际改动**：`git diff --shortstat da77a36..dbaea4f` = **132 files, +1242 −8133**（41 D / 89 M / 2 A）；另有 `分支对接合并/README.md` + 对接文档 + 本文件更新。删除 41 文件（比 §6.3a 盘点多出：eval 测试 ×6、插件内 bakeoff SKILL、`verify/red/closing-helpers.txt`、fuzz 种子、spend/receipt/delegate 等）；`test/*.test.mjs` 89 个（原 98 + isolation-law）；doctor 实测 25 项（原 27）。
+- **行为结论**：CLI 33→30（合并 main 后 **29**，main 已删 `upstream`）；skills 14→13；settings 删 `helper.only`/`helper.ceiling`/`budget.tokens`（旧配置 `helper` 段 → `config validate` 输出 `warn helper unknown setting, ignored`，不生效不崩溃；`config set helper.*` 被拒）；`review-call` 不再有 `startInCursor` 行、接受 `contextWindow=1m`；closing line 无 helper 计数（普通运行恒 `no helpers`，只记 judge）；`status` 无 spend 行；`solo-check` 不读 `helpers.jsonl`；pins 仅 Playwright；dsh 无 `X100_CURSOR_LOGS`。
+- **台账（实测 40 行 stale，超过 §6.3a 预估 31 行——test/ 文件也在多行 covers 里）**：26 行本地 `verify run`+`sync`；13 行 lifecycle 在 WSL Ubuntu（Node v22.23.2，分支 clone）`run`+`sync`（首个属性跑完整搜索 1482 states，其余 12 项命中 `verify/.cache` 缓存；13/13 pass）；`closing-helpers` retire（`verify/red/closing-helpers.txt` 同删）；`fuzz-targets-hold` amend covers；`closing-shape/solo/words` amend property；`verify/closing-line.check.mjs` 重写为 helper-free（网格 73080→66360 例，5 组全过）；最后文案改动后二次 8 行（trust-×5、audit-×3）`run`+`sync`。终态 `node bin/100x.mjs verify status` → **exit 0：109 holds / 4 waived / 0 stale / 0 broken**。
+- **验证（实跑）**：`X100_FAST=1 node --test --test-concurrency=2 test/*.test.mjs` → tests 1124 / pass 1073 / fail 0 / skip 51 / exit 0；`npx eslint .` exit 0；`validate` 与 `validate --prose` ok；定向 `apps` 7/7、`dsh-plugin+trust+security-doc+trust-audit-status` 48/48；静态门 6 项 exit 0（plugin current / vendor-companions / harnesses-docs / readme-message / trust-badges / validate-spec）+ `trust.mjs` skill-lint pass（audit-status 需联网 unverified、scorecard 未装 skipped）；site：build 43 pages、verify-static ok（42 routes / 1970 links / 0 anchor miss）、verify-e2e 40/40。
+- **文档**：`分支对接合并/README.md`（命名规则 + 10 章规范）+ `分支对接合并/feat-remove-cursor-module对接合并文档.md`（10 章 + 附录；含 `merge-tree` 对 main=`658fcdb` 的 **11 个冲突文件**预演与逐文件整合指引、合并步骤、回滚、上线注意、已知限制）。
+- **故意保留**：`lib/apps.mjs` 的 `cursor` 安装目标行；`100x` 永不读 `CURSOR_API_KEY` 的承诺 + trust.test 扫描；SECURITY 历史审计标题；历史日志/归档/审计快照 fixtures 中的 `100x-bakeoff` 字样（详见对接文档 §10）。
+- **未做 / 限制**：不 bump 版本号、不发布、不部署、不 push（等用户合并指令）；非 fast 全量 `npm test` 未跑；`trust.mjs` 两项环境限制；CRLF/编码等基线约定未动。
+- **回滚**：不合并即回滚；`git revert -m 1 <merge commit>`（对接文档 §8）。
+
 ### 6.4 P2 / P3
 
 - **B-P2-1 口径页：CANCELLED**（原依赖 v0.3.0 bakeoff 数字；用户裁定移除 Cursor/bakeoff，不再排期）。
@@ -621,48 +650,48 @@
 - 回滚点（逐批）
 - 后续建议（P3 记录项）
 
-## 7. 全栈实施方案
+## 7. 全栈实施方案（实绩，2026-12-31 回填）
 
-- **前端**：无改动项。站点（Astro 42 路由）本轮不涉及；K2 口径页是 docs 源文（`docs/*.md` 成对 zh/en），如做需同步 en 版并过 verify-static。
-- **后端 / CLI**：无 lib/ 改动。B-P1-1 只动 `test/`：新增 `test/test-isolation-law.test.mjs`（名字可调）；若把 sandbox 环境三键导出为常量（`test/helpers.mjs`）可让守卫与 helper 共源，避免两份字符串漂移——这是唯一可选的 helper 侧改动。
-- **数据层**：无（`verify/ledger.tsv`、`evidence/` 不动）。
-- **接口层**：无（不改 CLI 命令与 JSON 形状）。
-- **配置管理**：无（不新增 config 字段）。
-- **日志与监控**：无（无 telemetry；保持零遥测）。
-- **测试策略**：静态自检 + 负例（TDD：先写守卫让它对当前树通过并让负例失败；不跑全量，单文件 `node --test`；收尾时可选 `npm run test:fast` 复核）。
-- **部署与运维**：无（不新增 CI 依赖；Actions 被禁期间一切门禁必须本地可跑）。
-- **产品与用户体验改进建议**：本轮无用户可见改动；产品向（editions/learn/discover）只记录不排期（§6 P3）。
-- **建议的实施批次和依赖顺序**：B0 →（批准）→ B-P1-1 → 收尾更新本文件；B-P2-1 等待 bakeoff 解锁。
+- **前端 / 文档站**：`site/` 源码未改；docs/README 改动经 `sync-content` 重建并验证（build 43 pages、verify-static ok 42 routes/1970 links、verify-e2e 40/40）；未部署。
+- **后端 / CLI**：B-P1-1 新增 `test/isolation-law.test.mjs`（205 行）；B-P1-2 改 `lib/` 14 文件 + `dsh/` 2 文件 + `scripts/audit-status.mjs`，删 41 文件（明细：对接文档 §3）。
+- **数据层**：`verify/ledger.tsv` 114→113 行（`closing-helpers` 退休），受影响行全部 run+sync 回 holds；`verify/history.tsv` 追加记录；`evidence/` 无净改动（e2e 截图已还原 `dbaea4f`）。
+- **接口层**：CLI 33→30（合并 main 后 29）；`review-call` 输出不再有 `startInCursor`；`status` 不再有 `spend`；`closing line` 文案按无 helper 语义（对接文档 §4）。
+- **配置管理**：删 `helper.only` / `helper.ceiling` / `budget.tokens`；旧配置 `helper` 段仅告警忽略。
+- **日志与监控**：零 telemetry 不变；dsh 无 `X100_CURSOR_LOGS`。
+- **测试策略**：fast 全量 `X100_FAST=1 node --test --test-concurrency=2 test/*.test.mjs` → 1124 / 1073 pass / 0 fail / 51 skip；定向 + site e2e 40/40（§Validation Matrix）。
+- **部署与运维**：不新增 CI 依赖（Actions 被禁，门禁本地跑）；不发布、不部署、不 push。
+- **产品与用户体验**：用户可见变化 = CLI 命令少 3 个、技能少 1 个、配置键少 3 个、评审/收尾输出更短（对接文档 §4）。
+- **实施顺序（已完成）**：B0 → B-P1-1 → B-P1-2（分支）→ 收尾；下一门 = 用户合并指令（对接文档 §6/§7）。
 
 ## 8. 实施授权状态
 
-- **B0 已拍板（2026-12-30）**：批准 B-P1-1；对标意图=借工程纪律；Actions 不恢复；Cursor/bakeoff 模块移除（B-P1-2 边界待拍板）。
-- **已执行范围**：B-P1-1 —— 仅新增 `test/isolation-law.test.mjs`（90 行）；`git status --short` 的未跟踪新文件 = 本状态文件 + `test/isolation-law.test.mjs`。
-- **待批准范围**：B-P1-2 的三个边界选项（§6.3）；未拍板前不动任何 Cursor 相关代码。
-- 验证方式：见 §Validation Matrix（已实跑）。
-- 需单独审批的事项：B-P1-2 边界选择一次（选项 1 属 L3 级删除，拍板后执行）；其余无需再问。
+- **已拍板（2026-12-30）**：B0 四问 + B-P1-2 边界选项 1「彻底摘除」；用户随后指令开新分支实施（其他会话工作稍后合并），**「最后等我合并指令哈」**。
+- **已执行范围**：分支 `feat/remove-cursor-module` 上 B-P1-1 + B-P1-2 + 台账刷新 + 截图还原 + 状态指南/对接文档；分支内已 commit。**未 push、未合并 main、未发布、未部署**。
+- **待批准范围**：无待批批次；唯一待办 = 用户明确「合并」指令后按对接文档 §6 合并。
+- 验证方式：见 §Validation Matrix / §6.3b（全部实跑）。
+- 需单独审批的事项：合并与推送（等用户指令）；版本 bump / 发版另属维护者流程。
 
 ## 9. 需要用户补充的信息
 
-> 2026-12-30 B0 拍板后，原 4 问均已获答复（标注如下）；当前开放问题为第 5 条。
+> 2026-12-30 B0 拍板后，原 4 问均已获答复；第 5 条也已拍板并已执行（2026-12-31）。**当前无开放问题**。
 
 1. ~~对标意图确认~~ → **已确认**：借工程纪律（不把 token 压缩/hook 改写当作 100x 要补的功能差距）。
 2. ~~B-P1-1 是否批准~~ → **已批准**（Phase B 已执行，见 Validation Matrix）。
 3. ~~Actions 是否计划恢复~~ → **不恢复**，门禁本地跑。
 4. ~~bakeoff 是否解锁~~ → **已作废**：用户裁定移除 Cursor/bakeoff 模块、不再排期（B-P1-2）。
-5. ~~B-P1-2 的移除边界~~ → **已拍板：选项 1「彻底摘除」**（2026-12-30）；实施前输出见 §6.3a。
+5. ~~B-P1-2 的移除边界~~ → **已拍板：选项 1「彻底摘除」**（2026-12-30）；已在分支 `feat/remove-cursor-module` 实施并验收（§6.3b）。
 
 ## 下一步怎么做
 
-> 2026-12-30 状态：B-P1-1 **DONE**（Critic R3 Approve，Evaluator PASS）；B-P1-2 用户已拍板「选项 1 彻底摘除」，实施前输出见 §6.3a，状态 **READY**。
+> 2026-12-31 状态：**B-P1-1 DONE；B-P1-2 DONE**（分支 `feat/remove-cursor-module`，全部验收通过，见 §6.3b）；**停在合并门，等用户合并指令**。
 
-1. **当前下一批**：B-P1-2 移除 Cursor SDK 相关模块（彻底摘除）——已获用户选项 1 授权，按 §6.3a 的 Stage 1→6 执行。
-2. **准确范围**：§6.3a 的删除清单（lib 7 文件 + eval/ 10 文件 + commands/eval + skills/100x-bakeoff + evals/ + scripts/eval-mutations.mjs + 测试 12 文件）+ 引用方清单（commands/index、config、doctor、review、review-run、night、commands/config、commands/review-call、closing-line、solo-check、status、spend、pins）+ skills 6 文件 + docs 双语 + package.json + plugins/site 重建 + 台账 31 行处置。B-P1-1 已完成：仅 `test/isolation-law.test.mjs`。
-3. **风险等级**：L3（公共 CLI 命令面 33→30、skills 14→13、config 键面、doctor 契约、31 行台账，含 13 行 lifecycle 需 WSL 重跑）。
-4. **验证方式**：分阶段定向 `node --test`（受改文件相关测试）→ 收尾 `npm run test:fast` 全量 + eslint + `validate --prose` + `validate` + `verify status` exit 0 + 9 项只读校验 + `build-claude-plugin --check` + `harnesses-docs --check` + site sync/build（如动 docs）。
-5. **回滚方式**：`git checkout -- . && git clean -fd`（本批一次性工作树变更）；或按文件 `git checkout <file>` 恢复。
-6. **是否需要额外单独审批**：否——用户 2026-12-30 已选「选项 1 彻底摘除」即批准；执行中不再打断。
-7. **若暂不执行可继续的只读分析**：无必需项（B-P1-2 实施前输出已完成）。
+1. **当前状态**：分支工作完成；未合并、未 push。用户一声「合并」→ 按 `分支对接合并/feat-remove-cursor-module对接合并文档.md` §6 在 main 合并。
+2. **合并入口**：对接文档 §6（合并步骤）+ §7（`merge-tree` 对 main=`658fcdb` 的 11 个冲突文件与逐文件整合指引）。**合并后 CLI = 29 命令**（main 的 `abf17ad` 已删 `upstream`，与本分支删的 3 个叠加）。
+3. **合并后必须复跑**：fast 全量测试、eslint、validate + prose、`verify status`（exit 0）、6 项静态门、site build + verify-static；重跑 E2E 后记得还原 `evidence/screenshots`。
+4. **回滚**：不合并即回滚；合并后 `git revert -m 1 <merge commit>`（对接文档 §8）。
+5. **需用户拍板**：只剩合并（及是否 push / 发版 bump 0.3.0，属发布流程，不在本分支）。
+6. **可选后续（记录，不占时间）**：发版；站点部署；给 `verify gaps` 的 NO RULE 文件另立规则（基线既有）。
+7. **若暂不合并**：分支保持原样即可（工作树可删，分支保留在工作树上直到 `git worktree remove`）。
 
 
 

@@ -2056,3 +2056,15 @@ ts	id	event	commit	hash	note	result
 2026-12-30T19:07:38Z	failed-copy-leaves-old-install	sync	f7da82b	e198146a5d0f0b26	lib/doctor.mjs dropped the helper-lock and provenance checks with the Cursor helper stack; lifecycle property re-run green under WSL Node 22	holds
 2026-12-30T19:07:38Z	uninstall-twice-changes-nothing	run	f7da82b	e198146a5d0f0b26	exit 0, 0 s	holds
 2026-12-30T19:07:38Z	uninstall-twice-changes-nothing	sync	f7da82b	e198146a5d0f0b26	lib/doctor.mjs dropped the helper-lock and provenance checks with the Cursor helper stack; lifecycle property re-run green under WSL Node 22	holds
+2026-12-30T20:23:01Z	config-shell-commands	run	dbaea4f	c94efd79a9b312d0	exit 0, 3 s	holds
+2026-12-30T20:23:05Z	closing-light	run	dbaea4f	caaedc2e81f4cf28	exit 0, 0.6 s	holds
+2026-12-30T20:23:06Z	closing-shape	run	dbaea4f	caaedc2e81f4cf28	exit 0, 0.7 s	holds
+2026-12-30T20:23:07Z	closing-solo	run	dbaea4f	caaedc2e81f4cf28	exit 0, 0.7 s	holds
+2026-12-30T20:23:08Z	closing-pure	run	dbaea4f	caaedc2e81f4cf28	exit 0, 1.1 s	holds
+2026-12-30T20:23:09Z	closing-words	run	dbaea4f	caaedc2e81f4cf28	exit 0, 0.7 s	holds
+2026-12-30T20:23:10Z	config-shell-commands	sync	dbaea4f	c94efd79a9b312d0	lib/config.mjs comment only: the writeScope note no longer says the owner's limits; the shell-command settings test passes	holds
+2026-12-30T20:23:10Z	closing-light	sync	dbaea4f	caaedc2e81f4cf28	lib/closing-line.mjs comments only dropped helper wording; light rules unchanged, check passes	holds
+2026-12-30T20:23:10Z	closing-shape	sync	dbaea4f	caaedc2e81f4cf28	lib/closing-line.mjs comments only dropped helper wording; shape rules unchanged, check passes	holds
+2026-12-30T20:23:11Z	closing-solo	sync	dbaea4f	caaedc2e81f4cf28	lib/closing-line.mjs comments only dropped helper wording; solo rules unchanged, check passes	holds
+2026-12-30T20:23:11Z	closing-pure	sync	dbaea4f	caaedc2e81f4cf28	lib/closing-line.mjs comments only dropped helper wording; pure rules unchanged, check passes	holds
+2026-12-30T20:23:11Z	closing-words	sync	dbaea4f	caaedc2e81f4cf28	lib/closing-line.mjs comments only dropped helper wording; words rules unchanged, check passes	holds
