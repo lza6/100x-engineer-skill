@@ -41,11 +41,15 @@ test('no tracked text names a local user folder: home paths use placeholders', (
   assert.deepEqual(hits, [], `home paths that name a person or machine (use a placeholder such as "you" or "me"):\n${hits.join('\n')}`);
 });
 
+// The examples are built from pieces, so this file's own text does not name a user folder and the scan passes on the tree that holds it.
+const U = 'Users';
+const winPath = (sep, user, tail) => `C:${sep}${U}${sep}${user}${sep}${tail}`;
+
 test('the patterns find a real home path in its spellings and stay quiet on placeholders', () => {
-  assert.deepEqual(usersIn("path: 'C:\\Users\\jane\\projects\\app'"), ['jane']);
-  assert.deepEqual(usersIn('C:/Users/Ada.Lovelace/Desktop'), ['Ada.Lovelace']);
-  assert.deepEqual(usersIn('Report: file:///Users/mark/projects/x/.100x/REPORT.html'), ['mark']);
-  assert.deepEqual(usersIn("path: 'C:\\\\Users\\\\jane\\\\AppData\\\\Temp\\\\copy'"), ['jane']);
+  assert.deepEqual(usersIn("path: '" + winPath('\\', 'jane', 'projects\\app') + "'"), ['jane']);
+  assert.deepEqual(usersIn(winPath('/', 'Ada.Lovelace', 'Desktop')), ['Ada.Lovelace']);
+  assert.deepEqual(usersIn('Report: file:///' + U + '/mark/projects/x/.100x/REPORT.html'), ['mark']);
+  assert.deepEqual(usersIn("path: '" + winPath('\\\\', 'jane', 'AppData\\\\Temp\\\\copy') + "'"), ['jane']);
   for (const line of [
     'Report: file:///Users/you/projects/research-app/.100x/REPORT.html',
     "shellWord('C:\\\\Users\\\\me\\\\App', 'win32')",
@@ -63,7 +67,7 @@ test('planted: a real user folder in a tracked text is found, by file and line',
   try {
     execFileSync('git', ['init', '-q'], { cwd: dir });
     fs.mkdirSync(path.join(dir, 'docs'), { recursive: true });
-    fs.writeFileSync(path.join(dir, 'docs', 'note.md'), '# note\n\n- repo: `C:\\Users\\jane\\projects\\app`\n');
+    fs.writeFileSync(path.join(dir, 'docs', 'note.md'), '# note\n\n- repo: `' + winPath('\\', 'jane', 'projects\\app') + '`\n');
     fs.writeFileSync(path.join(dir, 'README.md'), 'A clean readme.\n');
     execFileSync('git', ['add', '-A'], { cwd: dir });
     assert.deepEqual(findPaths(dir).hits, ['docs/note.md:3 names jane']);

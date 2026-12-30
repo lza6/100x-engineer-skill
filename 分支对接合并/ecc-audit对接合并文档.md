@@ -2,6 +2,7 @@
 
 > 分支：`ecc-audit`（基线 `main` @ `da77a36`）
 > 工作目录：`Desktop/100x/.worktrees/ecc-audit`（独立 worktree，与并发会话隔离）
+> 提交：`b90d328`（分支 `ecc-audit`，本地提交，未 push）
 > 状态：**本地验收通过，等待用户指令合并入 `main`**（本分支未 push、未发布）
 > 生成：2026-12-31
 > 来源：Phase A 对标 `affaan-m/ECC`（ecc-universal v2.2.3，MIT）的结论；Phase A 状态文件为 `Agent技能参考的结果计划指南.md`（在主仓库根目录，未随本分支提交）
@@ -27,7 +28,7 @@
 |---|---|---|
 | 受跟踪文件中的本机用户路径 | **6 个文件、7 处**（含 2 个 verify/red 失败跑） | **0 处** |
 | 静态守卫 | 无 | `test/no-personal-paths.test.mjs`（3 个测试；含 planted 自证） |
-| `verify/red/msg-copies.txt`、`verify/red/svg-window-edge.txt` | 失败跑中含本机用户名（`C:\\Users\\Administrator...`） | `100x verify mutate --replace-red --edits` 在 WSL 重新生成（路径为 `/tmp/...`），digest 校验通过 |
+| `verify/red/msg-copies.txt`、`verify/red/svg-window-edge.txt` | 失败跑中含本机用户名（`C:\\Users\\<name>\\...`） | `100x verify mutate --replace-red --edits` 在 WSL 重新生成（路径为 `/tmp/...`），digest 校验通过 |
 | `verify/mutation/*.txt`、`verify/history.tsv` | 旧报告 / 旧历史 | 同步由 mutate 工具重写（history 追加 2 行，commit 栏为 `da77a36`） |
 | `verify status` | exit 0（110 holds + 4 waived） | exit 0（不变） |
 | Codex 是否会拒绝 `compatibility` 键 | 存疑（ECC 文档称 Codex 白名单仅 5 键） | **已核实：不拒绝**（serde 忽略未知键；本机 codex-cli 0.180.0 实测加载成功） |
@@ -61,17 +62,17 @@
 
 ### 3.1 B-P1-1 个人路径清理 + 静态守卫（已批准 → 已完成）
 
-**改前证据**：`git grep Administrator.DESKTOP-EGNE9ND` → 6 个受跟踪文件、7 处命中：
+**改前证据**：按用户目录路径模式检索受跟踪文本（`C:` 盘或 macOS 家目录 + 用户名）→ 6 个受跟踪文件、7 处命中：
 
 | 文件 | 行 | 原文 |
 |---|---|---|
-| `project_specs.md` | 9 | ``- 仓库：`C:\Users\Administrator.DESKTOP-EGNE9ND\Desktop\100x\100x-engineer-skill` `` |
+| `project_specs.md` | 9 | ``- 仓库：`C:\Users\<name>\Desktop\100x\100x-engineer-skill` `` |
 | `tasks/riper5_20261228_203811.md` | 5 | 同上 |
 | `docs/archive/plans/20261228/riper5_20261228_093730.md` | 5 | 同上 |
-| `docs/archive/plans/20261228/下一步改进指南.md` | 132 | `` `~/.100x/repo` = `C:\Users\...\AppData\Roaming\npm\node_modules\100x-engineer-skill` `` |
-| 同上 | 136 | `` 全部指向本检出（`C:\Users\...\Desktop\100x\100x-engineer-skill`） `` |
-| `verify/red/msg-copies.txt` | 20 | `path: 'C:\\Users\\Administrator...\\AppData\\Local\\Temp\\verify-mutate-...\\copy-0\\utf8\\i18n'` |
-| `verify/red/svg-window-edge.txt` | 36 | `... 6 asset files in C:\\Users\\Administrator...\\AppData\\Local\\Temp\\100x-test-...\\edge ...` |
+| `docs/archive/plans/20261228/下一步改进指南.md` | 132 | `` `~/.100x/repo` = `C:\Users\<name>\...\AppData\Roaming\npm\node_modules\100x-engineer-skill` `` |
+| 同上 | 136 | `` 全部指向本检出（`C:\Users\<name>\...\Desktop\100x\100x-engineer-skill`） `` |
+| `verify/red/msg-copies.txt` | 20 | `path: 'C:\\Users\\<name>\\...\\AppData\\Local\\Temp\\verify-mutate-...\\copy-0\\utf8\\i18n'` |
+| `verify/red/svg-window-edge.txt` | 36 | `... 6 asset files in C:\\Users\\<name>\\...\\AppData\\Local\\Temp\\100x-test-...\\edge ...` |
 
 **改后**：
 
@@ -152,7 +153,7 @@
 | 2 | `tasks/riper5_20261228_203811.md` | 第 5 行「仓库」：同样改法（无上游 URL 版） | 同上 |
 | 3 | `docs/archive/plans/20261228/riper5_20261228_093730.md` | 第 5 行「仓库」：同上 | 同上 |
 | 4 | `docs/archive/plans/20261228/下一步改进指南.md` | 第 132 行路径 → `` `%APPDATA%\npm\node_modules\100x-engineer-skill` ``；第 136 行 → `（本仓库检出目录）` | 同上 |
-| 5 | `verify/red/msg-copies.txt` | 由 `100x verify mutate msg-copies --replace-red --edits` 重写（WSL）；defect 行 `scripts/readme-message.mjs:18 edit: word: 'docs' becomes 'utf8'`；digest `aef1d532c71fb338` | 失败跑里的临时路径原本含 `C:\Users\Administrator...` |
+| 5 | `verify/red/msg-copies.txt` | 由 `100x verify mutate msg-copies --replace-red --edits` 重写（WSL）；defect 行 `scripts/readme-message.mjs:18 edit: word: 'docs' becomes 'utf8'`；digest `aef1d532c71fb338` | 失败跑里的临时路径原本含 `C:\Users\<name>\...` |
 | 6 | `verify/red/svg-window-edge.txt` | 同上命令重写；defect 行 `skills/100x/assets/asset-check.mjs:79 edit: compare: === becomes !==`；digest `0430f1d3cc995074` | 同上 |
 | 7 | `verify/mutation/msg-copies.txt` | mutate 运行报告重写（planted 1 edits from the list；killed 1 / survived 0 / invalid 0；score 100%） | 与 red 同一次工具运行 |
 | 8 | `verify/mutation/svg-window-edge.txt` | 同上 | 同上 |
@@ -229,7 +230,7 @@ cd <主仓库，例如 Desktop/100x/100x-engineer-skill>
 git rev-parse HEAD                     # 记录 main 当前点（本分支基线为 da77a36）
 git status --short                     # 并发会话可能留下脏改动：先由各自会话提交/收走，或换干净 checkout
 git branch --list ecc-audit            # 应存在
-git log --oneline main..ecc-audit      # 应看到本分支的 1 个提交
+git log --oneline main..ecc-audit      # 应看到本分支的 1 个提交（b90d328）
 ```
 
 ### 7.2 合并
@@ -253,7 +254,7 @@ git merge --no-ff ecc-audit -m "merge: ecc-audit — 本机路径清理+守卫�
 
 ```bash
 node --test test/no-personal-paths.test.mjs                                  # 3 pass
-git grep -n "Administrator.DESKTOP-EGNE9ND" -- . ':!node_modules'            # 0 命中
+git grep -nE "C:[\\/]+Users" -- . ':!node_modules'                          # 只剩占位名（me/you/owner/example/RUNNER~1/someone/<name>）
 node bin/100x.mjs verify status                                              # exit 0
 node bin/100x.mjs validate                                                   # validate ok
 node bin/100x.mjs validate --prose                                           # prose lint ok
