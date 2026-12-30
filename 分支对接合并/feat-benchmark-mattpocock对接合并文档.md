@@ -9,7 +9,7 @@
 |---|---|
 | 分支 | `feat/benchmark-mattpocock` |
 | 基线 | 分支起点 `main` @ `da77a36`；合并预演时 main 已推进到 `abf17ad`（并发会话的 rebrand 提交） |
-| 提交清单 | `48281b8` → `7f57574` → `17f6745` → 本文件所在提交（见 `git log da77a36..feat/benchmark-mattpocock`） |
+| 提交清单 | `48281b8` → `7f57574` → `17f6745` → `936a7a8` → `48e62e0` → `fa4be8d` → 本文件所在提交（`git log da77a36..feat/benchmark-mattpocock`） |
 | worktree | `C:\Users\Administrator.DESKTOP-EGNE9ND\Desktop\100x\.worktrees\benchmark-mattpocock`（`Desktop/100x/.worktrees/` 下，与既有 `feat/*` 先例一致） |
 | 状态 | 本地验收完成（§5），等用户指令合并；未 push |
 | 批准记录（2026-12-30/31 AskUserQuestion 四问） | ① 实施范围 =「全部 + P2-3 实验」；② P1-1 落点 =「references + brief 模板（会碰 lib + 测试）」；③ CHANGELOG =「中文为主，v0.2.2 起」；④ 分支 =「独立 worktree」 |
@@ -36,6 +36,7 @@ Phase A 从 `mattpocock/skills`（39 个 SKILL.md 的技能库）选出可迁移
 | `48281b8` feat(review) | B-P1-1 + P2-1 | 8 文件 +86 / −3 | `lib/review.mjs`（+12/−1：`AXES` 常量 + `lines.push(AXES, …)` 一处）；`test/review.test.mjs`（+15：新用例）；`skills/100x/references/fix.md`（+2 行：回路四判据段）；`skills/100x/SKILL.md`（1 行改：加 `references/writing.md`、删 3 个括注）；`skills/100x/references/writing.md`（新，27 行）；`plugins/100x/skills/100x/{SKILL.md,references/fix.md,references/writing.md}`（生成副本） |
 | `7f57574` docs | B-P1-2 + P2-2 | 36 文件 +202 / −3 | `CHANGELOG.md`（新）、`OUT-OF-SCOPE.md`（新）、`CONTRIBUTING.md`（2 句）、`.agent/skills/release-checklist.md`（1 行）、`docs/{using,using.en,verification,verification.en}.md`（各 +2 节）、`skills/*/agents/openai.yaml` ×14（新，各 3 行）、`plugins/100x/skills/*/agents/openai.yaml` ×14（生成副本） |
 | `17f6745` docs | 对齐 | 3 文件 +28 / −12 | `CHANGELOG.md` 重排成 `[Unreleased]`/`[0.2.2]` 格式并并入主工作树那边的既有条目；`release-checklist` 行换成与并发会话逐字同文；`CONTRIBUTING` 措辞改 `[Unreleased]` |
+| `fa4be8d` verify | 台账 sync | 2 文件 | `verify/ledger.tsv`（5 行 review.mjs 覆盖行的哈希）、`verify/history.tsv`（5 行 sync 记录）—— 改 `lib/review.mjs` 后 5 条 stale → run 全 pass → sync |
 | （本文档提交） | 文档 | 2 文件 | `分支对接合并/README.md`（与主工作树同文 + 本分支一行）、本文件 |
 
 ## 4. 行为变更面
@@ -69,7 +70,8 @@ Phase A 从 `mattpocock/skills`（39 个 SKILL.md 的技能库）选出可迁移
 - `npm run lint`（`eslint .`）→ exit 0
 - 定向测试：`X100_FAST=1 node --test --test-concurrency=2 test/validate.test.mjs test/trust.test.mjs test/claude-plugin.test.mjs test/review.test.mjs test/no-unslop-*.test.mjs`（最后一个为禁旧名静态测试）→ **tests 85 / pass 85 / fail 0**，37.9 s。其中 `test/review.test.mjs` 单跑 30/30 pass，新用例 `the brief judges along two axes and keeps a written repo rule above a smell call` 通过。
 - 全量 test:fast：`X100_FAST=1 node --test --test-concurrency=2 test/*.test.mjs` → **tests 1281 / pass 1228 / fail 0 / skipped 53 / cancelled 0**，1362 s（22.7 分钟），exit 0；日志 `%TEMP%\testfast-branch-full.log`。
-- `node bin/100x.mjs verify status` → exit 0（全部 holds，未动 verify 台账）。
+- `node bin/100x.mjs verify status`：改 `lib/review.mjs` 后有 **5 条 stale**（`brief-boundary`、`brief-markers`、`finding-detail-own`、`brief-forged-mark`、`triage-id-case`，都覆盖 review.mjs）→ 逐条 `verify run` 全部 `pass`（exit 0）→ `verify sync <id> --note "…"` 推进哈希 → `verify status` 回 **exit 0（110 holds + 4 waived）**。台账变更已提交（`fa4be8d`：`verify/ledger.tsv`、`verify/history.tsv`）。
+- 合并树复验（sync 之后重做演练）：合并树上 `verify status` **exit 1，109 holds + 1 stale = `skill-frontmatter-keys-own`**。该 stale 在 `main@abf17ad` 单检出上**本来就存在**（`abf17ad` 改了 `test/skill-spec.test.mjs`，没 sync 这一行；在 abf17ad 单独检出的 worktree 里跑同命令同样 exit 1），与本分支无关；合并后由合并人或 abf17ad 的主人按 `verify run skill-frontmatter-keys-own` → `verify sync … --note` 处理。
 - 合并预演（只读）：`git merge-tree --write-tree --name-only main feat/benchmark-mattpocock`（main=`abf17ad`）→ exit 0、无冲突文件，合并树 `3f5ad52`。对 `feat/karpathy-benchmark`（`1f316ff`）、`feat/remove-cursor-module`（`e13f102`）同命令同样 exit 0。
 - **合并树真演练**：`git commit-tree 3f5ad52 -p main` 得临时 commit `35480d4`，挂 detached worktree 后在合并后的树上跑：`validate` ok、`validate --prose` ok、`build-claude-plugin --check` current、`stamp-skills --check` ok、`skill-lint` ok（全部 exit 0）。演练 worktree 已 `git worktree remove --force` 移除，未留痕迹。
 
@@ -92,6 +94,7 @@ npx eslint .
 node --test test/review.test.mjs test/validate.test.mjs test/trust.test.mjs
 node scripts/release-check.mjs               # 若并发会话的 release-check 脚本已在 main，应打印 release-check ok: 0.2.2 ...
 grep -c '^## \[Unreleased\]' CHANGELOG.md   # ≥1；且存在 '## [0.2.2] - 2026-12-29'
+node bin/100x.mjs verify status              # 预期 exit 1 且只剩 1 条 stale：skill-frontmatter-keys-own（main@abf17ad 继承，见 §5）；本分支的 5 条 review.mjs 行在合并树上是 holds
 git status                                   # 无冲突标记（UU/AA）
 ```
 
@@ -125,7 +128,7 @@ git status                                   # 无冲突标记（UU/AA）
 - `skill-writing-guide` worktree（未提交）：新增 `docs/cookbook(.en).md`、`docs/glossary(.en).md`、改 `site/scripts/sync-content.mjs`（GROUPS 必加条目）与 `.agent/rules.md`。与本分支无同名文件；但合并后跑 `node site/scripts/sync-content.mjs` 的守卫以现场为准。
 - `qmd-benchmark` worktree：`CHANGELOG.md`、`scripts/release-check.mjs`、`test/release-check.test.mjs`、`release-checklist` —— 与 §7.2 前两行同一批文件（大概率就是同一份内容的另一副本）。
 - `agentic-benchmark`：`evals/agentic/`、`scripts/shortcut-debt.mjs`、`docs/readme/benchmark*`、`.github/workflows/ci.yml` —— 与本分支不重叠。
-- `ecc-audit`：`verify/red|mutation/*`、`project_specs.md`、`tasks/*`、`CHANGELOG.md` —— 只与 `CHANGELOG.md` 重叠（合并时以 main 上的最新版为准并入）。
+- `ecc-audit`：`verify/red|mutation/*`、`project_specs.md`、`tasks/*`、`CHANGELOG.md` —— 与 `CHANGELOG.md` 重叠（合并时以 main 上的最新版为准并入）；另它动的 `verify/history.tsv` 与本分支 `fa4be8d` 的 5 行追加**可能同文件冲突**（append 类冲突，取并集即可；若冲突，按 §7.4 复验 `verify status`）。
 - `remove-cursor-module`（已提交 `e13f102`，改 README/SECURITY/docs/cli…）：merge-tree 已验干净。
 
 ### 7.4 合并后必做
@@ -152,7 +155,8 @@ node scripts/stamp-skills.mjs --check
 
 ## 10. 已知限制
 
-- **全量 test:fast 已跑完（本机很慢，22.7 分钟）**：tests 1281 / pass 1228 / fail 0 / skipped 53（exit 0）——与记录口径（1278/1225/53）的差来自本分支 +1 个新用例与基线自身状态，未深究。曾中途被 15 分钟超时杀过一次（当时 622 pass / 0 fail），之后以 1 小时超时重跑完成。另外单跑了 `verify status`（exit 0）、禁旧名静态测试（3/3 pass，对接文档落盘后复核）。
+- **全量 test:fast 已跑完（本机很慢，22.7 分钟）**：tests 1281 / pass 1228 / fail 0 / skipped 53（exit 0）——与记录口径（1278/1225/53）的差来自本分支 +1 个新用例与基线自身状态，未深究。曾中途被 15 分钟超时杀过一次（当时 622 pass / 0 fail），之后以 1 小时超时重跑完成。另外单跑了 `verify status`（见下条）、禁旧名静态测试（3/3 pass，对接文档落盘后复核）。
+- **`main@abf17ad` 继承的 1 条 verify stale**（`skill-frontmatter-keys-own`）：不属于本分支——在 abf17ad 单检出上也同样 exit 1；合并树因此是 109 holds + 1 stale + 4 waived。合并后由合并人 `verify run skill-frontmatter-keys-own` → `verify sync … --note …`，或留给 abf17ad 的原提交人。
 - **`skills/100x/SKILL.md` 正文在限边上**：为了加 `references/writing.md` 这条提及，删了 3 个括注（`(plan setups)`、`(the named looks)`、`(what a log row holds)`）；改完 4997 tokens（限 5000）。以后再加任何字都要先腾位置——这条约束写进了 `validate` 的 `spec-body-tokens`。
 - **两轴评审的收益未做 A/B 实测**：验证只到「brief 文本包含两轴且被测试固定」。把同一 diff 用旧/新 brief 各评一次比较 finding 数，是 Phase A Red Team 记的最小证伪实验，本次没做。
 - **`references/writing.md` 是英文**：与该目录其余参考一致；未做中文版。
@@ -173,9 +177,11 @@ node scripts/stamp-skills.mjs --check
 
 ## 收尾补记
 
-## 收尾补记（2026-12-31 02:50 +0800）
+## 收尾补记（2026-12-31 03:20 +0800）
 
 - 全量 `X100_FAST=1 node --test --test-concurrency=2 test/*.test.mjs` → tests 1281 / pass 1228 / fail 0 / skipped 53 / cancelled 0 / duration 1362 s / exit 0。日志：`%TEMP%\testfast-branch-full.log`。
-- `node bin/100x.mjs verify status` → exit 0（110 holds + 4 waived，未动台账）。
+- `verify` 闭环：改 `lib/review.mjs` 造成 5 条 stale → 逐条 `verify run` pass → `verify sync <id> --note` → `verify status` exit 0（110 holds + 4 waived）。提交 `fa4be8d`。**注意**：`main@abf17ad` 自身有 1 条继承的 stale（`skill-frontmatter-keys-own`，因 abf17ad 改了 `test/skill-spec.test.mjs` 未 sync），合并树上表现为 109 holds + 1 stale + 4 waived（exit 1）——与本分支无关，处理法见 §5/§9。
+- sync 后重做合并树演练：`validate --prose` ok、`build-claude-plugin --check` current；`verify status` 的 1 stale 即上面那条继承项。
 - 禁旧名静态测试在对接文档落盘后单跑 → 3/3 pass（文档里的文件引用已改写成 `test/no-unslop-*.test.mjs`，未含禁用名）。
+- 临时演练 worktree 均已移除（`_merge-drill-mattpocock`、`_main-check`），`git worktree list` 只剩既有 9 个（含本分支）。
 
