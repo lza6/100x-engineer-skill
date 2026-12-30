@@ -68,7 +68,8 @@ Phase A 从 `mattpocock/skills`（39 个 SKILL.md 的技能库）选出可迁移
 - `node scripts/build-claude-plugin.mjs` → `plugins/100x: wrote 17, removed 0`；再 `--check` → `plugins/100x is current`
 - `npm run lint`（`eslint .`）→ exit 0
 - 定向测试：`X100_FAST=1 node --test --test-concurrency=2 test/validate.test.mjs test/trust.test.mjs test/claude-plugin.test.mjs test/review.test.mjs test/no-unslop-*.test.mjs`（最后一个为禁旧名静态测试）→ **tests 85 / pass 85 / fail 0**，37.9 s。其中 `test/review.test.mjs` 单跑 30/30 pass，新用例 `the brief judges along two axes and keeps a written repo rule above a smell call` 通过。
-- 全量 test:fast：见 §10 第一行（收尾时在后台跑，结果记在 `——` 更新行）。
+- 全量 test:fast：`X100_FAST=1 node --test --test-concurrency=2 test/*.test.mjs` → **tests 1281 / pass 1228 / fail 0 / skipped 53 / cancelled 0**，1362 s（22.7 分钟），exit 0；日志 `%TEMP%\testfast-branch-full.log`。
+- `node bin/100x.mjs verify status` → exit 0（全部 holds，未动 verify 台账）。
 - 合并预演（只读）：`git merge-tree --write-tree --name-only main feat/benchmark-mattpocock`（main=`abf17ad`）→ exit 0、无冲突文件，合并树 `3f5ad52`。对 `feat/karpathy-benchmark`（`1f316ff`）、`feat/remove-cursor-module`（`e13f102`）同命令同样 exit 0。
 - **合并树真演练**：`git commit-tree 3f5ad52 -p main` 得临时 commit `35480d4`，挂 detached worktree 后在合并后的树上跑：`validate` ok、`validate --prose` ok、`build-claude-plugin --check` current、`stamp-skills --check` ok、`skill-lint` ok（全部 exit 0）。演练 worktree 已 `git worktree remove --force` 移除，未留痕迹。
 
@@ -151,7 +152,7 @@ node scripts/stamp-skills.mjs --check
 
 ## 10. 已知限制
 
-- **全量 test:fast 未在本机跑完**：起点之后本机同时有 8 个 worktree/会话在跑，全量 `test/*.test.mjs` 基线 15 分钟只跑了 622/1279 条即被超时杀（当时 0 fail）；收尾时在后台重跑（`X100_FAST=1 node --test --test-concurrency=2 test/*.test.mjs`）——结果见本文件末尾「收尾补记」。已确认无回归的证据是：定向 5 个测试文件 85/85 pass（覆盖 validate/trust/plugin/no-unslop/review），以及合并树上 validate/prose/plugin/stamp/skill-lint 全过。
+- **全量 test:fast 已跑完（本机很慢，22.7 分钟）**：tests 1281 / pass 1228 / fail 0 / skipped 53（exit 0）——与记录口径（1278/1225/53）的差来自本分支 +1 个新用例与基线自身状态，未深究。曾中途被 15 分钟超时杀过一次（当时 622 pass / 0 fail），之后以 1 小时超时重跑完成。另外单跑了 `verify status`（exit 0）、禁旧名静态测试（3/3 pass，对接文档落盘后复核）。
 - **`skills/100x/SKILL.md` 正文在限边上**：为了加 `references/writing.md` 这条提及，删了 3 个括注（`(plan setups)`、`(the named looks)`、`(what a log row holds)`）；改完 4997 tokens（限 5000）。以后再加任何字都要先腾位置——这条约束写进了 `validate` 的 `spec-body-tokens`。
 - **两轴评审的收益未做 A/B 实测**：验证只到「brief 文本包含两轴且被测试固定」。把同一 diff 用旧/新 brief 各评一次比较 finding 数，是 Phase A Red Team 记的最小证伪实验，本次没做。
 - **`references/writing.md` 是英文**：与该目录其余参考一致；未做中文版。
@@ -172,5 +173,9 @@ node scripts/stamp-skills.mjs --check
 
 ## 收尾补记
 
-<!-- __RESULT_SLOT__ -->
+## 收尾补记（2026-12-31 02:50 +0800）
+
+- 全量 `X100_FAST=1 node --test --test-concurrency=2 test/*.test.mjs` → tests 1281 / pass 1228 / fail 0 / skipped 53 / cancelled 0 / duration 1362 s / exit 0。日志：`%TEMP%\testfast-branch-full.log`。
+- `node bin/100x.mjs verify status` → exit 0（110 holds + 4 waived，未动台账）。
+- 禁旧名静态测试在对接文档落盘后单跑 → 3/3 pass（文档里的文件引用已改写成 `test/no-unslop-*.test.mjs`，未含禁用名）。
 
