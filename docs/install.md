@@ -30,25 +30,25 @@
 
 每个发布包只有一个文件，`100x-engineer-skill-<version>.tgz`。本页列出了当前发布包的 SHA-256，你可以在 npm 运行其中任何东西之前先核对它。无需克隆。
 
-- Version: `0.2.2`
+- Version: `0.2.3`
 - SHA-256: `9403f542bbb7ee9e181c5c15bc33e48edb774b9b16a7a6145da7b9d77c198882`
 
 在 macOS 和 Linux 上：
 
 ```bash
-curl -fsSLO https://github.com/lza6/100x-engineer-skill/releases/download/v0.2.2/100x-engineer-skill-0.2.2.tgz &&
-echo "9403f542bbb7ee9e181c5c15bc33e48edb774b9b16a7a6145da7b9d77c198882  100x-engineer-skill-0.2.2.tgz" | shasum -a 256 -c - &&
-npm install -g ./100x-engineer-skill-0.2.2.tgz &&
+curl -fsSLO https://github.com/lza6/100x-engineer-skill/releases/download/v0.2.3/100x-engineer-skill-0.2.3.tgz &&
+echo "9403f542bbb7ee9e181c5c15bc33e48edb774b9b16a7a6145da7b9d77c198882  100x-engineer-skill-0.2.3.tgz" | shasum -a 256 -c - &&
+npm install -g ./100x-engineer-skill-0.2.3.tgz &&
 100x install
 ```
 
-校验会打印 `100x-engineer-skill-0.2.2.tgz: OK`。每一行只有在前一行成功时才会运行，因此校验和不正确会中断整条链，什么都不会安装。如果校验失败，无论在哪一个系统上，都请删除该文件并重新下载。如果再次失败，就不要运行它，并提交一个 issue。
+校验会打印 `100x-engineer-skill-0.2.3.tgz: OK`。每一行只有在前一行成功时才会运行，因此校验和不正确会中断整条链，什么都不会安装。如果校验失败，无论在哪一个系统上，都请删除该文件并重新下载。如果再次失败，就不要运行它，并提交一个 issue。
 
 在 Windows 上，在 PowerShell 中：
 
 ```powershell
-curl.exe -fsSLO https://github.com/lza6/100x-engineer-skill/releases/download/v0.2.2/100x-engineer-skill-0.2.2.tgz
-if ((Get-FileHash .\100x-engineer-skill-0.2.2.tgz -Algorithm SHA256).Hash -eq '9403f542bbb7ee9e181c5c15bc33e48edb774b9b16a7a6145da7b9d77c198882') { npm install -g .\100x-engineer-skill-0.2.2.tgz; if ($LASTEXITCODE -eq 0) { 100x install } } else { Write-Error 'The checksum does not match. Nothing was installed.' }
+curl.exe -fsSLO https://github.com/lza6/100x-engineer-skill/releases/download/v0.2.3/100x-engineer-skill-0.2.3.tgz
+if ((Get-FileHash .\100x-engineer-skill-0.2.3.tgz -Algorithm SHA256).Hash -eq '9403f542bbb7ee9e181c5c15bc33e48edb774b9b16a7a6145da7b9d77c198882') { npm install -g .\100x-engineer-skill-0.2.3.tgz; if ($LASTEXITCODE -eq 0) { 100x install } } else { Write-Error 'The checksum does not match. Nothing was installed.' }
 ```
 
 安装那一行会把工具放到 PATH 上，技能则来自包内。`100x install` 从那里执行上面安装器所做的事。若要更新，用同样的方式安装更新的发布包，并使用本页为其列出的校验和，然后再次运行 `100x install`。`npm update -g` 不会查找发布包，因为该包来自一个文件。
@@ -80,7 +80,7 @@ gh attestation verify 100x-engineer-skill-<version>.tgz \
 
 0.1.4 的文件是在该发布包发布之后补加上去的。它就是工作流在构建该发布包时生成的证明，通过 `gh attestation download` 取得。
 
-它证明的是：这个文件由该工作流从那个提交构建而来。它不证明的是：那个提交处的代码是否安全或经过审查。这与其他任何发布包所作的溯源声明相同，而代码是公开的，你可以自己阅读。手动构建的发布包没有这类证明：0.1.3 及更早的所有发布包如此，本页钉住的 0.2.2 也如此（该仓库的 Actions 被禁用，发布工作流没能运行）。对它们运行该命令会失败，通常报 HTTP 404 错误。请使用上面的校验和。
+它证明的是：这个文件由该工作流从那个提交构建而来。它不证明的是：那个提交处的代码是否安全或经过审查。这与其他任何发布包所作的溯源声明相同，而代码是公开的，你可以自己阅读。手动构建的发布包没有这类证明：0.1.3 及更早的所有发布包如此，本页钉住的 0.2.3 也如此（该仓库的 Actions 被禁用，发布工作流没能运行）。对它们运行该命令会失败，通常报 HTTP 404 错误。请使用上面的校验和。
 
 该工作流使用 `npm pack` 构建，并拒绝发布 SHA-256 与本页所列不一致的文件。[SECURITY.md](../SECURITY.md) 说明了哪些内容会被检查、哪些不会。
 

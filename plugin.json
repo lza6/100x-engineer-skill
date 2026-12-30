@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "100x-engineer-skill",
-  "version": "0.2.2",
+  "version": "0.2.3",
   "description": "先规划后动手、用测试和形式化验证确认做完才收工的技能，适用于 Claude Code、Cursor、Codex 以及一切能加载 SKILL.md 技能的应用。",
   "author": {
     "name": "lza6",

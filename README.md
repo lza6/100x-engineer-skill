@@ -14,7 +14,7 @@
 # 100x ENGINEER SKILL
 
 <p align="center">
-<a href="https://github.com/lza6/100x-engineer-skill/releases" title="版本: 0.2.2 · beta"><img src="docs/img/badges/release.svg" alt="版本: 0.2.2 · beta"></a>
+<a href="https://github.com/lza6/100x-engineer-skill/releases" title="版本: 0.2.3 · beta"><img src="docs/img/badges/release.svg" alt="版本: 0.2.3 · beta"></a>
 <a href="https://nodejs.org/" title="node: ≥ 22"><img src="docs/img/badges/node.svg" alt="node: ≥ 22"></a>
 <a href="LICENSE" title="许可证: MIT"><img src="docs/img/badges/license.svg" alt="许可证: MIT"></a>
 </p>
