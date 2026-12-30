@@ -60,6 +60,12 @@ const check = (name, ok, detail = "") => {
   console.log(`${ok ? "PASS" : "FAIL"} ${name}${detail ? ` — ${detail}` : ""}`);
 };
 
+// 期望的文档数从构建期 manifest 推出来，增删文档时不用再改这里的数字。
+const manifest = JSON.parse(
+  fs.readFileSync(path.join(SITE, "src", "generated", "manifest.json"), "utf8"),
+);
+const EXPECTED_DOCS = manifest.groups.reduce((n, group) => n + group.items.length, 0);
+
 const { server, port } = await startServer();
 const origin = `http://127.0.0.1:${port}`;
 const base = `${origin}${BASE}`;
@@ -158,8 +164,8 @@ try {
   await page.waitForSelector("h1");
   check("docs index h1", (await page.locator("h1").first().innerText()).trim() === "文档");
   check(
-    "docs index lists 19 docs",
-    (await page.locator(".doc-card-list a").count()) === 19,
+    `docs index lists ${EXPECTED_DOCS} docs`,
+    (await page.locator(".doc-card-list a").count()) === EXPECTED_DOCS,
     String(await page.locator(".doc-card-list a").count()),
   );
   await page.waitForTimeout(600);
@@ -367,7 +373,7 @@ try {
     open: document.querySelector(".mobile-nav").open,
     links: document.querySelectorAll(".mobile-nav a").length,
   }));
-  check("mobile: nav opens with 19 links", navOpen.open === true && navOpen.links === 19, JSON.stringify(navOpen));
+  check(`mobile: nav opens with ${EXPECTED_DOCS} links`, navOpen.open === true && navOpen.links === EXPECTED_DOCS, JSON.stringify(navOpen));
   await mpage.screenshot({ path: path.join(SHOTS, "doc-mobile-nav.png") });
   await mpage.addScriptTag({ path: path.join(SITE, "node_modules", "axe-core", "axe.min.js") });
   const mobileAxe = await mpage.evaluate(async () => {

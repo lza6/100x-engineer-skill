@@ -1,6 +1,19 @@
 // 线上验证：抓 GitHub Pages 上的真实页面，确认状态码、标题、canonical/hreflang、sitemap/robots。
 // 用法：node scripts/verify-online.mjs [baseUrl]
+import fs from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+
 const ORIGIN = process.argv[2] ?? "https://lza6.github.io/100x-engineer-skill";
+
+// 期望的路由数从构建期 manifest 推出来：4 个入口 + 每个文档 slug 中英各一条。
+const manifestFile = path.join(path.dirname(fileURLToPath(import.meta.url)), "..", "src", "generated", "manifest.json");
+if (!fs.existsSync(manifestFile)) {
+  console.error("verify-online: no src/generated/manifest.json — run `npm run build` first");
+  process.exit(1);
+}
+const manifest = JSON.parse(fs.readFileSync(manifestFile, "utf8"));
+const EXPECTED_ROUTES = 4 + 2 * manifest.groups.reduce((n, group) => n + group.items.length, 0);
 
 const checks = [];
 const check = (name, ok, detail = "") => {
@@ -55,9 +68,9 @@ check("sitemap-index 200", smIndex.status === 200, `status ${smIndex.status}`);
 const sm = await get("/sitemap-0.xml");
 check("sitemap-0 200", sm.status === 200, `status ${sm.status}`);
 const locs = (sm.text.match(/<loc>/g) ?? []).length;
-check("sitemap-0 42 locs", locs === 42, String(locs));
+check(`sitemap-0 ${EXPECTED_ROUTES} locs`, locs === EXPECTED_ROUTES, String(locs));
 const alternates = (sm.text.match(/xhtml:link rel="alternate"/g) ?? []).length;
-check("sitemap-0 84 alternates", alternates === 84, String(alternates));
+check(`sitemap-0 ${EXPECTED_ROUTES * 2} alternates`, alternates === EXPECTED_ROUTES * 2, String(alternates));
 
 const og = await get("/img/brand/social-preview.png");
 check("og image 200", og.status === 200);
