@@ -80,3 +80,12 @@
 | 站点 E2E | verify-e2e | 40/40 | 同上 |
 | 线上 | verify-online | 59/59（gh-pages c6f68ca） | 同上 |
 | copy 渠道更新 | probe | 行为与 docs/install.md「更新包副本」一致 | 同上 |
+
+## 2026-12-31 第二轮 · v0.2.3 发版
+
+| 项 | 命令 | 结果 | 证据 |
+|---|---|---|---|
+| 发布包内容 | reviewer 解包比对（186e946..640285e） | 247 文件与 HEAD 逐字节同；package.json 0.2.3；无 NOTICE.md / docs/upstream.md | 审查输出 |
+| release 资产 | gh release view + download + sha256sum | tgz 685631 B + SHA256SUMS；sha 567309bc… 一致 | 本轮输出 |
+| 线上 | verify-online | 59/59；线上 install 页 0.2.3（新 sha 3 处） | 本轮输出 |
+| reviewer | 只读子代理审 186e946..640285e | Approve（无 Critical/Required） | 审查输出 |

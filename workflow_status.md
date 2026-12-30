@@ -309,3 +309,22 @@
 | 阻塞 | GitHub Actions 仍被禁（无 CI run）；`npm run trust` FAIL（lza6 无 skills.sh 审计 / scorecard 2 floors）→ 记 known-issues | — |
 | 变更报告 + 测验 | reports/change-report-2026-12-31.html（8 节 + 8 题，自测 8/8） | 文件 |
 | 记忆/技能 | .agent/memory 6 文件追加；技能无新增（已有集合覆盖） | 文件 |
+
+---
+
+# workflow_status.md — 终极提示词轮：v0.2.3 发版 + 计划文档审计（2026-12-31 第二轮）
+
+| 项 | 状态 | 证据 |
+|---|---|---|
+| 计划文档审计（§10） | 完成：无文档可删（`tasks/*` 仍含未闭环 P3，保留）；无归档动作 | `reports/plan-doc-audit-2026-12-31.md` |
+| v0.2.3 发版（§13） | 完成：536556c bump → WSL 构建 → 640285e pin → tag v0.2.3 → release（tgz + SHA256SUMS；无 attestation） | `evidence/V21-release-0.2.3.json` |
+| 独立审查 | Approve（只读子代理，审 `186e946..640285e`；建议的 tag/release/gh-pages 随后完成） | `evidence/V21-release-0.2.3.json` |
+| 全量 fast（终态） | 见 `.agent/memory/tested-scope.md` 2026-12-31 第二轮 | test-out6 |
+| validate --prose / lint / --check | ok / 0 / 全 ok | 本轮输出 |
+| 站点 | build 41 html / 40 routes；static ok；gh-pages `c6f68ca` → `c44ba4b`；verify-online 59/59 | 本轮输出 |
+| 线上 install 页 | 0.2.3 + 新 sha（`567309bc…`） | 线上抓取 |
+| 回归 | fast 首跑 1 fail（change-index.md 写了 legacy 名字）→ 已修 → 守卫 3/3 | 本轮输出 |
+| 环境事件 | node_modules（root 与 site）被并发会话清空 → `npm ci` 恢复 | — |
+| 阻塞（不变） | Actions 被禁（无 CI run、无 attestation）；trust 仍 FAIL（lza6 无 skills.sh 审计） | `known-issues.md` |
+| 变更报告 + 测验 | `reports/change-report-2026-12-31-release.html`（8 题） | 文件 |
+| 记忆 | `.agent/memory` 追加（audit-history / tested-scope / verified-scope / decisions 29-32 / change-index / known-issues） | 文件 |

@@ -82,5 +82,11 @@
 - 删除：NOTICE(.en).md、docs/upstream(.en).md、docs/readme/{author,checks}(.en).md、lib/commands/upstream.mjs、lib/upstream.json、test/upstream.test.mjs、scripts/trust-badges.mjs(+test)、scripts/readme-banners.*(+i18n)、docs/img/banners/、docs/img/badges/trendshift.webp、test/sponsors.test.mjs、scripts/sponsors-status.mjs(+test)。
 - 代码/配置：lib/commands/index.mjs（去 upstream）、lib/validate-prose.mjs PROSE_TARGETS、lib/claude-plugin.mjs（去 NOTICE、AUTHOR_NAME=lza6）、scripts/audit-status.mjs / publish-badges.mjs（注释）、.github/workflows/audit-status.yml（去 sponsors 两步/条件）、.github/{CODEOWNERS,ISSUE_TEMPLATE/*,scorecard-policy.json,skills-audit-policy.json}、package.json/plugin.json/6 隐藏 manifest、eslint.config.mjs、scripts/social-card.mjs、site/scripts/sync-content.mjs、site/scripts/verify-e2e.mjs（DOC_COUNT 动态）、site/scripts/verify-online.mjs（40/80）。
 - 资产：8 个封面 SVG credit、docs/img/brand/social-preview.png 重绘、evidence/screenshots 8 张 e2e 刷新。
-- 测试：readme-top/readme-spec/skill-spec/install-npx/package/no-unslop-design/apps/security-doc/install-pin/trust-ci-scripts/claude-plugin/social-card。
+- 测试：readme-top / readme-spec / skill-spec / install-npx / package / apps / security-doc / install-pin / trust-ci-scripts / claude-plugin / social-card，以及命名守卫测试（禁止出现该 legacy 名字的那个）。
 - 报告/记忆：reports/change-report-2026-12-31.html、evidence/rebrand-audit-2026-12-31.json、.agent/memory/*。
+
+## 2026-12-31 第二轮 · v0.2.3 发版
+
+- 536556c：0.2.2→0.2.3 bump（package.json / package-lock / 7 manifest / docs/img/badges/release.svg / README+en badge / docs/install(.en) 版本与 URL / 14 skills stamp / plugins 重建）
+- 640285e：docs/install(.en) SHA-256 三处替换（567309bc…）
+- tag v0.2.3；gh-pages c6f68ca→c44ba4b；reports/plan-doc-audit-2026-12-31.md；reports/change-report-2026-12-31-release.html；evidence/V21-release-0.2.3.json；.agent/memory/*

@@ -58,3 +58,13 @@
 - 本轮自查找出并修复：site `verify-static` heading-jump（docs/install 新增 `## 更新` 触发 normalizeHeadingLevels 失效 → 全节标题降一级 `###/####`）；site e2e 写死 `19 docs`（→ 动态取 manifest，18）；verify-online 写死 sitemap 42/84（→ 40/80）；CONTRIBUTING 与 docs/contributing 的 NOTICE.md 提及；`docs/judge-commands` upstream 残留；plugin README 锚点 `#install-a-pinned-release`（zh 页不存在 → 改中文锚点）；13→14 技能计数；ZIP 安装说明。
 - 收敛：`npm run trust` 现状 FAIL（audit-status：skills.sh 无 lza6 审计 26 problems；scorecard remote：CI-Tests -1 / SAST 0）——policy source/repo 改 lza6 后的诚实状态，记 known-issues。
 - 部署：gh-pages `9ed0193` → `c6f68ca`（site/dist 重建，40 路由/41 html/1800 内链）；verify-online 59/59。
+
+## 2026-12-31 第二轮 · 终极提示词：v0.2.3 发版 + 计划文档审计（536556c, 640285e, tag v0.2.3）
+
+- 用户投喂《主控代理终极提示词》（§10 计划文档清理 + §13 发版）。按事实基线→计划审计→发版→验证→部署→报告→记忆推进。
+- 计划文档审计 `reports/plan-doc-audit-2026-12-31.md`：135 已跟踪 md 扫描；候选仅 `tasks/riper5_20261228_203811.md`、`tasks/weekly.md`（仍含 P3-101 阻塞 / P3-103 / P3-104 未排期 / P3-105 待用户 / ACC-109 / ACC-110 部分）→ 不可删，保留；archive 未动；未跟踪的外会话 `*参考的结果计划指南.md` 不处理。无归档/删除动作。
+- v0.2.3 发版：bump 0.2.2→0.2.3（43 文件：package/lock/7 manifest/release.svg/README+en badge/install(.en)；stamp 14 skills；plugin 重建）=536556c；WSL Ubuntu Node 22.23.2 npm 10.9.8 `git archive HEAD | tar -x` + `npm pack --ignore-scripts` → tgz 685631 B sha256 567309bcb02166c62bab5b97bd7f0bfa9609b6a85ff14469e535b9638b90743c；install(.en) 3 处换 sha = 640285e；tag v0.2.3 @640285e；gh release create（tgz + SHA256SUMS + notes，无 attestation：Actions 禁）。
+- 独立 reviewer（只读，审 186e946..640285e）→ **Approve**（无 Critical/Required；建议的 tag/release/gh-pages 随后完成）。
+- gh-pages c6f68ca→c44ba4b（site/dist 重建，41 html/40 routes）；verify-online 59/59；线上 install 页 0.2.3 + 新 sha。
+- 环境事件：site/node_modules 与根 node_modules 被清空（并发会话？）→ `npm ci` 重装（root `npm ci --ignore-scripts`）。
+- 回归：全量 fast 首跑 1255/1201/1 fail——`naming-guard` 守卫抓到上轮 `.agent/memory/change-index.md` 里写了该 legacy 名字 → 改写该行 → 守卫 3/3 → 全量重跑（见 tested-scope）。

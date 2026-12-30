@@ -57,3 +57,18 @@
 | npm run trust | `node scripts/trust.mjs` | skill-lint pass；audit-status FAIL 26 problems（lza6 无审计）；scorecard skipped | 本轮输出 |
 | scorecard remote | `node scripts/scorecard-gate.mjs --mode remote` | FAIL：CI-Tests -1、SAST 0 | 本轮输出 |
 | gh run list | `gh run list -L 6` | 最后 run 2026-12-28T17:21Z；Actions 被禁，abf17ad/658fcdb 无 CI run | 本轮输出 |
+
+## 2026-12-31 第二轮 · v0.2.3 发版
+
+| 项 | 命令 | 结果 | 证据 |
+|---|---|---|---|
+| bump 后子集 | `node --test test/readme*.test.mjs test/install-pin.test.mjs test/manifest-versions.test.mjs test/claude-plugin.test.mjs test/package.test.mjs test/skill-spec.test.mjs` | 62/62 | 本轮输出 |
+| release-pin | `node scripts/release-pin.mjs <tgz>` | ok（matches docs/install.md） | 本轮输出 |
+| install-pin | `node --test test/install-pin.test.mjs` | 9/9 | 本轮输出 |
+| fast 全套 #1 | `X100_FAST=1 node --test test/*.test.mjs` | 1255 / 1201 pass / **1 fail** / 53 skip（281.3 s）→ 命名守卫抓到 change-index.md | test-out5 |
+| 修复复验 | `node --test <命名守卫 test 文件>`（文件名含 legacy 词，此处不转写；+ evidence 改写后复跑） | 3/3 | 本轮输出 |
+| fast 全套 #2（终态） | 同上 | **1255 / 1202 pass / 0 fail / 53 skip（233.1 s）** | test-out6 |
+| validate --prose / lint / checks | validate --prose；npm run lint；vendor/stamp/plugin --check；readme-diagrams | ok / 0 / ok / 0 diff | 本轮输出 |
+| site build + verify-static | `cd site && npm run build && node scripts/verify-static.mjs` | 41 html / 40 routes / ok（node_modules 被清后 npm ci 重装） | 本轮输出 |
+| verify-online | `node site/scripts/verify-online.mjs`（gh-pages c44ba4b 后） | 59/59 | 本轮输出 |
+| release download | `gh release download v0.2.3` → sha256sum | 567309bc… = pin | 本轮输出 |

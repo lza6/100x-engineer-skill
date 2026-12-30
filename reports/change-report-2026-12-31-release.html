@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>变更报告 — 100x-engineer-skill v0.2.3 发版与计划文档审计（2026-12-31）</title>
+<style>
+  :root{
+    --bg:#f7f6f2; --fg:#1c2330; --muted:#5b6473; --card:#ffffff; --line:#d9dce3;
+    --accent:#1f5eff; --ok:#0f7a3d; --warn:#9a6200; --bad:#b3261e; --code:#f0f1f5;
+    --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{ --bg:#0d1117; --fg:#e6edf3; --muted:#8b949e; --card:#161b22; --line:#30363d;
+      --accent:#6ea8fe; --ok:#3fb950; --warn:#d29922; --bad:#f85149; --code:#1f2630; }
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.65 system-ui,-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+  main{max-width:900px;margin:0 auto;padding:32px 20px 80px}
+  header{border-bottom:2px solid var(--line);padding-bottom:20px;margin-bottom:8px}
+  h1{font-size:28px;line-height:1.25;margin:0 0 8px}
+  h2{font-size:21px;margin:44px 0 12px;padding-top:8px;border-top:1px solid var(--line)}
+  h3{font-size:17px;margin:24px 0 8px}
+  p,li{color:var(--fg)}
+  .meta{color:var(--muted);font-size:14px}
+  .meta a{color:var(--accent)}
+  code{font-family:var(--mono);font-size:.9em;background:var(--code);padding:1px 5px;border-radius:4px}
+  pre{font-family:var(--mono);font-size:13px;line-height:1.5;background:var(--code);border:1px solid var(--line);border-radius:8px;padding:14px 16px;overflow-x:auto}
+  table{border-collapse:collapse;width:100%;margin:12px 0;font-size:14.5px;background:var(--card)}
+  th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+  th{background:var(--code);font-weight:600}
+  .ok{color:var(--ok);font-weight:600}
+  .warn{color:var(--warn);font-weight:600}
+  .bad{color:var(--bad);font-weight:600}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin:14px 0}
+  ol.q{padding-left:22px}
+  ol.q>li{margin:14px 0}
+  .opts{list-style:none;padding-left:0;margin:6px 0 0}
+  .opts li{padding:2px 0}
+  details{margin-top:6px}
+  summary{cursor:pointer;color:var(--accent);font-size:14px}
+  .ans{margin-top:6px;padding:8px 12px;border-left:3px solid var(--ok);background:var(--card);font-size:14.5px}
+  footer{margin-top:48px;color:var(--muted);font-size:13px;border-top:1px solid var(--line);padding-top:14px}
+  @media (max-width:640px){ main{padding:20px 14px 60px} h1{font-size:22px} table{font-size:13px} }
+</style>
+</head>
+<body>
+<main>
+<header>
+  <h1>变更报告：v0.2.3 发版（去原作者化 + 「更新」文档）+ 计划文档审计</h1>
+  <p class="meta">
+    日期：2026-12-31 ｜ 仓库：<code>lza6/100x-engineer-skill</code> ｜ 线上：<a href="https://lza6.github.io/100x-engineer-skill/">https://lza6.github.io/100x-engineer-skill/</a><br>
+    关键提交：<code>abf17ad</code> → <code>658fcdb</code> → <code>186e946</code> → <code>536556c</code>（bump）→ <code>640285e</code>（pin）｜ tag <code>v0.2.3</code> ｜ gh-pages <code>c6f68ca</code> → <code>c44ba4b</code>
+  </p>
+</header>
+
+<section>
+<h2>1. 上下文：为什么做这次变更</h2>
+<p>上一轮（同日）把文档去原作者化并新增了「更新」文档（<code>abf17ad</code> + 审查修复 <code>658fcdb</code> + 记录 <code>186e946</code>）。本轮按《主控代理终极提示词》收口：§10 计划文档闭环审计与清理、§13 发版（tag / release）、§7 真实验证、§8 部署、§9 独立审查、§11 报告与测验、§12 记忆。</p>
+</section>
+
+<section>
+<h2>2. 直觉与关键决策</h2>
+<div class="card">
+<ul>
+<li><b>版本号 0.2.3 而非 0.3.0</b>：0.3.0 按计划留给 bakeoff（阻塞）；0.2.3 打包的是去原作者化、更新文档与「<code>100x upstream</code> 命令移除」。</li>
+<li><b>拆两个提交</b>（沿用 v0.2.2 流程）：<code>536556c</code> 先 bump 43 个文件（package/lock/7 manifest/release.svg/README 徽章/install 页版本与 URL + stamp 14 skills + plugin 重建）；在 WSL Ubuntu 里从 <code>536556c</code> 的干净导出 <code>npm pack --ignore-scripts</code> 构建 tgz；<code>640285e</code> 把 SHA-256 写进 install 页（3 处 × 中英）；tag 打在 <code>640285e</code>。</li>
+<li><b>Actions 仍被禁</b> → 手工构建（无 attestation），沿用 v0.2.2 的处置；<code>release-pin</code> 守卫先比对再发。</li>
+<li><b>计划文档审计</b>：135 个已跟踪 md 扫描，唯一在册候选是 <code>tasks/</code> 两份过程日志，仍含未闭环 P3 → 按 §10.4 不可删、保留；无归档动作。</li>
+<li><b>发布后同步</b>：site/dist 重建 → gh-pages <code>c44ba4b</code> → verify-online 59/59；线上 install 页 0.2.3 + 新 sha。</li>
+</ul>
+</div>
+</section>
+
+<section>
+<h2>3. 做了什么</h2>
+<table>
+<tr><th>项</th><th>内容</th></tr>
+<tr><td>版本 bump（536556c）</td><td>0.2.2 → 0.2.3：package.json、package-lock.json、7 个插件 manifest、docs/img/badges/release.svg、README.md + docs/i18n/README.en.md 徽章（版本: 0.2.3 · beta）、docs/install(.en).md 版本 / URL / 文件名；<code>npm run stamp</code>（14 skills）、<code>npm run plugin</code>（plugins/100x 重建）。共 43 文件。</td></tr>
+<tr><td>构建（WSL）</td><td><code>git archive HEAD | tar -x</code> 到 /tmp → <code>npm pack --ignore-scripts</code> → <code>100x-engineer-skill-0.2.3.tgz</code>（685631 B），sha256 <code>567309bc…</code>；构建两次同 sha。</td></tr>
+<tr><td>pin（640285e）</td><td>docs/install.md 与 install.en.md 各 3 处（<code>- SHA-256:</code> 行、shasum 校验行、PowerShell Get-FileHash 行）换成新 sha；<code>release-pin.mjs</code> → matches；install-pin 9/9。</td></tr>
+<tr><td>tag + release</td><td>tag <code>v0.2.3</code> @ <code>640285e</code>；<code>gh release create</code>（tgz + SHA256SUMS + notes，写清手工构建 / 无 attestation）；下载回读 sha 一致。</td></tr>
+<tr><td>计划文档审计</td><td><code>reports/plan-doc-audit-2026-12-31.md</code>：扫描 135 md；tasks/* 台账判定；结论无文档可删。/</td></tr>
+<tr><td>站点</td><td>site/dist 重建（41 html / 40 routes）→ gh-pages <code>c44ba4b</code> → verify-online 59/59。</td></tr>
+<tr><td>记录</td><td><code>evidence/V21-release-0.2.3.json</code>、<code>.agent/memory/*</code>、<code>workflow_status.md</code>、<code>project_specs.md</code>、本报告。</td></tr>
+<tr><td>环境事件</td><td>root 与 site 的 <code>node_modules</code> 被并发会话清空 → <code>npm ci</code> 重装（root <code>--ignore-scripts</code>）。</td></tr>
+<tr><td>回归与修复</td><td>全量 fast 首跑 1 fail：上轮 <code>.agent/memory/change-index.md</code> 写出 legacy 技能名被命名守卫拦下 → 改写措辞 → 守卫 3/3 → 终态全量通过。</td></tr>
+</table>
+</section>
+
+<section>
+<h2>4. 架构 / 链路图</h2>
+<pre>package.json version 0.2.3
+   ├─ npm run stamp     → skills/*/SKILL.md metadata.version (14)
+   ├─ npm run plugin    → plugins/100x/**（skills + manifest + LICENSE）
+   ├─ release.svg       → "release: 0.2.3 · beta"
+   ├─ README(.en) 徽章   → 版本: 0.2.3 · beta
+   └─ docs/install(.en) → Version 0.2.3, URL v0.2.3/…0.2.3.tgz
+                                │  WSL: git archive 536556c → npm pack --ignore-scripts
+                                ▼
+       100x-engineer-skill-0.2.3.tgz  sha256 567309bc…  ──release-pin.mjs──▶ docs/install.md pin (640285e)
+                                │
+                                ├─ gh release v0.2.3（tgz + SHA256SUMS；无 attestation）
+                                └─ gh-pages c44ba4b（site/dist）→ verify-online 59/59</pre>
+</section>
+
+<section>
+<h2>5. 验证证据</h2>
+<table>
+<tr><th>项</th><th>命令</th><th>结果</th></tr>
+<tr><td>全量 fast（终态）</td><td><code>X100_FAST=1 node --test test/*.test.mjs</code></td><td class="ok">tests 1255 / pass 1202 / fail 0 / skip 53（233.1 s）</td></tr>
+<tr><td>全量 fast（首跑）</td><td>同上</td><td class="warn">1255 / 1201 / 1 fail（命名守卫 → change-index.md；已修）</td></tr>
+<tr><td>bump 后子集</td><td>readme* / install-pin / manifest-versions / claude-plugin / package / skill-spec</td><td class="ok">62/62</td></tr>
+<tr><td>release-pin</td><td><code>node scripts/release-pin.mjs &lt;tgz&gt;</code></td><td class="ok">matches docs/install.md：567309bc…</td></tr>
+<tr><td>release 资产</td><td><code>gh release view v0.2.3</code>；<code>gh release download</code> + sha256sum</td><td class="ok">tgz 685631 B + SHA256SUMS；sha 一致</td></tr>
+<tr><td>validate --prose / lint / --check</td><td>validate --prose；npm run lint；vendor/stamp/plugin --check；readme-diagrams</td><td class="ok">ok / 0 / ok / 0 diff</td></tr>
+<tr><td>站点</td><td>build + verify-static；verify-online</td><td class="ok">41 html / 40 routes / ok；线上 59/59</td></tr>
+<tr><td>线上 install 页</td><td>fetch</td><td class="ok">0.2.2 × 0，0.2.3 × 7，新 sha × 3</td></tr>
+<tr><td>独立审查</td><td>只读子代理，审 186e946..640285e</td><td class="ok">Approve（无 Critical/Required）</td></tr>
+<tr><td>CI</td><td><code>gh run list</code></td><td class="warn">Actions 被禁，无 run（同前）</td></tr>
+</table>
+</section>
+
+<section>
+<h2>6. 风险与回滚</h2>
+<ul>
+<li><b>回滚 release</b>：<code>gh release delete v0.2.3 --yes</code> + <code>git push origin :refs/tags/v0.2.3</code>；代码回滚 <code>git revert 640285e 536556c</code>。</li>
+<li><b>回滚线上站</b>：gh-pages 从 <code>c44ba4b</code> 回到 <code>c6f68ca</code>。</li>
+<li><b>attestation 缺</b>：Actions 被禁所致；<code>docs/install.md</code> 的「检查发布包的构建来源」节已说明手工构建的发布包没有证明。</li>
+<li><b>tag 被推后若 Actions 恢复</b>：<code>release.yml</code> 会重打包并跑 release-pin；npm 字节若与本机 WSL 构建不同，守卫会安全失败，需要以工作流产物重新钉 SHA。</li>
+</ul>
+</section>
+
+<section>
+<h2>7. 已知限制</h2>
+<ul>
+<li>Actions 仍被禁（无 CI、无 attestation）；<code>npm run trust</code> 仍 FAIL（skills.sh 无 lza6 审计 / scorecard 2 floors）。</li>
+<li>计划文档审计结论：<code>tasks/*</code> 仍含未闭环 P3（P3-101 阻塞、P3-103 / P3-104 未排期、P3-105 待用户）→ 保留，无归档 / 删除。</li>
+<li>未跟踪的外会话文件（<code>*参考的结果计划指南.md</code>、<code>分支对接合并/</code>）未读未动。</li>
+</ul>
+</section>
+
+<section>
+<h2>8. 测验</h2>
+<p class="meta">通过标准：≥ 80%（8 题对 7 题以上）。作者自测：8/8。</p>
+<ol class="q">
+  <li><b>选择题：</b>v0.2.3 的 SHA-256 <code>567309bc…</code> 从哪来？
+    <ul class="opts"><li>A. GitHub 自动生成</li><li>B. WSL Ubuntu Node 22.23.2 / npm 10.9.8 下 <code>git archive 536556c | tar -x → npm pack --ignore-scripts</code> 构建，两次同 sha</li><li>C. 手填的</li></ul>
+    <details><summary>答案</summary><div class="ans">B。Actions 被禁，沿用 v0.2.2 的手工构建流程。</div></details>
+  </li>
+  <li><b>判断题：</b>v0.2.3 的 release 带 attestation。
+    <details><summary>答案</summary><div class="ans">错。Actions 被禁，无 attestation，release notes 与 install 页都写明。</div></details>
+  </li>
+  <li><b>选择题：</b>为什么发版要拆成 <code>536556c</code>(bump) 与 <code>640285e</code>(pin) 两个提交？
+    <ul class="opts"><li>A. 随意</li><li>B. install 页要先有版本号才能从干净树构建；SHA-256 只能构建后回填，<code>release-pin.mjs</code> 先比对再发</li><li>C. 为了好 revert</li></ul>
+    <details><summary>答案</summary><div class="ans">B。tag 打在 pin 提交上（与 v0.2.2 相同）。</div></details>
+  </li>
+  <li><b>选择题：</b>本轮计划文档审计为什么没有删除 <code>tasks/riper5_20261228_203811.md</code>、<code>tasks/weekly.md</code>？
+    <ul class="opts"><li>A. 忘了</li><li>B. 仍含未闭环项（P3-101 阻塞、P3-103/104 未排期、P3-105 待用户）→ §10.4 不可删，保留</li><li>C. 不是 md</li></ul>
+    <details><summary>答案</summary><div class="ans">B。结论见 <code>reports/plan-doc-audit-2026-12-31.md</code>。</div></details>
+  </li>
+  <li><b>判断题：</b>本轮全量 fast 首次运行就是 0 fail。
+    <details><summary>答案</summary><div class="ans">错。首跑 1255/1201/1 fail：上轮 <code>.agent/memory/change-index.md</code> 写出了 legacy 技能名，被命名守卫拦下；改写措辞后守卫 3/3，终态全量 1255/1202/0 fail。</div></details>
+  </li>
+  <li><b>简答题：</b>0.2.3 的安装页 pin 在哪些地方出现（中英各几处）？
+    <details><summary>答案</summary><div class="ans">每份 install 页 3 处：<code>- SHA-256:</code> 行、<code>shasum -a 256 -c -</code> 的 echo 行、PowerShell <code>Get-FileHash</code> 的 <code>-eq</code> 比较；中英共 6 处。</div></details>
+  </li>
+  <li><b>选择题：</b>gh-pages 本轮从 <code>c6f68ca</code> 推到了哪个提交？
+    <ul class="opts"><li>A. <code>c44ba4b</code></li><li>B. <code>640285e</code></li><li>C. <code>536556c</code></li></ul>
+    <details><summary>答案</summary><div class="ans">A。gh-pages 存 site/dist 快照；verify-online 59/59。</div></details>
+  </li>
+  <li><b>简答题：</b>回滚 v0.2.3 需要哪几步？
+    <details><summary>答案</summary><div class="ans"><code>gh release delete v0.2.3 --yes</code>；<code>git push origin :refs/tags/v0.2.3</code>；<code>git revert 640285e 536556c</code>；gh-pages 回 <code>c6f68ca</code>。</div></details>
+  </li>
+</ol>
+</section>
+
+<footer>
+  生成于 2026-12-31 · 证据：<code>evidence/V21-release-0.2.3.json</code> · 记忆：<code>.agent/memory/*</code> · 提交：<code>536556c</code> + <code>640285e</code> · tag <code>v0.2.3</code> · gh-pages <code>c44ba4b</code>
+</footer>
+</main>
+</body>
+</html>

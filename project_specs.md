@@ -1,13 +1,13 @@
 # project_specs.md
 
-> 任务追踪权威来源。最近更新：2026-12-29（v0.2.2 发布；处刑审查修复 D-01…D-07）。
+> 任务追踪权威来源。最近更新：2026-12-31（去原作者化 + 「更新」文档；v0.2.3 发布；计划文档审计）。
 > 详细依据见 `docs/archive/plans/20261228/下一步改进指南.md`（§0.5 执行结果）、`docs/archive/plans/20261230/下一步改进指南.md`（第四轮，v0.2.2 批次）与 `workflow_status.md`。
 
 ## 项目
 
-- 名称：`100x-engineer-skill`（v0.2.2，MIT，Node ≥ 22）
+- 名称：`100x-engineer-skill`（v0.2.3，MIT，Node ≥ 22）
 - 仓库：`C:\Users\Administrator.DESKTOP-EGNE9ND\Desktop\100x\100x-engineer-skill`
-- 基线：`main` = `origin/main` = `49c0cdc`（2026-12-29，v0.2.2 后的处刑审查修复）；此前 2026-12-28 的基线为 `3842333`（之后并入并发会话提交 `3dd5b63`（site））
+- 基线：`main` = `origin/main` = `640285e`（2026-12-31，v0.2.3 pin 提交）；此前 v0.2.2 基线为 `49c0cdc`（2026-12-29）
 - 数据库：无（`db_structure.md` 不适用）
 
 ## 当前目标
@@ -87,7 +87,7 @@
 | P2-104 | P2 | 404.html 并入 `verify-static` heading 跳级门禁 | 完成 | - | ACC-104 |
 | P2-105 | P2 | 收尾全量回归 | 完成 | P2-101 到 P2-104 | ACC-105 到 ACC-108 |
 | P3-101 | P3 | bakeoff + benchmark（v0.3.0） | 阻塞（无 CURSOR_API_KEY） | - | ACC-109 |
-| P3-102 | P3 | 发版（v0.2.2 / v0.3.0） | 完成（v0.2.2 已发，2026-12-29） | - | ACC-110 |
+| P3-102 | P3 | 发版（v0.2.2 / v0.3.0） | 完成（v0.2.2 2026-12-29；v0.2.3 2026-12-31） | - | ACC-110 |
 | P3-103 | P3 | 研究 backlog 9 条 | 未排期 | - | - |
 | P3-104 | P3 | 站点遗留（BASE 硬编码 / astro check / JS 预算 / LCP / INP / 读屏 / 真机） | 未排期 | - | - |
 | P3-105 | P3 | 账号类（Plausible / Search Console） | 待拍板 Q4 | - | - |
@@ -109,3 +109,15 @@
 - P2-1：13 条 lifecycle 手写 red 全部换成 WSL 下 `verify mutate --replace-red --edits` 的工具生成 red（13/13 killed 1/1）；`verify/red` 110/110 工具生成；`verify status` exit 0，无 hand note。证据 `evidence/P2-1-lifecycle.json`。
 - P2-2：mutation survivor 抽样 triage（最弱 15 个独立测量 / 23 行）→ 全部为属性等价的编辑，无检查缺口，未改检查。证据 `evidence/P2-2-survivors.json`。
 - P3-101 bakeoff：仍阻塞于 Cursor 登录（需浏览器批准或 `CURSOR_API_KEY`）。
+
+## v0.2.3 发布（2026-12-31）
+
+> 记录见 `evidence/V21-release-0.2.3.json`、`workflow_status.md`「终极提示词轮」段、`reports/change-report-2026-12-31-release.html`、`reports/plan-doc-audit-2026-12-31.md`。
+
+- 提交：`abf17ad`（去原作者化 + 更新文档，135 文件）、`658fcdb`（审查修复）、`186e946`（报告/记忆/证据）、`536556c`（0.2.2 → 0.2.3 bump，43 文件）、`640285e`（install 页 pin）。
+- tag `v0.2.3` @ `640285e`；release https://github.com/lza6/100x-engineer-skill/releases/tag/v0.2.3 （tgz 685631 B + SHA256SUMS）。
+- SHA-256：`567309bcb02166c62bab5b97bd7f0bfa9609b6a85ff14469e535b9638b90743c`（WSL Ubuntu Node 22.23.2 / npm 10.9.8，从 536556c 的 `git archive` 干净导出 `npm pack --ignore-scripts`；构建两次同 sha）。
+- 无 attestation（Actions 被禁）；gh-pages `c6f68ca` → `c44ba4b`；verify-online 59/59；线上 install 页为 0.2.3 + 新 sha。
+- 独立审查（只读子代理，审 `186e946..640285e`）→ Approve。
+- 计划文档审计 `reports/plan-doc-audit-2026-12-31.md`：无文档可删（`tasks/*` 仍含未闭环 P3，保留）。
+- 回归：全量 fast 首跑 1 fail（`.agent/memory/change-index.md` 写了 legacy 名字，被命名守卫拦下）→ 改写措辞 → 守卫 3/3 → 终态全量重跑通过（见 `.agent/memory/tested-scope.md`）。

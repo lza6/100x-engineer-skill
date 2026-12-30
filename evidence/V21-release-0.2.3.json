@@ -1,0 +1,37 @@
+{
+  "task_id": "V21-release-0.2.3",
+  "status": "passed_with_limits",
+  "timestamp": "2026-12-31T04:30:00+08:00",
+  "round": "v0.2.3 发版（去原作者化 + 更新文档）+ 主控终极提示词全量审计 + 计划文档审计",
+  "release": {
+    "tag": "v0.2.3",
+    "tag_target": "640285e",
+    "url": "https://github.com/lza6/100x-engineer-skill/releases/tag/v0.2.3",
+    "assets": [
+      "100x-engineer-skill-0.2.3.tgz (685631 B)",
+      "SHA256SUMS (96 B)"
+    ],
+    "sha256": "567309bcb02166c62bab5b97bd7f0bfa9609b6a85ff14469e535b9638b90743c",
+    "built": "WSL Ubuntu, Node v22.23.2, npm 10.9.8, git archive HEAD (536556c) -> npm pack --ignore-scripts; built twice, same SHA-256",
+    "attestation": "none: GitHub Actions is disabled for this repository, so the release workflow could not run",
+    "download_check": "gh release download v0.2.3 -> sha256 567309bcb02166c62bab5b97bd7f0bfa9609b6a85ff14469e535b9638b90743c (matches the pin)"
+  },
+  "commits": ["536556c", "640285e"],
+  "gh_pages": { "from": "c6f68ca", "to": "c44ba4b", "note": "site rebuilt from 0.2.3 docs; verify-online 59/59" },
+  "review": { "verdict": "Approve", "note": "read-only reviewer over 186e946..640285e: no Critical, no Required; suggestions = tag/release/gh-pages (all done after)" },
+  "commands_executed": [
+    { "cmd": "bump 0.2.2 -> 0.2.3: package.json, package-lock.json, 7 manifests, release.svg, README + README.en badge, install(.en) version; npm run stamp; npm run plugin", "exit_code": 0, "raw_output_tail": "bumped to 0.2.3; stamped 14 skills; plugins/100x: wrote 15; 43 files changed (536556c)" },
+    { "cmd": "node --test test/readme*.test.mjs test/install-pin.test.mjs test/manifest-versions.test.mjs test/claude-plugin.test.mjs test/package.test.mjs test/skill-spec.test.mjs", "exit_code": 0, "raw_output_tail": "tests 62, pass 62, fail 0" },
+    { "cmd": "WSL: git archive HEAD | tar -x -C /tmp/rel023; npm pack --ignore-scripts; sha256sum *.tgz", "exit_code": 0, "raw_output_tail": "567309bcb02166c62bab5b97bd7f0bfa9609b6a85ff14469e535b9638b90743c  100x-engineer-skill-0.2.3.tgz (685631 B)" },
+    { "cmd": "docs/install.md + install.en.md: replace old checksum in 3 places each; node scripts/release-pin.mjs <tgz>; node --test test/install-pin.test.mjs", "exit_code": 0, "raw_output_tail": "matches the SHA-256 on docs/install.md; install-pin tests 9 pass" },
+    { "cmd": "git push origin main (186e946..640285e)", "exit_code": 0, "raw_output_tail": "no CI run created (Actions disabled)" },
+    { "cmd": "git tag v0.2.3 640285e; git push origin v0.2.3; gh release create v0.2.3 --notes-file ... tgz SHA256SUMS", "exit_code": 0, "raw_output_tail": "https://github.com/lza6/100x-engineer-skill/releases/tag/v0.2.3" },
+    { "cmd": "gh release download v0.2.3 --pattern '100x-engineer-skill-0.2.3.tgz' && sha256sum", "exit_code": 0, "raw_output_tail": "567309bcb02166c62bab5b97bd7f0bfa9609b6a85ff14469e535b9638b90743c" },
+    { "cmd": "site: npm ci (node_modules had been emptied) -> npm run build -> verify-static", "exit_code": 0, "raw_output_tail": "41 html / 40 routes / 1800 links / ok" },
+    { "cmd": "gh-pages worktree: replace with site/dist + .nojekyll -> commit c44ba4b -> push; node site/scripts/verify-online.mjs", "exit_code": 0, "raw_output_tail": "59/59" },
+    { "cmd": "node bin/100x.mjs validate --prose; npm run lint; vendor/stamp/plugin --check; readme-diagrams", "exit_code": 0, "raw_output_tail": "prose ok; eslint 0; all ok; 0 diff" },
+    { "cmd": "X100_FAST=1 node --test test/*.test.mjs", "exit_code": 1, "raw_output_tail": "tests 1255, pass 1201, fail 1: naming-guard guard flagged '.agent/memory/change-index.md names it' (written after the previous full run) -> fixed the wording in change-index.md -> test/naming-guard.test.mjs 3/3 -> full rerun: tests 1255, pass 1202, fail 0, skipped 53 (233 s)" }
+  ],
+  "seams_touched": ["install page pin <-> release tarball (release-pin)", "README badge <-> package version", "skills stamp <-> package version", "plugins/100x <-> skills", "site dist <-> gh-pages <-> docs"],
+  "limitations": ["Actions disabled: no CI run, no attestation, release built by hand in WSL", "GitHub release created_time 2026-12-30T20:01Z (UTC) / local 2026-12-31 04:0x"]
+}

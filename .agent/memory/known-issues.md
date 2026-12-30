@@ -53,3 +53,9 @@
 - **Actions 仍被禁**（最后 run 2026-12-28T17:21Z）：CI 无法触发。gh-pages 仍是 legacy 部署（`build_type=legacy`，源 gh-pages 分支，2026-12-31 推到 `c6f68ca`）；Actions 可用后切回 workflow 并删 gh-pages（见上文 2026-12-29 记录的命令）。
 - **LICENSE**：`LICENSE` 与 `plugins/100x/LICENSE` 仍是 `Copyright (c) 2026 Dead Internet Studios`（MIT 要求保留；decisions #24）。NOTICE.md（pstack MIT 文本）已随去品牌化删除——如需合规可在 LICENSE 追加 pstack 段。
 - 其它有意保留：`test/fixtures/trust/scorecard-remote.json` 含旧 repo 数据（fixture）；`evidence/`、`reports/`、`docs/archive/`、`workflow_status.md`、`test_ledger.md` 的历史记录；`docs/contributing` 仍描述 audit-status 徽章写 badges 分支。
+
+## 2026-12-31 第二轮
+
+- v0.2.3 无 attestation（Actions 仍禁）；若日后 Actions 恢复：release.yml 会重打包并跑 release-pin，npm 版本/字节可能与本机 WSL 构建不同 → 守卫会安全失败，需以工作流产物重新钉 SHA。
+- 并发会话清空过 node_modules（root 与 site）→ 已 npm ci 恢复；后续若再消失，重装即可。
+- 事件（已修）：.agent/memory/change-index.md 曾因写入旧技能名被 unslop 命名守卫拦下（全量 fast 1 fail），改写措辞后通过。记忆文件里不要写那个 legacy 名字。

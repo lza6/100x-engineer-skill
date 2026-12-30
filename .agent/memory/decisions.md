@@ -33,3 +33,8 @@
 | 26 | 更新包副本流程：必须用新发布包里的 100x 跑 install --copy（`"$(npm prefix -g)/bin/100x" install --copy` / PowerShell `& "$(npm prefix -g)\100x.cmd" install --copy`），doctor 用副本自己的命令 | reviewer Critical 1 + 沙箱实测：旧副本 --copy 静默 unchanged；全局 install → Not finished.；全局 doctor 全 fail | 文档已写清坑 |
 | 27 | 去品牌化的连带选择：skills-audit-policy source→lza6、scorecard-policy repo→lza6（trust 因此 FAIL，属诚实状态）；sponsors-status 删除；upstream 命令删除；judge-commands 的 upstream 列表项删除 | reviewer Required 2 + 一致性 | 记 known-issues 恢复路径 |
 | 28 | 2026-12-31 再次推 gh-pages（9ed0193 → c6f68ca）更新线上站；verify-online 59/59 | 线上站仍是旧文档（Actions 禁 → 只能手工推） | Actions 恢复后切回 workflow 并删 gh-pages |
+
+| 29 | 2026-12-31 发 v0.2.3 而非 0.3.0：0.3.0 按计划留给 bakeoff（阻塞）；0.2.3 = 文档去原作者化 + 更新文档 + 去 upstream 命令 | 语义化 + 项目路线 | 0.3.0 仍待 bakeoff |
+| 30 | 发版拆两个 commit（bump → WSL build → pin），tag 打在 pin 提交 640285e | 沿用 v0.2.2 流程；release-pin 守卫 | — |
+| 31 | 计划文档审计：tasks/*（riper5、weekly）仍含未闭环 P3 → 保留不删；无归档动作 | §10.4 规则 | 待 P3 清零再删 |
+| 32 | Actions 被禁下人工发版；attestation 缺；gh-pages 手工重建 c44ba4b | 同 v0.2.2 处置 | Actions 恢复后切回 workflow |
