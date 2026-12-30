@@ -142,7 +142,7 @@ At the end of every stage, update `.100x/STATE.md` (`Stage:`, `Next:`, `Open ris
 
 ## Where things are
 
-Beside the stage guides: `references/product.md` (what a finished product has, for `100x-cook`), `references/kinds.md` and `references/shots.md` (stage 5 and screen runs), `references/properties.md` (the verification procedure and the ledger), `references/watchdog.md` (unattended runs and fill clocks), `references/unattended.md` (deciding without the owner), `references/apps.md` (how apps differ), `references/plans.md` (plan setups), `references/looks.md` (the named looks), `references/mobile-web.md` (before the first screen on a phone, a touch screen or a game), `references/solo.md`, `references/handoff.md`, `references/decisions.md` (what a log row holds) and `references/principles.md`. The other skills read these with `100x ref <name>`, so a skill installed on its own still finds them.
+Beside the stage guides: `references/product.md` (what a finished product has, for `100x-cook`), `references/kinds.md` and `references/shots.md` (stage 5 and screen runs), `references/properties.md` (the verification procedure and the ledger), `references/watchdog.md` (unattended runs and fill clocks), `references/unattended.md` (deciding without the owner), `references/apps.md` (how apps differ), `references/plans.md`, `references/looks.md`, `references/mobile-web.md` (before the first screen on a phone, a touch screen or a game), `references/solo.md`, `references/handoff.md`, `references/decisions.md`, `references/writing.md` (writing for agents) and `references/principles.md`. The other skills read these with `100x ref <name>`, so a skill installed on its own still finds them.
 
 ## In the Claude plugin
 
