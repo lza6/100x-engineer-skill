@@ -75,7 +75,9 @@ test('a count written by hand in the prose fails when the table moves, so a sent
   const missing = countProblems(() => 'no number here');
   const known = countProblems((file) => files[file].replace(/knows (\d+) of them/, 'knows 9 of them'));
   assert.ok(known.some((problem) => problem.startsWith('lib/skill-meta.mjs says 9')), 'the count stamped into every SKILL.md is checked too');
-  assert.equal(missing.length, 4, 'a sentence that lost its number is a problem, not a pass');
+  const installableOff = countProblems((file) => files[file].replace(/\((\d+) installable\)/, (all, n) => `(${Number(n) + 1} installable)`));
+  assert.ok(installableOff.some((problem) => problem.startsWith('lib/skill-meta.mjs says ' + (total() + 1))), 'the installable count beside it is checked too');
+  assert.equal(missing.length, 5, 'a sentence that lost its number is a problem, not a pass');
 });
 
 test('every row on the page is a row in the table, with the folder the table gives', () => {
