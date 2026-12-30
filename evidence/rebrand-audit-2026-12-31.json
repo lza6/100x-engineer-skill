@@ -1,0 +1,40 @@
+{
+  "round": "2026-12-31 rebrand + orchestrator audit",
+  "repo": "lza6/100x-engineer-skill",
+  "commits": {
+    "rebrand": "abf17ad",
+    "review_fixes": "658fcdb",
+    "gh_pages": "c6f68ca",
+    "gh_pages_previous": "9ed0193"
+  },
+  "residuals": {
+    "license_kept": "LICENSE and plugins/100x/LICENSE still carry Copyright (c) 2026 Dead Internet Studios (MIT requires it)",
+    "trust_gates": "npm run trust: skill-lint pass; audit-status FAIL 26 problems (skills.sh has no audits for lza6); scorecard skipped locally; scorecard --mode remote FAIL (CI-Tests -1, SAST 0)",
+    "actions": "disabled since 2026-12-28T17:21Z; no CI run for abf17ad or 658fcdb"
+  },
+  "verification": {
+    "fast_suite_before_review_fixes": { "tests": 1264, "pass": 1211, "fail": 0, "skipped": 53, "ms": 487622 },
+    "fast_suite_final": { "tests": 1260, "pass": 1207, "fail": 0, "skipped": 53, "ms": 656783 },
+    "validate_prose": "validate ok. prose lint ok",
+    "eslint": "0",
+    "vendor_companions_check": "ok",
+    "stamp_skills_check": "ok",
+    "build_claude_plugin_check": "ok",
+    "readme_diagrams_diff": 0,
+    "site_build": { "pages": 41, "routes": 40 },
+    "site_verify_static": { "routes": 40, "htmlFiles": 41, "internalLinks": 1800, "anchorMisses": 0, "ok": true },
+    "site_verify_e2e": { "total": 40, "passed": 40, "failed": [] },
+    "site_verify_online": { "total": 59, "passed": 59, "failed": [] },
+    "copy_update_probe": {
+      "old_copy_install_copy": "no copy event (unchanged, no-op)",
+      "new_pkg_install_copy": "copy updated; marker present",
+      "new_pkg_plain_install": "link conflict, exit 1",
+      "doctor_from_global_pkg": "cli link fail, skills fail",
+      "doctor_from_copy": "ok (plus sandbox-expected warns)"
+    }
+  },
+  "review": {
+    "round1": "Request Changes: 2 Critical (copy update flow; plugin manifest author name), 2 Required (CONTRIBUTING trust-badges leftover; sponsors-status live path to old author), suggestions",
+    "round2": "Approve; 2 of 3 suggestions applied (install wording), LICENSE suggestion = kept by decision"
+  }
+}

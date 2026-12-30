@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>变更报告 — 100x-engineer-skill 去原作者化与「更新」文档（2026-12-31）</title>
+<style>
+  :root{
+    --bg:#f7f6f2; --fg:#1c2330; --muted:#5b6473; --card:#ffffff; --line:#d9dce3;
+    --accent:#1f5eff; --ok:#0f7a3d; --warn:#9a6200; --bad:#b3261e; --code:#f0f1f5;
+    --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{ --bg:#0d1117; --fg:#e6edf3; --muted:#8b949e; --card:#161b22; --line:#30363d;
+      --accent:#6ea8fe; --ok:#3fb950; --warn:#d29922; --bad:#f85149; --code:#1f2630; }
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.65 system-ui,-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+  main{max-width:900px;margin:0 auto;padding:32px 20px 80px}
+  header{border-bottom:2px solid var(--line);padding-bottom:20px;margin-bottom:8px}
+  h1{font-size:28px;line-height:1.25;margin:0 0 8px}
+  h2{font-size:21px;margin:44px 0 12px;padding-top:8px;border-top:1px solid var(--line)}
+  h3{font-size:17px;margin:24px 0 8px}
+  p,li{color:var(--fg)}
+  .meta{color:var(--muted);font-size:14px}
+  .meta a{color:var(--accent)}
+  code{font-family:var(--mono);font-size:.9em;background:var(--code);padding:1px 5px;border-radius:4px}
+  pre{font-family:var(--mono);font-size:13px;line-height:1.5;background:var(--code);border:1px solid var(--line);border-radius:8px;padding:14px 16px;overflow-x:auto}
+  table{border-collapse:collapse;width:100%;margin:12px 0;font-size:14.5px;background:var(--card)}
+  th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+  th{background:var(--code);font-weight:600}
+  .ok{color:var(--ok);font-weight:600}
+  .warn{color:var(--warn);font-weight:600}
+  .bad{color:var(--bad);font-weight:600}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin:14px 0}
+  ol.q{padding-left:22px}
+  ol.q>li{margin:14px 0}
+  .opts{list-style:none;padding-left:0;margin:6px 0 0}
+  .opts li{padding:2px 0}
+  details{margin-top:6px}
+  summary{cursor:pointer;color:var(--accent);font-size:14px}
+  .ans{margin-top:6px;padding:8px 12px;border-left:3px solid var(--ok);background:var(--card);font-size:14.5px}
+  footer{margin-top:48px;color:var(--muted);font-size:13px;border-top:1px solid var(--line);padding-top:14px}
+  @media (max-width:640px){ main{padding:20px 14px 60px} h1{font-size:22px} table{font-size:13px} }
+</style>
+</head>
+<body>
+<main>
+<header>
+  <h1>变更报告：去原作者化 + 「更新」文档 + 主控终局审计</h1>
+  <p class="meta">
+    日期：2026-12-31 ｜ 仓库：<code>lza6/100x-engineer-skill</code> ｜ 线上：<a href="https://lza6.github.io/100x-engineer-skill/">https://lza6.github.io/100x-engineer-skill/</a><br>
+    关键提交：<code>abf17ad</code>（去原作者化 + 更新文档，135 文件）→ <code>658fcdb</code>（审查修复）｜ gh-pages <code>9ed0193</code> → <code>c6f68ca</code> ｜ 版本 <code>0.2.2</code>
+  </p>
+</header>
+
+<section>
+<h2>1. 上下文：为什么做这次变更</h2>
+<p>用户 2026-12-30 的要求：仓库的 MD 文档去掉原作者信息（DeadInternetStudios / deadinternet.com / pstack / Lauren Tan /「在 Cursor/SpaceXSI 研发了 18 个月」/ 赞助商 / 致谢）——该项目是 MIT 协议，已被迭代成自己的（<code>lza6/100x-engineer-skill</code>）；同时补一套详细的「用户如何更新这个技能」：<b>命令</b>加<b>给 AI 的提示词</b>。</p>
+<p>上一轮产出 <code>abf17ad</code>；本轮按《主控代理提示词》做终局审计：独立审查 → 修复 → 复验 → 部署 → 报告/测验 → 记忆沉淀 → Agent 搜实践。</p>
+</section>
+
+<section>
+<h2>2. 直觉与关键决策</h2>
+<div class="card">
+<ul>
+<li><b>LICENSE 不动</b>：<code>Copyright (c) 2026 Dead Internet Studios</code> 是 MIT 要求随副本保留的版权行，<b>不删</b>；NOTICE.md / docs/upstream.md / author.md 等「故事性」署名按用户要求删。</li>
+<li><b>徽章换成本地三枚 SVG</b>（release / node / license），不再是 deadinternet.com 托管的 9 枚徽章；封面副标题 credit 改成「MIT 开源 · 给编程智能体」（en：<code>Open source under MIT. Built for coding agents.</code>）；social preview 重绘。</li>
+<li><b>README 不许出现 <code>curl</code> / <code>npm install -g</code> / <code>releases/download</code></b>（<code>test/install-pin</code> 断言：README 在发布包内，带不了自身校验和）；更新块只放 <code>100x install</code> + <code>100x doctor</code>，下载校验指向 <code>docs/install.md#安装固定版本的发布包</code>。</li>
+<li><b>更新矩阵 4 渠道</b>：克隆（<code>git pull</code>）/ 固定版本发布包（新 tgz 校验后 <code>npm install -g</code> → <code>100x install</code>）/ skills.sh（<code>npx skills update -g</code>）/ 包副本（新发布包里的 <code>100x</code> 跑 <code>install --copy</code>）。</li>
+<li><b>第三人称事实（reviewer Critical 1）</b>：包副本的 <code>install --copy</code> 必须由<b>新发布包里的那份 100x</b> 来跑——PATH 上的 <code>100x</code> 多半还是旧副本的启动器（静默 <code>unchanged</code>），npm 全局那份直接 <code>install</code> 会 <code>Not finished.</code>；<code>doctor</code> 要用副本自己的命令。</li>
+<li><b>去品牌化的连带决断</b>：<code>skills-audit-policy.source</code> 与 <code>scorecard-policy.repo</code> 改指 <code>lza6</code>（trust 因此 FAIL，诚实状态）；<code>sponsors-status</code> 整个删除（它抓原作者 sponsors 数）；<code>100x upstream</code> 命令删除。</li>
+</ul>
+</div>
+</section>
+
+<section>
+<h2>3. 做了什么</h2>
+<table>
+<tr><th>域</th><th>变更</th></tr>
+<tr><td>README / spec / en</td><td>徽章块 → 3 枚本地 SVG；删 pstack 行、赞助商横幅与整节、致谢节、Plain Reckoner/issue 链接；nav 加 [更新]；新增 <code>## 更新</code>（en <code>## Updating</code>）；<code>readme.spec.json</code> 同步（新 block 插在 harnesses 段之后、模式之前）。</td></tr>
+<tr><td>docs/install(.en)</td><td>新增 <code>### 更新</code> / <code>### Updating</code>：先认安装方式（看 <code>~/.100x/repo</code>、<code>100x doctor</code> 的 <code>npx cache</code> / <code>is a copy</code>）→ 四渠道命令 → 中英可粘贴 prompt；「更新包副本」写清新包 100x、<code>$(npm prefix -g)</code> 路径、doctor 注意事项；ZIP 安装说明；13→14 skills。</td></tr>
+<tr><td>其余 docs</td><td>design / cli（删 upstream 行）/ dsh / using / verification / contributing / judge-commands / CONTRIBUTING / SECURITY / CODE_OF_CONDUCT / ACCESSIBILITY（中英）：deadinternet 链接 → lza6，删 NOTICE/upstream/author/checks 引用。</td></tr>
+<tr><td>skills / 插件</td><td>14 个 <code>skills/*/SKILL.md</code> frontmatter author/repository → lza6；<code>plugins/100x</code> 重建（去掉 NOTICE.md；<code>AUTHOR_NAME</code> → lza6；README 锚点改中文标题）。</td></tr>
+<tr><td>删除</td><td>NOTICE(.en).md、docs/upstream(.en).md、docs/readme/{author,checks}(.en).md、<code>100x upstream</code> 命令（+json+test）、trust-badges、readme-banners(+i18n)、docs/img/banners/、trendshift.webp、sponsors 测试、<code>scripts/sponsors-status.mjs</code>(+test)。</td></tr>
+<tr><td>配置</td><td>package.json / plugin.json / 6 个隐藏 manifest / .github（CODEOWNERS、ISSUE_TEMPLATE、scorecard-policy、skills-audit-policy）/ eslint.config / site/scripts（sync-content 去 upstream；verify-e2e 动态 DOC_COUNT；verify-online 40/80）。</td></tr>
+<tr><td>资产</td><td>8 个封面 SVG credit 改写；<code>docs/img/brand/social-preview.png</code> 重绘；<code>evidence/screenshots</code> 8 张刷新。</td></tr>
+</table>
+</section>
+
+<section>
+<h2>4. 架构 / 链路图</h2>
+<pre>README.md ← readme.spec.json（外部 generator；test/readme-spec 要求 spec block 原样按序出现）
+   │  徽章块 = docs/img/badges/{release,node,license}.svg（本地）
+   ├─ nav [更新] → README 的 ## 更新 block（clone / pinned / skills.sh / copy + 中文 prompt）
+   └─ docs/install.md ### 更新 → 4 渠道细节 + 中英 prompt（en: docs/install.en.md ### Updating）
+        │
+        ├─ clone:  cd 克隆 && git pull && 100x doctor
+        ├─ pinned: install.md 的下载+核 SHA-256+npm install -g → 100x install → 100x doctor
+        ├─ skills.sh: npx skills update -g → 100x doctor
+        └─ copy:   "$(npm prefix -g)/bin/100x" install --copy → (副本自己的) 100x doctor
+
+site/（Astro）← scripts/sync-content.mjs 读 docs/*.md → build 41 html/40 routes → gh-pages c6f68ca → lza6.github.io</pre>
+</section>
+
+<section>
+<h2>5. 验证证据</h2>
+<table>
+<tr><th>项</th><th>命令</th><th>结果</th></tr>
+<tr><td>fast 全套（终态）</td><td><code>X100_FAST=1 node --test test/*.test.mjs</code></td><td class="ok">tests 1260 / pass 1207 / fail 0 / skip 53（656.8 s）；review 修复前 1264/1211/0/53（487.6 s）</td></tr>
+<tr><td>validate --prose</td><td><code>node bin/100x.mjs validate --prose</code></td><td class="ok">validate ok. prose lint ok</td></tr>
+<tr><td>lint</td><td><code>npm run lint</code></td><td class="ok">0</td></tr>
+<tr><td>--check 四件</td><td>diagrams / vendor / stamp / plugin</td><td class="ok">0 diff / ok / ok / ok</td></tr>
+<tr><td>站点 build</td><td><code>cd site &amp;&amp; npm run build</code></td><td class="ok">41 html / 40 routes</td></tr>
+<tr><td>verify-static</td><td><code>node site/scripts/verify-static.mjs</code></td><td class="ok">ok：1800 内链、anchorMiss 0（修掉 docs/install 的 h1→h3 heading jump 后）</td></tr>
+<tr><td>verify-e2e</td><td><code>node site/scripts/verify-e2e.mjs</code></td><td class="ok">40/40（修掉写死的 19 docs → 动态 18 后）</td></tr>
+<tr><td>verify-online</td><td><code>node site/scripts/verify-online.mjs</code></td><td class="ok">59/59（gh-pages c6f68ca 后）</td></tr>
+<tr><td>copy 更新沙箱实测</td><td>自写 probe（sandbox + cli）</td><td class="ok">旧副本 --copy 无 copy 事件；新包 --copy → updated；新包 plain install → conflict exit1；全局 doctor → cli link/skill fail；副本 doctor → ok</td></tr>
+<tr><td>npm run trust</td><td><code>node scripts/trust.mjs</code></td><td class="warn">skill-lint pass；audit-status FAIL 26 problems（skills.sh 无 lza6 审计）；scorecard skipped</td></tr>
+<tr><td>scorecard remote</td><td><code>node scripts/scorecard-gate.mjs --mode remote</code></td><td class="warn">FAIL：CI-Tests -1、SAST 0（Actions 被禁的后果）</td></tr>
+<tr><td>CI</td><td><code>gh run list -L 6</code></td><td class="warn">最后 run 2026-12-28T17:21Z；Actions 仍被禁，两提交无 CI run</td></tr>
+</table>
+<p class="meta">独立审查：Round 1 <span class="bad">Request Changes</span>（2 Critical：更新包副本流程 / claude-plugin author 仍是原作者；2 Required：CONTRIBUTING 残留 trust-badges 命令 / sponsors-status 活链路）→ 修复 → Round 2 <span class="ok">Approve</span>（3 条 Suggestion 采纳 2 条，LICENSE 保留为既定决策）。</p>
+</section>
+
+<section>
+<h2>6. 风险与回滚</h2>
+<ul>
+<li><b>回滚主仓</b>：<code>git revert 658fcdb abf17ad</code>（或 revert 单个）后 push。</li>
+<li><b>回滚线上站</b>：gh-pages 从 <code>c6f68ca</code> 回到 <code>9ed0193</code>（force-push 或新提交还原内容均可；页面构建不受影响）。</li>
+<li><b>LICENSE/NOTICE 合规</b>：NOTICE.md（pstack MIT 文本）已删——若日后被要求，可在 LICENSE 追加 pstack 段。</li>
+<li><b>trust 变红</b>：policy 指 lza6 后的预期状态；Actions 恢复 + skills.sh 收录 lza6 后自然恢复。</li>
+</ul>
+</section>
+
+<section>
+<h2>7. 已知限制</h2>
+<ul>
+<li>Actions 被禁：无法触发 CI；本地 fast 全套代替。gh-pages 仍是 legacy（<code>build_type=legacy</code>）部署。</li>
+<li><code>npm run trust</code> 现为 FAIL（audit-status 26 problems / scorecard remote 2 floors）。</li>
+<li>历史记录未改：<code>evidence/</code>、<code>reports/</code>、<code>docs/archive/</code>、<code>workflow_status.md</code>、<code>test_ledger.md</code>；<code>test/fixtures/trust/scorecard-remote.json</code> 含旧 repo 数据（fixture）。</li>
+<li>版本号仍 0.2.2，未打 tag / 未发 release。</li>
+</ul>
+</section>
+
+<section>
+<h2>8. 测验</h2>
+<p class="meta">通过标准：≥ 80%（8 题对 7 题以上）。作者自测：8/8。</p>
+<ol class="q">
+  <li><b>选择题：</b>为什么 README 的「更新」块里只放 <code>100x install</code> + <code>100x doctor</code>，不写 <code>curl</code> / <code>npm install -g</code> / <code>releases/download</code>？
+    <ul class="opts"><li>A. 太长了</li><li>B. README 是发布文件的一部分，带不了这个文件自己的校验和；<code>test/install-pin</code> 断言禁止</li><li>C. 这些命令已废弃</li></ul>
+    <details><summary>答案</summary><div class="ans">B。下载和 SHA-256 校验只能写在 <code>docs/install.md#安装固定版本的发布包</code>。</div></details>
+  </li>
+  <li><b>选择题：</b>包副本（<code>~/.100x/pkg</code>）的更新应该怎么跑？
+    <ul class="opts"><li>A. 直接敲 <code>100x install --copy</code></li><li>B. 用新发布包刚装好的全局 100x：<code>"$(npm prefix -g)/bin/100x" install --copy</code></li><li>C. <code>npx skills update -g</code></li></ul>
+    <details><summary>答案</summary><div class="ans">B。A 命中的通常是旧副本启动器（<code>inCopy</code> → 静默 <code>unchanged</code>）；C 只更新 skills.sh 副本。</div></details>
+  </li>
+  <li><b>判断题：</b>包副本更新后，如果 PATH 上的 <code>100x</code> 是 npm 全局那份，直接敲 <code>100x doctor</code> 会把 <code>cli link</code> 和各 <code>skill *</code> 报成 fail。
+    <details><summary>答案</summary><div class="ans">对。doctor 拿自己所在的包（全局）去比链接（指向 <code>~/.100x/pkg</code>）；应用副本自己的命令跑 doctor。</div></details>
+  </li>
+  <li><b>选择题：</b>skills.sh 复制的技能副本，官方更新命令是？
+    <ul class="opts"><li>A. <code>npx skills update -g</code></li><li>B. <code>git pull</code></li><li>C. <code>100x install --copy</code></li></ul>
+    <details><summary>答案</summary><div class="ans">A。工具本身仍按克隆或固定发布包更新。</div></details>
+  </li>
+  <li><b>选择题：</b>docs/install.md 的更新节为什么用 <code>### 更新</code> + <code>####</code>，而不是 <code>##</code> + <code>###</code>？
+    <ul class="opts"><li>A. 随手写的</li><li>B. 该页原本没有 h2；site 的 <code>normalizeHeadingLevels</code> 只在整页无 <code>##</code> 时把 <code>###</code> 上提一级，新增 <code>##</code> 会让原 <code>###</code> 留成 h3 → heading-jump 门禁失败</li><li>C. 为了 SEO</li></ul>
+    <details><summary>答案</summary><div class="ans">B。verify-static 首跑即报 <code>/docs/install/: heading jumps h1 -&gt; h3</code>。</div></details>
+  </li>
+  <li><b>判断题：</b>去原作者化把 LICENSE 的 <code>Copyright (c) 2026 Dead Internet Studios</code> 也改成了 lza6。
+    <details><summary>答案</summary><div class="ans">错。LICENSE 原样保留——MIT 要求版权声明随副本保留。</div></details>
+  </li>
+  <li><b>选择题：</b><code>npm run trust</code> 现在 audit-status 报 26 problems（unknown），原因是？
+    <ul class="opts"><li>A. skills.sh 没有 <code>lza6/100x-engineer-skill</code> 的审计（policy.source 改指 lza6 后）</li><li>B. 网络断了</li><li>C. 技能目录被删</li></ul>
+    <details><summary>答案</summary><div class="ans">A。这是改指自己 repo 后的诚实状态；恢复见 known-issues。</div></details>
+  </li>
+  <li><b>简答题：</b>线上站本次发布到哪个 commit，怎么回滚？
+    <details><summary>答案</summary><div class="ans">gh-pages <code>c6f68ca</code>（父 <code>9ed0193</code>）；回滚 = 把 gh-pages 推回 <code>9ed0193</code>（或 revert c6f68ca）。</div></details>
+  </li>
+</ol>
+</section>
+
+<footer>
+  生成于 2026-12-31 · 证据：<code>evidence/rebrand-audit-2026-12-31.json</code> · 记忆：<code>.agent/memory/*</code> · 提交：<code>abf17ad</code> + <code>658fcdb</code> · gh-pages <code>c6f68ca</code>
+</footer>
+</main>
+</body>
+</html>

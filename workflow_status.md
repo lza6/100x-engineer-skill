@@ -293,3 +293,19 @@
 - 结论：仍含未闭环 → **不可归档删除**，保留；本轮无归档/删除动作。报告：`reports/plan-doc-audit-2026-12-29.md`；指南 §0.4 / §0.5 两处 stale 已订正。
 
 - 2026-12-30：用户拍板「归档 + 删除」→ `docs/计划书/下一步改进指南.md` 归档到 `docs/archive/plans/20261230/`（`archive-manifest.md`，sha256 `16aeec40…`）并删除原文件；未闭环 4 条 P3 仍由 `project_specs.md:89-94` 追踪；`project_specs.md` 两处活引用改指归档路径。
+
+---
+
+# workflow_status.md — 去原作者化 + 更新文档 主控审计轮（2026-12-31）
+
+| 项 | 状态 | 证据 |
+|---|---|---|
+| 需求：MD 文档去原作者信息 | 完成（abf17ad + 658fcdb） | 本文件 + 报告 |
+| 需求：更新命令 + AI 提示词（详细） | 完成；reviewer 找出的「更新包副本」缺陷已修 | reports/change-report-2026-12-31.html §5 |
+| 独立审查 | R1 Request Changes（2 Critical + 2 Required）→ 修复 → R2 **Approve** | evidence/rebrand-audit-2026-12-31.json |
+| 全量 fast | 1260 / 1207 pass / 0 fail / 53 skip（656.8 s） | evidence/rebrand-audit-2026-12-31.json |
+| 站点 build/static/e2e/online | 41 html / ok / 40/40 / 59/59 | 同上 |
+| 部署 | gh-pages 9ed0193 → c6f68ca | 同上 |
+| 阻塞 | GitHub Actions 仍被禁（无 CI run）；`npm run trust` FAIL（lza6 无 skills.sh 审计 / scorecard 2 floors）→ 记 known-issues | — |
+| 变更报告 + 测验 | reports/change-report-2026-12-31.html（8 节 + 8 题，自测 8/8） | 文件 |
+| 记忆/技能 | .agent/memory 6 文件追加；技能无新增（已有集合覆盖） | 文件 |

@@ -75,3 +75,12 @@
 | 路径 | 职责 |
 |---|---|
 | `docs/archive/plans/20261230/下一步改进指南.md` + `archive-manifest.md` | v0.2.2 指南归档（用户拍板，原 `docs/计划书/下一步改进指南.md` 已删） |
+
+## 2026-12-31 · 去原作者化与更新文档（abf17ad + 658fcdb）
+
+- 文档：README.md / docs/i18n/README.en.md / docs/readme/readme.spec.json（徽章 3 本地 SVG、credit、更新节、去赞助/致谢）；docs/install(.en).md（## 更新/Updating，4 渠道命令 + AI prompt + 更新包副本细节 + ZIP 说明 + 14 skills）；docs/{design,cli,dsh,using,verification,contributing,judge-commands}(.en).md；CONTRIBUTING、SECURITY、CODE_OF_CONDUCT、ACCESSIBILITY(.en).md；skills/*/SKILL.md frontmatter author/repo → lza6；test/standalone/prove-it/SKILL.md；plugins/100x/README(.en).md。
+- 删除：NOTICE(.en).md、docs/upstream(.en).md、docs/readme/{author,checks}(.en).md、lib/commands/upstream.mjs、lib/upstream.json、test/upstream.test.mjs、scripts/trust-badges.mjs(+test)、scripts/readme-banners.*(+i18n)、docs/img/banners/、docs/img/badges/trendshift.webp、test/sponsors.test.mjs、scripts/sponsors-status.mjs(+test)。
+- 代码/配置：lib/commands/index.mjs（去 upstream）、lib/validate-prose.mjs PROSE_TARGETS、lib/claude-plugin.mjs（去 NOTICE、AUTHOR_NAME=lza6）、scripts/audit-status.mjs / publish-badges.mjs（注释）、.github/workflows/audit-status.yml（去 sponsors 两步/条件）、.github/{CODEOWNERS,ISSUE_TEMPLATE/*,scorecard-policy.json,skills-audit-policy.json}、package.json/plugin.json/6 隐藏 manifest、eslint.config.mjs、scripts/social-card.mjs、site/scripts/sync-content.mjs、site/scripts/verify-e2e.mjs（DOC_COUNT 动态）、site/scripts/verify-online.mjs（40/80）。
+- 资产：8 个封面 SVG credit、docs/img/brand/social-preview.png 重绘、evidence/screenshots 8 张 e2e 刷新。
+- 测试：readme-top/readme-spec/skill-spec/install-npx/package/no-unslop-design/apps/security-doc/install-pin/trust-ci-scripts/claude-plugin/social-card。
+- 报告/记忆：reports/change-report-2026-12-31.html、evidence/rebrand-audit-2026-12-31.json、.agent/memory/*。

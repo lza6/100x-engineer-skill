@@ -27,3 +27,9 @@
 | 21 | 2026-12-29 晚：install 页 release host 一律写发布该 release 的 repo（lza6），并加 install-pin host 断言；Actions 被禁时用 gh-pages legacy 分支部署（可逆：PUT build_type=workflow + dispatch pages.yml + 删 gh-pages） | D-01 404；Actions dispatch 422 | gh-pages 是临时快照，Actions 恢复后切回 |
 | 22 | 2026-12-29 晚：D-03 复审由只读 reviewer 两轮完成（R1 Request Changes → 457f0e1 → R2 Approve） | 审查门禁「Approve 才能 Done」 | — |
 | 23 | 2026-12-30：用户经 AskUserQuestion 拍板 `docs/计划书/下一步改进指南.md`「归档 + 删除」→ 归档到 `docs/archive/plans/20261230/`（manifest + sha256），删除原文件；未闭环 P3 由 project_specs 继续追踪 | 用户拍板；指南 11 项中 6 闭环、1 不适用、4 未闭环（已在 project_specs 有权威行） | 回滚：从 archive 拷回或 git revert |
+
+| 24 | 去原作者化口径：LICENSE 原样保留（MIT 必须）；NOTICE.md、docs/upstream、author.md、checks.md、100x upstream 命令、studio 徽章/横幅/赞助商全部删；徽章 → 3 枚本地 SVG；封面 credit「MIT 开源 · 给编程智能体」 | 用户 2026-12-30：「MIT 协议，已迭代成自己的，原作者信息不要有」 | pstack 的 MIT 文本随 NOTICE 删除（合规权衡记 known-issues） |
+| 25 | 更新文档：4 渠道矩阵（clone / pinned / skills.sh / copy）+ 中英可粘贴 prompt；README 不放 curl、npm install -g、releases/download（install-pin 断言），下载/校验指向 install.md#安装固定版本的发布包 | 用户要求「更新命令 + 给 AI 的提示词，详细点」 | 与 install-pin 守卫一致 |
+| 26 | 更新包副本流程：必须用新发布包里的 100x 跑 install --copy（`"$(npm prefix -g)/bin/100x" install --copy` / PowerShell `& "$(npm prefix -g)\100x.cmd" install --copy`），doctor 用副本自己的命令 | reviewer Critical 1 + 沙箱实测：旧副本 --copy 静默 unchanged；全局 install → Not finished.；全局 doctor 全 fail | 文档已写清坑 |
+| 27 | 去品牌化的连带选择：skills-audit-policy source→lza6、scorecard-policy repo→lza6（trust 因此 FAIL，属诚实状态）；sponsors-status 删除；upstream 命令删除；judge-commands 的 upstream 列表项删除 | reviewer Required 2 + 一致性 | 记 known-issues 恢复路径 |
+| 28 | 2026-12-31 再次推 gh-pages（9ed0193 → c6f68ca）更新线上站；verify-online 59/59 | 线上站仍是旧文档（Actions 禁 → 只能手工推） | Actions 恢复后切回 workflow 并删 gh-pages |

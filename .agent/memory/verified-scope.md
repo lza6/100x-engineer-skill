@@ -69,3 +69,14 @@
 | verify status | `node bin/100x.mjs verify status` | exit 0；110 holds + 4 waived；无 hand note | 本轮输出 |
 | mutation 汇总 | 读 `verify/mutation/*.txt` | 111 报告 / 99 独立测量 / killed 1446 of 3223（44.9%，按报告求和；独立测量 1434/2863 = 50.1%） | `evidence/P2-2-survivors.json` |
 | P2-2 triage | 最弱 15 个独立测量（23 行）逐条读 survivor | 全部属性等价；无检查缺口；未改检查 | `evidence/P2-2-survivors.json` |
+
+## 2026-12-31 · 去原作者化审计轮
+
+| 项 | 命令 | 结果 | 证据 |
+|---|---|---|---|
+| README/spec 一致性 | `node --test test/readme-spec.test.mjs test/readme-top.test.mjs test/readme-links.test.mjs test/readme.test.mjs` | 21/21 | 本轮输出 |
+| 受影响子集 | `node --test test/workflows.test.mjs test/claude-plugin.test.mjs test/install-pin.test.mjs test/readme-*.test.mjs test/trust-ci-scripts.test.mjs test/trust-audit-status.test.mjs test/package.test.mjs` | 83/83 | 本轮输出 |
+| 站点静态 | site build + verify-static | ok | 见 tested-scope 2026-12-31 |
+| 站点 E2E | verify-e2e | 40/40 | 同上 |
+| 线上 | verify-online | 59/59（gh-pages c6f68ca） | 同上 |
+| copy 渠道更新 | probe | 行为与 docs/install.md「更新包副本」一致 | 同上 |

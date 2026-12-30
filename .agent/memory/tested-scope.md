@@ -39,3 +39,21 @@
 - site：build 43 + verify-static ok；verify-e2e 40/40；verify-online（0.2.2 线上）59/59；verify-ui-deep 7 页 149 链接 0 失败。
 - 陌生人：v0.2.2 tarball → 沙箱 HOME `install` ok（24 events）；`doctor` 26 项 22 ok / 4 warn（沙箱预期：PATH / judge / unslop / playwright）。
 - `curl -fsSLO` install 页 URL → 690986 B，sha256 `9403f542…` 与页面一致。
+
+## 2026-12-31 · 去原作者化 + 主控审计轮
+
+| 项 | 命令 | 结果 | 证据 |
+|---|---|---|---|
+| fast 全套（review 前） | `X100_FAST=1 node --test test/*.test.mjs` | tests 1264 / pass 1211 / fail 0 / skip 53（487.6 s） | 本轮输出 |
+| fast 全套（review 修复后，终态） | 同上 | tests 1260 / pass 1207 / fail 0 / skip 53（656.8 s） | 本轮输出 |
+| validate --prose | `node bin/100x.mjs validate --prose` | validate ok. prose lint ok | 本轮输出 |
+| lint | `npm run lint` | 0 | 本轮输出 |
+| 站点构建 | `cd site && npm run build` | 41 html / 40 routes | 本轮输出 |
+| verify-static | `node site/scripts/verify-static.mjs` | ok；1800 内链，anchorMiss 0 | 本轮输出 |
+| verify-e2e | `node site/scripts/verify-e2e.mjs` | 40/40（首跑发现 docs 计数 19 写死 → 改动态后 40/40） | 本轮输出 |
+| verify-online（gh-pages 后） | `node site/scripts/verify-online.mjs` | 59/59 | 本轮输出 |
+| 其它 --check | diagrams/vendor/stamp/plugin | 0 diff / ok / ok / ok | 本轮输出 |
+| copy 更新沙箱实测 | 自写 probe（sandbox+cli） | 旧副本 --copy 无 copy 事件；新包 --copy → updated；新包 plain install → conflict exit1；全局 doctor → cli link/skill fail；副本 doctor → ok | evidence/rebrand-audit-2026-12-31.json |
+| npm run trust | `node scripts/trust.mjs` | skill-lint pass；audit-status FAIL 26 problems（lza6 无审计）；scorecard skipped | 本轮输出 |
+| scorecard remote | `node scripts/scorecard-gate.mjs --mode remote` | FAIL：CI-Tests -1、SAST 0 | 本轮输出 |
+| gh run list | `gh run list -L 6` | 最后 run 2026-12-28T17:21Z；Actions 被禁，abf17ad/658fcdb 无 CI run | 本轮输出 |

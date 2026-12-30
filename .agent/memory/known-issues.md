@@ -46,3 +46,10 @@
 - Actions 被禁 → `pages.yml` 不能跑；为把 0.2.2 送上线，Pages 源临时改为分支：`build_type: legacy`、`source: gh-pages /`（`gh-pages` = main `49c0cdc` 的 `site/dist` + `.nojekyll`，commit `895e58faf041`）。live install 页已 0.2.2；verify-online 59/59；verify-ui-deep 149/149。
 - **Actions 可用后必须切回**：`gh api -X PUT repos/lza6/100x-engineer-skill/pages --input - <<< '{"build_type":"workflow"}'`，再 dispatch `pages.yml`；`gh-pages` 分支可删（`git push origin :gh-pages`）。切回前 pages.yml 的 deploy job 会与 legacy 源冲突。
 - 现状风险：Actions 仍禁时，push main 不会自动更新站点（gh-pages 不会自己更新）。
+
+## 2026-12-31 · 去原作者化后状态
+
+- **`npm run trust` 现为 FAIL**：`.github/skills-audit-policy.json` 的 source 与 `.github/scorecard-policy.json` 的 repo 已改指 `lza6/100x-engineer-skill`——skills.sh 还没有 lza6 的审计（扫的是旧 slug），audit-status 报 26 problems（unknown）；scorecard remote 读 lza6 的已发布结果但 CI-Tests -1（Actions 被禁）、SAST 0。恢复路径：Actions 恢复后重跑 scorecard workflow；有人用 `npx skills add lza6/100x-engineer-skill` 后 skills.sh 会收录 lza6（再重扫）。不要为了变绿把 policy 指回旧 slug。
+- **Actions 仍被禁**（最后 run 2026-12-28T17:21Z）：CI 无法触发。gh-pages 仍是 legacy 部署（`build_type=legacy`，源 gh-pages 分支，2026-12-31 推到 `c6f68ca`）；Actions 可用后切回 workflow 并删 gh-pages（见上文 2026-12-29 记录的命令）。
+- **LICENSE**：`LICENSE` 与 `plugins/100x/LICENSE` 仍是 `Copyright (c) 2026 Dead Internet Studios`（MIT 要求保留；decisions #24）。NOTICE.md（pstack MIT 文本）已随去品牌化删除——如需合规可在 LICENSE 追加 pstack 段。
+- 其它有意保留：`test/fixtures/trust/scorecard-remote.json` 含旧 repo 数据（fixture）；`evidence/`、`reports/`、`docs/archive/`、`workflow_status.md`、`test_ledger.md` 的历史记录；`docs/contributing` 仍描述 audit-status 徽章写 badges 分支。

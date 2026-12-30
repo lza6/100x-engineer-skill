@@ -50,3 +50,11 @@
 
 - `docs/计划书/下一步改进指南.md` → `docs/archive/plans/20261230/下一步改进指南.md`（cmp 一致，sha256 16aeec40…）+ `archive-manifest.md`；删除原文件与空的 `docs/计划书/`。
 - 未闭环 4 条 P3（P3-101 阻塞、P3-103/P3-104 未排期、P3-105 待用户）继续由 `project_specs.md:89-94` 追踪；`project_specs.md` 两处引用改指归档路径；历史记录保持原样。
+
+## 2026-12-31 · 去原作者化（abf17ad）与主控终局审计轮（658fcdb）
+
+- 背景：用户 2026-12-30 要求「MD 文档去掉原作者信息（MIT，已迭代成自己的）+ 写清用户更新技能的命令与给 AI 的提示词」。上一轮产出 `abf17ad`（135 文件）；本轮按主控提示词做全量审计。
+- 独立审查（只读子代理，审 abf17ad + 工作树)：Round 1 **Request Changes**——Critical：更新包副本的更新流程（PATH 上的旧副本 `install --copy` 静默 unchanged；npm 全局 `install` 报 Not finished. 且 doctor 全 fail）；claude-plugin `AUTHOR_NAME` 仍是原作者；Required：CONTRIBUTING 残留 `scripts/trust-badges.mjs --check`；`scripts/sponsors-status.mjs` + audit-status 工作流仍抓原作者 sponsors。→ 修复 → Round 2 **Approve**（3 条 Suggestion 中 2 条已采纳）。
+- 本轮自查找出并修复：site `verify-static` heading-jump（docs/install 新增 `## 更新` 触发 normalizeHeadingLevels 失效 → 全节标题降一级 `###/####`）；site e2e 写死 `19 docs`（→ 动态取 manifest，18）；verify-online 写死 sitemap 42/84（→ 40/80）；CONTRIBUTING 与 docs/contributing 的 NOTICE.md 提及；`docs/judge-commands` upstream 残留；plugin README 锚点 `#install-a-pinned-release`（zh 页不存在 → 改中文锚点）；13→14 技能计数；ZIP 安装说明。
+- 收敛：`npm run trust` 现状 FAIL（audit-status：skills.sh 无 lza6 审计 26 problems；scorecard remote：CI-Tests -1 / SAST 0）——policy source/repo 改 lza6 后的诚实状态，记 known-issues。
+- 部署：gh-pages `9ed0193` → `c6f68ca`（site/dist 重建，40 路由/41 html/1800 内链）；verify-online 59/59。

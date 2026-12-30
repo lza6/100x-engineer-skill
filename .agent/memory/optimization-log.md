@@ -72,3 +72,14 @@ explorer 子代理 1 轮（WebSearch/WebFetch），7 条。本轮只记录（不
 | 8 | 把 `verify-online.mjs` 接进 workflow（schedule/after deploy，continue-on-error） | repo 脚本 + GitHub schedule 文档 | 59 项线上检查从未自动跑；现在只手跑 | S · 低（网络抖 → continue-on-error） | workflow_dispatch 后 job summary 59 PASS | backlog |
 | 9 | CLI UX：未知命令/参数给 nearest suggestion、usage 错误 exit 2 | clig.dev | lib/cli.mjs 现在 exit 1 且只提示 help；scripts/release-pin.mjs 已用 exit 2 | S · 低（errors.test 文本断言要改） | help.test 新 case 绿 | backlog |
 | 10 | 非 CliError 崩溃写 Node diagnostic report（本地、exclude-env） | nodejs.org/api/report | bin/100x.mjs 现在只打印 message | S-M · 中（隐私/落盘） | 模拟 throw → report.json + 无 env 值 | backlog |
+
+## 2026-12-31 · Agent 搜实践收菜轮（fork 去品牌化主题）
+
+- explorer（WebSearch×2 空、WebFetch×6）返回 6 条，适用性评估：
+  1. MIT 署名义务（choosealicense / apache howto）：LICENSE 原版权行保留即满足 MIT；建议加 Credits/NOTICE——**不采纳**（与用户「原作者信息不要有」冲突；已在报告列为合规备注）。
+  2. skills CLI 官方 `npx skills check` / `npx skills update`：现有 docs 用 `npx skills update -g`（原有写法，未改）；未验证 `check` 子命令 → backlog，不动。
+  3. SKILL.md frontmatter 补 license/metadata：已具备（`license: MIT` + metadata.author/version/repository）。
+  4. npm 全局更新 `npm update -g` 受 semver 限制：文档已写「npm update -g 找不到新版本」。
+  5. GitHub 许可页引用：无动作。
+  6. 商标/品牌：已换名为 lza6 仓库名（沿用 100x 项目名——不改为用户决定）。
+- 结论：无新增可执行高价值项；停。
