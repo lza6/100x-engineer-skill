@@ -2,7 +2,7 @@
 
 > 分支：`ecc-audit`（基线 `main` @ `da77a36`）
 > 工作目录：`Desktop/100x/.worktrees/ecc-audit`（独立 worktree，与并发会话隔离）
-> 提交：`b90d328`（分支 `ecc-audit`，本地提交，未 push）
+> 提交：见 `git log --oneline main..ecc-audit`（首条 `b90d328` 为主体，其后 `7d269df` 是守卫自指修正，末条为本文件收尾）—— 分支 `ecc-audit`，本地提交，未 push
 > 状态：**本地验收通过，等待用户指令合并入 `main`**（本分支未 push、未发布）
 > 生成：2026-12-31
 > 来源：Phase A 对标 `affaan-m/ECC`（ecc-universal v2.2.3，MIT）的结论；Phase A 状态文件为 `Agent技能参考的结果计划指南.md`（在主仓库根目录，未随本分支提交）
@@ -94,7 +94,7 @@
 4. 把 5 个产物文件拷回 worktree（WSL 的 `/tmp` 是 tmpfs、跨 wsl 调用不保留，所以克隆放 `~/ecc-wt` 持久目录）。
 5. 为什么必须走 WSL：原生 Windows 的临时目录在用户目录下（`%LOCALAPPDATA%\Temp`），重新生成的 red 仍会带用户名；WSL 的 `/tmp` 不含用户名。
 
-**新增守卫 `test/no-personal-paths.test.mjs`**（3 个测试）：
+**新增守卫 `test/no-personal-paths.test.mjs`**（3 个测试；正例路径由拼接构造，文件自身文本不会触发扫描）：
 - 主扫描：`git ls-files -z` 列出受跟踪文件，过滤文本扩展名（md/mjs/cjs/js/json/yml/yaml/sh/txt/tsv/ts/html/css/svg/xml/log），逐行匹配 `C:\Users\<name>`、`C:/Users/<name>`（含 JSON 转义的双反斜杠写法）与 `/Users/<name>`，命中用户名不在占位白名单即失败；断言扫描数 > 500（实测 926）。
 - 正反例单测：真实路径三种拼写命中；`you`/`me`/`owner`/`RUNNER~1`/`someone`/`example` 占位、`/users/`（小写接口路径）、`/home/ci` 等不误报。
 - planted 自证：临时 `git init` 目录放一行真实路径，断言扫描器按 `file:line` 报出 `docs/note.md:3 names jane`。
@@ -163,7 +163,7 @@
 
 | # | 文件 | 内容 |
 |---|---|---|
-| 10 | `test/no-personal-paths.test.mjs` | 静态守卫：`git ls-files` 全量受跟踪文本、Windows/macOS 用户目录正则、占位名白名单、三测试（主扫描 / 正反例 / planted 自证） |
+| 10 | `test/no-personal-paths.test.mjs` | 静态守卫：`git ls-files` 全量受跟踪文本、Windows/macOS 用户目录正则、占位名白名单、三测试（主扫描 / 正反例 / planted 自证）；正例路径用 `winPath()` 拼接构造，避免自扫 |
 | 11 | `CHANGELOG.md` | 语义化变更日志：Unreleased（本轮 + v0.2.2 之后）→ 0.2.2 → 0.2.0；0.1.x 指向 git 历史 |
 | 12 | `分支对接合并/ecc-audit对接合并文档.md` | 本文件 |
 
@@ -176,6 +176,23 @@
 ```
 9 files changed, 79 insertions(+), 165 deletions(-)   （另有 3 个新文件）
 ```
+
+---
+
+## 5. 本地验收记录（ecc-audit 工作树，2026-12-31）
+
+| 检查 | 命令 | 结果 |
+|---|---|---|
+| 个人路径扫描（全仓） | 守卫同一口径：`git ls-files` 929 个受跟踪文本文件逐行扫 `C:\Users\<name>` / `C:/Users/<name>` / `/Users/<name>` | **0 个真实用户路径**；剩余命中全是占位名（me 20、owner 15、you 14、runner~1 5、someone 2、example 1），全部在白名单内 |
+| 新守卫测试 | `node --test test/no-personal-paths.test.mjs` | **3 pass / 0 fail**（主扫描 929 文件 + 正反例 + planted 自证） |
+| verify 台账 | `node bin/100x.mjs verify status` | **exit 0**（110 holds + 4 waived，口径不变；两个新 red 的 digest/命令匹配校验通过） |
+| 结构校验 | `node bin/100x.mjs validate` | `validate ok`（exit 0） |
+| 文案 lint | `node bin/100x.mjs validate --prose` | `validate ok. prose lint ok`（exit 0） |
+| eslint | `npm ci --ignore-scripts` 后 `npm run lint` | exit 0 |
+| 受影响面定向测试 | 9 个测试文件（no-personal-paths / ledger-laws / mutate-all / mutate / verify / readme-links / readme-spec / no-evasion-text / no-unslop-design） | 78 tests / 77 pass / 0 fail / 1 skip（X100_FAST=1，--test-concurrency=2） |
+| **全量 fast 套件** | `X100_FAST=1 node --test --test-concurrency=2 test/*.test.mjs` | **tests 1283 / pass 1230 / fail 0 / cancelled 0 / skipped 53，exit 0**（本机约 20.7 分钟；机器同时跑着多个并发会话） |
+
+说明：全量 fast 套件在 `--test-concurrency=2` 下运行（本机默认并发会 OOM，见 `.agent/memory/known-issues.md`）。53 个 skip 是 fast 通道按设计跳过的浏览器测试。
 
 ---
 
@@ -230,7 +247,7 @@ cd <主仓库，例如 Desktop/100x/100x-engineer-skill>
 git rev-parse HEAD                     # 记录 main 当前点（本分支基线为 da77a36）
 git status --short                     # 并发会话可能留下脏改动：先由各自会话提交/收走，或换干净 checkout
 git branch --list ecc-audit            # 应存在
-git log --oneline main..ecc-audit      # 应看到本分支的 1 个提交（b90d328）
+git log --oneline main..ecc-audit      # 应看到本分支的提交（首条 b90d328；末条即 HEAD）
 ```
 
 ### 7.2 合并
