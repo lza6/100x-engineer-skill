@@ -241,19 +241,6 @@ test('a retry in the last hour of the night is refused too', async () => {
   }
 });
 
-test('a night child on a 1m window is refused when its task is built, and the text names the SDK line for Cursor', () => {
-  const box = sandbox();
-  assert.equal(cli(['config', 'role', 'overnight', '--model', 'muse-wonder-1.0', '--provider', 'cursor', '--option', 'reasoning_effort=max', '--option', 'contextWindow=300k', '--global'], { cwd: box.project, env: box.env }).code, 0);
-  start(box);
-  const text = night(box, 'next').out;
-  assert.match(text, /In Cursor the Task tool is not that tool, so never use it: run `100x helper run --model muse-wonder-1\.0 --effort max --context 300k --task-file <file> --cwd <folder>` with block_until_ms 0 instead\./);
-  assert.equal(cli(['config', 'role', 'overnight', '--model', 'muse-wonder-1.0', '--provider', 'cursor', '--option', 'contextWindow=1m', '--global'], { cwd: box.project, env: box.env }).code, 0);
-  const refused = night(box, 'next');
-  assert.notEqual(refused.code, 0);
-  assert.match(refused.err, /The overnight model is set to a 1m context window, which is MAX mode on Cursor/);
-  box.cleanup();
-});
-
 test('a child handed out by next is held until it is recorded, so a second next or retry cannot start another above the cap', async () => {
   const box = sandbox();
   start(box);

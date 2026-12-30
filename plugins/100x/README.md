@@ -37,7 +37,7 @@
 | `100x-solo` | 全程在一个对话中完成，没有助手，也没有第二个模型。 |
 | `100x-judge`, `100x-grind` | 对已有成果进行多轮评审。Grind 会持续修复，直到评审表示可以。 |
 | `100x-continue`, `100x-status`, `100x-report` | 接续未完成的运行，说明当前进展，或列出已完成的运行。 |
-| `100x-setup`, `100x-adhd`, `100x-bakeoff` | 选择模型，把想法聊成简报，或拿技能与不使用技能做对比测试。 |
+| `100x-setup`, `100x-adhd` | 选择模型，或把想法聊成简报。 |
 
 ## 它运行、发送和获取什么
 
@@ -56,7 +56,6 @@
 - `100x browsers` 会从 npm 和 Playwright 的下载服务器，把 Playwright 1.65.1 及其指定的 Chromium 构建下载到 `~/.100x`。版本固定在工具中，每个包的 npm 完整性哈希（SHA-512）也固定在其中。工具安装时关闭了 package scripts，因此安装期间不会运行包中的任何内容。安装完成后立即校验哈希，并在执行浏览器下载前再校验一次。如果哈希不一致，工具会删除该包，包括它在前缀的 manifest 和 lockfiles 中的条目，然后停止。
 - 实时数据模板 `fresh-data-check.mjs` 会向你提供的 URL 发起一次 GET 请求以读取时间戳。它不发送你的任何 headers 或 body，不读取凭据，并且只针对简报中指定的来源运行。
 - 当你的项目已经有部署配置（Vercel、Netlify、Cloudflare Pages、Firebase 或 Fly）时，一次运行会部署一个 **preview**（预览）。它使用你机器上已经登录的账号，并且绝不使用生产标志，除非你的简报明确写了 "deploy to production"。它不会创建账号，也不会粘贴令牌。
-- 仅在 Cursor 上，`100x helper setup`、`login` 和 `run` 会从 npm 安装 `@cursor/sdk` 1.4.2，它需要的每个包都以同样的方式固定版本，并在你自己的 Cursor 账号上启动助手。你在浏览器中登录一次，或自行设置 `CURSOR_API_KEY`。100x 从不打印密钥。助手的任务及其读取的内容会发送给 Cursor。Claude Code 用户永远不需要这些。
 
 `100x` 工具没有分析统计，也没有自己的服务器。
 

@@ -19,20 +19,17 @@
 | `builder.provider`, `builder.model`, `builder.options` | 无 | 你希望当前线程运行的模型和推理强度。100x 不能切换线程的模型，所以阶段 0 只做对比，不一致时用一行说明。 |
 | `variants.parallel` | `false` | 为 `true` 时让 `variants` 作为并行子智能体运行。不影响评审者，评审始终运行。按项目本地选择。 |
 | `quick` | 跟随线程 | 用于 `100x-mockup` 和 `100x-wrapup` 的模型。它们在线程内运行，只把线程模型与此模型对比。 |
-| `overnight` | 跟随线程 | 用于 `100x-overnight` 的子智能体和并行变体的提供方、模型与选项。为空表示子智能体使用线程自身的模型，除非设置了 `helper.only`，此时子智能体使用锁定的选择。 |
+| `overnight` | 跟随线程 | 用于 `100x-overnight` 的子智能体和并行变体的提供方、模型与选项。为空表示子智能体使用线程自身的模型。 |
 | `core.enabled` | `true` | 阶段 1。 |
 | `polish.passes`, `polish.dudPasses` | `1`, `1` | 普通运行的打磨遍数，以及经过两次转向后仍需工作的运行的打磨遍数。 |
 | `polish.judge` | `false` | 为 `true` 时由另一个模型评审每一遍打磨，没有评审者的打磨遍次会被 `100x finish` 拒绝。medium 和 full 预设会开启它。 |
 | `depth.predictedFollowups`, `depth.max` | `true`, `0` | 构建可能出现的下一步需求，最多构建这么多。为 0 时只列出而不构建。 |
 | `variants.count` | `1` | 变体的默认数量。 |
 | `subagents.atOnce` | `1` | 同时运行的子智能体数量上限，适用于夜晚运行、并行版本和路由运行器。由 `max N subagents` 短语设置。评审同一时间只运行一个，所以这不会阻塞评审，且该上限不计入评审者或线程本身。 |
-| `helper.only` | 无 | 仅限全局配置。`"<model id> <parameter>=<value> ..."`，例如 `claude-opus-5-5 reasoning_effort=max context=300k`。将本机每个帮手锁定在这一选择上：`100x helper run` 拒绝其他任何选择，`review-call`、`review-run` 和 `night next` 拒绝不是该选择的 Cursor 目标。项目文件不能设置它。 |
-| `helper.ceiling` | 无 | 仅限全局配置。无论项目或任务书要求多少，都把 `subagents.atOnce`、`night --parallel` 和路由运行器限制在该数值或以下。它限制的是请求的数量，而不是活跃会话的计数。 |
 | `test.budget` | `after-polish` | 也可为 `quick-only`，或 `full`。 |
 | `deploy.preview`, `deploy.prod` | `auto`, `on-say-so` | 预览版遵循项目自身的设置。生产环境需要你在任务书中明确说明。 |
 | `watchdog.mode`, `watchdog.intervalMinutes` | `schedule`, `20` | 也可为 `off`。 |
 | `morning.windowHours` | `18` | 画廊回溯多长时间。 |
-| `budget.tokens` | 无 | 一次运行中帮手可使用的 token 上限。`100x helper run` 会把每个帮手的 token 写入 `.100x/helpers.jsonl`，`100x status` 汇总它们，总数达到上限后不再启动任何帮手。 |
 | `context.handoffAt` | 无 | 上下文交接所用的绝对 token 数，例如 `300000`。在阶段边界，线程把应用报告的自身上下文用量传给 `100x handoff check <used>`；它从不估算。该读数由应用负责：在大多数应用中线程看不到它（见 `skills/100x/references/apps.md` 的上下文用量章节），所以此设置在那些应用中不会触发；触发条件是 `context.handoffAfter` 或 `100x handoff request`。默认关闭。 |
 | `context.handoffAfter` | 无 | 自上次交接以来已完成的阶段边界整数，从最后一次 `done` 或 `resume` 之后的 `100x handoff check` 行开始计算。不需要应用读数。当 `100x clock` 在运行且没有夜晚父任务时，阈值不会触发（因为没有人来开启新会话）；所有者的请求仍然会触发。默认关闭。 |
 

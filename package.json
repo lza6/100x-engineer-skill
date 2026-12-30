@@ -42,7 +42,6 @@
     "lib",
     "skills",
     "vendor",
-    "evals",
     "scripts/install.sh",
     "NOTICE.md",
     "docs/upstream.md",

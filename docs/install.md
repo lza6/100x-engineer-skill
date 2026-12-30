@@ -21,7 +21,7 @@
 
 - `~/.100x/`，其中 `bin/` 里是 CLI 链接，还有 `repo`（本检出所处的位置）、`config.json`、`profile.md`，以及一份记录它创建了什么的文件（`install.json`）。
 - `~/.local/bin/100x`，这样只要某个 shell 的 PATH 里有该目录，`100x` 就能用。
-- 在 `~/.agents/skills` 中为每个技能创建一个链接：`100x` 及其模式 `100x-cook`、`100x-mockup`、`100x-wrapup`、`100x-overnight`、`100x-report`、`100x-setup`、`100x-continue`、`100x-judge`、`100x-grind`、`100x-solo`、`100x-status`、`100x-adhd` 和 `100x-bakeoff`。有 23 个应用会读取该文件夹。其余 49 个各有自己的文件夹，`--also <id>` 会为其建立链接，比如 `--also claude` 或 `--also devin`。`--also all` 会为本机上拥有文件夹的每个应用建立链接，当你使用不止一个应用时，这是捷径。安装器会列出它找到的应用，并打印能触达它们的命令。每个应用、其文件夹及调用形式见 [harnesses.md](harnesses.md)。其他任何应用则使用它读取的文件夹：`--also-dir <folder>`。对于只打开仓库、从不打开你主目录的智能体，`100x install --project` 会把技能复制到 `<dir>/.agents/skills`，而 `--project --project-apps claude` 还会把它们复制到该应用在那里读取的文件夹。
+- 在 `~/.agents/skills` 中为每个技能创建一个链接：`100x` 及其模式 `100x-cook`、`100x-mockup`、`100x-wrapup`、`100x-overnight`、`100x-report`、`100x-setup`、`100x-continue`、`100x-judge`、`100x-grind`、`100x-solo`、`100x-status`、`100x-adhd`。有 23 个应用会读取该文件夹。其余 49 个各有自己的文件夹，`--also <id>` 会为其建立链接，比如 `--also claude` 或 `--also devin`。`--also all` 会为本机上拥有文件夹的每个应用建立链接，当你使用不止一个应用时，这是捷径。安装器会列出它找到的应用，并打印能触达它们的命令。每个应用、其文件夹及调用形式见 [harnesses.md](harnesses.md)。其他任何应用则使用它读取的文件夹：`--also-dir <folder>`。对于只打开仓库、从不打开你主目录的智能体，`100x install --project` 会把技能复制到 `<dir>/.agents/skills`，而 `--project --project-apps claude` 还会把它们复制到该应用在那里读取的文件夹。
 - 还有一个链接，给帮手技能 `unslop-text`。它指向 `vendor/` 中固定版本的那份副本，运行时会以 `100x text` 的形式使用它。你自行创建、指向自己副本的链接会保留，除非传入 `--force`。传入 `--unslop-text <dir>` 可链接一个检出，`--no-unslop` 则跳过它。较旧的安装如果链接了 `unslop-design`，在你下次运行安装器时会失去该链接，并恢复你之前自己做过的那个链接。
 
 可以随时再次运行。对已经正确的项，它会报告 `unchanged`。它从不替换真实的文件夹或文件，只有在传入 `--force` 时才会替换指向别处的链接。在本仓库中执行 `git pull` 即可更新安装，因为一切都是链接。
@@ -55,7 +55,7 @@ if ((Get-FileHash .\100x-engineer-skill-0.2.2.tgz -Algorithm SHA256).Hash -eq '9
 
 发布工作流也可以在所有者开启后，将同一个文件连带溯源信息发布到 npm。在包上 npm 之前，上面的命令就是安装方式。上架之后，`npm view 100x-engineer-skill dist.integrity` 会显示 npm 持有的哈希，npmjs.com 上的包页面会把溯源信息链接到构建它所用的工作流运行和提交。若要自行检查签名，可以把它安装到一个空文件夹（`npm install 100x-engineer-skill`），并在那里运行 `npm audit signatures`；该命令不检查全局安装。
 
-100x 之后下载的内容同样被固定版本。`100x browsers` 安装 Playwright 1.65.1，`100x helper setup` 安装 `@cursor/sdk` 1.4.2。该工具为两者的每个包都持有一个精确版本和 npm 完整性哈希（SHA-512）：Playwright 和 playwright-core，以及 SDK 及其依赖、它的 zod peer 和适用于你机器的平台包。它会按精确名称向 npm 请求每一个包，因此 SDK 发布的版本范围无法挑选更新的发布。安装时关闭包脚本（`--ignore-scripts`），所以安装期间不会运行包中的任何东西，并在之后立即校验每个哈希。只有到那时，它才会运行浏览器下载或帮手。若出现不匹配，它会从 `node_modules`、前缀的 `package.json` 以及两个锁文件中删除该包，使后续安装无法把它带回来，然后停止。浏览器构建正是该 Playwright 版本所指名的那个。
+100x 之后下载的内容同样被固定版本。`100x browsers` 安装 Playwright 1.65.1。该工具为 Playwright 和 playwright-core 持有一个精确版本和 npm 完整性哈希（SHA-512），并按精确名称向 npm 请求。安装时关闭包脚本（`--ignore-scripts`），所以安装期间不会运行包中的任何东西，并在之后立即校验每个哈希。只有到那时，它才会运行浏览器下载。若出现不匹配，它会从 `node_modules`、前缀的 `package.json` 以及两个锁文件中删除该包，使后续安装无法把它带回来，然后停止。浏览器构建正是该 Playwright 版本所指名的那个。
 
 ### 检查发布包的构建来源
 

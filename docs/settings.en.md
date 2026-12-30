@@ -19,20 +19,17 @@ Layers, lowest to highest: built-in defaults, `~/.100x/config.json`, `<project>/
 | `builder.provider`, `builder.model`, `builder.options` | none | The model and effort you want this thread to run. 100x cannot switch the thread's model, so stage 0 only compares and says so in one line when they differ. |
 | `variants.parallel` | `false` | `true` lets `variants` run as parallel children. It does not touch the judge, which always runs. A local choice per project. |
 | `quick` | follow the thread | The model for `100x-mockup` and `100x-wrapup`. They run in the thread and only compare it with this model. |
-| `overnight` | follow the thread | Provider, model and options for the children of `100x-overnight` and of parallel variants. Empty means the child uses the thread's own model, except where `helper.only` is set, where the child is the locked selection. |
+| `overnight` | follow the thread | Provider, model and options for the children of `100x-overnight` and of parallel variants. Empty means the child uses the thread's own model. |
 | `core.enabled` | `true` | Stage 1. |
 | `polish.passes`, `polish.dudPasses` | `1`, `1` | Polish passes for a normal run, and for a run that still needs work after two pivots. |
 | `polish.judge` | `false` | `true` has another model judge every polish pass, and `100x finish` refuses a pass without its judge. The medium and full presets turn it on. |
 | `depth.predictedFollowups`, `depth.max` | `true`, `0` | Build the likely next asks, at most this many. At 0 they are listed and not built. |
 | `variants.count` | `1` | Default number of variants. |
 | `subagents.atOnce` | `1` | At most this many children at the same time, for a night, for parallel versions and for the routing runner. Set by the `max N subagents` phrase. Judges run one at a time, so this never blocks a judge, and the cap does not count judges or the thread itself. |
-| `helper.only` | none | Global config only. `"<model id> <parameter>=<value> ..."`, for example `claude-opus-5-5 reasoning_effort=max context=300k`. Locks every helper on this machine to that one selection: `100x helper run` refuses any other, and `review-call`, `review-run` and `night next` refuse a Cursor target that is not it. A project file cannot set it. |
-| `helper.ceiling` | none | Global config only. Holds `subagents.atOnce`, `night --parallel` and the routing runner at or under this number, whatever a project or a brief asks for. It is a limit on the number asked for, not a count of live sessions. |
 | `test.budget` | `after-polish` | Or `quick-only`, or `full`. |
 | `deploy.preview`, `deploy.prod` | `auto`, `on-say-so` | Previews follow the project's own setup. Production needs your word in the brief. |
 | `watchdog.mode`, `watchdog.intervalMinutes` | `schedule`, `20` | Or `off`. |
 | `morning.windowHours` | `18` | How far back the gallery looks. |
-| `budget.tokens` | none | A cap on the tokens the helpers of one run may use. `100x helper run` writes each helper's tokens to `.100x/helpers.jsonl`, `100x status` adds them up, and no helper starts once the total reaches the cap. |
 | `context.handoffAt` | none | An absolute token count, such as `300000`, for a context handoff. At a stage boundary the thread passes the number its app reports for its own context use to `100x handoff check <used>`; it never estimates. The app owns that reading: in most apps the thread sees none (see the context-use section of `skills/100x/references/apps.md`), so this setting cannot fire there; `context.handoffAfter` or `100x handoff request` are the triggers. Off by default. |
 | `context.handoffAfter` | none | A whole number of completed stage boundaries since the last handoff, counted from the `100x handoff check` rows after the last `done` or `resume`. Needs no app reading. A threshold does not fire while `100x clock` is running without a night parent (there would be nobody to open a fresh session); an owner request still does. Off by default. |
 

@@ -51,29 +51,28 @@ test('a package with another hash is refused, named, and removed together with t
   assert.throws(() => verifyPinned(dir, ['playwright', 'playwright-core']), (error) => /^playwright does not match what 100x pins/.test(error.message) && /nothing was run/.test(error.message));
   assert.ok(!fs.existsSync(path.join(dir, 'node_modules', 'playwright')));
   assert.ok(!fs.existsSync(path.join(dir, 'node_modules', 'playwright-core')));
-  assert.ok(fs.existsSync(path.join(dir, 'node_modules', '@cursor', 'sdk')), 'the SDK was not part of this install');
   fs.rmSync(dir, { recursive: true });
 });
 
 test('another version, a folder that says another version, a missing record and a missing folder are each refused', () => {
   const cases = {
-    'record names another version': { version: { '@cursor/sdk': '9.9.9' } },
-    'no record of the package': { skipRecord: ['@cursor/sdk'] },
-    'no folder for the package': { skipFolder: ['@cursor/sdk'] },
+    'record names another version': { version: { 'playwright-core': '9.9.9' } },
+    'no record of the package': { skipRecord: ['playwright-core'] },
+    'no folder for the package': { skipFolder: ['playwright-core'] },
   };
   for (const [label, options] of Object.entries(cases)) {
     const dir = tmp();
-    fakeInstall(dir, ['@cursor/sdk'], options);
-    assert.throws(() => verifyPinned(dir, ['@cursor/sdk']), /does not match what 100x pins/, label);
+    fakeInstall(dir, ['playwright-core'], options);
+    assert.throws(() => verifyPinned(dir, ['playwright-core']), /does not match what 100x pins/, label);
     fs.rmSync(dir, { recursive: true });
   }
   const dir = tmp();
-  fakeInstall(dir, ['@cursor/sdk']);
-  fs.writeFileSync(path.join(dir, 'node_modules', '@cursor', 'sdk', 'package.json'), JSON.stringify({ name: '@cursor/sdk', version: '9.9.9' }));
-  assert.throws(() => verifyPinned(dir, ['@cursor/sdk']), /the folder says 9\.9\.9/, 'the folder disagrees with the record');
+  fakeInstall(dir, ['playwright-core']);
+  fs.writeFileSync(path.join(dir, 'node_modules', 'playwright-core', 'package.json'), JSON.stringify({ name: 'playwright-core', version: '9.9.9' }));
+  assert.throws(() => verifyPinned(dir, ['playwright-core']), /the folder says 9\.9\.9/, 'the folder disagrees with the record');
   fs.rmSync(dir, { recursive: true });
   const none = tmp();
-  assert.throws(() => verifyPinned(none, ['@cursor/sdk']), /no record of it/, 'no npm record at all fails and does not pass on silence');
+  assert.throws(() => verifyPinned(none, ['playwright-core']), /no record of it/, 'no npm record at all fails and does not pass on silence');
   fs.rmSync(none, { recursive: true });
 });
 
@@ -91,20 +90,18 @@ test('npm writes a longer key when the home folder is behind a symbolic link, an
 
 // npm rebuilds node_modules from the prefix's own package.json and lockfiles, so a rejected package that stays in them is reinstalled by the next `npm install --prefix`
 // there, and loaded without a check. The names have to leave those files too, and the packages that were not rejected have to stay in them.
-test('a rejected package is forgotten by the prefix manifest and both lockfiles, so npm cannot reinstall it, and the other packages stay', () => {
+test('a rejected package is forgotten by the prefix manifest and both lockfiles, so npm cannot reinstall it', () => {
   const dir = tmp();
-  fakeInstall(dir, ['@cursor/sdk', 'playwright', 'playwright-core'], { saved: true, hash: { playwright: `sha512-${'A'.repeat(86)}==` } });
+  fakeInstall(dir, ['playwright', 'playwright-core'], { saved: true, hash: { playwright: `sha512-${'A'.repeat(86)}==` } });
   assert.throws(() => verifyPinned(dir, ['playwright', 'playwright-core']), (error) => /^playwright does not match/.test(error.message));
   const read = (...parts) => JSON.parse(fs.readFileSync(path.join(dir, ...parts), 'utf8'));
-  assert.deepEqual(Object.keys(read('package.json').dependencies), ['@cursor/sdk'], 'the manifest keeps only the SDK');
+  assert.deepEqual(Object.keys(read('package.json').dependencies), [], 'the manifest forgets every package of the refused install');
   for (const lock of [read('package-lock.json'), read('node_modules', '.package-lock.json')]) {
-    assert.deepEqual(Object.keys(lock.packages).filter(Boolean), ['node_modules/@cursor/sdk'], 'a lockfile keeps only the SDK');
-    assert.deepEqual(Object.keys(lock.packages['']?.dependencies ?? { '@cursor/sdk': 1 }), ['@cursor/sdk'], 'and the root entry lists only the SDK');
+    assert.deepEqual(Object.keys(lock.packages).filter(Boolean), [], 'a lockfile forgets them too');
+    assert.deepEqual(Object.keys(lock.packages['']?.dependencies ?? {}), [], 'and the root entry lists none');
   }
-  assert.ok(fs.existsSync(path.join(dir, 'node_modules', '@cursor', 'sdk', 'package.json')), 'the SDK folder stays');
   fs.rmSync(dir, { recursive: true });
 });
-
 test('a lockfile that cannot be read is deleted when a package is rejected, and one that lists the package under a longer key is cleaned too', () => {
   const dir = tmp();
   fakeInstall(dir, ['playwright', 'playwright-core'], { saved: true, keyPrefix: '../../../private/var/x/', hash: { 'playwright-core': `sha512-${'C'.repeat(86)}==` } });
@@ -117,77 +114,7 @@ test('a lockfile that cannot be read is deleted when a package is rejected, and 
   fs.rmSync(dir, { recursive: true });
 });
 
-// The SDK publishes ranges for some dependencies, ships its executables in five platform packages, and asks for a zod peer. All of it runs on the owner's machine, so
-// the check covers the whole tree under the package it was asked for, not only that package.
-const sdkTree = {
-  '@cursor/sdk': {
-    dependencies: { '@bufbuild/protobuf': '1.10.0', '@statsig/js-client': '3.31.0' },
-    optionalDependencies: Object.fromEntries(Object.keys(PINS).filter((n) => n.startsWith('@cursor/sdk-')).map((n) => [n, '1.4.2'])),
-    peerDependencies: { zod: '^3.25.0 || ^4.0.0' },
-  },
-  '@statsig/js-client': { dependencies: { '@statsig/client-core': '3.31.0' } },
-};
-const SDK_NAMES = ['@cursor/sdk', '@bufbuild/protobuf', '@statsig/js-client', '@statsig/client-core', 'zod', '@cursor/sdk-darwin-arm64'];
-
-test('the whole tree under the SDK is checked: its dependencies, its peer and the one platform package that npm installed for this machine', () => {
-  const dir = tmp();
-  fakeInstall(dir, SDK_NAMES, { deps: sdkTree });
-  assert.deepEqual(verifyPinned(dir, ['@cursor/sdk']).sort(), [...SDK_NAMES].sort(), 'the four platform packages that were not installed are not a gap');
-  fs.rmSync(dir, { recursive: true });
-});
-
-// What npm 11 writes on an arm64 Mac: a .package-lock.json record for all five platform packages, and a folder for only the one that fits (issue 104).
-test('a platform package npm skipped for this machine has a lockfile record and no folder, and is not a gap', () => {
-  const dir = tmp();
-  const skipped = Object.keys(PINS).filter((n) => n.startsWith('@cursor/sdk-') && n !== '@cursor/sdk-darwin-arm64');
-  fakeInstall(dir, [...SDK_NAMES, ...skipped], { deps: sdkTree, skipFolder: skipped });
-  assert.deepEqual(verifyPinned(dir, ['@cursor/sdk']).sort(), [...SDK_NAMES].sort());
-  fs.rmSync(dir, { recursive: true });
-});
-
-test('a skipped platform package whose folder exists but has no readable package.json is checked, and refused', () => {
-  const dir = tmp();
-  const skipped = Object.keys(PINS).filter((n) => n.startsWith('@cursor/sdk-') && n !== '@cursor/sdk-darwin-arm64');
-  fakeInstall(dir, [...SDK_NAMES, ...skipped], { deps: sdkTree, skipFolder: skipped });
-  fs.mkdirSync(path.join(dir, 'node_modules', '@cursor', 'sdk-linux-x64'), { recursive: true });
-  fs.writeFileSync(path.join(dir, 'node_modules', '@cursor', 'sdk-linux-x64', 'package.json'), '{ not json');
-  assert.throws(() => verifyPinned(dir, ['@cursor/sdk']), (error) => /^@cursor\/sdk-linux-x64 does not match.*the folder says nothing/.test(error.message));
-  assert.ok(!fs.existsSync(path.join(dir, 'node_modules', '@cursor', 'sdk-linux-x64')), 'and its folder is removed with the tree');
-  fs.rmSync(dir, { recursive: true });
-});
-
-test('a bad hash anywhere in the SDK tree refuses the SDK, and the whole tree is forgotten together', () => {
-  for (const bad of ['@statsig/client-core', 'zod', '@cursor/sdk-darwin-arm64', '@bufbuild/protobuf']) {
-    const dir = tmp();
-    fakeInstall(dir, [...SDK_NAMES, 'playwright'], { deps: sdkTree, saved: true, hash: { [bad]: `sha512-${'E'.repeat(86)}==` } });
-    assert.throws(() => verifyPinned(dir, ['@cursor/sdk']), (error) => error.message.startsWith(`${bad} does not match what 100x pins`), bad);
-    for (const name of SDK_NAMES) assert.ok(!fs.existsSync(path.join(dir, 'node_modules', ...name.split('/'))), `${name} is gone after ${bad} failed`);
-    assert.ok(fs.existsSync(path.join(dir, 'node_modules', 'playwright')), 'a package outside the tree stays');
-    const manifest = JSON.parse(fs.readFileSync(path.join(dir, 'package.json'), 'utf8')).dependencies;
-    assert.deepEqual(Object.keys(manifest), ['playwright'], `the manifest keeps only what was not refused (${bad})`);
-    fs.rmSync(dir, { recursive: true });
-  }
-});
-
-test('a package the SDK needs that 100x does not pin, and a required one that is missing, are both refused', () => {
-  const stranger = tmp();
-  fakeInstall(stranger, ['@cursor/sdk', 'zod'], { deps: { '@cursor/sdk': { dependencies: { 'left-pad': '1.3.0' } } } });
-  fs.mkdirSync(path.join(stranger, 'node_modules', 'left-pad'), { recursive: true });
-  fs.writeFileSync(path.join(stranger, 'node_modules', 'left-pad', 'package.json'), JSON.stringify({ name: 'left-pad', version: '1.3.0' }));
-  assert.throws(() => verifyPinned(stranger, ['@cursor/sdk']), (error) => /^left-pad is not a package 100x pins/.test(error.message));
-  assert.ok(!fs.existsSync(path.join(stranger, 'node_modules', '@cursor', 'sdk')), 'and the SDK that wanted it is gone');
-  fs.rmSync(stranger, { recursive: true });
-  const missing = tmp();
-  fakeInstall(missing, ['@cursor/sdk'], { deps: { '@cursor/sdk': { dependencies: { zod: '^4' } } } });
-  assert.throws(() => verifyPinned(missing, ['@cursor/sdk']), (error) => /^zod does not match what 100x pins.*no record of it/.test(error.message));
-  fs.rmSync(missing, { recursive: true });
-});
-
 test('the install lists and the pin table agree: nothing is pinned that no install can reach, and every asked-for package is pinned', () => {
-  const platform = Object.keys(PINS).filter((name) => name.startsWith('@cursor/sdk-'));
-  assert.equal(platform.length, 5, 'five platform packages');
-  assert.deepEqual([...INSTALLS.playwright, ...INSTALLS.sdk, ...platform].sort(), Object.keys(PINS).sort());
-  for (const name of [...INSTALLS.playwright, ...INSTALLS.sdk]) assert.ok(PINS[name], `${name} is pinned`);
-  for (const name of platform) assert.ok(!INSTALLS.sdk.includes(name), `${name} is not asked for by name, because it fails on a machine it does not fit`);
-  assert.deepEqual(new Set(platform.map((name) => PINS[name].version)), new Set([PINS['@cursor/sdk'].version]), 'the platform packages are the SDK version');
+  assert.deepEqual([...INSTALLS.playwright].sort(), Object.keys(PINS).sort());
+  for (const name of INSTALLS.playwright) assert.ok(PINS[name], `${name} is pinned`);
 });

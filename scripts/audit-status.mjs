@@ -47,8 +47,8 @@ export function verdictOf(risk) {
   }
 }
 
-// Socket is judged by its alert count, not by `risk`. The page for a skill with one MEDIUM alert says Warn while the same entry carries
-// risk "critical" (checked against the live page of 100x-bakeoff). The API gives no severity per alert, so any alert is a Warn here, and a
+// Socket is judged by its alert count, not by `risk`. The live page for a skill with one MEDIUM alert says Warn while the same entry carries
+// risk "critical". The API gives no severity per alert, so any alert is a Warn here, and a
 // Socket Fail can only be seen on the page itself. Alerts at 0 with a risk that is not safe or low contradict each other, so that is unknown.
 export function verdictOfEntry(partner, entry) {
   const verdict = verdictOf(entry?.risk);

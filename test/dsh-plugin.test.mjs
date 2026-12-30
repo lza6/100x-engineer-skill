@@ -32,7 +32,7 @@ test('the provider lists every shipped skill once, with its own description and 
   const folders = fs.readdirSync(SKILLS, { withFileTypes: true }).filter((entry) => entry.isDirectory()).map((entry) => entry.name).sort();
   assert.equal(provider.name, PROVIDER_NAME);
   assert.deepEqual(listed.map((skill) => skill.name), folders);
-  assert.equal(listed.length, 14);
+  assert.equal(listed.length, 13);
   assert.deepEqual(listed.map((skill) => skill.name), [...new Set(listed.map((skill) => skill.name))]);
   for (const skill of listed) {
     assert.match(skill.name, SKILL_NAME);
@@ -90,9 +90,7 @@ test('the adapter maps the real DSH subagent interface and does not invent Curso
     'night record',
     'completion notice',
     'wait_agent',
-    'review-verify',
-    'unknown',
-    'X100_CURSOR_LOGS',
+    'did not verify the model',
     'list_subagent_models',
     'exactly one permitted provider',
     'contextWindow',
@@ -141,12 +139,8 @@ test('installCliShim puts a working 100x command first on PATH and restores it',
     assert.ok(shimDir.startsWith(dir));
     const command = process.platform === 'win32' ? path.join(shimDir, '100x.cmd') : path.join(shimDir, '100x');
     assert.equal(fs.existsSync(command), true);
-    const logsDir = path.join(shimDir, 'cursor-logs');
-    assert.equal(fs.statSync(logsDir).isDirectory(), true);
-    assert.deepEqual(fs.readdirSync(logsDir), [], 'review-verify sees an empty Cursor-log folder');
     const script = fs.readFileSync(command, 'utf8');
-    assert.ok(script.includes('X100_CURSOR_LOGS'));
-    assert.ok(script.includes(logsDir));
+    assert.equal(script.includes('X100_CURSOR_LOGS'), false, 'the shim carries no Cursor log switch any more');
     if (process.platform !== 'win32') {
       const mode = fs.statSync(command).mode;
       assert.equal(mode & 0o100, 0o100); // owner can run the shim
@@ -200,8 +194,7 @@ test('the Windows launcher escapes literal percent signs in paths', () => {
     const escaped = (value) => value.replaceAll('%', '%%');
     assert.ok(command.includes('setlocal DisableDelayedExpansion'), 'cmd must not drop literal ! characters in paths');
     assert.ok(command.includes(`"${escaped(execPath)}" "${escaped(path.join(packageRoot, 'bin', '100x.mjs'))}" %*`));
-    assert.ok(command.includes(`set "X100_CURSOR_LOGS=${escaped(path.join(shimDir, 'cursor-logs'))}"`));
-    assert.equal(fs.statSync(path.join(shimDir, 'cursor-logs')).isDirectory(), true);
+    assert.equal(command.includes('X100_CURSOR_LOGS'), false);
     cleanup();
     assert.equal(Object.hasOwn(env, 'PATH'), false);
   } finally {
@@ -238,7 +231,7 @@ test('apply registers a provider factory and owns its shim through ctx.effect', 
     assert.equal(disposers.length, 1);
     const provider = factories[0]();
     assert.equal(provider.name, PROVIDER_NAME);
-    assert.equal(provider.list().length, 14);
+    assert.equal(provider.list().length, 13);
     assert.equal(provider.get(provider.list().find((skill) => skill.name === '100x')).content.startsWith(DSH_ADAPTER.trim()), true);
     const shimDir = process.env.PATH.split(path.delimiter)[0];
     assert.ok(shimDir.includes('dsh-100x-bin-'));

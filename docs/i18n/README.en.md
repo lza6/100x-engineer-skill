@@ -333,7 +333,6 @@ Every row, its folder, its call form and where that came from: [docs/harnesses.m
 | `/100x-report` | A run | Shows everything that finished, best first. Builds nothing. |
 | `/100x-adhd` | Plan | A short back and forth, one question at a time, that turns a loose idea into a plan. Nothing builds until you say go. |
 | `/100x-setup` | Setup | Asks one question about your plan, then sets which model does which job. |
-| `/100x-bakeoff` | Test 100x | Tests 100x itself: the same agent builds the same ideas with and without it, and a blind judge compares them. Builds nothing. |
 
 ### Number phrases
 
@@ -416,7 +415,7 @@ Online site: [lza6.github.io/100x-engineer-skill](https://lza6.github.io/100x-en
 
 The costs come from keeping the skills honest:
 
-- **Inference.** Every judge round calls a second frontier model, and so does every bake-off, the blind test of the skill against the same agent without it.
+- **Inference.** Every judge round calls a second frontier model.
 - **Testing.** Every pull request runs on macOS, Linux and Windows and on two versions of Node, and the parsers are fuzzed every week.
 - **CI/CD.** The pipelines that scan, build and release it, so a release can be traced to the commit it came from.
 - **The rest.** Everything else it takes to keep up with each new model and each new agent app.

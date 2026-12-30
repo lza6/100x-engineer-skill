@@ -37,7 +37,7 @@ Each mode is a skill of its own. A word inside your brief never picks a mode, so
 | `100x-solo` | The whole run in one chat, with no helpers and no second model. |
 | `100x-judge`, `100x-grind` | Rounds of review on what exists. Grind keeps fixing until a judge says ready. |
 | `100x-continue`, `100x-status`, `100x-report` | Pick up an unfinished run, say where it stands, or list what finished. |
-| `100x-setup`, `100x-adhd`, `100x-bakeoff` | Choose models, talk an idea into a brief, or test the skill against no skill. |
+| `100x-setup`, `100x-adhd` | Choose models, or talk an idea into a brief. |
 
 ## What it runs, sends and fetches
 
@@ -56,7 +56,6 @@ Only these reach the network, and only when you ask for them:
 - `100x browsers` downloads Playwright 1.65.1 and the Chromium build it names into `~/.100x`, from npm and Playwright's download servers. The version is fixed in the tool, and so is the npm integrity hash (SHA-512) of each package. The tool installs with package scripts off, so nothing from a package runs during the install. It checks the hash right after, and before it runs the browser download. If it differs, the tool deletes the package, including its entries in the prefix's manifest and lockfiles, and stops.
 - The live-data template `fresh-data-check.mjs` makes one GET request to the URL you give it, to read a timestamp. It sends no headers or body of yours, reads no credentials and runs only against the source your brief names.
 - A run deploys a **preview** when your project already has a deploy setup (Vercel, Netlify, Cloudflare Pages, Firebase or Fly). It uses the login that is already on your machine and never the production flag, unless your brief says "deploy to production" in words. It does not create accounts or paste tokens.
-- On Cursor only, `100x helper setup`, `login` and `run` install `@cursor/sdk` 1.4.2 from npm, with every package it needs pinned the same way, and start helpers on your own Cursor account. You sign in once in the browser, or set `CURSOR_API_KEY` yourself. 100x never prints the key. The helper's task and what it reads go to Cursor. Claude Code users never need these.
 
 The `100x` tool has no analytics and no server of its own.
 

@@ -6,19 +6,19 @@
 // light  The light is worked out from the run and nobody's words. Green exactly when the verdict is ship, a judge looked and did not refuse, no check failed or is missing,
 //        no screen broke and the run is not a mockup. Red exactly when the verdict is dud, a check failed, a judge said no or a screen broke. Yellow in every other case.
 //        A green or a plain "called fine" that a judge gave who was the builder's own model says self-judged, and no other light does.
-// shape  Whatever the run, the lineup, the helpers and the model names hold, the line is one line under 200 characters with no control code, starts with its mode, ends with its one
+// shape  Whatever the run, the lineup and the model names hold, the line is one line under 200 characters with no control code, starts with its mode, ends with its one
 //        light, shows the agent's lineup as written (cut at 100 characters) and falls back to the recorded words when the lineup is a light, a whole line or only dots.
 // words  The words between the mode and the light are the agent's lineup when it is usable, and otherwise exactly what 100x recorded: how the run was staffed (single agent enforced,
-//        one agent for a mockup, no helpers, or the count of helper runs) and the judge and helper models with their counts, cut at 100 characters, or that nothing was recorded.
+//        one agent for a mockup, no helpers for the rest) and the judge model, cut at 100 characters, or that nothing was recorded.
 // solo   What the tool writes for a solo run says one agent and names no helper, and a solo run that earns green says it judged itself.
 // pure   Building the line leaves the run and the facts as they were, gives the same line twice, and does not depend on the order of the run's keys.
 //
 // Each group runs the real code (lib/closing-line.mjs) over every case below and compares it with a spec written here from the rules, not from the code.
 // It prints `pass` or `FAIL` for each group and exits 1 on a FAIL.
-// Level: sampled. Two grids, 73080 cases in all. The first is every mix of 3 modes, 5 verdicts, 5 judges, 3 check states, 2 screen states, 7 model names and 20 lineups (63000), taken
-// with no helpers and no settings because the light and the words about the run cannot reach them. The second is every mix of 3 modes, a judged and an unjudged run, 7 model names,
-// 20 lineups, 3 helper ledgers and 4 settings (10080), where the words about the helpers and the mode are decided.
-// Nothing outside them is tried. The files it reads (project.md, the helper ledger, the settings) are covered by test/closing-line.test.mjs, not by this check.
+// Level: sampled. Two grids, 66360 cases in all. The first is every mix of 3 modes, 5 verdicts, 5 judges, 3 check states, 2 screen states, 7 model names and 20 lineups (63000), taken
+// with no settings because the light and the words about the run cannot reach them. The second is every mix of 3 modes, a judged and an unjudged run, 7 model names,
+// 20 lineups and 4 settings (3360), where the words about the mode are decided.
+// Nothing outside them is tried. The files it reads (project.md, the settings) are covered by test/closing-line.test.mjs, not by this check.
 import { closingLine, lightOf } from '../lib/closing-line.mjs';
 import { LINEUP_MAX } from '../lib/lineup.mjs';
 
@@ -38,7 +38,6 @@ const CHECKS = ['pass', 'fail', 'none'];
 const SCREENS = ['whole', 'broken'];
 const NAMES = ['short', 'long', 'edge 94', 'edge 88', 'hidden', 'emoji', 'light'];
 const LINEUPS = [undefined, '80% Sonnet-med, 20% Sonnet-max', 'Sonnet builds.  Muse judges. ', 'a\n\tb', 'x'.repeat(500), 'y'.repeat(LINEUP_MAX), 'z'.repeat(LINEUP_MAX + 1), 'all done, green light', '...', 42, '100x-solo: whole line pasted', 'bidi \u202e text', 'zero\u200bwidth', '\u{1F600}'.repeat(150), '\u{1F600}'.repeat(LINEUP_MAX), 'half \ud83d of an emoji', 'red\u200blight ahead', '\u200b100x-solo: pasted whole line', 'red\u2011light', 'a green\u2013light run'];
-const LEDGERS = ['none', 'two models', 'light model'];
 const SETTINGS = [{}, { overnight: true }, { grind: true }, { overnight: true, grind: true }];
 
 // The two edge names make the judge-only words, or the solo words, exactly 100 characters long: "judge " and "all work by " take 6 and 12 of them.
@@ -57,16 +56,14 @@ function entryOf({ mode, verdict, judge, checks, screen, name, lineup }) {
   return entry;
 }
 
-const HELPERS = { none: [], 'two models': [{ model: 'helper-model-one', runs: 2 }, { model: `helper-${'h'.repeat(300)}`, runs: 1 }], 'light model': [{ model: 'gpt\nRed - light', runs: 1 }] };
-
-// The light is worked out from the run alone: `lightOf` takes the run and nothing else, so the helper ledger and the settings cannot reach it.
+// The light is worked out from the run alone: `lightOf` takes the run and nothing else, so the settings cannot reach it.
 // A run of only the light group takes each of them once, and every other group takes them all.
 const LIGHT_ONLY = only.size === 1 && only.has('light');
 
 function* every() {
-  for (const mode of MODES) for (const verdict of VERDICTS) for (const judge of JUDGES) for (const checks of CHECKS) for (const screen of SCREENS) for (const name of NAMES) for (const lineup of LINEUPS) yield { spec: { mode, verdict, judge, checks, screen, name, lineup }, ledger: LEDGERS[0], settings: SETTINGS[0] };
+  for (const mode of MODES) for (const verdict of VERDICTS) for (const judge of JUDGES) for (const checks of CHECKS) for (const screen of SCREENS) for (const name of NAMES) for (const lineup of LINEUPS) yield { spec: { mode, verdict, judge, checks, screen, name, lineup }, settings: SETTINGS[0] };
   if (LIGHT_ONLY) return;
-  for (const mode of MODES) for (const judge of ['none', 'ready']) for (const name of NAMES) for (const lineup of LINEUPS) for (const ledger of LEDGERS) for (const settings of SETTINGS) yield { spec: { mode, verdict: 'ship', judge, checks: 'pass', screen: 'whole', name, lineup }, ledger, settings };
+  for (const mode of MODES) for (const judge of ['none', 'ready']) for (const name of NAMES) for (const lineup of LINEUPS) for (const settings of SETTINGS) yield { spec: { mode, verdict: 'ship', judge, checks: 'pass', screen: 'whole', name, lineup }, settings };
 }
 
 const deepFreeze = (value) => {
@@ -107,27 +104,23 @@ const specShown = (lineup) => {
 };
 
 const cutAt = (text, max) => (chars(text).length <= max ? text : `${chars(text).slice(0, max - 1).join('').trimEnd()}…`);
-const specStaffing = (spec, ledger) => {
+const specStaffing = (spec) => {
   if (spec.mode === 'solo') return 'single agent enforced';
   if (spec.mode === 'mockup') return 'one agent';
-  const runs = HELPERS[ledger].reduce((sum, helper) => sum + helper.runs, 0);
-  return runs === 0 ? 'no helpers' : `${runs} helper run${runs === 1 ? '' : 's'}`;
+  return 'no helpers';
 };
-const specRecorded = (spec, ledger) => {
+const specRecorded = (spec) => {
   const judge = spec.judge === 'none' ? '' : specName(modelOf(spec.name));
   if (spec.mode === 'solo') return cutAt(judge ? `all work by ${judge}` : 'model not recorded', 100);
   if (spec.mode === 'mockup') return 'models not recorded';
-  const parts = [];
-  if (judge) parts.push(`judge ${judge}`);
-  if (HELPERS[ledger].length) parts.push(HELPERS[ledger].map((helper) => `${specName(helper.model)} x${helper.runs}`).join(', '));
-  return cutAt(parts.join('; ') || 'models not recorded', 100);
+  return cutAt(judge ? `judge ${judge}` : 'models not recorded', 100);
 };
 
 // ---- The runs ----
-for (const { spec, ledger, settings } of every()) {
-  const label = `${spec.mode} ${spec.verdict} judge ${spec.judge} checks ${spec.checks} screen ${spec.screen} name ${spec.name} lineup ${JSON.stringify(spec.lineup)?.slice(0, 24)} helpers ${ledger} ${JSON.stringify(settings)}`;
+for (const { spec, settings } of every()) {
+  const label = `${spec.mode} ${spec.verdict} judge ${spec.judge} checks ${spec.checks} screen ${spec.screen} name ${spec.name} lineup ${JSON.stringify(spec.lineup)?.slice(0, 24)} ${JSON.stringify(settings)}`;
   const entry = entryOf(spec);
-  const facts = { helpers: HELPERS[ledger], ...settings };
+  const facts = { ...settings };
   const before = JSON.stringify([entry, facts]);
   let line;
   let light;
@@ -177,8 +170,8 @@ for (const { spec, ledger, settings } of every()) {
 
   if (wanted('words')) {
     cases.words += 1;
-    const said = specShown(spec.lineup) ?? specRecorded(spec, ledger);
-    const want = `${specMode(spec, settings)}: ${specStaffing(spec, ledger)}; ${said}${said.endsWith('…') ? '' : '.'} ${light}`;
+    const said = specShown(spec.lineup) ?? specRecorded(spec);
+    const want = `${specMode(spec, settings)}: ${specStaffing(spec)}; ${said}${said.endsWith('…') ? '' : '.'} ${light}`;
     if (line !== want) note('words', label, `the line is "${line.slice(0, 160)}" and the rules say "${want.slice(0, 160)}"`);
   }
 
@@ -187,7 +180,6 @@ for (const { spec, ledger, settings } of every()) {
     if (!line.startsWith('100x-solo: single agent enforced; ')) note('solo', label, `a solo line does not say one agent: ${line}`);
     const middle = line.slice('100x-solo: single agent enforced; '.length);
     if (!specShown(spec.lineup) && /helper/i.test(middle)) note('solo', label, `the words 100x wrote for a solo run name a helper: ${line}`);
-    if (!specShown(spec.lineup) && /helper-/.test(middle)) note('solo', label, `a solo line names a helper model from the ledger: ${line}`);
     if (!specShown(spec.lineup) && spec.judge !== 'none' && !middle.includes(`all work by ${chars(specName(modelOf(spec.name))).slice(0, 40).join('')}`)) note('solo', label, `a solo line does not name the one model: ${line}`);
     if (!specShown(spec.lineup) && spec.judge === 'none' && /Model-/.test(middle)) note('solo', label, `a solo run that no judge looked at names a model all the same: ${line}`);
     if (colour === 'green' && !line.endsWith(', self-judged')) note('solo', label, `a solo run that earned green does not say it judged itself: ${line}`);
@@ -197,7 +189,7 @@ for (const { spec, ledger, settings } of every()) {
     cases.pure += 1;
     if (JSON.stringify([entry, facts]) !== before) note('pure', label, 'building the line changed the run or the facts');
     if (closingLine(entry, facts) !== line) note('pure', label, 'the same run gave another line the second time');
-    if (closingLine(reversed(entry), { ...reversed(facts), helpers: facts.helpers.map(reversed) }) !== line) note('pure', label, 'the order of the keys changed the line');
+    if (closingLine(reversed(entry), reversed(facts)) !== line) note('pure', label, 'the order of the keys changed the line');
   }
 }
 

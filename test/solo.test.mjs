@@ -104,22 +104,14 @@ test('a damaged run.json does not make the solo guard the command that fails', (
   const box = sandbox();
   run(box, 'init', '--no-git');
   fs.writeFileSync(dot(box, 'run.json'), '{bad json');
-  const helper = run(box, 'helper', 'run', '--task', 'x');
-  assert.doesNotMatch(helper.err, /solo/);
-  assert.match(helper.err, /--model/);
+  const command = run(box, 'review-run');
+  assert.doesNotMatch(command.err, /solo/);
+  assert.match(command.err, /No judge command is set/);
   box.cleanup();
 });
-
-test('in a solo run no command starts another model: a helper, a judge command and a night all refuse', () => {
+test('in a solo run no command starts another model: a judge command and a night all refuse', () => {
   const box = sandbox();
   bareSolo(box);
-  const helper = run(box, 'helper', 'run', '--model', 'muse-wonder-1.0', '--task', 'judge this');
-  assert.equal(helper.code, 1);
-  assert.match(helper.err, /solo run .* no other model starts: a helper/);
-  const elsewhere = path.join(box.dir, 'elsewhere');
-  fs.mkdirSync(elsewhere);
-  const reached = cli(['helper', 'run', '--model', 'muse-wonder-1.0', '--task', 'judge this', '--cwd', box.project], { cwd: elsewhere, env: box.env });
-  assert.match(reached.err, /solo run/, 'a helper pointed at a solo project from outside it is refused too');
   const command = run(box, 'review-run');
   assert.equal(command.code, 1);
   assert.match(command.err, /solo run .* a judge command/);
@@ -128,18 +120,16 @@ test('in a solo run no command starts another model: a helper, a judge command a
   assert.match(night.err, /solo run .* a child for a night/);
   box.cleanup();
 });
-
-test('a normal run is not touched: a helper there does not mention solo, and `100x solo` says what a solo run is', () => {
+test('a normal run is not touched, and `100x solo` says what a solo run is', () => {
   const box = sandbox();
   run(box, 'init', '--no-git');
-  const helper = run(box, 'helper', 'run', '--model', 'muse-wonder-1.0', '--task', 'judge this');
-  assert.doesNotMatch(helper.err, /solo/);
+  const command = run(box, 'review-run');
+  assert.doesNotMatch(command.err, /solo/);
   const solo = run(box, 'solo');
   assert.equal(solo.code, 1);
   assert.match(solo.err, /This is not a solo run/);
   box.cleanup();
 });
-
 test('review-call in a solo run starts nothing, ignores review.enabled and says where the files are', () => {
   const box = sandbox();
   bareSolo(box);
@@ -322,16 +312,6 @@ test('finish refuses a solo run with no plan challenge, and says the command tha
   assert.equal(result.code, 1);
   assert.match(result.err, /solo\. \.100x\/solo\/plan\.md is missing\. Stage 0.*`100x solo new plan`/);
   assert.ok(!fs.existsSync(dot(box, 'finished.json')));
-  box.cleanup();
-});
-
-test('finish refuses a solo run that started a helper, whatever the helper did', () => {
-  const box = sandbox();
-  soloProject(box);
-  write(dot(box, 'helpers.jsonl'), `${JSON.stringify({ at: new Date().toISOString(), model: 'muse-wonder-1.0', status: 'finished', seconds: 90, tokens: 1000, agentId: 'a1' })}\n`);
-  const result = finish(box);
-  assert.equal(result.code, 1);
-  assert.match(result.err, /solo\. run\.json says mode solo, but \.100x\/helpers\.jsonl holds 1 helper run\. A solo run starts no other model/);
   box.cleanup();
 });
 
@@ -527,7 +507,7 @@ test('the solo flag cannot be reached through a dotted key, and a quoted solo is
   box.cleanup();
 });
 
-test('a fresh run after a solo run with a helper starts clean: the old challenge files are archived and the old helper is not counted', () => {
+test('a fresh run after a solo run starts clean: the old challenge files are archived', () => {
   const box = sandbox();
   soloProject(box);
   fs.writeFileSync(dot(box, 'helpers.jsonl'), `${JSON.stringify({ at: new Date(Date.now() - 3 * 86400000).toISOString(), model: 'old', status: 'finished' })}\n`);

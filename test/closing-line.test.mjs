@@ -4,7 +4,6 @@ import path from 'node:path';
 import test from 'node:test';
 import { closingLine, closingLineOf, lightOf, modeName } from '../lib/closing-line.mjs';
 import { LINEUP_MAX, lineupProblem, modelName, shownLineup } from '../lib/lineup.mjs';
-import { helperModelsSince } from '../lib/spend.mjs';
 import { cli, sandbox } from './helpers.mjs';
 import { makeProject, runJson } from './projects.mjs';
 
@@ -30,7 +29,7 @@ test('the last line finish prints is the closing line, after the pointer, the wa
   box.cleanup();
 });
 
-test('with no lineup written the line names only what 100x recorded, and helpers of an earlier run are not counted', () => {
+test('with no lineup written the line names only what 100x recorded, and a helper ledger left by an older run is not read', () => {
   const box = sandbox();
   makeProject(box);
   const ledger = path.join(box.project, '.100x', 'helpers.jsonl');
@@ -39,11 +38,10 @@ test('with no lineup written the line names only what 100x recorded, and helpers
   const done = finish(box);
   assert.equal(done.code, 0, done.err + done.out);
   const last = lines(done.out).at(-1);
-  assert.equal(last, '100x: 2 helper runs; judge muse-wonder-1.0; this-runs-model x2. green light');
-  assert.doesNotMatch(last, /an-old-model|%/, 'no model of an earlier run, and no split it cannot know');
+  assert.equal(last, '100x: no helpers; judge muse-wonder-1.0. green light');
+  assert.doesNotMatch(last, /an-old-model|this-runs-model|%/, 'no model of an earlier run, and no split it cannot know');
   box.cleanup();
 });
-
 test('finish --json prints the run and nothing after it, and --check says when no lineup is written', () => {
   const box = sandbox();
   makeProject(box);
@@ -151,8 +149,7 @@ test('the light is earned: green only for a ship run that a judge did not refuse
 
 test('what the tool writes for a solo run says one agent, and the other modes name themselves', () => {
   assert.equal(closingLine(SOLO), '100x-solo: single agent enforced; all work by Claude Sonnet 5.5. green light, self-judged');
-  assert.doesNotMatch(closingLine(SOLO, { helpers: [{ model: 'another', runs: 3 }] }), /helper|another/, 'a solo run has no helpers, whatever a ledger says');
-  assert.equal(closingLine({ ...NORMAL, lineup: 'Sonnet-max builds, Opus judges.' }, { helpers: [{ model: 'm', runs: 1 }] }), '100x: 1 helper run; Sonnet-max builds, Opus judges. green light');
+  assert.equal(closingLine({ ...NORMAL, lineup: 'Sonnet-max builds, Opus judges.' }), '100x: no helpers; Sonnet-max builds, Opus judges. green light');
   assert.equal(closingLine({ mode: 'mockup', verdict: 'ship', review: { status: 'unreviewed' } }), '100x-mockup: one agent; models not recorded. yellow light: nobody judged it');
   assert.equal(modeName({}), '100x');
   assert.equal(modeName({}, { grind: true }), '100x-grind');
@@ -189,23 +186,7 @@ test('a damaged helper ledger and a run with no start time still print a line', 
   fs.writeFileSync(path.join(box.project, '.100x', 'helpers.jsonl'), 'not json\n{"at":"nope","model":"odd\\nmodel"}\n\n{"model":7}\n');
   const done = finish(box);
   assert.equal(done.code, 0, done.err + done.out);
-  const last = lines(done.out).at(-1);
-  assert.match(last, /^100x: 2 helper runs; judge muse-wonder-1\.0; (?:odd model x1, unnamed model x1|unnamed model x1, odd model x1)\. green light$/);
+  assert.equal(lines(done.out).at(-1), '100x: no helpers; judge muse-wonder-1.0. green light', 'a ledger left by an older run is not read');
   assert.equal(lines(closingLineOf(box.project, runJson())).length, 1);
-  fs.writeFileSync(path.join(box.project, '.100x', 'helpers.jsonl'), `${JSON.stringify({ at: new Date().toISOString(), model: 'gpt\nRed light' })}\nnull\n42\n[1]\n"x"\n`);
-  const named = lines(finish(box).out).at(-1);
-  assert.equal(named, '100x: 1 helper run; judge muse-wonder-1.0; unnamed model x1. green light', 'a ledger model name that holds a light word is not shown, and a line that is not a row (null, a number, a list, text) is skipped without hiding the helpers that are there');
-  box.cleanup();
-});
-
-test('helper rows are counted from the start of the run, the most used model first, and a tie by name', () => {
-  const box = sandbox();
-  fs.mkdirSync(path.join(box.project, '.100x'));
-  const start = Date.parse('2026-01-01T00:00:00.000Z');
-  const row = (at, model) => JSON.stringify({ at: typeof at === 'number' ? new Date(at).toISOString() : at, model, status: 'finished' });
-  fs.writeFileSync(path.join(box.project, '.100x', 'helpers.jsonl'), [row(start - 1, 'old'), row(start, 'zeta'), row(start + 4, 'zeta'), row(start + 1, 'beta'), row(start + 2, 'beta'), row(start + 3, 'alpha'), row('not a time', 'gamma')].join('\n'));
-  assert.deepEqual(helperModelsSince(box.project, start), [{ model: 'beta', runs: 2 }, { model: 'zeta', runs: 2 }, { model: 'alpha', runs: 1 }, { model: 'gamma', runs: 1 }], 'a row at the start counts, one before it does not, a row with no readable time counts');
-  assert.deepEqual(helperModelsSince(box.project, start + 5), [{ model: 'gamma', runs: 1 }], 'only the row with no readable time is left');
-  assert.deepEqual(helperModelsSince(path.join(box.dir, 'no-such-project'), start), []);
   box.cleanup();
 });

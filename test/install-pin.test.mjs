@@ -104,10 +104,10 @@ test('no step in the plugin folder or the install docs installs code from a bran
   }
 });
 
-test('the docs name the same versions of Playwright and the Cursor SDK that the tool pins', () => {
+test('the docs name the same version of Playwright that the tool pins, and no Cursor SDK', () => {
   for (const rel of [PLUGIN_README, INSTALL_PAGE]) {
     const text = read(rel);
     assert.ok(text.includes(`Playwright ${PINS.playwright.version}`), `${rel} names Playwright ${PINS.playwright.version}`);
-    assert.ok(text.includes(`@cursor/sdk\` ${PINS['@cursor/sdk'].version}`), `${rel} names @cursor/sdk ${PINS['@cursor/sdk'].version}`);
+    assert.equal(text.includes('@cursor/sdk'), false, `${rel} names no Cursor SDK`);
   }
 });

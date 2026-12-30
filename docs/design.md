@@ -26,7 +26,7 @@
 ## 形态
 
 - 位于 `~/.100x/bin/100x` 的单一 CLI 负责机械性工作（配置、日志、截图、任务书、画廊、看门狗检查）。
-- 一个技能 `100x` 是路由器与流水线。其余每个模式都是紧邻它的独立技能：`100x-cook`、`100x-mockup`、`100x-wrapup`、`100x-overnight`、`100x-report`、`100x-setup`、`100x-continue`、`100x-judge`、`100x-grind`、`100x-solo`、`100x-status`、`100x-adhd`、`100x-bakeoff`。所有者通过调用某个模式来选择它，任务书中的任何词语都不会选定模式。每次运行共享的两个帮手，即 must-not-break 与看门狗，位于 `skills/100x/references/`，可运行的测试模板位于 `skills/100x/assets/`。（首次构建只有一个技能并读取触发词，一份提到状态页面的任务书可能启动错误的模式。见 `docs/decisions.tsv`。）
+- 一个技能 `100x` 是路由器与流水线。其余每个模式都是紧邻它的独立技能：`100x-cook`、`100x-mockup`、`100x-wrapup`、`100x-overnight`、`100x-report`、`100x-setup`、`100x-continue`、`100x-judge`、`100x-grind`、`100x-solo`、`100x-status`、`100x-adhd`。所有者通过调用某个模式来选择它，任务书中的任何词语都不会选定模式。每次运行共享的两个帮手，即 must-not-break 与看门狗，位于 `skills/100x/references/`，可运行的测试模板位于 `skills/100x/assets/`。（首次构建只有一个技能并读取触发词，一份提到状态页面的任务书可能启动错误的模式。见 `docs/decisions.tsv`。）
 - 每个技能都是独立成体的文件夹，并遵循 Agent Skills 规范（agentskills.io）。`npx skills add --skill <name>` 可单独安装一个技能，因此一个技能从不指向自身文件夹之外的文件：它按名称引用另一个技能，并用 `100x ref <name>` 打印共享指南。`name`、`description`、`license`、`compatibility` 和 `metadata` 是仅有的 front matter。license、compatibility 和 metadata 通过 `node scripts/stamp-skills.mjs` 从 `package.json` 写入，`100x validate` 会检查所有这些内容。
 - 一个配套技能 `unslop-text` 位于其自己的仓库中。固定版本的副本随 `vendor/` 发布（见 `vendor/companions.json`），安装时会为它建立链接，`100x text` 会调用它。不使用子模块。
 - 状态保存在文件中。全局状态位于 `~/.100x`，每个项目的状态位于 `<project>/.100x`。
@@ -71,7 +71,7 @@
 
 ## CLI
 
-`100x init|install|config|clock|log|status|handoff|run|shots|port|prompt|proof|ref|verify|brief|review-call|review-run|review-verify|helper|solo|triage|eval|report|finish|registry|morning|night|watchdog|upstream|browsers|text|doctor|validate`。运行 `100x help` 查看旗标。
+`100x init|install|config|clock|log|status|handoff|run|shots|port|prompt|proof|ref|verify|brief|review-call|review-run|solo|triage|report|finish|registry|morning|night|watchdog|upstream|browsers|text|doctor|validate`。运行 `100x help` 查看旗标。
 
 ## 护栏
 
