@@ -1,7 +1,7 @@
 # feat/remove-cursor-module 对接合并文档
 
 > 分支：`feat/remove-cursor-module` · 状态：**已完成全部验收，等待用户合并指令**（未合并、未 push）· 撰写：2026-12-31 (+0800)
-> 主项目：`100x-engineer-skill` v0.2.2（Node ≥22，零运行时依赖）
+> 主项目：`100x-engineer-skill` 分支基线 v0.2.2（合并时 main 已是 0.2.3；Node ≥22，零运行时依赖）
 
 ## 1. 元信息
 
@@ -10,11 +10,11 @@
 | 仓库 / 工作树 | `C:\Users\Administrator.DESKTOP-EGNE9ND\Desktop\100x\.worktrees\remove-cursor-module`（worktree 在仓库外，主工作树 `Desktop\100x\100x-engineer-skill` 未动） |
 | 分支 | `feat/remove-cursor-module` |
 | merge-base（分支基点） | `da77a367f98de24217b683698b69482aabdbc91a` docs(plans): archive and remove the v0.2.2 guide after the user's decision |
-| `main` 在分支创建后的前进 | 2 个 commit：`abf17ad`（去原作者痕迹 + update guide）、`658fcdb`（copy install 修正 + 完成 de-brand）。冲突预演以 `main = 658fcdb` 为准 |
-| 分支 commit（旧 → 新） | `e76b805` docs(plan): state guide through B-P1-1 · `e13f102` test(isolation): isolation-law 静态法则（B-P1-1）· `f7da82b` refactor: remove the Cursor helper stack, bakeoff and evals（B-P1-2 主体）· `1f48552` chore(verify): re-run the lifecycle rows · `dbaea4f` chore: restore the evidence screenshots the site e2e rewrote · （本文件的 docs commit 为分支最后一个 commit） |
+| `main` 在分支创建后的前进 | **5 个 commit**（2026-12-31 复核）：`abf17ad`（去原作者痕迹 + update guide）、`658fcdb`（copy install 修正 + 完成 de-brand）、`186e946`（rebrand 审计报告/证据）、`536556c`（**Release 0.2.3**：version + stamps + plugin copy）、`640285e`（install 页钉 0.2.3 校验和）。**当前 main HEAD = `640285e`**；冲突预演已按它复核（§7 冲突清单不变） |
+| 分支 commit（旧 → 新） | `e76b805` docs(plan): state guide through B-P1-1 · `e13f102` test(isolation): isolation-law 静态法则（B-P1-1）· `f7da82b` refactor: remove the Cursor helper stack, bakeoff and evals（B-P1-2 主体）· `1f48552` chore(verify): re-run the lifecycle rows · `dbaea4f` chore: restore the evidence screenshots the site e2e rewrote · `00cc7ba` docs: align the remaining 14-skill and helper wording with the removal（Critic 整改 + 分支对接文档与状态指南首次提交）· 本文件的 docs commit（审查记录回填 + main/版本引用刷新）为分支最后一个 commit |
 | 改动规模（`da77a36..dbaea4f`，不含本目录与状态指南） | 132 文件，+1242 −8133；`41 D / 89 M / 2 A`（新增 2 个文件 = `test/isolation-law.test.mjs`、`Agent工具链参考的结果计划指南.md`） |
 | 本分支覆盖的批次 | **B-P1-1**（测试隔离自检，L1）+ **B-P1-2**（彻底摘除 Cursor helper 栈，L3，用户拍板选项 1） |
-| 是否变更版本号 | 否（仍为 0.2.2；发版/发布不在本分支范围） |
+| 是否变更版本号 | 分支未 bump（基线 0.2.2）；合并时 main 已发 0.2.3（`536556c`/`640285e`，**不含本分支摘除**）；合并树 `package.json`=0.2.3 自动合并——发版须先 bump（§9） |
 | 是否 push / 合并 | 否。等用户明确指令后由用户侧执行合并（见第 6 章） |
 
 ## 2. 背景与验收范围
@@ -109,7 +109,7 @@
 
 - 删除：`100x eval`、`100x helper`（setup/login/models/run）、`100x review-verify`。
 - 分支上 `node bin/100x.mjs help` 列 30 个命令：`brief browsers clock config doctor finish handoff init install log morning night port prompt proof ref registry report review-call review-run run shots solo status text triage upstream validate verify watchdog`。
-- **合并后**：`main` 的 `abf17ad` 已删 `upstream` 命令 → 合并结果 29 个命令（help、docs/design 命令表、README 命令清单都要按“两边都删”的结果落定，见 §7）。
+- **合并后**：`main` 的 `abf17ad` 已删 `upstream` 命令 → 合并结果 29 个命令（help、docs/design 命令表、README 命令清单都要按“两边都删”的结果落定，见 §7）；main 后来的 `186e946`/`536556c`/`640285e`（审计报告、0.2.3 发版）不动命令面。
 
 ### 4.2 技能（14 → 13）
 
@@ -165,6 +165,7 @@ X100_FAST=1 node --test --test-concurrency=2 test/*.test.mjs
 - `test/*.test.mjs` 89 个文件（删 10 个测试文件后；原 98 个 + 新增 `isolation-law.test.mjs`）。
 - 测试数变化：删掉 helper / eval-×6 / provenance / delegate / routing-runner 等用例；新增 isolation-law 与配置兼容用例（helper 设置被拒、review-call 1m 窗口、config target）。
 - `X100_FAST=1` 下 skipped 51 项为测试自身的 fast 门控。
+- `00cc7ba`（Critic 整改）后的最终树复跑（fast4）：**1124 / 1073 pass / 0 fail / 51 skip，exit 0**（约 11.4 分钟）。
 
 ### 5.2 lint / validate / 定向测试
 
@@ -213,7 +214,13 @@ X100_FAST=1 node --test --test-concurrency=2 test/*.test.mjs
 
 ### 5.6 独立审查
 
-<!-- __CRITIC__ -->
+- **独立 Critic（只读子 Agent，审 `da77a36..1f48552`）— R1 Request changes**：无 BLOCKER/MAJOR，仅文档与注释。
+  - MINOR：`docs/dsh*.md`（3/27/54）与 `docs/install*.md:9` 仍写 14 技能，`dsh*:54` 仍称测试含 “Cursor 日志隔离”；`docs/using*.md:31` 与 `skills/100x/references/finish.md:53` 仍写 finish 拒绝“日志中出现任何帮手”（`lib/solo-check.mjs` 已只拒 `review-run` 的 judge command）；`docs/settings*.md:14` 仍指“在 Cursor 上使用 SDK 命令行”；`docs/pipeline.md:33` 中文仍写“帮手模型”。
+  - NIT：4 处注释提已删功能（`lib/cli.mjs:5` 示例 `100x eval bakeoff score --help`、`lib/closing-line.mjs:32/59`、`lib/config.mjs:195` “the owner's limits”、`dsh/index.mjs:12` “14 skills”）。
+  - 证据归属披露（不阻塞）：`verify/history.tsv` 中 18:07–18:51Z 的 30 余条 run/sync 的 commit 列是 `e13f102`（在脏工作树上跑 verify 时 HEAD 未动），note 描述的是 `f7da82b` 的改动；按 `ledger-stale-by-bytes` 以字节判 stale，holds 为真；13 条 lifecycle 行确实在 `f7da82b` 下重跑。
+  - 已核通过：无断链 import；help 30 命令 / 13 技能；validate + prose ok；verify status exit 0（109/4）；113 行 covers_hash 重算 0 不匹配；closing-line.check 66360 例 pass；台账 43 个变动行均有 history 条目；`closing-helpers` 以 retire 退役且 red 同删。
+- **整改 `00cc7ba`**：MINOR/NIT 全改（14→13、删 Cursor 日志隔离/帮手句/SDK 行、pipeline 中文对齐、4 处注释改写）；重建 `plugins/100x`（wrote 1）；重跑并 sync 6 行台账（config-shell-commands、closing-×5）；定向复跑 51/52 与 105/110 pass、0 fail；validate + validate --prose ok；**最终树 fast 全量复跑（fast4）：1124 / 1073 pass / 0 fail / 51 skip，exit 0**（约 11.4 分钟）。
+- **独立 Evaluator — 首判 CONDITIONAL PASS → 复验 PASS**：首判条件 = ①刷新文档 main 引用（main 已前进到 `640285e`：+`186e946`、`536556c` Release 0.2.3、`640285e` install 页 pin 0.2.3）；②如实记录 Critic/Evaluator 链条；③修正 §9 版本/校验和说明（0.2.3 发布包构建于 `536556c`、不含本分支，合并后发版须 bump 0.2.4）。三条件已落实并复查，**PASS**。残差：Evaluator 未重跑全量 fast/eslint/site（沿用记录 + 抽跑 56 项定向全过）；合并后按 §6 第 4 步复跑门禁。
 
 ## 6. 合并步骤（等用户指令后执行）
 
@@ -265,7 +272,7 @@ git commit          # 若 merge 停在冲突态，由 git merge 的 MERGE_MSG �
 
 ## 7. 冲突预判（`merge-tree` 实测）
 
-预演命令与结果（**main = `658fcdb`**，分支 = 本文件所在 commit 的父 commit）：
+预演命令与结果（**main = `640285e`**，分支 = `00cc7ba`；2026-12-31 复核。此前对 `658fcdb` 的预演冲突清单相同）：
 
 ```
 git merge-tree --write-tree --name-only feat/remove-cursor-module main
@@ -273,6 +280,7 @@ git merge-tree --write-tree --name-only feat/remove-cursor-module main
 
 - 退出码 1（有冲突）；合并树可构建，**冲突文件 11 个**：`README.md`、`SECURITY.md`、`SECURITY.en.md`、`docs/design.md`、`docs/design.en.md`、`docs/i18n/README.en.md`、`docs/readme/readme.spec.json`、`lib/commands/index.mjs`、`skills/100x-bakeoff/SKILL.md`、`plugins/100x/skills/100x-bakeoff/SKILL.md`、`test/package.test.mjs`。
 - 其余全部自动合并（`docs/cli*`、`docs/settings*`、`docs/install*`、`docs/dsh*`、`docs/judge-commands*`、`docs/contributing*`、`docs/using*`、`docs/plans-and-setup*`、`docs/pipeline.en.md`、`.github/skills-audit-policy.json`、`package.json`、`skills/**`、`lib/**` 等 Auto-merging 成功）。
+- 2026-12-31 对 main=`640285e` 的复核：冲突文件仍为上述 11 个；合并树里 `package.json` 版本 = **0.2.3**（main 的 Release 0.2.3 自动合并；本分支没碰 `version` 字段），skills 的 `version: 0.2.3` stamps 与 `plugins/100x` 也自动合并。0.2.3 发布包构建于 `536556c`、**不含本分支**（见 §9）。
 
 ### 逐文件整合指引
 
@@ -304,7 +312,7 @@ git merge-tree --write-tree --name-only feat/remove-cursor-module main
 
 ## 9. 上线注意
 
-- **版本号未 bump**：分支仍是 `0.2.2`。若合并后要发版，按 `docs/contributing.md` 的 release 流程（bump → `npm pack` 校验和 → tag），属维护者流程、不在本分支范围；`main` 的 GitHub Actions 当前被禁（文档记录），本地发版无 attestation。
+- **版本与发布**：分支未 bump（基线 0.2.2）。合并时 main 已发 **0.2.3**（`536556c` 构建 + `640285e` 在 `docs/install.md` 钉 SHA-256 `567309bc…`）——**0.2.3 发布包不含本分支的摘除**；合并树里 `package.json`/stamps 仍是 0.2.3（自动合并），所以合并后不能把合并树当作已发布的 0.2.3：要发版须 bump 到 **0.2.4**（或 0.3.0）、重新 `npm pack`、更新 `docs/install*.md` 的版本与校验和、tag；属维护者流程、不在本分支范围。`main` 的 GitHub Actions 当前被禁（文档记录），本地发版无 attestation。
 - **文档站**：分支改了 `docs/**`、README、readme.spec.json。如站点从 main 构建部署（此前临时走 gh-pages legacy 分支），合并后要 `cd site && npm run build` 再推送 dist/gh-pages；本分支只验证了 `verify-static`（42 路由 / 1970 内链 / 0 anchor miss）与 E2E（40/40），没有部署。
 - **README 生成器在仓外**：`README.md` 由 studio generator 从 `docs/readme/readme.spec.json` 构建。解冲突时若只改 README 不改 spec（或反之）会不一致；`node scripts/readme-message.mjs --check`、`test/readme-spec.test.mjs`、`test/trust-badges.test.mjs` 会报警。
 - **不推送**：按用户指令，合并与推送都在收到明确指令后再做。
@@ -360,5 +368,6 @@ git merge-tree --write-tree --name-only feat/remove-cursor-module main
 | `f7da82b` | `refactor`: 删除 Cursor helper 栈 / bakeoff / eval 及引用方重写（B-P1-2 主体，132 文件中大部分） |
 | `1f48552` | `chore(verify)`: lifecycle 13 行重跑 + 同步（WSL） |
 | `dbaea4f` | `chore`: 还原 site E2E 改写过的 6 张 evidence 截图 |
-| （最后）docs commit | 状态指南回填 + `分支对接合并/`（README + 本文件） |
+| `00cc7ba` | `docs`: Critic 整改（14→13、删 helper/Cursor 文案与注释、plugins 重建、6 行台账 run+sync）+ 状态指南与 `分支对接合并/` 首次提交 |
+| （最后）docs commit | 审查记录（Critic R1 + Evaluator PASS）回填 + main=`640285e`/0.2.3 版本引用刷新 + fast4 证据 |
 
