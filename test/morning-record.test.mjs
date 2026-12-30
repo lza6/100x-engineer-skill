@@ -3,7 +3,7 @@ import { spawn } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 import test from 'node:test';
-import { claimRecord, infoFile, infoLock, readInfo, removeInfoIfPid } from '../lib/morning-server.mjs';
+import { claimRecord, freePort, infoFile, infoLock, readInfo, removeInfoIfPid, stopServer } from '../lib/morning-server.mjs';
 import { processCommand } from '../lib/proc.mjs';
 import { cli, sandbox } from './helpers.mjs';
 
@@ -95,6 +95,45 @@ test('claimRecord writes when nothing live is recorded, replaces a stale record,
     assert.equal(JSON.parse(fs.readFileSync(infoFile(), 'utf8')).port, 3, 'the live record stays in the file');
   } finally {
     standin.kill();
+  }
+});
+
+test('stopServer on a pid that is already gone counts as stopped and keeps a record that names another pid', async (t) => {
+  const h = home(t);
+  const dead = spawn(process.execPath, ['-e', '']);
+  await new Promise((resolve) => dead.once('exit', resolve));
+  h.writeRecord({ pid: 987654, port: 1, url: 'http://127.0.0.1:1/' });
+  const { stopped } = await stopServer({ pid: dead.pid });
+  assert.equal(stopped, true, 'a pid that is already gone counts as stopped');
+  assert.equal(JSON.parse(fs.readFileSync(infoFile(), 'utf8')).pid, 987654, 'the record names another pid and stays');
+});
+
+test('the shutdown handler removes only the record that names its own pid', { skip: process.platform === 'win32' ? 'Windows ends the server with killTree, so its SIGTERM handler never runs' : false }, async () => {
+  const box = sandbox();
+  const port = await freePort();
+  const file = path.join(box.env.X100_HOME, 'morning', 'server.json');
+  let own = null;
+  const standin = spawn(process.execPath, ['-e', 'setTimeout(() => {}, 60000)', '--', '100x', 'morning', '--serve'], { stdio: 'ignore' });
+  try {
+    const started = cli(['morning', '--serve', '--detach', '--port', String(port)], { env: box.env });
+    assert.equal(started.code, 0, started.err + started.out);
+    own = JSON.parse(fs.readFileSync(file, 'utf8'));
+    assert.equal(await until(() => /morning\s.*--serve/.test(processCommand(standin.pid) ?? '')), true, 'the stand-in names itself as the gallery server');
+    // A newer record (another live gallery server) replaces the detached server's own.
+    fs.writeFileSync(file, JSON.stringify({ pid: standin.pid, port: 1, url: 'http://127.0.0.1:1/', startedAt: new Date().toISOString() }));
+    process.kill(own.pid, 'SIGTERM');
+    assert.equal(await until(() => !alive(own.pid)), true, 'the detached server exited');
+    assert.equal(JSON.parse(fs.readFileSync(file, 'utf8')).pid, standin.pid, 'the handler left the newer record alone');
+  } finally {
+    if (own) {
+      try {
+        process.kill(own.pid, 'SIGTERM');
+      } catch {
+        // already gone
+      }
+    }
+    standin.kill();
+    box.cleanup();
   }
 });
 
