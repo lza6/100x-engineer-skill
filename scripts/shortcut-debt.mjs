@@ -1,7 +1,6 @@
 #!/usr/bin/env node
-// Shortcut debt report. A deliberate simplification is marked in a code comment as:
-//
-//   shortcut: <ceiling>, <when to upgrade>
+// Shortcut debt report. A deliberate simplification is marked in a code comment that reads
+// "shortcut: <ceiling>, <when to upgrade>" (this line is not one, so the ledger stays clean).
 //
 // This scans tracked text files for that marker and prints one row per marker, grouped by file.
 // A marker whose text has no comma (no upgrade trigger) is tagged no-trigger: those are the ones that rot silently.
