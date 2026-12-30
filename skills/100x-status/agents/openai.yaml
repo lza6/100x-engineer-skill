@@ -1,0 +1,3 @@
+interface:
+  display_name: "100x Status"
+  short_description: "这次运行到哪了：阶段、已完成、下一步、风险"

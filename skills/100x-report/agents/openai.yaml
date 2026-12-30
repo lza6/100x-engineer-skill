@@ -1,0 +1,3 @@
+interface:
+  display_name: "100x Report"
+  short_description: "展示已完成的运行，最好的排在前面"

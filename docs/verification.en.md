@@ -200,3 +200,17 @@ It is on by default. Say `no verification` in the brief for one run, run `100x c
 ## Other tools
 
 The checker is the cheapest tool that can fail. When events can happen in a bad order across several actors, a model checker such as TLA+ fits better, and when a property must hold at every size, a prover does. The ledger takes any command, so those checks are recorded the same way. The procedure and the choice between them are in [the skill's guide](../skills/100x/references/properties.md).
+
+## Common questions
+
+**Does a passing check prove the app is fully correct?** No. Exhaustive checks visit every reachable state of the model, bounded search stops at its limit, and sampled checks cover only the cases they tried. Each receipt and ledger says what it proved and what it did not.
+
+**Why is it on by default?** The cheapest tool that can fail comes first. To turn it off, say `no verification` in the brief or run `100x config set verify.enabled false` (`--local` for one project).
+
+**What about code with nothing to state?** Record a waiver and a reason with `100x verify waive`. `100x finish` names the code each waiver excuses.
+
+## It's working if
+
+- `100x verify status` exits 0 and every row holds; stale or broken rows are named.
+- Every property has a red record that failed on a planted defect: `100x verify mutate` prints a killed count above zero.
+- `100x finish` passes, and the ledger section of the report matches `verify/ledger.tsv`.

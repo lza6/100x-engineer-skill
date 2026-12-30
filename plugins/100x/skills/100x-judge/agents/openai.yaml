@@ -1,0 +1,3 @@
+interface:
+  display_name: "100x Judge"
+  short_description: "让第二个模型审查已经做好的东西，不建新东西"

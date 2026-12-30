@@ -63,3 +63,18 @@ Every mode answers in the same short shape: the result on line 1, one idea per l
 `unslop-design` is a separate skill in [its own repository](https://github.com/DeadInternetStudios/unslop-design). 100x does not ship it or run it. Install it from there if you want it.
 
 After the helper skill changes, run `node scripts/vendor-companions.mjs` to pin its new commit. `--check` says whether `vendor/` still matches `vendor/companions.json`.
+
+## Common questions
+
+**Can I use one model only?** Yes. Use `/100x-solo`: the model in this chat does the whole run alone, with no helpers and no second model, challenges its own work in writing from another chair, and the report says nobody else looked.
+
+**Does 100x change my agent's settings?** It saves only its own config (`100x config ...`) and leaves your models, effort and login alone. On a project with no `.100x/` yet, `100x init` creates the project files, initializes Git when needed, and adds `.100x/` to `.git/info/exclude`.
+
+**What does UNREVIEWED mean in a report?** No judge looked at the run. When no judge could start, the run is marked UNREVIEWED with the reason, and it does not pretend it was reviewed.
+
+## It's working if
+
+- Mid-run: `100x status` says the current stage and the next step.
+- After an interruption: `.100x/STATE.md` is in the project, and `/100x-continue` in the same folder picks the run up.
+- At the end: `100x finish` passes, and the final message has the verdict on its first line and the mode and light on its last.
+- The report page: `/100x-report` opens a page that lists the run.

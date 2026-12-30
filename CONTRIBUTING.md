@@ -18,7 +18,7 @@
 
 ## 建议修改
 
-对于比修复更大的任何改动，比如新模式、新阶段或改变评审方式，先开一个 issue。说明它解决什么问题。这样在你在代码上花时间之前，我们先就想法达成一致。
+对于比修复更大的任何改动，比如新模式、新阶段或改变评审方式，先开一个 issue。说明它解决什么问题。这样在你在代码上花时间之前，我们先就想法达成一致。已经否决过的想法和理由记在 [OUT-OF-SCOPE.md](OUT-OF-SCOPE.md)，提建议前先读它。
 
 ## 做出修改
 
@@ -46,7 +46,7 @@ npm run lint                       # the JavaScript against eslint.config.mjs
 node bin/100x.mjs validate --prose # skill structure, links, command names, prose
 ```
 
-然后开一个 pull request。保持只改一件事，并说明你如何检查的。CI 在 Ubuntu 和 macOS 上用 Node 22 和 24 运行快速测试和验证器，并在 Ubuntu 上用 Node 22 运行 linter。
+然后开一个 pull request。保持只改一件事，并说明你如何检查的。CI 在 Ubuntu 和 macOS 上用 Node 22 和 24 运行快速测试和验证器，并在 Ubuntu 上用 Node 22 运行 linter。影响使用者行为的改动写进 `CHANGELOG.md` 的「未发布」一节。
 
 ## 各部分的位置
 
