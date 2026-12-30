@@ -74,6 +74,17 @@ test('infoLock waits on a held lock, fails with a sentence after waitMs, and tak
   assert.equal(fs.existsSync(lock), false);
 });
 
+test('the release removes the lock only while it still holds this call\'s token', async (t) => {
+  home(t);
+  const release = await infoLock();
+  const lock = `${infoFile()}.lock`;
+  // Another command took the lock over after it went stale: its file replaces ours.
+  fs.writeFileSync(lock, 'other-holder');
+  release();
+  assert.equal(fs.readFileSync(lock, 'utf8'), 'other-holder', 'a lock another command took over stays');
+  fs.rmSync(lock);
+});
+
 test('claimRecord writes when nothing live is recorded, replaces a stale record, and returns a live gallery record instead of overwriting it', async (t) => {
   const h = home(t);
   const record = { pid: process.pid, port: 1, url: 'http://127.0.0.1:1/', build: 'now', startedAt: new Date().toISOString() };
