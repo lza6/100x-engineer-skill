@@ -15,7 +15,7 @@
 | worktree | `C:\Users\Administrator.DESKTOP-EGNE9ND\Desktop\100x\.worktrees\gbrain-doc-contracts` |
 | 分支基线 | `abf17ad`（开工时 main 的 HEAD） |
 | 提交（旧 → 新） | `3d0b088` → `cb28f47` → `e87bb71` → `009697d` → 本文档的 `docs(merge)` 提交（`f32f2b1` + 一次针对 main 前进的更新提交） |
-| 当前 main | `186e946`（2026-12-31 03:16；较基线 `abf17ad` 前进 2 个提交：`658fcdb` 品牌收尾、`186e946` 审计记录；快照 03:27，见 §7.4） |
+| 当前 main | `536556c`（2026-12-31 03:53，**Release 0.2.3**；较基线 `abf17ad` 前进 3 个提交：`658fcdb` 品牌收尾、`186e946` 审计记录、`536556c` 0.2.3 发版；快照 03:59，见 §7.4） |
 | 状态 | 完成。本地验收全绿（§5），**未 push、未合 main**；等用户指令合并 |
 | 产出日期 | 2026-12-31 凌晨（Phase A 2026-12-30 深夜，B0 批准后开工） |
 | 来源 | `GBrain参考的结果计划指南.md` 的 B0 批准批次（B-P1-1 + B-P2-2 + B-P2-1 实验） |
@@ -137,7 +137,7 @@ cd C:\Users\Administrator.DESKTOP-EGNE9ND\Desktop\100x\100x-engineer-skill
 
 # 0) 先看主工作树状态：并发会话的未提交文件（CHANGELOG.md、release-check 等）不要动
 git status --short
-git log -1 --oneline                     # 期望 main = 186e946 或更新（若又前进，见 §7）
+git log -1 --oneline                     # 期望 main = 536556c 或更新（若又前进，见 §7）
 
 # 1) 合并（本分支基线是 abf17ad，main 已前进 → 生成 merge commit；若恰在 abf17ad 上则 fast-forward）
 git merge --no-ff feat/gbrain-doc-contracts
@@ -157,14 +157,14 @@ npm run test:fast        # 期望 1259 tests / 0 fail（6–12 分钟，随负�
 git status --short
 ```
 
-合并前先跑一次 `git merge-tree --write-tree --name-only main feat/gbrain-doc-contracts`（03:27 快照 main `186e946` × 本分支 = clean，tree `660c4180…`；除非 main 又前进且碰了 `docs/cli*.md` / `docs/install*.md` / `site/scripts/sync-content.mjs` / 根 `AGENTS.md`，否则仍 clean）。
+合并前先跑一次 `git merge-tree --write-tree --name-only main feat/gbrain-doc-contracts`（03:59 快照 main `536556c` × 本分支 = clean，tree `da42b87de654…`；除非 main 又前进且碰了 `docs/cli*.md` / `docs/install*.md` / `site/scripts/sync-content.mjs` / 根 `AGENTS.md`，否则仍 clean）。
 
-## 7. 冲突预判（`git merge-tree --write-tree --name-only` 预演，2026-12-31 03:27 快照）
+## 7. 冲突预判（`git merge-tree --write-tree --name-only` 预演，2026-12-31 03:59 快照）
 
-- `main (186e946) × feat/gbrain-doc-contracts` → **clean**（tree `660c418094d5…`，exit 0）。
+- `main (536556c) × feat/gbrain-doc-contracts` → **clean**（tree `da42b87de654…`，exit 0）。
 - 与当时在飞的 7 个 worktree 分支（tip 随时在变，合并前重跑一次）：
 
-| 分支 @ tip（03:27） | merge-tree | 冲突文件 |
+| 分支 @ tip（03:59） | merge-tree | 冲突文件 |
 |---|---|---|
 | `feat/karpathy-benchmark @1f316ff` | 冲突 | `site/scripts/sync-content.mjs`（GROUPS 的 reference 行） |
 | `feat/skill-writing-guide @df516fa` | 冲突 | `site/scripts/sync-content.mjs`（GROUPS 的 reference 行） |
@@ -199,6 +199,7 @@ git status --short
 
 - `658fcdb`（03:01，品牌收尾）改了 `docs/install*.md`（把 `## 更新` 降为 `###`、子项降为 `####`）、`site/scripts/verify-e2e.mjs`（`DOC_COUNT` 改为从 manifest 算）、`site/scripts/verify-online.mjs`（`42 locs`→`40 locs`、`84`→`80`），并重拍了截图。
 - `186e946`（03:16，审计记录）只加 `reports/`、`evidence/`、`.agent/memory/`、`workflow_status.md`。
+- `536556c`（03:53，**Release 0.2.3**）：bump 版本与 stamps（43 文件：skills/plugins 的 SKILL.md 版本戳、plugin.json、package.json 等），`docs/install*.md` 把 0.2.2 改 0.2.3（含校验和行）。与本分支的 `docs/install*.md` 自动合并 **clean**（merge-tree tree `da42b87de654…`）；已检查该 merged tree：install 标题树仍是 `## 安装` → `### 从克隆安装…` → `### 更新` → `#### …`，`docs/cli.md` 的「退出码」节也在。本分支不改版本号，合并后版本是 0.2.3（再发 0.2.4 由发版会话按既有流程）。
 - 预演（临时 detached worktree 在 main @658fcdb → `git merge --no-ff feat/gbrain-doc-contracts`；site 的 node_modules 当时被清空，就地 `npm ci` 后 build）：
   - `git merge`：**无冲突**，自动合并（`docs/install*.md` 自动合并成功）。
   - 合并后的 `docs/install.md` 标题树：`## 安装` → `### 从克隆安装 … ### 使用 skills.sh` → `### 更新` → `#### …`（我方 `## 安装` 与 main 降级后的 `### 更新` 共存，无跳级）。
@@ -218,7 +219,7 @@ git status --short
 
 ## 9. 上线注意
 
-- 版本号不动（0.2.2）；无 tag、无 release、无 npm 发布。
+- 版本号：main 已发 0.2.3（`536556c`）；本分支不改版本号、不打 tag、不发布；合并后如需 0.2.4 另按发版流程。
 - 站点：合入 main 后 push（或按既有手工 gh-pages 流程）部署；新增 2 条路由 `/docs/troubleshooting/`、`/en/docs/troubleshooting/`，总数 42。
 - **先改 `verify-online` 再部署**：main（`186e946`）里是 `sitemap-0 40 locs` / `80 alternates`；合并后按 §7.4 改成 `42` / `84`（或取 `feat/skill-writing-guide` 的动态版），否则部署后 `node site/scripts/verify-online.mjs` 会报这 2 条 FAIL。
 - README 的「文档」表**没有**加 troubleshooting（README 由仓库外的生成器从 `docs/readme/readme.spec.json` 生成，本分支未动）；要加入口需改 spec 再生成，属后续可选项。
