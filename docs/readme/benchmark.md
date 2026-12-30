@@ -31,3 +31,13 @@ Three apps, each built twice by <agent and model> from the same sentence. The on
 
 [Both versions of all three apps, and every prompt](<link>)
 ```
+
+## 用脚手架跑（evals/agentic）
+
+上面说的是手工填的对比。`evals/agentic/` 另有一个离线可自检的结果基准脚手架：三个小任务（两个取自上面的例子，一个外部安全任务），每个都带确定性隐藏检查与 good/bad 参考。
+
+- 自检（零模型、零网络，CI 每次都跑）：`node evals/agentic/run.mjs --selftest`
+- 真跑（用已登录的无头 CLI）：`node evals/agentic/run.mjs --runner claude --arm baseline --out baseline.json`；用技能的那一臂在命令前加 `AGENTIC_PREFIX=/100x`，`--arm` 换个名字
+- 对比：`node evals/agentic/run.mjs --compare with-100x.json baseline.json`
+
+它记录每个 run 过没过隐藏检查、相对 seed 加了几行源码、用了多久；`--compare` 给出每任务中位数、臂/基线比值的几何均值、bootstrap 95% 区间与符号检验。方法与限制见 `evals/agentic/README.md`。数字出来之前，README 里的 benchmark 段保持占位。

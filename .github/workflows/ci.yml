@@ -45,6 +45,8 @@ jobs:
           node-version: ${{ matrix.node }}
       # The fast lane leaves out the tests that drive a real browser. Run `npm test` on a machine with Playwright for those.
       - run: npm run test:fast
+      # The agentic benchmark selftest: every hidden check passes its good reference and catches its bad one. No model, no network.
+      - run: node evals/agentic/run.mjs --selftest
       - run: node bin/100x.mjs validate --prose
       - run: node scripts/vendor-companions.mjs --check
       - run: node scripts/stamp-skills.mjs --check
