@@ -14,8 +14,8 @@
 | 分支 | `feat/gbrain-doc-contracts`（本地分支，**未 push**） |
 | worktree | `C:\Users\Administrator.DESKTOP-EGNE9ND\Desktop\100x\.worktrees\gbrain-doc-contracts` |
 | 分支基线 | `abf17ad`（开工时 main 的 HEAD） |
-| 提交（旧 → 新） | `3d0b088` → `cb28f47` → `e87bb71` → `009697d` → 本文档的 `docs(merge)` 提交（`git log -1` 即见） |
-| 当前 main | `abf17ad`（与基线相同；检查时间 2026-12-31 02:58） |
+| 提交（旧 → 新） | `3d0b088` → `cb28f47` → `e87bb71` → `009697d` → 本文档的 `docs(merge)` 提交（`f32f2b1` + 一次针对 main 前进的更新提交） |
+| 当前 main | `186e946`（2026-12-31 03:16；较基线 `abf17ad` 前进 2 个提交：`658fcdb` 品牌收尾、`186e946` 审计记录；快照 03:27，见 §7.4） |
 | 状态 | 完成。本地验收全绿（§5），**未 push、未合 main**；等用户指令合并 |
 | 产出日期 | 2026-12-31 凌晨（Phase A 2026-12-30 深夜，B0 批准后开工） |
 | 来源 | `GBrain参考的结果计划指南.md` 的 B0 批准批次（B-P1-1 + B-P2-2 + B-P2-1 实验） |
@@ -137,11 +137,15 @@ cd C:\Users\Administrator.DESKTOP-EGNE9ND\Desktop\100x\100x-engineer-skill
 
 # 0) 先看主工作树状态：并发会话的未提交文件（CHANGELOG.md、release-check 等）不要动
 git status --short
-git log -1 --oneline                     # 期望 main = abf17ad（若已前进，见 §7）
+git log -1 --oneline                     # 期望 main = 186e946 或更新（若又前进，见 §7）
 
-# 1) 合并（main == abf17ad 时是 fast-forward；已前进则生成 merge commit）
+# 1) 合并（本分支基线是 abf17ad，main 已前进 → 生成 merge commit；若恰在 abf17ad 上则 fast-forward）
 git merge --no-ff feat/gbrain-doc-contracts
 git log --oneline -6
+
+# 1.5) 合并后的一处手改（见 §7.4）：main 的 verify-online 写死 40/80，本分支 +1 篇文档后是 42/84
+#      site/scripts/verify-online.mjs: `sitemap-0 40 locs` → 42、`sitemap-0 80 alternates` → 84
+#      （若 feat/skill-writing-guide 先合了，那里已是动态 EXPECTED_ROUTES，此步跳过）
 
 # 2) 合并后复验（在主工作树）
 node bin/100x.mjs validate
@@ -153,18 +157,18 @@ npm run test:fast        # 期望 1259 tests / 0 fail（6–12 分钟，随负�
 git status --short
 ```
 
-若 main 已前进，先跑 `git merge-tree --write-tree --name-only main feat/gbrain-doc-contracts`（应仍 clean，除非前进的提交碰了 `docs/cli*.md` / `docs/install*.md` / `site/scripts/sync-content.mjs` / 根 `AGENTS.md`）。
+合并前先跑一次 `git merge-tree --write-tree --name-only main feat/gbrain-doc-contracts`（03:27 快照 main `186e946` × 本分支 = clean，tree `660c4180…`；除非 main 又前进且碰了 `docs/cli*.md` / `docs/install*.md` / `site/scripts/sync-content.mjs` / 根 `AGENTS.md`，否则仍 clean）。
 
-## 7. 冲突预判（`git merge-tree --write-tree --name-only` 预演，2026-12-31 02:58 快照）
+## 7. 冲突预判（`git merge-tree --write-tree --name-only` 预演，2026-12-31 03:27 快照）
 
-- `main (abf17ad) × feat/gbrain-doc-contracts` → **clean**（tree `38b024b10a6e…`，exit 0）。
+- `main (186e946) × feat/gbrain-doc-contracts` → **clean**（tree `660c418094d5…`，exit 0）。
 - 与当时在飞的 7 个 worktree 分支（tip 随时在变，合并前重跑一次）：
 
-| 分支 @ tip（02:58） | merge-tree | 冲突文件 |
+| 分支 @ tip（03:27） | merge-tree | 冲突文件 |
 |---|---|---|
 | `feat/karpathy-benchmark @1f316ff` | 冲突 | `site/scripts/sync-content.mjs`（GROUPS 的 reference 行） |
 | `feat/skill-writing-guide @df516fa` | 冲突 | `site/scripts/sync-content.mjs`（GROUPS 的 reference 行） |
-| `feat/remove-cursor-module @f7da82b` | 冲突 | 广谱（该分支在旧 base 上大改 232 文件；本分支与它无同文件交集，冲突全部来自它基于 `da77a36`） |
+| `feat/remove-cursor-module @dbaea4f` | 冲突 | 广谱（该分支在旧 base 上大改 232+ 文件；本分支与它无同文件交集，冲突全部来自它基于 `da77a36`） |
 | `feat/agentic-benchmark @1556245` | clean | - |
 | `feat/benchmark-mattpocock @ed7fb43` | clean | - |
 | `ecc-audit @bc4d7b0` | clean | - |
@@ -191,17 +195,32 @@ git status --short
 - 该分支删 Cursor helper 栈 / bakeoff / evals（232 文件、+2486 / −8597，基于 `da77a36`），与任何 `abf17ad` 之后的分支都会广谱冲突（README、SECURITY、design、`lib/commands/index.mjs`、`skills/100x-bakeoff` 等）。
 - 本分支不碰这些文件；冲突全部来自它基于旧 base。按该分支自己的合并策略处理（rebase 到新 main 或由合并人解），本分支无需为它改任何东西。真要同时解：本分支的 4 个 commit 只动 `AGENTS.md`、`CLAUDE.md`、`docs/cli*.md`、`docs/install*.md`、`docs/troubleshooting*.md`、`site/scripts/sync-content.mjs` 一处，冲突解决时这些文件的「本分支侧」原样保留即可。
 
+### 7.4 与 main 前进的 2 个提交（`658fcdb`、`186e946`）的关系（已预演，无冲突）
+
+- `658fcdb`（03:01，品牌收尾）改了 `docs/install*.md`（把 `## 更新` 降为 `###`、子项降为 `####`）、`site/scripts/verify-e2e.mjs`（`DOC_COUNT` 改为从 manifest 算）、`site/scripts/verify-online.mjs`（`42 locs`→`40 locs`、`84`→`80`），并重拍了截图。
+- `186e946`（03:16，审计记录）只加 `reports/`、`evidence/`、`.agent/memory/`、`workflow_status.md`。
+- 预演（临时 detached worktree 在 main @658fcdb → `git merge --no-ff feat/gbrain-doc-contracts`；site 的 node_modules 当时被清空，就地 `npm ci` 后 build）：
+  - `git merge`：**无冲突**，自动合并（`docs/install*.md` 自动合并成功）。
+  - 合并后的 `docs/install.md` 标题树：`## 安装` → `### 从克隆安装 … ### 使用 skills.sh` → `### 更新` → `#### …`（我方 `## 安装` 与 main 降级后的 `### 更新` 共存，无跳级）。
+  - `node bin/100x.mjs validate` ok；`validate --prose` ok。
+  - `npm run build`：`43 page(s) built`；`verify-static` → `{"routes":42,"htmlFiles":43,"internalLinks":1990,"anchorMisses":[],"anchorMissCount":0,"failures":[],"ok":true}`。
+  - `node scripts/verify-e2e.mjs` → `{"total":40,"passed":40,"failed":[]}`；其中 `docs index lists 19 docs`、`mobile: nav opens with 19 links`、`axe all 42 routes` 均 PASS（`DOC_COUNT` 是动态的）。
+  - 定向测试（6 个文件）：69 tests / 68 pass / 1 skip / 0 fail。
+- **合并后要做的一处手改**：main 的 `site/scripts/verify-online.mjs` 写死 `sitemap-0 40 locs` / `80 alternates`；本分支 +1 篇文档后路由是 42 → 在合并 commit 里把这两处改成 `42` / `84`（或采用 `feat/skill-writing-guide` 分支里的动态 `EXPECTED_ROUTES` 版本）。不改的话 `verify-online` 部署后会报 2 条 FAIL。
+- 另：`verify-e2e.mjs` 的 `DOC_COUNT` 已动态（main `658fcdb`），`19 docs / 19 links` 自动正确，无须手改。
+
 ## 8. 回滚
 
 - **合并前（现在）**：分支从未进 main、未 push → 什么都不用做；要丢弃就 `git worktree remove .worktrees\gbrain-doc-contracts` + `git branch -D feat/gbrain-doc-contracts`。
-- **合并后、push 前**：`git revert -m 1 <merge sha>`（有 merge commit 时）或 `git revert 009697d e87bb71 cb28f47 3d0b088`（fast-forward 时）；只有在确认没有别的并发改动时才用 `git reset --hard abf17ad`。
+- **合并后、push 前**：`git revert -m 1 <merge sha>`（有 merge commit 时）或 `git revert 009697d e87bb71 cb28f47 3d0b088`（fast-forward 时）；只有在确认没有别的并发改动时才用 `git reset --hard <合并前的 main，例如 186e946>`。
 - **只退一批**：`git revert 009697d`（install heading）/ `e87bb71`（症状表 + 站点注册）/ `cb28f47`（退出码表）/ `3d0b088`（AGENTS.md + CLAUDE.md）。
-- **已 push / 站点已部署**：revert 后 push，pages 重建；随后 `node site/scripts/verify-online.mjs` 的期望回到 40 locs（若同时 revert 了症状表）或 42。
+- **已 push / 站点已部署**：revert 后 push，pages 重建；随后 `node site/scripts/verify-online.mjs` 的期望是 40 locs（main `186e946` 的写死值：撤了症状表才成立）或 42（保留症状表时，需按 §7.4 把 verify-online 改成 42/84）。
 
 ## 9. 上线注意
 
 - 版本号不动（0.2.2）；无 tag、无 release、无 npm 发布。
-- 站点：合入 main 后 push（或按既有手工 gh-pages 流程）部署；新增 2 条路由 `/docs/troubleshooting/`、`/en/docs/troubleshooting/`，总数 42；部署后跑 `node site/scripts/verify-online.mjs`，期望 `sitemap-0 42 locs` 与 `84 alternates` 通过。
+- 站点：合入 main 后 push（或按既有手工 gh-pages 流程）部署；新增 2 条路由 `/docs/troubleshooting/`、`/en/docs/troubleshooting/`，总数 42。
+- **先改 `verify-online` 再部署**：main（`186e946`）里是 `sitemap-0 40 locs` / `80 alternates`；合并后按 §7.4 改成 `42` / `84`（或取 `feat/skill-writing-guide` 的动态版），否则部署后 `node site/scripts/verify-online.mjs` 会报这 2 条 FAIL。
 - README 的「文档」表**没有**加 troubleshooting（README 由仓库外的生成器从 `docs/readme/readme.spec.json` 生成，本分支未动）；要加入口需改 spec 再生成，属后续可选项。
 - 不改 `.github/workflows`、不改 `plugins/`、无外部系统、无付费调用。
 
@@ -211,7 +230,7 @@ git status --short
 - `docs/troubleshooting*.md` 未进 README 文档表（见 §9）。
 - `policy.md`、`workflow_status.md`、`evidence/` 里「42 路由 / 19 篇文档」等历史数字未改（历史记录）。
 - install 页的修法与 `feat/skill-writing-guide` 的 `4c85bd7` 是两种不同修法；两分支合并会自动合并（结果：`## 安装` + `### 更新` + `#### …`），已演练通过 `verify-static` 与 `install-pin` 测试。
-- 未 push，未做线上 `verify-online`（需部署后才能跑）。
+- 未 push，未做线上 `verify-online`（需部署后才能跑）。main 的 `verify-online.mjs` 期望值写死 40/80（`658fcdb` 改的），合并后须按 §7.4 改成 42/84 或动态；本分支没替它改（会与 main 的改动冲突），所以合并 commit 里要带这一处手改。
 - 测试耗时随机器负载波动大（本次 369.6 s → 684.8 s，都是 0 fail）。
 
 ## 附：B0 拍板原话要点（2026-12-31，AskUserQuestion 四问）
