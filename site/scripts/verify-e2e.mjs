@@ -246,7 +246,7 @@ try {
   );
   await page.screenshot({ path: path.join(SHOTS, "home-en.png") });
 
-  // axe 无障碍：全部 42 条路由（之前只扫 3 页，漏了 /docs/design/ 的 label 违例）
+  // axe 无障碍：全部路由（之前只扫 3 页，漏了 /docs/design/ 的 label 违例）
   // 用 reduced-motion 让入场动画不跑，避免在动画中途量对比度导致 flake。
   await page.emulateMedia({ reducedMotion: "reduce" });
   const axePath = path.join(SITE, "node_modules", "axe-core", "axe.min.js");
