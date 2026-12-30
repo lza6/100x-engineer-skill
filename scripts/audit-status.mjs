@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Reads what skills.sh says about this repository's skills (the audits of Gen Agent Trust Hub and Socket), judges it against
-// .github/skills-audit-policy.json, and can write the two badge files that the README reads. skills.sh also publishes a Snyk audit; it is not
+// .github/skills-audit-policy.json, and can write the two badge files for the `badges` branch. skills.sh also publishes a Snyk audit; it is not
 // read, because Snyk rates any skill that reads text it did not write as Warn or worse, which is what these skills are for (SECURITY.md).
 //
 //   node scripts/audit-status.mjs [--policy <file>] [--fixture <audits.json>] [--badges <dir>] [--now <iso time>]

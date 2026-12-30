@@ -1,6 +1,6 @@
 #!/usr/bin/env node
-// Puts the badge files that `audit-status.mjs --badges <dir>` wrote onto the `badges` branch, which the README badges read through
-// shields.io. The branch holds only those files, has no common history with main, and gets a new commit only when a file changed.
+// Puts the badge files that `audit-status.mjs --badges <dir>` wrote onto the `badges` branch.
+// The branch holds only those files, has no common history with main, and gets a new commit only when a file changed.
 //
 //   node scripts/publish-badges.mjs <dir> [--remote <url or name>] [--branch badges] [--dry-run]
 //

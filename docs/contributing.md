@@ -9,7 +9,7 @@
 每个技能都遵循 [Agent Skills 规范](https://agentskills.io/specification)，即 Claude Code、Codex、Cursor、Pi 和 `skills` 工具加载的 `SKILL.md` 格式：一个包含 `name` 和 `description` 的 `SKILL.md`，之后是 `license`、`compatibility` 和 `metadata`，长指南放在 `references/`，可运行文件放在 `assets/`。license、compatibility 语句和 metadata 来自 `package.json`：`node scripts/stamp-skills.mjs` 把它们写入十三个文件，当有一个不一致时 `100x validate` 会失败。
 ## Claude 插件
 
-Anthropic 的插件目录只读取仓库中的一个文件夹，即包含 `.claude-plugin/plugin.json` 的那个，并且只安装该文件夹。本仓库还包含 CLI、测试和基准测试，因此插件是 `plugins/100x/`：十三个技能、一个清单、一个 README、一个图标以及两份声明。该目录不接受符号链接，所以技能是真实副本，由 `node scripts/build-claude-plugin.mjs` 写入。在你改动技能、版本、`LICENSE` 或 `NOTICE.md` 之后运行它。`--check` 会说明该文件夹是否为最新，CI 也会运行它。README 和图标是唯一手工编写的文件。README 是列表文案，当某个技能提到会离开本机的内容而 README 没有提到时，`test/claude-plugin.test.mjs` 会失败。
+Anthropic 的插件目录只读取仓库中的一个文件夹，即包含 `.claude-plugin/plugin.json` 的那个，并且只安装该文件夹。本仓库还包含 CLI、测试和基准测试，因此插件是 `plugins/100x/`：十三个技能、一个清单、一个 README、一个图标以及许可证。该目录不接受符号链接，所以技能是真实副本，由 `node scripts/build-claude-plugin.mjs` 写入。在你改动技能、版本或 `LICENSE` 之后运行它。`--check` 会说明该文件夹是否为最新，CI 也会运行它。README 和图标是唯一手工编写的文件。README 是列表文案，当某个技能提到会离开本机的内容而 README 没有提到时，`test/claude-plugin.test.mjs` 会失败。
 
 插件携带技能而不携带工具。插件安装只复制一个文件夹，而技能会调用 PATH 上的 `100x`，因此 README 告知人们还要从 npm 安装该工具。该目录的检查清单位于 <https://claude.com/docs/plugins/pre-submission-checklist>。`claude plugin validate ./plugins/100x` 运行其中 Claude Code 能做到的部分。
 
@@ -88,7 +88,7 @@ CodeRabbit 只有在编写 pull request 的账号拥有评审席位时才会评�
 
 GitHub 在仓库 60 天无活动后停止定时工作流，而向 `main` 的推送或手工运行会重新启动 `audit-status`。
 
-`.github/workflows/audit-status.yml` 是独立的，从不在 pull request 上运行，因此 skills.sh 欠下的扫描不会导致推送失败。每天以及每次推送到 main 时，它读取 skills.sh 为 Gen Agent Trust Hub 和 Socket 发布的审计，按 `.github/skills-audit-policy.json` 判定它们（`100x` 必须通过 Gen Agent Trust Hub 和 Socket，其余每个技能必须不差于其记录的上限），读取为 main 发布的 Scorecard 结果，并把徽章文件写入 `badges` 分支：两项 skills.sh 结论，以及赞助者计数，即 GitHub 报告的数字加上三位在 GitHub 之外付费的赞助者（`scripts/sponsors-status.mjs`）。无法读取该数字的运行不会写赞助者文件，随后什么也不发布，分支保持已有的徽章，因为发布时会用给定的文件替换整个文件夹。早于其技能最后一次改动的审计为 "pending"，7 天内为警告，之后为失败。Socket 按告警计数判定，因为其 `risk` 字段与页面不一致。Socket Fail 只能在页面上看到。工作流 `.github/workflows/scorecard.yml` 发布 Scorecard 结果，并遵循 Scorecard 为此设定的规则。
+`.github/workflows/audit-status.yml` 是独立的，从不在 pull request 上运行，因此 skills.sh 欠下的扫描不会导致推送失败。每天以及每次推送到 main 时，它读取 skills.sh 为 Gen Agent Trust Hub 和 Socket 发布的审计，按 `.github/skills-audit-policy.json` 判定它们（`100x` 必须通过 Gen Agent Trust Hub 和 Socket，其余每个技能必须不差于其记录的上限），读取为 main 发布的 Scorecard 结果，并把两项 skills.sh 结论作为徽章文件写入 `badges` 分支。读不到审计的运行什么也不发布，分支保持已有的徽章，因为发布时会用给定的文件替换整个文件夹。早于其技能最后一次改动的审计为 "pending"，7 天内为警告，之后为失败。Socket 按告警计数判定，因为其 `risk` 字段与页面不一致。Socket Fail 只能在页面上看到。工作流 `.github/workflows/scorecard.yml` 发布 Scorecard 结果，并遵循 Scorecard 为此设定的规则。
 
 `npm run trust` 在你的检出上运行 `skill-lint`、实时审计读取和 Scorecard 本地检查，每个都用 CI 运行的脚本（`scripts/trust.mjs`）。Scorecard 需要 PATH 上有其 `scorecard` 命令，或设置 `SCORECARD_BIN`。无法运行的检查，或显示 NOT VERIFIED 的审计读取，会被报告为未确认，此时标题显示 NOT COMPLETE，绝不会显示 PASS。`npm run trust -- --only audit-status` 会完整打印单个检查。CodeRabbit 不在其中，因为它评审 pull request。退出码仅在有检查失败时为 1，所以要读第一行：NOT COMPLETE 故意以 0 退出，因为你刚改动的技能在 skills.sh 再次扫描前会显示 NOT VERIFIED，那不是你的失败。
 

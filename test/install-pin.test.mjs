@@ -23,7 +23,7 @@ const checksums = (rel) => [...new Set(read(rel).match(SHA256) ?? [])];
 // It points to the install page, which carries the pinned release and the check.
 test('the install step in the plugin README points to the install page and carries no download or checksum of its own', () => {
   const readme = read(PLUGIN_README);
-  assert.ok(readme.includes('docs/install.md#install-a-pinned-release'), 'the README links to the page with the pinned release');
+  assert.ok(readme.includes('docs/install.md#安装固定版本的发布包'), 'the README links to the page with the pinned release');
   assert.deepEqual(readme.match(SHA256) ?? [], [], 'the plugin README holds no 64-hex string');
   assert.ok(!readme.includes(URL), 'the plugin README names no release download');
   assert.doesNotMatch(readme, /\bcurl\b|\bnpm (install|i|add) -g|releases\/download/, 'no download or global install in the plugin README');

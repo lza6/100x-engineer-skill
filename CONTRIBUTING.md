@@ -66,7 +66,7 @@ node bin/100x.mjs validate --prose # skill structure, links, command names, pros
 - README 的模式表和数字短语与技能一致。添加或重命名模式后，测试会告诉你还需要更新什么。
 - README 中显示的最终消息就是代码打印的那一条。
 - 每个技能的许可证和元数据来自 `package.json`。改动它们之后，运行 `npm run stamp`。
-- `plugins/100x/` 与 `skills/`、`package.json`、`LICENSE` 和 `NOTICE.md` 一致，并遵守插件目录的限制。改动其中任何一个之后，运行 `npm run plugin`。
+- `plugins/100x/` 与 `skills/`、`package.json` 和 `LICENSE` 一致，并遵守插件目录的限制。改动其中任何一个之后，运行 `npm run plugin`。
 - README 中的报告图片取自当前报告页面。如果你改了报告，测试失败会告诉你如何重绘它。
 
 - `skill-lint`、Scorecard 下限、CodeRabbit 门禁和 `ci-green` 任务各自都有带预埋失败的测试。每项检查证明什么，见[技能内部与验证仓库](docs/contributing.md#信任检查)。在分支保护中只要求 `ci-green`，不要要求其他任何东西。
@@ -99,7 +99,6 @@ node --test test/readme*.test.mjs
 
 `README.md` 是中文正文，英文原版归档在 [docs/i18n/README.en.md](docs/i18n/README.en.md)。改文案时两份一起改：中文页用 `docs/img/readme/zh/` 的图，英文归档用 `docs/img/readme/` 的图；两份的链接目标各按所在文件夹的相对路径写，锚点指向该文件里真实的标题。
 
-    node scripts/trust-badges.mjs --check
     node --test test/readme*.test.mjs
 
-检查两种横幅尺寸下的渲染文字。把改动的 README、英文归档和匹配的图稿一起提交。
+检查小尺寸和宽幅图片的渲染。把改动的 README、英文归档和匹配的图稿一起提交。

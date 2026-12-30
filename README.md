@@ -324,7 +324,7 @@ npx skills update -g
 100x doctor
 ```
 
-**从包的副本链接的安装**（`100x install --copy`，`npx`、`pnpm dlx`、`bunx` 首次安装走的就是它）：拿新的发布包再跑一次 `100x install --copy`，`~/.100x/pkg` 会被就地替换。
+**从包的副本链接的安装**（`100x install --copy`，`npx`、`pnpm dlx`、`bunx` 首次安装走的就是它）：要用**新发布包里的** `100x` 跑 `100x install --copy`：PATH 上的 `100x` 可能还是旧副本的启动器，直接敲只会得到 `unchanged`。命令见 [docs/install.md 的更新一节](docs/install.md#更新)；`~/.100x/pkg` 会被就地替换。
 
 不想自己敲，就把下面这段话粘贴给你的智能体：
 

@@ -13,7 +13,7 @@
    ```text
    /plugin install 100x-engineer --marketplace lza6/100x-engineer-skill
    ```
-2. 按照工具自己的安装说明安装一次该工具：[安装 100x](https://github.com/lza6/100x-engineer-skill/blob/main/docs/install.md#install-a-pinned-release)。
+2. 按照工具自己的安装说明安装一次该工具：[安装 100x](https://github.com/lza6/100x-engineer-skill/blob/main/docs/install.md#安装固定版本的发布包)。
 3. 在 Claude Code 中运行 `/100x-engineer:100x-setup`。它会询问你用的是哪个套餐，并选择由哪个模型构建、由哪个模型评审。
 4. 给它一个任务：
 

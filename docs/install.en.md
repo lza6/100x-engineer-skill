@@ -115,7 +115,7 @@ A `git pull` in this repo updates the install, because the junctions and launche
 [skills.sh](https://skills.sh) is a directory of skills and a command line tool, `skills`, that copies them into the apps you use. There is nothing to submit: a repo is listed once people install it with that tool.
 
 ```bash
-npx skills add lza6/100x-engineer-skill --skill '*' -g   # all thirteen skills, copied into your global skills folder (-g, or `100x install` does not see them)
+npx skills add lza6/100x-engineer-skill --skill '*' -g   # all 14 skills, copied into your global skills folder (-g, or `100x install` does not see them)
 npx skills add lza6/100x-engineer-skill --list         # what is in the repo, installing nothing
 npx skills update -g                                                  # bring the copies up to date
 ```
@@ -124,11 +124,11 @@ The `skills` tool installs skills and nothing else, so the `100x` tool still has
 
 Every skill is complete in its own folder, so one installed alone is not broken. It names the other skills by their names and prints the guides they share with `100x ref <name>`, and `100x validate` fails on any skill that points at a file outside its own folder. The `skills` tool counts installs anonymously. `DISABLE_TELEMETRY=1` turns that off.
 
-## Updating
+### Updating
 
-100x keeps moving. How you update depends on how you installed: you update the way you installed. Run `100x doctor` once before you start and note what it says; run it again afterwards and check every row is `ok`.
+100x keeps moving. How you update depends on how you installed: you update the way you installed. Run `100x doctor` once before you start and note what it says; run it again afterwards and check the link rows (`cli link`, `skill ...`) are `ok` (rows that have nothing to do with the update, like `playwright` or `judge`, may already be `warn`).
 
-### Tell which install you have
+#### Tell which install you have
 
 `~/.100x/repo` holds one line: the folder the links point at. Look at where it is:
 
@@ -139,7 +139,7 @@ Every skill is complete in its own folder, so one installed alone is not broken.
 
 `100x doctor` names the two remaining cases: a skill under `~/.agents/skills` that says `is a copy` came from skills.sh, so see [skills.sh copies](#skillssh-copies); a missing or conflicting link gets the command to run on its row.
 
-### From a clone
+#### From a clone
 
 ```bash
 cd <your 100x clone>
@@ -147,9 +147,9 @@ git pull
 100x doctor
 ```
 
-The skills and the `100x` command are links into that clone (junctions and launchers on Windows), so what `git pull` brings in is live at once.
+The skills and the `100x` command are links into that clone (junctions and launchers on Windows), so what `git pull` brings in is live at once. An install unpacked from a ZIP (no `.git`) is updated by unpacking the new ZIP over the same folder; or move to a clone: `git clone`, then `./scripts/install.sh --force`.
 
-### From a pinned release
+#### From a pinned release
 
 Find the new version on the [releases page](https://github.com/lza6/100x-engineer-skill/releases), download it, check the SHA-256 and run `npm install -g` with the commands in [Install a pinned release](#install-a-pinned-release), then:
 
@@ -160,7 +160,7 @@ Find the new version on the [releases page](https://github.com/lza6/100x-enginee
 
 `npm update -g` does not find a new version: the package comes from a file, not from the registry.
 
-### skills.sh copies
+#### skills.sh copies
 
 ```bash
 npx skills update -g
@@ -169,18 +169,27 @@ npx skills update -g
 
 `skills` updates only the 14 skill folders it copied into `~/.agents/skills`; it does not update the `100x` command itself. Update the tool as in [From a clone](#from-a-clone) or [From a pinned release](#from-a-pinned-release), then run `100x install` once more so it sees the new version.
 
-### The package copy
+#### The package copy
 
-Download, check and install the new release with the commands in [Install a pinned release](#install-a-pinned-release), then run:
+The copy is replaced by `install --copy` run from **the `100x` in the new release**: the `100x` on your PATH is most likely still the old copy's launcher, which reports `unchanged` and replaces nothing, and a plain `install` from the freshly installed npm global package says `Not finished.` (the links still point at `~/.100x/pkg`).
+
+Download the new release, check its SHA-256 and `npm install -g` it with the commands in [Install a pinned release](#install-a-pinned-release) (the `100x install` at the end of that chain says `Not finished.` for a copy install; stop after `npm install -g`), then run `install --copy` with the global command you just installed:
 
 ```bash
-100x install --copy
-100x doctor
+"$(npm prefix -g)/bin/100x" install --copy
+```
+
+In Windows PowerShell:
+
+```powershell
+& "$(npm prefix -g)\100x.cmd" install --copy
 ```
 
 `~/.100x/pkg` is replaced as a whole: the old package or the new one, never half of each. Files you edited inside `~/.100x/pkg` are gone after the update; keep your settings in `~/.100x/config.json` and `~/.100x/profile.md`, which updates keep.
 
-### Let your agent do it
+Check the result with the copy's own command (`~/.local/bin/100x doctor`; on Windows `%USERPROFILE%\.local\bin\100x.cmd doctor`): run from the npm global `100x`, `doctor` compares the links against the package it runs from and reports the copy's links as failed.
+
+#### Let your agent do it
 
 Paste this into your agent:
 

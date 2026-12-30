@@ -10,7 +10,7 @@
 
 ### claude
 
-标志来自 `claude --help`，并在 `claude` 2.1.332 上测试运行，只加载项目设置。它成功在 `.100x/` 下写了一个文件，并拒绝了该目录之外的一个文件。它运行了规则列出的 8 条命令（`git status`、`git diff`、`git log`、`npm test`、`npm run build`、`100x text lint`、`100x shots`），拒绝了规则未列出的 8 条（`git push`、`git commit`、`100x doctor`、`100x install`、`100x browsers`、`npm run deploy`、`npm run build-and-ship`、`rm -rf`）。所有者自己设置里某个会改写 shell 命令的 hook 可能让命令匹配不上规则，进而让评审被拒绝执行它。目前还没有完成过任何一次评审。任务要放在 `--allowedTools` 之前，因为该参数会把其后每个词都当作工具。`Edit(path)` 规则限制文件工具的写入位置。规则只列出评审任务提供的两个 `100x` 工具 `shots` 和 `text lint`，其他 `100x` 一概不给：`install`、`browsers`、`helper` 和 `upstream` 会写到项目外或用网络，因此被拒绝。它只允许对 `build` 和 `lint` 使用 `npm run`，因为其他项目脚本都可能做部署。规则允许的 Bash 命令并不限于 `.100x/`。`git diff --output=<file>` 会写到指定位置，而 `npm test` 和那两个脚本以所有者的权限运行项目自己的代码，能写到所有者能写的任何地方。
+标志来自 `claude --help`，并在 `claude` 2.1.332 上测试运行，只加载项目设置。它成功在 `.100x/` 下写了一个文件，并拒绝了该目录之外的一个文件。它运行了规则列出的 8 条命令（`git status`、`git diff`、`git log`、`npm test`、`npm run build`、`100x text lint`、`100x shots`），拒绝了规则未列出的 8 条（`git push`、`git commit`、`100x doctor`、`100x install`、`100x browsers`、`npm run deploy`、`npm run build-and-ship`、`rm -rf`）。所有者自己设置里某个会改写 shell 命令的 hook 可能让命令匹配不上规则，进而让评审被拒绝执行它。目前还没有完成过任何一次评审。任务要放在 `--allowedTools` 之前，因为该参数会把其后每个词都当作工具。`Edit(path)` 规则限制文件工具的写入位置。规则只列出评审任务提供的两个 `100x` 工具 `shots` 和 `text lint`，其他 `100x` 一概不给：`install`、`browsers` 和 `helper` 会写到项目外或用网络，因此被拒绝。它只允许对 `build` 和 `lint` 使用 `npm run`，因为其他项目脚本都可能做部署。规则允许的 Bash 命令并不限于 `.100x/`。`git diff --output=<file>` 会写到指定位置，而 `npm test` 和那两个脚本以所有者的权限运行项目自己的代码，能写到所有者能写的任何地方。
 
 这些规则是在所有者自己设置已有的审批之上追加，不会撤掉任何一条，这里也没有哪个模板要求应用忽略所有者的设置：所有者自己的 hook 和拒绝规则对评审依然有效。所有者用户级设置或项目自己的 `.claude/settings.json` 里若有比所列命令更宽的允许规则，也会放宽评审的权限，所以只有在两者都没有添加时才守住这些限制。进一步收窄评审是所有者自己的选择，要在他们自己的设置里做，而不是这些模板添加的标志。
 

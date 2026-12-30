@@ -13,7 +13,7 @@ You need Claude Code, Node.js 22 or newer, and git. The skills also load in Clau
    ```text
    /plugin install 100x-engineer --marketplace lza6/100x-engineer-skill
    ```
-2. Install the tool, once, by following its own install instructions: [install 100x](https://github.com/lza6/100x-engineer-skill/blob/main/docs/install.md#install-a-pinned-release).
+2. Install the tool, once, by following its own install instructions: [install 100x](https://github.com/lza6/100x-engineer-skill/blob/main/docs/install.md#安装固定版本的发布包).
 3. In Claude Code, run `/100x-engineer:100x-setup`. It asks which plan you are on and picks which model builds and which one judges.
 4. Give it a job:
 

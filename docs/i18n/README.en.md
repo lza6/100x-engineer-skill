@@ -324,7 +324,7 @@ npx skills update -g
 100x doctor
 ```
 
-**Installed from the package copy** (`100x install --copy`, which the first `npx`, `pnpm dlx` or `bunx` run makes): run `100x install --copy` from the new release again; `~/.100x/pkg` is replaced in place.
+**Installed from the package copy** (`100x install --copy`, which the first `npx`, `pnpm dlx` or `bunx` run makes): run `100x install --copy` with **the `100x` from the new release**; the one on your PATH may still be the old copy's launcher and would just say `unchanged`. The commands are in [docs/install.md's Updating section](../install.md#更新); `~/.100x/pkg` is replaced in place.
 
 Or paste this into your agent:
 

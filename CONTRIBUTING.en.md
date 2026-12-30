@@ -66,7 +66,7 @@ More detail: [inside the skills, and verifying the repo](docs/contributing.md), 
 - The README's mode table and number phrases match the skills. Add or rename a mode and the tests tell you what else to update.
 - The final message shown in the README is the one the code prints.
 - Each skill's license and metadata come from `package.json`. After you change them, run `npm run stamp`.
-- `plugins/100x/` matches `skills/`, `package.json`, `LICENSE` and `NOTICE.md`, and keeps to the plugin directory's limits. After you change any of them, run `npm run plugin`.
+- `plugins/100x/` matches `skills/`, `package.json` and `LICENSE`, and keeps to the plugin directory's limits. After you change any of them, run `npm run plugin`.
 - The report picture in the README is drawn from the current report page. If you change the report, the test failure tells you how to redraw it.
 
 - `skill-lint`, the Scorecard floors, the CodeRabbit gate and the `ci-green` job each have tests with planted failures. What each check proves is in [Inside the skills, and verifying the repo](docs/contributing.md#信任检查). Require `ci-green` in branch protection, and nothing else.
@@ -99,7 +99,6 @@ Check the small and wide pictures, including reduced motion. Leave final periods
 
 `README.md` is the Chinese text, and the English original is archived at [docs/i18n/README.en.md](docs/i18n/README.en.md). When a sentence changes, change both: the Chinese page uses the pictures in `docs/img/readme/zh/`, the English archive uses those in `docs/img/readme/`; the links in each file are relative to its own folder, and the anchors point at the headings that file actually has.
 
-    node scripts/trust-badges.mjs --check
     node --test test/readme*.test.mjs
 
-Check the rendered text in both banner sizes. Commit the changed README, the English archive and the matching artwork together.
+Check the rendering at the small and the wide size. Commit the changed README, the English archive and the matching artwork together.

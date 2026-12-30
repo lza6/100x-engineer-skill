@@ -115,7 +115,7 @@ gh attestation verify 100x-engineer-skill-<version>.tgz \
 [skills.sh](https://skills.sh) 是一个技能目录，也是一个命令行工具 `skills`，它会把技能复制到你使用的应用中。无需提交任何东西：一旦有人用该工具安装某个仓库，它就会被列出。
 
 ```bash
-npx skills add lza6/100x-engineer-skill --skill '*' -g   # all thirteen skills, copied into your global skills folder (-g, or `100x install` does not see them)
+npx skills add lza6/100x-engineer-skill --skill '*' -g   # all 14 skills, copied into your global skills folder (-g, or `100x install` does not see them)
 npx skills add lza6/100x-engineer-skill --list         # what is in the repo, installing nothing
 npx skills update -g                                                  # bring the copies up to date
 ```
@@ -124,11 +124,11 @@ npx skills update -g                                                  # bring th
 
 每个技能在各自的文件夹中都是完整的，所以单独安装一个也不会坏。它按名称引用其他技能，并通过 `100x ref <name>` 打印它们共享的指南；而 `100x validate` 会让任何指向自身文件夹之外文件的技能失败。`skills` 工具以匿名方式统计安装量。`DISABLE_TELEMETRY=1` 会关闭该统计。
 
-## 更新
+### 更新
 
-100x 一直在迭代。更新方式取决于当初的安装方式：怎么装的，就怎么更新。开始前先跑一次 `100x doctor` 记下现状，更新完再跑一次，确认每一项都是 `ok`。
+100x 一直在迭代。更新方式取决于当初的安装方式：怎么装的，就怎么更新。开始前先跑一次 `100x doctor` 记下现状，更新完再跑一次，确认 `cli link`、`skill …` 这些和链接有关的行都是 `ok`（`playwright`、`judge` 之类与更新无关的行可能是 `warn`，本来就可能如此）。
 
-### 先认出自己的安装方式
+#### 先认出自己的安装方式
 
 `~/.100x/repo` 里存着一行路径：安装时链接指向的那个文件夹。看它在哪里：
 
@@ -139,7 +139,7 @@ npx skills update -g                                                  # bring th
 
 `100x doctor` 还会说出剩下两种情形：`~/.agents/skills` 下的技能如果报 `is a copy`，说明它们是 skills.sh 复制过来的，按[更新 skills.sh 副本](#更新-skillssh-副本)；缺链接或链接有冲突时，它会在那一行直接给出要运行的命令。
 
-### 从克隆更新
+#### 从克隆更新
 
 ```bash
 cd <你的 100x 克隆目录>
@@ -147,9 +147,9 @@ git pull
 100x doctor
 ```
 
-技能和 `100x` 命令都是指向这份克隆的链接（Windows 上是 junction 和启动器），`git pull` 拉下来的新文件立即生效。
+技能和 `100x` 命令都是指向这份克隆的链接（Windows 上是 junction 和启动器），`git pull` 拉下来的新文件立即生效。当初是从 ZIP 解压安装的（目录里没有 `.git`）就把新版本的 ZIP 解压覆盖到同一目录；或者改成克隆：`git clone` 后运行 `./scripts/install.sh --force`。
 
-### 从固定版本的发布包更新
+#### 从固定版本的发布包更新
 
 到[发布页](https://github.com/lza6/100x-engineer-skill/releases)看新版本的版本号，按[安装固定版本的发布包](#安装固定版本的发布包)里的命令下载、核对 SHA-256、`npm install -g`，然后：
 
@@ -160,7 +160,7 @@ git pull
 
 `npm update -g` 找不到新版本：这个包来自文件，不来自注册表。
 
-### 更新 skills.sh 副本
+#### 更新 skills.sh 副本
 
 ```bash
 npx skills update -g
@@ -169,18 +169,27 @@ npx skills update -g
 
 `skills` 只更新它复制到 `~/.agents/skills` 的那 14 个技能文件夹，不更新 `100x` 命令本身。工具本身按「从克隆」或「从固定版本的发布包」更新，更新之后再跑一次 `100x install`，让它看到新版本。
 
-### 更新包副本
+#### 更新包副本
 
-按[安装固定版本的发布包](#安装固定版本的发布包)里的命令把新的发布包下载、核对 SHA-256 并装好，然后运行：
+包副本要由**新发布包里那份 `100x`** 来跑 `install --copy`：PATH 上的 `100x` 多半还是旧副本的启动器，直接敲它什么也不会换（每一项都报 `unchanged`）；而 npm 全局刚装好的那份如果直接跑 `install`，会报 `Not finished.`（链接还指着 `~/.100x/pkg`）。
+
+先按[安装固定版本的发布包](#安装固定版本的发布包)里的命令下载新发布包、核对 SHA-256 并 `npm install -g`（`&&` 链里末尾的 `100x install` 对副本安装会报 `Not finished.`，跳过它，只做到 `npm install -g` 为止），再用刚装好的全局命令跑 `install --copy`：
 
 ```bash
-100x install --copy
-100x doctor
+"$(npm prefix -g)/bin/100x" install --copy
 ```
 
-`~/.100x/pkg` 是整体替换的：要么旧包，要么新包。你在 `~/.100x/pkg` 里改过的文件会消失；自己的设置放 `~/.100x/config.json` 和 `~/.100x/profile.md`，更新会保留它们。
+Windows PowerShell 里：
 
-### 让智能体替你更新
+```powershell
+& "$(npm prefix -g)\100x.cmd" install --copy
+```
+
+`~/.100x/pkg` 会被就地替换：要么旧包，要么新包。你在 `~/.100x/pkg` 里改过的文件会消失；自己的设置放 `~/.100x/config.json` 和 `~/.100x/profile.md`，更新会保留它们。
+
+检查请用副本自己的命令（`~/.local/bin/100x doctor`；Windows 是 `%USERPROFILE%\.local\bin\100x.cmd doctor`）：从 npm 全局那份 `100x` 跑 `doctor`，它拿自己所在的包去比链接，会把副本的链接报成 fail。
+
+#### 让智能体替你更新
 
 把下面这段粘贴给你的智能体：
 

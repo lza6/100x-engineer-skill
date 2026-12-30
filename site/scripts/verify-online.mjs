@@ -55,9 +55,9 @@ check("sitemap-index 200", smIndex.status === 200, `status ${smIndex.status}`);
 const sm = await get("/sitemap-0.xml");
 check("sitemap-0 200", sm.status === 200, `status ${sm.status}`);
 const locs = (sm.text.match(/<loc>/g) ?? []).length;
-check("sitemap-0 42 locs", locs === 42, String(locs));
+check("sitemap-0 40 locs", locs === 40, String(locs));
 const alternates = (sm.text.match(/xhtml:link rel="alternate"/g) ?? []).length;
-check("sitemap-0 84 alternates", alternates === 84, String(alternates));
+check("sitemap-0 80 alternates", alternates === 80, String(alternates));
 
 const og = await get("/img/brand/social-preview.png");
 check("og image 200", og.status === 200);

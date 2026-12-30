@@ -12,6 +12,7 @@ const SITE = path.resolve(HERE, "..");
 const DIST = path.join(SITE, "dist");
 const SHOTS = path.resolve(SITE, "..", "evidence", "screenshots");
 const BASE = "/100x-engineer-skill";
+const DOC_COUNT = JSON.parse(fs.readFileSync(path.join(SITE, "src", "generated", "manifest.json"), "utf8")).groups.reduce((n, g) => n + g.items.length, 0);
 
 fs.mkdirSync(SHOTS, { recursive: true });
 
@@ -158,8 +159,8 @@ try {
   await page.waitForSelector("h1");
   check("docs index h1", (await page.locator("h1").first().innerText()).trim() === "文档");
   check(
-    "docs index lists 19 docs",
-    (await page.locator(".doc-card-list a").count()) === 19,
+    `docs index lists ${DOC_COUNT} docs`,
+    (await page.locator(".doc-card-list a").count()) === DOC_COUNT,
     String(await page.locator(".doc-card-list a").count()),
   );
   await page.waitForTimeout(600);
@@ -367,7 +368,7 @@ try {
     open: document.querySelector(".mobile-nav").open,
     links: document.querySelectorAll(".mobile-nav a").length,
   }));
-  check("mobile: nav opens with 19 links", navOpen.open === true && navOpen.links === 19, JSON.stringify(navOpen));
+  check(`mobile: nav opens with ${DOC_COUNT} links`, navOpen.open === true && navOpen.links === DOC_COUNT, JSON.stringify(navOpen));
   await mpage.screenshot({ path: path.join(SHOTS, "doc-mobile-nav.png") });
   await mpage.addScriptTag({ path: path.join(SITE, "node_modules", "axe-core", "axe.min.js") });
   const mobileAxe = await mpage.evaluate(async () => {
