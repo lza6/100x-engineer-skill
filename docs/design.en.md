@@ -8,7 +8,7 @@ A new run that continues the build reads this file, then `git log --oneline -20`
 
 The owner builds many projects with coding agents and abandons most of them because they do not prototype well. 100x is one skill that runs in one thread and turns a brief into a prototype worth keeping. It spends effort where the owner always iterates (visuals, features, resolutions), tests the one thing that matters for each app, gets one review from a different model, and leaves a morning page that compares many overnight runs.
 
-It keeps the decision discipline of pstack (MIT, pinned in `docs/upstream.md`) and drops its subagent machinery, its PR endings, and its habit of testing everything.
+It keeps the discipline of a decision log and drops the subagent machinery, the PR endings, and the habit of testing everything.
 
 ## Done predicate
 
@@ -71,7 +71,7 @@ Decisions columns. `ts phase decision why evidence result`, tab separated, appen
 
 ## CLI
 
-`100x init|install|config|clock|log|status|handoff|run|shots|port|prompt|proof|ref|verify|brief|review-call|review-run|review-verify|helper|solo|triage|eval|report|finish|registry|morning|night|watchdog|upstream|browsers|text|doctor|validate`. Run `100x help` for flags.
+`100x init|install|config|clock|log|status|handoff|run|shots|port|prompt|proof|ref|verify|brief|review-call|review-run|review-verify|helper|solo|triage|eval|report|finish|registry|morning|night|watchdog|browsers|text|doctor|validate`. Run `100x help` for flags.
 
 ## Guardrails
 

@@ -53,7 +53,7 @@ A bare `true` or `false` in place of the sentence stops the run with exit 2.
 
 ## What a pass can hide
 
-A check that passes says little until you have seen it fail. [Plain Reckoner](https://plainreckoner.com/blog/100x-engineer-skill-formal-verification-test/) tested this skill from outside. Its report planted 92 single-edit defects in a run of 100x, and the checks caught 85 and missed 7. It also traced one miss to the shipped example. That example let a fractional payment through and never tried one, so removing its `Number.isInteger` test still passed ([issue 26](https://github.com/DeadInternetStudios/100x-engineer-skill/issues/26)). The seven came in three shapes.
+A check that passes says little until you have seen it fail. An outside test planted 92 single-edit defects in a run of 100x, and the checks caught 85 and missed 7. It also traced one miss to the shipped example. That example let a fractional payment through and never tried one, so removing its `Number.isInteger` test still passed. The seven came in three shapes.
 
 <p align="center">
   <picture>

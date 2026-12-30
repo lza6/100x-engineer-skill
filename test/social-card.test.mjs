@@ -25,7 +25,7 @@ test('the card carries the mask, the wordmark, who built it, and the three thing
   assert.equal(CARD.wordmark, '100x', 'the name as the README and the command write it');
   assert.equal(CARD.label, 'ENGINEER SKILL');
   assert.equal(CARD.headline, 'One sentence in, finished product out', 'the same line as the README banner');
-  assert.equal(CARD.byline, '18 months of R&D at Cursor / SpaceXSI');
+  assert.equal(CARD.byline, 'MIT open source · github.com/lza6/100x-engineer-skill');
   // The number is pinned, so a card cannot keep claiming a score the project no longer holds.
   assert.deepEqual(CARD.scorecard, { label: 'OpenSSF Scorecard', score: 9 });
   assert.deepEqual(CARD.points, [

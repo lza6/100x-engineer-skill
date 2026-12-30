@@ -5,7 +5,7 @@
     <source media="(prefers-reduced-motion: reduce) and (min-width: 760px)" srcset="docs/img/readme/zh/100x.lg.still.svg">
     <source media="(prefers-reduced-motion: reduce)" srcset="docs/img/readme/zh/100x.sm.still.svg">
     <source media="(min-width: 760px)" srcset="docs/img/readme/zh/100x.lg.svg">
-    <img src="docs/img/readme/zh/100x.sm.svg" width="100%" alt="100x Engineer Skill · 一句话进去，成品出来 · 在 Cursor/SpaceXSI 研发了 18 个月 · Guy Fawkes 面具悬在夜晚的蓝色城市上空">
+    <img src="docs/img/readme/zh/100x.sm.svg" width="100%" alt="100x Engineer Skill · 一句话进去，成品出来 · MIT 开源 · 给编程智能体 · Guy Fawkes 面具悬在夜晚的蓝色城市上空">
   </picture>
 </p>
 
@@ -14,19 +14,9 @@
 # 100x ENGINEER SKILL
 
 <p align="center">
-<a href="https://trendshift.io/repositories/378317?utm_source=trendshift-badge&amp;utm_medium=badge&amp;utm_campaign=badge-trendshift-378317" target="_blank" rel="noopener noreferrer"><img src="docs/img/badges/trendshift.webp" alt="DeadInternetStudios/100x-engineer-skill | Trendshift" width="250" height="55"/></a>
-<br>
-<a href="https://github.com/DeadInternetStudios/100x-engineer-skill/actions/workflows/ci.yml?query=branch%3Amain" title="main 分支的构建状态"><picture><source media="(min-width: 1100px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/build.svg?row=lg&v=2"><source media="(max-width: 540px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/build.svg?row=lg&v=2"><img src="https://deadinternet.com/badges/100x-engineer-skill/build.svg?row=sm" alt="main 分支的构建状态"></picture></a>
-<a href="https://github.com/sponsors/DeadInternetStudios" title="在 GitHub 上赞助 100x"><picture><source media="(min-width: 1100px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/sponsor.svg?row=lg&v=2"><source media="(max-width: 540px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/sponsor.svg?row=lg&v=2"><img src="https://deadinternet.com/badges/100x-engineer-skill/sponsor.svg?row=sm" alt="在 GitHub 上赞助 100x"></picture></a>
-<br>
-<a href="https://github.com/DeadInternetStudios/100x-engineer-skill/releases" title="版本: 0.2.2 · beta"><picture><source media="(min-width: 1100px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/release.svg?row=lg&v=2"><source media="(max-width: 540px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/release.svg?row=lg&v=2"><source media="(min-width: 0px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/release.svg?row=sm"><img src="docs/img/badges/release.svg" alt="版本: 0.2.2 · beta"></picture></a>
-<a href="https://nodejs.org/" title="node: ≥ 22"><picture><source media="(min-width: 1100px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/node.svg?row=lg&v=2"><source media="(max-width: 540px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/node.svg?row=lg&v=2"><source media="(min-width: 0px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/node.svg?row=sm"><img src="docs/img/badges/node.svg" alt="node: ≥ 22"></picture></a>
-<a href="LICENSE" title="许可证: MIT"><picture><source media="(min-width: 1100px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/license.svg?row=lg&v=2"><source media="(max-width: 540px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/license.svg?row=lg&v=2"><source media="(min-width: 0px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/license.svg?row=sm"><img src="docs/img/badges/license.svg" alt="许可证: MIT"></picture></a>
-<a href="https://github.com/DeadInternetStudios/100x-engineer-skill" title="GitHub 星标数"><picture><source media="(min-width: 1100px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/stars.svg?row=lg&v=2"><source media="(max-width: 540px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/stars.svg?row=lg&v=2"><img src="https://deadinternet.com/badges/100x-engineer-skill/stars.svg?row=sm" alt="GitHub 星标数"></picture></a>
-<br>
-<a href="https://coderabbit.ai" title="CodeRabbit 代码评审次数"><picture><source media="(min-width: 1100px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/reviews.svg?row=lg&v=2"><source media="(max-width: 540px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/reviews.svg?row=lg&v=2"><img src="https://deadinternet.com/badges/100x-engineer-skill/reviews.svg?row=sm" alt="CodeRabbit 代码评审次数"></picture></a>
-<a href="docs/readme/checks.md" title="Trust Hub 和 Socket 的安全审核"><picture><source media="(min-width: 1100px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/security.svg?row=lg&v=2"><source media="(max-width: 540px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/security.svg?row=lg&v=2"><img src="https://deadinternet.com/badges/100x-engineer-skill/security.svg?row=sm" alt="Trust Hub 和 Socket 的安全审核"></picture></a>
-<a href="https://scorecard.dev/viewer/?uri=github.com/DeadInternetStudios/100x-engineer-skill" title="OpenSSF Scorecard"><picture><source media="(min-width: 1100px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/scorecard.svg?row=lg&v=2"><source media="(max-width: 540px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/scorecard.svg?row=lg&v=2"><img src="https://deadinternet.com/badges/100x-engineer-skill/scorecard.svg?row=sm" alt="OpenSSF Scorecard"></picture></a>
+<a href="https://github.com/lza6/100x-engineer-skill/releases" title="版本: 0.2.2 · beta"><img src="docs/img/badges/release.svg" alt="版本: 0.2.2 · beta"></a>
+<a href="https://nodejs.org/" title="node: ≥ 22"><img src="docs/img/badges/node.svg" alt="node: ≥ 22"></a>
+<a href="LICENSE" title="许可证: MIT"><img src="docs/img/badges/license.svg" alt="许可证: MIT"></a>
 </p>
 
 *100x 让你的编程智能体把活干完*
@@ -37,9 +27,7 @@
 
 **100x 让它把结果拿出来证明。** 它是给现有的编程智能体用的技能。它会按你的要求构建，像你一样实际使用，并且在能给你演示之前绝不会说“做完了”。
 
-*100x 由 Lauren Tan 的 [pstack](https://github.com/cursor/plugins/tree/main/pstack) 演进而来*
-
-**[放手让它做](#放手让它做)** · [快速上手](#快速上手) · [安装](#安装) · [模式](#模式) · [文档](#文档)
+**[放手让它做](#放手让它做)** · [快速上手](#快速上手) · [安装](#安装) · [更新](#更新) · [模式](#模式) · [文档](#文档)
 
 ## 放手让它做
 
@@ -134,7 +122,7 @@
 
 ```text
 Install 100x and link it for the app you run in. Follow "Install a pinned release" in
-https://github.com/DeadInternetStudios/100x-engineer-skill/blob/main/docs/install.md
+https://github.com/lza6/100x-engineer-skill/blob/main/docs/install.md
 Stop if the checksum does not match
 ```
 
@@ -161,10 +149,6 @@ Codex 用 `$100x-setup` 和 `$100x`。Pi 用 `/skill:100x-setup` 和 `/skill:100
 **一个完整的应用要花上几个小时。** 想在大约 15 分钟内先看一眼，就用 `/100x-mockup`。它会跳过独立评审。[要花多少钱](#要花多少钱) · [它会动哪些东西](#它会动哪些东西)
 
 <div align="center">
-
-<p align="center">
-  <a href="#寻找赞助商"><img src="docs/img/banners/zh/sponsors.png" width="760" alt="赞助：正在寻找赞助商。你公司的横幅会出现在我所有的技能上。点击查看详情。"></a>
-</p>
 
 <sub><b>中文</b> · <a href="docs/i18n/README.en.md">English</a></sub>
 
@@ -266,7 +250,7 @@ Next likely asks: Count dividends in the comparison; Show the gap for several st
 如果想通过 skills.sh 获取技能，请先用那些命令安装工具，然后运行：
 
 ```bash
-npx skills add DeadInternetStudios/100x-engineer-skill --skill '*' -g
+npx skills add lza6/100x-engineer-skill --skill '*' -g
 100x install
 ```
 
@@ -314,6 +298,45 @@ Claude Code、Cursor、Grok、Gemini CLI 和 GitHub Copilot 用 `/` 来启动技
 每一行、它对应的文件夹、调用方式及其出处都见 [docs/harnesses.md](docs/harnesses.md)。有个测试会比对这一页和那张表，所以往代码里加应用时，页面也必须跟着改。
 <!-- harnesses:end -->
 
+## 更新
+
+100x 一直在迭代。更新方式和安装方式一一对应：怎么装的，就怎么更新。动手前先跑一次 `100x doctor` 看当前状态，更新完再跑一次确认。
+
+**从克隆安装**（`./scripts/install.sh` 或 `100x install` 建的链接都指向那份克隆）：
+
+```bash
+cd <你的 100x 克隆目录>
+git pull
+100x doctor
+```
+
+**从固定版本的发布包安装**（用 npm 全局安装的 `.tgz` 发布包）：去[发布页](https://github.com/lza6/100x-engineer-skill/releases)看新版本，按 [安装固定版本的发布包](docs/install.md#安装固定版本的发布包) 里的命令下载新版本、核对 SHA-256 并安装，然后：
+
+```bash
+100x install
+100x doctor
+```
+
+**用 skills.sh 复制的技能副本**（`npx skills add lza6/100x-engineer-skill --skill '*' -g`）：
+
+```bash
+npx skills update -g
+100x doctor
+```
+
+**从包的副本链接的安装**（`100x install --copy`，`npx`、`pnpm dlx`、`bunx` 首次安装走的就是它）：拿新的发布包再跑一次 `100x install --copy`，`~/.100x/pkg` 会被就地替换。
+
+不想自己敲，就把下面这段话粘贴给你的智能体：
+
+```text
+更新 100x 到最新版本。按 https://github.com/lza6/100x-engineer-skill/blob/main/docs/install.md 里「更新」一节做：
+先判断这台机器上的 100x 是怎么装的（克隆、固定版本的发布包、skills.sh 副本，还是 ~/.100x/pkg 副本），
+再运行对应那一组的命令。下载到的发布包在安装前必须先核对 SHA-256，对不上就停下来告诉我。
+最后运行 100x doctor，把结果原样告诉我。
+```
+
+每一步会动哪些文件、怎么认出自己的安装方式，见 [docs/install.md 的更新一节](docs/install.md#更新)。
+
 ## 模式
 
 100x 是一组技能，叫作模式。输入某个模式的名字就能用它。消息里出现的词永远不会选中某个模式，所以 `/100x an overnight oats app` 会做出一个隔夜燕麦应用。
@@ -356,7 +379,7 @@ Claude Code、Cursor、Grok、Gemini CLI 和 GitHub Copilot 用 `/` 来启动技
 
 ## 测试漏掉了什么
 
-[Plain Reckoner](https://plainreckoner.com/blog/100x-engineer-skill-formal-verification-test/) 从我们的付款示例里删掉了[整数检查](https://github.com/DeadInternetStudios/100x-engineer-skill/issues/26)。测试全都通过了。因为没有一项测试用到了非整数金额。
+从我们的付款示例里删掉整数检查，测试全都通过了。因为没有一项测试用到了非整数金额。
 
 我们对这个示例做了 95 处改动，一次试一处。原来的检查器抓到了 **95 处中的 77 处**。在改写检查时，我们已经知道它漏掉了哪些改动。新的检查器在同一组改动里抓到了 **95 处中的 95 处**。这说明我们补上了那些缺口，但并不能说明我们没试过的 bug 会怎样。
 
@@ -410,30 +433,9 @@ node skills/100x/assets/property-checker.mjs
 
 [报告 bug 或贡献修复](CONTRIBUTING.md)。报告漏洞之前，请先阅读[安全政策](SECURITY.md)。
 
-## 寻找赞助商
+## 许可证
 
-100x 免费、开源，由一个人开发。但运行它并不免费，所以我在寻找赞助商来帮忙分担费用。
-
-这些费用来自让技能保持诚实：
-
-- **推理。** 每一轮评审都会调用第二个前沿模型，每次 bake-off 也是如此，也就是让同一个智能体在有它和没它的情况下做对比的盲测。
-- **测试。** 每个拉取请求都会在 macOS、Linux、Windows 以及两个 Node 版本上运行，解析器每周都要做模糊测试。
-- **CI/CD。** 负责扫描、构建和发布的流水线，这样每个发布版本都能追溯到它来自的提交。
-- **其余部分。** 跟上每个新模型和每个新智能体应用所需的其他一切开销。
-
-### 赞助商能得到什么
-
-只要支付合理的月费，你公司的横幅就会出现在我发布的每个技能的 README 上，包括所有翻译版本。
-
-### 联系我们
-
-请发邮件到 [numbers@deadinternet.com](mailto:numbers@deadinternet.com)，我会把详细信息发给你。
-
-如果 100x 帮你省下了时间，这就是让它继续运转的直接方式。谢谢你。
-
-## 致谢
-
-我曾是 Cursor 的工程师。[相较 pstack 有哪些变化](NOTICE.md) · [上游项目](docs/upstream.md) · [MIT 许可证](LICENSE)
+[MIT 许可证](LICENSE)
 
 <p align="center">
   <img src="docs/img/readme/zh/star.svg" width="400" alt="给这个仓库点星，方便下次再找到">

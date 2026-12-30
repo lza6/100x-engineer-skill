@@ -6,7 +6,7 @@
 
 安全问题不是问题报告。不要为此开公开 issue。[SECURITY.md](SECURITY.md) 说明了如何私下报告。
 
-[开一个 issue](https://github.com/DeadInternetStudios/100x-engineer-skill/issues/new/choose) 并包含：
+[开一个 issue](https://github.com/lza6/100x-engineer-skill/issues/new/choose) 并包含：
 
 - 你输入的这行内容，例如 `/100x Let me compare any stock with the S&P 500`
 - 你的智能体和模型（Claude Code、Cursor、Codex、Pi、OpenCode、Grok 或 [docs/harnesses.md](docs/harnesses.md) 中的任何其他应用）
@@ -23,7 +23,7 @@
 ## 做出修改
 
 ```bash
-git clone https://github.com/DeadInternetStudios/100x-engineer-skill
+git clone https://github.com/lza6/100x-engineer-skill
 cd 100x-engineer-skill
 ./scripts/install.sh               # links your clone, so your edits are live in your agent
 100x browsers                      # once, for the screenshot and browser tests
@@ -86,20 +86,18 @@ node bin/100x.mjs validate --prose # skill structure, links, command names, pros
 
 ## 修改 README
 
-编辑 [readme.spec.json](docs/readme/readme.spec.json)。`README.md`（中文正文）、三个本地回退徽章、Trendshift 奖图片 `docs/img/badges/trendshift.webp` 和 `docs/img/readme` 中的 SVG 都是生成的。两个按钮的三种尺寸和八个图块都来自 deadinternet.com。没有图片支持的读者会看到检入的发布、Node 和许可证徽章。在本仓库旁边使用该工作室 `github-readmes-system` 项目的单独本地检出。生成器不通过包注册表分发。英文归档 `docs/i18n/README.en.md` 不由构建器生成，按下面的「翻译 README」手工同步。
+编辑 [readme.spec.json](docs/readme/readme.spec.json)。`README.md`（中文正文）和 `docs/img/readme` 中的 SVG 由外部生成器从 spec 生成，生成器不在本仓库内。页首的徽章是 `docs/img/badges/` 里的三张本地图片：发布、Node、许可证。英文归档 `docs/i18n/README.en.md` 不由生成器生成，按下面的「翻译 README」手工同步。
 
 ```sh
-node ../github-readmes-system/scripts/studio-build.mjs .
 node scripts/readme-tidy.mjs
-node ../github-readmes-system/bin/github-readmes.mjs claims docs/readme/readme.spec.json
 node --test test/readme*.test.mjs
 ```
 
-检查小尺寸和宽幅图片，包括减少动效模式。显示行末尾不要加句号。证据、命令和直接引语逐字保留。赞助横幅与语言链接放在一起。赞助咨询请发至 [numbers@deadinternet.com](mailto:numbers@deadinternet.com)，该地址在 `test/sponsors.test.mjs` 中检查。
+检查小尺寸和宽幅图片，包括减少动效模式。显示行末尾不要加句号。证据、命令和直接引语逐字保留。
 
 ## 翻译 README
 
-`README.md` 是中文正文，英文原版归档在 [docs/i18n/README.en.md](docs/i18n/README.en.md)。改文案时两份一起改：中文页用 `docs/img/readme/zh/` 和 `docs/img/banners/zh/` 的图，英文归档用 `docs/img/readme/` 和 `docs/img/banners/` 的图；两份的链接目标各按所在文件夹的相对路径写，锚点指向该文件里真实的标题。
+`README.md` 是中文正文，英文原版归档在 [docs/i18n/README.en.md](docs/i18n/README.en.md)。改文案时两份一起改：中文页用 `docs/img/readme/zh/` 的图，英文归档用 `docs/img/readme/` 的图；两份的链接目标各按所在文件夹的相对路径写，锚点指向该文件里真实的标题。
 
     node scripts/trust-badges.mjs --check
     node --test test/readme*.test.mjs

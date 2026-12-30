@@ -23,13 +23,13 @@ const HISTORY = new Set([
 // Sentences that may name it, word for word. A line is read with these taken out, and what is left may not name it.
 const SENTENCES = {
   'docs/using.md': [
-    '`unslop-design` 是另一个独立技能，位于[它自己的仓库](https://github.com/DeadInternetStudios/unslop-design)。100x 不附带它也不运行它。如果你需要，就从那里安装。',
+    '`unslop-design` 是另一个独立技能。100x 不附带它也不运行它。',
   ],
   'docs/install.md': [
     '较旧的安装如果链接了 `unslop-design`，在你下次运行安装器时会失去该链接，并恢复你之前自己做过的那个链接。',
   ],
   'docs/using.en.md': [
-    '`unslop-design` is a separate skill in [its own repository](https://github.com/DeadInternetStudios/unslop-design). 100x does not ship it or run it. Install it from there if you want it.',
+    '`unslop-design` is a separate skill. 100x does not ship it or run it.',
   ],
   'docs/install.en.md': [
     'An older install that linked `unslop-design` loses that link the next time you run the installer, and gets back the one you had made before.',

@@ -17,7 +17,7 @@ The plugin carries the skills and not the tool. A plugin install copies one fold
 
 `.claude-plugin/marketplace.json` is what people add on claude.ai and in Claude Code. Its one entry must stay `"name": "100x-engineer"`, `"source": "./plugins/100x"`.
 
-- **Never point it at the repository root (`"source": "./"`).** The root holds the CLI in `bin/`. claude.ai and Cowork refuse a plugin with a top-level `bin/`, `hooks/`, `commands/` or `agents/`, and adding the marketplace then says only "1 plugin failed validation". That happened until 0.1.8 ([issue 101](https://github.com/DeadInternetStudios/100x-engineer-skill/issues/101), fixed in pull request 102).
+- **Never point it at the repository root (`"source": "./"`).** The root holds the CLI in `bin/`. claude.ai and Cowork refuse a plugin with a top-level `bin/`, `hooks/`, `commands/` or `agents/`, and adding the marketplace then says only "1 plugin failed validation". That happened until 0.1.8.
 - **`claude plugin validate .` does not catch it.** For `bin/` it prints a note and still says `✔ Validation passed`. The root still prints that note, because the root `.claude-plugin/plugin.json` (name `100x-engineer-skill`) makes the root look like a plugin. The note is expected. The root manifest is not listed anywhere and is not what claude.ai installs.
 - **The entry name equals the `name` in `plugins/100x/.claude-plugin/plugin.json`.** The entry name is the install id (`100x-engineer@100x-engineer-skill`) and the prefix of every call (`/100x-engineer:100x`), which the skills and both READMEs use. The old entry was named `100x-engineer-skill`, so Claude Code gave `/100x-engineer-skill:` and the documented commands did not match. Anyone who installed that entry reinstalls under the new id.
 - **The name is permanent once the directory lists it.** It is not `100x`, because the directory refuses a name that looks like another (`lib/claude-plugin.mjs` says why). The plugin was submitted to the directory from `plugins/100x` on 2026-12-16. The directory takes the icon from the first submission only.
@@ -27,7 +27,7 @@ The plugin carries the skills and not the tool. A plugin install copies one fold
 1. Run `npm test` and `node scripts/build-claude-plugin.mjs --check`.
 2. Run `claude plugin validate --profile directory --strict plugins/100x`. It should find nothing to report.
 3. In a clean config (`CLAUDE_CONFIG_DIR=$(mktemp -d)`), run `claude plugin marketplace add <clone path>`, then `claude plugin install 100x-engineer@100x-engineer-skill`. It should install from `plugins/100x`.
-4. After merging, add the marketplace `DeadInternetStudios/100x-engineer-skill` on claude.ai (on the plugins page). Only claude.ai runs its own validator, so this is the only real check that it installs there.
+4. After merging, add the marketplace `lza6/100x-engineer-skill` on claude.ai (on the plugins page). Only claude.ai runs its own validator, so this is the only real check that it installs there.
 
 ## Verify the repository
 
@@ -92,7 +92,7 @@ GitHub stops a scheduled workflow after 60 days without activity in the reposito
 
 `npm run trust` runs `skill-lint`, the live audit read and the Scorecard local check on your checkout, each with the script CI runs (`scripts/trust.mjs`). Scorecard needs its `scorecard` command on your PATH, or `SCORECARD_BIN`. A check that cannot run, or an audit read that says NOT VERIFIED, is reported as not confirmed, and the headline then says NOT COMPLETE, never PASS. `npm run trust -- --only audit-status` prints one check in full. CodeRabbit is not in it, because it reviews a pull request. The exit code is 1 only when a check failed, so read the first line: NOT COMPLETE exits 0 on purpose, since a skill you just changed shows NOT VERIFIED until skills.sh scans it again, and that is not your failure.
 
-All 20 README pages put the Trendshift award picture above the two rows of badges hosted at deadinternet.com. The award is a local picture that links to the live Trendshift page. The Security count covers Trust Hub and Socket. See the [audit links](readme/checks.md) for what each report measures. Run `node scripts/trust-badges.mjs --check` to check the English badges and all localized pages. [Translation instructions](../CONTRIBUTING.md#翻译-readme) explain how to refresh the files.
+Both `README.md` and the English archive `docs/i18n/README.en.md` show just three local badges at the top: release, Node and license (the three SVG pictures in `docs/img/badges/`). [Translation instructions](../CONTRIBUTING.md#翻译-readme) explain how to refresh the files.
 
 ## Make a release
 
@@ -110,7 +110,7 @@ The `npm` job in the same workflow publishes the checked file to npm, with prove
 
 1. After a release, download its `.tgz` from the GitHub release and check its SHA-256 against `docs/install.md`.
 2. Sign in to npm with two-factor authentication on and run `npm publish ./100x-engineer-skill-<version>.tgz --access public`. For a prerelease version (one with a hyphen) add `--tag next`, as the workflow does; npm refuses a prerelease without a tag. That one version has no provenance.
-3. On npmjs.com, open the package's settings and add a trusted publisher: GitHub Actions, owner `DeadInternetStudios`, repository `100x-engineer-skill`, workflow `release.yml`. Then set publishing access to require two-factor authentication and disallow tokens. That stops publishing with a token; a maintainer can still publish by hand with two-factor authentication, and such a version skips the checksum check and has no provenance, so do not.
+3. On npmjs.com, open the package's settings and add a trusted publisher: GitHub Actions, owner `lza6`, repository `100x-engineer-skill`, workflow `release.yml`. Then set publishing access to require two-factor authentication and disallow tokens. That stops publishing with a token; a maintainer can still publish by hand with two-factor authentication, and such a version skips the checksum check and has no provenance, so do not.
 4. Set the repository variable `NPM_PUBLISH` to `true` (`gh variable set NPM_PUBLISH --body true`). From the next tag on, the workflow publishes to npm by itself.
 
 The workflow asks for write access only in the job that publishes. Every action it uses is pinned to a commit, and Dependabot opens one pull request a week at most to move them.

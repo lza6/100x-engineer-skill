@@ -36,7 +36,6 @@
 | `registry` | 列出或清理已结束的运行。 |
 | `morning` | 写出画廊页面（卡片会复制运行命令），或为其提供服务，让 Run 和 Stop 能启动原型。 |
 | `watchdog` | 定时消息的文本，以及发布该消息的任务记录。 |
-| `upstream` | 列出比 100x 构建所基于的提交更新的 pstack 提交。 |
 | `browsers` | 若缺少 Playwright 和 Chromium 则安装。 |
 | `text` | 用 `vendor/` 中固定版本的 `unslop-text` 对文案做 lint 和检查。 |
 | `doctor` | 检查安装情况。 |

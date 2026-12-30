@@ -5,7 +5,7 @@
     <source media="(prefers-reduced-motion: reduce) and (min-width: 760px)" srcset="../img/readme/100x.lg.still.svg">
     <source media="(prefers-reduced-motion: reduce)" srcset="../img/readme/100x.sm.still.svg">
     <source media="(min-width: 760px)" srcset="../img/readme/100x.lg.svg">
-    <img src="../img/readme/100x.sm.svg" width="100%" alt="100x Engineer Skill. One sentence in, finished product out. 18 months of R&amp;D at Cursor/SpaceXSI. The Guy Fawkes mask above a blue city at night.">
+    <img src="../img/readme/100x.sm.svg" width="100%" alt="100x Engineer Skill. One sentence in, finished product out. Open source under MIT. Built for coding agents. The Guy Fawkes mask above a blue city at night.">
   </picture>
 </p>
 
@@ -14,19 +14,9 @@
 # 100x ENGINEER SKILL
 
 <p align="center">
-<a href="https://trendshift.io/repositories/378317?utm_source=trendshift-badge&amp;utm_medium=badge&amp;utm_campaign=badge-trendshift-378317" target="_blank" rel="noopener noreferrer"><img src="../img/badges/trendshift.webp" alt="DeadInternetStudios/100x-engineer-skill | Trendshift" width="250" height="55"/></a>
-<br>
-<a href="https://github.com/DeadInternetStudios/100x-engineer-skill/actions/workflows/ci.yml?query=branch%3Amain" title="Build status of the main branch"><picture><source media="(min-width: 1100px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/build.svg?row=lg&v=2"><source media="(max-width: 540px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/build.svg?row=lg&v=2"><img src="https://deadinternet.com/badges/100x-engineer-skill/build.svg?row=sm" alt="Build status of the main branch"></picture></a>
-<a href="https://github.com/sponsors/DeadInternetStudios" title="Sponsor 100x on GitHub"><picture><source media="(min-width: 1100px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/sponsor.svg?row=lg&v=2"><source media="(max-width: 540px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/sponsor.svg?row=lg&v=2"><img src="https://deadinternet.com/badges/100x-engineer-skill/sponsor.svg?row=sm" alt="Sponsor 100x on GitHub"></picture></a>
-<br>
-<a href="https://github.com/DeadInternetStudios/100x-engineer-skill/releases" title="release: 0.2.2 · beta"><picture><source media="(min-width: 1100px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/release.svg?row=lg&v=2"><source media="(max-width: 540px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/release.svg?row=lg&v=2"><source media="(min-width: 0px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/release.svg?row=sm"><img src="../img/badges/release.svg" alt="release: 0.2.2 · beta"></picture></a>
-<a href="https://nodejs.org/" title="node: ≥ 22"><picture><source media="(min-width: 1100px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/node.svg?row=lg&v=2"><source media="(max-width: 540px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/node.svg?row=lg&v=2"><source media="(min-width: 0px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/node.svg?row=sm"><img src="../img/badges/node.svg" alt="node: ≥ 22"></picture></a>
-<a href="../../LICENSE" title="license: MIT"><picture><source media="(min-width: 1100px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/license.svg?row=lg&v=2"><source media="(max-width: 540px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/license.svg?row=lg&v=2"><source media="(min-width: 0px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/license.svg?row=sm"><img src="../img/badges/license.svg" alt="license: MIT"></picture></a>
-<a href="https://github.com/DeadInternetStudios/100x-engineer-skill" title="GitHub stars"><picture><source media="(min-width: 1100px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/stars.svg?row=lg&v=2"><source media="(max-width: 540px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/stars.svg?row=lg&v=2"><img src="https://deadinternet.com/badges/100x-engineer-skill/stars.svg?row=sm" alt="GitHub stars"></picture></a>
-<br>
-<a href="https://coderabbit.ai" title="CodeRabbit reviews"><picture><source media="(min-width: 1100px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/reviews.svg?row=lg&v=2"><source media="(max-width: 540px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/reviews.svg?row=lg&v=2"><img src="https://deadinternet.com/badges/100x-engineer-skill/reviews.svg?row=sm" alt="CodeRabbit reviews"></picture></a>
-<a href="../readme/checks.md" title="Security audits by Trust Hub and Socket"><picture><source media="(min-width: 1100px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/security.svg?row=lg&v=2"><source media="(max-width: 540px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/security.svg?row=lg&v=2"><img src="https://deadinternet.com/badges/100x-engineer-skill/security.svg?row=sm" alt="Security audits by Trust Hub and Socket"></picture></a>
-<a href="https://scorecard.dev/viewer/?uri=github.com/DeadInternetStudios/100x-engineer-skill" title="OpenSSF Scorecard"><picture><source media="(min-width: 1100px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/scorecard.svg?row=lg&v=2"><source media="(max-width: 540px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/scorecard.svg?row=lg&v=2"><img src="https://deadinternet.com/badges/100x-engineer-skill/scorecard.svg?row=sm" alt="OpenSSF Scorecard"></picture></a>
+<a href="https://github.com/lza6/100x-engineer-skill/releases" title="release: 0.2.2 · beta"><img src="../img/badges/release.svg" alt="release: 0.2.2 · beta"></a>
+<a href="https://nodejs.org/" title="node: ≥ 22"><img src="../img/badges/node.svg" alt="node: ≥ 22"></a>
+<a href="../../LICENSE" title="license: MIT"><img src="../img/badges/license.svg" alt="license: MIT"></a>
 </p>
 
 *100x makes your coding agent finish the job*
@@ -37,9 +27,7 @@ Your agent says it’s done. You click the new button. Nothing happens.
 
 **100x makes it prove it.** It’s a skill for the coding agent you already use. It builds what you asked for, uses it the way you would, and doesn’t say “done” until it can show you.
 
-*100x is an evolution of Lauren Tan’s [pstack](https://github.com/cursor/plugins/tree/main/pstack)*
-
-**[Let it cook](#let-it-cook)** · [Quick start](#quick-start) · [Install](#install) · [Modes](#modes) · [Docs](#docs)
+**[Let it cook](#let-it-cook)** · [Quick start](#quick-start) · [Install](#install) · [Updating](#updating) · [Modes](#modes) · [Docs](#docs)
 
 ## Let it cook
 
@@ -134,7 +122,7 @@ I used 100x to help build [**dollarflow.com**](https://dollarflow.com/), where y
 
 ```text
 Install 100x and link it for the app you run in. Follow "Install a pinned release" in
-https://github.com/DeadInternetStudios/100x-engineer-skill/blob/main/docs/install.md
+https://github.com/lza6/100x-engineer-skill/blob/main/docs/install.md
 Stop if the checksum does not match
 ```
 
@@ -161,10 +149,6 @@ Codex uses `$100x-setup` and `$100x`. Pi uses `/skill:100x-setup` and `/skill:10
 **A full app takes hours.** For a first look in about 15 minutes, use `/100x-mockup`. It skips independent review. [What it costs](#what-it-costs) · [What it touches](#what-it-touches)
 
 <div align="center">
-
-<p align="center">
-  <a href="#sponsors-wanted"><img src="../img/banners/sponsors.png" width="760" alt="Sponsors: looking for sponsors. Your company's banner on all my skills. Click for details."></a>
-</p>
 
 <sub><a href="../../README.md">中文</a> · <b>English</b></sub>
 
@@ -266,7 +250,7 @@ This page holds no install commands of its own. It is part of the release file, 
 To get the skills through skills.sh, install the tool with those commands first, then run:
 
 ```bash
-npx skills add DeadInternetStudios/100x-engineer-skill --skill '*' -g
+npx skills add lza6/100x-engineer-skill --skill '*' -g
 100x install
 ```
 
@@ -314,6 +298,46 @@ The installer only makes shortcuts (symbolic links), a few small files and their
 Every row, its folder, its call form and where that came from: [docs/harnesses.md](../harnesses.md). A test compares that page with the table, so an app cannot be added to the code without the page moving.
 <!-- harnesses:end -->
 
+## Updating
+
+100x keeps moving. Updating matches the way you installed: you update the way you installed. Run `100x doctor` once before you start to see the current state, and again afterwards to confirm every row is `ok`.
+
+**Installed from a clone** (`./scripts/install.sh` or `100x install`, whose links point at that clone):
+
+```bash
+cd <your 100x clone>
+git pull
+100x doctor
+```
+
+**Installed from a pinned release** (the `.tgz` release installed with npm globally): look up the new release on the [releases page](https://github.com/lza6/100x-engineer-skill/releases), download it, check the SHA-256 and install it with the commands in [Install a pinned release](../install.md#安装固定版本的发布包), then:
+
+```bash
+100x install
+100x doctor
+```
+
+**Copies made by skills.sh** (`npx skills add lza6/100x-engineer-skill --skill '*' -g`):
+
+```bash
+npx skills update -g
+100x doctor
+```
+
+**Installed from the package copy** (`100x install --copy`, which the first `npx`, `pnpm dlx` or `bunx` run makes): run `100x install --copy` from the new release again; `~/.100x/pkg` is replaced in place.
+
+Or paste this into your agent:
+
+```text
+Update 100x to the latest release. Follow the "Updating" section of
+https://github.com/lza6/100x-engineer-skill/blob/main/docs/install.md : work out how 100x is installed
+on this machine (a clone, a pinned release, copies from skills.sh, or the package copy in ~/.100x/pkg),
+run that case's commands, check the SHA-256 of any downloaded tarball before installing it and stop if it
+does not match, then run `100x doctor` and show me the result.
+```
+
+Every file each step touches, and how to tell which install you have: [the Updating section of docs/install.md](../install.md#更新).
+
 ## Modes
 
 100x is a set of skills, called modes. Type a mode's name to use it. Words in your message never pick a mode, so `/100x an overnight oats app` builds an oats app.
@@ -356,7 +380,7 @@ Give it a clock and it keeps working in rounds until the time is up. Each round 
 
 ## What the tests missed
 
-[Plain Reckoner](https://plainreckoner.com/blog/100x-engineer-skill-formal-verification-test/) removed the [whole-number check](https://github.com/DeadInternetStudios/100x-engineer-skill/issues/26) from our payment example. The tests passed. None tried a fraction.
+We removed the whole-number check from our payment example. The tests passed. None tried a fraction.
 
 We tried 95 edits to that example, one at a time. The original checker caught **77 of 95**. We knew which edits it missed when we rewrote the checks. The new checker caught **95 of 95** on the same set. That tells us we closed those gaps. It says nothing about bugs we haven’t tried.
 
@@ -410,30 +434,9 @@ Online site: [lza6.github.io/100x-engineer-skill](https://lza6.github.io/100x-en
 
 [Report a bug or contribute a fix](../../CONTRIBUTING.md). Please read the [security policy](../../SECURITY.md) before reporting a vulnerability.
 
-## Sponsors wanted
+## License
 
-100x is free, open source and built by one person. It is not free to run, and I am looking for sponsors to help pay for it.
-
-The costs come from keeping the skills honest:
-
-- **Inference.** Every judge round calls a second frontier model, and so does every bake-off, the blind test of the skill against the same agent without it.
-- **Testing.** Every pull request runs on macOS, Linux and Windows and on two versions of Node, and the parsers are fuzzed every week.
-- **CI/CD.** The pipelines that scan, build and release it, so a release can be traced to the commit it came from.
-- **The rest.** Everything else it takes to keep up with each new model and each new agent app.
-
-### What sponsors get
-
-Your company's banner, on the README of every skill I publish, translations included, for a reasonable monthly fee.
-
-### Get in touch
-
-Email me at [numbers@deadinternet.com](mailto:numbers@deadinternet.com) and I will send you the details.
-
-If 100x has saved you time, this is a direct way to keep it going. Thank you.
-
-## Credits
-
-I’m a former Cursor engineer. [What changed from pstack](../../NOTICE.md) · [Upstream](../upstream.md) · [MIT license](../../LICENSE)
+[MIT license](../../LICENSE)
 
 <p align="center">
   <img src="../img/readme/star.svg" width="400" alt="Star this repo to find it again">

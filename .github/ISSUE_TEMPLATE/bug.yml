@@ -6,7 +6,7 @@ body:
     attributes:
       value: |
         请先移除任何私密内容，例如密钥、客户名称或路径。
-        发现安全问题？不要打开 issue。[私下报告](https://github.com/DeadInternetStudios/100x-engineer-skill/security/advisories/new).
+        发现安全问题？不要打开 issue。[私下报告](https://github.com/lza6/100x-engineer-skill/security/advisories/new).
   - type: input
     id: typed
     attributes:

@@ -36,7 +36,6 @@ Back to the [README](../README.md).
 | `registry` | List or prune finished runs. |
 | `morning` | Write the gallery page (cards copy the run command), or serve it so Run and Stop start the prototypes. |
 | `watchdog` | The text of the scheduled message, and the record of the task that posts it. |
-| `upstream` | List pstack commits newer than the one 100x was built from. |
 | `browsers` | Install Playwright and Chromium if missing. |
 | `text` | Lint and check copy with `unslop-text`, the pinned copy in `vendor/`. |
 | `doctor` | Check the install. |

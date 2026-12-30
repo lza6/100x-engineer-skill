@@ -5,11 +5,9 @@ import os from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
 import { badgeOf, countOf, EXTRA, SOURCE } from '../scripts/sponsors-status.mjs';
-import { COPIES } from '../scripts/trust-badges.mjs';
 import { ROOT } from './helpers.mjs';
 
 const SCRIPT = path.join(ROOT, 'scripts', 'sponsors-status.mjs');
-const SPONSORS = 'https://github.com/sponsors/DeadInternetStudios';
 const sandbox = () => fs.mkdtempSync(path.join(fs.realpathSync(os.tmpdir()), 'sponsors-'));
 
 test('the count of the shields.io JSON badge is read, including the abbreviation shields writes from a thousand up', () => {
@@ -55,25 +53,4 @@ test('the workflow writes the sponsors badge beside the audit badges, and publis
   assert.match(workflow, /node scripts\/sponsors-status\.mjs --badges "\$RUNNER_TEMP\/badges"/, 'the workflow runs the command');
   assert.match(workflow, /if \[ ! -f "\$RUNNER_TEMP\/badges\/ath\.json" \] \|\| \[ ! -f "\$RUNNER_TEMP\/badges\/sponsors\.json" \]/, 'a run without the sponsors file publishes nothing, rather than dropping it from the branch');
   assert.match(workflow, /steps\.sponsors\.outcome == 'failure'/, 'a count that could not be read is said out loud');
-});
-
-test('both README pages link one sponsor button to GitHub Sponsors, beside the build status and above the tiles', () => {
-  assert.equal(COPIES.length, 2);
-  for (const file of COPIES) {
-    const text = fs.readFileSync(path.join(ROOT, file), 'utf8');
-    const [award, buttons] = text.split('<br>');
-    assert.match(award, /trendshift\.webp/, `${file}: the award sits above the buttons`);
-    const first = buttons.trimEnd().split('\n');
-    const sponsors = first.at(-1);
-    const build = first.at(-2);
-    assert.ok(build.includes('/actions/workflows/ci.yml?query=branch%3Amain"') && build.includes('/build.svg?row=sm"'));
-    assert.ok(sponsors.startsWith('<a href="' + SPONSORS + '"'));
-    assert.ok(sponsors.includes('/sponsor.svg?row=lg&v=2"') && sponsors.includes('/sponsor.svg?row=sm"'));
-    const english = file.endsWith('README.en.md');
-    const name = english ? 'Sponsor 100x on GitHub' : '在 GitHub 上赞助 100x';
-    assert.equal(text.split('alt="' + name + '"').length, 2, file);
-    if (!english) assert.ok(!text.includes('Build status of the main branch') && !text.includes('Sponsor 100x on GitHub'), file + ' names the buttons in its own language');
-    assert.equal(text.split('href="' + SPONSORS + '"').length, 2);
-    assert.ok(!text.includes('[![Sponsor on GitHub]('));
-  }
 });

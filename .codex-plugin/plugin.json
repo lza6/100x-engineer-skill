@@ -3,11 +3,11 @@
   "version": "0.2.2",
   "description": "先规划后动手、用测试和形式化验证确认做完才收工的技能，适用于 Claude Code、Cursor、Codex 以及一切能加载 SKILL.md 技能的应用。",
   "author": {
-    "name": "DeadInternetStudios",
-    "url": "https://github.com/DeadInternetStudios"
+    "name": "lza6",
+    "url": "https://github.com/lza6"
   },
-  "homepage": "https://github.com/DeadInternetStudios/100x-engineer-skill",
-  "repository": "https://github.com/DeadInternetStudios/100x-engineer-skill",
+  "homepage": "https://github.com/lza6/100x-engineer-skill",
+  "repository": "https://github.com/lza6/100x-engineer-skill",
   "license": "MIT",
   "keywords": [
     "skills",
@@ -22,7 +22,7 @@
     "displayName": "100x Engineer Skill",
     "shortDescription": "先规划、验证通过才算做完的技能。",
     "longDescription": "面向编程智能体的一套技能：先做计划，把状态写进文件，只有测试和针对所声明模型的形式化检查都通过才算做完。这些技能会坦率说明自己的限度；可选的免费 CLI 另外提供计时、截图、第二模型评审和报告。",
-    "developerName": "DeadInternetStudios",
+    "developerName": "lza6",
     "category": "Productivity",
     "capabilities": [
       "Read",
@@ -32,6 +32,6 @@
       "100x：把这份需求做成完成并验证过的原型",
       "prove-it：提交前检查这处改动"
     ],
-    "websiteURL": "https://github.com/DeadInternetStudios/100x-engineer-skill"
+    "websiteURL": "https://github.com/lza6/100x-engineer-skill"
   }
 }

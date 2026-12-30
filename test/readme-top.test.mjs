@@ -16,20 +16,20 @@ test('the title is written with a plain x, in the README and in each translation
   }
 });
 
-test('every language shows the build and sponsor buttons over two rows of tiles and drops historical awards', () => {
+test('every language shows the same three local badges: release, Node and license', () => {
+  const version = JSON.parse(read('package.json')).version;
   for (const file of FILES) {
     const text = read(file);
-    assert.doesNotMatch(text, /upstar|gitnova|img\.shields\.io/i);
+    assert.doesNotMatch(text, /upstar|gitnova|img\.shields\.io|deadinternet\.com|trendshift/i, `${file}: no badge from outside this repository`);
     const top = text.split('# 100x ENGINEER SKILL\n\n')[1].split('\n\n')[0];
-    const [award, ...tiles] = top.split('<br>');
-    assert.match(award, /trendshift\.io\/repositories\/378317[^"]*"[^>]*rel="noopener noreferrer"/, `${file}: the award links to Trendshift`);
-    assert.match(award, /<img src="[^"]*trendshift\.webp" alt="DeadInternetStudios\/100x-engineer-skill \| Trendshift" width="250" height="55"\s*\/?>/, `${file}: the award is the attached picture`);
-    const rows = tiles.map(row => [...new Set([...row.matchAll(/\/([a-z]+)\.svg\?row=lg/g)].map(m => m[1]))]);
-    assert.deepEqual(rows, [['build','sponsor'],['release','node','license','stars'],['reviews','security','scorecard']], file);
-    assert.equal((text.match(/deadinternet\.com\/badges\//g) || []).length, 27, file);
-    assert.equal((top.match(/<source media="\(max-width: 540px\)" srcset="[^"]+row=lg&v=2"/g) || []).length, 9, `${file}: every badge is large on a phone`);
-    assert.doesNotMatch(top, /row=xs/, `${file}: no tiny phone badge`);
-    assert.match(top, /Trust Hub.*Socket|Socket.*Trust Hub/);
+    assert.match(top, /^<p align="center">\n/, `${file}: the badges sit in a centred block`);
+    const badges = [...top.matchAll(/<a href="([^"]+)" title="([^"]+)"><img src="([^"]+)" alt="([^"]+)"><\/a>/g)];
+    assert.deepEqual(badges.map((m) => m[3].split('/').pop()), ['release.svg', 'node.svg', 'license.svg'], file);
+    for (const [, , title, , alt] of badges) assert.equal(alt, title, `${file}: each badge names itself the same way to a reader and a screen reader`);
+    assert.ok(badges[0][4].includes(version), `${file}: the release badge says ${version}`);
+    assert.ok(badges[0][1].endsWith('/releases'), `${file}: the release badge links to the releases page`);
+    assert.equal(badges[1][1], 'https://nodejs.org/', `${file}: the Node badge links to nodejs.org`);
+    assert.ok(badges[2][1].endsWith('LICENSE'), `${file}: the license badge links to LICENSE`);
   }
 });
 

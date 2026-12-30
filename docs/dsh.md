@@ -9,7 +9,7 @@
 在 DSH 中打开 **Plugins** 并添加 `100x-engineer-skill`（待市场列出后），或从终端安装：
 
 ```bash
-dsh plugin --profile desktop add github:DeadInternetStudios/100x-engineer-skill
+dsh plugin --profile desktop add github:lza6/100x-engineer-skill
 ```
 
 如果你在其他配置下运行 DSH，请用你自己的配置名替换 `desktop`。重启 DSH，然后在对话中开始一份 100x 任务书。例如输入 `100x`，为该项目建设一个小型状态页。

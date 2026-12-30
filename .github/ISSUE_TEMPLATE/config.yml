@@ -1,8 +1,8 @@
 blank_issues_enabled: true
 contact_links:
   - name: Security problem
-    url: https://github.com/DeadInternetStudios/100x-engineer-skill/security/advisories/new
+    url: https://github.com/lza6/100x-engineer-skill/security/advisories/new
     about: 请私下报告。请不要打开公开 issue
   - name: Question
-    url: https://github.com/DeadInternetStudios/100x-engineer-skill/discussions
+    url: https://github.com/lza6/100x-engineer-skill/discussions
     about: 询问某个功能如何工作，或展示你做出的东西

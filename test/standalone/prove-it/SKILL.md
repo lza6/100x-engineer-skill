@@ -3,9 +3,9 @@ name: prove-it
 description: "Use before claiming work is done, fixed, working or passing, and before committing or opening a PR. Runs the smallest real check that could prove the claim wrong, shows the evidence, and states exactly what was checked and what was not. Triggers: done, fixed, works, passing, ready, ship it, tests green, verified."
 license: MIT
 metadata:
-  author: "DeadInternetStudios"
+  author: "lza6"
   version: "0.2.0"
-  repository: "https://github.com/DeadInternetStudios/100x-engineer-skill"
+  repository: "https://github.com/lza6/100x-engineer-skill"
 ---
 
 # Prove it
@@ -111,4 +111,4 @@ export flow is not checked."
 
 ---
 
-Part of the [100x Engineer Skill](https://github.com/DeadInternetStudios/100x-engineer-skill) suite. This skill works on its own; no other files needed.
+Part of the [100x Engineer Skill](https://github.com/lza6/100x-engineer-skill) suite. This skill works on its own; no other files needed.

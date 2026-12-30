@@ -41,7 +41,7 @@ test('no template turns approvals off or grants a wildcard write', () => {
     assert.ok(!template.includes('dangerously-skip-permissions'), `${name} turns approvals off`);
     assert.ok(!template.includes('write_file'), `${name} grants a write the app cannot narrow`);
   }
-  assert.match(DOC, /\[docs\/judge-agy\.md\]\(https:\/\/github\.com\/DeadInternetStudios\/100x-engineer-skill\/blob\/main\/docs\/judge-agy\.md\)/, 'the agy section says where the line went');
+  assert.match(DOC, /\[docs\/judge-agy\.md\]\(https:\/\/github\.com\/lza6\/100x-engineer-skill\/blob\/main\/docs\/judge-agy\.md\)/, 'the agy section says where the line went');
 });
 
 for (const [name, template] of Object.entries(TEMPLATES)) {

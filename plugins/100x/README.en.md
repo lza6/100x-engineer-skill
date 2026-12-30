@@ -2,18 +2,18 @@
 
 Give your coding agent one brief and get back a prototype worth keeping. 100x writes the prompt you would have written with an hour to spare. Then it builds the thing and polishes the look. It checks the one part that must not break, and a second model reviews it in rounds. You get a report with screenshots, test results and anything still open.
 
-This plugin is the skills. They call the `100x` command line tool, which keeps the clock, takes the screenshots, runs the checks and writes the report. Install the tool as well, or the skills have nothing to call. The tool and the skills live in one open-source repository: [DeadInternetStudios/100x-engineer-skill](https://github.com/DeadInternetStudios/100x-engineer-skill).
+This plugin is the skills. They call the `100x` command line tool, which keeps the clock, takes the screenshots, runs the checks and writes the report. Install the tool as well, or the skills have nothing to call. The tool and the skills live in one open-source repository: [lza6/100x-engineer-skill](https://github.com/lza6/100x-engineer-skill).
 
 ## Install
 
 You need Claude Code, Node.js 22 or newer, and git. The skills also load in Claude's other apps. A run needs a shell with the tool installed, so Claude Code is where it is used and tested.
 
-1. Add this plugin. On claude.ai, open the plugins page, add the marketplace `DeadInternetStudios/100x-engineer-skill` and install **100x Engineer**. In Claude Code, run:
+1. Add this plugin. On claude.ai, open the plugins page, add the marketplace `lza6/100x-engineer-skill` and install **100x Engineer**. In Claude Code, run:
 
    ```text
-   /plugin install 100x-engineer --marketplace DeadInternetStudios/100x-engineer-skill
+   /plugin install 100x-engineer --marketplace lza6/100x-engineer-skill
    ```
-2. Install the tool, once, by following its own install instructions: [install 100x](https://github.com/DeadInternetStudios/100x-engineer-skill/blob/main/docs/install.md#install-a-pinned-release).
+2. Install the tool, once, by following its own install instructions: [install 100x](https://github.com/lza6/100x-engineer-skill/blob/main/docs/install.md#install-a-pinned-release).
 3. In Claude Code, run `/100x-engineer:100x-setup`. It asks which plan you are on and picks which model builds and which one judges.
 4. Give it a job:
 
@@ -67,7 +67,7 @@ The `100x` tool has no analytics and no server of its own.
 
 ## More
 
-- Docs and source: [github.com/DeadInternetStudios/100x-engineer-skill](https://github.com/DeadInternetStudios/100x-engineer-skill)
-- Bugs and questions: [open an issue](https://github.com/DeadInternetStudios/100x-engineer-skill/issues/new)
-- Security: [how to report a problem, and what the tool touches on your machine](https://github.com/DeadInternetStudios/100x-engineer-skill/blob/main/SECURITY.md)
-- License: MIT. Parts adapt [pstack](https://github.com/cursor/plugins/tree/main/pstack), also MIT. See `NOTICE.md`.
+- Docs and source: [github.com/lza6/100x-engineer-skill](https://github.com/lza6/100x-engineer-skill)
+- Bugs and questions: [open an issue](https://github.com/lza6/100x-engineer-skill/issues/new)
+- Security: [how to report a problem, and what the tool touches on your machine](https://github.com/lza6/100x-engineer-skill/blob/main/SECURITY.md)
+- License: MIT. See `LICENSE`.

@@ -17,7 +17,7 @@ const REPO_BLOB = 'https://github.com/lza6/100x-engineer-skill/blob/main/';
 const GROUPS = [
   { id: 'start', zh: '入门', en: 'Getting started', items: ['install', 'harnesses', 'using'] },
   { id: 'core', zh: '核心', en: 'Core', items: ['pipeline', 'verification', 'plans-and-setup', 'settings'] },
-  { id: 'reference', zh: '参考', en: 'Reference', items: ['cli', 'judge-commands', 'judge-agy', 'dsh', 'upstream', 'design', 'built-with', 'contributing'] },
+  { id: 'reference', zh: '参考', en: 'Reference', items: ['cli', 'judge-commands', 'judge-agy', 'dsh', 'design', 'built-with', 'contributing'] },
   { id: 'examples', zh: '示例', en: 'Examples', items: ['examples/fix-receipt', 'examples/stock-comparison-prompt', 'examples/budget-app-prompt', 'examples/readme-review'] },
 ];
 
@@ -34,7 +34,6 @@ const DESCRIPTIONS = {
     'judge-commands': '把评审作为命令使用时的作者笔记。',
     'judge-agy': 'agy 评审命令的用法。',
     dsh: '在 DeepSeek Harness 里安装与使用 100x。',
-    upstream: '100x 的上游与来源。',
     design: '100x 为什么这样设计。',
     'built-with': '用 100x 构建出来的项目。',
     contributing: '仓库的结构、每项 CI 检查能证明什么，以及如何测试你的改动。',
@@ -55,7 +54,6 @@ const DESCRIPTIONS = {
     'judge-commands': 'Author notes on the judge as a command.',
     'judge-agy': 'How to use the agy judge command.',
     dsh: 'Install and use 100x inside DeepSeek Harness.',
-    upstream: 'Where 100x comes from.',
     design: 'Why 100x is built this way.',
     'built-with': 'Projects built with 100x.',
     contributing: 'Repo layout, what each CI check proves, and how to test your change.',

@@ -17,7 +17,7 @@ Anthropic 的插件目录只读取仓库中的一个文件夹，即包含 `.clau
 
 `.claude-plugin/marketplace.json` 是人们在 claude.ai 和 Claude Code 中添加的内容。它唯一的一条目必须保持 `"name": "100x-engineer"`、`"source": "./plugins/100x"`。
 
-- **绝不要把它指向仓库根目录（`"source": "./"`）。** 根目录的 `bin/` 中放着 CLI。claude.ai 和 Cowork 会拒绝带有顶层 `bin/`、`hooks/`、`commands/` 或 `agents/` 的插件，此时添加市场只会提示 "1 plugin failed validation"。这种情况一直持续到 0.1.8（[issue 101](https://github.com/DeadInternetStudios/100x-engineer-skill/issues/101)，在 pull request 102 中修复）。
+- **绝不要把它指向仓库根目录（`"source": "./"`）。** 根目录的 `bin/` 中放着 CLI。claude.ai 和 Cowork 会拒绝带有顶层 `bin/`、`hooks/`、`commands/` 或 `agents/` 的插件，此时添加市场只会提示 "1 plugin failed validation"。这种情况一直持续到 0.1.8。
 - **`claude plugin validate .` 抓不到这一点。** 对于 `bin/`，它会打印一条提示，却仍然显示 `✔ Validation passed`。根目录仍会打印那条提示，因为根目录的 `.claude-plugin/plugin.json`（名称为 `100x-engineer-skill`）让根目录看起来像一个插件。这条提示是预料之中的。根清单未被任何地方列出，也不是 claude.ai 安装的内容。
 - **条目名称等于 `plugins/100x/.claude-plugin/plugin.json` 中的 `name`。** 条目名称是安装 id（`100x-engineer@100x-engineer-skill`），也是每次调用的前缀（`/100x-engineer:100x`），技能和两份 README 都使用它。旧条目的名称是 `100x-engineer-skill`，因此 Claude Code 给出 `/100x-engineer-skill:`，与文档中记录的命令不匹配。凡安装过该条目的人都要在新 id 下重新安装。
 - **名称一旦被该目录列出即为永久。** 它不叫 `100x`，因为该目录拒绝与另一个名称相似的名字（`lib/claude-plugin.mjs` 说明了原因）。插件于 2026-12-16 从 `plugins/100x` 提交到该目录。该目录只采用首次提交时的图标。
@@ -27,7 +27,7 @@ Anthropic 的插件目录只读取仓库中的一个文件夹，即包含 `.clau
 1. 运行 `npm test` 和 `node scripts/build-claude-plugin.mjs --check`。
 2. 运行 `claude plugin validate --profile directory --strict plugins/100x`。它应当没有任何可报告的问题。
 3. 在干净配置下（`CLAUDE_CONFIG_DIR=$(mktemp -d)`），运行 `claude plugin marketplace add <clone path>`，然后运行 `claude plugin install 100x-engineer@100x-engineer-skill`。它应当从 `plugins/100x` 安装。
-4. 合并之后，在 claude.ai 上（插件页面）添加市场 `DeadInternetStudios/100x-engineer-skill`。只有 claude.ai 会运行它自己的校验器，因此这是它能安装到那里的唯一真实检验。
+4. 合并之后，在 claude.ai 上（插件页面）添加市场 `lza6/100x-engineer-skill`。只有 claude.ai 会运行它自己的校验器，因此这是它能安装到那里的唯一真实检验。
 
 ## 验证仓库
 
@@ -92,7 +92,7 @@ GitHub 在仓库 60 天无活动后停止定时工作流，而向 `main` 的推�
 
 `npm run trust` 在你的检出上运行 `skill-lint`、实时审计读取和 Scorecard 本地检查，每个都用 CI 运行的脚本（`scripts/trust.mjs`）。Scorecard 需要 PATH 上有其 `scorecard` 命令，或设置 `SCORECARD_BIN`。无法运行的检查，或显示 NOT VERIFIED 的审计读取，会被报告为未确认，此时标题显示 NOT COMPLETE，绝不会显示 PASS。`npm run trust -- --only audit-status` 会完整打印单个检查。CodeRabbit 不在其中，因为它评审 pull request。退出码仅在有检查失败时为 1，所以要读第一行：NOT COMPLETE 故意以 0 退出，因为你刚改动的技能在 skills.sh 再次扫描前会显示 NOT VERIFIED，那不是你的失败。
 
-`README.md` 与英文归档 `docs/i18n/README.en.md` 都把 Trendshift 奖项图片放在托管于 deadinternet.com 的两行徽章之上。该奖项是一个本地图片，链接到实时 Trendshift 页面。Security 计数涵盖 Trust Hub 和 Socket。各报告衡量什么，见[审计链接](readme/checks.md)。运行 `node scripts/trust-badges.mjs --check` 检查徽章。[翻译说明](../CONTRIBUTING.md#翻译-readme) 说明了如何同步这两份文件。
+`README.md` 与英文归档 `docs/i18n/README.en.md` 顶部都只有三枚本地徽章：版本、Node 和许可证（`docs/img/badges/` 下的三张 SVG 图片）。[翻译说明](../CONTRIBUTING.md#翻译-readme) 说明了如何同步这两份文件。
 
 ## 发布版本
 
@@ -110,7 +110,7 @@ GitHub 在仓库 60 天无活动后停止定时工作流，而向 `main` 的推�
 
 1. 在一次发布之后，从 GitHub release 下载其 `.tgz`，并对照 `docs/install.md` 检查其 SHA-256。
 2. 开启双因素认证登录 npm，运行 `npm publish ./100x-engineer-skill-<version>.tgz --access public`。对于预发布版本（带连字符的），像工作流那样加上 `--tag next`；npm 拒绝没有标签的预发布版本。那一个版本没有来源证明。
-3. 在 npmjs.com 上打开该包的设置并添加受信任发布者：GitHub Actions，所有者 `DeadInternetStudios`，仓库 `100x-engineer-skill`，工作流 `release.yml`。然后把发布访问权限设置为要求双因素认证并禁止令牌。这会阻止用令牌发布；维护者仍可经双因素认证手工发布，但这样的版本会跳过校验和检查且没有来源证明，所以不要这样做。
+3. 在 npmjs.com 上打开该包的设置并添加受信任发布者：GitHub Actions，所有者 `lza6`，仓库 `100x-engineer-skill`，工作流 `release.yml`。然后把发布访问权限设置为要求双因素认证并禁止令牌。这会阻止用令牌发布；维护者仍可经双因素认证手工发布，但这样的版本会跳过校验和检查且没有来源证明，所以不要这样做。
 4. 将仓库变量 `NPM_PUBLISH` 设为 `true`（`gh variable set NPM_PUBLISH --body true`）。从下一个标签起，工作流会自行发布到 npm。
 
 工作流只在负责发布的任务中请求写权限。它使用的每个 action 都固定到一个提交，Dependabot 每周最多开一个 pull request 来更新它们。

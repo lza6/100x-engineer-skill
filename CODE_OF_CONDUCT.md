@@ -46,7 +46,7 @@
 
 即使社区成员都在尽力协作，紧张关系也可能在彼此之间发生。并非每一场冲突都构成行为准则违反，本行为准则强化了有助于避免冲突和减少伤害的鼓励行为与规范。
 
-当事件确实发生时，及时报告很重要。要报告可能的违规行为，请打开一个[私下报告](https://github.com/DeadInternetStudios/100x-engineer-skill/security/advisories/new)，并在标题开头写上 "Code of conduct"。它与我们用于安全报告的私下表单相同，只有维护者可以阅读。如果报告涉及维护者，或者你更愿意不直接给我们写信，[向 GitHub 报告](https://docs.github.com/en/communities/maintaining-your-safety-on-github/reporting-abuse-or-spam)。
+当事件确实发生时，及时报告很重要。要报告可能的违规行为，请打开一个[私下报告](https://github.com/lza6/100x-engineer-skill/security/advisories/new)，并在标题开头写上 "Code of conduct"。它与我们用于安全报告的私下表单相同，只有维护者可以阅读。如果报告涉及维护者，或者你更愿意不直接给我们写信，[向 GitHub 报告](https://docs.github.com/en/communities/maintaining-your-safety-on-github/reporting-abuse-or-spam)。
 
 社区版主认真对待违规报告，并会尽一切努力及时回应。他们会调查所有行为准则违规报告，审查消息、日志和录音，或访谈目击者和其他参与者。社区版主会尽可能保持调查和执行行动的透明，同时优先考虑安全和保密。为了尊重这些价值，执行行动在私下与相关方进行，但向整个社区沟通可能是双方同意的解决方案的一部分。
 

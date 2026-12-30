@@ -2,18 +2,18 @@
 
 交给你的编码 agent 一份简报，就能拿回一个值得留下的原型。100x 会写出你如果有富余一小时就会写出的提示词。随后它把东西造出来，并把外观打磨好。它会检查那个绝不能出问题的部分，再由第二个模型分轮评审。你会得到一份报告，包含截图、测试结果以及所有仍然待定的事项。
 
-这个插件就是技能本身。它们调用 `100x` 命令行工具，由该工具负责计时、截图、执行检查并撰写报告。请一并安装这个工具，否则技能就没有可调用的东西。工具和技能位于同一个开源仓库：[DeadInternetStudios/100x-engineer-skill](https://github.com/DeadInternetStudios/100x-engineer-skill)。
+这个插件就是技能本身。它们调用 `100x` 命令行工具，由该工具负责计时、截图、执行检查并撰写报告。请一并安装这个工具，否则技能就没有可调用的东西。工具和技能位于同一个开源仓库：[lza6/100x-engineer-skill](https://github.com/lza6/100x-engineer-skill)。
 
 ## 安装
 
 你需要 Claude Code、Node.js 22 或更高版本，以及 git。这些技能也能加载到 Claude 的其他应用中。一次运行需要一个已安装该工具的 shell，因此实际使用和测试它的是 Claude Code。
 
-1. 添加这个插件。在 claude.ai 上打开插件页面，添加市场 `DeadInternetStudios/100x-engineer-skill` 并安装 **100x Engineer**。在 Claude Code 中运行：
+1. 添加这个插件。在 claude.ai 上打开插件页面，添加市场 `lza6/100x-engineer-skill` 并安装 **100x Engineer**。在 Claude Code 中运行：
 
    ```text
-   /plugin install 100x-engineer --marketplace DeadInternetStudios/100x-engineer-skill
+   /plugin install 100x-engineer --marketplace lza6/100x-engineer-skill
    ```
-2. 按照工具自己的安装说明安装一次该工具：[安装 100x](https://github.com/DeadInternetStudios/100x-engineer-skill/blob/main/docs/install.md#install-a-pinned-release)。
+2. 按照工具自己的安装说明安装一次该工具：[安装 100x](https://github.com/lza6/100x-engineer-skill/blob/main/docs/install.md#install-a-pinned-release)。
 3. 在 Claude Code 中运行 `/100x-engineer:100x-setup`。它会询问你用的是哪个套餐，并选择由哪个模型构建、由哪个模型评审。
 4. 给它一个任务：
 
@@ -67,7 +67,7 @@
 
 ## 更多
 
-- 文档与源码：[github.com/DeadInternetStudios/100x-engineer-skill](https://github.com/DeadInternetStudios/100x-engineer-skill)
-- 缺陷与问题：[提交 issue](https://github.com/DeadInternetStudios/100x-engineer-skill/issues/new)
-- 安全：[如何报告问题，以及工具会接触你机器上的哪些内容](https://github.com/DeadInternetStudios/100x-engineer-skill/blob/main/SECURITY.md)
-- 许可证：MIT。部分内容改编自 [pstack](https://github.com/cursor/plugins/tree/main/pstack)，同样为 MIT。见 `NOTICE.md`。
+- 文档与源码：[github.com/lza6/100x-engineer-skill](https://github.com/lza6/100x-engineer-skill)
+- 缺陷与问题：[提交 issue](https://github.com/lza6/100x-engineer-skill/issues/new)
+- 安全：[如何报告问题，以及工具会接触你机器上的哪些内容](https://github.com/lza6/100x-engineer-skill/blob/main/SECURITY.md)
+- 许可证：MIT。见 `LICENSE`。

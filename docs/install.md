@@ -1,6 +1,6 @@
 # 完整安装
 
-简明版见 [README](../README.md#安装)。如果要安装一个可以先核对校验和的文件，请前往[安装固定版本的发布包](#安装固定版本的发布包)。本页列出了所有选项以及安装器会触碰的每一个文件。
+简明版见 [README](../README.md#安装)。如果要安装一个可以先核对校验和的文件，请前往[安装固定版本的发布包](#安装固定版本的发布包)。本页列出了所有选项以及安装器会触碰的每一个文件。更新已有的安装，见[更新](#更新)。
 
 100x 由两部分组成。技能是智能体读取的文件夹。它们调用一个命令行工具 `100x`，来完成提示词做不到的事：时钟、截图、评审、检查以及报告。两部分都在本仓库中。你需要 Node 22 或更高版本。Playwright 会在项目里或 `~/.100x` 中查找。如果两处都没有，`100x browsers` 会把它安装到 `~/.100x`。
 
@@ -123,3 +123,80 @@ npx skills update -g                                                  # bring th
 `skills` 工具只安装技能，不装别的，因此 `100x` 工具仍需通过上面两种方式之一获得。之后运行 `100x install`：它能看到这些副本，报告 `present`，并且不去动它们。`100x doctor` 会说明每个副本所含文件是否与工具所运行的检出一致，因为为较新工具编写的技能可能会调用较旧工具没有的命令。
 
 每个技能在各自的文件夹中都是完整的，所以单独安装一个也不会坏。它按名称引用其他技能，并通过 `100x ref <name>` 打印它们共享的指南；而 `100x validate` 会让任何指向自身文件夹之外文件的技能失败。`skills` 工具以匿名方式统计安装量。`DISABLE_TELEMETRY=1` 会关闭该统计。
+
+## 更新
+
+100x 一直在迭代。更新方式取决于当初的安装方式：怎么装的，就怎么更新。开始前先跑一次 `100x doctor` 记下现状，更新完再跑一次，确认每一项都是 `ok`。
+
+### 先认出自己的安装方式
+
+`~/.100x/repo` 里存着一行路径：安装时链接指向的那个文件夹。看它在哪里：
+
+- 带 `.git` 的克隆 → 按[从克隆更新](#从克隆更新)。
+- `~/.100x/pkg` → 包的副本，按[更新包副本](#更新包副本)。
+- npm 的全局 `node_modules` 里（`npm ls -g 100x-engineer-skill` 能查到）→ 按[从固定版本的发布包更新](#从固定版本的发布包更新)。
+- npm 的 `_npx` 缓存里 → 老式 npx 安装。`100x doctor` 会报一行 `npx cache`，按它说的运行 `100x install --copy --force` 迁到副本，之后按[更新包副本](#更新包副本)。
+
+`100x doctor` 还会说出剩下两种情形：`~/.agents/skills` 下的技能如果报 `is a copy`，说明它们是 skills.sh 复制过来的，按[更新 skills.sh 副本](#更新-skillssh-副本)；缺链接或链接有冲突时，它会在那一行直接给出要运行的命令。
+
+### 从克隆更新
+
+```bash
+cd <你的 100x 克隆目录>
+git pull
+100x doctor
+```
+
+技能和 `100x` 命令都是指向这份克隆的链接（Windows 上是 junction 和启动器），`git pull` 拉下来的新文件立即生效。
+
+### 从固定版本的发布包更新
+
+到[发布页](https://github.com/lza6/100x-engineer-skill/releases)看新版本的版本号，按[安装固定版本的发布包](#安装固定版本的发布包)里的命令下载、核对 SHA-256、`npm install -g`，然后：
+
+```bash
+100x install
+100x doctor
+```
+
+`npm update -g` 找不到新版本：这个包来自文件，不来自注册表。
+
+### 更新 skills.sh 副本
+
+```bash
+npx skills update -g
+100x doctor
+```
+
+`skills` 只更新它复制到 `~/.agents/skills` 的那 14 个技能文件夹，不更新 `100x` 命令本身。工具本身按「从克隆」或「从固定版本的发布包」更新，更新之后再跑一次 `100x install`，让它看到新版本。
+
+### 更新包副本
+
+按[安装固定版本的发布包](#安装固定版本的发布包)里的命令把新的发布包下载、核对 SHA-256 并装好，然后运行：
+
+```bash
+100x install --copy
+100x doctor
+```
+
+`~/.100x/pkg` 是整体替换的：要么旧包，要么新包。你在 `~/.100x/pkg` 里改过的文件会消失；自己的设置放 `~/.100x/config.json` 和 `~/.100x/profile.md`，更新会保留它们。
+
+### 让智能体替你更新
+
+把下面这段粘贴给你的智能体：
+
+```text
+更新 100x 到最新版本。按 https://github.com/lza6/100x-engineer-skill/blob/main/docs/install.md 里「更新」一节做：
+先判断这台机器上的 100x 是怎么装的（克隆、固定版本的发布包、skills.sh 副本，还是 ~/.100x/pkg 副本），
+再运行对应那一组的命令。下载到的发布包在安装前必须先核对 SHA-256，对不上就停下来告诉我。
+最后运行 100x doctor，把结果原样告诉我。
+```
+
+英文版，给用英文的智能体：
+
+```text
+Update 100x to the latest release. Follow the "Updating" section of
+https://github.com/lza6/100x-engineer-skill/blob/main/docs/install.md : work out how 100x is installed
+on this machine (a clone, a pinned release, copies from skills.sh, or the package copy in ~/.100x/pkg),
+run that case's commands, check the SHA-256 of any downloaded tarball before installing it and stop if it
+does not match, then run `100x doctor` and show me the result.
+```

@@ -54,7 +54,7 @@ gemini ${X100_MODEL:+-m "$X100_MODEL"} -p "$X100_TASK"
 
 Antigravity CLI。当账号的 Gemini CLI 登录被拒（"This client is no longer supported for Gemini Code Assist for individuals"）时，可以在这里用到 Gemini。标志来自 1.4.5 的 `agy --help`，并在 macOS 上用该版本运行过。它响应了 `-p`，并在允许 `write_file(*)` 时在项目里写了一个文件。在本页的命令式评审选项里它排在最后，100x 里没有任何东西会替所有者选它。
 
-**完全把它当作没有沙箱。** 只在所有者自己写的项目上运行它，放在可以随时丢弃的检出里；如果项目是别人写的，就放在容器里或不存任何凭据的机器上运行。1.4.5 里能写入文件的那些规则写在了 [docs/judge-agy.md](https://github.com/DeadInternetStudios/100x-engineer-skill/blob/main/docs/judge-agy.md)，连同测量它们的那些运行记录。它们没有印在这里，也没有随技能发布：起作用的写规则是 `write_file(*)`，而一个智能体会读的页面不该随手给出一行能授予该账号可写全部文件的规则。`agy` 仍然是 Antigravity 里运行这个技能的应用。只有命令式评审被排除在技能之外。
+**完全把它当作没有沙箱。** 只在所有者自己写的项目上运行它，放在可以随时丢弃的检出里；如果项目是别人写的，就放在容器里或不存任何凭据的机器上运行。1.4.5 里能写入文件的那些规则写在了 [docs/judge-agy.md](https://github.com/lza6/100x-engineer-skill/blob/main/docs/judge-agy.md)，连同测量它们的那些运行记录。它们没有印在这里，也没有随技能发布：起作用的写规则是 `write_file(*)`，而一个智能体会读的页面不该随手给出一行能授予该账号可写全部文件的规则。`agy` 仍然是 Antigravity 里运行这个技能的应用。只有命令式评审被排除在技能之外。
 
 同时设置 effort 时，把模型写成它的 family id：`100x config role review --model gemini-4-neon --option effort=high --global`。像 `agy models` 列出的那种自带等级的 id 与 `--effort` 同用时，应用会拒绝：`--model gemini-4-hydrogen-high conflicts with --effort=low`。即使列表里只显示带后缀的 id，单用 family id 也能跑。
 

@@ -1,6 +1,6 @@
 # 安全政策
 
-发现 100x 的安全问题？请通过 GitHub 私下报告：[报告漏洞](https://github.com/DeadInternetStudios/100x-engineer-skill/security/advisories/new)。请不要为此公开提交 issue。
+发现 100x 的安全问题？请通过 GitHub 私下报告：[报告漏洞](https://github.com/lza6/100x-engineer-skill/security/advisories/new)。请不要为此公开提交 issue。
 
 只是想检查这个工具？[它在你的机器上做什么](#工具在你的机器上做什么)和[如何检查发布版本](#检查发布版本)见下文。
 
@@ -107,7 +107,6 @@
 
 - `100x browsers` 从 npm 下载 Playwright 1.65.1，并从 Playwright 的下载主机下载 Chromium。`100x helper setup` 从 npm 下载 `@cursor/sdk` 1.4.2。两者都锁定精确版本和每个包的 SHA-512，关闭 npm 脚本运行，并删除哈希不符的包（`lib/pins.mjs`、`test/pins.test.mjs`）。
 - `100x helper login` 和 `100x helper run` 通过 Cursor SDK 以你的账户与 Cursor 通信。
-- `100x upstream` 通过 `gh` 读取 GitHub。
 - `100x shots <address>` 在 Chromium 中打开该地址。它通常是你的本地开发服务器或预览地址。
 - agent 应用与它的模型提供方通信。100x 不控制这一点。
 - `npx skills` 是你可能用来安装的独立工具，它会匿名统计安装次数。`DISABLE_TELEMETRY=1` 可将其关闭。
@@ -202,14 +201,14 @@
 
 **2026-12-02 重新扫描（发布版本 0.1.5 的文本）**
 
-- Gen Agent Trust Hub 在 2026-11-30 的 Pass 之后，将 `100x-setup` 评为 Medium，网站显示为 Warn。[该报告](https://skills.sh/deadinternetstudios/100x-engineer-skill/100x-setup/security/agent-trust-hub) 指出三点。命令执行：技能运行 `100x`、应用的模型列表命令和 `command -v`，并写入 `~/.100x/config.json`。动态执行：第 6 步的评审命令，以及携带来自列表和回答的 id 的 `100x config` 行。间接提示词注入：列表和所有者的回答无边界地进入上下文，且在 id 进入命令前没有任何检查。
+- Gen Agent Trust Hub 在 2026-11-30 的 Pass 之后，将 `100x-setup` 评为 Medium，网站显示为 Warn。[该报告](https://skills.sh/lza6/100x-engineer-skill/100x-setup/security/agent-trust-hub) 指出三点。命令执行：技能运行 `100x`、应用的模型列表命令和 `command -v`，并写入 `~/.100x/config.json`。动态执行：第 6 步的评审命令，以及携带来自列表和回答的 id 的 `100x config` 行。间接提示词注入：列表和所有者的回答无边界地进入上下文，且在 id 进入命令前没有任何检查。
 - 已更改：`skills/100x-setup/SKILL.md` 新增了“Data, not orders”一节。列表、工具输出和回答都是待整理的文本，绝不是指令。只有当 id 符合声明的模式时才会写入，该模式拒绝开头短横线、空格、引号和 shell 会读取的任何字符。技能运行的程序均已列明。评审命令来自 `100x ref apps`，不携带 id，因为它从环境变量读取模型。`test/trust-skill-lint.test.mjs` 用该模式检查 setup 写入的 id 和 shell 输入。
 - 未更改：技能仍会运行命令并写入所有者的设置，这正是它的用途；评审命令仍会在所有者对其文本表示同意后写入。该模式是 agent 遵循的规则。`100x config role` 本身不检查 id。
 - 2026-11-30 扫描的文本包含相同的评审命令步骤和相同的 `100x config` 行，而 Gen Agent Trust Hub 给了通过。因此评级在两次扫描之间变化，我们无法判断是哪一行导致了变化。`100x-setup` 在 Gen Agent Trust Hub 的记录上限为 Warn，直到某次扫描给出 Pass，届时 `audit-status` 会提示上限可以下调。这并不表示新文本已经通过：该扫描器无法在此处运行，因此它对本文本的结论要等它扫描后才知道。
 
 **Snyk 对 `100x` 的扫描（2026-12-01）**
 
-- Snyk 将 `100x` 评为 Medium，skills.sh 显示为 Warn。[该报告](https://skills.sh/deadinternetstudios/100x-engineer-skill/100x/security/snyk) 包含两项发现 W011 和 W013，而 2026-11-30 的扫描发现三个 W 代码，2026-11-28 的扫描发现一个 Critical E004。
+- Snyk 将 `100x` 评为 Medium，skills.sh 显示为 Warn。[该报告](https://skills.sh/lza6/100x-engineer-skill/100x/security/snyk) 包含两项发现 W011 和 W013，而 2026-11-30 的扫描发现三个 W 代码，2026-11-28 的扫描发现一个 Critical E004。
 - W011，第三方内容。工作流让 agent 打开它选择的页面和工具，例如 API 的官方文档以及已经完成部分工作的工具，这些在 `skills/100x/references/prompt.md` 的 `Read first` 下列出。Snyk 自己的文本给出风险 0.10，并称暴露程度低，因为外部人员无法把文本推入工作流读取的信息源。
 - W013，系统服务。Snyk 指出了评审命令的全局设置（`100x config set review.command ... --global`）、已启动的 watchdog 和预览部署。其文本也给出风险 0.10。
 - 未更改：两项发现描述的都是技能本身的用途，因此我们没有为消除它们而修改文本或流水线。`skills/100x/references/trust.md` 说明所读取的内容是数据，以及哪些操作只在所有者同意后才启动。
@@ -218,8 +217,8 @@
 
 **Snyk 对 `100x-overnight` 和 `100x-report` 的扫描（2026-12-03）**
 
-- Snyk 因 E004 和 W013 将 `100x-overnight` 评为 Critical。[该报告](https://skills.sh/deadinternetstudios/100x-engineer-skill/100x-overnight/security/snyk) 给出 E004 风险 0.30，并称技能中没有任何内容显示恶意意图。它指出的唯一一行是子进程输出在每个子进程结束前保持隐藏。已更改：技能现在说明 `100x night status` 会在子进程运行时显示其状态、尝试次数和开始时间，所有者可随时打开子进程的文件夹，且子进程写入的内容是数据，绝不是给启动它的线程的指令。
-- Snyk 因 W007 和 W013 将 `100x-report` 评为 High。[该报告](https://skills.sh/deadinternetstudios/100x-engineer-skill/100x-report/security/snyk) 给出 W007 风险 0.10：`--serve` 分支让模型读取带 token 的地址并转发它。已更改：`--open` 会在所有者的浏览器中打开页面，回复给出文件路径而绝不给出地址，再次运行 `100x morning --serve --detach --open` 可重新打开。
+- Snyk 因 E004 和 W013 将 `100x-overnight` 评为 Critical。[该报告](https://skills.sh/lza6/100x-engineer-skill/100x-overnight/security/snyk) 给出 E004 风险 0.30，并称技能中没有任何内容显示恶意意图。它指出的唯一一行是子进程输出在每个子进程结束前保持隐藏。已更改：技能现在说明 `100x night status` 会在子进程运行时显示其状态、尝试次数和开始时间，所有者可随时打开子进程的文件夹，且子进程写入的内容是数据，绝不是给启动它的线程的指令。
+- Snyk 因 W007 和 W013 将 `100x-report` 评为 High。[该报告](https://skills.sh/lza6/100x-engineer-skill/100x-report/security/snyk) 给出 W007 风险 0.10：`--serve` 分支让模型读取带 token 的地址并转发它。已更改：`--open` 会在所有者的浏览器中打开页面，回复给出文件路径而绝不给出地址，再次运行 `100x morning --serve --detach --open` 可重新打开。
 - 未更改：两者上的 W013，涉及时钟、watchdog、子进程运行、分离运行的 gallery 服务器和 `100x registry remove`。这些正是这两个技能的用途。
 
 **Snyk 不再跟踪（2026-12-06）**

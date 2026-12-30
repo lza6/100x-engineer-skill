@@ -40,13 +40,11 @@ test('the README spec links to the English archive and to no removed language', 
   assert.match(all, /docs\/i18n\/README\.en\.md/, 'the language switch links to docs/i18n/README.en.md');
 });
 
-test('the language switch in the spec is the line the Chinese README shows, and the sponsor banner is the Chinese one', () => {
+test('the language switch in the spec is the line the Chinese README shows', () => {
   const line = read('README.md').split('\n').find((l) => l.startsWith('<sub>'));
-  const sponsor = SPEC.blocks.find((block) => block.name === 'sponsor').markdown;
+  const language = SPEC.blocks.find((block) => block.name === 'language').markdown;
   assert.ok(line, 'README.md has its language links');
-  assert.ok(sponsor.includes(line), 'the sponsor block carries the same <sub> language links as README.md');
-  assert.match(sponsor, /docs\/img\/banners\/zh\/sponsors\.png/);
-  assert.match(sponsor, /href="#寻找赞助商"/);
+  assert.equal(language, line, 'the language block is the <sub> line README.md shows');
 });
 
 test('the README can be rebuilt from the spec: every markdown block is in README.md as it is, and the pictures come from the zh folder', () => {

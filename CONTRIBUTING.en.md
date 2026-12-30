@@ -6,7 +6,7 @@ Thanks for helping. Bug reports, fixes, new checks, clearer docs and translation
 
 A security problem is not a bug report. Do not open a public issue for it. [SECURITY.md](SECURITY.md) says how to report it privately.
 
-[Open an issue](https://github.com/DeadInternetStudios/100x-engineer-skill/issues/new/choose) and include:
+[Open an issue](https://github.com/lza6/100x-engineer-skill/issues/new/choose) and include:
 
 - the line you typed, for example `/100x Let me compare any stock with the S&P 500`
 - your agent and model (Claude Code, Cursor, Codex, Pi, OpenCode, Grok or any other app in [docs/harnesses.md](docs/harnesses.md))
@@ -23,7 +23,7 @@ For anything bigger than a fix, like a new mode, a new stage or a change to how 
 ## Make a change
 
 ```bash
-git clone https://github.com/DeadInternetStudios/100x-engineer-skill
+git clone https://github.com/lza6/100x-engineer-skill
 cd 100x-engineer-skill
 ./scripts/install.sh               # links your clone, so your edits are live in your agent
 100x browsers                      # once, for the screenshot and browser tests
@@ -86,20 +86,18 @@ By contributing, you agree that your work is released under the [MIT license](LI
 
 ## Change the README
 
-Edit [readme.spec.json](docs/readme/readme.spec.json). `README.md` (the Chinese text), three local fallback badges, the Trendshift award picture `docs/img/badges/trendshift.webp` and the SVGs in `docs/img/readme` are generated. All three sizes of the two buttons and the eight tiles come from deadinternet.com. Readers without picture support see the checked-in release, Node and license badges. Use a separate local checkout of the studio's `github-readmes-system` project beside this repository. The generator is not distributed through a package registry. The English archive `docs/i18n/README.en.md` is not built by the generator; keep it in step by hand as "Translate the README" below says.
+Edit [readme.spec.json](docs/readme/readme.spec.json). `README.md` (the Chinese text) and the SVGs in `docs/img/readme` are generated from the spec by an outside generator that is not part of this repository. The badges at the top are three local pictures in `docs/img/badges`: release, Node and license. The English archive `docs/i18n/README.en.md` is not built by the generator; keep it in step by hand as "Translate the README" below says.
 
 ```sh
-node ../github-readmes-system/scripts/studio-build.mjs .
 node scripts/readme-tidy.mjs
-node ../github-readmes-system/bin/github-readmes.mjs claims docs/readme/readme.spec.json
 node --test test/readme*.test.mjs
 ```
 
-Check the small and wide pictures, including reduced motion. Leave final periods off display lines. Keep evidence, commands and direct quotes verbatim. Keep the sponsor banner together with the language links. Sponsorship inquiries go to [numbers@deadinternet.com](mailto:numbers@deadinternet.com), the address checked in `test/sponsors.test.mjs`.
+Check the small and wide pictures, including reduced motion. Leave final periods off display lines. Keep evidence, commands and direct quotes verbatim.
 
 ## Translate the README
 
-`README.md` is the Chinese text, and the English original is archived at [docs/i18n/README.en.md](docs/i18n/README.en.md). When a sentence changes, change both: the Chinese page uses the pictures in `docs/img/readme/zh/` and `docs/img/banners/zh/`, the English archive uses those in `docs/img/readme/` and `docs/img/banners/`; the links in each file are relative to its own folder, and the anchors point at the headings that file actually has.
+`README.md` is the Chinese text, and the English original is archived at [docs/i18n/README.en.md](docs/i18n/README.en.md). When a sentence changes, change both: the Chinese page uses the pictures in `docs/img/readme/zh/`, the English archive uses those in `docs/img/readme/`; the links in each file are relative to its own folder, and the anchors point at the headings that file actually has.
 
     node scripts/trust-badges.mjs --check
     node --test test/readme*.test.mjs

@@ -17,7 +17,7 @@ const readme = fs.readFileSync(path.join(dir, 'README.md'), 'utf8');
 const IMAGES = new Set(['.png', '.jpg', '.jpeg', '.gif', '.webp']);
 const TEXT = new Set(['.md', '.json', '.txt', '.tsv', '.yml', '.yaml', '.html', '.css']);
 
-test('plugins/100x is what the build writes from package.json, skills/, LICENSE and NOTICE.md', () => {
+test('plugins/100x is what the build writes from package.json, skills/ and LICENSE', () => {
   assert.deepEqual(pluginProblems(ROOT), [], 'run `node scripts/build-claude-plugin.mjs` and commit the result');
 });
 
@@ -163,7 +163,6 @@ test('a rebuild repairs a plugin folder that holds a stale file, a deleted skill
     };
     put('package.json', JSON.stringify({ version: '1.2.3', license: 'MIT', repository: { url: 'git+https://github.com/o/r.git' }, keywords: ['k'] }));
     put('LICENSE');
-    put('NOTICE.md');
     put('skills/kept/SKILL.md');
     const at = (rel) => path.join(root, PLUGIN_DIR, rel);
     put(`${PLUGIN_DIR}/README.md`, 'mine\n');

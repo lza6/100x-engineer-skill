@@ -25,4 +25,4 @@
 
 ## 报告障碍
 
-[打开一份无障碍报告](https://github.com/DeadInternetStudios/100x-engineer-skill/issues/new?template=accessibility.yml)。说明你当时想做什么、什么挡住了你，以及你使用的辅助技术、浏览器和系统。你不需要知道原因或修复方法。
+[打开一份无障碍报告](https://github.com/lza6/100x-engineer-skill/issues/new?template=accessibility.yml)。说明你当时想做什么、什么挡住了你，以及你使用的辅助技术、浏览器和系统。你不需要知道原因或修复方法。

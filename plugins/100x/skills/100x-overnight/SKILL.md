@@ -4,9 +4,9 @@ description: "Use for /100x-overnight, or when the owner is leaving and wants fi
 license: MIT
 compatibility: "Needs the 100x command line tool on PATH (Node 22 or newer, and git) and the other skills of the 100x suite that this one names. Loads in any app that reads a SKILL.md folder; the installer knows 74 of them and docs/harnesses.md lists each app's folder. The owner installs the tool from the pinned release named in docs/install.md of the repository, whose commands check its SHA-256 first, and the agent installs nothing. Browser checks use Playwright, which `100x browsers` installs."
 metadata:
-  author: "DeadInternetStudios"
+  author: "lza6"
   version: "0.2.2"
-  repository: "https://github.com/DeadInternetStudios/100x-engineer-skill"
+  repository: "https://github.com/lza6/100x-engineer-skill"
 ---
 
 # Overnight

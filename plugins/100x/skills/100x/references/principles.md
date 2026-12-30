@@ -1,6 +1,6 @@
 # Working principles
 
-The stance in the main skill rests on these. Each says what it means in a 100x run and where it bites. They come from pstack (MIT), condensed and reworded for prototypes. `NOTICE.md` has the credit.
+The stance in the main skill rests on these. Each says what it means in a 100x run and where it bites. They are condensed and reworded for prototypes.
 
 1. **Experience first.** Choose what the user feels over what is easy to build. A few polished things beat many rough ones. Core, depth, polish.
 2. **Make cutting cheap.** Over-building is fine while every extra comes out with a one line change. Build, depth.

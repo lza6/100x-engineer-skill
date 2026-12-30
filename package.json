@@ -31,11 +31,11 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/DeadInternetStudios/100x-engineer-skill.git"
+    "url": "git+https://github.com/lza6/100x-engineer-skill.git"
   },
-  "homepage": "https://github.com/DeadInternetStudios/100x-engineer-skill#readme",
+  "homepage": "https://github.com/lza6/100x-engineer-skill#readme",
   "bugs": {
-    "url": "https://github.com/DeadInternetStudios/100x-engineer-skill/issues"
+    "url": "https://github.com/lza6/100x-engineer-skill/issues"
   },
   "files": [
     "bin",
@@ -44,8 +44,6 @@
     "vendor",
     "evals",
     "scripts/install.sh",
-    "NOTICE.md",
-    "docs/upstream.md",
     "dsh"
   ],
   "keywords": [

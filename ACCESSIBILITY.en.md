@@ -25,4 +25,4 @@ It does not cover the coding agent you run 100x in, or the apps 100x builds for 
 
 ## Report a barrier
 
-[Open an accessibility report](https://github.com/DeadInternetStudios/100x-engineer-skill/issues/new?template=accessibility.yml). Say what you were trying to do, what got in the way, and which assistive technology, browser and system you use. You don't need to know the cause or the fix.
+[Open an accessibility report](https://github.com/lza6/100x-engineer-skill/issues/new?template=accessibility.yml). Say what you were trying to do, what got in the way, and which assistive technology, browser and system you use. You don't need to know the cause or the fix.

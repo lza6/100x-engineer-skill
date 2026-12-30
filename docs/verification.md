@@ -53,7 +53,7 @@
 
 ## 一次通过能掩盖什么
 
-一项检查通过了，在你亲眼见它失败之前说明不了什么。[Plain Reckoner](https://plainreckoner.com/blog/100x-engineer-skill-formal-verification-test/) 从外部测试了本技能。它的报告在一次 100x 运行里植入 92 个单处编辑缺陷，检查抓住 85 个，漏掉 7 个。它还追查到一个漏网案例来自随附的示例。那个示例放过了小数支付且从不尝试小数，所以去掉它的 `Number.isInteger` 测试照样通过（[issue 26](https://github.com/DeadInternetStudios/100x-engineer-skill/issues/26)）。这七个漏网案例分三种形态。
+一项检查通过了，在你亲眼见它失败之前说明不了什么。一次外部测试在一次 100x 运行里植入 92 个单处编辑缺陷，检查抓住 85 个，漏掉 7 个。它还追查到一个漏网案例来自随附的示例。那个示例放过了小数支付且从不尝试小数，所以去掉它的 `Number.isInteger` 测试照样通过。这七个漏网案例分三种形态。
 
 <p align="center">
   <picture>

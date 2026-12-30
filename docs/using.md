@@ -60,6 +60,6 @@
 
 - `100x text lint` 检查用词。`100x shots` 保存屏幕显示过的每个字符串，这样打磨轮次和填充轮次检查的是人读到的东西，而不是源代码。`100x validate --prose` 对技能自身的文件运行同样的检查。
 
-`unslop-design` 是另一个独立技能，位于[它自己的仓库](https://github.com/DeadInternetStudios/unslop-design)。100x 不附带它也不运行它。如果你需要，就从那里安装。
+`unslop-design` 是另一个独立技能。100x 不附带它也不运行它。
 
 帮手技能变更后，运行 `node scripts/vendor-companions.mjs` 来固定它的新提交。`--check` 会说明 `vendor/` 是否仍与 `vendor/companions.json` 一致。

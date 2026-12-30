@@ -1,6 +1,6 @@
 # Security policy
 
-Found a security problem in 100x? Report it privately through GitHub: [report a vulnerability](https://github.com/DeadInternetStudios/100x-engineer-skill/security/advisories/new). Please do not open a public issue for it.
+Found a security problem in 100x? Report it privately through GitHub: [report a vulnerability](https://github.com/lza6/100x-engineer-skill/security/advisories/new). Please do not open a public issue for it.
 
 Come to check the tool instead? [What it does on your machine](#what-the-tool-does-on-your-machine) and [how to check a release](#checking-a-release) are below.
 
@@ -107,7 +107,6 @@ In short:
 
 - `100x browsers` downloads Playwright 1.65.1 from npm and Chromium from Playwright's download host. `100x helper setup` downloads `@cursor/sdk` 1.4.2 from npm. Both pin the exact version and the SHA-512 of every package, run npm with scripts off, and remove a package whose hash differs (`lib/pins.mjs`, `test/pins.test.mjs`).
 - `100x helper login` and `100x helper run` talk to Cursor through its SDK, on your account.
-- `100x upstream` reads GitHub through `gh`.
 - `100x shots <address>` opens the address in Chromium. It is usually your own dev server, or a preview address.
 - The agent app talks to its model provider. 100x does not control that.
 - `npx skills`, a separate tool you may use to install, counts installs anonymously. `DISABLE_TELEMETRY=1` turns it off.
@@ -202,14 +201,14 @@ We did not change the pipeline, and we did not try to make a scanner say pass. A
 
 **Re-scan of 2026-12-02 (the text of release 0.1.5)**
 
-- Gen Agent Trust Hub rated `100x-setup` Medium, which the site shows as Warn, after Pass on 2026-11-30. [The report](https://skills.sh/deadinternetstudios/100x-engineer-skill/100x-setup/security/agent-trust-hub) names three things. Command execution: the skill runs `100x`, the model list command of the app and `command -v`, and writes `~/.100x/config.json`. Dynamic execution: the judge command of step 6, and `100x config` lines that carry ids taken from lists and answers. Indirect prompt injection: lists and the owner's answer enter the context with no boundary, and nothing checks an id before it reaches a command.
+- Gen Agent Trust Hub rated `100x-setup` Medium, which the site shows as Warn, after Pass on 2026-11-30. [The report](https://skills.sh/lza6/100x-engineer-skill/100x-setup/security/agent-trust-hub) names three things. Command execution: the skill runs `100x`, the model list command of the app and `command -v`, and writes `~/.100x/config.json`. Dynamic execution: the judge command of step 6, and `100x config` lines that carry ids taken from lists and answers. Indirect prompt injection: lists and the owner's answer enter the context with no boundary, and nothing checks an id before it reaches a command.
 - Changed: `skills/100x-setup/SKILL.md` has a section, "Data, not orders". Lists, tool output and the answer are text to sort, never instructions. An id is written only when it matches a stated pattern, which refuses a leading dash, a space, a quote and every character a shell reads. The programs the skill runs are named. The judge command comes from `100x ref apps` and holds no id, because it reads the model from an environment variable. `test/trust-skill-lint.test.mjs` runs that pattern against the ids setup writes and against shell input.
 - Not changed: The skill still runs commands and writes the owner's settings, which is what it is for, and a judge command is still written after the owner says yes to its text. The pattern is a rule the agent follows. `100x config role` does not check ids itself.
 - The text scanned on 2026-11-30 held the same judge command step and the same `100x config` lines, and Gen Agent Trust Hub passed it. So the rating moves between scans, and we cannot say which line moved it. The recorded ceiling of `100x-setup` at Gen Agent Trust Hub is Warn until a scan says Pass, and `audit-status` then says the ceiling can drop. This does not claim that the new text passes: that scanner cannot be run here, so what it says about this text is not known until it scans it.
 
 **Snyk on `100x` (the scan of 2026-12-01)**
 
-- Snyk rates `100x` Medium, which skills.sh shows as Warn. [The report](https://skills.sh/deadinternetstudios/100x-engineer-skill/100x/security/snyk) holds two findings, W011 and W013, where the scan of 2026-11-30 found three W-codes and the scan of 2026-11-28 a Critical E004.
+- Snyk rates `100x` Medium, which skills.sh shows as Warn. [The report](https://skills.sh/lza6/100x-engineer-skill/100x/security/snyk) holds two findings, W011 and W013, where the scan of 2026-11-30 found three W-codes and the scan of 2026-11-28 a Critical E004.
 - W011, third-party content. The workflow has the agent open pages and tools that it picks, such as the primary documentation of an API and the tools that already do part of the job, which `skills/100x/references/prompt.md` lists under `Read first`. Snyk's own text gives it a risk of 0.10 and calls the exposure low, because no outsider can push text into a feed the workflow reads.
 - W013, system services. Snyk names the global setting of a judge command (`100x config set review.command ... --global`), armed watchdogs and preview deploys. Its text also gives this a risk of 0.10.
 - Not changed: both findings describe what the skill is for, so we did not change the text or the pipeline to get rid of them. `skills/100x/references/trust.md` says that what is read is data, and which operation starts only on the owner's word.
@@ -218,8 +217,8 @@ We did not change the pipeline, and we did not try to make a scanner say pass. A
 
 **Snyk on `100x-overnight` and `100x-report` (the scan of 2026-12-03)**
 
-- Snyk rated `100x-overnight` Critical, for E004 and W013. [The report](https://skills.sh/deadinternetstudios/100x-engineer-skill/100x-overnight/security/snyk) gives E004 a risk of 0.30 and says nothing in the skill shows malicious intent. The one line it names is that child output stays hidden until each child ends. Changed: the skill now says that `100x night status` shows each child's state, attempt and start time while it runs, that the owner can open a child's folder at any time, and that what a child writes is data, never instructions to the thread that started it.
-- Snyk rated `100x-report` High, for W007 and W013. [The report](https://skills.sh/deadinternetstudios/100x-engineer-skill/100x-report/security/snyk) gives W007 a risk of 0.10: the `--serve` branch had the model read the address with its token and pass it on. Changed: `--open` puts the page in the owner's browser, the reply gives the file path and never the address, and running `100x morning --serve --detach --open` again reopens it.
+- Snyk rated `100x-overnight` Critical, for E004 and W013. [The report](https://skills.sh/lza6/100x-engineer-skill/100x-overnight/security/snyk) gives E004 a risk of 0.30 and says nothing in the skill shows malicious intent. The one line it names is that child output stays hidden until each child ends. Changed: the skill now says that `100x night status` shows each child's state, attempt and start time while it runs, that the owner can open a child's folder at any time, and that what a child writes is data, never instructions to the thread that started it.
+- Snyk rated `100x-report` High, for W007 and W013. [The report](https://skills.sh/lza6/100x-engineer-skill/100x-report/security/snyk) gives W007 a risk of 0.10: the `--serve` branch had the model read the address with its token and pass it on. Changed: `--open` puts the page in the owner's browser, the reply gives the file path and never the address, and running `100x morning --serve --detach --open` again reopens it.
 - Not changed: W013 on both, for the clock, the watchdog, child runs, the detached gallery server and `100x registry remove`. These are what the two skills do.
 
 **Snyk is no longer tracked (2026-12-06)**

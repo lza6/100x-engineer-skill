@@ -6,10 +6,10 @@
   "description": "让你的智能体把活干完并拿出证据：一个修复附上修前修后的 bug 复现，一个用过也评审过的功能，或把一句话做成的成品。需要另外安装 100x 命令行工具。",
   "author": {
     "name": "Dead Internet Studios",
-    "url": "https://github.com/DeadInternetStudios"
+    "url": "https://github.com/lza6"
   },
-  "homepage": "https://github.com/DeadInternetStudios/100x-engineer-skill",
-  "repository": "https://github.com/DeadInternetStudios/100x-engineer-skill",
+  "homepage": "https://github.com/lza6/100x-engineer-skill",
+  "repository": "https://github.com/lza6/100x-engineer-skill",
   "license": "MIT",
   "keywords": [
     "agent-skills",

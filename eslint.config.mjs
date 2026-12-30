@@ -20,7 +20,7 @@ export default [
     },
   },
   {
-    files: ['lib/matrix.mjs', 'lib/page-checks.mjs', 'scripts/readme-banners.mjs', 'scripts/readme-picture.mjs', 'test/morning.test.mjs', 'test/report-page.test.mjs', 'site/scripts/verify-e2e.mjs', 'site/scripts/verify-ui-deep.mjs'],
+    files: ['lib/matrix.mjs', 'lib/page-checks.mjs', 'scripts/readme-picture.mjs', 'test/morning.test.mjs', 'test/report-page.test.mjs', 'site/scripts/verify-e2e.mjs', 'site/scripts/verify-ui-deep.mjs'],
     languageOptions: { globals: browser },
   },
   {

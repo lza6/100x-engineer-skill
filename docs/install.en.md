@@ -1,6 +1,6 @@
 # Install, in full
 
-The short version is in the [README](../README.md#安装). To install one file with a checksum you can read first, go to [Install a pinned release](#install-a-pinned-release). This page has every option and every file the installer touches.
+The short version is in the [README](../README.md#安装). To install one file with a checksum you can read first, go to [Install a pinned release](#install-a-pinned-release). This page has every option and every file the installer touches. To update an existing install, see [Updating](#updating).
 
 100x is two parts. The skills are folders an agent reads. They call one command line tool, `100x`, for what a prompt cannot do: the clock, the screenshots, the judge, the checks and the report. Both parts are in this repo. You need Node 22 or newer. Playwright is found in the project or in `~/.100x`. If neither has it, `100x browsers` installs it into `~/.100x`.
 
@@ -123,3 +123,80 @@ npx skills update -g                                                  # bring th
 The `skills` tool installs skills and nothing else, so the `100x` tool still has to come from one of the two ways above. Run `100x install` after it: it sees the copies, reports `present`, and does not touch them. `100x doctor` says whether each copy holds the same files as the checkout the tool runs from, because a skill written for a newer tool can call a command an older one does not have.
 
 Every skill is complete in its own folder, so one installed alone is not broken. It names the other skills by their names and prints the guides they share with `100x ref <name>`, and `100x validate` fails on any skill that points at a file outside its own folder. The `skills` tool counts installs anonymously. `DISABLE_TELEMETRY=1` turns that off.
+
+## Updating
+
+100x keeps moving. How you update depends on how you installed: you update the way you installed. Run `100x doctor` once before you start and note what it says; run it again afterwards and check every row is `ok`.
+
+### Tell which install you have
+
+`~/.100x/repo` holds one line: the folder the links point at. Look at where it is:
+
+- a clone with a `.git` folder → [From a clone](#from-a-clone).
+- `~/.100x/pkg` → the package copy, see [The package copy](#the-package-copy).
+- in npm's global `node_modules` (`npm ls -g 100x-engineer-skill` finds it) → [From a pinned release](#from-a-pinned-release).
+- in npm's `_npx` cache → an install made by an older `npx` run. `100x doctor` reports it as `npx cache`; run the `100x install --copy --force` it names to move to the copy, then use [The package copy](#the-package-copy).
+
+`100x doctor` names the two remaining cases: a skill under `~/.agents/skills` that says `is a copy` came from skills.sh, so see [skills.sh copies](#skillssh-copies); a missing or conflicting link gets the command to run on its row.
+
+### From a clone
+
+```bash
+cd <your 100x clone>
+git pull
+100x doctor
+```
+
+The skills and the `100x` command are links into that clone (junctions and launchers on Windows), so what `git pull` brings in is live at once.
+
+### From a pinned release
+
+Find the new version on the [releases page](https://github.com/lza6/100x-engineer-skill/releases), download it, check the SHA-256 and run `npm install -g` with the commands in [Install a pinned release](#install-a-pinned-release), then:
+
+```bash
+100x install
+100x doctor
+```
+
+`npm update -g` does not find a new version: the package comes from a file, not from the registry.
+
+### skills.sh copies
+
+```bash
+npx skills update -g
+100x doctor
+```
+
+`skills` updates only the 14 skill folders it copied into `~/.agents/skills`; it does not update the `100x` command itself. Update the tool as in [From a clone](#from-a-clone) or [From a pinned release](#from-a-pinned-release), then run `100x install` once more so it sees the new version.
+
+### The package copy
+
+Download, check and install the new release with the commands in [Install a pinned release](#install-a-pinned-release), then run:
+
+```bash
+100x install --copy
+100x doctor
+```
+
+`~/.100x/pkg` is replaced as a whole: the old package or the new one, never half of each. Files you edited inside `~/.100x/pkg` are gone after the update; keep your settings in `~/.100x/config.json` and `~/.100x/profile.md`, which updates keep.
+
+### Let your agent do it
+
+Paste this into your agent:
+
+```text
+Update 100x to the latest release. Follow the "Updating" section of
+https://github.com/lza6/100x-engineer-skill/blob/main/docs/install.md : work out how 100x is installed
+on this machine (a clone, a pinned release, copies from skills.sh, or the package copy in ~/.100x/pkg),
+run that case's commands, check the SHA-256 of any downloaded tarball before installing it and stop if it
+does not match, then run `100x doctor` and show me the result.
+```
+
+The same prompt in Chinese:
+
+```text
+更新 100x 到最新版本。按 https://github.com/lza6/100x-engineer-skill/blob/main/docs/install.md 里「更新」一节做：
+先判断这台机器上的 100x 是怎么装的（克隆、固定版本的发布包、skills.sh 副本，还是 ~/.100x/pkg 副本），
+再运行对应那一组的命令。下载到的发布包在安装前必须先核对 SHA-256，对不上就停下来告诉我。
+最后运行 100x doctor，把结果原样告诉我。
+```

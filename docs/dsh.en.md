@@ -9,7 +9,7 @@ The bundle is made for DSH `>=0.3.0-rc.4 <0.4.0`. It was tested on DSH `0.3.0-rc
 Open **Plugins** in DSH and add `100x-engineer-skill` (once the marketplace lists it), or install it from a terminal:
 
 ```bash
-dsh plugin --profile desktop add github:DeadInternetStudios/100x-engineer-skill
+dsh plugin --profile desktop add github:lza6/100x-engineer-skill
 ```
 
 Use your own profile name in place of `desktop` if you run DSH in another one. Restart DSH, then start a 100x brief in a chat. For example, type `100x` and ask for a small status page for this project.

@@ -9,7 +9,7 @@ import { ROOT } from './helpers.mjs';
 const read = (...parts) => fs.readFileSync(path.join(ROOT, ...parts), 'utf8');
 const doc = read('SECURITY.md');
 const pkg = JSON.parse(read('package.json'));
-const repo = pkg.repository?.url?.match(/github\.com[/:]([^/]+\/[^/.]+)/)?.[1] ?? 'DeadInternetStudios/100x-engineer-skill';
+const repo = pkg.repository?.url?.match(/github\.com[/:]([^/]+\/[^/.]+)/)?.[1] ?? 'lza6/100x-engineer-skill';
 
 const slug = (heading) => heading.trim().toLowerCase().replace(/[^\p{L}\p{M}\p{N}\s_-]/gu, '').replace(/\s/g, '-');
 const anchors = (text) => new Set([...text.matchAll(/^#{1,6}\s+(.+?)\s*$/gm)].map((hit) => slug(hit[1])));

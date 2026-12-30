@@ -8,7 +8,7 @@
 
 所有者会用编码智能体构建许多项目，并因原型做得不好而放弃其中大部分。100x 是一个在单一会话线程中运行的技能，能把一份任务书变成值得保留的原型。它把精力花在所有者必然反复迭代的地方（视觉效果、功能、问题解决），测试每个应用唯一至关重要的那件事，从另一个模型获得一次评审，并留下一张晨报页面来比较多次夜间运行。
 
-它保留了 pstack（MIT，固定于 `docs/upstream.md`）的决策纪律，并舍弃了其子智能体机制、其以 PR 收尾的惯例，以及什么都测的习惯。
+它保留了决策日志的纪律，并舍弃了子智能体机制、以 PR 收尾的惯例，以及什么都测的习惯。
 
 ## 完成判定
 
@@ -71,7 +71,7 @@
 
 ## CLI
 
-`100x init|install|config|clock|log|status|handoff|run|shots|port|prompt|proof|ref|verify|brief|review-call|review-run|review-verify|helper|solo|triage|eval|report|finish|registry|morning|night|watchdog|upstream|browsers|text|doctor|validate`。运行 `100x help` 查看旗标。
+`100x init|install|config|clock|log|status|handoff|run|shots|port|prompt|proof|ref|verify|brief|review-call|review-run|review-verify|helper|solo|triage|eval|report|finish|registry|morning|night|watchdog|browsers|text|doctor|validate`。运行 `100x help` 查看旗标。
 
 ## 护栏
 
