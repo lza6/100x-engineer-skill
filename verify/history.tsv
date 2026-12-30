@@ -1956,3 +1956,13 @@ ts	id	event	commit	hash	note	result
 2026-12-29T08:32:09Z	uninstall-restores	mutate	52a9995	29ffbeaf7a59c785	killed 1, survived 0, invalid 0. 1 planted. Report in verify/mutation/uninstall-restores.txt	killed 1 of 1
 2026-12-29T08:36:08Z	uninstall-twice-changes-nothing	mutate	52a9995	29ffbeaf7a59c785	killed 1, survived 0, invalid 0. 1 planted. Report in verify/mutation/uninstall-twice-changes-nothing.txt	killed 1 of 1
 2026-12-29T08:40:27Z	writes-only-its-roots	mutate	52a9995	29ffbeaf7a59c785	killed 1, survived 0, invalid 0. 1 planted. Report in verify/mutation/writes-only-its-roots.txt	killed 1 of 1
+2026-12-30T17:52:54Z	brief-boundary	run	48e62e0	51e10097fdc017ed	exit 0, 4 s	holds
+2026-12-30T17:52:58Z	brief-markers	run	48e62e0	519918003f58d599	exit 0, 2.4 s	holds
+2026-12-30T17:53:01Z	finding-detail-own	run	48e62e0	d9fc11a09a4764fc	exit 0, 0.7 s	holds
+2026-12-30T17:53:02Z	brief-forged-mark	run	48e62e0	688c9626990b73b8	exit 0, 2.3 s	holds
+2026-12-30T17:53:05Z	triage-id-case	run	48e62e0	a9242dc02f79460b	exit 0, 0.5 s	holds
+2026-12-30T17:53:30Z	brief-boundary	sync	48e62e0	51e10097fdc017ed	read the diff: buildBrief gains one static Two axes section before the rubric; quoted-block fencing, finding parsing and triage parsing are untouched; verify run passes on the new code	holds
+2026-12-30T17:53:31Z	brief-markers	sync	48e62e0	519918003f58d599	read the diff: buildBrief gains one static Two axes section before the rubric; quoted-block fencing, finding parsing and triage parsing are untouched; verify run passes on the new code	holds
+2026-12-30T17:53:31Z	finding-detail-own	sync	48e62e0	d9fc11a09a4764fc	read the diff: buildBrief gains one static Two axes section before the rubric; quoted-block fencing, finding parsing and triage parsing are untouched; verify run passes on the new code	holds
+2026-12-30T17:53:31Z	brief-forged-mark	sync	48e62e0	688c9626990b73b8	read the diff: buildBrief gains one static Two axes section before the rubric; quoted-block fencing, finding parsing and triage parsing are untouched; verify run passes on the new code	holds
+2026-12-30T17:53:31Z	triage-id-case	sync	48e62e0	a9242dc02f79460b	read the diff: buildBrief gains one static Two axes section before the rubric; quoted-block fencing, finding parsing and triage parsing are untouched; verify run passes on the new code	holds
