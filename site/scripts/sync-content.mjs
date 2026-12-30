@@ -17,7 +17,7 @@ const REPO_BLOB = 'https://github.com/lza6/100x-engineer-skill/blob/main/';
 const GROUPS = [
   { id: 'start', zh: '入门', en: 'Getting started', items: ['install', 'harnesses', 'using'] },
   { id: 'core', zh: '核心', en: 'Core', items: ['pipeline', 'verification', 'plans-and-setup', 'settings'] },
-  { id: 'reference', zh: '参考', en: 'Reference', items: ['cli', 'judge-commands', 'judge-agy', 'dsh', 'design', 'built-with', 'contributing'] },
+  { id: 'reference', zh: '参考', en: 'Reference', items: ['cli', 'troubleshooting', 'judge-commands', 'judge-agy', 'dsh', 'design', 'built-with', 'contributing'] },
   { id: 'examples', zh: '示例', en: 'Examples', items: ['examples/fix-receipt', 'examples/stock-comparison-prompt', 'examples/budget-app-prompt', 'examples/readme-review'] },
 ];
 
@@ -31,6 +31,7 @@ const DESCRIPTIONS = {
     'plans-and-setup': '推荐的 Claude Code 设置、lite 预设，以及各套餐的配置方式。',
     settings: '所有配置键与默认值。',
     cli: '每个 100x 命令，以及文件存放的位置。',
+    troubleshooting: '装不上、技能不出现、doctor 报红、评审不可用，或命令以 2、3 退出时，按现象找下一步。',
     'judge-commands': '把评审作为命令使用时的作者笔记。',
     'judge-agy': 'agy 评审命令的用法。',
     dsh: '在 DeepSeek Harness 里安装与使用 100x。',
@@ -51,6 +52,7 @@ const DESCRIPTIONS = {
     'plans-and-setup': 'Recommended Claude Code settings, the lite preset, and how to configure each plan.',
     settings: 'Every configuration key and its default.',
     cli: 'Every 100x command, and where files live.',
+    troubleshooting: 'What to do next when an install fails, a skill does not show up, doctor is red, the judge is unavailable, or a command exits 2 or 3.',
     'judge-commands': 'Author notes on the judge as a command.',
     'judge-agy': 'How to use the agy judge command.',
     dsh: 'Install and use 100x inside DeepSeek Harness.',
