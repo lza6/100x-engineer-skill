@@ -1,0 +1,78 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'"><title>排障：现象与下一步 · 100x 工程技能</title><meta name="description" content="装不上、技能不出现、doctor 报红、评审不可用，或命令以 2、3 退出时，按现象找下一步。"><link rel="canonical" href="https://lza6.github.io/100x-engineer-skill/docs/troubleshooting/"><link rel="alternate" hreflang="zh-CN" href="https://lza6.github.io/100x-engineer-skill/docs/troubleshooting/"><link rel="alternate" hreflang="en" href="https://lza6.github.io/100x-engineer-skill/en/docs/troubleshooting/"><link rel="alternate" hreflang="x-default" href="https://lza6.github.io/100x-engineer-skill/docs/troubleshooting/"><meta property="og:type" content="article"><meta property="og:site_name" content="100x 工程技能"><meta property="og:title" content="排障：现象与下一步 · 100x 工程技能"><meta property="og:description" content="装不上、技能不出现、doctor 报红、评审不可用，或命令以 2、3 退出时，按现象找下一步。"><meta property="og:url" content="https://lza6.github.io/100x-engineer-skill/docs/troubleshooting/"><meta property="og:locale" content="zh_CN"><meta property="og:locale:alternate" content="en_US"><meta property="og:image" content="https://lza6.github.io/100x-engineer-skill/img/brand/social-preview.png"><meta property="og:image:width" content="1280"><meta property="og:image:height" content="640"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="排障：现象与下一步 · 100x 工程技能"><meta name="twitter:description" content="装不上、技能不出现、doctor 报红、评审不可用，或命令以 2、3 退出时，按现象找下一步。"><meta name="twitter:image" content="https://lza6.github.io/100x-engineer-skill/img/brand/social-preview.png"><meta name="theme-color" content="#f5f2ea" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#0b1220" media="(prefers-color-scheme: dark)"><meta name="color-scheme" content="light dark"><link rel="icon" type="image/png" href="/100x-engineer-skill/img/brand/mask.png"><script type="application/ld+json">[{"@context":"https://schema.org","@type":"TechArticle","headline":"排障：现象与下一步","description":"装不上、技能不出现、doctor 报红、评审不可用，或命令以 2、3 退出时，按现象找下一步。","inLanguage":"zh-CN","url":"https://lza6.github.io/100x-engineer-skill/docs/troubleshooting/","mainEntityOfPage":"https://lza6.github.io/100x-engineer-skill/docs/troubleshooting/","isPartOf":{"@type":"WebSite","name":"100x 工程技能","url":"https://lza6.github.io/100x-engineer-skill/"}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"100x 工程技能","item":"https://lza6.github.io/100x-engineer-skill/"},{"@type":"ListItem","position":2,"name":"文档","item":"https://lza6.github.io/100x-engineer-skill/docs/"},{"@type":"ListItem","position":3,"name":"排障：现象与下一步","item":"https://lza6.github.io/100x-engineer-skill/docs/troubleshooting/"}]}]</script><meta name="astro-view-transitions-enabled" content="true"><meta name="astro-view-transitions-fallback" content="animate"><script type="module" src="/100x-engineer-skill/_astro/ClientRouter.astro_astro_type_script_index_0_lang.BAKxR_9d.js"></script><link rel="stylesheet" href="/100x-engineer-skill/_astro/BaseLayout.CtPXB-aV.css"></head><body><a class="skip-link" href="#main">跳到正文</a><header class="site-header"><div class="wrap header-row"><a class="brand" href="/100x-engineer-skill/"><span class="brand-mark" aria-hidden="true">100</span><span>100x 工程技能</span></a><nav class="nav" aria-label="主导航"><a href="/100x-engineer-skill/docs/" aria-current="page">文档</a><a href="https://github.com/lza6/100x-engineer-skill" rel="noopener noreferrer">GitHub</a><a class="lang-switch" href="/100x-engineer-skill/en/docs/troubleshooting/" hreflang="en" lang="en">English</a></nav></div></header><main id="main" tabindex="-1"><div class="wrap doc-grid"><nav class="sidebar" aria-label="文档导航"><div class="side-group"><p class="side-title">入门</p><ul><li><a href="/100x-engineer-skill/docs/install/">完整安装</a></li><li><a href="/100x-engineer-skill/docs/harnesses/">支持的应用</a></li><li><a href="/100x-engineer-skill/docs/using/">使用 100x</a></li><li><a href="/100x-engineer-skill/docs/cookbook/">常见任务怎么开口</a></li></ul></div><div class="side-group"><p class="side-title">核心</p><ul><li><a href="/100x-engineer-skill/docs/pipeline/">流水线</a></li><li><a href="/100x-engineer-skill/docs/verification/">形式化验证</a></li><li><a href="/100x-engineer-skill/docs/plans-and-setup/">设置与套餐</a></li><li><a href="/100x-engineer-skill/docs/settings/">设置</a></li><li><a href="/100x-engineer-skill/docs/anti-patterns/">反例对照：三个失败模式</a></li></ul></div><div class="side-group"><p class="side-title">参考</p><ul><li><a href="/100x-engineer-skill/docs/cli/">CLI 与文件位置</a></li><li><a href="/100x-engineer-skill/docs/troubleshooting/" aria-current="page">排障：现象与下一步</a></li><li><a href="/100x-engineer-skill/docs/judge-commands/">作为命令的评审（作者笔记）</a></li><li><a href="/100x-engineer-skill/docs/judge-agy/">agy 评审命令</a></li><li><a href="/100x-engineer-skill/docs/dsh/">DeepSeek Harness</a></li><li><a href="/100x-engineer-skill/docs/design/">100x 的设计</a></li><li><a href="/100x-engineer-skill/docs/built-with/">用 100x 构建</a></li><li><a href="/100x-engineer-skill/docs/contributing/">技能内部与仓库验证</a></li><li><a href="/100x-engineer-skill/docs/glossary/">术语表</a></li></ul></div><div class="side-group"><p class="side-title">示例</p><ul><li><a href="/100x-engineer-skill/docs/examples/fix-receipt/">一次修复的真实回执</a></li><li><a href="/100x-engineer-skill/docs/examples/stock-comparison-prompt/">100x 从一句请求写出什么</a></li><li><a href="/100x-engineer-skill/docs/examples/budget-app-prompt/">100x 面对一条很糟的提示词会怎么做</a></li><li><a href="/100x-engineer-skill/docs/examples/readme-review/">一次真实的评审：这份 README</a></li></ul></div></nav><details class="mobile-nav"><summary>文档导航</summary><nav class="sidebar" aria-label="文档导航"><div class="side-group"><p class="side-title">入门</p><ul><li><a href="/100x-engineer-skill/docs/install/">完整安装</a></li><li><a href="/100x-engineer-skill/docs/harnesses/">支持的应用</a></li><li><a href="/100x-engineer-skill/docs/using/">使用 100x</a></li><li><a href="/100x-engineer-skill/docs/cookbook/">常见任务怎么开口</a></li></ul></div><div class="side-group"><p class="side-title">核心</p><ul><li><a href="/100x-engineer-skill/docs/pipeline/">流水线</a></li><li><a href="/100x-engineer-skill/docs/verification/">形式化验证</a></li><li><a href="/100x-engineer-skill/docs/plans-and-setup/">设置与套餐</a></li><li><a href="/100x-engineer-skill/docs/settings/">设置</a></li><li><a href="/100x-engineer-skill/docs/anti-patterns/">反例对照：三个失败模式</a></li></ul></div><div class="side-group"><p class="side-title">参考</p><ul><li><a href="/100x-engineer-skill/docs/cli/">CLI 与文件位置</a></li><li><a href="/100x-engineer-skill/docs/troubleshooting/" aria-current="page">排障：现象与下一步</a></li><li><a href="/100x-engineer-skill/docs/judge-commands/">作为命令的评审（作者笔记）</a></li><li><a href="/100x-engineer-skill/docs/judge-agy/">agy 评审命令</a></li><li><a href="/100x-engineer-skill/docs/dsh/">DeepSeek Harness</a></li><li><a href="/100x-engineer-skill/docs/design/">100x 的设计</a></li><li><a href="/100x-engineer-skill/docs/built-with/">用 100x 构建</a></li><li><a href="/100x-engineer-skill/docs/contributing/">技能内部与仓库验证</a></li><li><a href="/100x-engineer-skill/docs/glossary/">术语表</a></li></ul></div><div class="side-group"><p class="side-title">示例</p><ul><li><a href="/100x-engineer-skill/docs/examples/fix-receipt/">一次修复的真实回执</a></li><li><a href="/100x-engineer-skill/docs/examples/stock-comparison-prompt/">100x 从一句请求写出什么</a></li><li><a href="/100x-engineer-skill/docs/examples/budget-app-prompt/">100x 面对一条很糟的提示词会怎么做</a></li><li><a href="/100x-engineer-skill/docs/examples/readme-review/">一次真实的评审：这份 README</a></li></ul></div></nav></details><article class="doc"><nav class="breadcrumb" aria-label="面包屑"><a href="/100x-engineer-skill/docs/">文档</a><span aria-hidden="true">/</span><span>排障：现象与下一步</span></nav><h1>排障：现象与下一步</h1><div class="prose"><p>按现象找下一步。安装和工具的问题，先跑一次 <code>100x doctor</code>，它会逐项说明哪个检查失败、怎么修。返回 <a href="/100x-engineer-skill/">README</a>。</p>
+<table>
+<thead>
+<tr>
+<th>现象</th>
+<th>先做</th>
+<th>命令或去处</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>终端说找不到 <code>100x</code></td>
+<td>确认装过，且 <code>~/.local/bin</code> 在 PATH 里；再跑一次安装器</td>
+<td><code>100x install</code>；<a href="/100x-engineer-skill/docs/install/">完整安装</a></td>
+</tr>
+<tr>
+<td>智能体里看不到 100x 的技能</td>
+<td>重新跑安装器；应用有自己的技能文件夹时加 <code>--also &lt;id&gt;</code>（不知道 id 看应用页，<code>--also all</code> 会找本机每个应用）；装完新开会话或重启应用</td>
+<td><code>100x install --also &lt;id&gt;</code>；<a href="/100x-engineer-skill/docs/harnesses/">支持的应用</a></td>
+</tr>
+<tr>
+<td><code>100x doctor</code> 报红</td>
+<td>按它每行列出的修法做；<code>--json</code> 看全部检查，<code>--quiet</code> 只看失败与警告，<code>--deep</code> 会真的启动一次 Chromium</td>
+<td><code>100x doctor --deep</code></td>
+</tr>
+<tr>
+<td>截图或评测说没有浏览器</td>
+<td>让它把 Playwright 和 Chromium 装到 <code>~/.100x</code>，在前台跑完；只查装没装加 <code>--check</code></td>
+<td><code>100x browsers</code></td>
+</tr>
+<tr>
+<td>运行到一半停了（用量上限、上下文满、会话断开）</td>
+<td>在同一文件夹里开一个新会话，调用 <code>/100x-continue</code>；进度记在 <code>.100x/STATE.md</code></td>
+<td><code>100x status</code>；<code>100x handoff status</code></td>
+</tr>
+<tr>
+<td>报告写着 <code>UNREVIEWED</code>，或没有第二模型可用</td>
+<td>改用 <code>/100x-solo</code>：同一对话里由本模型书面挑战自己，报告会写明没有别的模型看过</td>
+<td><a href="/100x-engineer-skill/docs/using/">使用 100x</a></td>
+</tr>
+<tr>
+<td><code>100x finish</code> 拒绝通过</td>
+<td>它逐条列出还缺什么；先只看校验（有阻塞时以 1 退出）</td>
+<td><code>100x finish --check</code></td>
+</tr>
+<tr>
+<td><code>100x verify status</code> 以 1 退出</td>
+<td>看哪一行不是 holds；<code>run</code> 重跑那行，<code>cover</code> 查哪条规则覆盖，<code>gaps</code> 查没规则的代码；代码变了导致的 stale 用 <code>sync</code> 推进</td>
+<td><code>100x verify status</code>；<a href="/100x-engineer-skill/docs/verification/">形式化验证</a></td>
+</tr>
+<tr>
+<td>命令以 2 退出</td>
+<td>不是失败：<code>verify cover</code> 有文件没有规则，给那处代码补一条规则</td>
+<td><a href="/100x-engineer-skill/docs/cli/#%E9%80%80%E5%87%BA%E7%A0%81">CLI 与文件位置</a></td>
+</tr>
+<tr>
+<td>发布包校验和对不上</td>
+<td>删掉文件重新下载；再失败就不要运行，去仓库提 issue</td>
+<td><a href="/100x-engineer-skill/docs/install/#%E5%AE%89%E8%A3%85%E5%9B%BA%E5%AE%9A%E7%89%88%E6%9C%AC%E7%9A%84%E5%8F%91%E5%B8%83%E5%8C%85">安装固定版本的发布包</a></td>
+</tr>
+<tr>
+<td>不知道自己的安装方式，或更新后对不上版本</td>
+<td>先认出安装方式（克隆、固定版本、skills.sh、包副本），再按对应小节更新；<code>100x --version</code> 看当前版本</td>
+<td><a href="/100x-engineer-skill/docs/install/#%E6%9B%B4%E6%96%B0">更新</a></td>
+</tr>
+<tr>
+<td>Windows 上链接或启动不对</td>
+<td>按 Windows 一节安装</td>
+<td><a href="/100x-engineer-skill/docs/install/#%E5%9C%A8-windows-%E4%B8%8A">在 Windows 上</a></td>
+</tr>
+<tr>
+<td>想核对这个仓库自己的检查</td>
+<td>仓库结构，以及每项检查能证明什么</td>
+<td><a href="/100x-engineer-skill/docs/contributing/">深入参与贡献</a></td>
+</tr>
+</tbody>
+</table>
+</div><nav class="pager" aria-label="相邻文档"><a class="pager-prev" href="/100x-engineer-skill/docs/cli/"><span>上一篇</span><strong>CLI 与文件位置</strong></a><a class="pager-next" href="/100x-engineer-skill/docs/judge-commands/"><span>下一篇</span><strong>作为命令的评审（作者笔记）</strong></a></nav></article></div></main><footer class="site-footer"><div class="wrap footer-row"><p>100x 工程技能 · MIT 许可</p><nav aria-label="页脚导航"><a href="/100x-engineer-skill/docs/">文档</a><a href="https://github.com/lza6/100x-engineer-skill" rel="noopener noreferrer">GitHub</a><a href="https://github.com/lza6/100x-engineer-skill/blob/main/docs/verification.md" rel="noopener noreferrer">形式化验证</a></nav></div></footer></body></html>

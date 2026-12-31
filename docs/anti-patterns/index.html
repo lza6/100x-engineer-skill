@@ -1,0 +1,70 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'"><title>反例对照：三个失败模式 · 100x 工程技能</title><meta name="description" content="三个失败模式的 ❌/✅ 对照：智能体常怎么做，100x 怎么做。"><link rel="canonical" href="https://lza6.github.io/100x-engineer-skill/docs/anti-patterns/"><link rel="alternate" hreflang="zh-CN" href="https://lza6.github.io/100x-engineer-skill/docs/anti-patterns/"><link rel="alternate" hreflang="en" href="https://lza6.github.io/100x-engineer-skill/en/docs/anti-patterns/"><link rel="alternate" hreflang="x-default" href="https://lza6.github.io/100x-engineer-skill/docs/anti-patterns/"><meta property="og:type" content="article"><meta property="og:site_name" content="100x 工程技能"><meta property="og:title" content="反例对照：三个失败模式 · 100x 工程技能"><meta property="og:description" content="三个失败模式的 ❌/✅ 对照：智能体常怎么做，100x 怎么做。"><meta property="og:url" content="https://lza6.github.io/100x-engineer-skill/docs/anti-patterns/"><meta property="og:locale" content="zh_CN"><meta property="og:locale:alternate" content="en_US"><meta property="og:image" content="https://lza6.github.io/100x-engineer-skill/img/brand/social-preview.png"><meta property="og:image:width" content="1280"><meta property="og:image:height" content="640"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="反例对照：三个失败模式 · 100x 工程技能"><meta name="twitter:description" content="三个失败模式的 ❌/✅ 对照：智能体常怎么做，100x 怎么做。"><meta name="twitter:image" content="https://lza6.github.io/100x-engineer-skill/img/brand/social-preview.png"><meta name="theme-color" content="#f5f2ea" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#0b1220" media="(prefers-color-scheme: dark)"><meta name="color-scheme" content="light dark"><link rel="icon" type="image/png" href="/100x-engineer-skill/img/brand/mask.png"><script type="application/ld+json">[{"@context":"https://schema.org","@type":"TechArticle","headline":"反例对照：三个失败模式","description":"三个失败模式的 ❌/✅ 对照：智能体常怎么做，100x 怎么做。","inLanguage":"zh-CN","url":"https://lza6.github.io/100x-engineer-skill/docs/anti-patterns/","mainEntityOfPage":"https://lza6.github.io/100x-engineer-skill/docs/anti-patterns/","isPartOf":{"@type":"WebSite","name":"100x 工程技能","url":"https://lza6.github.io/100x-engineer-skill/"}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"100x 工程技能","item":"https://lza6.github.io/100x-engineer-skill/"},{"@type":"ListItem","position":2,"name":"文档","item":"https://lza6.github.io/100x-engineer-skill/docs/"},{"@type":"ListItem","position":3,"name":"反例对照：三个失败模式","item":"https://lza6.github.io/100x-engineer-skill/docs/anti-patterns/"}]}]</script><meta name="astro-view-transitions-enabled" content="true"><meta name="astro-view-transitions-fallback" content="animate"><script type="module" src="/100x-engineer-skill/_astro/ClientRouter.astro_astro_type_script_index_0_lang.BAKxR_9d.js"></script><link rel="stylesheet" href="/100x-engineer-skill/_astro/BaseLayout.CtPXB-aV.css"></head><body><a class="skip-link" href="#main">跳到正文</a><header class="site-header"><div class="wrap header-row"><a class="brand" href="/100x-engineer-skill/"><span class="brand-mark" aria-hidden="true">100</span><span>100x 工程技能</span></a><nav class="nav" aria-label="主导航"><a href="/100x-engineer-skill/docs/" aria-current="page">文档</a><a href="https://github.com/lza6/100x-engineer-skill" rel="noopener noreferrer">GitHub</a><a class="lang-switch" href="/100x-engineer-skill/en/docs/anti-patterns/" hreflang="en" lang="en">English</a></nav></div></header><main id="main" tabindex="-1"><div class="wrap doc-grid"><nav class="sidebar" aria-label="文档导航"><div class="side-group"><p class="side-title">入门</p><ul><li><a href="/100x-engineer-skill/docs/install/">完整安装</a></li><li><a href="/100x-engineer-skill/docs/harnesses/">支持的应用</a></li><li><a href="/100x-engineer-skill/docs/using/">使用 100x</a></li><li><a href="/100x-engineer-skill/docs/cookbook/">常见任务怎么开口</a></li></ul></div><div class="side-group"><p class="side-title">核心</p><ul><li><a href="/100x-engineer-skill/docs/pipeline/">流水线</a></li><li><a href="/100x-engineer-skill/docs/verification/">形式化验证</a></li><li><a href="/100x-engineer-skill/docs/plans-and-setup/">设置与套餐</a></li><li><a href="/100x-engineer-skill/docs/settings/">设置</a></li><li><a href="/100x-engineer-skill/docs/anti-patterns/" aria-current="page">反例对照：三个失败模式</a></li></ul></div><div class="side-group"><p class="side-title">参考</p><ul><li><a href="/100x-engineer-skill/docs/cli/">CLI 与文件位置</a></li><li><a href="/100x-engineer-skill/docs/troubleshooting/">排障：现象与下一步</a></li><li><a href="/100x-engineer-skill/docs/judge-commands/">作为命令的评审（作者笔记）</a></li><li><a href="/100x-engineer-skill/docs/judge-agy/">agy 评审命令</a></li><li><a href="/100x-engineer-skill/docs/dsh/">DeepSeek Harness</a></li><li><a href="/100x-engineer-skill/docs/design/">100x 的设计</a></li><li><a href="/100x-engineer-skill/docs/built-with/">用 100x 构建</a></li><li><a href="/100x-engineer-skill/docs/contributing/">技能内部与仓库验证</a></li><li><a href="/100x-engineer-skill/docs/glossary/">术语表</a></li></ul></div><div class="side-group"><p class="side-title">示例</p><ul><li><a href="/100x-engineer-skill/docs/examples/fix-receipt/">一次修复的真实回执</a></li><li><a href="/100x-engineer-skill/docs/examples/stock-comparison-prompt/">100x 从一句请求写出什么</a></li><li><a href="/100x-engineer-skill/docs/examples/budget-app-prompt/">100x 面对一条很糟的提示词会怎么做</a></li><li><a href="/100x-engineer-skill/docs/examples/readme-review/">一次真实的评审：这份 README</a></li></ul></div></nav><details class="mobile-nav"><summary>文档导航</summary><nav class="sidebar" aria-label="文档导航"><div class="side-group"><p class="side-title">入门</p><ul><li><a href="/100x-engineer-skill/docs/install/">完整安装</a></li><li><a href="/100x-engineer-skill/docs/harnesses/">支持的应用</a></li><li><a href="/100x-engineer-skill/docs/using/">使用 100x</a></li><li><a href="/100x-engineer-skill/docs/cookbook/">常见任务怎么开口</a></li></ul></div><div class="side-group"><p class="side-title">核心</p><ul><li><a href="/100x-engineer-skill/docs/pipeline/">流水线</a></li><li><a href="/100x-engineer-skill/docs/verification/">形式化验证</a></li><li><a href="/100x-engineer-skill/docs/plans-and-setup/">设置与套餐</a></li><li><a href="/100x-engineer-skill/docs/settings/">设置</a></li><li><a href="/100x-engineer-skill/docs/anti-patterns/" aria-current="page">反例对照：三个失败模式</a></li></ul></div><div class="side-group"><p class="side-title">参考</p><ul><li><a href="/100x-engineer-skill/docs/cli/">CLI 与文件位置</a></li><li><a href="/100x-engineer-skill/docs/troubleshooting/">排障：现象与下一步</a></li><li><a href="/100x-engineer-skill/docs/judge-commands/">作为命令的评审（作者笔记）</a></li><li><a href="/100x-engineer-skill/docs/judge-agy/">agy 评审命令</a></li><li><a href="/100x-engineer-skill/docs/dsh/">DeepSeek Harness</a></li><li><a href="/100x-engineer-skill/docs/design/">100x 的设计</a></li><li><a href="/100x-engineer-skill/docs/built-with/">用 100x 构建</a></li><li><a href="/100x-engineer-skill/docs/contributing/">技能内部与仓库验证</a></li><li><a href="/100x-engineer-skill/docs/glossary/">术语表</a></li></ul></div><div class="side-group"><p class="side-title">示例</p><ul><li><a href="/100x-engineer-skill/docs/examples/fix-receipt/">一次修复的真实回执</a></li><li><a href="/100x-engineer-skill/docs/examples/stock-comparison-prompt/">100x 从一句请求写出什么</a></li><li><a href="/100x-engineer-skill/docs/examples/budget-app-prompt/">100x 面对一条很糟的提示词会怎么做</a></li><li><a href="/100x-engineer-skill/docs/examples/readme-review/">一次真实的评审：这份 README</a></li></ul></div></nav></details><article class="doc"><nav class="breadcrumb" aria-label="面包屑"><a href="/100x-engineer-skill/docs/">文档</a><span aria-hidden="true">/</span><span>反例对照：三个失败模式</span></nav><h1>反例对照：三个失败模式</h1><div class="prose"><p><a href="/100x-engineer-skill/">README</a> 里有一节「为什么智能体总停在差不多能用」。这里是那三个失败模式的 ❌/✅ 对照：❌ 是智能体在没人盯着时常见的做法，✅ 是 100x 的做法。三件事都发生在同一个小应用上：把任意一只股票和标普 500 做对比。返回 <a href="/100x-engineer-skill/">README</a>。</p>
+<h2 id="1-没人把能用写下来">1. 没人把“能用”写下来</h2>
+<p><strong>❌ 常见做法</strong></p>
+<ul>
+<li>收到「做个股票对比」就直接写代码。对比哪只股票、拆股怎么算、两条线从哪天开始，全靠自己猜。</li>
+<li>“做完”的标准是“能跑起来”。没有任何一条需求能被单独拿出来检查。</li>
+</ul>
+<p><strong>✅ 100x 的做法</strong></p>
+<ul>
+<li>动手之前，先写一份<a href="/100x-engineer-skill/docs/examples/stock-comparison-prompt/">可测试的需求说明</a>。一家公司把股票一拆为二，每股价格减半，投资者的价值一分不少，拆股这件事在需求里被点了名。</li>
+<li>每一条需求最后都要有证据。没有证据的，不算完成。</li>
+</ul>
+<p>**检验：**把“做完了”说给一个陌生人听，他能不能不提问就判断对没对。</p>
+<h2 id="2-智能体自己检查自己的活">2. 智能体自己检查自己的活</h2>
+<p><strong>❌ 常见做法</strong></p>
+<ul>
+<li>写完代码自己读一遍，说一句“看起来没问题”。</li>
+<li>跑一遍已有的测试就收工，而那些测试恰好没有覆盖新改的那一行。</li>
+</ul>
+<p><strong>✅ 100x 的做法</strong></p>
+<ul>
+<li>先挑出那件绝不能坏的事，用独立检查去试它。验收拿一只刚上市的股票来试：指数线比这只股票早好几个月开始，对比会误导人，于是把两条线对齐到共同的第一天，并补上一个测试。</li>
+<li>再让第二个模型来评审。在<a href="/100x-engineer-skill/docs/examples/readme-review/">对早期 README 的一次评审</a>里，它试了试断掉的语言链接，发现链接测试放过了它们。</li>
+</ul>
+<p>**检验：**写代码的模型，不是检查它的人。</p>
+<h2 id="3-总结靠记忆">3. 总结靠记忆</h2>
+<p><strong>❌ 常见做法</strong></p>
+<ul>
+<li>收尾时凭对话记忆写总结：“全部完成”“测试都过了”。没有人能指出那句话出自哪条命令。</li>
+<li>做了一半的需求和做完的混在一起，读的人分不清。</li>
+</ul>
+<p><strong>✅ 100x 的做法</strong></p>
+<ul>
+<li><code>100x finish</code> 依据保存下来的证据写总结。已完成的需求必须有证据，放弃的需求则要给出原因。</li>
+<li>证据长什么样，见<a href="/100x-engineer-skill/docs/examples/fix-receipt/">一次修复的真实回执</a>和<a href="/100x-engineer-skill/docs/examples/budget-app-prompt/">预算应用的提示词</a>。</li>
+</ul>
+<p>**检验：**报告里每一句“通过”，都能在 <code>.100x/</code> 的保存记录里找到对应的那条命令。</p>
+<h2 id="汇总">汇总</h2>
+<table>
+<thead>
+<tr>
+<th>反模式</th>
+<th>你通常看到的</th>
+<th>100x 的做法</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>没写下“能用”指什么</td>
+<td>做完才发现理解错了</td>
+<td>先写可测试的需求说明，验收逐条可查</td>
+</tr>
+<tr>
+<td>自己检查自己的活</td>
+<td>“看起来没问题”，测试恰好没覆盖</td>
+<td>独立验收，加第二个模型评审</td>
+</tr>
+<tr>
+<td>总结靠记忆</td>
+<td>“全部通过”，没有出处</td>
+<td>从保存的证据生成总结，没做完的给原因</td>
+</tr>
+</tbody>
+</table>
+<h2 id="接着看">接着看</h2>
+<ul>
+<li>想看一次完整的好记录，从<a href="/100x-engineer-skill/docs/examples/fix-receipt/">一次修复的真实回执</a>开始。</li>
+<li>想看 100x 自己的检查漏过什么，回到 README 的「<a href="/100x-engineer-skill/">测试漏掉了什么</a>」：删掉整数检查，测试仍然全过。</li>
+</ul>
+</div><nav class="pager" aria-label="相邻文档"><a class="pager-prev" href="/100x-engineer-skill/docs/settings/"><span>上一篇</span><strong>设置</strong></a><a class="pager-next" href="/100x-engineer-skill/docs/cli/"><span>下一篇</span><strong>CLI 与文件位置</strong></a></nav></article><aside class="toc" aria-label="本页目录"><p class="toc-title">本页目录</p><ul><li class="toc-2"><a href="#1-没人把能用写下来">1. 没人把“能用”写下来</a></li><li class="toc-2"><a href="#2-智能体自己检查自己的活">2. 智能体自己检查自己的活</a></li><li class="toc-2"><a href="#3-总结靠记忆">3. 总结靠记忆</a></li><li class="toc-2"><a href="#汇总">汇总</a></li><li class="toc-2"><a href="#接着看">接着看</a></li></ul></aside></div></main><footer class="site-footer"><div class="wrap footer-row"><p>100x 工程技能 · MIT 许可</p><nav aria-label="页脚导航"><a href="/100x-engineer-skill/docs/">文档</a><a href="https://github.com/lza6/100x-engineer-skill" rel="noopener noreferrer">GitHub</a><a href="https://github.com/lza6/100x-engineer-skill/blob/main/docs/verification.md" rel="noopener noreferrer">形式化验证</a></nav></div></footer></body></html>
