@@ -2098,3 +2098,5 @@ ts	id	event	commit	hash	note	result
 2026-12-31T13:17:42Z	badge-files-must-be-shields-endpoint-json	sync	b136ffb	e91655561fb77e35	rebrand wording in scripts/audit-status.mjs and scripts/publish-badges.mjs (badges branch, no skill name in the comment); verify run passes on the merged tree	holds
 2026-12-31T13:17:42Z	audit-evaluate-covers-every-pair-and-changes-nothing	sync	b136ffb	606b4efdef7aec5d	rebrand wording in scripts/audit-status.mjs and scripts/publish-badges.mjs (badges branch, no skill name in the comment); verify run passes on the merged tree	holds
 2026-12-31T13:17:43Z	skill-frontmatter-keys-own	sync	b136ffb	98c9d54989b82613	test/skill-spec.test.mjs now names the repository package.json names after the de-brand; verify run passes on the merged tree	holds
+2026-12-31T13:45:42Z	page-matches-table	run	0d23e0e	fe59549f21e3ace4	exit 0, 0.2 s	holds
+2026-12-31T13:45:43Z	page-matches-table	sync	0d23e0e	fe59549f21e3ace4	feat/karpathy-benchmark merge (fa7126f): lib/harness-docs.mjs COUNTS gains the installable count (72 installable apps) beside the known apps count; verify run passes on the merged tree	holds
