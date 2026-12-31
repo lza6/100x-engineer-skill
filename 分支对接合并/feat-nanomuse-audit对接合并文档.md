@@ -14,6 +14,7 @@
   - `1989c64` docs(changelog): write the Unreleased lines for the vendor record, release notes, cordis test and rules
 - 撰写日期：2027-01-01
 - 状态：等待合并指令（未 push、未合 main）
+- 本文件自身：由分支上的一个 `docs(handoff)` commit 提交，该 commit 只含本文件（`git log -1 --stat` 可查）；上表 6 个 commit 是其前面的全部实质提交。
 - 来源：`nanoMuse参考的结果计划指南.md`（Phase A 报告；B0 用户拍板「全批 P1+P2+P3」）
 
 ## 2. 背景与验收范围
