@@ -16,6 +16,8 @@
 - 每个技能携带 `agents/openai.yaml`：技能选择器的显示名与一句简介。
 - 根目录 `CHANGELOG.md` 与 `node scripts/release-check.mjs`：版本、tag 与日志不一致时检查失败；发布清单多一行必跑。
 - `test/no-personal-paths.test.mjs`：受跟踪文本里出现 `C:\Users\<name>`、`C:/Users/<name>` 或 `/Users/<name>` 形式的真实用户目录时报红；`you`、`me`、`owner` 等占位名放行。
+- `npm run test:changed`（`scripts/test-select.mjs`）：按改动文件选测试。改 `lib/`、`bin/`、`dsh/`、`scripts/`、`package.json`、`package-lock.json`、`eslint.config.mjs`、`test/` 下非测试文件或仓库外路径时跑全量；内容文件跑源码里点名它（或它所在目录）的测试，加上读 `git ls-files` 的全仓扫描测试；没有测试点名的文件只跑后者。`--from <ref>` 另算自 ref 以来的分支提交；ref 解析不了时 exit 2。
+- 评审 findings 新增可选的 `Quote:` 行：评审者抄下发现的依据原文（Spec 抄任务书原句，Standards 抄规则或代码段）；`100x triage` 对在 project.md、brief 和受跟踪文件里都找不到的引文打一行 `warn`，不改变退出码。
 
 ### 变更
 

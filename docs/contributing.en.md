@@ -43,10 +43,13 @@ The plugin carries the skills and not the tool. A plugin install copies one fold
 ```bash
 npm test                      # every test, including the ones that drive a real browser and seeded defects the matrix must catch
 npm run test:fast             # the same without the browser tests: run it after every change, and npm test before you commit
+npm run test:changed          # only the tests the changed files can move (scripts/test-select.mjs): the quick loop while you work
 100x validate --prose         # skill structure, the Agent Skills spec rules, links, command names, prose lint
 npm run validate:spec         # the same thirteen skills through `skills-ref`, the specification's own validator
 100x doctor --deep            # the install on this machine, including a real browser launch
 ```
+
+`npm run test:changed` runs only the tests a change can move (the rules live in `scripts/test-select.mjs`): a change under `lib/`, `bin/`, `dsh/`, `scripts/`, `package.json`, `package-lock.json`, `eslint.config.mjs`, a non-test file under `test/` or a path outside the repository runs every test; a content file runs the tests that name it (or its folder) plus the repo-wide scanners that read `git ls-files`; a file no test names runs just those. Without arguments it compares the working tree with HEAD; on a branch use `npm run test:changed -- --from main`. Before you commit, `test:fast` is still the bar.
 
 The card GitHub shows when a link to this repository is unfurled is `docs/img/brand/social-preview.png`, drawn by `node scripts/social-card.mjs`. GitHub takes 1280 by 640 and no more than 1 MB, and has no API for it, so the upload is by hand in Settings; `test/social-card.test.mjs` holds the file to that size and to the words on it, so a rebuild that drifts fails in `npm test`.
 
