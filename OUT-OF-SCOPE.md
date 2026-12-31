@@ -18,6 +18,10 @@
 
 不接。本仓库是 private 包，没有 npm 发布面；发版是手工打 tag 加 release。行为变化用手写 `CHANGELOG.md` 记录。
 
+## 多语言 README 翻译目录（docs/translations 式）
+
+不做。`README.md` 由 `docs/readme/readme.spec.json` 守卫逐块对齐；英文归档 `docs/i18n/README.en.md` 不由生成器生成，按 `CONTRIBUTING.md` 的「翻译 README」手工同步。每加一种语言，那份翻译就要跟着每次 README 改动同步，没有常驻译者就会落后于原文。带上能长期跟上原文的维护方案，再按新证据重开这一条。
+
 ## 靠组合就能得到的新模式
 
 不新增。能由已有模式（`100x`、`100x-adhd`、`100x-cook` 等）组合出来的行为，不占一个新的模式名；写进参考或提示词里即可。模式表、README 和测试一起变化的成本由每个新模式永久承担。

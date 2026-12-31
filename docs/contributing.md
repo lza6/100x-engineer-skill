@@ -16,6 +16,14 @@
 4. **长指南放 `references/`，可运行模板放 `assets/`，并在 `SKILL.md` 里点名。** 正文有行数预算（`lib/validate.mjs`：普通技能 130 行，路由器 170 行；Agent Skills 规范要求正文在 500 行以内）；`100x validate` 会拒掉没人点名的参考文件。
 5. **从你重复做的事里长出来。** 先手工用上一阵，等知道缺什么了，再把它写成技能。
 
+## 用智能体改这个仓库
+
+- 开工前先把 `AGENTS.md`、`.agent/rules.md` 和 `.agent/memory/` 交给智能体读，再让它读要改的文件、调用方和测试（`.agent/rules.md` §2）。
+- 生成物不手改：技能头部的 license / compatibility / metadata 来自 `package.json`（`npm run stamp`），`plugins/100x/` 是技能副本（`npm run plugin`），`docs/harnesses.md` 由 `lib/apps.mjs` 生成（`npm run harnesses`），站点内容由 `site/scripts/sync-content.mjs` 在构建期生成。改源文件，再重跑生成器。
+- 修 bug 先证明旧失败：在 `verify` 台账加一条会在旧代码上变红的 red，或写一条先红的回归测试，再动修复（`docs/verification.md`）。
+- 交 PR 前由智能体把检查跑完并照 PR 模板填：`npm run test:fast`、`npm run lint`、`node bin/100x.mjs validate --prose`；描述里写实际跑过的命令与结果，并如实说明智能体参与了哪些部分。
+- 一个 PR 只做一件事，不顺手重构。
+
 ## Claude 插件
 
 Anthropic 的插件目录只读取仓库中的一个文件夹，即包含 `.claude-plugin/plugin.json` 的那个，并且只安装该文件夹。本仓库还包含 CLI、测试和基准测试，因此插件是 `plugins/100x/`：十三个技能、一个清单、一个 README、一个图标以及许可证。该目录不接受符号链接，所以技能是真实副本，由 `node scripts/build-claude-plugin.mjs` 写入。在你改动技能、版本或 `LICENSE` 之后运行它。`--check` 会说明该文件夹是否为最新，CI 也会运行它。README 和图标是唯一手工编写的文件。README 是列表文案，当某个技能提到会离开本机的内容而 README 没有提到时，`test/claude-plugin.test.mjs` 会失败。
