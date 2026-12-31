@@ -98,6 +98,7 @@ node bin/100x.mjs validate --prose
 - main 复验全绿：`node --test test/dsh-plugin.test.mjs test/dsh-cordis.test.mjs test/workflows.test.mjs` → 26/26 pass；`node bin/100x.mjs validate --prose` ok；`node scripts/release-check.mjs` ok；`node scripts/vendor-companions.mjs --check` ok；`npm run lint` exit 0。
 - 清理：worktree `Desktop/100x/.worktrees/nanomuse-audit` 已删（其 `node_modules` 为 worktree 内真目录，随删）；分支 `feat/nanomuse-audit` 已删（`git branch -d`，was `755f9d0`）。
 - 推送：`git push origin main`——`origin/main` 由 `a4dd67b` 前进到本次收尾提交（含 graphify 合并与本次 nanomuse 合并的全部提交）。
+- 合并后修复：在 main 上跑 `cd site && npm run build` → `sync-content.mjs` 守卫抛「未登记到 GROUPS 的 docs：release-notes-template」（本批新增的单语 `docs/release-notes-template.md` 触发；分支阶段未跑站点构建故未暴露）→ 修 **`32d6e0d`** `fix(site): exempt the release notes template from the docs content guard`（`NOT_SITE_DOCS` 豁免）→ 重建 49 页 + `verify-static` ok；该修复已随 `git push origin main` 推送。
 
 ## 7. 冲突预判
 
@@ -120,7 +121,7 @@ node bin/100x.mjs validate --prose
 
 - 版本号未 bump；`CHANGELOG.md` 的 `[Unreleased]` 已记本批条目，随下次发版改名。
 - **合并后主工作区必须先 `npm ci`**（新 devDeps；否则 `node --test test/*.test.mjs` 整条 glob 会在 import 处失败）。
-- 站点无需重建（未动 `site/`、docs 站内容源）。
+- 站点无需重建（未动 `site/`、docs 站内容源）；但合并后实测 `docs/release-notes-template.md` 会触发 `sync-content.mjs` 的 GROUPS 守卫，已修 `32d6e0d` 并重建通过（49 页，`verify-static` ok），gh-pages 快照随之重推。
 - `release.yml` 改动只影响下一次 tag 发布；这次不发版。
 - Actions 现状：曾对 lza6 仓库被 GitHub 禁用（历史记录）；若仍禁用，`--notes-file` 逻辑不会立即生效，手工发版流程照旧。
 
@@ -132,3 +133,4 @@ node bin/100x.mjs validate --prose
 - devDeps 为 rc 版本（`dsh-skill 0.3.0-rc.5`、`cordis ~4.2.1`）：DSH 升到 0.4 时要随 `engines.dsh` 一并重钉。
 - 未跑 `npm test`（含浏览器测试）。
 - 未做独立 Critic 子代理审查（本批为文档/注释/测试/workflow 小改；需要可补）。
+- 分支阶段未跑站点构建：合并后 `sync-content.mjs` 守卫因本批新增的 `docs/release-notes-template.md` 报错，已在 main 修复（`32d6e0d`），修复后构建与 `verify-static` 通过。
