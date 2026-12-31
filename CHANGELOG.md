@@ -14,9 +14,30 @@
 - 新增 `OUT-OF-SCOPE.md`：已否决的想法与理由（技能调用开关、issue tracker 工作流、bash 向导、changesets 工具链）。
 - `docs/verification` 与 `docs/using` 两页增加「常见问题」与「怎么知道它生效了」两节（中英双语）。
 - 每个技能携带 `agents/openai.yaml`：技能选择器的显示名与一句简介。
+- 根目录 `CHANGELOG.md` 与 `node scripts/release-check.mjs`：版本、tag 与日志不一致时检查失败；发布清单多一行必跑。
 
 ### 变更
 
+- 移除 Cursor helper 栈：`lib/cursor-sdk.mjs`（helper 锁、provenance、delegate、receipt、spend）、`review-verify` 与 `eval` 命令、`100x-bakeoff` 技能、`evals/` 及其测试，共 41 个文件；命令数 29。
+- 技能写作口径 5 条写入 `.agent/rules.md`，`.agent/memory/index.md` 作为记忆索引入口；文档站新增 cookbook 与 glossary 两页（中英双语，路由 40 → 44），文档计数从构建期 manifest 推导。
+
+### 修复
+
+- `100x morning --serve` 并发启动时，`server.json` 的认领改为在 `server.json.lock` 锁内一步完成：两个 `--serve` 都通过预检时，后认领的那个关掉自己的服务器并报 already running，不再互相覆盖记录。
+- `100x morning --stop` 等进程真正退出后才删记录，且只删仍记录该 pid 的记录；3 秒内没停住时报错并保留记录，可以再停一次。
+- gallery 服务器退出时只删仍记录自己 pid 的 `server.json`，不再连带删掉新服务器发布的记录。
+
+## [0.2.3] - 2026-12-31
+
+去原作者化与更新指南批次：文档与技能去掉原作者痕迹，补上更新方式。
+
+### 新增
+
+- `docs/install`（中英）新增「更新 100x」一节：先认出自己的安装方式，再给出每种安装方式的更新命令，以及可直接粘给智能体的更新提示词。
+
+### 变更
+
+- 全仓库文档、技能与插件去掉原作者的署名与链接，仓库指向 `lza6/100x-engineer-skill`；版本戳与插件副本同步更新。
 - `verify` 的手写 red 输出全部改为工具生成：13 条 lifecycle 条目经 `verify mutate --replace-red`，其余 7 条经 `--edits`。最弱的 mutation survivor 抽样 triage（P2-1、P2-2）。
 - Actions 被 GitHub 禁用期间，文档站临时经 `gh-pages` 分支发布。
 
