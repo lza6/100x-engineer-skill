@@ -258,7 +258,46 @@ git branch -d feat/instructor-gap-batch    # -d 拒绝就说明没合干净，�
 
 ## 7. 冲突预判（`git merge-tree --write-tree --name-only` 实测）
 
-<<MERGEPREP>>
+实测时点：2027-01-01（+0800，分支 c3 `442685a` 之后）；对端 main HEAD = **`5e4d5c8`**（`docs(handoff): record the post-merge site guard fix in the nanomuse merge doc`）。
+
+### 7.1 对 main（5e4d5c8）：1 个冲突文件 —— `CHANGELOG.md`
+
+```
+$ git merge-tree --write-tree --name-only feat/instructor-gap-batch main
+d4232ee1d16921ffd37082200b1dd62068e49c4d
+CHANGELOG.md
+
+Auto-merging CHANGELOG.md
+CONFLICT (content): Merge conflict in CHANGELOG.md
+Auto-merging docs/contributing.en.md
+Auto-merging docs/contributing.md
+Auto-merging package.json
+（exit 1）
+```
+
+- 自动合并干净（无需手改）：`docs/contributing.md`、`docs/contributing.en.md`、`package.json` —— main 侧加的是「用智能体改这个仓库」新节与 devDependencies（cordis/dsh-skill rc）；本分支改的是「验证仓库」区块与 `scripts` 表，区块不相邻（`git merge-file` 三方仿真同样 rc=0）。
+- **唯一冲突 `CHANGELOG.md`**：两边都在 `## [Unreleased]` → `### 新增` 列表末尾追加。
+  - main 侧（5e4d5c8）追加 6 条：`test/lib-mentions.test.mjs`、contributing「用智能体改这个仓库」、OUT-OF-SCOPE 翻译否决、release notes、vendor/README、dsh-cordis 测试。
+  - 本分支追加 2 条：`npm run test:changed` 一条、「评审 findings 新增可选的 `Quote:` 行」一条。
+  - **解法（两全，1 分钟）**：保留 main 的 6 条在前，把本分支 2 条接在它们后面（`### 新增` 保持一个连续列表）。合并后该列表最后两行 = 本分支这两条：
+    - `npm run test:changed`（`scripts/test-select.mjs`）：按改动文件选测试。……`--from <ref>` 另算自 ref 以来的分支提交；ref 解析不了时 exit 2。
+    - 评审 findings 新增可选的 `Quote:` 行：……
+    原文用 `git show feat/instructor-gap-batch:CHANGELOG.md`（搜 `test:changed` / `Quote:` 两行）逐字取，别手打。
+- 若 main 又前进：按 §6 第 1 步重跑 `merge-tree`；若冲突面变化，判法同一——「同区追加 → 两边都留」。
+
+### 7.2 对在途分支 `feat/context-budget-gate`（未合 main，`3c6b122`）
+
+```
+$ git merge-tree --write-tree --name-only feat/instructor-gap-batch feat/context-budget-gate
+f2a454f5cc8384bfc59e12bc0c4feaa8fe4d8f2b
+（exit 0，无冲突行）
+```
+
+- 两边都动 `docs/contributing(.en).md` 但区块不同（它改「长指南放 references/」一条并加 context budget 句；本分支改「验证仓库」区块）→ `git merge-file` 三方仿真与 `merge-tree` 均干净。它**未改 `CHANGELOG.md`** → 不新增冲突面。两分支先合谁都可以；先合它再把本分支合进 main 时，冲突面仍只有 7.1 那一处（main 会多出它的 contributing 改动，与我们的 contributing 区块不相邻）。
+
+### 7.3 其它在途分支
+
+- `feat/graphify-gap-batch`、`feat/nanomuse-audit` 已在本分支预演之前合入 main 并删分支（main = `5e4d5c8` 就是这两批的合并结果）→ 它们的变化已包含在 7.1 对 main 的实测里。
 
 ## 8. 回滚
 
