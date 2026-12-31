@@ -19,12 +19,16 @@
 - `test/lib-mentions.test.mjs`：README、`OUT-OF-SCOPE.md` 与 `docs/` 里点名的 `lib/*.mjs` 路径不存在时测试失败（含负例）。
 - `docs/contributing`（中英）新增「用智能体改这个仓库」一节：先读 `AGENTS.md` 与 `.agent/rules.md`、不手改生成物、修 bug 先证明旧失败、交 PR 前跑完检查并照模板填写。
 - `OUT-OF-SCOPE.md` 增「多语言 README 翻译目录」否决记录：`README.md` 由 `readme.spec.json` 守卫，英文归档手工同步，再加语言就要一直跟着改。
+- 每版本发布说明：模板 `docs/release-notes-template.md`，首份 `docs/releases/v0.2.3.md`；`release.yml` 在 `docs/releases/<tag>.md` 存在时用它作 GitHub Release 正文，缺省仍 `--generate-notes`。
+- `vendor/README.md`：第三方副本 `unslop-text` 的来源与许可证记录（上游仓库与许可证待补）。
+- `test/dsh-cordis.test.mjs`：在真实 `@deepseek-ai/cordis` 与 `@deepseek-ai/dsh-skill` 注册表上挂载 bundle（devDependencies 增加这两个 rc 包，在 `engines.dsh` 范围内）。
 
 ### 变更
 
 - 移除 Cursor helper 栈：`lib/cursor-sdk.mjs`（helper 锁、provenance、delegate、receipt、spend）、`review-verify` 与 `eval` 命令、`100x-bakeoff` 技能、`evals/` 及其测试，共 41 个文件；命令数 29。
 - 技能写作口径 5 条写入 `.agent/rules.md`，`.agent/memory/index.md` 作为记忆索引入口；文档站新增 cookbook 与 glossary 两页（中英双语，路由 40 → 44），文档计数从构建期 manifest 推导。
 - PR 模板（中英）「在请求评审之前」加一条：verify 覆盖的代码或测试改动跑 `100x verify run` + `verify sync --note`；生成物（`plugins/100x`、`docs/harnesses.md`）改动时对应的 `--check` 通过。
+- `.agent/rules.md` 写入记忆冲突裁决顺序：人工改写 > 显式更正 > 更新 > 更高置信度，分不出就并存；`dsh/cordis.patch.yml` 增加语义注释，`dsh/skills.mjs` 的过期注释 14 改为 13。
 
 ### 修复
 

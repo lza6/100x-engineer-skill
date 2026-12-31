@@ -15,6 +15,7 @@
 - [ ] `npm audit --omit=dev --registry=https://registry.npmjs.org` = 0；lock 的 `resolved` 全是 registry.npmjs.org。
 - [ ] 版本号/文档一致：README、`site/README.md`、计划书、`workflow_status.md`、`test_ledger.md`。
 - [ ] 更新日志与版本一致：把 `CHANGELOG.md` 的 `## [Unreleased]` 改名为 `## [<version>] - <日期>` 并在顶部补一个新的空 `## [Unreleased]`，然后跑 `node scripts/release-check.mjs --tag v<version>`（exit 0 才算过）。
+- [ ] 发布说明：按 `docs/release-notes-template.md` 写 `docs/releases/v<version>.md`（存在时 `release.yml` 用它作 Release 正文，缺省退回 `--generate-notes`）。
 - [ ] 钉住的发布 URL 实测能下：`curl -fsSLO <install 页 URL>` 后 `sha256sum -c` 与页面一致；URL 的 host 是发这个 release 的 repo（fork 发版时别照抄上游 host，v0.2.2 曾因此 404）；`node --test test/install-pin.test.mjs` 9/9。
 - [ ] 回滚方案写明（revert 哪个 sha）。
 
