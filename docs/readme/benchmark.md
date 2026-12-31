@@ -1,6 +1,6 @@
 # 基准测试部分
 
-README 在 "Let it cook" 下方有一个隐藏标记，用于所有者进行对比：三个应用，每个都用同一句提示词构建两次，一次使用 100x，一次使用同一个 agent 但不使用 100x。
+README 在 "Let it cook" 下方有 benchmark 段，用于所有者进行对比：三个应用，每个都用同一句提示词构建两次，一次使用 100x，一次使用同一个 agent 但不使用 100x。2027-01-01 起该段由 evals/agentic 的一轮真实运行填入（见 `evals/agentic/results/2027-01-01-claude.md`）；改数字时按下面的方法重跑并替换。
 
 要填写它：
 
@@ -40,4 +40,4 @@ Three apps, each built twice by <agent and model> from the same sentence. The on
 - 真跑（用已登录的无头 CLI）：`node evals/agentic/run.mjs --runner claude --arm baseline --out baseline.json`；用技能的那一臂在命令前加 `AGENTIC_PREFIX=/100x`，`--arm` 换个名字
 - 对比：`node evals/agentic/run.mjs --compare with-100x.json baseline.json`
 
-它记录每个 run 过没过隐藏检查、相对 seed 加了几行源码、用了多久；`--compare` 给出每任务中位数、臂/基线比值的几何均值、bootstrap 95% 区间与符号检验。方法与限制见 `evals/agentic/README.md`。数字出来之前，README 里的 benchmark 段保持占位。
+它记录每个 run 过没过隐藏检查、相对 seed 加了几行源码、用了多久；`--compare` 给出每任务中位数、臂/基线比值的几何均值、bootstrap 95% 区间与符号检验。方法与限制见 `evals/agentic/README.md`。README 的 benchmark 段当前是 2027-01-01 那一轮的数字；重跑后按同样格式替换（`docs/readme/readme.spec.json` 的 benchmark 块、README.md 与英文归档三处同改）。

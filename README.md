@@ -59,7 +59,7 @@
 
 ## 同一句话，用与不用 100x
 
-三个小任务，同一个智能体（Claude Code 无头 `claude -p`，`claude-opus-5`），每个任务各做 3 次：brief 一字不改，起点相同，隐藏检查相同，唯一的不同是带不带 100x。
+三个小任务，同一个智能体（Claude Code 无头 `claude -p`，`claude-opus-5`，effort 未钉、用 CLI 默认），每个任务各做 3 次：brief 一字不改，起点相同，隐藏检查相同，唯一的不同是带不带 100x。
 
 | 任务（一句话 brief） | 不带 100x | 带 100x |
 |---|---|---|
@@ -72,9 +72,8 @@
 | 源码行数（臂/基线，几何均值） | 1.00 | 1.20（95% CI 1.00..1.73）· 胜 0 负 1 · 符号检验 p = 1.0 |
 | 用时（9 次中位） | 220 秒 | 211 秒 |
 | 花费（9 次合计） | $8.39 | $8.30 |
-| 哪里 100x 不更好 | 无 | `safe-path` 多写源码：中位 +26 行 对 +15 行 |
 
-18 次运行两臂全部通过隐藏检查。任务很小，分不出胜负；上面照实写了 100x 不占优的一处。方法与限制见 [evals/agentic/README.md](evals/agentic/README.md)，两臂结果在 [evals/agentic/results/2027-01-01-claude-100x.json](evals/agentic/results/2027-01-01-claude-100x.json) 和 [evals/agentic/results/2027-01-01-claude-baseline.json](evals/agentic/results/2027-01-01-claude-baseline.json)。
+18 次运行两臂全部通过隐藏检查，任务很小，分不出胜负；100x 不更好的一处：`safe-path` 多写源码（中位 +26 行 对 +15 行）。方法与限制见 [evals/agentic/README.md](evals/agentic/README.md)，本轮记录在 [evals/agentic/results/2027-01-01-claude.md](evals/agentic/results/2027-01-01-claude.md)，两臂原始结果在 [evals/agentic/results/2027-01-01-claude-100x.json](evals/agentic/results/2027-01-01-claude-100x.json) 和 [evals/agentic/results/2027-01-01-claude-baseline.json](evals/agentic/results/2027-01-01-claude-baseline.json)。
 
 ## 或者只交给它一件事
 

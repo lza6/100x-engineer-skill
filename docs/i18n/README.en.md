@@ -59,7 +59,7 @@ Then a separate judge tries to break it. 100x fixes what the judge finds and bri
 
 ## Same prompt, with and without
 
-Three small tasks, one agent (headless Claude Code `claude -p`, `claude-opus-5`), each run 3 times per arm: the same brief word for word, the same seed, the same hidden checks. The only difference is 100x.
+Three small tasks, one agent (headless Claude Code `claude -p`, `claude-opus-5`, effort left at the CLI default), each run 3 times per arm: the same brief word for word, the same seed, the same hidden checks. The only difference is 100x.
 
 | Task (the brief) | Without 100x | With 100x |
 |---|---|---|
@@ -72,9 +72,8 @@ Three small tasks, one agent (headless Claude Code `claude -p`, `claude-opus-5`)
 | Source lines added (arm / baseline, geometric mean) | 1.00 | 1.20 (95% CI 1.00..1.73), wins 0, losses 1, sign test p = 1.0 |
 | Time (median of 9 runs) | 220 s | 211 s |
 | Cost (9 runs in total) | $8.39 | $8.30 |
-| Where 100x was not better | none | `safe-path`: median +26 lines against +15 |
 
-All 18 runs passed the hidden checks on both arms. The tasks are too small to separate the arms; the one place where 100x was not better is stated above. Method and limits: [evals/agentic/README.md](../../evals/agentic/README.md); the two arms: [100x](../../evals/agentic/results/2027-01-01-claude-100x.json) and [baseline](../../evals/agentic/results/2027-01-01-claude-baseline.json).
+All 18 runs passed the hidden checks on both arms; the tasks are too small to separate the arms. The one place where 100x was not better: `safe-path` wrote more source (median +26 lines against +15). Method and limits: [evals/agentic/README.md](../../evals/agentic/README.md); this round: [evals/agentic/results/2027-01-01-claude.md](../../evals/agentic/results/2027-01-01-claude.md); the raw arms: [100x](../../evals/agentic/results/2027-01-01-claude-100x.json) and [baseline](../../evals/agentic/results/2027-01-01-claude-baseline.json).
 
 ## Or give it one job
 
