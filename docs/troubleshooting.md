@@ -12,8 +12,7 @@
 | 报告写着 `UNREVIEWED`，或没有第二模型可用 | 改用 `/100x-solo`：同一对话里由本模型书面挑战自己，报告会写明没有别的模型看过 | [使用 100x](using.md) |
 | `100x finish` 拒绝通过 | 它逐条列出还缺什么；先只看校验（有阻塞时以 1 退出） | `100x finish --check` |
 | `100x verify status` 以 1 退出 | 看哪一行不是 holds；`run` 重跑那行，`cover` 查哪条规则覆盖，`gaps` 查没规则的代码；代码变了导致的 stale 用 `sync` 推进 | `100x verify status`；[形式化验证](verification.md) |
-| 命令以 2 退出 | 不是失败：`eval bakeoff score` 暂不给出判定；`verify cover` 有文件没有规则；`helper run` 没跑完 | [CLI 与文件位置](cli.md#退出码) |
-| `helper run` 说不是所要求的模型（以 3 退出） | 这次运行不算所要求模型的运行；换一个该账号支持的模型，或告诉所有者 | `100x helper models` |
+| 命令以 2 退出 | 不是失败：`verify cover` 有文件没有规则，给那处代码补一条规则 | [CLI 与文件位置](cli.md#退出码) |
 | 发布包校验和对不上 | 删掉文件重新下载；再失败就不要运行，去仓库提 issue | [安装固定版本的发布包](install.md#安装固定版本的发布包) |
 | 不知道自己的安装方式，或更新后对不上版本 | 先认出安装方式（克隆、固定版本、skills.sh、包副本），再按对应小节更新；`100x --version` 看当前版本 | [更新](install.md#更新) |
 | Windows 上链接或启动不对 | 按 Windows 一节安装 | [在 Windows 上](install.md#在-windows-上) |

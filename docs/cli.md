@@ -45,12 +45,11 @@
 | 码 | 含义 | 出现在 |
 |---|---|---|
 | 0 | 成功，或判定已给出 | 所有命令 |
-| 1 | 检查失败，或用法、参数错误 | `validate`、`doctor`、`finish`、`proof`、`triage`、`solo`、`prompt`、`review-verify`、`verify status`、`verify run`、`verify gaps`、`verify mutate --min`、`shots --fail-on-broken`，以及未知命令与参数错误 |
-| 2 | 没有给出判定 | `eval bakeoff score` 与 `eval bakeoff gallery` 暂不给出判定；`verify cover` 有文件没有规则；`helper run` 没有跑完 |
-| 3 | 跑的不是所要求的模型 | `helper run`：SDK 报告的模型与请求的不一致 |
+| 1 | 检查失败，或用法、参数错误 | `validate`、`doctor`、`finish`、`proof`、`triage`、`solo`、`prompt`、`verify status`、`verify run`、`verify gaps`、`verify mutate --min`、`shots --fail-on-broken`，以及未知命令与参数错误 |
+| 2 | 没有给出判定 | `verify cover` 有文件没有规则 |
 | 130 | 被 Ctrl+C 打断 | `verify` 与 `verify mutate`（把 SIGINT 交给子进程后退出） |
 
-`eval triggers score --min <0 到 1>` 在准确率低于门槛时以 1 退出。`text` 的退出码来自 `unslop-text`。`helper run --json` 的输出里带 `exitCode`。
+`text` 的退出码来自 `unslop-text`。
 
 ## 文件位置
 

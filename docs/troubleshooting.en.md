@@ -12,8 +12,7 @@ Find the symptom, do the next step. For install and tool problems, run `100x doc
 | The report says `UNREVIEWED`, or no second model was available | Use `/100x-solo`: the same conversation challenges its own work in writing, and the report says no other model looked | [Using 100x](using.md) |
 | `100x finish` refuses to close the run | It lists what is still missing; check only first (exits 1 when something blocks) | `100x finish --check` |
 | `100x verify status` exits 1 | See which row is not holds; `run` re-runs it, `cover` shows the rule for a file, `gaps` shows code with no rule; a stale row is moved with `sync` | `100x verify status`; [Verification](verification.md) |
-| A command exits 2 | Not a failure: `eval bakeoff score` withheld the verdict; `verify cover` found a file with no rule; `helper run` did not finish | [CLI and file layout](cli.md#exit-codes) |
-| `helper run` says it is not the model that was asked for (exit 3) | This run does not count as the requested model; use a model the account supports, or tell the owner | `100x helper models` |
+| A command exits 2 | Not a failure: `verify cover` found a file with no rule; add a rule for that code | [CLI and file layout](cli.md#exit-codes) |
 | A release checksum does not match | Delete the file and download it again; if it fails again, do not run it and open an issue | [Install a pinned release](install.md#install-a-pinned-release) |
 | You do not know which install you have, or an update shows the wrong version | Tell which install you have (clone, pinned release, skills.sh, package copy), then update by its section; `100x --version` shows the current version | [Updating](install.md#updating) |
 | Links or startup are wrong on Windows | Install by the Windows section | [On Windows](install.md#on-windows) |
