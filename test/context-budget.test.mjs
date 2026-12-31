@@ -53,6 +53,13 @@ test('a file over its cap fails and names the cap', () => {
   box.cleanup();
 });
 
+test('a file exactly at its cap passes', () => {
+  const box = sandbox();
+  const root = repo(box, { files: { '100x-demo/SKILL.md': Buffer.byteLength(GOOD), '100x-demo/references/a.md': Buffer.byteLength(FILES['100x-demo/references/a.md']) } });
+  assert.deepEqual(contextBudgetFindings(root), []);
+  box.cleanup();
+});
+
 test('a cap for a file that no longer exists fails', () => {
   const box = sandbox();
   const root = repo(box, { files: { ...CAPPED, 'ghost/SKILL.md': 500 } });
