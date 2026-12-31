@@ -13,7 +13,7 @@
   - `e457cda` test(dsh): mount the bundle on a real cordis context and the real SkillRegistry
   - `1989c64` docs(changelog): write the Unreleased lines for the vendor record, release notes, cordis test and rules
 - 撰写日期：2027-01-01
-- 状态：等待合并指令（未 push、未合 main）
+- 状态：已合并并清理（2027-01-01，merge commit `05cd2c6`；main 复验全绿；已 push）
 - 本文件自身：由分支上的一个 `docs(handoff)` commit 提交，该 commit 只含本文件（`git log -1 --stat` 可查）；上表 6 个 commit 是其前面的全部实质提交。
 - 来源：`nanoMuse参考的结果计划指南.md`（Phase A 报告；B0 用户拍板「全批 P1+P2+P3」）
 
@@ -89,6 +89,15 @@ node bin/100x.mjs validate --prose
 # 用户明确说 push 才： git push origin main
 # 清理： git worktree remove ../.worktrees/nanomuse-audit && git branch -d feat/nanomuse-audit
 ```
+
+**合并记录（2027-01-01 执行，用户指令「合并并清理清楚这个分支并且推送清楚」）**：
+
+- 预演：`git merge-tree --write-tree --name-only main feat/nanomuse-audit` → 单 OID `176593a1…`，exit 0，无冲突（main @ `10fc713`，比 §7 预判时多一个 graphify 收尾文档提交，无文件交集）。
+- `git merge --no-ff feat/nanomuse-audit` → merge commit **`05cd2c6`**（ort 策略，14 文件 +425/−3，无冲突）。
+- 主工作区 `npm ci`（91 包，含新 devDeps）。
+- main 复验全绿：`node --test test/dsh-plugin.test.mjs test/dsh-cordis.test.mjs test/workflows.test.mjs` → 26/26 pass；`node bin/100x.mjs validate --prose` ok；`node scripts/release-check.mjs` ok；`node scripts/vendor-companions.mjs --check` ok；`npm run lint` exit 0。
+- 清理：worktree `Desktop/100x/.worktrees/nanomuse-audit` 已删（其 `node_modules` 为 worktree 内真目录，随删）；分支 `feat/nanomuse-audit` 已删（`git branch -d`，was `755f9d0`）。
+- 推送：`git push origin main`——`origin/main` 由 `a4dd67b` 前进到本次收尾提交（含 graphify 合并与本次 nanomuse 合并的全部提交）。
 
 ## 7. 冲突预判
 
