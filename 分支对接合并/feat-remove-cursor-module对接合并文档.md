@@ -7,7 +7,7 @@
 
 | 项 | 值 |
 |---|---|
-| 仓库 / 工作树 | `C:\Users\Administrator.DESKTOP-EGNE9ND\Desktop\100x\.worktrees\remove-cursor-module`（worktree 在仓库外，主工作树 `Desktop\100x\100x-engineer-skill` 未动） |
+| 仓库 / 工作树 | `C:\Users\<name>\Desktop\100x\.worktrees\remove-cursor-module`（worktree 在仓库外，主工作树 `Desktop\100x\100x-engineer-skill` 未动） |
 | 分支 | `feat/remove-cursor-module` |
 | merge-base（分支基点） | `da77a367f98de24217b683698b69482aabdbc91a` docs(plans): archive and remove the v0.2.2 guide after the user's decision |
 | `main` 在分支创建后的前进 | **5 个 commit**（2026-12-31 复核）：`abf17ad`（去原作者痕迹 + update guide）、`658fcdb`（copy install 修正 + 完成 de-brand）、`186e946`（rebrand 审计报告/证据）、`536556c`（**Release 0.2.3**：version + stamps + plugin copy）、`640285e`（install 页钉 0.2.3 校验和）。**核对时 main HEAD = `640285e`**；冲突预演已按它复核（§7 冲突清单不变）。提交收尾时 main 再前进 1 个 commit：`0aaa773` docs(audit) v0.2.3 release records（只动 `.agent/memory/`、`evidence/`、`project_specs.md`、`reports/`、`workflow_status.md`）；再跑预演冲突清单仍为 11 文件、合并树仍 0.2.3。**合并时以 §6 第 1 步重跑的 `merge-tree` 为准** |
@@ -228,7 +228,7 @@ X100_FAST=1 node --test --test-concurrency=2 test/*.test.mjs
 
 ```bash
 # 0) 在主线工作树确认状态（只读）
-cd "C:/Users/Administrator.DESKTOP-EGNE9ND/Desktop/100x/100x-engineer-skill"
+cd "C:/Users/<name>/Desktop/100x/100x-engineer-skill"
 git status --short          # 其他会话的未提交改动：先记录、别提交
 git branch --list "feat/remove-cursor-module"
 git log --oneline -3 main   # 记录合并前 main HEAD

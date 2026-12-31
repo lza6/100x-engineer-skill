@@ -1,7 +1,7 @@
 # feat/skill-writing-guide 对接合并文档
 
 > 分支：`feat/skill-writing-guide`
-> Worktree：`C:\Users\Administrator.DESKTOP-EGNE9ND\Desktop\100x\.worktrees\skill-writing-guide`
+> Worktree：`C:\Users\<name>\Desktop\100x\.worktrees\skill-writing-guide`
 > 基线：`main` @ `abf17adf6961a95d2e1d92c1445e3127011b474e`（2026-12-31 00:54:52 +0800，`docs: drop the original author's traces and document how to update 100x`）——本分支已 rebase 到它
 > 分支提交（main..HEAD）：`d1a7a7e` → `474ce39` → `ec98a87` → `4c85bd7` → `6969413` → （本文档提交）
 > 写入日期：2026-12-31
@@ -148,15 +148,15 @@
 当前 `main` = `abf17ad`，本分支已 rebase 到它 → 直接 merge 可干净（`git merge-tree main HEAD` 预演无冲突）。
 
 ```sh
-git -C "C:/Users/Administrator.DESKTOP-EGNE9ND/Desktop/100x/.worktrees/skill-writing-guide" log --oneline main..HEAD
-git -C "C:/Users/Administrator.DESKTOP-EGNE9ND/Desktop/100x/.worktrees/skill-writing-guide" status --short   # 应为空
-git -C "C:/Users/Administrator.DESKTOP-EGNE9ND/Desktop/100x/100x-engineer-skill" status --short              # 主检出若有未提交改动，先提交/暂存
+git -C "C:/Users/<name>/Desktop/100x/.worktrees/skill-writing-guide" log --oneline main..HEAD
+git -C "C:/Users/<name>/Desktop/100x/.worktrees/skill-writing-guide" status --short   # 应为空
+git -C "C:/Users/<name>/Desktop/100x/100x-engineer-skill" status --short              # 主检出若有未提交改动，先提交/暂存
 ```
 
 ### 4.2 合并
 
 ```sh
-cd C:\Users\Administrator.DESKTOP-EGNE9ND\Desktop\100x\100x-engineer-skill
+cd C:\Users\<name>\Desktop\100x\100x-engineer-skill
 git merge --no-ff feat/skill-writing-guide -m "merge: feat/skill-writing-guide — skill-writing rules, memory index, cookbook + glossary, install heading fix"
 ```
 
@@ -274,7 +274,7 @@ node scripts/verify-e2e.mjs
 
 ## 6. 下一步怎么做
 
-1. 看分支差异：`git -C "C:/Users/Administrator.DESKTOP-EGNE9ND/Desktop/100x/.worktrees/skill-writing-guide" diff main...HEAD --stat`（13 files, 189+/23−，外加本文件）。
+1. 看分支差异：`git -C "C:/Users/<name>/Desktop/100x/.worktrees/skill-writing-guide" diff main...HEAD --stat`（13 files, 189+/23−，外加本文件）。
 2. 回一句「合并」→ 我把 `feat/skill-writing-guide` 合进 `main`（`--no-ff`，无冲突）。
 3. 合并后按 §4.3 跑验证，全绿后 push → Pages 部署 → `cd site && node scripts/verify-online.mjs`（应 44 locs / 88 alternates）。
 4. 剩余待拍板：B-P2-1（loop 实验——先重审「单一会话线程」）、B-P2-2（事件流）。

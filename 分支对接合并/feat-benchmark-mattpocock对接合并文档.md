@@ -10,7 +10,7 @@
 | 分支 | `feat/benchmark-mattpocock` |
 | 基线 | 分支起点 `main` @ `da77a36`；合并预演时 main 已推进到 `abf17ad`（并发会话的 rebrand 提交） |
 | 提交清单 | `48281b8` → `7f57574` → `17f6745` → `936a7a8` → `48e62e0` → `fa4be8d` → 本文件所在提交（`git log da77a36..feat/benchmark-mattpocock`） |
-| worktree | `C:\Users\Administrator.DESKTOP-EGNE9ND\Desktop\100x\.worktrees\benchmark-mattpocock`（`Desktop/100x/.worktrees/` 下，与既有 `feat/*` 先例一致） |
+| worktree | `C:\Users\<name>\Desktop\100x\.worktrees\benchmark-mattpocock`（`Desktop/100x/.worktrees/` 下，与既有 `feat/*` 先例一致） |
 | 状态 | 本地验收完成（§5），等用户指令合并；未 push |
 | 批准记录（2026-12-30/31 AskUserQuestion 四问） | ① 实施范围 =「全部 + P2-3 实验」；② P1-1 落点 =「references + brief 模板（会碰 lib + 测试）」；③ CHANGELOG =「中文为主，v0.2.2 起」；④ 分支 =「独立 worktree」 |
 | 上游指南 | `Agent技能-20261230参考的结果计划指南.md`（Phase A，同目录根） |
@@ -78,7 +78,7 @@ Phase A 从 `mattpocock/skills`（39 个 SKILL.md 的技能库）选出可迁移
 ## 6. 合并步骤（等用户指令后，在 main 工作树执行）
 
 ```bash
-cd C:\Users\Administrator.DESKTOP-EGNE9ND\Desktop\100x\100x-engineer-skill
+cd C:\Users\<name>\Desktop\100x\100x-engineer-skill
 git status                                   # 先看主工作树；并发会话未提交的改动不要顺手带上
 git log --oneline -1 main                    # 记下当刻 main（本文件写的预演基点是 abf17ad）
 git merge-tree --write-tree --name-only main feat/benchmark-mattpocock   # 合前重跑预演：只打印 tree OID=干净
@@ -140,7 +140,7 @@ node scripts/stamp-skills.mjs --check
 
 ## 8. 回滚
 
-- **合并前**（分支从未进 main、未 push）：`git worktree remove --force C:\Users\Administrator.DESKTOP-EGNE9ND\Desktop\100x\.worktrees\benchmark-mattpocock` 然后 `git branch -D feat/benchmark-mattpocock`。主工作树零影响。
+- **合并前**（分支从未进 main、未 push）：`git worktree remove --force C:\Users\<name>\Desktop\100x\.worktrees\benchmark-mattpocock` 然后 `git branch -D feat/benchmark-mattpocock`。主工作树零影响。
 - **合并后**：`git revert -m 1 <merge-sha>`；或按提交逐个撤：`git revert 17f6745 7f57574 48281b8`（逆序撤更顺）。
 - **只撤部分**：三块互相独立：① 评审两轴 = `lib/review.mjs` + `test/review.test.mjs` 的 hunk；② 技能文本 = `skills/100x/{SKILL.md,references/fix.md,references/writing.md}` + `plugins/` 副本；③ 文档/元数据 = CHANGELOG/OUT-OF-SCOPE/docs 四页/`agents/openai.yaml`×28。撤 ② 或 ③ 后要按 §7.4 复验 plugin/stamp。
 - CHANGELOG 冲突后再回滚：只删本分支写进 `### 新增` 的六条即可，不动其它条目。

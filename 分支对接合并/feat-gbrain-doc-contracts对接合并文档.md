@@ -12,7 +12,7 @@
 | 项 | 值 |
 |---|---|
 | 分支 | `feat/gbrain-doc-contracts`（本地分支，**未 push**） |
-| worktree | `C:\Users\Administrator.DESKTOP-EGNE9ND\Desktop\100x\.worktrees\gbrain-doc-contracts` |
+| worktree | `C:\Users\<name>\Desktop\100x\.worktrees\gbrain-doc-contracts` |
 | 分支基线 | `abf17ad`（开工时 main 的 HEAD） |
 | 提交（旧 → 新） | `3d0b088` → `cb28f47` → `e87bb71` → `009697d` → 本文档的 `docs(merge)` 提交（`f32f2b1` + 一次针对 main 前进的更新提交） |
 | 当前 main | `536556c`（2026-12-31 03:53，**Release 0.2.3**；较基线 `abf17ad` 前进 3 个提交：`658fcdb` 品牌收尾、`186e946` 审计记录、`536556c` 0.2.3 发版；快照 03:59，见 §7.4） |
@@ -133,7 +133,7 @@
 ## 6. 合并步骤（等用户指令后，在主工作树执行）
 
 ```bash
-cd C:\Users\Administrator.DESKTOP-EGNE9ND\Desktop\100x\100x-engineer-skill
+cd C:\Users\<name>\Desktop\100x\100x-engineer-skill
 
 # 0) 先看主工作树状态：并发会话的未提交文件（CHANGELOG.md、release-check 等）不要动
 git status --short

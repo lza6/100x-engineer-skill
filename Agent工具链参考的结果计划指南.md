@@ -1,7 +1,7 @@
 # Agent工具链参考的结果计划指南
 
 > 本任务是《单仓库参考对标、差距审计与渐进改造工作流（最终优化版 v2）》的 Phase A 产物。
-> 主项目：`100x-engineer-skill` v0.2.2 — `C:\Users\Administrator.DESKTOP-EGNE9ND\Desktop\100x\100x-engineer-skill`
+> 主项目：`100x-engineer-skill` v0.2.2 — `C:\Users\<name>\Desktop\100x\100x-engineer-skill`
 > 参考仓库：`https://github.com/rtk-ai/rtk` @ `develop` `71ee8894753c3069f1d7170af8018e20cae2e998`
 > 阶段：Phase A（ANALYSIS_ONLY）· 2026-12-30 → Phase B 分支实施（branch `feat/remove-cursor-module`：B-P1-1 + B-P1-2 均 DONE，Critic R1 Request changes（仅文档/注释）→ `00cc7ba` 整改 → Evaluator 复验 PASS；**等用户合并指令**）· 2026-12-31 · 本文件不含密码、令牌、密钥、Cookie 或个人信息。
 
@@ -12,11 +12,11 @@
 ## Task Contract
 
 - 原始目标：对主项目 `100x-engineer-skill` 与参考仓库 `rtk-ai/rtk` 完成 Phase A —— 项目识别、参考仓库全量扫描与模块筛选评分、主项目现状评估、亮点与差距分析、可迁移分级、P0→P2 路线图与全栈方案；只写本状态文件，不修改任何源码。
-- 主项目识别依据：当前工作目录 = git 根 = `C:\Users\Administrator.DESKTOP-EGNE9ND\Desktop\100x\100x-engineer-skill`；`package.json` name=`100x-engineer-skill` version=`0.2.2`；分支 `main`；HEAD `da77a36`（2026-12-30 06:53 +0800）；`git status --short` 空。
+- 主项目识别依据：当前工作目录 = git 根 = `C:\Users\<name>\Desktop\100x\100x-engineer-skill`；`package.json` name=`100x-engineer-skill` version=`0.2.2`；分支 `main`；HEAD `da77a36`（2026-12-30 06:53 +0800）；`git status --short` 空。
 - 参考仓库 URL：`https://github.com/rtk-ai/rtk`
 - 参考仓库分支/Commit：`develop`（`origin/HEAD -> origin/develop`）@ `71ee8894753c3069f1d7170af8018e20cae2e998`（2026-12-26 12:57:18 +0100，`Merge pull request #5609 from rtk-ai/fix/clippy-then-some`）
 - 克隆时间：2026-12-30 14:08 (+0800)
-- 临时克隆目录：`C:\Users\Administrator.DESKTOP-EGNE9ND\AppData\Local\Temp\ref-repo-audit-rtk`（Git Bash：`/tmp/ref-repo-audit-rtk`，不在主项目内）
+- 临时克隆目录：`C:\Users\<name>\AppData\Local\Temp\ref-repo-audit-rtk`（Git Bash：`/tmp/ref-repo-audit-rtk`，不在主项目内）
 - 是否浅克隆：**是**（`git clone --depth 50`；`git rev-parse --is-shallow-repository` = `true`；因 merge 图带入 2749 个可见 commit。**限制**：更早历史与早期 tag 不可见，结论全部基于 HEAD 树）
 - 当前阶段：Phase A → B0 拍板 → B-P1-1 DONE → **B-P1-2 DONE（分支 `feat/remove-cursor-module`，工作树 `Desktop\100x\.worktrees\remove-cursor-module`；结果见 §6.3b）**；**停在「等用户合并指令」**（未合并 main、未 push；对接文档 `分支对接合并/feat-remove-cursor-module对接合并文档.md`）。
 - B0 拍板记录（2026-12-30，AskUserQuestion 四问）：① **批准 B-P1-1**（测试隔离自检，L1，仅 `test/` 新增 1 个测试文件）；② **对标意图 = 借工程纪律**（不把 token 压缩/hook 改写当作 100x 要补的功能差距）；③ **Actions 不恢复**，门禁全部本地跑；④ **Cursor/bakeoff 模块移除、不再排期**（新批次 B-P1-2；原「bakeoff 阻塞（Cursor 登录）」与 B-P2-1 口径页随之作废）。
@@ -30,7 +30,7 @@
 ## State File Naming
 
 - 本次领域关键词：`Agent工具链`（两个仓库同属 AI 编程代理的工具链：CLI + 多代理分发 + 文档 + 证据/统计）
-- 本任务状态文件路径：分支工作树 `C:\Users\Administrator.DESKTOP-EGNE9ND\Desktop\100x\.worktrees\remove-cursor-module\Agent工具链参考的结果计划指南.md`（合并后落在主项目根同名路径）
+- 本任务状态文件路径：分支工作树 `C:\Users\<name>\Desktop\100x\.worktrees\remove-cursor-module\Agent工具链参考的结果计划指南.md`（合并后落在主项目根同名路径）
 - 已发现的其他分析指南及避让说明：无。检查范围：`Desktop\100x\` 下一层（`100x-engineer-skill/`、`_scratch/`、`graft/`、`proofwall/`）与本项目根目录。
 - 是否存在命名冲突及处理方式：无冲突，直接使用 `<领域关键词>参考的结果计划指南.md`，未加日期后缀。
 
@@ -334,7 +334,7 @@
 ## 1. 项目识别结果
 
 - **主项目识别结论**：`100x-engineer-skill` v0.2.2 —— 面向 AI 编程代理的技能套件（14 个 `skills/100x*`）+ 单个 Node CLI（`100x`，33 命令，零运行依赖）+ 多代理插件清单（Claude/Codex/Cursor/Grok/`.plugin`/dsh）+ 证据体系（verify 台账 110 holds、mutation 110 red、evidence 41 文件）+ Astro 双语文档站（42 路由）。判断依据：`package.json`、`lib/commands/index.mjs`、`skills/`、`git log -1`；见 §2。
-- **参考仓库基本信息**：URL `https://github.com/rtk-ai/rtk`；分支 `develop`；Commit `71ee8894753c3069f1d7170af8018e20cae2e998`（2026-12-26）；临时目录 `C:\Users\Administrator.DESKTOP-EGNE9ND\AppData\Local\Temp\ref-repo-audit-rtk`；**浅克隆是**（depth 50，merge 图致 2749 可见 commit；早期历史不可见）。
+- **参考仓库基本信息**：URL `https://github.com/rtk-ai/rtk`；分支 `develop`；Commit `71ee8894753c3069f1d7170af8018e20cae2e998`（2026-12-26）；临时目录 `C:\Users\<name>\AppData\Local\Temp\ref-repo-audit-rtk`；**浅克隆是**（depth 50，merge 图致 2749 可见 commit；早期历史不可见）。
 - **参考仓库类型与顶层结构**：单一产品仓库 + 多 crate workspace（`.` / `text` / `engine` / `plugin`，`proxy/` 非成员）；顶层另有 `hooks/`、`docs/`、`.claude/`、`scripts/`、`examples/`、`openclaw/`、`Formula/`、`install.sh`、`build.rs`、`.github/`（7 workflows）。
 - **参考仓库模块/包清单**：§Project Inventory 的 M1–M18（18 个模块，逐一：路径+一句话+LOC）。
 - **被排除的目录及原因**：§Project Inventory「被排除的目录及原因」（.git、assets、CHANGELOG 全文、锁文件、他语种 README、主项目 node_modules/dist/archive 等）。
