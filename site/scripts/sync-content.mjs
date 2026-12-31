@@ -16,7 +16,7 @@ const REPO_BLOB = 'https://github.com/lza6/100x-engineer-skill/blob/main/';
 
 const GROUPS = [
   { id: 'start', zh: '入门', en: 'Getting started', items: ['install', 'harnesses', 'using', 'cookbook'] },
-  { id: 'core', zh: '核心', en: 'Core', items: ['pipeline', 'verification', 'plans-and-setup', 'settings'] },
+  { id: 'core', zh: '核心', en: 'Core', items: ['pipeline', 'verification', 'plans-and-setup', 'settings', 'anti-patterns'] },
   { id: 'reference', zh: '参考', en: 'Reference', items: ['cli', 'judge-commands', 'judge-agy', 'dsh', 'design', 'built-with', 'contributing', 'glossary'] },
   { id: 'examples', zh: '示例', en: 'Examples', items: ['examples/fix-receipt', 'examples/stock-comparison-prompt', 'examples/budget-app-prompt', 'examples/readme-review'] },
 ];
@@ -31,6 +31,7 @@ const DESCRIPTIONS = {
     verification: '六类性质、性质台账，以及“已验证”到底是什么意思。',
     'plans-and-setup': '推荐的 Claude Code 设置、lite 预设，以及各套餐的配置方式。',
     settings: '所有配置键与默认值。',
+    'anti-patterns': '三个失败模式的 ❌/✅ 对照：智能体常怎么做，100x 怎么做。',
     cli: '每个 100x 命令，以及文件存放的位置。',
     'judge-commands': '把评审作为命令使用时的作者笔记。',
     'judge-agy': 'agy 评审命令的用法。',
@@ -53,6 +54,7 @@ const DESCRIPTIONS = {
     verification: 'The six properties, the ledger, and what “verified” means.',
     'plans-and-setup': 'Recommended Claude Code settings, the lite preset, and how to configure each plan.',
     settings: 'Every configuration key and its default.',
+    'anti-patterns': 'Three failure modes as ❌/✅ pairs: what agents usually do, and what 100x does instead.',
     cli: 'Every 100x command, and where files live.',
     'judge-commands': 'Author notes on the judge as a command.',
     'judge-agy': 'How to use the agy judge command.',

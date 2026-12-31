@@ -221,6 +221,8 @@ Next likely asks: Count dividends in the comparison; Show the gap for several st
 
 </details>
 
+三个失败模式的 ❌/✅ 对照见 [反例对照](docs/anti-patterns.md)。
+
 ## 要花多少钱
 
 `/100x-cook` 是开销最大的一个。它可能跑上好几个小时，还会吃掉你套餐里相当大的一部分额度，因为它要打磨好几遍，而且每一轮都会请一位全新的评审。它会在评审说可以、连续三次评审都没找到更好的改法，或者跑到 15 轮时结束。你也可以给它设一个时限，比如 `by 6am`。
@@ -424,6 +426,7 @@ node skills/100x/assets/property-checker.mjs
 | [设置项](docs/settings.md) | 所有配置键 |
 | [CLI 与文件布局](docs/cli.md) | 每个 `100x` 命令，以及文件存放的位置 |
 | [示例](docs/examples/stock-comparison-prompt.md) | [一次修复的真实回执](docs/examples/fix-receipt.md)、股票图表的完整提示词、[预算应用](docs/examples/budget-app-prompt.md)的提示词，以及[评审在这份 README 里发现了什么](docs/examples/readme-review.md) |
+| [反例对照](docs/anti-patterns.md) | 三个失败模式的 ❌/✅ 对照：智能体常怎么做，100x 怎么做 |
 | [深入参与贡献](docs/contributing.md) | 仓库的结构、每项 CI 检查能证明什么，以及如何测试你的改动 |
 | [设计说明](docs/design.md) | 100x 为什么这样设计 |
 | [安全](SECURITY.md) | 如何报告问题、工具会动你机器上的哪些东西，以及如何核对发布版本 |
