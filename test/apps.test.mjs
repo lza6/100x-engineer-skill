@@ -14,16 +14,14 @@ const TEMPLATES = Object.fromEntries(DOC.split(/^### /m).slice(1).map((section) 
   return block ? [name, block[1].trim()] : null;
 }).filter(Boolean));
 const TASK = 'You are the independent reviewer.\nSecond line with "quotes" and $dollars.';
-// The program a template runs, when it is not named like the template. The Cursor template runs 100x itself, which starts the helper through the SDK.
-const PROGRAM = { cursor: '100x' };
 
 // A program with the app's name that records its arguments, one per line, and writes the findings file when asked to.
 function stubApps(box) {
   const bin = path.join(box.dir, 'bin');
   const record = path.join(box.dir, 'args.txt');
   for (const name of Object.keys(TEMPLATES)) {
-    write(path.join(bin, PROGRAM[name] ?? name), `#!/bin/sh\nfor a in "$@"; do printf '%s\\0' "$a"; done > "${record}"\nprintf '%s' "$X100_MODEL" > "$X100_FINDINGS" 2>/dev/null\nexit 0\n`);
-    fs.chmodSync(path.join(bin, PROGRAM[name] ?? name), 0o755);
+    write(path.join(bin, name), `#!/bin/sh\nfor a in "$@"; do printf '%s\\0' "$a"; done > "${record}"\nprintf '%s' "$X100_MODEL" > "$X100_FINDINGS" 2>/dev/null\nexit 0\n`);
+    fs.chmodSync(path.join(bin, name), 0o755);
   }
   return { bin, args: () => fs.readFileSync(record, 'utf8').split('\0').slice(0, -1) };
 }
@@ -31,7 +29,7 @@ function stubApps(box) {
 const run = (command, env, bin) => spawnSync(SH, ['-c', command], { env: { ...process.env, PATH: `${bin}${path.delimiter}${process.env.PATH}`, ...env }, encoding: 'utf8' });
 
 test('the documented apps are the ones the test knows about', () => {
-  assert.deepEqual(Object.keys(TEMPLATES).sort(), ['claude', 'codex', 'cursor', 'gemini', 'opencode']);
+  assert.deepEqual(Object.keys(TEMPLATES).sort(), ['claude', 'codex', 'gemini', 'opencode']);
 });
 
 // The agy settings were moved to docs/judge-agy.md because the only write rule that version honors is write_file(*). A skill is a page an

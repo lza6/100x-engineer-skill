@@ -210,18 +210,6 @@ test('an unreviewed run needs no attempt when the clock left no room for a judge
   early.cleanup();
 });
 
-test('an unreviewed run is not crashed by a judge the owner\'s limits refuse', () => {
-  const box = sandbox();
-  makeProject(box, { run: UNREVIEWED, matrix: LATER });
-  const lock = cli(['config', 'set', 'helper.only', 'composer-2.5-fast', '--global'], { cwd: box.project, env: box.env });
-  assert.equal(lock.code, 0, lock.err);
-  assert.equal(cli(['review-call'], { cwd: box.project, env: box.env }).code, 1, 'the judge really is refused by the lock');
-  const result = finish(box);
-  assert.equal(result.code, 0, result.err);
-  assert.match(result.out, /Review: UNREVIEWED, the judge model was unavailable/);
-  box.cleanup();
-});
-
 test('an unreviewed run is allowed when the attempt is logged, and the report says UNREVIEWED', () => {
   const box = sandbox();
   makeProject(box, { run: UNREVIEWED, matrix: LATER });

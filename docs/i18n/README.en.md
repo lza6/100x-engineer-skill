@@ -357,7 +357,6 @@ Every file each step touches, and how to tell which install you have: [the Updat
 | `/100x-report` | A run | Shows everything that finished, best first. Builds nothing. |
 | `/100x-adhd` | Plan | A short back and forth, one question at a time, that turns a loose idea into a plan. Nothing builds until you say go. |
 | `/100x-setup` | Setup | Asks one question about your plan, then sets which model does which job. |
-| `/100x-bakeoff` | Test 100x | Tests 100x itself: the same agent builds the same ideas with and without it, and a blind judge compares them. Builds nothing. |
 
 ### Number phrases
 

@@ -5,7 +5,6 @@
 ## Contents
 
 - [Calling a skill and where it is installed](#calling-a-skill-and-where-it-is-installed)
-- [In Cursor every helper starts through the SDK](#in-cursor-every-helper-starts-through-the-sdk)
 - [How many helpers](#how-many-helpers)
 - [Waiting for a judge or a child](#waiting-for-a-judge-or-a-child)
 - [When the app asks again after the run is closed](#when-the-app-asks-again-after-the-run-is-closed)
@@ -35,18 +34,9 @@ The call is the skill's name, so the modes are called the same way: `/100x-statu
 
 `100x install --also claude,codex,grok,opencode,pi,cursor` links the skills into the extra folders, and `--also-dir <folder>` into any other folder an app reads, the Antigravity CLI's `~/.gemini/config/skills` among them. `--also all` takes every app whose folder is on this machine. A skill folder an app does not read is harmless. Many apps read `~/.agents/skills`, which every install writes, Cursor, Pi, Grok, Codex, opencode, Gemini CLI and GitHub Copilot among them, so their own folder is for an install that skips it; with both folders linked, Pi lists each skill twice.
 
-## In Cursor every helper starts through the SDK
-
-In Cursor a helper is a judge, an arm of a bake-off or a child, and it starts through the Cursor SDK with `100x helper run`. Never with the Task tool and never with `cursor-agent`. Measured on the owner's account: the Task tool took `muse-wonder-1.0-xhigh` and every helper in the hooks log still ran `composer-2.5-fast`, and `cursor-agent -p --model muse-wonder-1.0-max` stopped with "out of fast requests" because the account runs on an unlimited slow queue. The SDK started a real Muse Wonder helper at max effort and 300k context in about 5 seconds, and its result names the model that ran.
-- Once per machine: `100x helper setup` installs `@cursor/sdk` into `~/.100x`, then `100x helper login` opens the Cursor login page and the owner approves it. The SDK keeps the key for 90 days, `CURSOR_API_KEY` works instead, and no command prints a key.
-- `100x helper models` lists the ids this account can use with their parameters. Use them exactly. The owner's rule names `muse-wonder-1.0-max`, which in the SDK is `--model muse-wonder-1.0 --effort max --context 300k`.
-- **Never MAX mode, always the 300k window.** The catalog marks every 1m window as a MAX mode variant, and the default variant of a model with a window is one of them (`muse-wonder-1.0` defaults to `context 1m, reasoning_effort xhigh`). A helper started without `--context` would therefore run in MAX mode without a word. `100x helper run` refuses any selection that could mean a MAX variant, so `--context 300k` is required, and a receipt or result that reports MAX mode exits 3. `max` is a reasoning effort and is not MAX mode: `muse-wonder-1.0` at `--effort max --context 300k` is a variant the catalog does not mark as MAX. The SDK result names the model, the effort and the window that ran. In the runs checked it did not report MAX mode itself, so the check is the catalog's variant plus the window the result reports. It also refuses a named 1m window whether or not the catalog flags it, and a selection that no listed variant matches. A helper runs with the task tool off, so it cannot start a subagent of its own. `helper.only` in the global config (`muse-wonder-1.0 reasoning_effort=max context=300k`) locks every helper on the machine to one selection, and `helper.ceiling` limits the number of helpers a night or a run asks for at once. It is not a count of live sessions, and it does not count judges, this thread or other chats. A project file can set neither, and a helper command that hard-codes `--context 1m` is refused.
-- `100x helper run --model <id> --effort <level> --context <size> --task-file <file> --cwd <folder>` runs one helper to its end in the foreground and prints the model asked for and the model the SDK reports. Exit code 3 means another model ran, and that run does not count as a run of the model that was chosen. In Cursor run it with `block_until_ms` 0 and wait for its finished notice. A judge started by you follows the same rule: the app's own subagent tool, not a shell command.
-- Do not call `100x review-verify` for these helpers. It reads the hooks log of the Task tool, and the SDK result is the record.
-
 ## How many helpers
 
-At most `subagents.atOnce` helpers at once, 1 by default, the owner's `max N subagents` phrase aside. The cap is never a total and never blocks a judge, which runs alone: it counts children only, not judges or this thread, and it caps what a night or a run asks for, not live sessions. Where a session limit applies, set `subagents.atOnce` and `helper.ceiling` low enough to leave room. Apart from judges, a child starts only from `100x-overnight` or for parallel versions, up to the cap; the rest queue. Start one with your app's subagent tool (in Cursor `100x helper run`) and pass the `target` that `100x config target overnight` prints. An empty target means this thread's model, except under `helper.only`: then that command and `100x night next` print the locked selection. An app with no subagent tool runs without them.
+At most `subagents.atOnce` helpers at once, 1 by default, the owner's `max N subagents` phrase aside. The cap is never a total and never blocks a judge, which runs alone: it counts children only, not judges or this thread, and it caps what a night or a run asks for, not live sessions. Where a session limit applies, set `subagents.atOnce` low enough to leave room. Apart from judges, a child starts only from `100x-overnight` or for parallel versions, up to the cap; the rest queue. Start one with your app's subagent tool and pass the `target` that `100x config target overnight` prints. An empty target means this thread's model. An app with no subagent tool runs without them.
 
 ## Waiting for a judge or a child
 
@@ -68,7 +58,7 @@ Answer them as `finish.md` says under "After the run is closed": one line each, 
 
 ## Where the models come from
 
-- Cursor. `100x helper models`. The effort and the context window are parameters of the model, set with `--effort` and `--context`.
+- Cursor. Use its own model menu or list command. With neither, ask the owner for the names.
 - Claude Code. No list command. `--model` takes an alias such as `opus`, `sonnet` or a full model name, and `--effort` takes `low`, `medium`, `high`, `xhigh` or `max`.
 - Pi. `pi --list-models` lists the ids as `provider/model`, which `--model` takes with an optional `:<level>` suffix, and `--thinking` takes `off`, `minimal`, `low`, `medium`, `high`, `xhigh` or `max`. An OpenCode Go subscription is the provider `opencode-go` here, so its ids read `opencode-go/kimi-k3.1-pro`. `--model` takes that id on most providers; a gateway such as `litellm` is refused it and takes `--provider <instance> --model <id>` instead.
 - opencode. `opencode models` lists the ids as `provider/model`, and `opencode run -m` takes one with an optional `#variant`. An OpenCode Go subscription is the provider `opencode-go`, added once with `/connect`, so its ids read `opencode-go/kimi-k3.1-pro`.
@@ -88,4 +78,4 @@ A handoff can be triggered by a token number only if the thread can see one. Mos
 
 ## Choosing a judge on your own
 
-Nobody has to name a judge for a run to work. Setup proposes one, and a run with none picks the strongest model from a different vendor than the builder that the app or a command on this machine can start. The reason a judge must differ from the builder is that two copies of one model share blind spots. If nothing else can start, the run is UNREVIEWED and says so. Where `helper.only` is set, the judge is the locked selection, started with `100x helper run`, and no other model or vendor is substituted.
+Nobody has to name a judge for a run to work. Setup proposes one, and a run with none picks the strongest model from a different vendor than the builder that the app or a command on this machine can start. The reason a judge must differ from the builder is that two copies of one model share blind spots. If nothing else can start, the run is UNREVIEWED and says so.

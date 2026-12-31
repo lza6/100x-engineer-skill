@@ -130,7 +130,7 @@ Stage 6, up to `review.rounds`. With 1 or 2 rounds each one is the ship test ove
 
 ## Never
 
-- Start another model for any reason. Not the Task tool, not `100x helper`, not `100x review-run`, not `100x night`, not `claude -p`, `codex exec` or `cursor-agent`, not a browser subagent. The first three refuse in a solo run, and `100x finish` refuses a helper row or a judge command. The rest no file can stop, so it is yours to keep. Where any other guide says to start a judge, a backup judge, a fallback, a helper, a child or a subagent, this file replaces that step with a challenge.
+- Start another model for any reason. Not the Task tool, not `100x review-run`, not `100x night`, not `claude -p`, `codex exec` or `cursor-agent`, not a browser subagent. The first two refuse in a solo run, and `100x finish` refuses a judge command. The rest no file can stop, so it is yours to keep. Where any other guide says to start a judge, a backup judge, a fallback, a helper, a child or a subagent, this file replaces that step with a challenge.
 - Take the solo flag off, or set a clock at the end of the run to make UNREVIEWED look allowed. The flag is one way, and finish refuses a clock that was not set when the run began.
 - Change `findings.md` after triage to remove a finding you do not like.
 - Write "Ready to ship: yes" without having tried to finish "I would not ship this because...".

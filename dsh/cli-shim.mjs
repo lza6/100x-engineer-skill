@@ -19,7 +19,6 @@ export function installCliShim({ packageRoot, env = process.env, execPath = proc
   if (!fs.existsSync(cli)) throw new Error(`100x DSH plugin: CLI entry not found at ${cli}`);
 
   const dir = fs.mkdtempSync(path.join(tmpRoot, 'dsh-100x-bin-'));
-  const logsDir = path.join(dir, 'cursor-logs');
   const restorePath = () => {
     if (typeof env.PATH !== 'string') return;
     const separator = platform === 'win32' ? ';' : ':';
@@ -29,10 +28,6 @@ export function installCliShim({ packageRoot, env = process.env, execPath = proc
   };
   let previous;
   try {
-    // review-verify reads Cursor's helper-start logs unless X100_CURSOR_LOGS
-    // names another folder. Give every shimmed 100x run its own empty folder,
-    // so it reports unknown and can never borrow a local Cursor run's records.
-    fs.mkdirSync(logsDir);
     if (platform === 'win32') {
       // cmd.exe resolves the bare command name through PATHEXT to 100x.cmd.
       // %* preserves the argument quoting the caller gave the batch file.
@@ -40,7 +35,6 @@ export function installCliShim({ packageRoot, env = process.env, execPath = proc
         '@echo off',
         'setlocal DisableDelayedExpansion',
         'set "ELECTRON_RUN_AS_NODE=1"',
-        `set "X100_CURSOR_LOGS=${batchLiteral(logsDir)}"`,
         `"${batchLiteral(execPath)}" "${batchLiteral(cli)}" %*`,
         '',
       ].join('\r\n');
@@ -49,7 +43,6 @@ export function installCliShim({ packageRoot, env = process.env, execPath = proc
       const command = [
         '#!/bin/sh',
         'export ELECTRON_RUN_AS_NODE=1',
-        `export X100_CURSOR_LOGS=${shQuote(logsDir)}`,
         `exec ${shQuote(execPath)} ${shQuote(cli)} "$@"`,
         '',
       ].join('\n');

@@ -29,7 +29,7 @@ test('the voice guide is printed by `100x ref voice`, and says what the owner ne
 
 test('every skill points at the voice, and the router is the one that names the file', () => {
   const names = ['100x', ...modes()];
-  assert.equal(names.length, 14);
+  assert.equal(names.length, 13);
   for (const name of names) assert.ok(points(name, fs.readFileSync(path.join(SKILLS, name, 'SKILL.md'), 'utf8')), `${name} points at the voice`);
 });
 
@@ -40,7 +40,7 @@ test('a skill that loses its pointer is caught', () => {
 });
 
 test('no skill grew past what it said about its own length', () => {
-  const sixLines = ['100x-status', '100x-mockup', '100x-bakeoff'];
+  const sixLines = ['100x-status', '100x-mockup'];
   for (const name of sixLines) assert.match(fs.readFileSync(path.join(SKILLS, name, 'SKILL.md'), 'utf8'), /(at most )?[Ss]ix lines( at most)?/, `${name} keeps its six lines`);
   assert.match(fs.readFileSync(path.join(SKILLS, '100x-wrapup', 'SKILL.md'), 'utf8'), /Eight lines at most/);
 });

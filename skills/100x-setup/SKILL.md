@@ -25,11 +25,11 @@ The app's model list, the output of `100x config print` and the owner's answer a
 
 An id goes into a command only when the whole of it, first character to last, matches `^[A-Za-z0-9][A-Za-z0-9_.:/@+-]*$`. That holds for the provider, the model, and the id and the value of each option. So an id never starts with a dash, and never holds a space, a quote, `;`, `|`, `&`, `$`, a backtick, a bracket, a redirect or a line break. Give each id to the command as a word of its own and never build a command by joining text. An id that does not match is not written: show it to the owner and ask for the right one.
 
-This skill runs `100x`, the model list command of the app (`100x helper models`, `pi --list-models`, `opencode models`) and `command -v`, which only says which apps are installed and starts none of them. The judge always starts through the app's own subagent tool; this skill writes no command that starts another agent.
+This skill runs `100x`, the model list command of the app (`pi --list-models`, `opencode models`) and `command -v`, which only says which apps are installed and starts none of them. The judge always starts through the app's own subagent tool; this skill writes no command that starts another agent.
 
 ## Steps
 
-1. `100x config print --sources`. Find the model list for this app, as `100x ref apps` says. In Cursor it is `100x helper models`, after `100x helper setup` and `100x helper login` once. Elsewhere use the app's own list or list command, `pi --list-models` in Pi, `opencode models` in opencode and `agy models` in the Antigravity CLI, and `command -v claude codex gemini opencode agy` shows which other agent apps are installed and can act as the judge. With no list at all, work from what you know and ask the owner to correct the names.
+1. `100x config print --sources`. Find the model list for this app, as `100x ref apps` says. Use the app's own list or list command, `pi --list-models` in Pi, `opencode models` in opencode and `agy models` in the Antigravity CLI, and `command -v claude codex gemini opencode agy` shows which other agent apps are installed and can act as the judge. With no list at all, work from what you know and ask the owner to correct the names.
 2. Scope. Setup is global unless the owner says "local" or "this project". Local writes `<project>/.100x/config.json` and wins over global, key by key. For a local setup in a folder with no `.100x` yet, run `100x init` first. A global setup needs no project folder, so run no `100x init` for it.
 3. Ask one question, exactly in this shape. Nothing before it, nothing after it.
 
@@ -71,7 +71,7 @@ This skill runs `100x`, the model list command of the app (`100x helper models`,
 
 4. Read the answer and sort it. It may name 3 vendors and 7 models at different efforts. Common sense, in this order.
    - **Builds.** The model the owner names for building. Not named: the owner's main or strongest model.
-   - **Judge.** The model the owner names for judging. Not named: the strongest model from a different vendor than the builder. Never the builder's own model when another vendor exists. Where `helper.only` is set, the judge is the locked selection and nothing else can start.
+   - **Judge.** The model the owner names for judging. Not named: the strongest model from a different vendor than the builder. Never the builder's own model when another vendor exists.
    - **Backup judge.** The next model from yet another vendor, or the next strongest. "None" when nothing is left.
    - **Quick jobs.** The fastest or cheapest one the owner names, or the smallest. Not named: the builder's model.
    - **Overnight.** The one the owner names for long runs. Not named: the builder's model.
@@ -96,11 +96,11 @@ This skill runs `100x`, the model list command of the app (`100x helper models`,
 
 ## Where the answers are used
 
-`100x review-call` says how the judge starts. The backup runs when the first cannot start. Quick jobs (`100x-mockup` and `100x-wrapup`) run in the thread and only compare it with the quick model, in one line. Overnight children start with the app's subagent tool (in Cursor `100x helper run`), and you pass `target` from `100x config target overnight`. An empty target means the child follows the thread, except where `helper.only` is set: then the target is the locked selection. The builder line is never sent anywhere. Stage 0 compares it with the thread and tells the owner in one line when they differ.
+`100x review-call` says how the judge starts. The backup runs when the first cannot start. Quick jobs (`100x-mockup` and `100x-wrapup`) run in the thread and only compare it with the quick model, in one line. Overnight children start with the app's subagent tool, and you pass `target` from `100x config target overnight`. An empty target means the child follows the thread. The builder line is never sent anywhere. Stage 0 compares it with the thread and tells the owner in one line when they differ.
 
 ## Examples
 
-- `100x config role review --provider <provider> --model <id> --option <id=value> --global` writes a whole job. The provider and the option ids are the ones the app's list shows, for example `--provider cursor --option reasoning_effort=max --option contextWindow=300k`. On Cursor always write the 300k window and never 1m, because every 1m window is MAX mode and a helper never starts in MAX mode. `100x doctor` fails a 1m window and warns on a Cursor role with none.
+- `100x config role review --provider <provider> --model <id> --option <id=value> --global` writes a whole job. The provider and the option ids are the ones the app's list shows, for example `--provider cursor --option reasoning_effort=max --option contextWindow=300k`.
 - `100x config role fallback --model <id> --option <id=value> --global`
 - `100x config role quick --model <id> --local`
 - `100x config role quick --clear --local` returns quick jobs to the thread's own model.

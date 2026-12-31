@@ -112,8 +112,8 @@ A preset does not touch your models, the one careful test or the checks `100x fi
 
 What to know:
 
-- **Tokens are not counted for the thread.** 2 judge looks against 8 is a count of looks, not of tokens. `budget.tokens` only adds up helpers started with `100x helper run`, which is Cursor. In Claude Code and Codex the thread's own use is not measured, and nobody has measured the presets against each other yet.
-- **The quick mode is not the cheap one.** `100x-mockup` is fast and runs no judge, but in the bake-off it used about 6 times the tokens of a plain agent. Use it for a first look, and a plain agent when you only want a page.
+- **Tokens are not counted for the thread.** 2 judge looks against 8 is a count of looks, not of tokens. The thread's own use is not measured, and nobody has measured the presets against each other yet.
+- **The quick mode is not the cheap one.** `100x-mockup` is fast and runs no judge, but in a comparison it used about 6 times the tokens of a plain agent. Use it for a first look, and a plain agent when you only want a page.
 - **A usage limit mid-run is not a failed run.** The state is in `.100x/STATE.md`. When the window resets, call `100x-continue` in the same folder and it picks up at the last true stage.
 - **The judge has to be a different model from the builder.** On one plan, pick the smaller model of the same vendor as judge. With both a Claude and a Codex plan, the other vendor's command line can judge through `review.command`. That route has not come back with a review yet, so run `100x doctor` first. `100x-setup` sorts the models into jobs.
 - **Say lite to `100x-setup`.** Call it and answer that you are on a small plan, and it turns lite on for you. On a Claude plan, name it instead (see the next section).

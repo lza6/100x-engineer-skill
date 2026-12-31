@@ -1956,3 +1956,115 @@ ts	id	event	commit	hash	note	result
 2026-12-29T08:32:09Z	uninstall-restores	mutate	52a9995	29ffbeaf7a59c785	killed 1, survived 0, invalid 0. 1 planted. Report in verify/mutation/uninstall-restores.txt	killed 1 of 1
 2026-12-29T08:36:08Z	uninstall-twice-changes-nothing	mutate	52a9995	29ffbeaf7a59c785	killed 1, survived 0, invalid 0. 1 planted. Report in verify/mutation/uninstall-twice-changes-nothing.txt	killed 1 of 1
 2026-12-29T08:40:27Z	writes-only-its-roots	mutate	52a9995	29ffbeaf7a59c785	killed 1, survived 0, invalid 0. 1 planted. Report in verify/mutation/writes-only-its-roots.txt	killed 1 of 1
+2026-12-30T17:41:46Z	closing-light	run	e13f102	f1a3bed1ca89d82b	exit 0, 1.7 s	holds
+2026-12-30T18:06:05Z	closing-shape	amend	e13f102	066f697504b3fe94	was {"property":"Whatever the run, the lineup, the helper ledger and the model names hold, the closing line is one line under 200 characters as a reader counts them (an emoji is one), with no control code, starts with its mode, ends with its one light, shows the agent's lineup as written cut at 100 characters and never through the middle of an emoji, and never shows a lineup that holds a light in any dash or behind a hidden mark, a whole line or only dots","covers":"lib/closing-line.mjs,lib/lineup.mjs,lib/look-first.mjs,verify/closing-line.check.mjs","command":"node verify/closing-line.check.mjs shape","level":"sampled"} evidence: Cursor/helper stack removed: no helper ledger is read any more; check rewritten to drop the helper ledgers, same command	unchecked
+2026-12-30T18:06:06Z	closing-solo	amend	e13f102	066f697504b3fe94	was {"property":"The words 100x writes for a solo run say single agent enforced and name no helper and no helper model from the ledger, and a solo run that earns a green light says it judged itself","covers":"lib/closing-line.mjs,lib/lineup.mjs,lib/look-first.mjs,verify/closing-line.check.mjs","command":"node verify/closing-line.check.mjs solo","level":"sampled"} evidence: Cursor/helper stack removed: no helper ledger is read any more; check rewritten to drop the helper ledgers, same command	unchecked
+2026-12-30T18:06:07Z	closing-words	amend	e13f102	066f697504b3fe94	was {"property":"The words between the mode and the light are the agent's lineup when it is usable, and otherwise exactly what 100x recorded: single agent enforced for a solo run, one agent with no judge for a mockup, no helpers or the count of helper runs for the rest, then the judge and helper models with their run counts cut at 100 characters, or that no model was recorded. A model name that holds a light word shows as unnamed model. A cut ends in the ellipsis with no full stop after it. A mockup names no helper and no judge","covers":"lib/closing-line.mjs,lib/lineup.mjs,lib/look-first.mjs,verify/closing-line.check.mjs","command":"node verify/closing-line.check.mjs words","level":"sampled"} evidence: Cursor/helper stack removed: no helper ledger is read any more; the line records only the judge model. Check rewritten to drop the helper ledgers, same command	unchecked
+2026-12-30T18:06:26Z	fuzz-targets-hold	amend	e13f102	919ba644ea94cf48	was {"property":"Every fuzz target takes its seeds and the inputs that once broke it without failing, and fails on each of the three bugs it found when that bug is put back","covers":"test/fuzz/fuzz_deadline.js,test/fuzz/fuzz_helper_starts.js,test/fuzz/fuzz_ready_line.js,test/fuzz/fuzz_review_output.js,test/fuzz/fuzz_skill_frontmatter.js,test/fuzz/fuzz_skill_lint.js,test/fuzz/fuzz_trust_gates.js,test/fuzz-targets.test.mjs,.clusterfuzzlite/build.sh","command":"X100_FAST=1 node --test test/fuzz-targets.test.mjs","level":"sampled"} evidence: fuzz_helper_starts.js removed with the Cursor helper stack; the remaining targets are unchanged	unchecked
+2026-12-30T18:06:27Z	closing-helpers	retire	e13f102		lib/spend.mjs and the helper ledger were removed with the Cursor helper stack; no helper model is recorded or named any more	retired
+2026-12-30T18:07:05Z	msg-locale	run	e13f102	17562e13da215ddb	exit 0, 0.8 s	holds
+2026-12-30T18:07:06Z	msg-step-cap	run	e13f102	be44a766c288fcff	exit 0, 1.6 s	holds
+2026-12-30T18:07:08Z	watchdog-gate	run	e13f102	646922343440c368	exit 0, 0.5 s	holds
+2026-12-30T18:07:08Z	watchdog-record	run	e13f102	646922343440c368	exit 0, 0.6 s	holds
+2026-12-30T18:07:09Z	watchdog-tick	run	e13f102	646922343440c368	exit 0, 0.6 s	holds
+2026-12-30T18:07:10Z	trust-fence	run	e13f102	7b4ff232d5b560bf	exit 0, 1.5 s	holds
+2026-12-30T18:07:12Z	brief-boundary	run	e13f102	20170dec130f74e7	exit 0, 2.8 s	holds
+2026-12-30T18:07:15Z	watchdog-pure	run	e13f102	646922343440c368	exit 0, 2.7 s	holds
+2026-12-30T18:07:18Z	watchdog-twice	run	e13f102	646922343440c368	exit 0, 0.4 s	holds
+2026-12-30T18:07:19Z	brief-markers	run	e13f102	abf954d7cb35c9ec	exit 0, 2.2 s	holds
+2026-12-30T18:07:21Z	fence-sensitive	run	e13f102	7b4ff232d5b560bf	exit 0, 0.6 s	holds
+2026-12-30T18:07:22Z	config-shell-commands	run	e13f102	f456095b4ffbfa48	exit 0, 3.3 s	holds
+2026-12-30T18:07:26Z	finding-detail-own	run	e13f102	0fca9af6c1fb58e0	exit 0, 0.6 s	holds
+2026-12-30T18:07:27Z	brief-forged-mark	run	e13f102	80fab6ab7552c372	exit 0, 1.9 s	holds
+2026-12-30T18:07:29Z	trust-run-notes	run	e13f102	7b4ff232d5b560bf	exit 0, 0.6 s	holds
+2026-12-30T18:07:30Z	triage-id-case	run	e13f102	d9ef78ecb89c7dd2	exit 0, 0.5 s	holds
+2026-12-30T18:07:30Z	fuzz-targets-hold	run	e13f102	919ba644ea94cf48	exit 0, 1.9 s	holds
+2026-12-30T18:07:33Z	closing-light	run	e13f102	066f697504b3fe94	exit 0, 0.7 s	holds
+2026-12-30T18:07:34Z	closing-shape	run	e13f102	066f697504b3fe94	exit 0, 1 s	holds
+2026-12-30T18:07:36Z	closing-solo	run	e13f102	066f697504b3fe94	exit 0, 1.8 s	holds
+2026-12-30T18:07:38Z	closing-pure	run	e13f102	066f697504b3fe94	exit 0, 3 s	holds
+2026-12-30T18:07:42Z	closing-words	run	e13f102	066f697504b3fe94	exit 0, 2.5 s	holds
+2026-12-30T18:07:45Z	closing-last	run	e13f102	eaf943cf1a409cfe	exit 0, 15.6 s	holds
+2026-12-30T18:08:02Z	closing-refusal	run	e13f102	f170859c20a3d249	exit 0, 12 s	holds
+2026-12-30T18:08:14Z	finish-show-reprints	run	e13f102	570ef5624b91fbc5	exit 0, 16.3 s	holds
+2026-12-30T18:08:32Z	finish-show-refuses	run	e13f102	570ef5624b91fbc5	exit 0, 16 s	holds
+2026-12-30T18:11:57Z	msg-locale	sync	e13f102	17562e13da215ddb	test/voice.test.mjs now lists 13 modes (bakeoff removed); the another-language test passes unchanged	holds
+2026-12-30T18:11:59Z	msg-step-cap	sync	e13f102	be44a766c288fcff	test/finish.test.mjs edited for the helper-free closing line; the too-many-steps refusal test passes unchanged	holds
+2026-12-30T18:12:01Z	watchdog-gate	sync	e13f102	646922343440c368	lib/night.mjs resolves its target through targetFor (helper target gone); the watchdog gate case still holds	holds
+2026-12-30T18:12:03Z	watchdog-record	sync	e13f102	646922343440c368	lib/night.mjs resolves its target through targetFor (helper target gone); the watchdog record case still holds	holds
+2026-12-30T18:12:05Z	watchdog-tick	sync	e13f102	646922343440c368	lib/night.mjs resolves its target through targetFor (helper target gone); the watchdog tick case still holds	holds
+2026-12-30T18:12:08Z	watchdog-pure	sync	e13f102	646922343440c368	lib/night.mjs resolves its target through targetFor (helper target gone); the watchdog pure case still holds	holds
+2026-12-30T18:12:10Z	watchdog-twice	sync	e13f102	646922343440c368	lib/night.mjs resolves its target through targetFor (helper target gone); the watchdog twice case still holds	holds
+2026-12-30T18:12:13Z	trust-fence	sync	e13f102	7b4ff232d5b560bf	test/trust.test.mjs must-list no longer names 100x helper; the fence token tests pass unchanged	holds
+2026-12-30T18:12:16Z	brief-boundary	sync	e13f102	20170dec130f74e7	lib/review.mjs and lib/night.mjs dropped the helper check and Cursor start line; brief boundary tests pass	holds
+2026-12-30T18:12:19Z	brief-markers	sync	e13f102	abf954d7cb35c9ec	lib/review.mjs brief no longer carries the Cursor helper line; no line of project text reaches it, test passes	holds
+2026-12-30T18:12:24Z	fence-sensitive	sync	e13f102	7b4ff232d5b560bf	test/trust.test.mjs edited only in its must list; the changed-character fence test passes unchanged	holds
+2026-12-30T18:12:28Z	config-shell-commands	sync	e13f102	f456095b4ffbfa48	lib/config.mjs dropped helper.only, helper.ceiling, budget.tokens and GLOBAL_ONLY; the shell-command settings test passes	holds
+2026-12-30T18:12:30Z	finding-detail-own	sync	e13f102	0fca9af6c1fb58e0	lib/review.mjs removed checkCommand and startInCursor; the findings recipe check passes	holds
+2026-12-30T18:12:32Z	brief-forged-mark	sync	e13f102	80fab6ab7552c372	lib/review.mjs brief text no longer carries the Cursor helper line; the forged mark test passes	holds
+2026-12-30T18:12:33Z	trust-run-notes	sync	e13f102	7b4ff232d5b560bf	test/trust.test.mjs judge notes list no longer names helper setup; the judge notes test passes	holds
+2026-12-30T18:12:36Z	triage-id-case	sync	e13f102	d9ef78ecb89c7dd2	lib/review.mjs helper check removed; the lowercase finding name test passes	holds
+2026-12-30T18:12:38Z	fuzz-targets-hold	sync	e13f102	919ba644ea94cf48	fuzz_helper_starts.js deleted with the helper stack; remaining fuzz targets and build.sh pass	holds
+2026-12-30T18:12:39Z	closing-light	sync	e13f102	066f697504b3fe94	closing-line.check.mjs rewritten without helper ledgers; light semantics unchanged, 66360 cases pass	holds
+2026-12-30T18:12:42Z	closing-shape	sync	e13f102	066f697504b3fe94	closing-line.check.mjs rewritten without helper ledgers; shape rules unchanged, 66360 cases pass	holds
+2026-12-30T18:12:44Z	closing-solo	sync	e13f102	066f697504b3fe94	closing-line.check.mjs rewritten without helper ledgers; the solo rules unchanged, 22120 cases pass	holds
+2026-12-30T18:12:46Z	closing-pure	sync	e13f102	066f697504b3fe94	closing-line.check.mjs rewritten without helper ledgers; the pure rules unchanged, 66360 cases pass	holds
+2026-12-30T18:12:48Z	closing-words	sync	e13f102	066f697504b3fe94	closing-line.check.mjs rewritten without helper ledgers; words now judge-only, 66360 cases pass	holds
+2026-12-30T18:12:49Z	closing-last	sync	e13f102	eaf943cf1a409cfe	test/closing-line.test.mjs updated for the helper-free closing line; the last-line and --json tests pass	holds
+2026-12-30T18:12:51Z	closing-refusal	sync	e13f102	f170859c20a3d249	test/closing-line.test.mjs lineup tests kept; run set lineup refusal test passes unchanged	holds
+2026-12-30T18:12:52Z	finish-show-reprints	sync	e13f102	570ef5624b91fbc5	test/finish.test.mjs updated for the helper-free closing line; the finish --show tests pass	holds
+2026-12-30T18:12:54Z	finish-show-refuses	sync	e13f102	570ef5624b91fbc5	test/finish.test.mjs updated for the helper-free closing line; the finish --show refusal test passes	holds
+2026-12-30T18:50:23Z	trust-fence	run	e13f102	6ea7dc14b1cbdc73	exit 0, 1.6 s	holds
+2026-12-30T18:50:25Z	brief-boundary	run	e13f102	760a0d879f9544b0	exit 0, 3.1 s	holds
+2026-12-30T18:50:28Z	brief-markers	run	e13f102	8765728ac1f9a656	exit 0, 1.8 s	holds
+2026-12-30T18:50:30Z	fence-sensitive	run	e13f102	6ea7dc14b1cbdc73	exit 0, 0.6 s	holds
+2026-12-30T18:50:31Z	trust-run-notes	run	e13f102	6ea7dc14b1cbdc73	exit 0, 0.6 s	holds
+2026-12-30T18:50:32Z	audit-pass-needs-fresh-known-green	run	e13f102	8e15f60ea3131307	exit 0, 0.2 s	holds
+2026-12-30T18:50:32Z	audit-headline-pass-only-when-every-required-audit-passes	run	e13f102	8e15f60ea3131307	exit 0, 0.2 s	holds
+2026-12-30T18:50:33Z	audit-evaluate-covers-every-pair-and-changes-nothing	run	e13f102	8e15f60ea3131307	exit 0, 0.1 s	holds
+2026-12-30T18:51:34Z	trust-fence	sync	e13f102	6ea7dc14b1cbdc73	test/trust.test.mjs credential guard comment now says no code in lib reads the key; fence tests pass	holds
+2026-12-30T18:51:34Z	brief-boundary	sync	e13f102	760a0d879f9544b0	test/trust.test.mjs credential guard comment changed only; the review brief boundary tests pass	holds
+2026-12-30T18:51:35Z	brief-markers	sync	e13f102	8765728ac1f9a656	test/trust.test.mjs credential guard comment changed only; the marker tests pass	holds
+2026-12-30T18:51:35Z	fence-sensitive	sync	e13f102	6ea7dc14b1cbdc73	test/trust.test.mjs credential guard comment changed only; the changed-character test passes	holds
+2026-12-30T18:51:35Z	trust-run-notes	sync	e13f102	6ea7dc14b1cbdc73	test/trust.test.mjs credential guard comment changed only; the judge notes test passes	holds
+2026-12-30T18:51:35Z	audit-pass-needs-fresh-known-green	sync	e13f102	8e15f60ea3131307	scripts/audit-status.mjs comment dropped the removed 100x-bakeoff example; the verdict logic is unchanged, gates check passes	holds
+2026-12-30T18:51:36Z	audit-headline-pass-only-when-every-required-audit-passes	sync	e13f102	8e15f60ea3131307	scripts/audit-status.mjs comment dropped the removed 100x-bakeoff example; the verdict logic is unchanged, gates check passes	holds
+2026-12-30T18:51:36Z	audit-evaluate-covers-every-pair-and-changes-nothing	sync	e13f102	8e15f60ea3131307	scripts/audit-status.mjs comment dropped the removed 100x-bakeoff example; the verdict logic is unchanged, gates check passes	holds
+2026-12-30T19:06:16Z	survives-wipe	run	f7da82b	e198146a5d0f0b26	exit 0, 78.8 s	holds
+2026-12-30T19:07:35Z	survives-wipe	sync	f7da82b	e198146a5d0f0b26	lib/doctor.mjs dropped the helper-lock and provenance checks with the Cursor helper stack; lifecycle property re-run green under WSL Node 22	holds
+2026-12-30T19:07:35Z	no-cache-links	run	f7da82b	e198146a5d0f0b26	exit 0, 0 s	holds
+2026-12-30T19:07:35Z	no-cache-links	sync	f7da82b	e198146a5d0f0b26	lib/doctor.mjs dropped the helper-lock and provenance checks with the Cursor helper stack; lifecycle property re-run green under WSL Node 22	holds
+2026-12-30T19:07:36Z	links-into-copy	run	f7da82b	e198146a5d0f0b26	exit 0, 0 s	holds
+2026-12-30T19:07:36Z	links-into-copy	sync	f7da82b	e198146a5d0f0b26	lib/doctor.mjs dropped the helper-lock and provenance checks with the Cursor helper stack; lifecycle property re-run green under WSL Node 22	holds
+2026-12-30T19:07:36Z	copy-whole	run	f7da82b	e198146a5d0f0b26	exit 0, 0 s	holds
+2026-12-30T19:07:36Z	copy-whole	sync	f7da82b	e198146a5d0f0b26	lib/doctor.mjs dropped the helper-lock and provenance checks with the Cursor helper stack; lifecycle property re-run green under WSL Node 22	holds
+2026-12-30T19:07:36Z	clone-leaves-pkg	run	f7da82b	e198146a5d0f0b26	exit 0, 0.1 s	holds
+2026-12-30T19:07:36Z	clone-leaves-pkg	sync	f7da82b	e198146a5d0f0b26	lib/doctor.mjs dropped the helper-lock and provenance checks with the Cursor helper stack; lifecycle property re-run green under WSL Node 22	holds
+2026-12-30T19:07:36Z	dry-run-writes-nothing	run	f7da82b	e198146a5d0f0b26	exit 0, 0 s	holds
+2026-12-30T19:07:36Z	dry-run-writes-nothing	sync	f7da82b	e198146a5d0f0b26	lib/doctor.mjs dropped the helper-lock and provenance checks with the Cursor helper stack; lifecycle property re-run green under WSL Node 22	holds
+2026-12-30T19:07:37Z	rerun-changes-nothing	run	f7da82b	e198146a5d0f0b26	exit 0, 0 s	holds
+2026-12-30T19:07:37Z	rerun-changes-nothing	sync	f7da82b	e198146a5d0f0b26	lib/doctor.mjs dropped the helper-lock and provenance checks with the Cursor helper stack; lifecycle property re-run green under WSL Node 22	holds
+2026-12-30T19:07:37Z	uninstall-restores	run	f7da82b	e198146a5d0f0b26	exit 0, 0.1 s	holds
+2026-12-30T19:07:37Z	uninstall-restores	sync	f7da82b	e198146a5d0f0b26	lib/doctor.mjs dropped the helper-lock and provenance checks with the Cursor helper stack; lifecycle property re-run green under WSL Node 22	holds
+2026-12-30T19:07:37Z	ends-honestly	run	f7da82b	e198146a5d0f0b26	exit 0, 0.1 s	holds
+2026-12-30T19:07:37Z	ends-honestly	sync	f7da82b	e198146a5d0f0b26	lib/doctor.mjs dropped the helper-lock and provenance checks with the Cursor helper stack; lifecycle property re-run green under WSL Node 22	holds
+2026-12-30T19:07:37Z	keeps-owners-files	run	f7da82b	e198146a5d0f0b26	exit 0, 0 s	holds
+2026-12-30T19:07:38Z	keeps-owners-files	sync	f7da82b	e198146a5d0f0b26	lib/doctor.mjs dropped the helper-lock and provenance checks with the Cursor helper stack; lifecycle property re-run green under WSL Node 22	holds
+2026-12-30T19:07:38Z	writes-only-its-roots	run	f7da82b	e198146a5d0f0b26	exit 0, 0.1 s	holds
+2026-12-30T19:07:38Z	writes-only-its-roots	sync	f7da82b	e198146a5d0f0b26	lib/doctor.mjs dropped the helper-lock and provenance checks with the Cursor helper stack; lifecycle property re-run green under WSL Node 22	holds
+2026-12-30T19:07:38Z	failed-copy-leaves-old-install	run	f7da82b	e198146a5d0f0b26	exit 0, 0 s	holds
+2026-12-30T19:07:38Z	failed-copy-leaves-old-install	sync	f7da82b	e198146a5d0f0b26	lib/doctor.mjs dropped the helper-lock and provenance checks with the Cursor helper stack; lifecycle property re-run green under WSL Node 22	holds
+2026-12-30T19:07:38Z	uninstall-twice-changes-nothing	run	f7da82b	e198146a5d0f0b26	exit 0, 0 s	holds
+2026-12-30T19:07:38Z	uninstall-twice-changes-nothing	sync	f7da82b	e198146a5d0f0b26	lib/doctor.mjs dropped the helper-lock and provenance checks with the Cursor helper stack; lifecycle property re-run green under WSL Node 22	holds
+2026-12-30T20:23:01Z	config-shell-commands	run	dbaea4f	c94efd79a9b312d0	exit 0, 3 s	holds
+2026-12-30T20:23:05Z	closing-light	run	dbaea4f	caaedc2e81f4cf28	exit 0, 0.6 s	holds
+2026-12-30T20:23:06Z	closing-shape	run	dbaea4f	caaedc2e81f4cf28	exit 0, 0.7 s	holds
+2026-12-30T20:23:07Z	closing-solo	run	dbaea4f	caaedc2e81f4cf28	exit 0, 0.7 s	holds
+2026-12-30T20:23:08Z	closing-pure	run	dbaea4f	caaedc2e81f4cf28	exit 0, 1.1 s	holds
+2026-12-30T20:23:09Z	closing-words	run	dbaea4f	caaedc2e81f4cf28	exit 0, 0.7 s	holds
+2026-12-30T20:23:10Z	config-shell-commands	sync	dbaea4f	c94efd79a9b312d0	lib/config.mjs comment only: the writeScope note no longer says the owner's limits; the shell-command settings test passes	holds
+2026-12-30T20:23:10Z	closing-light	sync	dbaea4f	caaedc2e81f4cf28	lib/closing-line.mjs comments only dropped helper wording; light rules unchanged, check passes	holds
+2026-12-30T20:23:10Z	closing-shape	sync	dbaea4f	caaedc2e81f4cf28	lib/closing-line.mjs comments only dropped helper wording; shape rules unchanged, check passes	holds
+2026-12-30T20:23:11Z	closing-solo	sync	dbaea4f	caaedc2e81f4cf28	lib/closing-line.mjs comments only dropped helper wording; solo rules unchanged, check passes	holds
+2026-12-30T20:23:11Z	closing-pure	sync	dbaea4f	caaedc2e81f4cf28	lib/closing-line.mjs comments only dropped helper wording; pure rules unchanged, check passes	holds
+2026-12-30T20:23:11Z	closing-words	sync	dbaea4f	caaedc2e81f4cf28	lib/closing-line.mjs comments only dropped helper wording; words rules unchanged, check passes	holds

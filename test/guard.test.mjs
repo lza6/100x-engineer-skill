@@ -4,18 +4,6 @@ import test from 'node:test';
 import { cli, sandbox, write } from './helpers.mjs';
 
 // The judge guard. A judge that is the model that builds shares its blind spots, so review-call and doctor both say so before any work is judged.
-const BANNER = '═'.repeat(87);
-const startBlock = (at, id, model) => `[${at}] ERROR: Hook 1 failed
-${BANNER}
-subagentStart
-${BANNER}
-INPUT:
-${JSON.stringify({ subagent_id: id, tool_call_id: id, task: 't', subagent_model: model, hook_event_name: 'subagentStart' }, null, 2)}
-
-OUTPUT:
-(empty)
-
-`;
 
 function project({ builder, judge, command = null, judgeOptions = [] }) {
   const box = sandbox();
@@ -89,27 +77,3 @@ test('a loop judge is checked the same way', () => {
   box.cleanup();
 });
 
-test('doctor reads the app\'s helper record: it warns when no recent helper ran the judge model, says ok when one did, and stays quiet with no record or a command judge', () => {
-  const { box } = project({ builder: 'claude-sonnet-5-5', judge: 'muse-wonder-1.0' });
-  const ranCheck = (logs) => JSON.parse(cli(['doctor', '--json'], { cwd: box.project, env: { ...box.env, X100_CURSOR_LOGS: logs } }).out).find((c) => c.name === 'judge ran');
-  const now = Date.now();
-  const stamp = (minutes) => new Date(now - minutes * 60_000).toISOString();
-  const folder = (name, blocks) => {
-    const dir = path.join(box.dir, name);
-    write(path.join(dir, 'a', 'b', 'c', 'cursor.hooks.workspaceId-1.log'), blocks.join('\n'));
-    return dir;
-  };
-  const composerOnly = folder('composer', Array.from({ length: 6 }, (_, i) => startBlock(stamp(30 - i), `h${i}`, 'composer-2.5-fast')));
-  const warned = ranCheck(composerOnly);
-  assert.equal(warned.status, 'warn');
-  assert.match(warned.detail, /lists 6 helpers from the last 24 hours: composer-2\.5-fast x6\. None ran muse-wonder-1\.0, the judge setting, so the app may be ignoring the model/);
-  assert.match(warned.fix, /review\.command/);
-  assert.match(warned.fix, /100x review-verify/);
-  const mixed = folder('mixed', [startBlock(stamp(20), 'a', 'composer-2.5-fast'), startBlock(stamp(10), 'b', 'muse-wonder-1.0-xhigh')]);
-  assert.equal(ranCheck(mixed).status, 'ok');
-  assert.equal(ranCheck(''), undefined, 'no record, no check');
-  assert.equal(ranCheck(path.join(box.dir, 'nothing-here')), undefined);
-  cli(['config', 'set', 'review.command', 'node --version', '--global'], { cwd: box.project, env: box.env });
-  assert.equal(ranCheck(composerOnly), undefined, 'a judge that runs as a command does not go through the app\'s helpers');
-  box.cleanup();
-});

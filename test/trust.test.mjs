@@ -162,11 +162,11 @@ test('every command the trust guide names is a command 100x has', () => {
   const named = new Set([...guide.matchAll(/`100x ([a-z][a-z-]*)/g)].map((hit) => hit[1]));
   assert.ok(named.size >= 8, `the guide names its commands, got ${[...named].join(', ')}`);
   for (const name of named) assert.ok(names.has(name), `\`100x ${name}\` is named in trust.md and is not a command`);
-  for (const must of ['install', 'browsers', 'helper', 'config', 'verify', 'watchdog', 'log', 'brief', 'review-call', 'review-run']) assert.ok(named.has(must), `trust.md names ${must}`);
+  for (const must of ['install', 'browsers', 'config', 'verify', 'watchdog', 'log', 'brief', 'review-call', 'review-run']) assert.ok(named.has(must), `trust.md names ${must}`);
 });
 
 test('the sensitive operations table names each operation the audits raised, and the code backs the rows that say it does', () => {
-  for (const operation of ['100x install', '100x browsers', '100x helper setup', '100x config set', 'review.command', '100x verify run', 'global package install', 'preview deploy', 'production deploy', 'watchdog']) {
+  for (const operation of ['100x install', '100x browsers', '100x config set', 'review.command', '100x verify run', 'global package install', 'preview deploy', 'production deploy', 'watchdog']) {
     assert.ok(guide.toLowerCase().includes(operation.toLowerCase()), `the table has a row for ${operation}`);
   }
   // review.command: a project file never sets it, and the command refuses a write without --global.
@@ -189,5 +189,5 @@ test('no code in lib reads, prints or stores CURSOR_API_KEY, which the guide say
     }
   };
   walk(path.join(ROOT, 'lib'));
-  assert.deepEqual(seen, [], 'only the SDK reads the key from the environment');
+  assert.deepEqual(seen, [], 'no code in lib reads the key from the environment');
 });

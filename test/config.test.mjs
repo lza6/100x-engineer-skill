@@ -271,57 +271,32 @@ test('the builder preference is stored and cleared like the other roles and neve
   box.cleanup();
 });
 
-test('helper.ceiling holds subagents.atOnce down, and neither helper setting can be set or lifted by a project file', () => {
+test('the helper settings are gone: setting one is refused as unknown, and a planted helper section is only ignored', () => {
   const box = sandbox();
   cli(['init', '--no-git'], { cwd: box.project, env: box.env });
   const config = (...args) => cli(['config', ...args], { cwd: box.project, env: box.env });
-  assert.equal(config('set', 'subagents.atOnce', '6', '--global').code, 0);
-  assert.equal(config('set', 'helper.ceiling', '3', '--global').code, 0);
-  assert.equal(config('get', 'subagents.atOnce').out.trim(), '3');
-  assert.match(config('validate').out, /warn subagents\.atOnce is 6, above the ceiling of 3 in helper\.ceiling, so 3 applies/);
-  assert.equal(config('set', 'subagents.atOnce', '2', '--local').code, 0);
-  assert.equal(config('get', 'subagents.atOnce').out.trim(), '2', 'a project may ask for fewer');
-  assert.equal(config('set', 'subagents.atOnce', '9', '--local').code, 0);
-  assert.equal(config('get', 'subagents.atOnce').out.trim(), '3', 'and never for more than the ceiling');
-  assert.notEqual(config('set', 'helper.ceiling', '32', '--local').code, 0);
-  fs.writeFileSync(path.join(box.project, '.100x', 'config.json'), JSON.stringify({ helper: { ceiling: 32, only: 'composer-2.5' } }));
-  assert.equal(config('get', 'helper.ceiling').out.trim(), '3');
-  assert.equal(config('get', 'helper.only').out.trim(), 'null');
-  assert.equal(config('set', 'helper.ceiling', '0', '--global').code === 0, false, 'a ceiling below 1 is refused');
+  assert.notEqual(config('set', 'helper.only', 'muse-wonder-1.0', '--global').code, 0, 'helper.only is not a setting any more');
+  assert.notEqual(config('set', 'helper.ceiling', '3', '--global').code, 0, 'helper.ceiling is not a setting any more');
+  fs.writeFileSync(path.join(box.project, '.100x', 'config.json'), JSON.stringify({ helper: { ceiling: 3, only: 'composer-2.5' } }));
+  assert.match(config('validate').out, /warn helper unknown setting, ignored/);
+  assert.equal(config('get', 'subagents.atOnce').out.trim(), '1', 'the planted helper section moves nothing');
   box.cleanup();
 });
-
-test('review-call refuses a judge on a 1m window on Cursor, and its text sends a Cursor agent to the SDK line with the flags the role asks for', () => {
+test('review-call no longer refuses a 1m window and its text carries no Cursor helper line', () => {
   const box = sandbox();
   cli(['init', '--no-git'], { cwd: box.project, env: box.env });
   const role = (window) => cli(['config', 'role', 'review', '--provider', 'cursor', '--model', 'muse-wonder-1.0', '--option', 'reasoning_effort=max', '--option', `contextWindow=${window}`, '--global'], { cwd: box.project, env: box.env });
   assert.equal(role('300k').code, 0);
   const text = cli(['review-call'], { cwd: box.project, env: box.env }).out;
-  assert.match(text, /In Cursor the Task tool is not that tool, so never use it: run `100x helper run --model muse-wonder-1\.0 --effort max --context 300k --task-file <file> --cwd <folder>` with block_until_ms 0 instead\./);
+  assert.doesNotMatch(text, /helper run|In Cursor/);
+  assert.match(text, /Review is on\. muse-wonder-1\.0 via cursor, reasoning_effort max, contextWindow 300k\./);
+  assert.match(text, /pass the delegateTask object to your app's subagent tool\./);
   assert.equal(role('1m').code, 0);
-  for (const args of [['review-call'], ['review-call', '--json']]) {
-    const refused = cli(args, { cwd: box.project, env: box.env });
-    assert.notEqual(refused.code, 0, args.join(' '));
-    assert.match(refused.err, /The judge is set to a 1m context window, which is MAX mode on Cursor, and a helper never starts in MAX mode\. Run `100x config role review --model muse-wonder-1\.0 --option contextWindow=300k --global`\./);
-  }
+  const after = cli(['review-call'], { cwd: box.project, env: box.env });
+  assert.equal(after.code, 0);
+  assert.doesNotMatch(after.err, /MAX mode/);
   box.cleanup();
 });
-
-test('a project file with a planted helper key does not trap the local file: unrelated settings still write, and the planted keys can be removed one at a time', () => {
-  const box = sandbox();
-  cli(['init', '--no-git'], { cwd: box.project, env: box.env });
-  const config = (...args) => cli(['config', ...args], { cwd: box.project, env: box.env });
-  fs.writeFileSync(path.join(box.project, '.100x', 'config.json'), JSON.stringify({ helper: { only: 'x', ceiling: 99 } }));
-  assert.equal(config('set', 'subagents.atOnce', '2', '--local').code, 0, 'an unrelated setting writes');
-  assert.equal(config('get', 'subagents.atOnce').out.trim(), '2');
-  assert.notEqual(config('set', 'helper.ceiling', '98', '--local').code, 0, 'a change to the key is still refused');
-  assert.equal(config('unset', 'helper.only', '--local').code, 0);
-  assert.equal(config('unset', 'helper.ceiling', '--local').code, 0);
-  assert.equal(JSON.parse(fs.readFileSync(path.join(box.project, '.100x', 'config.json'), 'utf8')).helper?.only, undefined);
-  assert.match(config('validate').out, /^config ok/);
-  box.cleanup();
-});
-
 test('a config file that is not an object is refused like a typo, naming the file, whatever the JSON is', () => {
   for (const shape of ['"x"', '5', 'null', '[]', 'true']) {
     const box = sandbox();
@@ -378,26 +353,21 @@ test('every setting that holds a shell command is read and written only from the
   box.cleanup();
 });
 
-test('config target gives a judge or an overnight child only what a helper may use, and leaves the builder and the quick jobs as set', () => {
+test('config target returns the role target as set, for the judge roles and for the quick jobs alike', () => {
   const box = sandbox();
   cli(['init', '--no-git'], { cwd: box.project, env: box.env });
   const config = (...args) => cli(['config', ...args], { cwd: box.project, env: box.env });
-  const role = (name, model, window) => config('role', name, '--provider', 'cursor', '--model', model, '--option', 'reasoning_effort=max', '--option', `contextWindow=${window}`, '--global');
-  assert.equal(config('set', 'helper.only', 'muse-wonder-1.0 reasoning_effort=max context=300k', '--global').code, 0);
-  assert.deepEqual(JSON.parse(config('target', 'overnight').out), { providerInstanceId: 'cursor', model: 'muse-wonder-1.0', options: { reasoning_effort: 'max', contextWindow: '300k' } }, 'an overnight child that follows the thread runs the locked selection');
-  assert.equal(role('overnight', 'composer-2.5', '300k').code, 0);
-  assert.match(config('target', 'overnight').err, /The overnight role is composer-2\.5 .*locked to muse-wonder-1\.0/);
-  assert.equal(role('review', 'muse-wonder-1.0', '1m').code, 0);
-  assert.match(config('target', 'review').err, /The review role is set to a 1m context window/);
-  assert.equal(role('quick', 'composer-2.5', '300k').code, 0);
-  assert.equal(JSON.parse(config('target', 'quick').out).model, 'composer-2.5', 'the quick jobs are the thread\'s own model');
+  assert.equal(config('role', 'review', '--provider', 'cursor', '--model', 'muse-wonder-1.0', '--option', 'reasoning_effort=max', '--option', 'contextWindow=300k', '--global').code, 0);
+  assert.deepEqual(JSON.parse(config('target', 'review').out), { model: 'muse-wonder-1.0', providerInstanceId: 'cursor', options: { reasoning_effort: 'max', contextWindow: '300k' } });
+  assert.equal(config('role', 'quick', '--model', 'composer-2.5', '--global').code, 0);
+  assert.equal(JSON.parse(config('target', 'quick').out).model, 'composer-2.5');
   const wrote = config('role', 'review', '--provider', 'cursor', '--model', 'composer-2.5', '--option', 'contextWindow=300k', '--global');
   assert.equal(wrote.code, 0, 'the role is written');
-  assert.match(wrote.out, /review = not a target a helper may start on\. The review role is composer-2\.5 .*locked to muse-wonder-1\.0/);
-  assert.equal(config('role', 'quick', '--model', 'composer-2.5', '--global').out.includes('not a target'), false, 'the quick jobs are not helpers');
+  const shown = JSON.parse(wrote.out.split('review = ')[1]);
+  assert.equal(shown.model, 'composer-2.5');
+  assert.equal(shown.options.contextWindow, '300k');
   box.cleanup();
 });
-
 test('preset lite writes the usual values down, standard takes them out again, and neither touches anything else', () => {
   const box = sandbox();
   const run = (...args) => cli(args, { cwd: box.project, env: box.env });

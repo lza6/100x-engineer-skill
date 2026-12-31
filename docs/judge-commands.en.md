@@ -18,18 +18,6 @@ The rules add approvals to the ones in the owner's own settings. They do not tak
 claude -p "$X100_TASK" ${X100_MODEL:+--model "$X100_MODEL"} ${X100_EFFORT:+--effort "$X100_EFFORT"} --allowedTools "Read,Glob,Grep,Edit(.100x/**),Bash(100x shots *),Bash(100x text lint *),Bash(git status *),Bash(git diff *),Bash(git log *),Bash(npm test *),Bash(npm run build *),Bash(npm run lint *)"
 ```
 
-### cursor
-
-The Cursor SDK, through `100x helper run`. Run end to end on the author's account with `muse-wonder-1.0` at max effort and 300k context. The helper wrote a file and answered, and the result named `muse-wonder-1.0` with those parameters. The same prompt on `composer-2.5` answered "Composer" and reported no reasoning tokens, and on Muse it answered "Muse Wonder" with reasoning tokens, so the model that was asked for is the model that ran. Local helpers have full access to the folder given and to the machine, the same trust as any command judge.
-
-```sh
-100x helper run ${X100_MODEL:+--model "$X100_MODEL"} ${X100_EFFORT:+--effort "$X100_EFFORT"} ${X100_OPT_CONTEXTWINDOW:+--context "$X100_OPT_CONTEXTWINDOW"} --task "$X100_TASK" --stream
-```
-
-Set it with `100x config set review.command '<the line above>' --global` and `100x config role review --model muse-wonder-1.0 --option effort=max --option contextWindow=300k --global`.
-
-The Task tool is not a way to start a helper in Cursor, and neither is `cursor-agent`. Cursor logs a Task helper start only when some hook is set for `subagentStart`, and `100x review-verify` reads that log, so it can check an old Task helper and nothing else.
-
 ### codex
 
 From memory of its docs. Check `codex exec --help` first.

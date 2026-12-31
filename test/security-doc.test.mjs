@@ -77,7 +77,7 @@ test('every path, link and command the file names exists', () => {
 
 test('what the file says about downloads and defaults is what the code holds', () => {
   assert.ok(doc.includes(`Playwright ${PINS.playwright.version}`), 'the pinned Playwright');
-  assert.ok(doc.includes(`@cursor/sdk\` ${PINS['@cursor/sdk'].version}`), 'the pinned Cursor SDK');
+  assert.equal(doc.includes('@cursor/sdk'), false, 'no Cursor SDK is named any more');
   const defaults = JSON.parse(read('lib', 'config.defaults.json'));
   assert.equal(defaults.deploy.preview, 'auto', 'deploy.preview is auto by default, as the findings table says');
   assert.match(doc, /`deploy\.preview` 仍为 `auto`/);
@@ -115,6 +115,6 @@ test('the persistence section names every place the code starts a process that o
 test('the short lead of the machine section names both ways a configured or received command runs, and each place it downloads from', () => {
   const lead = doc.slice(doc.indexOf('简而言之：'), doc.indexOf('**读取。**'));
   assert.ok(lead.length > 0, 'the lead exists');
-  for (const name of ['review.command', '100x verify run', 'verify/ledger.tsv', '100x browsers', '100x helper setup', '无分析统计', '持久化']) assert.ok(lead.includes(name), `the lead names ${name}`);
+  for (const name of ['review.command', '100x verify run', 'verify/ledger.tsv', '100x browsers', '无分析统计', '持久化']) assert.ok(lead.includes(name), `the lead names ${name}`);
   assert.ok(lead.split('\n').filter((line) => line.startsWith('- ')).length <= 4, 'four lines, so it reads on one screen');
 });

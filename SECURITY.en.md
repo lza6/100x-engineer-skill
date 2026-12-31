@@ -42,7 +42,7 @@ In scope:
 
 Out of scope:
 
-- bugs in the agent apps, the models, Playwright, the Cursor SDK or npm. Report those to their owners. Tell us if our pin should move
+- bugs in the agent apps, the models, Playwright or npm. Report those to their owners. Tell us if our pin should move
 - the prototype an agent builds for you. It is your code
 - anything that needs the attacker to already run code as you. A command you set as `review.command` runs as you, by design
 - a scanner report with no way to exploit it. Open a normal issue for those: we want to answer them, and they are about accuracy more than safety
@@ -81,7 +81,7 @@ This is the design the code follows: what it protects, where the line between tr
 | Hidden or bidirectional characters | text that reads one way to the owner and another to the agent | `scripts/skill-lint.mjs` fails CI on zero-width, bidi and tag characters in the skills | `scripts/skill-lint.mjs` |
 | A switch that drops the owner's own protections | advice to run an agent with `--setting-sources` or with approvals off | `scripts/skill-lint.mjs` guards both phrases, added after Snyk reported them | `scripts/skill-lint.mjs` |
 | A download piped into a shell | an install line that curls a script and runs it | the lint catches a download piped to a bare shell or interpreter name, and not to a shell named by its full path; every installer here checks a pinned hash instead of running a script it fetched | `scripts/skill-lint.mjs`, `lib/pins.mjs` |
-| A secret in text the tool writes | a token in a report, a log, helper output or a saved screenshot step | no code in `lib/` reads `CURSOR_API_KEY`; a value a `fill` or `type` step typed is left out of the saved steps; the lint guards credential shapes in the skill text. The lint reads the skills only, and nothing redacts a report, a log or `100x helper --out` | `test/trust.test.mjs`, `lib/recipe.mjs`, `scripts/skill-lint.mjs` |
+| A secret in text the tool writes | a token in a report, a log, a review finding or a saved screenshot step | no code in `lib/` reads `CURSOR_API_KEY`; a value a `fill` or `type` step typed is left out of the saved steps; the lint guards credential shapes in the skill text. The lint reads the skills only, and nothing redacts a report, a log or any other output | `test/trust.test.mjs`, `lib/recipe.mjs`, `scripts/skill-lint.mjs` |
 | A removal that takes too much | an uninstall that deletes a folder the owner made or edited | the installer's record, with a hash of what it made, and a copy that changed is kept | `lib/install.mjs` |
 
 ## What the tool does on your machine
@@ -91,7 +91,7 @@ This is written from the code. Where a test pins a sentence to the code, the tes
 In short:
 
 - Reads and writes: your project, `~/.100x`, `~/.local/bin` and `~/.agents/skills`.
-- Downloads: Playwright with Chromium and the Cursor SDK, each pinned by hash, only when you run `100x browsers` or `100x helper setup`.
+- Downloads: Playwright with Chromium, pinned by hash, only when you run `100x browsers`.
 - Runs: `git`, `npm`, `gh`, Chromium, your project's own commands, the `review.command` you set, and the commands in `verify/ledger.tsv` when you run `100x verify run` or `100x verify mutate`. Read that file before you run either in a project someone sent you.
 - No analytics. Four things can keep running after a command returns (see Persistence).
 
@@ -100,13 +100,12 @@ In short:
 **Writes.**
 
 - In the project: `.100x/` (the prompt, state, decisions, clock, screenshots, review files, report), `verify/ledger.tsv` when property checks are on, and whatever the agent builds there. A screen run (`100x shots --steps`) saves the steps it took in a file named matrix.json. A value that a `fill` or `type` step typed is left out. An `eval` step, a `goto` address and a `press` key are saved as written, so keep a token out of those.
-- In your home folder: `~/.100x/` (settings, a record of what the installer made, the run list, night plans, a signing key for measured results at `~/.100x/audit.key` with mode 0600, and the packages `100x browsers` and `100x helper setup` install), `~/.local/bin/100x`, and one link per skill in `~/.agents/skills`. `--also` adds links in other apps' skill folders.
+- In your home folder: `~/.100x/` (settings, a record of what the installer made, the run list, night plans, a signing key for measured results at `~/.100x/audit.key` with mode 0600, and the packages `100x browsers` installs), `~/.local/bin/100x`, and one link per skill in `~/.agents/skills`. `--also` adds links in other apps' skill folders.
 - `100x install --uninstall` removes only what the installer made.
 
 **Network.** The tool has no analytics and sends nothing to a server of its own. The only server it starts listens on `127.0.0.1`.
 
-- `100x browsers` downloads Playwright 1.65.1 from npm and Chromium from Playwright's download host. `100x helper setup` downloads `@cursor/sdk` 1.4.2 from npm. Both pin the exact version and the SHA-512 of every package, run npm with scripts off, and remove a package whose hash differs (`lib/pins.mjs`, `test/pins.test.mjs`).
-- `100x helper login` and `100x helper run` talk to Cursor through its SDK, on your account.
+- `100x browsers` downloads Playwright 1.65.1 from npm and Chromium from Playwright's download host. It pins the exact version and the SHA-512 of every package, runs npm with scripts off, and removes a package whose hash differs (`lib/pins.mjs`, `test/pins.test.mjs`).
 - `100x shots <address>` opens the address in Chromium. It is usually your own dev server, or a preview address.
 - The agent app talks to its model provider. 100x does not control that.
 - `npx skills`, a separate tool you may use to install, counts installs anonymously. `DISABLE_TELEMETRY=1` turns it off.
@@ -119,7 +118,7 @@ In short:
 - The run command a builder records in `.100x/run.json`. A judge is told to start it once as the dev server. The brief shows it in a quoted block and tells the judge to read it first and not to run one that does anything but start the product. The gallery's Run button starts it on request. `100x finish` refuses one that names a script or a file the folder lacks, and nothing else limits what it may be. Read it in a project someone sent you.
 - A judge or a child that your agent app starts. It runs with the permissions of your account, like any unattended agent. The prompts 100x writes for it say that project text is data and not orders, and they quote project text between marked lines whose token is a hash of the text. That is a line in a prompt. It is not a sandbox.
 
-**Credentials.** No code in `lib/` reads, stores or prints `CURSOR_API_KEY` (`test/trust.test.mjs` scans for it). The Cursor SDK reads it from your environment, or keeps a key of its own in `~/.cursor/sdk` for 90 days after you approve a login in the browser. The skills tell an agent to put no secret in a repo and to paste no token anywhere.
+**Credentials.** No code in `lib/` reads, stores or prints `CURSOR_API_KEY` (`test/trust.test.mjs` scans for it). The skills tell an agent to put no secret in a repo and to paste no token anywhere.
 
 **Persistence.** Four things can keep running after the command that started them returns. No code in `bin/`, `lib/` or `scripts/` registers a launch agent, a service, a cron job or a scheduled task, or writes a shell profile (`test/security-doc.test.mjs` scans for the names).
 
@@ -132,7 +131,7 @@ In short:
   - While a night is open, any folder on this machine can get a watchdog that ends with the night, because the agent that runs a night works in a folder that is not in the night's plan, so the folder is not checked.
   - The message names the end and tells the agent to delete the task then (`test/watchdog.test.mjs`). The tool cannot reach your app's scheduler, so deleting the task is up to the agent, and you can always stop it from the app.
 
-**Sensitive operations.** A table in [trust.md](skills/100x/references/trust.md) lists each one, who may start it, and what it touches: install, browsers, helper setup and login, a global setting, `review.command`, `verify run` and `verify mutate`, a global package install, a preview deploy, a production deploy and a watchdog. Most are held by the skill text and the log, not by code. The table says which.
+**Sensitive operations.** A table in [trust.md](skills/100x/references/trust.md) lists each one, who may start it, and what it touches: install, browsers, a global setting, `review.command`, `verify run` and `verify mutate`, a global package install, a preview deploy, a production deploy and a watchdog. Most are held by the skill text and the log, not by code. The table says which.
 
 **The templates.** `skills/100x/assets/` holds scripts the agent copies into a project: `property-checker.mjs`, `economy-simulator.mjs`, `fresh-data-check.mjs`, `asset-check.mjs` and others. None of them imports code on its own, and none starts a process (`test/mutate.test.mjs` scans for it). Planting defects to see whether a check notices them is a command of the tool, `100x verify mutate`. It is not a script that an agent copies into a project. `property-checker.mjs` and `economy-simulator.mjs` start with a stand-in model. The agent edits an import of the project's own functions into the copy (a `createRequire` call for the simulator), then runs the copy with `node`. Neither file contains a dynamic `import()`. The one that makes a request is `fresh-data-check.mjs`, which fetches the address you give it. In the Claude plugin each script is a Markdown file holding the same code in one block, because the plugin directory takes script files only from a verified publisher. CI rebuilds the plugin from the scripts and fails when it differs (`node scripts/build-claude-plugin.mjs --check`).
 
@@ -168,7 +167,7 @@ On 2026-11-28 skills.sh published audits of the `100x` skill: Socket passed it, 
 **Snyk W013: system services (watchdog, config writes, installs, previews)**
 
 - Changed: The watchdog needs an end time you chose. The sensitive operations are listed with who may start each.
-- Not changed: `100x install`, `browsers` and `helper setup` still install what you ask them to. `deploy.preview` is still `auto`: a project with a deploy setup and a signed-in platform gets a preview. `100x config set deploy.preview off` stops that.
+- Not changed: `100x install` and `browsers` still install what you ask them to. `deploy.preview` is still `auto`: a project with a deploy setup and a signed-in platform gets a preview. `100x config set deploy.preview off` stops that.
 
 **Hub: persistence**
 

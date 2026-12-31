@@ -30,7 +30,7 @@ Report: file:///Users/you/projects/ledgerline/.100x/REPORT.html
 Next likely asks: Import invoices from a CSV file; Show a best case and a worst case
 ```
 
-`100x finish` 打印内容的最后还有一行，即收尾行。它说明运行的是哪种模式、谁在干活以及一盏灯，例如 `100x-solo: single agent enforced; 80% Sonnet-med, 20% Sonnet-max. green light, self-judged`。模式和灯由运行推算得出：绿灯只给评审看过且未否决、且没有失败检查的 ready to ship 结论，mockup 永远不给绿灯。它们之间的那些词由智能体自己填写，通过 `100x run set lineup` 设置，因为 100x 看不到某个对话跑在哪个模型上。若什么都没写，这一行只列出它记录到的评审模型和帮手模型。该行少于 200 个字符，按读者的计数方式计，因此一行宽字符（如 emoji 或日文）在终端上会更宽。上面的示例是代码根据已保存的结果拼出的消息，`100x finish` 会在其后追加收尾行。
+`100x finish` 打印内容的最后还有一行，即收尾行。它说明运行的是哪种模式、谁在干活以及一盏灯，例如 `100x-solo: single agent enforced; 80% Sonnet-med, 20% Sonnet-max. green light, self-judged`。模式和灯由运行推算得出：绿灯只给评审看过且未否决、且没有失败检查的 ready to ship 结论，mockup 永远不给绿灯。它们之间的那些词由智能体自己填写，通过 `100x run set lineup` 设置，因为 100x 看不到某个对话跑在哪个模型上。若什么都没写，这一行只列出它记录到的评审模型。该行少于 200 个字符，按读者的计数方式计，因此一行宽字符（如 emoji 或日文）在终端上会更宽。上面的示例是代码根据已保存的结果拼出的消息，`100x finish` 会在其后追加收尾行。
 ## 流水线
 
 <p align="center">

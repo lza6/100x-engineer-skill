@@ -29,7 +29,7 @@ const seedsOf = (name) => {
 };
 
 test('the fuzz targets are the ones the build script and the seeds expect', () => {
-  assert.deepEqual(targets, ['fuzz_deadline', 'fuzz_helper_starts', 'fuzz_ready_line', 'fuzz_review_output', 'fuzz_skill_frontmatter', 'fuzz_skill_lint', 'fuzz_trust_gates']);
+  assert.deepEqual(targets, ['fuzz_deadline', 'fuzz_ready_line', 'fuzz_review_output', 'fuzz_skill_frontmatter', 'fuzz_skill_lint', 'fuzz_trust_gates']);
   const seedFolders = fs.readdirSync(path.join(FUZZ, 'seeds'));
   for (const folder of seedFolders) assert.ok(targets.includes(folder), `test/fuzz/seeds/${folder} has no target`);
   for (const name of targets) assert.ok(READS_SKILLS.includes(name) || seedFolders.includes(name), `${name} has no seed folder, and a target that starts from nothing finds little`);

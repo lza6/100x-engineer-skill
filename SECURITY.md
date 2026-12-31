@@ -42,7 +42,7 @@
 
 范围外：
 
-- agent 应用、模型、Playwright、Cursor SDK 或 npm 中的 bug。请向它们的负责人报告。如果我们的锁定版本应更新，请告知我们
+- agent 应用、模型、Playwright 或 npm 中的 bug。请向它们的负责人报告。如果我们的锁定版本应更新，请告知我们
 - agent 为你构建的原型。那是你的代码
 - 任何需要攻击者已经能以你的身份运行代码的情况。你设置为 `review.command` 的命令按设计即以你的身份运行
 - 没有利用方式的扫描器报告。这类问题请提交普通 issue：我们愿意解答，它们更多关乎准确性而非安全性
@@ -81,7 +81,7 @@
 | 隐藏或双向字符 | 所有者读到一种含义，agent 读到另一种含义的文本 | 技能中出现零宽字符、双向控制字符和标签字符时，`scripts/skill-lint.mjs` 令 CI 失败 | `scripts/skill-lint.mjs` |
 | 撤掉所有者自身保护的开关 | 建议以 `--setting-sources` 或关闭审批的方式运行 agent | `scripts/skill-lint.mjs` 守卫这两个短语，是在 Snyk 报告后加入的 | `scripts/skill-lint.mjs` |
 | 下载内容管道进 shell | 用 curl 下载脚本并运行的安装行 | lint 会捕获通过管道传给裸 shell 或解释器名称的下载，但不包括以完整路径命名的 shell；这里的每个安装器都校验锁定哈希，而不是运行它下载的脚本 | `scripts/skill-lint.mjs`、`lib/pins.mjs` |
-| 工具写出的文本中含密钥 | 报告、日志、帮手输出或保存的截图步骤中出现 token | `lib/` 中没有任何代码读取 `CURSOR_API_KEY`；`fill` 或 `type` 步骤输入的值不会写入保存的步骤；lint 守卫技能文本中的凭据形态。lint 只读取技能，没有任何机制会对报告、日志或 `100x helper --out` 做脱敏 | `test/trust.test.mjs`、`lib/recipe.mjs`、`scripts/skill-lint.mjs` |
+| 工具写出的文本中含密钥 | 报告、日志、评审发现或保存的截图步骤中出现 token | `lib/` 中没有任何代码读取 `CURSOR_API_KEY`；`fill` 或 `type` 步骤输入的值不会写入保存的步骤；lint 守卫技能文本中的凭据形态。lint 只读取技能，没有任何机制会对报告或日志做脱敏 | `test/trust.test.mjs`、`lib/recipe.mjs`、`scripts/skill-lint.mjs` |
 | 删除过多的清除操作 | 卸载删除了所有者创建或编辑的文件夹 | 安装器的记录，其中包含它所创建内容的哈希，发生变化的副本会被保留 | `lib/install.mjs` |
 
 ## 工具在你的机器上做什么
@@ -91,7 +91,7 @@
 简而言之：
 
 - 读写：你的项目、`~/.100x`、`~/.local/bin` 和 `~/.agents/skills`。
-- 下载：Playwright 及 Chromium 和 Cursor SDK，均按哈希锁定，且仅当你运行 `100x browsers` 或 `100x helper setup` 时才下载。
+- 下载：Playwright 及 Chromium，均按哈希锁定，且仅当你运行 `100x browsers` 时才下载。
 - 运行：`git`、`npm`、`gh`、Chromium、你项目自己的命令、你设置的 `review.command`，以及在你运行 `100x verify run` 或 `100x verify mutate` 时执行 `verify/ledger.tsv` 中的命令。在别人发给你的项目里运行其中任何一个之前，先读该文件。
 - 无分析统计。四样东西可能在命令返回后继续运行（见持久化）。
 
@@ -100,13 +100,12 @@
 **写入。**
 
 - 在项目中：`.100x/`（提示词、状态、决策、时钟、截图、评审文件、报告），启用 property 检查时的 `verify/ledger.tsv`，以及 agent 在其中构建的任何内容。屏幕运行（`100x shots --steps`）会把所走步骤保存到名为 matrix.json 的文件中。`fill` 或 `type` 步骤输入的值不会保存。`eval` 步骤、`goto` 地址和 `press` 按键按原样保存，因此不要把 token 写进这些内容。
-- 在你的主目录中：`~/.100x/`（设置、安装器创建内容的记录、运行列表、night 计划、位于 `~/.100x/audit.key` 且权限模式为 0600 的测量结果签名密钥，以及 `100x browsers` 和 `100x helper setup` 安装的包）、`~/.local/bin/100x`，以及 `~/.agents/skills` 中每个技能一个链接。`--also` 会在其他应用的技能文件夹中添加链接。
+- 在你的主目录中：`~/.100x/`（设置、安装器创建内容的记录、运行列表、night 计划、位于 `~/.100x/audit.key` 且权限模式为 0600 的测量结果签名密钥，以及 `100x browsers` 安装的包）、`~/.local/bin/100x`，以及 `~/.agents/skills` 中每个技能一个链接。`--also` 会在其他应用的技能文件夹中添加链接。
 - `100x install --uninstall` 只删除安装器创建的内容。
 
 **网络。** 工具没有分析统计，不向自己的服务器发送任何内容。它启动的唯一服务器监听 `127.0.0.1`。
 
-- `100x browsers` 从 npm 下载 Playwright 1.65.1，并从 Playwright 的下载主机下载 Chromium。`100x helper setup` 从 npm 下载 `@cursor/sdk` 1.4.2。两者都锁定精确版本和每个包的 SHA-512，关闭 npm 脚本运行，并删除哈希不符的包（`lib/pins.mjs`、`test/pins.test.mjs`）。
-- `100x helper login` 和 `100x helper run` 通过 Cursor SDK 以你的账户与 Cursor 通信。
+- `100x browsers` 从 npm 下载 Playwright 1.65.1，并从 Playwright 的下载主机下载 Chromium。它锁定精确版本和每个包的 SHA-512，关闭 npm 脚本运行，并删除哈希不符的包（`lib/pins.mjs`、`test/pins.test.mjs`）。
 - `100x shots <address>` 在 Chromium 中打开该地址。它通常是你的本地开发服务器或预览地址。
 - agent 应用与它的模型提供方通信。100x 不控制这一点。
 - `npx skills` 是你可能用来安装的独立工具，它会匿名统计安装次数。`DISABLE_TELEMETRY=1` 可将其关闭。
@@ -119,7 +118,7 @@
 - builder 记录在 `.100x/run.json` 中的运行命令。评审会被要求将其作为开发服务器启动一次。brief 会在引用块中展示它，并告诉评审先读取它，不要运行任何除启动产品之外还做其他事情的命令。gallery 的 Run 按钮会根据请求启动它。`100x finish` 会拒绝其中引用了文件夹中不存在的脚本或文件的命令，除此之外没有任何限制。在别人发给你的项目中请先读它。
 - 你的 agent 应用启动的评审或子进程。它像任何无人值守的 agent 一样以你账户的权限运行。100x 为它编写的提示词声明项目文本是数据而不是指令，并用标记行引用项目文本，标记的令牌是该文本的哈希。这是提示词中的一行，不是沙箱。
 
-**凭据。** `lib/` 中没有任何代码读取、存储或打印 `CURSOR_API_KEY`（`test/trust.test.mjs` 会扫描它）。Cursor SDK 从你的环境变量读取它，或者在你于浏览器中批准登录后，将它自己的密钥保存在 `~/.cursor/sdk` 中 90 天。技能告诉 agent 不要把密钥放进仓库，也不要把 token 粘贴到任何地方。
+**凭据。** `lib/` 中没有任何代码读取、存储或打印 `CURSOR_API_KEY`（`test/trust.test.mjs` 会扫描它）。技能告诉 agent 不要把密钥放进仓库，也不要把 token 粘贴到任何地方。
 
 **持久化。** 有四样东西可能在启动它们的命令返回后继续运行。`bin/`、`lib/` 或 `scripts/` 中没有任何代码注册 launch agent、服务、cron 任务或计划任务，也不写入 shell profile（`test/security-doc.test.mjs` 会扫描这些名称）。
 
@@ -132,7 +131,7 @@
   - 在 night 开启期间，本机上的任何文件夹都可以获得一个随该 night 结束的 watchdog，因为运行 night 的 agent 所在的文件夹不在 night 的计划中，因此该文件夹不会被检查。
   - 消息会写明结束时间，并告诉 agent 届时删除该任务（`test/watchdog.test.mjs`）。工具无法访问你应用的调度器，因此删除任务要靠 agent，你随时可以从应用中停止它。
 
-**敏感操作。** [trust.md](skills/100x/references/trust.md) 中的表格列出了每项操作、谁可以启动它以及它触及什么：安装、browsers、helper setup 和 login、全局设置、`review.command`、`verify run` 和 `verify mutate`、全局包安装、预览部署、生产部署和 watchdog。大多数由技能文本和日志约束，而不是由代码约束。表格中写明了哪些是代码约束。
+**敏感操作。** [trust.md](skills/100x/references/trust.md) 中的表格列出了每项操作、谁可以启动它以及它触及什么：安装、browsers、全局设置、`review.command`、`verify run` 和 `verify mutate`、全局包安装、预览部署、生产部署和 watchdog。大多数由技能文本和日志约束，而不是由代码约束。表格中写明了哪些是代码约束。
 
 **模板。** `skills/100x/assets/` 存放 agent 复制到项目中的脚本：`property-checker.mjs`、`economy-simulator.mjs`、`fresh-data-check.mjs`、`asset-check.mjs` 等。它们都不会自行导入代码，也不会启动进程（`test/mutate.test.mjs` 会扫描）。植入缺陷以观察检查是否能发现它们是工具的命令，即 `100x verify mutate`，而不是 agent 复制到项目中的脚本。`property-checker.mjs` 和 `economy-simulator.mjs` 以一个占位模型开头。agent 在副本中编辑导入项目自身函数（模拟器使用 `createRequire` 调用），然后用 `node` 运行副本。两个文件都不含动态 `import()`。会发起请求的是 `fresh-data-check.mjs`，它请求你给定的地址。在 Claude 插件中，每个脚本都是一个 Markdown 文件，用单个代码块保存同样的代码，因为插件目录只接受来自已验证发布者的脚本文件。CI 从脚本重建插件，不一致时失败（`node scripts/build-claude-plugin.mjs --check`）。
 
@@ -168,7 +167,7 @@
 **Snyk W013：系统服务（watchdog、配置写入、安装、预览）**
 
 - 已更改：watchdog 需要你选择的结束时间。敏感操作已列出，并注明谁可以启动每一项。
-- 未更改：`100x install`、`browsers` 和 `helper setup` 仍会安装你要求它们安装的内容。`deploy.preview` 仍为 `auto`：配置了部署且已登录平台的项目会获得预览。`100x config set deploy.preview off` 可关闭此行为。
+- 未更改：`100x install` 和 `browsers` 仍会安装你要求它们安装的内容。`deploy.preview` 仍为 `auto`：配置了部署且已登录平台的项目会获得预览。`100x config set deploy.preview off` 可关闭此行为。
 
 **Hub：持久化**
 

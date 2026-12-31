@@ -18,18 +18,6 @@
 claude -p "$X100_TASK" ${X100_MODEL:+--model "$X100_MODEL"} ${X100_EFFORT:+--effort "$X100_EFFORT"} --allowedTools "Read,Glob,Grep,Edit(.100x/**),Bash(100x shots *),Bash(100x text lint *),Bash(git status *),Bash(git diff *),Bash(git log *),Bash(npm test *),Bash(npm run build *),Bash(npm run lint *)"
 ```
 
-### cursor
-
-Cursor SDK，通过 `100x helper run` 调用。在作者账号上用 `muse-wonder-1.0`、最大 effort 和 300k 上下文端到端跑过。帮手写了一个文件并作答，结果里标注了 `muse-wonder-1.0` 和那些参数。同一个提示词在 `composer-2.5` 上回答 "Composer"，报告没有推理 token；在 Muse 上回答 "Muse Wonder" 并带推理 token，所以请求的模型就是实际运行的模型。本地帮手对被给定的文件夹和整台机器都有完全访问权，信任级别和任何命令式评审一样。
-
-```sh
-100x helper run ${X100_MODEL:+--model "$X100_MODEL"} ${X100_EFFORT:+--effort "$X100_EFFORT"} ${X100_OPT_CONTEXTWINDOW:+--context "$X100_OPT_CONTEXTWINDOW"} --task "$X100_TASK" --stream
-```
-
-用 `100x config set review.command '<the line above>' --global` 和 `100x config role review --model muse-wonder-1.0 --option effort=max --option contextWindow=300k --global` 来设置它。
-
-在 Cursor 里，Task 工具不是启动帮手的途径，`cursor-agent` 也不是。除非为 `subagentStart` 设置了某个 hook，否则 Cursor 不会记录 Task 帮手的启动日志，而 `100x review-verify` 读取的就是那份日志，因此它只能检查旧的 Task 帮手，别的都不行。
-
 ### codex
 
 凭对其文档的记忆。先查 `codex exec --help`。
