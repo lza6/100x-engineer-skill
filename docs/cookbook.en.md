@@ -18,7 +18,6 @@ What to call for each job, a one-line example, and what you get back. Back to th
 | One model for the whole run | `/100x-solo` | The same pipeline with no helpers and no second model; it checks its own work |
 | Choose models, effort or the judge | `/100x-setup` | One question, "which models do which job", saved as settings |
 | One question at a time | `/100x-adhd` | Short turns: at most three points, one question, then it waits |
-| Find out whether 100x helps | `/100x-bakeoff` | A blind skill-off against skill-on comparison: one honest paragraph and a number |
 
 `/100x` sizes the job itself into a fix, a feature or an app (see [Using 100x](using.md)); every other skill is called by name.
 
