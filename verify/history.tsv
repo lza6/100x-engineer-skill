@@ -1956,6 +1956,8 @@ ts	id	event	commit	hash	note	result
 2026-12-29T08:32:09Z	uninstall-restores	mutate	52a9995	29ffbeaf7a59c785	killed 1, survived 0, invalid 0. 1 planted. Report in verify/mutation/uninstall-restores.txt	killed 1 of 1
 2026-12-29T08:36:08Z	uninstall-twice-changes-nothing	mutate	52a9995	29ffbeaf7a59c785	killed 1, survived 0, invalid 0. 1 planted. Report in verify/mutation/uninstall-twice-changes-nothing.txt	killed 1 of 1
 2026-12-29T08:40:27Z	writes-only-its-roots	mutate	52a9995	29ffbeaf7a59c785	killed 1, survived 0, invalid 0. 1 planted. Report in verify/mutation/writes-only-its-roots.txt	killed 1 of 1
+2026-12-30T16:44:37Z	msg-copies	mutate	da77a36	e751958c0feb0c9a	killed 1, survived 0, invalid 0. 1 planted. Report in verify/mutation/msg-copies.txt	killed 1 of 1
+2026-12-30T16:44:39Z	svg-window-edge	mutate	da77a36	c7e2f1e7d966b76d	killed 1, survived 0, invalid 0. 1 planted. Report in verify/mutation/svg-window-edge.txt	killed 1 of 1
 2026-12-30T17:41:46Z	closing-light	run	e13f102	f1a3bed1ca89d82b	exit 0, 1.7 s	holds
 2026-12-30T17:52:54Z	brief-boundary	run	48e62e0	51e10097fdc017ed	exit 0, 4 s	holds
 2026-12-30T17:52:58Z	brief-markers	run	48e62e0	519918003f58d599	exit 0, 2.4 s	holds

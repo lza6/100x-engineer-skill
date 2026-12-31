@@ -1,40 +1,52 @@
 # made by 100x verify mutate
 # command: X100_FAST=1 node --test --test-name-pattern="reads the window to its last byte" test/templates.test.mjs
-# defect: skills/100x/assets/asset-check.mjs:79 compare: === becomes !==
+# defect: skills/100x/assets/asset-check.mjs:79 edit: compare: === becomes !==
 # exit: 1
-# digest: 8089c43bf838c902
-FAIL  svg-window-edge. a planted defect made the check fail at skills/100x/assets/asset-check.mjs:79: compare: === becomes !== (exit 1)
-✖ the asset check reads the window to its last byte: a root name that ends inside it opens, one the window cuts through or that starts at the edge is not judged (69.0057ms)
-ℹ tests 1
-ℹ suites 0
-ℹ pass 0
-ℹ fail 1
-ℹ cancelled 0
-ℹ skipped 0
-ℹ todo 0
-ℹ duration_ms 353.9299
-
-✖ failing tests:
-
-test at test\templates.test.mjs:219:1
-✖ the asset check reads the window to its last byte: a root name that ends inside it opens, one the window cuts through or that starts at the edge is not judged (69.0057ms)
-  AssertionError [ERR_ASSERTION]: pass  found. 6 asset files in <tmp>\100x-test-vXT9GX\edge
-  FAIL  opens. 6 of 6. exact-size.svg is not an SVG: its root element is not named svg; name-cut.svg shows no element in its first 16 KB, which is as far as this check reads, so it was not judged; name-fits.svg shows no element in its first 16 KB, which is as far as this check reads, so it was not judged; other-root-cut.svg shows no element in its first 16 KB, which is as far as this check reads, so it was not judged; starts-at-edge.svg shows no element in its first 16 KB, which is as far as this check reads, so it was not judged
-  pass  too-small. every image is at least 16 px on its short side
-  pass  file-budget. every file is under 1024 KB
-  pass  total-budget. 0.1 MB, limit 25 MB
-  pass  duplicates. no two files are the same bytes
-  pass  sets. 0 numbered sets, each frame the same size
-  
-      at TestContext.<anonymous> (file://<project>/test/templates.test.mjs:234:10)
-      at Test.runInAsyncScope (node:async_hooks:227:14)
-      at Test.run (node:internal/test_runner/test:1402:25)
-      at Test.start (node:internal/test_runner/test:1262:17)
-      at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17) {
-    generatedMessage: false,
-    code: 'ERR_ASSERTION',
-    actual: 'pass  found. 6 asset files in C:\\Users\\Administrator.DESKTOP-EGNE9ND\\AppData\\Local\\Temp\\100x-test-vXT9GX\\edge\nFAIL  opens. 6 of 6. exact-size.svg is not an SVG: its root element is not named svg; name-cut.svg shows no element in its first 16 KB, which is as far as this check reads, so it was not judged; name-fits.svg shows no element in its first 16 KB, which is as far as this check reads, so it was not judged; other-root-cut.svg shows no element in its first 16 KB, which is as far as this check reads, so it was not judged; starts-at-edge.svg shows no element in its first 16 KB, which is as far as this check reads, so it was not judged\npass  too-small. every image is at least 16 px on its short side\npass  file-budget. every file is under 1024 KB\npass  total-budget. 0.1 MB, limit 25 MB\npass  duplicates. no two files are the same bytes\npass  sets. 0 numbered sets, each frame the same size\n',
-    expected: /opens\. 3 of 6\./,
-    operator: 'match',
-    diff: 'simple'
-  }
+# digest: 0430f1d3cc995074
+FAIL  svg-window-edge. a planted defect made the check fail at skills/100x/assets/asset-check.mjs:79: edit: compare: === becomes !== (exit 1)
+TAP version 13
+# Subtest: the asset check reads the window to its last byte: a root name that ends inside it opens, one the window cuts through or that starts at the edge is not judged
+not ok 1 - the asset check reads the window to its last byte: a root name that ends inside it opens, one the window cuts through or that starts at the edge is not judged
+  ---
+  duration_ms: 85.854437
+  type: 'test'
+  location: '<project>/test/templates.test.mjs:219:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    pass  found. 6 asset files in <tmp>/100x-test-Ta34D3/edge
+    FAIL  opens. 6 of 6. exact-size.svg is not an SVG: its root element is not named svg; name-cut.svg shows no element in its first 16 KB, which is as far as this check reads, so it was not judged; name-fits.svg shows no element in its first 16 KB, which is as far as this check reads, so it was not judged; other-root-cut.svg shows no element in its first 16 KB, which is as far as this check reads, so it was not judged; starts-at-edge.svg shows no element in its first 16 KB, which is as far as this check reads, so it was not judged
+    pass  too-small. every image is at least 16 px on its short side
+    pass  file-budget. every file is under 1024 KB
+    pass  total-budget. 0.1 MB, limit 25 MB
+    pass  duplicates. no two files are the same bytes
+    pass  sets. 0 numbered sets, each frame the same size
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual: |-
+    pass  found. 6 asset files in <tmp>/100x-test-Ta34D3/edge
+    FAIL  opens. 6 of 6. exact-size.svg is not an SVG: its root element is not named svg; name-cut.svg shows no element in its first 16 KB, which is as far as this check reads, so it was not judged; name-fits.svg shows no element in its first 16 KB, which is as far as this check reads, so it was not judged; other-root-cut.svg shows no element in its first 16 KB, which is as far as this check reads, so it was not judged; starts-at-edge.svg shows no element in its first 16 KB, which is as far as this check reads, so it was not judged
+    pass  too-small. every image is at least 16 px on its short side
+    pass  file-budget. every file is under 1024 KB
+    pass  total-budget. 0.1 MB, limit 25 MB
+    pass  duplicates. no two files are the same bytes
+    pass  sets. 0 numbered sets, each frame the same size
+    
+  operator: 'match'
+  stack: |-
+    TestContext.<anonymous> (file://<project>/test/templates.test.mjs:234:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.start (node:internal/test_runner/test:944:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 0
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 275.271199

@@ -15,6 +15,7 @@
 - `docs/verification` 与 `docs/using` 两页增加「常见问题」与「怎么知道它生效了」两节（中英双语）。
 - 每个技能携带 `agents/openai.yaml`：技能选择器的显示名与一句简介。
 - 根目录 `CHANGELOG.md` 与 `node scripts/release-check.mjs`：版本、tag 与日志不一致时检查失败；发布清单多一行必跑。
+- `test/no-personal-paths.test.mjs`：受跟踪文本里出现 `C:\Users\<name>`、`C:/Users/<name>` 或 `/Users/<name>` 形式的真实用户目录时报红；`you`、`me`、`owner` 等占位名放行。
 
 ### 变更
 
@@ -26,6 +27,7 @@
 - `100x morning --serve` 并发启动时，`server.json` 的认领改为在 `server.json.lock` 锁内一步完成：两个 `--serve` 都通过预检时，后认领的那个关掉自己的服务器并报 already running，不再互相覆盖记录。
 - `100x morning --stop` 等进程真正退出后才删记录，且只删仍记录该 pid 的记录；3 秒内没停住时报错并保留记录，可以再停一次。
 - gallery 服务器退出时只删仍记录自己 pid 的 `server.json`，不再连带删掉新服务器发布的记录。
+- 文档与台账里残留的本机用户路径改为占位表述（`project_specs.md`、`tasks/riper5_20261228_203811.md`、`docs/archive/plans/20261228/` 两篇）；`verify/red/msg-copies.txt` 与 `verify/red/svg-window-edge.txt` 由 `100x verify mutate <id> --replace-red --edits` 重新生成，失败跑里的临时路径不再含本机用户名。
 
 ## [0.2.3] - 2026-12-31
 
