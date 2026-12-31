@@ -16,11 +16,15 @@
 - 每个技能携带 `agents/openai.yaml`：技能选择器的显示名与一句简介。
 - 根目录 `CHANGELOG.md` 与 `node scripts/release-check.mjs`：版本、tag 与日志不一致时检查失败；发布清单多一行必跑。
 - `test/no-personal-paths.test.mjs`：受跟踪文本里出现 `C:\Users\<name>`、`C:/Users/<name>` 或 `/Users/<name>` 形式的真实用户目录时报红；`you`、`me`、`owner` 等占位名放行。
+- `test/lib-mentions.test.mjs`：README、`OUT-OF-SCOPE.md` 与 `docs/` 里点名的 `lib/*.mjs` 路径不存在时测试失败（含负例）。
+- `docs/contributing`（中英）新增「用智能体改这个仓库」一节：先读 `AGENTS.md` 与 `.agent/rules.md`、不手改生成物、修 bug 先证明旧失败、交 PR 前跑完检查并照模板填写。
+- `OUT-OF-SCOPE.md` 增「多语言 README 翻译目录」否决记录：`README.md` 由 `readme.spec.json` 守卫，英文归档手工同步，再加语言就要一直跟着改。
 
 ### 变更
 
 - 移除 Cursor helper 栈：`lib/cursor-sdk.mjs`（helper 锁、provenance、delegate、receipt、spend）、`review-verify` 与 `eval` 命令、`100x-bakeoff` 技能、`evals/` 及其测试，共 41 个文件；命令数 29。
 - 技能写作口径 5 条写入 `.agent/rules.md`，`.agent/memory/index.md` 作为记忆索引入口；文档站新增 cookbook 与 glossary 两页（中英双语，路由 40 → 44），文档计数从构建期 manifest 推导。
+- PR 模板（中英）「在请求评审之前」加一条：verify 覆盖的代码或测试改动跑 `100x verify run` + `verify sync --note`；生成物（`plugins/100x`、`docs/harnesses.md`）改动时对应的 `--check` 通过。
 
 ### 修复
 

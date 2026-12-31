@@ -12,4 +12,5 @@
 - [ ] `npm run lint` 和 `node bin/100x.mjs validate --prose` 通过
 - [ ] 新行为有测试
 - [ ] 如果我改动了技能，我已经运行 `npm run plugin`
+- [ ] 改到 verify 覆盖的代码或测试时，已跑 `100x verify run <id>` 和 `100x verify sync <id> --note "..."`；改到生成物（`plugins/100x`、`docs/harnesses.md`）时，对应的 `--check` 通过
 - [ ] 这里没有任何私密内容，例如密钥、客户名称或路径

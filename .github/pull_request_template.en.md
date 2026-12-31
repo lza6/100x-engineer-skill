@@ -12,4 +12,5 @@
 - [ ] `npm run lint` and `node bin/100x.mjs validate --prose` pass
 - [ ] New behaviour has a test
 - [ ] I ran `npm run plugin` if I changed a skill
+- [ ] If I changed code or tests covered by the verify ledger, I ran `100x verify run <id>` and `100x verify sync <id> --note "..."`; if I changed a source of generated files (`plugins/100x`, `docs/harnesses.md`), the matching `--check` passes
 - [ ] Nothing private is in here, such as keys, client names or paths

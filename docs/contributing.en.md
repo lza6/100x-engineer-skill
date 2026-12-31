@@ -16,6 +16,14 @@ Every skill follows the [Agent Skills specification](https://agentskills.io/spec
 4. **Long guides go in `references/`, runnable templates go in `assets/`, and the `SKILL.md` names every one.** The body has a line budget (`lib/validate.mjs`: 130 lines for a skill, 170 for the router; the Agent Skills specification asks for a body under 500); `100x validate` refuses a reference that nothing names.
 5. **Grow it out of what you repeat.** Use the method by hand for a while; when you know what is missing, write it down as a skill.
 
+## Changing this repo with an agent
+
+- Point the agent at `AGENTS.md`, `.agent/rules.md` and `.agent/memory/` first, and have it read the file it will change, its callers and its tests before editing (`.agent/rules.md` §2).
+- Do not hand-edit generated files: the license / compatibility / metadata in each skill's front matter comes from `package.json` (`npm run stamp`), `plugins/100x/` is a copy of the skills (`npm run plugin`), `docs/harnesses.md` is generated from `lib/apps.mjs` (`npm run harnesses`), and the site content is generated at build time by `site/scripts/sync-content.mjs`. Change the source, then re-run the generator.
+- Prove the old failure before a fix: add a red to the `verify` ledger that fails on the old code, or a regression test that fails first, then fix (`docs/verification.md`).
+- Have the agent run the checks and fill the PR template before it hands over: `npm run test:fast`, `npm run lint`, `node bin/100x.mjs validate --prose`. The description lists the commands actually run and says plainly which parts an agent did.
+- One concern per PR, no drive-by refactors.
+
 ## The Claude plugin
 
 Anthropic's plugin directory reads one folder of a repository, the one that holds `.claude-plugin/plugin.json`, and installs only that folder. This repository holds the CLI, the tests and the benchmarks too, so the plugin is `plugins/100x/`: the thirteen skills, a manifest, a README, an icon and the license. The directory refuses symbolic links, so the skills are real copies, and `node scripts/build-claude-plugin.mjs` writes them. Run it after you change a skill, the version or `LICENSE`. `--check` says whether the folder is current, and CI runs it. The README and the icon are the only files written by hand. The README is the listing text, and `test/claude-plugin.test.mjs` fails when a skill mentions something that leaves the machine and the README does not.
