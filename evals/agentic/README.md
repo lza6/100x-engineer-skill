@@ -49,7 +49,7 @@ node evals/agentic/run.mjs --compare with-100x.json baseline.json
 - `seconds`：本机时钟的用时。
 - runner 的退出码与是否超时；`claude` runner 另外从 CLI 的 JSON 里取 `model`、`costUsd`、`turns`、`durationMs`，写进 `runner` 字段。
 
-`--out` 写 `{ arm, runner, at, runs: [...] }` 的 JSON；`--compare <arm.json> <baseline.json>` 报告每任务通过率与 `srcLoc` 中位数、臂/基线比值的几何均值、种子化 bootstrap 95% 区间（2000 次重采样）、以及胜/负的精确双侧符号检验（平局不计；5 胜 0 负 p = 0.0625，6 胜 0 负 p = 0.03125）。
+`--out` 写 `{ arm, runner, at, runs: [...] }` 的 JSON；`--compare <arm.json> <baseline.json>` 报告每任务通过率与 `srcLoc` 中位数、臂/基线比值的几何均值、种子化 bootstrap 95% 区间（2000 次重采样）、以及胜/负的精确双侧符号检验（平局不计；三个任务最多 3 对胜负，p 最低 0.25）。
 
 ## 限制
 
