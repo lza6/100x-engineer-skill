@@ -96,3 +96,4 @@
   - `ecc-audit` → `2a669eb`（CHANGELOG 并入 ecc 本轮 2 条；project_specs 取 main 行 + ecc 清理后的仓库行；history 时间序 union）→ `7fa6122` 隐私清洗（no-personal-paths 守卫在合并树拦红：5 份 tracked 交接文档 + Agent工具链指南含本机用户名 → `<name>` 占位）
 - 门禁（合并后全绿）：fast **1123 tests / 1070 pass / 0 fail / 53 skip**（691 s）；eslint 0；validate / --prose ok；validate-spec 13 skills ok；verify status **109 holds, 0 stale, exit 0**；release-check ok（0.2.3 条目）；site build 49 pages / **48 routes** / 49 html / 2590 内链 ok；verify-e2e 40/40（22 docs，截图已还原）；gh-pages `6421032`→`73541c2`，verify-online 59/59（48 locs / 96 alternates）。
 - 收尾：6 个 worktree 与本地分支删除；3 份未跟踪对接文档纳入 main（已清洗本机用户名）；新技能 `.agent/skills/git-branch-consolidation.md`。未发版（合并树仍 0.2.3）。
+- 追补（gbrain 分支复核时发现）：`site/scripts/sync-content.mjs` 的 troubleshooting 站点描述仍写「命令以 2、3 退出时」——exit 3 已随 `helper run` 删除 → `18fe191` 改成「以 2 退出」/「exits 2.」；site 重建 49 pages / 48 routes ok，gh-pages `73541c2`→`223563a`，verify-online 59/59，线上描述抽查为新文本。
