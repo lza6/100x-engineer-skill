@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>变更报告 — 100x-engineer-skill 六分支收拢合并（2026-12-31）</title>
+<style>
+  :root{
+    --bg:#f7f6f2; --fg:#1c2330; --muted:#5b6473; --card:#ffffff; --line:#d9dce3;
+    --accent:#1f5eff; --ok:#0f7a3d; --warn:#9a6200; --bad:#b3261e; --code:#f0f1f5;
+    --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{ --bg:#0d1117; --fg:#e6edf3; --muted:#8b949e; --card:#161b22; --line:#30363d;
+      --accent:#6ea8fe; --ok:#3fb950; --warn:#d29922; --bad:#f85149; --code:#1f2630; }
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.65 system-ui,-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+  main{max-width:900px;margin:0 auto;padding:32px 20px 80px}
+  header{border-bottom:2px solid var(--line);padding-bottom:20px;margin-bottom:8px}
+  h1{font-size:28px;line-height:1.25;margin:0 0 8px}
+  h2{font-size:21px;margin:44px 0 12px;padding-top:8px;border-top:1px solid var(--line)}
+  h3{font-size:17px;margin:24px 0 8px}
+  p,li{color:var(--fg)}
+  .meta{color:var(--muted);font-size:14px}
+  .meta a{color:var(--accent)}
+  code{font-family:var(--mono);font-size:.9em;background:var(--code);padding:1px 5px;border-radius:4px}
+  pre{font-family:var(--mono);font-size:13px;line-height:1.5;background:var(--code);border:1px solid var(--line);border-radius:8px;padding:14px 16px;overflow-x:auto}
+  table{border-collapse:collapse;width:100%;margin:12px 0;font-size:14.5px;background:var(--card)}
+  th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+  th{background:var(--code);font-weight:600}
+  .ok{color:var(--ok);font-weight:600}
+  .warn{color:var(--warn);font-weight:600}
+  .bad{color:var(--bad);font-weight:600}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin:14px 0}
+  ol.q{padding-left:22px}
+  ol.q>li{margin:14px 0}
+  .opts{list-style:none;padding-left:0;margin:6px 0 0}
+  .opts li{padding:2px 0}
+  details{margin-top:6px}
+  summary{cursor:pointer;color:var(--accent);font-size:14px}
+  .ans{margin-top:6px;padding:8px 12px;border-left:3px solid var(--ok);background:var(--card);font-size:14.5px}
+  footer{margin-top:48px;color:var(--muted);font-size:13px;border-top:1px solid var(--line);padding-top:14px}
+  @media (max-width:640px){ main{padding:20px 14px 60px} h1{font-size:22px} table{font-size:13px} }
+</style>
+</head>
+<body>
+<main>
+<header>
+  <h1>变更报告：六分支收拢合并（agentic / mattpocock / qmd / karpathy / gbrain / ecc-audit）</h1>
+  <p class="meta">
+    日期：2026-12-31 ｜ 仓库：<code>lza6/100x-engineer-skill</code> ｜ 线上：<a href="https://lza6.github.io/100x-engineer-skill/">https://lza6.github.io/100x-engineer-skill/</a><br>
+    合并区间：<code>50e97f0</code> → <code>a4a8c42</code>（+ 本报告提交）｜ merge commits：<code>87183dd</code> <code>b136ffb</code> <code>444ecb1</code> <code>fa7126f</code> <code>d47e348</code> <code>2a669eb</code> ｜ gh-pages：<code>6421032</code> → <code>73541c2</code>
+  </p>
+</header>
+
+<h2>1. 上下文：为什么做这次变更</h2>
+<p>上一轮（同日）把 <code>feat/skill-writing-guide</code> 合入 main 后，仓库里还挂着 6 个本地 worktree 分支，每个都在 <code>分支对接合并/</code> 下有对接合并文档（验收证据 + 冲突预判 + 回滚）。本轮按《终极主控代理提示词》把它们逐个并入 main，跑完整门禁、部署 gh-pages、清理 worktree/分支，并留下报告与可复用技能。</p>
+<p>6 个分支：<code>feat/agentic-benchmark</code>（agentic 结果基准脚手架 + 首轮 claude -p 跑分 + shortcut 债务台账）、<code>feat/benchmark-mattpocock</code>（评审两轴 + writing 参考 + CHANGELOG/OUT-OF-SCOPE）、<code>feat/qmd-benchmark</code>（CHANGELOG + release-check + morning 记录锁）、<code>feat/karpathy-benchmark</code>（反例对照页 + 72/74 兼容性措辞 + marketplace category）、<code>feat/gbrain-doc-contracts</code>（AGENTS.md + CLI 退出码表 + 排障页）、<code>ecc-audit</code>（本机路径清理 + no-personal-paths 守卫 + 另一套 CHANGELOG）。</p>
+
+<h2>2. 直觉与关键决策</h2>
+<ul>
+  <li><strong>顺序</strong>：零冲突的先合（agentic）；同格式 CHANGELOG 的先合、异构格式最后统一并（qmd 文档的约定：mattpocock → qmd → … → ecc-audit）；sync-content 两处冲突按「start 留 cookbook、core 加 anti-patterns、reference 取 main + troubleshooting + glossary」合成。</li>
+  <li><strong>台账类冲突</strong>：<code>verify/ledger.tsv</code> 取 main（main 已按当前树 re-sync 过）；<code>verify/history.tsv</code> 两侧行全留、按时间戳排序；合并造成的新 stale 逐条 <code>verify run</code> → <code>verify sync --note</code>，不手改哈希。</li>
+  <li><strong>main 已删的东西不回魂</strong>：<code>100x-bakeoff</code> 技能在更早的 remove-cursor-module 合并里删掉了，分支对这 2 个 SKILL 的修改、以及带回来的 2 个 <code>agents/openai.yaml</code> 一律保持删除。</li>
+  <li><strong>语义漂移要修，不能回退</strong>：gbrain 的 CLI 退出码表/排障页引用了 main 已删的 <code>helper run</code> / <code>eval bakeoff</code> / <code>review-verify</code>，<code>validate</code> 的 <code>command-unknown</code> 直接报红 → <code>0d23e0e</code> 按当前 CLI 改成现状（2 = <code>verify cover</code>，无 3）。</li>
+  <li><strong>CHANGELOG 补 0.2.3 段</strong>：package.json 已是 0.2.3（已发 tag v0.2.3），而新引入的 CHANGELOG 只到 0.2.2 → <code>release-check</code> 会红；把已随 0.2.3 发布的条目（去原作者化、更新指南、verify red 工具化、install 修复等）放 <code>## [0.2.3] - 2026-12-31</code> 段，[Unreleased] 只留 0.2.3 之后的变更。</li>
+  <li><strong>隐私守卫</strong>：ecc-audit 带来的 <code>no-personal-paths</code> 守卫把合并后新 tracked 的 5 份交接文档 + Agent工具链指南里的真实用户名拦红 → <code>7fa6122</code> 全部换成 <code>&lt;name&gt;</code> 占位。</li>
+</ul>
+
+<h2>3. 做了什么</h2>
+<table>
+  <tr><th>分支</th><th>merge commit</th><th>冲突 / 处理</th></tr>
+  <tr><td><code>feat/agentic-benchmark</code></td><td><code>87183dd</code></td><td>0 冲突（24 文件 +1077：evals/agentic、scripts/shortcut-debt.mjs、ci selftest step）</td></tr>
+  <tr><td><code>feat/benchmark-mattpocock</code></td><td><code>b136ffb</code></td><td>3 冲突：ledger 取 main；history 时间序 union（112+10 行）；分支 README 取 main 10 章版；删 2 个 bakeoff openai.yaml</td></tr>
+  <tr><td><code>feat/qmd-benchmark</code></td><td><code>444ecb1</code></td><td>CHANGELOG add/add：合并两侧 [Unreleased]，新增 [0.2.3] 段过 release-check</td></tr>
+  <tr><td><code>feat/karpathy-benchmark</code></td><td><code>fa7126f</code></td><td>sync-content 两行合成；bakeoff 双 SKILL 保持删除</td></tr>
+  <tr><td><code>feat/gbrain-doc-contracts</code></td><td><code>d47e348</code></td><td>sync-content reference 加 troubleshooting</td></tr>
+  <tr><td><code>ecc-audit</code></td><td><code>2a669eb</code></td><td>CHANGELOG 并入 ecc 本轮 2 条；project_specs 取 main 行 + ecc 清理后的仓库行；history union（2+144 行）</td></tr>
+</table>
+<p>后续修复：<code>f7b8fb0</code> / <code>f01888d</code>（verify 11 条 stale 行 run+sync）、<code>0d23e0e</code>（CLI 退出码表与排障页语义漂移）、<code>7fa6122</code>（隐私清洗）、<code>a4a8c42</code>（记录：对接文档状态、新技能、audit-history、workflow_status、evidence/V22）。</p>
+<p>清理：6 个 worktree（<code>Desktop/100x/.worktrees/*</code>）移除，6 个本地分支 <code>git branch -d</code> 删除；3 份未跟踪的对接文档（agentic / karpathy / qmd）纳入 main。</p>
+<p>新增技能：<code>.agent/skills/git-branch-consolidation.md</code>（多分支收拢 SOP：预演 → 排序 → 逐个 merge → 冲突模式 → 语义漂移 → 全量收口 → gh-pages → 清理 → 留痕 → 常见坑）。</p>
+
+<h2>4. 架构 / 链路图</h2>
+<pre>
+50e97f0 (main)
+ ├─ merge feat/agentic-benchmark ....... 87183dd   evals/agentic, shortcut-debt, ci selftest
+ ├─ merge feat/benchmark-mattpocock .... b136ffb   review.mjs 两轴, writing.md, CHANGELOG, openai.yaml
+ │   └─ verify: 10 stale run+sync ...... f7b8fb0
+ ├─ merge feat/qmd-benchmark ........... 444ecb1   CHANGELOG [0.2.3] 段, release-check, morning lock
+ ├─ merge feat/karpathy-benchmark ...... fa7126f   anti-patterns 页, 72/74 措辞, marketplace category
+ │   └─ verify page-matches-table ...... f01888d   (lib/harness-docs.mjs COUNTS)
+ ├─ merge feat/gbrain-doc-contracts .... d47e348   AGENTS.md, cli 退出码表, troubleshooting
+ │   └─ fix(docs) 语义漂移 ............. 0d23e0e
+ ├─ merge ecc-audit .................... 2a669eb   no-personal-paths 守卫, 路径清理, CHANGELOG 并入
+ │   └─ fix(privacy) 本机用户名 <name> . 7fa6122
+ └─ docs: record ...................... a4a8c42   (本报告随后)
+        │
+        └─ site build 49 pages / 48 routes → gh-pages 6421032 → 73541c2 → verify-online 59/59
+</pre>
+
+<h2>5. 验证证据</h2>
+<table>
+  <tr><th>门禁</th><th>结果</th></tr>
+  <tr><td>全量 fast（<code>X100_FAST=1 node --test --test-concurrency=2 test/*.test.mjs</code>）</td><td class="ok">1123 tests / 1070 pass / 0 fail / 53 skip（691 s，exit 0）</td></tr>
+  <tr><td>eslint</td><td class="ok">exit 0</td></tr>
+  <tr><td>validate / validate --prose</td><td class="ok">ok / ok</td></tr>
+  <tr><td>validate-spec</td><td class="ok">13 skills valid</td></tr>
+  <tr><td>verify status</td><td class="ok">109 holds, 0 stale, exit 0</td></tr>
+  <tr><td>release-check</td><td class="ok">release-check ok: 0.2.3 has a CHANGELOG entry</td></tr>
+  <tr><td>no-personal-paths 守卫</td><td class="ok">3/3 pass</td></tr>
+  <tr><td>site build + verify-static</td><td class="ok">49 pages / 48 routes / 49 html / 2590 内链 / 0 锚点缺失 / ok true</td></tr>
+  <tr><td>verify-e2e（Playwright）</td><td class="ok">40/40（22 docs；截图已还原）</td></tr>
+  <tr><td>verify-online</td><td class="ok">59/59（sitemap 48 locs / 96 alternates）</td></tr>
+  <tr><td>定向（合并时逐个分支）</td><td class="ok">agentic 28/28、qmd 16/14 pass+2 skip、karpathy 35/34 pass+1 skip、gbrain 48/48、ecc no-personal-paths 3/3</td></tr>
+</table>
+
+<h2>6. 风险与回滚</h2>
+<ul>
+  <li>单分支回滚：<code>git revert -m 1 &lt;merge-sha&gt;</code>；整体回滚：按 merge 逆序 revert（6 个 merge + 4 个 follow-up）。</li>
+  <li>站点回滚：gh-pages 上一提交 <code>6421032</code> 仍在历史，<code>git push origin 6421032:gh-pages</code> 即回旧站（静态站无状态）。</li>
+  <li>verify 台账：revert 后跑 <code>verify status</code>，stale 行按 <code>verify run</code> + <code>sync</code> 恢复。</li>
+  <li>没有 force push；没有改写已发布 tag/release。</li>
+</ul>
+
+<h2>7. 已知限制</h2>
+<ul>
+  <li>Actions 仍被 GitHub 禁用：无 CI run、无 attestation；gh-pages 仍是手工 legacy 部署。</li>
+  <li><code>npm run trust</code> 仍 FAIL（lza6 的 skills.sh 审计未收录），与上轮一致。</li>
+  <li>main 版本号仍 0.2.3，本轮未 bump；本轮合并的变更都在 CHANGELOG [Unreleased] 等待下一版。</li>
+  <li>全量 fast 在合并树上只跑了一次；e2e 后 screenshots 已还原，未随提交（与上轮口径一致）。</li>
+  <li><code>Agent工具链参考的结果计划指南.md</code> 等参考指南里的本机路径已替换为 <code>&lt;name&gt;</code>，是可见文本变化但不改语义。</li>
+</ul>
+
+<h2>8. 独立审查</h2>
+<div class="card">
+<p><b>Verdict: <span class="ok">Approve</span></b>（Critical Issues: None；Required Changes: None）。只读 reviewer 子代理审查 <code>50e97f0..a4a8c42</code>。</p>
+<p>reviewer 复算：6 个 merge commit 与声明一致，范围内 69 A / 68 M / 0 D；冲突标记 0 命中；<code>skills/</code> 与 <code>plugins/100x/skills/</code> 各 13 个技能、无 <code>100x-bakeoff</code>，26 个 <code>agents/openai.yaml</code> 全对应现存技能；<code>verify/ledger.tsv</code> 113 行 = 109 holds + 4 waived、无重复 id、rowState 重算 0 stale（109 个 red 文件全部 tool 生成、digest 完整）；<code>verify/history.tsv</code> 2103 行时间序通过、双方分支新增行逐行都在；隐私守卫 3/3、tracked 文本只剩占位名；CHANGELOG 的 <code>[Unreleased]</code> + <code>[0.2.3] - 2026-12-31</code> 匹配 release-check 正则、tag <code>v0.2.3</code> 的 package.json 为 0.2.3；文档退出码表与 <code>lib/commands/*.mjs</code> 对上、命令数 29 一致。</p>
+<p>限定：fast / e2e / verify-online 等门禁数字按记录采信（只读复核未复跑）。建议 2 条（可选）：根目录 7 个未跟踪参考指南含机器名，将来纳入版本控制前先按 <code>7fa6122</code> 占位（本轮未加）；evidence JSON 补 <code>review</code> 字段（已补）。</p>
+</div>
+
+<h2>9. 测验</h2>
+<p class="meta">通过标准：≥ 80%（8 题对 7 题以上）。作者自测：8/8。</p>
+<ol class="q">
+  <li><b>选择题：</b>本轮并入了几个本地 worktree 分支？
+    <ul class="opts"><li>A. 4 个</li><li>B. 5 个</li><li>C. 6 个</li></ul>
+    <details><summary>答案</summary><div class="ans">C。agentic-benchmark、benchmark-mattpocock、qmd-benchmark、karpathy-benchmark、gbrain-doc-contracts、ecc-audit。</div></details>
+  </li>
+  <li><b>选择题：</b><code>verify/ledger.tsv</code> 的冲突取哪一侧？
+    <ul class="opts"><li>A. 分支侧</li><li>B. main 侧</li><li>C. 两侧都塞进文件</li></ul>
+    <details><summary>答案</summary><div class="ans">B。main 已按当前文件 re-sync；合并后的 stale 行由 <code>verify run</code> + <code>verify sync --note</code> 按工具链路重算（f7b8fb0 / f01888d）。</div></details>
+  </li>
+  <li><b>判断题：</b>CHANGELOG.md 合并后 <code>[Unreleased]</code> 之下第一个版本段是 <code>[0.2.2]</code>。
+    <details><summary>答案</summary><div class="ans">错。中间有 <code>## [0.2.3] - 2026-12-31</code> 段（package.json=0.2.3，release-check 要求有该条目）。</div></details>
+  </li>
+  <li><b>选择题：</b>karpathy 分支修改的 <code>skills/100x-bakeoff/SKILL.md</code> 为什么保持删除？
+    <ul class="opts"><li>A. 分支没改这个文件</li><li>B. main 在更早的 remove-cursor-module 合并里已删该技能，冲突按 main 的删除解</li><li>C. 手误</li></ul>
+    <details><summary>答案</summary><div class="ans">B。同理，mattpocock 分支带回来的 2 个 <code>skills/100x-bakeoff/agents/openai.yaml</code> 也一并删掉。</div></details>
+  </li>
+  <li><b>选择题：</b>合并后 <code>validate</code> 报的 <code>command-unknown</code> 是哪个命令？
+    <ul class="opts"><li>A. <code>100x helper</code></li><li>B. <code>100x verify</code></li><li>C. <code>100x doctor</code></li></ul>
+    <details><summary>答案</summary><div class="ans">A。gbrain 的排障页引用了已随 Cursor helper 栈删掉的 <code>100x helper models</code>；<code>0d23e0e</code> 把退出码表与排障页按当前 CLI 改对（2 = <code>verify cover</code>，没有 3）。</div></details>
+  </li>
+  <li><b>简答题：</b><code>verify status</code> 报 10 条 stale 之后的正确处置序列是什么？
+    <details><summary>答案</summary><div class="ans">逐条读 covers 的变更 → <code>node bin/100x.mjs verify run &lt;id&gt;</code> → <code>node bin/100x.mjs verify sync &lt;id&gt; --note "&lt;读了什么&gt;"</code> → 再跑 <code>verify status</code> 应 109 holds / 0 stale / exit 0。</div></details>
+  </li>
+  <li><b>判断题：</b>本轮合并全部完成后 <code>test/no-personal-paths.test.mjs</code> 一次就过。
+    <details><summary>答案</summary><div class="ans">错。它拦了 5 份 tracked 交接文档 + Agent工具链指南里的真实用户名（18 处）→ <code>7fa6122</code> 换成 <code>&lt;name&gt;</code> 占位后 3/3 通过。</div></details>
+  </li>
+  <li><b>简答题：</b>只回滚 <code>feat/qmd-benchmark</code> 这一个分支的合并怎么做？回滚后 release-check 会怎样？
+    <details><summary>答案</summary><div class="ans"><code>git revert -m 1 444ecb1</code>（或 <code>git checkout 444ecb1^1 -- &lt;file&gt;</code> 逐文件）；revert 会连带撤掉 CHANGELOG 的 [0.2.3] 段与 release-check，之后 <code>release-check</code> 因 CHANGELOG 缺 0.2.3 条目（或文件消失）而红，属预期，需把版本段按 revert 后的状态补齐。</div></details>
+  </li>
+</ol>
+
+<footer>
+  生成于 2026-12-31 · 证据：<code>evidence/V22-multibranch-merge.json</code> · 记忆：<code>.agent/memory/audit-history.md</code> 第五轮 · 技能：<code>.agent/skills/git-branch-consolidation.md</code>
+</footer>
+</main>
+</body>
+</html>

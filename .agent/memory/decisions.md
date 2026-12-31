@@ -38,3 +38,7 @@
 | 30 | 发版拆两个 commit（bump → WSL build → pin），tag 打在 pin 提交 640285e | 沿用 v0.2.2 流程；release-pin 守卫 | — |
 | 31 | 计划文档审计：tasks/*（riper5、weekly）仍含未闭环 P3 → 保留不删；无归档动作 | §10.4 规则 | 待 P3 清零再删 |
 | 32 | Actions 被禁下人工发版；attestation 缺；gh-pages 手工重建 c44ba4b | 同 v0.2.2 处置 | Actions 恢复后切回 workflow |
+
+| 33 | 六分支收拢顺序 agentic → mattpocock → qmd → karpathy → gbrain → ecc；ledger 冲突取 main、history 时间序 union、CHANGELOG 以 Keep a Changelog 为底并合、main 已删的 bakeoff 不回魂 | 6 份对接文档的先后约定 + 逐分支 merge-tree 预演 | 语义漂移按当前 CLI 现状改（0d23e0e），不回退 main 的删除 |
+| 34 | CHANGELOG 合并后补 `## [0.2.3] - 2026-12-31` 段：0.2.3 已发但 CHANGELOG 引入晚，release-check 要求 package.json 版本有日期条目；[Unreleased] 只留 0.2.3 之后的变更（含 remove-cursor-module、skill-writing-guide、本轮六分支） | `scripts/release-check.mjs` 检查 `## [<version>] - <date>` | 下次发版把 [Unreleased] 改名并补新空段 |
+| 35 | verify 台账 stale 一律走工具链修（`verify run` → `verify sync --note`），不手改 hash；本轮 11 条 stale 里 5 条是 remove-cursor-module 轮遗留（上一轮 `verify status \| tail` 吞了退出码误报 exit 0） | `lib/verify.mjs rowState` 的 stale 判定 + 实测 | 以后 verify status 重定向到文件取真实退出码 |

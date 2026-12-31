@@ -83,3 +83,21 @@ explorer 子代理 1 轮（WebSearch/WebFetch），7 条。本轮只记录（不
   5. GitHub 许可页引用：无动作。
   6. 商标/品牌：已换名为 lza6 仓库名（沿用 100x 项目名——不改为用户决定）。
 - 结论：无新增可执行高价值项；停。
+
+## 2026-12-31 · 研究 backlog 第 4 轮（六分支收拢轮，explorer 子代理 8 条 + 实跑 2 个本地工具）
+
+> 主控评估：收拢轮不扩大改动面；以下全部只读记录。zizmor / actionlint 已在本机实跑（uvx，未改库）。
+
+| # | 实践 | 来源 | 适用性 / 收益 | 成本 · 风险 | 验证方式 | 结果 |
+|---|---|---|---|---|---|---|
+| 1 | GitHub Immutable Releases + draft→资产→发布 | docs.github.com immutable-releases | release.yml 现先 create 再 upload，开 immutable 会失败；改 draft 流 | S-M · 中（改 release.yml，workflows.test 有断言） | 预发布 tag 演练 | backlog |
+| 2 | npm Staged Publishing（`npm stage publish` + 2FA 审批） | docs.npmjs.com staged-publishing | 已有 trusted publishing + provenance；多一道人工校验 | M · 依赖 Actions 恢复 + npm CLI ≥ 11.15.0 | prerelease 演练 | backlog（需 Actions） |
+| 3 | zizmor + actionlint 工作流静态审计 | github.com/woodruffw/zizmor；rhysd/actionlint | 6 个 workflow 的 run: 脚本无独立审计；Actions 禁期本地可跑 | S · 低（独立工具） | 本地实跑 | **已跑**：actionlint 0 问题；zizmor 24 findings（22 内联抑制，剩 2 条 high = release.yml setup-node 缓存 cache-poisoning，低置信度）→ 修 release.yml 记 backlog |
+| 4 | Node 覆盖率阈值 + 快照测试 | nodejs.org/api/test | 大量 CLI 文本/JSON 断言适合快照；覆盖率阈值防回退 | M · 中（experimental；Node 22/24 序列化差异） | 先取覆盖率基线 | backlog |
+| 5 | Pagefind 静态全文搜索 | pagefind.app/docs | 中英双语文档站无搜索 | M · 低中（devDependency + 构建步骤 + 体积） | 构建后查体积、中文词 e2e | backlog |
+| 6 | lychee 外链死链检查 | github.com/lycheeverse/lychee | verify-static 只查站内；README/docs 外链无门禁 | S-M · 低（独立二进制） | `lychee --offline` 先行 | backlog |
+| 7 | 技能 description 触发评估 | agentskills.io skill-creation | 13 个技能 description 互相点名；触发边界未评估 | M · 需模型预算 | 10 正/10 负 query | backlog |
+| 8 | `astro check` 类型检查 | docs.astro.build typescript | site 无 .astro/.ts 类型检查（known-issues P3-104 已有） | S-M · 低中（加 2 个 devDependency） | `npx astro check` | backlog |
+| 9 | （顺带发现）ci.yml 未跑 validate-spec.mjs / release-check.mjs | 本地 grep | 恢复 Actions 后补进 ci-green | S · 低 | — | backlog（等 Actions） |
+
+- 结论：除第 3 条已实跑取证外无改动；无本轮可顺手执行的低风险项。
