@@ -38,6 +38,20 @@ Back to the [README](../README.md).
 | `doctor` | Check the install. |
 | `validate` | Check the skill files. `--prose` also runs the `unslop-text` lint. |
 
+## Exit codes
+
+A command exits 0 when it succeeds. The rest:
+
+| Code | Meaning | Where |
+|---|---|---|
+| 0 | Success, or a verdict was given | every command |
+| 1 | A check failed, or a usage error | `validate`, `doctor`, `finish`, `proof`, `triage`, `solo`, `prompt`, `review-verify`, `verify status`, `verify run`, `verify gaps`, `verify mutate --min`, `shots --fail-on-broken`, an unknown command, a bad flag |
+| 2 | No verdict was given | `eval bakeoff score` and `eval bakeoff gallery` withhold the verdict; `verify cover` found a file with no rule; `helper run` did not finish |
+| 3 | Not the model that was asked for | `helper run`: the model the SDK reports differs from the one requested |
+| 130 | Interrupted with Ctrl+C | `verify` and `verify mutate` (SIGINT is passed to the child, then they exit) |
+
+`eval triggers score --min <0 to 1>` exits 1 when accuracy is under the floor. `text` takes the exit code of `unslop-text`. `helper run --json` includes an `exitCode` field in its output.
+
 ## Where things live
 
 ```text
