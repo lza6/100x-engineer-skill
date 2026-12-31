@@ -1,8 +1,9 @@
 import assert from 'node:assert/strict';
+import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 import test from 'node:test';
-import { parseFindings, parseTriage } from '../lib/review.mjs';
+import { checkTriage, parseFindings, parseTriage, quoteMissing } from '../lib/review.mjs';
 import { cli, sandbox } from './helpers.mjs';
 import { FINDINGS, makeProject, runJson } from './projects.mjs';
 
@@ -306,4 +307,92 @@ test('the stage 6 brief tells the judge to judge screens with its eyes, never fr
   assert.match(text, /single full-size screenshots/);
   assert.match(text, /Never judge a screen from its code/);
   box.cleanup();
+});
+
+test('a Quote line parses from a finding like Where and Evidence', () => {
+  const { findings } = parseFindings(`## F1 [major] Nav overflows
+Where: the nav
+Evidence: saw it at 320px
+Quote: Make a thing that glows.
+## F2 [minor] Dim text
+Quote:
+  the hint is decorative
+Fix: darken it
+`);
+  assert.equal(findings[0].quote, 'Make a thing that glows.');
+  assert.equal(findings[1].quote, 'the hint is decorative');
+});
+
+test('a quote copied from project.md is found and draws no warning', () => {
+  const box = sandbox();
+  makeProject(box, { findings: FINDINGS.replace('Where: 320x568, shop', 'Where: 320x568, shop\nQuote: Make a thing that glows.') });
+  const result = checkTriage(box.project);
+  assert.deepEqual(result.errors, []);
+  assert.deepEqual(result.warnings, []);
+  box.cleanup();
+});
+
+test('a quote wrapped in quotation marks and set inside a sentence is found by its span', () => {
+  const box = sandbox();
+  makeProject(box, { findings: FINDINGS.replace('Where: 320x568, shop', 'Where: 320x568, shop\nQuote: the brief says "Make a thing that glows." and nothing else') });
+  const result = checkTriage(box.project);
+  assert.deepEqual(result.warnings, []);
+  box.cleanup();
+});
+
+test('a quote that is nowhere in the project is called out as not copied, without failing the triage', () => {
+  const box = sandbox();
+  makeProject(box, { findings: FINDINGS.replace('Where: 320x568, shop', 'Where: 320x568, shop\nQuote: every page should sing like a brass band') });
+  const result = checkTriage(box.project);
+  assert.deepEqual(result.errors, []);
+  assert.equal(result.warnings.length, 1);
+  assert.match(result.warnings[0], /^F1 quotes "every page should sing like a brass band" which is not in project\.md, the brief or a tracked file/);
+  box.cleanup();
+});
+
+test('in a git checkout a quote from a tracked file is a quote, and one from nowhere still draws the warning', () => {
+  const box = sandbox();
+  makeProject(box);
+  const git = (...args) => execFileSync('git', ['-c', 'user.name=t', '-c', 'user.email=t@t', ...args], { cwd: box.project, encoding: 'utf8' });
+  fs.writeFileSync(path.join(box.project, 'RULES.md'), '# Rules\n\nEvery control needs a name a screen reader can read.\n');
+  git('init', '-q');
+  git('add', 'RULES.md', '.100x');
+  git('commit', '-q', '-m', 'rules');
+  const where = path.join(box.project, '.100x', 'review', 'findings.md');
+  fs.writeFileSync(where, FINDINGS.replace('Where: 320x568, shop', 'Where: 320x568, shop\nQuote: Every control needs a name a screen reader can read.'));
+  const found = checkTriage(box.project);
+  assert.deepEqual(found.errors, []);
+  assert.deepEqual(found.warnings, []);
+  fs.writeFileSync(where, FINDINGS.replace('Where: 320x568, shop', 'Where: 320x568, shop\nQuote: every page should sing like a brass band'));
+  const warned = checkTriage(box.project);
+  assert.deepEqual(warned.errors, []);
+  assert.match(warned.warnings.join('\n'), /F1 quotes "every page should sing like a brass band"/);
+  box.cleanup();
+});
+
+test('a quote that only the brief holds is a quote', () => {
+  const box = sandbox();
+  makeProject(box);
+  fs.writeFileSync(path.join(box.project, '.100x', 'review', 'brief.md'), '# Review brief\nThe owner wants the buttons big and calm.\n');
+  fs.writeFileSync(path.join(box.project, '.100x', 'review', 'findings.md'), FINDINGS.replace('Where: 320x568, shop', 'Where: 320x568, shop\nQuote: The owner wants the buttons big and calm.'));
+  const result = checkTriage(box.project);
+  assert.deepEqual(result.warnings, []);
+  box.cleanup();
+});
+
+test('triage prints the quote warning and still exits 0', () => {
+  const box = sandbox();
+  makeProject(box, { findings: FINDINGS.replace('Where: 320x568, shop', 'Where: 320x568, shop\nQuote: every page should sing like a brass band') });
+  const result = triage(box);
+  assert.equal(result.code, 0, result.out);
+  assert.match(result.out, /warn\s+F1 quotes "every page should sing like a brass band"/);
+  assert.match(result.out, /triage complete/);
+  box.cleanup();
+});
+
+test('a quote too short to mean anything is let through; a long one must be in the source', () => {
+  assert.equal(quoteMissing('short', 'that short word is not here'), null);
+  assert.equal(quoteMissing('a sentence nobody ever wrote in this project', 'the whole of the source text'), 'a sentence nobody ever wrote in this project');
+  assert.equal(quoteMissing('a sentence that is in the source text', 'x a sentence that is in the source text y'), null);
+  assert.equal(quoteMissing('the brief says "a quoted span of eight plus chars" ok', 'prefix a quoted span of eight plus chars suffix'), null);
 });
