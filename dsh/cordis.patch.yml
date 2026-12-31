@@ -1,3 +1,5 @@
+# A patch replaces a row's whole config, and a profile's own patch runs after this one and can override it.
+# This bundle inserts its one row: the 100x skill provider. It disables nothing.
 - insert:
     - id: 100x-engineer-skill
       name: 100x-engineer-skill

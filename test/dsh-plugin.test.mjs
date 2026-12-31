@@ -21,7 +21,7 @@ test('the package is a DSH bundle with a patch, main, and compatible engine', ()
   assert.equal(pkg.dsh.bundle.patch, './dsh/cordis.patch.yml');
   assert.equal(pkg.engines.dsh, '>=0.3.0-rc.4 <0.4.0');
   assert.ok(pkg.files.includes('dsh'));
-  const patch = fs.readFileSync(path.join(ROOT, pkg.dsh.bundle.patch), 'utf8');
+  const patch = fs.readFileSync(path.join(ROOT, pkg.dsh.bundle.patch), 'utf8').replace(/^#[^\n]*\n/gm, '');
   assert.match(patch, /^- insert:\n {4}- id: 100x-engineer-skill\n {6}name: 100x-engineer-skill\n?$/);
   assert.match(fs.readFileSync(path.join(ROOT, 'dsh/index.mjs'), 'utf8'), /export const inject = \['skills'\]/);
 });

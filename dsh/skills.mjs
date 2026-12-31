@@ -10,7 +10,7 @@ export const PROVIDER_NAME = '100x-dsh';
 // put in a project or in a custom skill directory.
 export const SKILL_RANK = 350;
 
-// DSH's validation accepts only these names. All 14 shipped names are in this form.
+// DSH's validation accepts only these names. All 13 shipped names are in this form.
 export const SKILL_NAME = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 
 // This text leads every loaded skill body and is not part of the checked-in
