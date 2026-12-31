@@ -5,7 +5,7 @@
 > 基线：`main` @ `a4dd67b21ea6edcd098e700a3f6d23cb3fabe087`（2026-12-31，`docs(memory): note the troubleshooting description fix in the round-5 audit history`）
 > 分支提交（main..HEAD）：`ca60c3f` → `e89127f` → `0b24b61` → `fb199cf` →（本文档提交）
 > 写入日期：2027-01-01
-> 状态：**等待合并指令**（未 push，未合并 main）
+> 状态：**已合并**（2027-01-01，merge commit `fb2a6e2`；未 push）
 
 ---
 
@@ -52,7 +52,7 @@
 | 基线（merge-base） | `main` @ `a4dd67b21ea6edcd098e700a3f6d23cb3fabe087`（2026-12-31） |
 | 分支提交（main..HEAD） | `ca60c3f` → `e89127f` → `0b24b61` → `fb199cf` →（本文档提交） |
 | 撰写日期 | 2027-01-01 |
-| 状态 | **等待合并指令**（未 push，未合并 main） |
+| 状态 | **已合并**（2027-01-01，merge commit `fb2a6e2`；未 push） |
 | 拍板 | 用户 2027-01-01（AskUserQuestion 两问）：范围 =「微批 + 顺手落 P3 文档项」；分支名 = `feat/graphify-gap-batch` |
 
 ## 2. 背景与验收
@@ -144,7 +144,7 @@
 
 **未跑（及原因）**：`npm test` 全量（含浏览器 E2E 测试——未动浏览器/交互路径）；`verify-e2e`（未动布局/交互/可访问性）；`verify-online`（未部署）。全量 fast 在 Critic 措辞修复**之前**跑过（0 fail）；修复只改 2 个模板与 `OUT-OF-SCOPE.md` 的文本，修后已重跑定向（新测试、release-check、validate、lint）全绿。
 
-## 6. 合并步骤（等用户指令后，在主工作树执行）
+## 6. 合并步骤（2027-01-01 已在主工作树执行）
 
 ```bash
 cd C:/Users/<name>/Desktop/100x/100x-engineer-skill
@@ -171,6 +171,14 @@ git status --short
 ```
 
 预期：`git merge` 自动合并、无冲突（§7 预演只有 tree OID 一行）。合并后 `main` 的 HEAD 前进 5 个提交（4 个批次提交 + 本文档提交）或对应 merge commit。
+
+**合并记录（2027-01-01 执行）**：
+
+- 预演复跑：`git merge-tree --write-tree main feat/graphify-gap-batch` → 单 OID `e58f4e97…`，exit 0，无冲突（main 未前进，仍 @ `a4dd67b`）。
+- `git merge --no-ff feat/graphify-gap-batch` → merge commit **`fb2a6e2`**（ort 策略，8 文件 +280，无冲突）。
+- main 上复验 5 条全绿：`node --test test/lib-mentions.test.mjs` 2/2 pass；`node bin/100x.mjs validate --prose` ok；`npm run lint` exit 0；`cd site && npm run build && node scripts/verify-static.mjs` → routes 48 / html 49 / 内链 2590 / 0 失败 / ok；`node bin/100x.mjs verify status` exit 0。
+- 清理：worktree `Desktop/100x/.worktrees/graphify-gap-batch` 已删（`node_modules` junction 先 `rmdir` 拆除，main 的 `node_modules` 未受影响）；分支 `feat/graphify-gap-batch` 已删（`git branch -d`，was `fc8e7e4`）。
+- 未 push：`origin/main` 仍 @ `a4dd67b`；`gh-pages` 未推。push 由用户决定。
 
 ## 7. 冲突预判（`git merge-tree --write-tree --name-only` 实测）
 
