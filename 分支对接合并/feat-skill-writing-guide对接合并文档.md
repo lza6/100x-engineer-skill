@@ -5,7 +5,7 @@
 > 基线：`main` @ `abf17adf6961a95d2e1d92c1445e3127011b474e`（2026-12-31 00:54:52 +0800，`docs: drop the original author's traces and document how to update 100x`）——本分支已 rebase 到它
 > 分支提交（main..HEAD）：`d1a7a7e` → `474ce39` → `ec98a87` → `4c85bd7` → `6969413` → （本文档提交）
 > 写入日期：2026-12-31
-> 状态：本地完成并通过验证；与当前 main 可无冲突合并；**未 push**
+> 状态：**已合并**（2026-12-31：merge commit `fddb6b8` → main，已 push；gh-pages `6421032`；原 worktree 与分支已清理）
 
 ---
 
@@ -278,6 +278,8 @@ node scripts/verify-e2e.mjs
 2. 回一句「合并」→ 我把 `feat/skill-writing-guide` 合进 `main`（`--no-ff`，无冲突）。
 3. 合并后按 §4.3 跑验证，全绿后 push → Pages 部署 → `cd site && node scripts/verify-online.mjs`（应 44 locs / 88 alternates）。
 4. 剩余待拍板：B-P2-1（loop 实验——先重审「单一会话线程」）、B-P2-2（事件流）。
+
+**合并记录（2026-12-31）**：以 main `e1db3a1` 为底 `git merge --no-ff feat/skill-writing-guide` → 4 个冲突解决：`docs/install.md` / `docs/install.en.md` 取 main 侧（保留 PowerShell 安装块与 doctor 注记，分支侧该 hunk 为空）；`site/scripts/verify-e2e.mjs` 两处取分支的 manifest 推导 `EXPECTED_DOCS`，删 main 的重复 `DOC_COUNT`；`site/scripts/verify-online.mjs` 取分支的动态 `EXPECTED_ROUTES` → 门禁全过：fast 1099/1048 pass/0 fail/51 skip；eslint 0；validate/--prose ok；validate-spec 13 skills ok；stamp-skills/harnesses-docs/readme-message/vendor-companions/build-claude-plugin 全 ok；verify status exit 0；site build 45 pages、verify-static 44 routes/45 html/2174 links ok、verify-e2e 40/40（截图已还原）；main → `fddb6b8` 已 push；gh-pages `cc9597a`→`6421032`，verify-online 59/59（44 locs / 88 alternates）；worktree 与本地分支已移除。
 
 ## 7. 风险与未决事项
 

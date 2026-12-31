@@ -75,3 +75,10 @@
 - 11 冲突按对接文档 §7 解决：`index.mjs` 保留双方删除（29 命令）；`test/package.test.mjs` need 取两边删（无 evals、无 docs/upstream.md）；bakeoff 两个 SKILL `git rm`；README(.en)/`readme.spec.json`（modes 块取分支）/design(.en)/SECURITY(.en) 以 main 为底重放分支删除或改写（SECURITY 网络段取分支版 browsers 行，无 helper/upstream 行）。
 - 门禁：fast **1099 tests / 1048 pass / 0 fail / 51 skip**（876 s）；eslint 0；validate --prose ok；verify status exit 0；plugin/harnesses/readme-message/vendor/validate-spec ok；site build 41 html/40 routes；verify-static ok；verify-e2e 40/40（截图已还原）；gh-pages `c44ba4b`→`cc9597a`，verify-online 59/59；main `0aaa773`→`870bc4c` 已 push。
 - 收尾：worktree `Desktop/100x/.worktrees/remove-cursor-module` 移除、本地分支 `feat/remove-cursor-module` 删除（已合并，可用 merge commit 回溯）。未发版（合并树仍 0.2.3；要发须 bump 0.2.4）。
+
+## 2026-12-31 第四轮 · 合并 feat/skill-writing-guide（fddb6b8）
+
+- 用户指令「把这个分支合并清楚并且清理清楚」→ 以 main `e1db3a1` 为底 `git merge --no-ff feat/skill-writing-guide`（6 commits `d1a7a7e..df516fa`：5 条写作口径、`.agent/memory/index.md`、cookbook + glossary 双语页（路由 40→44）、install 标题跳级修复、站点门禁计数按 manifest 动态化）。
+- 4 冲突解决：`docs/install.md` / `docs/install.en.md` 取 main 侧（保留 PowerShell 安装块与 doctor 注记，分支侧该 hunk 为空）；`site/scripts/verify-e2e.mjs` 两处取分支的 `EXPECTED_DOCS`（manifest 推导）并删 main 的 `DOC_COUNT`；`site/scripts/verify-online.mjs` 取分支的动态 `EXPECTED_ROUTES`。
+- 门禁：fast **1099 tests / 1048 pass / 0 fail / 51 skip**；eslint 0；validate/--prose ok；validate-spec 13 skills ok；stamp-skills/harnesses-docs/readme-message/vendor-companions/build-claude-plugin ok；verify status exit 0；site build 45 pages；verify-static 44 routes/45 html/2174 links ok；verify-e2e 40/40（截图已还原）；main `e1db3a1`→`fddb6b8` 已 push；gh-pages `cc9597a`→`6421032`，verify-online 59/59（44 locs / 88 alternates）。
+- 收尾：worktree `Desktop/100x/.worktrees/skill-writing-guide` 移除、本地分支 `feat/skill-writing-guide` 删除；未发版（合并树仍 0.2.3）。
