@@ -1,0 +1,71 @@
+{
+  "task_id": "V22-multibranch-merge",
+  "status": "passed_with_limits",
+  "timestamp": "2026-12-31T22:45:00+08:00",
+  "round": "终极主控提示词：六分支收拢合并 + 全量审计 + 部署",
+  "base": "50e97f0",
+  "merges": [
+    { "branch": "feat/agentic-benchmark", "merge": "87183dd", "conflicts": [] },
+    {
+      "branch": "feat/benchmark-mattpocock",
+      "merge": "b136ffb",
+      "conflicts": [
+        "verify/ledger.tsv: take main (re-synced rows); the 5 review.mjs rows re-run and synced after the merge",
+        "verify/history.tsv: both sides' rows in time order (112 + 10)",
+        "分支对接合并/README.md: take main's 10-chapter version",
+        "removed 2 bakeoff agents/openai.yaml the branch brought back (skill gone from main)"
+      ]
+    },
+    {
+      "branch": "feat/qmd-benchmark",
+      "merge": "444ecb1",
+      "conflicts": ["CHANGELOG.md add/add: combined [Unreleased] plus a new [0.2.3] - 2026-12-31 section so release-check passes (package.json is 0.2.3)"]
+    },
+    {
+      "branch": "feat/karpathy-benchmark",
+      "merge": "fa7126f",
+      "conflicts": [
+        "site/scripts/sync-content.mjs: start keeps cookbook, core adds anti-patterns, reference stays main's (glossary, no upstream)",
+        "skills/100x-bakeoff/SKILL.md and its plugin copy: keep main's deletion"
+      ]
+    },
+    { "branch": "feat/gbrain-doc-contracts", "merge": "d47e348", "conflicts": ["site/scripts/sync-content.mjs: reference gains troubleshooting after cli"] },
+    {
+      "branch": "ecc-audit",
+      "merge": "2a669eb",
+      "conflicts": [
+        "CHANGELOG.md add/add: Keep a Changelog file kept; ecc-audit's own entries merged into [Unreleased]",
+        "project_specs.md: main's v0.2.3 lines with ecc-audit's path-free repository line",
+        "verify/history.tsv: both sides' rows in time order (2 + 144)"
+      ]
+    }
+  ],
+  "follow_up_commits": [
+    { "sha": "f7b8fb0", "what": "verify: re-run and sync 10 stale rows after the merges (5 review.mjs + 5 inherited from the remove-cursor-module merge)" },
+    { "sha": "0d23e0e", "what": "fix(docs): drop commands removed with the Cursor helper stack from the CLI exit-code and troubleshooting pages" },
+    { "sha": "f01888d", "what": "verify: re-run and sync page-matches-table after the feat/karpathy-benchmark merge" },
+    { "sha": "7fa6122", "what": "fix(privacy): scrub the local user path from the tracked handoff docs (no-personal-paths guard flagged 5 tracked docs)" }
+  ],
+  "gates": {
+    "fast": "1123 tests / 1070 pass / 0 fail / 53 skip / 691 s / exit 0",
+    "eslint": "exit 0",
+    "validate": "ok",
+    "validate_prose": "ok",
+    "validate_spec": "13 skills valid",
+    "verify_status": "109 holds, 0 stale, exit 0",
+    "release_check": "release-check ok: 0.2.3 has a CHANGELOG entry",
+    "no_personal_paths": "3/3 pass",
+    "site_build": "49 pages",
+    "verify_static": "48 routes / 49 html / 2590 internalLinks / 0 anchorMisses / ok true",
+    "verify_e2e": "40/40 (22 docs)",
+    "verify_online": "59/59 (48 locs / 96 alternates)"
+  },
+  "gh_pages": { "from": "6421032", "to": "73541c2", "note": "site rebuilt from the merged tree; verify-online 59/59" },
+  "cleanup": { "worktrees_removed": 6, "branches_deleted": 6, "left_worktrees": 1, "added_docs": 3 },
+  "limitations": [
+    "Actions disabled: no CI run, no attestation",
+    "npm run trust still FAIL (lza6 has no skills.sh audit)",
+    "main still 0.2.3; no version bump this round",
+    "full fast suite ran once on the merged tree"
+  ]
+}

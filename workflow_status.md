@@ -328,3 +328,20 @@
 | 阻塞（不变） | Actions 被禁（无 CI run、无 attestation）；trust 仍 FAIL（lza6 无 skills.sh 审计） | `known-issues.md` |
 | 变更报告 + 测验 | `reports/change-report-2026-12-31-release.html`（8 题） | 文件 |
 | 记忆 | `.agent/memory` 追加（audit-history / tested-scope / verified-scope / decisions 29-32 / change-index / known-issues） | 文件 |
+
+---
+
+# workflow_status.md — 终极主控提示词轮：六分支收拢 + 全量审计 + 部署（2026-12-31 第三轮）
+
+| 项 | 状态 | 证据 |
+|---|---|---|
+| 分支审计 | 6 个本地 worktree 分支（各带对接文档），main 起点 `50e97f0`；逐分支 merge-tree 预演 | 本轮输出 |
+| 合并 | 顺序 agentic → mattpocock → qmd → karpathy → gbrain → ecc：`87183dd` → `b136ffb` → `444ecb1` → `fa7126f` → `d47e348` → `2a669eb` | `git log` |
+| 冲突/修复 | 10 处文本冲突 + 语义漂移 1 处（`0d23e0e`）+ 隐私回归 1 处（`7fa6122`）+ verify stale 11 条（`f7b8fb0`、`f01888d`） | 各 commit |
+| 全量 fast | 1123 tests / 1070 pass / 0 fail / 53 skip（691 s，exit 0） | `/tmp/testfast-all.log` |
+| 静态门禁 | eslint 0；validate / --prose ok；validate-spec 13 skills ok；release-check ok（0.2.3） | 本轮输出 |
+| 站点 | build 49 pages / 48 routes / 2590 links ok；verify-e2e 40/40（22 docs）；gh-pages `6421032`→`73541c2`；verify-online 59/59（48 locs / 96 alternates） | 本轮输出 |
+| 清理 | 6 个 worktree 移除、6 个本地分支删除；3 份对接文档纳入 main | `git worktree list` |
+| 审查 | 只读 reviewer 子代理（见报告） | `evidence/V22-multibranch-merge.json` |
+| 报告 + 测验 | `reports/change-report-2026-12-31-multibranch.html`（8 题） | 文件 |
+| 阻塞（不变） | Actions 被禁（无 CI run、无 attestation）；trust 仍 FAIL（lza6 无 skills.sh 审计） | `known-issues.md` |

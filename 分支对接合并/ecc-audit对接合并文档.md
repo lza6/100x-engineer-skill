@@ -3,7 +3,7 @@
 > 分支：`ecc-audit`（基线 `main` @ `da77a36`）
 > 工作目录：`Desktop/100x/.worktrees/ecc-audit`（独立 worktree，与并发会话隔离）
 > 提交：见 `git log --oneline main..ecc-audit`（首条 `b90d328` 为主体，其后 `7d269df` 是守卫自指修正，末条为本文件收尾）—— 分支 `ecc-audit`，本地提交，未 push
-> 状态：**本地验收通过，等待用户指令合并入 `main`**（本分支未 push、未发布）
+> 状态：**已合并**（2026-12-31：merge commit `2a669eb` → main；合并时按 §7.2 解了 3 处冲突，随后 `7fa6122` 把合并树里新出现的本机用户名从 5 份 tracked 交接文档改成占位）
 > 生成：2026-12-31
 > 来源：Phase A 对标 `affaan-m/ECC`（ecc-universal v2.2.3，MIT）的结论；Phase A 状态文件为 `Agent技能参考的结果计划指南.md`（在主仓库根目录，未随本分支提交）
 

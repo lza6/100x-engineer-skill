@@ -11,7 +11,7 @@
 | 基线 | 分支起点 `main` @ `da77a36`；合并预演时 main 已推进到 `abf17ad`（并发会话的 rebrand 提交） |
 | 提交清单 | `48281b8` → `7f57574` → `17f6745` → `936a7a8` → `48e62e0` → `fa4be8d` → 本文件所在提交（`git log da77a36..feat/benchmark-mattpocock`） |
 | worktree | `C:\Users\<name>\Desktop\100x\.worktrees\benchmark-mattpocock`（`Desktop/100x/.worktrees/` 下，与既有 `feat/*` 先例一致） |
-| 状态 | 本地验收完成（§5），等用户指令合并；未 push |
+| 状态 | 已合并（2026-12-31：merge commit `b136ffb` → main；3 处冲突：ledger 取 main、history 时间序 union、README 取 main；bakeoff 的两个 agents/openai.yaml 随 main 的删除一并删掉） |
 | 批准记录（2026-12-30/31 AskUserQuestion 四问） | ① 实施范围 =「全部 + P2-3 实验」；② P1-1 落点 =「references + brief 模板（会碰 lib + 测试）」；③ CHANGELOG =「中文为主，v0.2.2 起」；④ 分支 =「独立 worktree」 |
 | 上游指南 | `Agent技能-20261230参考的结果计划指南.md`（Phase A，同目录根） |
 

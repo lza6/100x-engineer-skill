@@ -82,3 +82,17 @@
 - 4 冲突解决：`docs/install.md` / `docs/install.en.md` 取 main 侧（保留 PowerShell 安装块与 doctor 注记，分支侧该 hunk 为空）；`site/scripts/verify-e2e.mjs` 两处取分支的 `EXPECTED_DOCS`（manifest 推导）并删 main 的 `DOC_COUNT`；`site/scripts/verify-online.mjs` 取分支的动态 `EXPECTED_ROUTES`。
 - 门禁：fast **1099 tests / 1048 pass / 0 fail / 51 skip**；eslint 0；validate/--prose ok；validate-spec 13 skills ok；stamp-skills/harnesses-docs/readme-message/vendor-companions/build-claude-plugin ok；verify status exit 0；site build 45 pages；verify-static 44 routes/45 html/2174 links ok；verify-e2e 40/40（截图已还原）；main `e1db3a1`→`fddb6b8` 已 push；gh-pages `cc9597a`→`6421032`，verify-online 59/59（44 locs / 88 alternates）。
 - 收尾：worktree `Desktop/100x/.worktrees/skill-writing-guide` 移除、本地分支 `feat/skill-writing-guide` 删除；未发版（合并树仍 0.2.3）。
+
+## 2026-12-31 第五轮 · 六分支收拢（终极主控提示词多分支轮）
+
+- 用户投喂《终极主控代理提示词》→ 把 6 个本地 worktree 分支逐个 `--no-ff` 并入 main（起点 `50e97f0`）：
+  - `feat/agentic-benchmark` → `87183dd`（0 冲突；evals/agentic、shortcut-debt、ci selftest）
+  - `feat/benchmark-mattpocock` → `b136ffb`（3 冲突：verify/ledger.tsv 取 main；verify/history.tsv 时间序 union；分支对接合并/README.md 取 main 的 10 章版；删掉随分支带回来的 2 个 bakeoff agents/openai.yaml）
+  - verify 10 条 stale 行逐条 `verify run` + `sync` → `f7b8fb0`（5 条 review.mjs 行来自本次合并；5 条继承自 remove-cursor-module 轮的 audit-*×3、badge-*、skill-frontmatter-keys-own —— 上一轮的 `verify status | tail` 吞了退出码，误报 exit 0）
+  - `feat/qmd-benchmark` → `444ecb1`（CHANGELOG add/add：合并双方 Unreleased；补 `## [0.2.3] - 2026-12-31` 段让 release-check 通过）
+  - `feat/karpathy-benchmark` → `fa7126f`（sync-content 两行合成：core + anti-patterns、reference 取 main 无 upstream；bakeoff 双 SKILL 保持删除）
+  - `feat/gbrain-doc-contracts` → `d47e348`（sync-content reference 加 troubleshooting）→ `0d23e0e` 修语义漂移（`helper run` / `eval bakeoff` / `review-verify` 已随 remove-cursor-module 删掉，退出码表与排障页改成现状：2 = `verify cover`，无 3）
+  - verify page-matches-table run+sync → `f01888d`
+  - `ecc-audit` → `2a669eb`（CHANGELOG 并入 ecc 本轮 2 条；project_specs 取 main 行 + ecc 清理后的仓库行；history 时间序 union）→ `7fa6122` 隐私清洗（no-personal-paths 守卫在合并树拦红：5 份 tracked 交接文档 + Agent工具链指南含本机用户名 → `<name>` 占位）
+- 门禁（合并后全绿）：fast **1123 tests / 1070 pass / 0 fail / 53 skip**（691 s）；eslint 0；validate / --prose ok；validate-spec 13 skills ok；verify status **109 holds, 0 stale, exit 0**；release-check ok（0.2.3 条目）；site build 49 pages / **48 routes** / 49 html / 2590 内链 ok；verify-e2e 40/40（22 docs，截图已还原）；gh-pages `6421032`→`73541c2`，verify-online 59/59（48 locs / 96 alternates）。
+- 收尾：6 个 worktree 与本地分支删除；3 份未跟踪对接文档纳入 main（已清洗本机用户名）；新技能 `.agent/skills/git-branch-consolidation.md`。未发版（合并树仍 0.2.3）。
