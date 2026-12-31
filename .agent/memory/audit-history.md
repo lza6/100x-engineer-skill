@@ -68,3 +68,10 @@
 - gh-pages c6f68ca→c44ba4b（site/dist 重建，41 html/40 routes）；verify-online 59/59；线上 install 页 0.2.3 + 新 sha。
 - 环境事件：site/node_modules 与根 node_modules 被清空（并发会话？）→ `npm ci` 重装（root `npm ci --ignore-scripts`）。
 - 回归：全量 fast 首跑 1255/1201/1 fail——`naming-guard` 守卫抓到上轮 `.agent/memory/change-index.md` 里写了该 legacy 名字 → 改写该行 → 守卫 3/3 → 全量重跑（见 tested-scope）。
+
+## 2026-12-31 第三轮 · 合并 feat/remove-cursor-module（870bc4c）
+
+- 用户指令「把这个分支合并清楚」→ 以 main `0aaa773` 为底 `git merge --no-ff feat/remove-cursor-module`；合并前把未跟踪 `分支对接合并/`（旧 README + 3 份其他分支文档）备份移出（合并会写 README.md），合并后放回 3 份未跟踪文档。
+- 11 冲突按对接文档 §7 解决：`index.mjs` 保留双方删除（29 命令）；`test/package.test.mjs` need 取两边删（无 evals、无 docs/upstream.md）；bakeoff 两个 SKILL `git rm`；README(.en)/`readme.spec.json`（modes 块取分支）/design(.en)/SECURITY(.en) 以 main 为底重放分支删除或改写（SECURITY 网络段取分支版 browsers 行，无 helper/upstream 行）。
+- 门禁：fast **1099 tests / 1048 pass / 0 fail / 51 skip**（876 s）；eslint 0；validate --prose ok；verify status exit 0；plugin/harnesses/readme-message/vendor/validate-spec ok；site build 41 html/40 routes；verify-static ok；verify-e2e 40/40（截图已还原）；gh-pages `c44ba4b`→`cc9597a`，verify-online 59/59；main `0aaa773`→`870bc4c` 已 push。
+- 收尾：worktree `Desktop/100x/.worktrees/remove-cursor-module` 移除、本地分支 `feat/remove-cursor-module` 删除（已合并，可用 merge commit 回溯）。未发版（合并树仍 0.2.3；要发须 bump 0.2.4）。

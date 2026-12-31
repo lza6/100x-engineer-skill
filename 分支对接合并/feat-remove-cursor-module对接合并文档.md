@@ -1,6 +1,6 @@
 # feat/remove-cursor-module 对接合并文档
 
-> 分支：`feat/remove-cursor-module` · 状态：**已完成全部验收，等待用户合并指令**（未合并、未 push）· 撰写：2026-12-31 (+0800)
+> 分支：`feat/remove-cursor-module` · 状态：**已合并**（2026-12-31：merge commit `870bc4c` → main，已 push；gh-pages `cc9597a`）· 撰写：2026-12-31 (+0800)
 > 主项目：`100x-engineer-skill` 分支基线 v0.2.2（合并时 main 已是 0.2.3；Node ≥22，零运行时依赖）
 
 ## 1. 元信息
@@ -15,7 +15,7 @@
 | 改动规模（`da77a36..dbaea4f`，不含本目录与状态指南） | 132 文件，+1242 −8133；`41 D / 89 M / 2 A`（新增 2 个文件 = `test/isolation-law.test.mjs`、`Agent工具链参考的结果计划指南.md`） |
 | 本分支覆盖的批次 | **B-P1-1**（测试隔离自检，L1）+ **B-P1-2**（彻底摘除 Cursor helper 栈，L3，用户拍板选项 1） |
 | 是否变更版本号 | 分支未 bump（基线 0.2.2）；合并时 main 已发 0.2.3（`536556c`/`640285e`，**不含本分支摘除**）；合并树 `package.json`=0.2.3 自动合并——发版须先 bump（§9） |
-| 是否 push / 合并 | 否。等用户明确指令后由用户侧执行合并（见第 6 章） |
+| 是否 push / 合并 | 已合并：`870bc4c`（--no-ff，父 `0aaa773` + `4b6dd9a`）→ `origin/main`；gh-pages `cc9597a`（site/dist 重建） |
 
 ## 2. 背景与验收范围
 
@@ -269,6 +269,8 @@ git commit          # 若 merge 停在冲突态，由 git merge 的 MERGE_MSG �
 ```
 
 > 合并后 `verify status` 若因 main 侧新改的 covers 行报 stale（例如 `audit-*` 行被 main 的 de-brand 改动触碰），在主线按同样流程 `verify run <id>` + `verify sync <id> --note ...` 即可；本分支未发现此类行。
+
+**合并记录（2026-12-31）**：以 main `0aaa773` 为底 `git merge --no-ff feat/remove-cursor-module` → 11 个冲突按 §7 逐文件整合（`index.mjs` 29 命令；`package.test` need 两边删；bakeoff SKILL `git rm`；README(.en)/spec/design(.en)/SECURITY(.en) 以 main 去品牌文本为底重放分支删除）→ 门禁全过：fast **1099/1048 pass/0 fail/51 skip**（876 s）；eslint 0；`validate --prose` ok；`verify status` exit 0；plugin/harnesses/readme-message/vendor/validate-spec 全 ok；site build 41 html / 40 routes、verify-static ok、verify-e2e 40/40；gh-pages → `cc9597a`，verify-online 59/59。
 
 ## 7. 冲突预判（`merge-tree` 实测）
 
