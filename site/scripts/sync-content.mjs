@@ -212,7 +212,10 @@ function writeDoc(lang, slug, groupId, order, desc) {
 }
 
 function main() {
-  // 守卫：docs/*.md 与 docs/examples/*.md 必须全部登记在 GROUPS，新增文档不登记就停。
+  // 守卫：docs/*.md 与 docs/examples/*.md 必须全部登记在 GROUPS 或列在 NOT_SITE_DOCS，新增文档不登记就停。
+  // NOT_SITE_DOCS：发版流程的工作文件（release notes 模板给 GitHub Release 当正文）不上文档站；
+  // docs/releases/<tag>.md 在子目录里，本来就不在守卫的扫描面。
+  const NOT_SITE_DOCS = new Set(['release-notes-template']);
   const docSlugs = [
     ...fs
       .readdirSync(path.join(REPO, 'docs'))
@@ -223,7 +226,7 @@ function main() {
       .filter((f) => f.endsWith('.md') && !f.endsWith('.en.md'))
       .map((f) => `examples/${f.replace(/\.md$/, '')}`),
   ];
-  const unregistered = docSlugs.filter((s) => !ALL_SLUGS.has(s));
+  const unregistered = docSlugs.filter((s) => !ALL_SLUGS.has(s) && !NOT_SITE_DOCS.has(s));
   if (unregistered.length) {
     throw new Error(`未登记到 GROUPS 的 docs：${unregistered.join(', ')}`);
   }
