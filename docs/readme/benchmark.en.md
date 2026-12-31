@@ -31,3 +31,13 @@ Three apps, each built twice by <agent and model> from the same sentence. The on
 
 [Both versions of all three apps, and every prompt](<link>)
 ```
+
+## Run the scaffold (evals/agentic)
+
+The section above is the hand-filled comparison. `evals/agentic/` is a small outcome benchmark that selftests offline: three tasks (two from the examples above, one external security task), each with a deterministic hidden check and good/bad references.
+
+- Selftest (no model, no network; CI runs it every time): `node evals/agentic/run.mjs --selftest`
+- Real run (a logged-in headless CLI): `node evals/agentic/run.mjs --runner claude --arm baseline --out baseline.json`; for the skill arm put `AGENTIC_PREFIX=/100x` before the command and give `--arm` another name
+- Compare: `node evals/agentic/run.mjs --compare with-100x.json baseline.json`
+
+Each run records whether the hidden check passed, how many source lines were added over the seed, and how long it took; `--compare` reports per-task medians, the geometric mean of the arm/baseline ratios, a bootstrap 95% interval and a sign test. Method and limits: `evals/agentic/README.md`. Until a real run happens, the benchmark section stays the hidden marker in the README.

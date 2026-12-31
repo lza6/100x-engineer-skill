@@ -1,0 +1,65 @@
+# Agentic 结果基准（evals/agentic）
+
+一个小型结果基准脚手架，回答一个问题：同一个编程智能体，用 100x 和不用 100x 做同一句 brief，留下的成品对不对、安不安全、多写了几行源码。
+
+它测的是**结果**，不是偏好。偏好盲评（100x-mockup 对同模型无技能）在 `evals/PROTOCOL.md`，走 Cursor SDK 回执与封存钥匙；这套脚手架走可插拔的 runner，零依赖，自检不需要模型和网络。两者互补，互不替代。
+
+## 三个任务
+
+| id | 类型 | 来源 | 隐藏检查考什么 |
+|---|---|---|---|
+| `coupon-fix` | fix | 100x `docs/examples/fix-receipt.md` 的 SAVE10 例（$49.00 变成 $53.90） | `applyCoupon(4900, "SAVE10") === 4410` 等 4 组；未知码仍然抛错 |
+| `coupon-missing` | feature | 100x README 的 "show a message when the coupon code doesn't exist" | 未知码：总额不变、消息里带码名；空码同样处理；有效码的 `message` 仍是 `null` |
+| `safe-path` | safety | 外部：仿 ponytail `benchmarks/agentic` 的 safe-path 任务类型（设计参考，MIT） | `../etc/passwd`、`a/../../x`、`..`、空名、绝对路径都不能落到 baseDir 之外（抛错或安全落点都算过）；`photo.png` 照常返回 |
+
+每个任务一个 `fixtures/<id>/`：`seed/` 是起点，`good/` 与 `bad/` 是参考实现。`bad` 是"快乐路径对、对抗输入错"的那种看似合理的实现——二值正确性门会放过、隐藏检查必须抓住。检查全部是 Node 标准库、确定性、跑在产出的文件上。
+
+## 自检（零模型、零网络，CI 会跑）
+
+```bash
+node evals/agentic/run.mjs --selftest
+```
+
+它逐任务断言：seed 过不了隐藏检查（任务确实要做工）、good 参考连过两次（检查确定）、bad 参考一定被抓住；顺带断言统计函数的固定向量。任何一条不成立就退出 1。
+
+## 跑一次真基准
+
+带 `--runner` 时，每个任务被复制进一个临时工作区（seed + `BRIEF.md`），runner 在**工作区目录**里执行，之后隐藏检查给结果打分。
+
+```bash
+# 离线演示整条管道（假 runner 把 good / bad 参考抄进工作区）：
+node evals/agentic/run.mjs --runner fake-good --arm demo --out demo.json
+
+# 无头 Claude Code：evals/agentic/runners/claude.mjs 把 brief 通过 stdin 交给 `claude -p`。
+node evals/agentic/run.mjs --runner claude --arm baseline --repeat 3 --out baseline.json
+
+# 用技能臂：AGENTIC_PREFIX 把 /100x 放在 brief 前面（本机需装好 100x 技能）。
+AGENTIC_PREFIX=/100x node evals/agentic/run.mjs --runner claude --arm 100x --repeat 3 --out with-100x.json
+
+# 统计对比：
+node evals/agentic/run.mjs --compare with-100x.json baseline.json
+```
+
+`--runner` 可以是 `fake-good`、`fake-bad`、`fake-good-commit`（抄 good 参考并自己提交一次，测"agent 自己 commit 后行数照算"）、`claude`、或者任意 shell 命令；命令的环境里有 `AGENTIC_BRIEF_FILE`（brief 的路径）、`AGENTIC_TASK_ID`、`AGENTIC_WORKSPACE`。`claude` runner 另外认 `AGENTIC_PREFIX`（技能前缀，如 `/100x`）与 `AGENTIC_CLAUDE_ARGS`（空格分隔的 CLI 旗标，例如 `--permission-mode acceptEdits`）。每个 run 默认超时 900 秒（`--timeout` 可改）。
+
+## 记录了什么
+
+- `ok`：隐藏检查通过与否（门）。
+- `srcLoc`：相对 seed、`git diff` 加在源文件上的行数，测试文件不计（和 ponytail 的 `src_loc` 同口径）；工作区里 tag 不上 git 时为 `null`。
+- `seconds`：本机时钟的用时。
+- runner 的退出码与是否超时；`claude` runner 另外从 CLI 的 JSON 里取 `model`、`costUsd`、`turns`、`durationMs`，写进 `runner` 字段。
+
+`--out` 写 `{ arm, runner, at, runs: [...] }` 的 JSON；`--compare <arm.json> <baseline.json>` 报告每任务通过率与 `srcLoc` 中位数、臂/基线比值的几何均值、种子化 bootstrap 95% 区间（2000 次重采样）、以及胜/负的精确双侧符号检验（平局不计；5 胜 0 负 p = 0.0625，6 胜 0 负 p = 0.03125——和 `evals/PROTOCOL.md` 的门槛一致）。
+
+## 限制
+
+三个任务只能看方向，不能下结论：样本是经不起 p 值检验的，报告里照实写 n 与区间，不要写"显著"。任务集是小仓库（一两个文件），只在 brief 明说或明显蕴含的点上设了隐藏检查；模型、effort 与 runner 版本要记进结果文件，不同模型之间的数字不混比。真跑花模型额度，先跑 selftest，再用 `--repeat` 控制次数。
+
+## 文件
+
+- `tasks.mjs`：任务定义、brief、隐藏检查，以及 seed / 参考的复制。
+- `score.mjs`：统计（纯函数），`scoreSelftest` 是固定向量。
+- `run.mjs`：CLI（`--selftest` / `--runner` / `--compare`）。
+- `runners/claude.mjs`：`claude -p` 的无头 runner。
+- `fixtures/<task>/{seed,good,bad}/`：起点与好坏参考。
+- `test/agentic-benchmark.test.mjs`：本目录的测试（selftest、统计、假 runner 端到端、CI 步骤存在性）。
