@@ -168,6 +168,21 @@ test('brief collects the asks, moment, how to run, history, tools and the findin
   box.cleanup();
 });
 
+test('the brief judges along two axes and keeps a written repo rule above a smell call', () => {
+  const box = sandbox();
+  makeProject(box);
+  const result = cli(['brief'], { cwd: box.project, env: box.env });
+  assert.equal(result.code, 0, result.err);
+  const text = fs.readFileSync(path.join(box.project, '.100x', 'review', 'brief.md'), 'utf8');
+  assert.match(text, /## Two axes, reported apart\n/);
+  assert.match(text, /^- Spec: does the work do what the asks and the brief asked/m);
+  assert.match(text, /^- Standards: does the work follow this repo's own written rules/m);
+  assert.match(text, /A written repo rule always overrides the baseline\./);
+  assert.match(text, /Skip anything a tool already enforces\./);
+  assert.ok(text.indexOf('## Two axes, reported apart') < text.indexOf('## What to judge'), 'the axes come before the rubric they shape');
+  box.cleanup();
+});
+
 test('a project with no detectable run command says so instead of pointing at itself', () => {
   const box = sandbox();
   makeProject(box, { run: { ...runJson(), runCmd: undefined, url: undefined } });

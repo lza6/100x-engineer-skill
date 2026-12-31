@@ -1,0 +1,3 @@
+interface:
+  display_name: "100x Solo"
+  short_description: "一个对话、一个模型完成整个运行，会写明没有别人看过"

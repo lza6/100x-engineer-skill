@@ -1,0 +1,3 @@
+interface:
+  display_name: "100x Continue"
+  short_description: "接着跑一次停下来的运行"
