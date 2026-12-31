@@ -20,6 +20,7 @@
   "scripts": {
     "test": "node --test \"test/*.test.mjs\"",
     "test:fast": "node scripts/test-fast.mjs",
+    "test:changed": "node scripts/test-select.mjs --run",
     "lint": "eslint .",
     "trust": "node scripts/trust.mjs",
     "validate": "node bin/100x.mjs validate",
