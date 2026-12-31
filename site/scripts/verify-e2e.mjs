@@ -12,7 +12,6 @@ const SITE = path.resolve(HERE, "..");
 const DIST = path.join(SITE, "dist");
 const SHOTS = path.resolve(SITE, "..", "evidence", "screenshots");
 const BASE = "/100x-engineer-skill";
-const DOC_COUNT = JSON.parse(fs.readFileSync(path.join(SITE, "src", "generated", "manifest.json"), "utf8")).groups.reduce((n, g) => n + g.items.length, 0);
 
 fs.mkdirSync(SHOTS, { recursive: true });
 
@@ -60,6 +59,12 @@ const check = (name, ok, detail = "") => {
   checks.push({ name, ok: Boolean(ok), detail });
   console.log(`${ok ? "PASS" : "FAIL"} ${name}${detail ? ` — ${detail}` : ""}`);
 };
+
+// 期望的文档数从构建期 manifest 推出来，增删文档时不用再改这里的数字。
+const manifest = JSON.parse(
+  fs.readFileSync(path.join(SITE, "src", "generated", "manifest.json"), "utf8"),
+);
+const EXPECTED_DOCS = manifest.groups.reduce((n, group) => n + group.items.length, 0);
 
 const { server, port } = await startServer();
 const origin = `http://127.0.0.1:${port}`;
@@ -159,8 +164,8 @@ try {
   await page.waitForSelector("h1");
   check("docs index h1", (await page.locator("h1").first().innerText()).trim() === "文档");
   check(
-    `docs index lists ${DOC_COUNT} docs`,
-    (await page.locator(".doc-card-list a").count()) === DOC_COUNT,
+    `docs index lists ${EXPECTED_DOCS} docs`,
+    (await page.locator(".doc-card-list a").count()) === EXPECTED_DOCS,
     String(await page.locator(".doc-card-list a").count()),
   );
   await page.waitForTimeout(600);
@@ -241,7 +246,7 @@ try {
   );
   await page.screenshot({ path: path.join(SHOTS, "home-en.png") });
 
-  // axe 无障碍：全部 42 条路由（之前只扫 3 页，漏了 /docs/design/ 的 label 违例）
+  // axe 无障碍：全部路由（之前只扫 3 页，漏了 /docs/design/ 的 label 违例）
   // 用 reduced-motion 让入场动画不跑，避免在动画中途量对比度导致 flake。
   await page.emulateMedia({ reducedMotion: "reduce" });
   const axePath = path.join(SITE, "node_modules", "axe-core", "axe.min.js");
@@ -368,7 +373,7 @@ try {
     open: document.querySelector(".mobile-nav").open,
     links: document.querySelectorAll(".mobile-nav a").length,
   }));
-  check(`mobile: nav opens with ${DOC_COUNT} links`, navOpen.open === true && navOpen.links === DOC_COUNT, JSON.stringify(navOpen));
+  check(`mobile: nav opens with ${EXPECTED_DOCS} links`, navOpen.open === true && navOpen.links === EXPECTED_DOCS, JSON.stringify(navOpen));
   await mpage.screenshot({ path: path.join(SHOTS, "doc-mobile-nav.png") });
   await mpage.addScriptTag({ path: path.join(SITE, "node_modules", "axe-core", "axe.min.js") });
   const mobileAxe = await mpage.evaluate(async () => {

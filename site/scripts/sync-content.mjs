@@ -15,9 +15,9 @@ const BASE = '/100x-engineer-skill';
 const REPO_BLOB = 'https://github.com/lza6/100x-engineer-skill/blob/main/';
 
 const GROUPS = [
-  { id: 'start', zh: '入门', en: 'Getting started', items: ['install', 'harnesses', 'using'] },
+  { id: 'start', zh: '入门', en: 'Getting started', items: ['install', 'harnesses', 'using', 'cookbook'] },
   { id: 'core', zh: '核心', en: 'Core', items: ['pipeline', 'verification', 'plans-and-setup', 'settings'] },
-  { id: 'reference', zh: '参考', en: 'Reference', items: ['cli', 'judge-commands', 'judge-agy', 'dsh', 'design', 'built-with', 'contributing'] },
+  { id: 'reference', zh: '参考', en: 'Reference', items: ['cli', 'judge-commands', 'judge-agy', 'dsh', 'design', 'built-with', 'contributing', 'glossary'] },
   { id: 'examples', zh: '示例', en: 'Examples', items: ['examples/fix-receipt', 'examples/stock-comparison-prompt', 'examples/budget-app-prompt', 'examples/readme-review'] },
 ];
 
@@ -26,6 +26,7 @@ const DESCRIPTIONS = {
     install: '100x 的全部安装方式，以及安装器会触碰的每一个文件。',
     harnesses: '每个能加载 SKILL.md 的应用、它的技能文件夹，以及它如何调用技能。',
     using: '普通运行、通宵运行与报告页的完整说明。',
+    cookbook: '每种情况该调用哪个技能，一句话示例，以及你会拿到什么。',
     pipeline: '一次运行的八个步骤，以及 100x finish 检查什么。',
     verification: '六类性质、性质台账，以及“已验证”到底是什么意思。',
     'plans-and-setup': '推荐的 Claude Code 设置、lite 预设，以及各套餐的配置方式。',
@@ -37,6 +38,7 @@ const DESCRIPTIONS = {
     design: '100x 为什么这样设计。',
     'built-with': '用 100x 构建出来的项目。',
     contributing: '仓库的结构、每项 CI 检查能证明什么，以及如何测试你的改动。',
+    glossary: '文档和技能里反复出现的词，一句话解释。',
     'examples/fix-receipt': '一次修复的完整回执示例：它证明了什么、没证明什么。',
     'examples/stock-comparison-prompt': '100x 从一句请求写出的完整提示词示例。',
     'examples/budget-app-prompt': '面对一条很糟的提示词，100x 会怎么写出一份可执行的提示词。',
@@ -46,6 +48,7 @@ const DESCRIPTIONS = {
     install: 'Every install option, and every file the installer touches.',
     harnesses: 'Every app that loads SKILL.md, its skills folder, and how it calls the skills.',
     using: 'More on a normal run, a night away and the report page.',
+    cookbook: 'Which skill to call for each job, a one-line example, and what you get back.',
     pipeline: 'The eight steps of a run, and what 100x finish checks.',
     verification: 'The six properties, the ledger, and what “verified” means.',
     'plans-and-setup': 'Recommended Claude Code settings, the lite preset, and how to configure each plan.',
@@ -57,6 +60,7 @@ const DESCRIPTIONS = {
     design: 'Why 100x is built this way.',
     'built-with': 'Projects built with 100x.',
     contributing: 'Repo layout, what each CI check proves, and how to test your change.',
+    glossary: 'The words that come up across the docs and the skills, and what they mean here.',
     'examples/fix-receipt': 'A real receipt from a fix: what it proves and what it does not.',
     'examples/stock-comparison-prompt': 'The full prompt 100x writes from a one-line request.',
     'examples/budget-app-prompt': 'What 100x does with a very bad prompt.',
