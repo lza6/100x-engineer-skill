@@ -1,5 +1,5 @@
 {
-  "_doc": "Byte budgets for what the skills put in an agent's context. files caps every .md under skills/ in bytes on disk. uses caps what one common flow reads before its first edit on its main path: the skill file it starts from, the skill files it defers to for its steps, and the references those steps name to read, one hop into a deferred skill included. Branch-only reads (a solo run, a clock, a named plan, a handoff boundary, a second prompt-check try) stay out of loads; the files cap still bounds them. A cap is a reviewed decision: raise one in a normal commit with the reason in the message. Checked by 100x validate (lib/context-budget.mjs).",
+  "_doc": "Byte budgets for what the skills put in an agent's context. files caps every .md under skills/ in bytes on disk. uses caps what one common flow reads before its first edit on its main path: the skill file it starts from, the skill files it defers to for its steps, and the references those steps name to read, one hop into a deferred skill included. Branch-only reads (a solo run, a clock, a handoff boundary, a second prompt-check try, a 3-versions brief, the finish step after green) stay out of loads; the files cap still bounds them. A cap is a reviewed decision: raise one in a normal commit with the reason in the message. Checked by 100x validate (lib/context-budget.mjs).",
   "files": {
     "100x-adhd/SKILL.md": 5000,
     "100x-continue/SKILL.md": 5900,
@@ -63,14 +63,14 @@
       "loads": [
         "100x-cook/SKILL.md",
         "100x/SKILL.md",
-        "100x/references/product.md",
-        "100x/references/unattended.md",
-        "100x/references/voice.md",
         "100x/references/rules.md",
         "100x/references/open.md",
         "100x/references/prompt.md",
         "100x/references/profile.default.md",
-        "100x/references/core.md"
+        "100x/references/core.md",
+        "100x/references/product.md",
+        "100x/references/unattended.md",
+        "100x/references/voice.md"
       ],
       "max": 66500
     },
@@ -87,18 +87,25 @@
         "100x-setup/SKILL.md",
         "100x/references/words.md",
         "100x/references/voice.md",
-        "100x/references/apps.md"
+        "100x/references/apps.md",
+        "100x/references/plans.md"
       ],
-      "max": 38100
+      "max": 44500
     },
     "grind": {
       "loads": [
         "100x-grind/SKILL.md",
         "100x-judge/SKILL.md",
         "100x/references/voice.md",
-        "100x/references/apps.md"
+        "100x/references/apps.md",
+        "100x/SKILL.md",
+        "100x/references/rules.md",
+        "100x/references/open.md",
+        "100x/references/prompt.md",
+        "100x/references/profile.default.md",
+        "100x/references/core.md"
       ],
-      "max": 37000
+      "max": 84400
     },
     "wrapup": {
       "loads": [
