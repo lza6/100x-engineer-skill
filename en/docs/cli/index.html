@@ -82,18 +82,6 @@
 <td>Start, check or stop the reviewer as a shell command, in the background.</td>
 </tr>
 <tr>
-<td><code>review-verify</code></td>
-<td>Say which model the app really ran for a helper, from the app’s own log, and exit 1 when it is not the model you asked for.</td>
-</tr>
-<tr>
-<td><code>helper</code></td>
-<td>Start a helper (a judge, a bake-off arm, a child) on a Cursor model through the Cursor SDK, the only way a helper starts in Cursor. <code>helper models</code> lists the account’s models with their parameters, <code>helper login</code> signs this machine in, and <code>helper run</code> prints the model asked for and the model the SDK reports, exit 3 when they differ.</td>
-</tr>
-<tr>
-<td><code>eval</code></td>
-<td>Two evals from plain files. <code>eval triggers</code> stages and scores a routing test: does a model that reads only the skill names and descriptions pick the right skill. <code>eval bakeoff</code> runs a blind skill-off against skill-on comparison and says “ahead” only when an exact sign test and a control check allow it. <code>eval bakeoff score</code> and <code>gallery</code> exit 2 when they withhold the verdict, so a shell chain stops.</td>
-</tr>
-<tr>
 <td><code>solo</code></td>
 <td>For a <code>100x-solo</code> run: write the challenge file of a stage from its template, and check that every challenge the run owes passes. Starts no model.</td>
 </tr>

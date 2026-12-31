@@ -28,7 +28,7 @@
 <tr>
 <td><code>review.command</code></td>
 <td>无</td>
-<td>评审者作为 shell 命令的写法，适用于任何带命令行的应用。仅限全局配置。Claude Code、Cursor CLI、Codex、Gemini CLI 和 opencode 的命令模板在<a href="/100x-engineer-skill/docs/judge-commands/">评审命令页面</a>中，该页面不随插件发布。在 Cursor 上使用该页面中的 SDK 命令行，而不是 Cursor CLI 那一行。Antigravity 的命令行在 <a href="/100x-engineer-skill/docs/judge-agy/">agy 页面</a>中，同样不放进技能内。</td>
+<td>评审者作为 shell 命令的写法，适用于任何带命令行的应用。仅限全局配置。Claude Code、Cursor CLI、Codex、Gemini CLI 和 opencode 的命令模板在<a href="/100x-engineer-skill/docs/judge-commands/">评审命令页面</a>中，该页面不随插件发布。Antigravity 的命令行在 <a href="/100x-engineer-skill/docs/judge-agy/">agy 页面</a>中，同样不放进技能内。</td>
 </tr>
 <tr>
 <td><code>review.fallbackModel</code>, <code>review.fallbackOptions</code></td>
@@ -68,7 +68,7 @@
 <tr>
 <td><code>overnight</code></td>
 <td>跟随线程</td>
-<td>用于 <code>100x-overnight</code> 的子智能体和并行变体的提供方、模型与选项。为空表示子智能体使用线程自身的模型，除非设置了 <code>helper.only</code>，此时子智能体使用锁定的选择。</td>
+<td>用于 <code>100x-overnight</code> 的子智能体和并行变体的提供方、模型与选项。为空表示子智能体使用线程自身的模型。</td>
 </tr>
 <tr>
 <td><code>core.enabled</code></td>
@@ -101,16 +101,6 @@
 <td>同时运行的子智能体数量上限，适用于夜晚运行、并行版本和路由运行器。由 <code>max N subagents</code> 短语设置。评审同一时间只运行一个，所以这不会阻塞评审，且该上限不计入评审者或线程本身。</td>
 </tr>
 <tr>
-<td><code>helper.only</code></td>
-<td>无</td>
-<td>仅限全局配置。<code>"&lt;model id&gt; &lt;parameter&gt;=&lt;value&gt; ..."</code>，例如 <code>claude-opus-5-5 reasoning_effort=max context=300k</code>。将本机每个帮手锁定在这一选择上：<code>100x helper run</code> 拒绝其他任何选择，<code>review-call</code>、<code>review-run</code> 和 <code>night next</code> 拒绝不是该选择的 Cursor 目标。项目文件不能设置它。</td>
-</tr>
-<tr>
-<td><code>helper.ceiling</code></td>
-<td>无</td>
-<td>仅限全局配置。无论项目或任务书要求多少，都把 <code>subagents.atOnce</code>、<code>night --parallel</code> 和路由运行器限制在该数值或以下。它限制的是请求的数量，而不是活跃会话的计数。</td>
-</tr>
-<tr>
 <td><code>test.budget</code></td>
 <td><code>after-polish</code></td>
 <td>也可为 <code>quick-only</code>，或 <code>full</code>。</td>
@@ -129,11 +119,6 @@
 <td><code>morning.windowHours</code></td>
 <td><code>18</code></td>
 <td>画廊回溯多长时间。</td>
-</tr>
-<tr>
-<td><code>budget.tokens</code></td>
-<td>无</td>
-<td>一次运行中帮手可使用的 token 上限。<code>100x helper run</code> 会把每个帮手的 token 写入 <code>.100x/helpers.jsonl</code>，<code>100x status</code> 汇总它们，总数达到上限后不再启动任何帮手。</td>
 </tr>
 <tr>
 <td><code>context.handoffAt</code></td>

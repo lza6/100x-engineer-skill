@@ -28,7 +28,7 @@
 <tr>
 <td><code>review.command</code></td>
 <td>none</td>
-<td>The reviewer as a shell command, for any app with a command line. Global config only. Command templates for Claude Code, Cursor CLI, Codex, Gemini CLI and opencode are in <a href="/100x-engineer-skill/en/docs/judge-commands/">the judge commands page</a>, which is not shipped with the plugin. On Cursor use the SDK line there instead of the Cursor CLI one. The Antigravity line is in <a href="/100x-engineer-skill/en/docs/judge-agy/">the agy page</a>, also kept out of the skill.</td>
+<td>The reviewer as a shell command, for any app with a command line. Global config only. Command templates for Claude Code, Cursor CLI, Codex, Gemini CLI and opencode are in <a href="/100x-engineer-skill/en/docs/judge-commands/">the judge commands page</a>, which is not shipped with the plugin. The Antigravity line is in <a href="/100x-engineer-skill/en/docs/judge-agy/">the agy page</a>, also kept out of the skill.</td>
 </tr>
 <tr>
 <td><code>review.fallbackModel</code>, <code>review.fallbackOptions</code></td>
@@ -68,7 +68,7 @@
 <tr>
 <td><code>overnight</code></td>
 <td>follow the thread</td>
-<td>Provider, model and options for the children of <code>100x-overnight</code> and of parallel variants. Empty means the child uses the thread’s own model, except where <code>helper.only</code> is set, where the child is the locked selection.</td>
+<td>Provider, model and options for the children of <code>100x-overnight</code> and of parallel variants. Empty means the child uses the thread’s own model.</td>
 </tr>
 <tr>
 <td><code>core.enabled</code></td>
@@ -101,16 +101,6 @@
 <td>At most this many children at the same time, for a night, for parallel versions and for the routing runner. Set by the <code>max N subagents</code> phrase. Judges run one at a time, so this never blocks a judge, and the cap does not count judges or the thread itself.</td>
 </tr>
 <tr>
-<td><code>helper.only</code></td>
-<td>none</td>
-<td>Global config only. <code>"&lt;model id&gt; &lt;parameter&gt;=&lt;value&gt; ..."</code>, for example <code>claude-opus-5-5 reasoning_effort=max context=300k</code>. Locks every helper on this machine to that one selection: <code>100x helper run</code> refuses any other, and <code>review-call</code>, <code>review-run</code> and <code>night next</code> refuse a Cursor target that is not it. A project file cannot set it.</td>
-</tr>
-<tr>
-<td><code>helper.ceiling</code></td>
-<td>none</td>
-<td>Global config only. Holds <code>subagents.atOnce</code>, <code>night --parallel</code> and the routing runner at or under this number, whatever a project or a brief asks for. It is a limit on the number asked for, not a count of live sessions.</td>
-</tr>
-<tr>
 <td><code>test.budget</code></td>
 <td><code>after-polish</code></td>
 <td>Or <code>quick-only</code>, or <code>full</code>.</td>
@@ -129,11 +119,6 @@
 <td><code>morning.windowHours</code></td>
 <td><code>18</code></td>
 <td>How far back the gallery looks.</td>
-</tr>
-<tr>
-<td><code>budget.tokens</code></td>
-<td>none</td>
-<td>A cap on the tokens the helpers of one run may use. <code>100x helper run</code> writes each helper’s tokens to <code>.100x/helpers.jsonl</code>, <code>100x status</code> adds them up, and no helper starts once the total reaches the cap.</td>
 </tr>
 <tr>
 <td><code>context.handoffAt</code></td>

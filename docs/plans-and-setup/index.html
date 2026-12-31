@@ -150,7 +150,7 @@
 <p>预设不碰你的模型、那一个慎重测试，也不碰 <code>100x finish</code> 做的检查。grind 和 overnight 运行会自行切到 full，并保留你设置的这些数字。grind 随后会一直加轮次直到评审说行；填充时钟（“for 10 hours”）会加轮次且每轮配一位评审，不论预设是什么。</p>
 <p>要知道的：</p>
 <ul>
-<li><strong>线程不统计 Token。</strong> 2 次评审查看对 8 次是查看次数，不是 token。<code>budget.tokens</code> 只累计用 <code>100x helper run</code> 启动的帮手，那只适用于 Cursor。在 Claude Code 和 Codex 里，线程自身的用量不被测量，而且还没人把这些预设互相比较过。</li>
+<li><strong>线程不统计 Token。</strong> 2 次评审查看对 8 次是查看次数，不是 token。线程自身的用量不被测量，而且还没人把这些预设互相比较过。</li>
 <li><strong>快捷模式不是便宜的那个。</strong> <code>100x-mockup</code> 快且不运行评审，但在对比测试中它用的 token 约为普通智能体的 6 倍。用它做第一眼看，只想要一个页面时用普通智能体。</li>
 <li><strong>运行中途遇到用量上限不算运行失败。</strong> 状态在 <code>.100x/STATE.md</code> 里。窗口重置后，在同一文件夹调用 <code>100x-continue</code>，它会从最后一个真实阶段继续。</li>
 <li><strong>评审必须是与构建者不同的模型。</strong> 只有一个套餐时，挑同一家厂商里较小的模型当评审。同时有 Claude 和 Codex 套餐时，另一家厂商的命令行可以通过 <code>review.command</code> 当评审。这条路线还没回来过一份评审，所以先运行 <code>100x doctor</code>。<code>100x-setup</code> 会把模型分配到各个岗位。</li>
