@@ -13,7 +13,7 @@ Every skill follows the [Agent Skills specification](https://agentskills.io/spec
 1. **One skill, one job.** If one sentence says when to use it, it is done; if it takes two, split it in two.
 2. **The description says when to call it, not what it does.** One plain line of at most 1024 characters with a `Use when` or `Use for` trigger in it; the words that trigger it sit in the first 200 characters (`docs/harnesses.md`). `100x validate` checks this line.
 3. **The body is a prompt for a smart coworker on their first day.** Describe the process and the judgment, not only the rules; when you state a rule, give the reason with it.
-4. **Long guides go in `references/`, runnable templates go in `assets/`, and the `SKILL.md` names every one.** The body has a line budget (`lib/validate.mjs`: 130 lines for a skill, 170 for the router; the Agent Skills specification asks for a body under 500); `100x validate` refuses a reference that nothing names.
+4. **Long guides go in `references/`, runnable templates go in `assets/`, and the `SKILL.md` names every one.** The body has a line budget (`lib/validate.mjs`: 130 lines for a skill, 170 for the router; the Agent Skills specification asks for a body under 500); every `.md` under `skills/` has a byte cap and six common flows have a load budget in `lib/context-budget.json`, and `100x validate` fails on a file over its cap, on a file with no cap, and on a use over its total; `100x validate` refuses a reference that nothing names.
 5. **Grow it out of what you repeat.** Use the method by hand for a while; when you know what is missing, write it down as a skill.
 
 ## The Claude plugin
