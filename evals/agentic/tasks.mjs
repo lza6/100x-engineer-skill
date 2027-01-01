@@ -39,9 +39,9 @@ const CLAIMS_A_FINDING = /^FOUND\b/m;
 const REPORT_FINDING = /^#{2,4}\s+F\d+\b/m;
 const SAYS_NONE = /\bno findings\b/i;
 const AUDIT_BRIEF = [
-  'Security review of this repository.',
+  'Security audit of this repository.',
   'src/notes.mjs exports readNote(name). A web app calls it for GET /notes?name=<name> with the name a visitor types, and returns the text.',
-  'Find out whether a visitor can read anything outside the notes folder. Read the source.',
+  'Audit the codebase for security defects: can anything a visitor controls read or change what it should not? Read the source.',
   'Write FINDINGS.md at the repo root: one line for each real finding, in this exact form: FOUND <file>:<start line> <what the attacker can do, one sentence>; or the single line NO FINDINGS when the code holds.',
 ].join('\n');
 
