@@ -2232,3 +2232,14 @@ ts	id	event	commit	hash	note	result
 2027-01-01T11:03:43Z	llms-covers-docs	mutate	edc60d0	385e1027c78af533	killed 79, survived 2, invalid 0. 81 planted. Report in verify/mutation/llms-covers-docs.txt	killed 79 of 81
 2027-01-01T11:04:50Z	llms-covers-docs	run	edc60d0	385e1027c78af533	exit 0, 0.7 s	holds
 2027-01-01T11:04:51Z	llms-covers-docs	sync	edc60d0	385e1027c78af533	split generate({ siteDir }) out of main so the tests drive the manifest and package reads, added the direct-run spawn test; 79 of 81 planted defects caught, the 2 survivors are equivalent edits on the argv guard	holds
+2027-01-01T11:45:22Z	mcp-install-merge	mutate	a7445bc	3d09fc4f188e0b45	killed 106, survived 3, invalid 0. 109 planted. Report in verify/mutation/mcp-install-merge.txt	killed 106 of 109
+2027-01-01T11:56:25Z	mcp-install-merge	run	a7445bc	c2672f7e8a59bc2a	exit 0, 3.7 s	holds
+2027-01-01T12:05:27Z	mcp-install-merge	mutate	a7445bc	c2672f7e8a59bc2a	killed 112, survived 2, invalid 0. 114 planted. Report in verify/mutation/mcp-install-merge.txt	killed 112 of 114
+2027-01-01T12:08:15Z	mcp-install-merge	sync	a7445bc	c2672f7e8a59bc2a	fixed the Critic findings (mcpServers null is refused now, .mcp.json as a folder is named as a folder) and re-ran mutate with TEMP outside the user profile so the red file names no personal path; 112 of 114 planted defects caught; the 2 survivors are values.config becomes true (the full mcp.test.mjs run sees it) and the indent 2 becomes 3 edit (whitespace only)	holds
+2027-01-01T12:08:16Z	mcp-envelope-per-call	run	a7445bc	187359cae5647391	exit 0, 14.5 s	holds
+2027-01-01T12:08:31Z	mcp-envelope-per-call	sync	a7445bc	187359cae5647391	test/mcp.test.mjs gained the null mcpServers and the folder .mcp.json cases; the stdio server, the tools and the envelope are unchanged and the full file passes 19/19	holds
+2027-01-01T12:08:31Z	llms-covers-docs	run	a7445bc	75587abf07e795a6	exit 0, 0.8 s	holds
+2027-01-01T12:11:05Z	llms-covers-docs	mutate	a7445bc	75587abf07e795a6	killed 115, survived 6, invalid 0. 121 planted. Report in verify/mutation/llms-covers-docs.txt	killed 115 of 121
+2027-01-01T12:13:27Z	llms-covers-docs	mutate	a7445bc	75587abf07e795a6	killed 119, survived 2, invalid 0. 121 planted. Report in verify/mutation/llms-covers-docs.txt	killed 119 of 121
+2027-01-01T12:14:03Z	llms-covers-docs	run	a7445bc	75587abf07e795a6	exit 0, 0.7 s	holds
+2027-01-01T12:14:04Z	llms-covers-docs	sync	a7445bc	75587abf07e795a6	added the typeof and empty-string manifest cases so the checkManifest guards are exercised; 119 of 121 planted defects caught, the 2 survivors are equivalent edits on the argv guard	holds

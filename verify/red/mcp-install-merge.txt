@@ -2,26 +2,27 @@
 # command: X100_FAST=1 node --test --test-name-pattern="mcp install" test/mcp.test.mjs
 # defect: lib/commands/mcp.mjs:21 condition: !fs.existsSync(project) || !fs.statSync(project).isDirectory() becomes true
 # exit: 1
-# digest: bde6f30854c3fe6d
+# digest: 0654c011bafafbf6
 FAIL  mcp-install-merge. a planted defect made the check fail at lib/commands/mcp.mjs:21: condition: !fs.existsSync(project) || !fs.statSync(project).isDirectory() becomes true (exit 1)
-✖ mcp install writes the same 100x server into the project .mcp.json that --config prints, and a second run changes nothing (165.5594ms)
-✖ mcp install keeps the other servers and keys of an existing .mcp.json and replaces only the 100x entry (168.4667ms)
-✖ mcp install refuses a .mcp.json it cannot read as one object, and leaves the file exactly as it was (163.3874ms)
-✖ mcp install --project writes into that folder, and a folder that is not there is refused (233.9734ms)
-ℹ tests 4
+✖ mcp install writes the same 100x server into the project .mcp.json that --config prints, and a second run changes nothing (189.7135ms)
+✖ mcp install keeps the other servers and keys of an existing .mcp.json and replaces only the 100x entry (216.007ms)
+✖ mcp install refuses a .mcp.json it cannot read as one object, and leaves the file exactly as it was (177.417ms)
+✖ mcp install --project writes into that folder, and a folder that is not there is refused (195.9ms)
+✖ mcp install refuses a .mcp.json that is a folder, and leaves the folder alone (262.5179ms)
+ℹ tests 5
 ℹ suites 0
 ℹ pass 0
-ℹ fail 4
+ℹ fail 5
 ℹ cancelled 0
 ℹ skipped 0
 ℹ todo 0
-ℹ duration_ms 1110.0037
+ℹ duration_ms 1375.6733
 
 ✖ failing tests:
 
 test at test\mcp.test.mjs:194:1
-✖ mcp install writes the same 100x server into the project .mcp.json that --config prints, and a second run changes nothing (165.5594ms)
-  AssertionError [ERR_ASSERTION]: 100x: No folder at <tmp>\100x-test-zhYn58\project. Start 100x mcp from the project, or pass --project <dir>.
+✖ mcp install writes the same 100x server into the project .mcp.json that --config prints, and a second run changes nothing (189.7135ms)
+  AssertionError [ERR_ASSERTION]: 100x: No folder at <tmp>\100x-test-Z7CCJm\project. Start 100x mcp from the project, or pass --project <dir>.
   
   
   1 !== 0
@@ -40,8 +41,8 @@ test at test\mcp.test.mjs:194:1
   }
 
 test at test\mcp.test.mjs:211:1
-✖ mcp install keeps the other servers and keys of an existing .mcp.json and replaces only the 100x entry (168.4667ms)
-  AssertionError [ERR_ASSERTION]: 100x: No folder at <tmp>\100x-test-2VF17E\project. Start 100x mcp from the project, or pass --project <dir>.
+✖ mcp install keeps the other servers and keys of an existing .mcp.json and replaces only the 100x entry (216.007ms)
+  AssertionError [ERR_ASSERTION]: 100x: No folder at <tmp>\100x-test-4FVIv8\project. Start 100x mcp from the project, or pass --project <dir>.
   
   
   1 !== 0
@@ -62,7 +63,7 @@ test at test\mcp.test.mjs:211:1
   }
 
 test at test\mcp.test.mjs:227:1
-✖ mcp install refuses a .mcp.json it cannot read as one object, and leaves the file exactly as it was (163.3874ms)
+✖ mcp install refuses a .mcp.json it cannot read as one object, and leaves the file exactly as it was (177.417ms)
   AssertionError [ERR_ASSERTION]: {not json
       at TestContext.<anonymous> (file://<project>/test/mcp.test.mjs:234:12)
       at Test.runInAsyncScope (node:async_hooks:227:14)
@@ -73,15 +74,15 @@ test at test\mcp.test.mjs:227:1
       at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
     generatedMessage: false,
     code: 'ERR_ASSERTION',
-    actual: '100x: No folder at C:\\Users\\Administrator.DESKTOP-EGNE9ND\\AppData\\Local\\Temp\\100x-test-B6L18T\\project. Start 100x mcp from the project, or pass --project <dir>.\n',
+    actual: '100x: No folder at C:\\100xtmp\\100x-test-NvNA5X\\project. Start 100x mcp from the project, or pass --project <dir>.\n',
     expected: /Invalid JSON in/,
     operator: 'match',
     diff: 'simple'
   }
 
 test at test\mcp.test.mjs:240:1
-✖ mcp install --project writes into that folder, and a folder that is not there is refused (233.9734ms)
-  AssertionError [ERR_ASSERTION]: 100x: No folder at <tmp>\100x-test-4pZDSZ\elsewhere. Start 100x mcp from the project, or pass --project <dir>.
+✖ mcp install --project writes into that folder, and a folder that is not there is refused (195.9ms)
+  AssertionError [ERR_ASSERTION]: 100x: No folder at <tmp>\100x-test-wl3fts\elsewhere. Start 100x mcp from the project, or pass --project <dir>.
   
   
   1 !== 0
@@ -98,5 +99,26 @@ test at test\mcp.test.mjs:240:1
     actual: 1,
     expected: 0,
     operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test\mcp.test.mjs:260:1
+✖ mcp install refuses a .mcp.json that is a folder, and leaves the folder alone (262.5179ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /is a folder, not a file/. Input:
+  
+  '100x: No folder at C:\\100xtmp\\100x-test-ikZ1Sz\\project. Start 100x mcp from the project, or pass --project <dir>.\n'
+  
+      at TestContext.<anonymous> (file://<project>/test/mcp.test.mjs:266:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '100x: No folder at C:\\100xtmp\\100x-test-ikZ1Sz\\project. Start 100x mcp from the project, or pass --project <dir>.\n',
+    expected: /is a folder, not a file/,
+    operator: 'match',
     diff: 'simple'
   }

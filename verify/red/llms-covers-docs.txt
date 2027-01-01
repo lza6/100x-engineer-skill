@@ -2,33 +2,34 @@
 # command: X100_FAST=1 node --test test/llms.test.mjs
 # defect: site/scripts/generate-llms.mjs:10 word: 'dist' becomes 'zh'
 # exit: 1
-# digest: 34f0aa847cbd7389
+# digest: cca5060a73a0ae05
 FAIL  llms-covers-docs. a planted defect made the check fail at site/scripts/generate-llms.mjs:10: word: 'dist' becomes 'zh' (exit 1)
-✔ llms writes one markdown page per doc per language, led by the title and without the frontmatter (16.8783ms)
-✔ llms.txt lists every doc under its group in both languages, and every link names a file that exists (19.9776ms)
-✔ llms is deterministic: a second run writes the same bytes (38.2301ms)
-✔ llms refuses a doc whose synced content is missing, and writes no index from a partial run (13.3175ms)
-✔ generate reads the site manifest and the package name, and writes llms.txt and the pages into the site dist (36.0641ms)
-✖ running the script directly writes the index and the pages beside its own site folder (201.2477ms)
-✔ the docs site build runs the llms generator (0.7164ms)
-ℹ tests 7
+✔ llms writes one markdown page per doc per language, led by the title and without the frontmatter (23.8598ms)
+✔ llms.txt lists every doc under its group in both languages, and every link names a file that exists (24.4419ms)
+✔ llms is deterministic: a second run writes the same bytes (32.4505ms)
+✔ llms refuses a doc whose synced content is missing, and writes no index from a partial run (16.2387ms)
+✔ generate reads the site manifest and the package name, and writes llms.txt and the pages into the site dist (32.2717ms)
+✔ llms refuses a manifest that lacks a label, title or description for one language (13.9397ms)
+✖ running the script directly writes the index and the pages beside its own site folder (221.7068ms)
+✔ the docs site build runs the llms generator (0.7653ms)
+ℹ tests 8
 ℹ suites 0
-ℹ pass 6
+ℹ pass 7
 ℹ fail 1
 ℹ cancelled 0
 ℹ skipped 0
 ℹ todo 0
-ℹ duration_ms 558.6985
+ℹ duration_ms 611.4708
 
 ✖ failing tests:
 
-test at test\llms.test.mjs:122:1
-✖ running the script directly writes the index and the pages beside its own site folder (201.2477ms)
+test at test\llms.test.mjs:140:1
+✖ running the script directly writes the index and the pages beside its own site folder (221.7068ms)
   AssertionError [ERR_ASSERTION]: The input did not match the regular expression /generate-llms: llms\.txt \+ 4 markdown pages -> dist/. Input:
   
   'generate-llms: llms.txt + 4 markdown pages -> zh\n'
   
-      at TestContext.<anonymous> (file://<project>/test/llms.test.mjs:137:10)
+      at TestContext.<anonymous> (file://<project>/test/llms.test.mjs:155:10)
       at Test.runInAsyncScope (node:async_hooks:227:14)
       at Test.run (node:internal/test_runner/test:1402:25)
       at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
