@@ -119,6 +119,24 @@ test('generate reads the site manifest and the package name, and writes llms.txt
   fs.rmSync(dir, { recursive: true, force: true, maxRetries: 5, retryDelay: 100 });
 });
 
+test('llms refuses a manifest that lacks a label, title or description for one language', () => {
+  const f = fixture();
+  const missing = (mutate) => {
+    const copy = JSON.parse(JSON.stringify(manifest));
+    mutate(copy.groups[0]);
+    return () => buildLlms({ manifest: copy, name: 'x', description: 'y', contentDir: f.contentDir, distDir: f.distDir });
+  };
+  assert.throws(missing((group) => { delete group.label.en; }), /manifest group start has no en label/);
+  assert.throws(missing((group) => { group.label.zh = 5; }), /manifest group start has no zh label/);
+  assert.throws(missing((group) => { group.label.en = ''; }), /manifest group start has no en label/);
+  assert.throws(missing((group) => { delete group.items[1].title.en; }), /manifest title missing for en\/examples\/fix-receipt/);
+  assert.throws(missing((group) => { group.items[0].title.zh = 5; }), /manifest title missing for zh\/install/);
+  assert.throws(missing((group) => { group.items[0].description.zh = ''; }), /manifest description missing for zh\/install/);
+  assert.throws(missing((group) => { group.items[0].description.en = ''; }), /manifest description missing for en\/install/);
+  assert.ok(!fs.existsSync(path.join(f.distDir, 'llms.txt')), 'no index from a manifest with a hole');
+  f.cleanup();
+});
+
 test('running the script directly writes the index and the pages beside its own site folder', () => {
   const dir = fs.mkdtempSync(path.join(fs.realpathSync.native(os.tmpdir()), '100x-llms-run-'));
   const siteDir = path.join(dir, 'site');

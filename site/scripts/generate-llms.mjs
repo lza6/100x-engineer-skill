@@ -34,8 +34,24 @@ export function renderIndex({ name, description, manifest, origin = ORIGIN, base
   return `${lines.join('\n').trimEnd()}\n`;
 }
 
+// manifest 里每组的 label 与每篇的 title/description 两种语言都要有，缺了就说哪一条缺什么，
+// 不把 undefined 写进索引。
+function checkManifest(manifest) {
+  for (const lang of LANGS) {
+    for (const group of manifest.groups) {
+      if (typeof group.label?.[lang] !== 'string' || !group.label[lang]) throw new Error(`manifest group ${group.id} has no ${lang} label`);
+      for (const item of group.items) {
+        for (const field of ['title', 'description']) {
+          if (typeof item[field]?.[lang] !== 'string' || !item[field][lang]) throw new Error(`manifest ${field} missing for ${lang}/${item.slug}`);
+        }
+      }
+    }
+  }
+}
+
 // 写 dist/llms.txt 与每篇文档两种语言的 .md；返回写出的页数。
 export function buildLlms({ manifest, name, description, contentDir, distDir, origin = ORIGIN, base = BASE }) {
+  checkManifest(manifest);
   let pages = 0;
   for (const lang of LANGS) {
     for (const group of manifest.groups) {
