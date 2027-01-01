@@ -266,7 +266,7 @@ git branch -d feat/instructor-gap-batch    # -d 拒绝就说明没合干净，�
 - 台账 resync（不是本分支造成）：合并后 `verify status` 见 1 行 stale `release-dispatch`（nanomuse 波 `d9546e9` 改了 `.github/workflows/release.yml`：tag 发布正文支持 `docs/releases/<tag>.md`；dispatch 只报 checksum 的路径未变）→ `verify run release-dispatch` pass → `verify sync release-dispatch --note "…"` → `verify status` **exit 0（0 stale）**。账本改动单独提交 `03da7d2`。
 - 清理：worktree `Desktop/100x/.worktrees/instructor-gap-batch` 已删（`node_modules` junction 先拆，main 的 `node_modules` 未受影响）；分支 `feat/instructor-gap-batch` 已删（`git branch -d`，was `b0d2a0e`）。
 - 推送：`git push origin main`（`cfdb8f2` → 含 merge `df57daf`、resync `03da7d2`、本文档标记提交）。
-- 站点：gh-pages 手动重建（下一个提交记录 SHA 与 verify-online 结果）。
+- 站点：gh-pages 手动重建 → **`c212a9f`**（`site: rebuild for the feat/instructor-gap-batch merge (main 8d8299f)`，6 文件 +8/−4：contributing 两页的 `test:changed` 行、两首页 `test files` 93→94、构建计时噪声）；推送后 `node scripts/verify-online.mjs` → **59/59 通过**。
 
 - 本分支**未 push**（远端无此分支名；`git ls-remote` 可验）；合并是本地的，push 由用户按既有流程决定（§9）。
 - 合并后如要归档：把本文件顶部状态改为「已合并（merge commit `<sha>`）」+ `audit-history.md` 记一节（按既有合并收尾惯例）。
