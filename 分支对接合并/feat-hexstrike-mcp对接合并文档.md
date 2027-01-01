@@ -5,7 +5,7 @@
 > 基线：`main` @ `b98ec31222340326d753a93af348bbb88497017d`（2026-12-31，`docs(handoff): record the gh-pages rebuild in the feat/instructor-gap-batch merge document`）= merge-base
 > 分支提交：`d82f291`（实现）→ `7c42e58`（Critic 修复轮 + 台账 + 对接文档）→ `d1aba46` → `11b6507`（对接文档数字/预演行）→ `09f3a65`（survivor 补测 + 官方 SDK e2e 证据 + red 重生成）→ 本提交（对接文档重写：前后对比、§0.5 完整计划、收尾轮）
 > 写入日期：2027-01-01
-> 状态：**等待合并指令**（分支完成，未 push、未合并）
+> 状态：**已合并**（2027-01-01，merge commit `f61f82a`）；origin/main 已推，gh-pages `f363c58`，worktree 与分支已清理
 
 ---
 
@@ -45,7 +45,7 @@
 
 ## 0.5 下一步怎么做，以及从 P0 到全部完成的完整计划
 
-**当前状态**（2027-01-01 收尾轮后）：分支工作全部完成，本地验收全绿（§5），停在合并门。Phase A 结论 = **无 P0/P1/P2 批次**（hexstrike-ai 无可迁移差距）；本分支 = **B-P3-1**（P3→实施：用户拍板「完整实现」MCP 方向）。**P0 为空，所以没有「先 P0 再 P1/P2」的排序问题**——从这扇门到「全部完成」是一条直线：合并 → 复跑门禁 → 推送 → 清理 → 收尾记录。
+**当前状态**（2027-01-01 收尾轮后）：分支工作全部完成，本地验收全绿（§5），停在合并门。Phase A 结论 = **无 P0/P1/P2 批次**（hexstrike-ai 无可迁移差距）；本分支 = **B-P3-1**（P3→实施：用户拍板「完整实现」MCP 方向）。**P0 为空，所以没有「先 P0 再 P1/P2」的排序问题**——从这扇门到「全部完成」是一条直线：合并 → 复跑门禁 → 推送 → 清理 → 收尾记录。 **2027-01-01 用户明示「合并」→ 本计划已全部执行完毕（merge `f61f82a`，记录见 §6）。**
 
 | # | 步骤 | 谁 | 命令 / 动作 | 完成标志 |
 |---|---|---|---|---|
@@ -69,7 +69,7 @@
 - 基线 / merge-base：`b98ec31`（= 分支创建时的 main HEAD）
 - 分支 commit：`d82f291 feat(mcp): add 100x mcp, a stdio MCP server for the read-only 100x answers` → `7c42e58 fix(mcp): close the Critic findings; add the ledger row and the merge document` → `d1aba46 docs: fix the merge document stats and commit list` → `11b6507 docs: refresh the merge-tree preview line in the merge document` → `09f3a65 test(mcp): close the survivor edges and add the official SDK client e2e evidence` → 本提交（docs: rewrite the merge document summary and add the full plan）
 - 撰写日期：2027-01-01
-- 状态：等待合并指令；未 push、未合并 main
+- 状态：**已合并**（2027-01-01，merge commit `f61f82a`；origin/main 已推）
 
 ## 2. 背景与验收范围
 
@@ -166,7 +166,7 @@ Critic 修复轮 + 台账 + 对接文档（`7c42e58`）：**8 files changed, 373
 - `node bin/100x.mjs validate --prose`：`validate ok. prose lint ok`
 - `node bin/100x.mjs verify status`：exit 0（`mcp-envelope-per-call` holds + waiver）
 
-## 6. 合并步骤（等用户指令后由执行者照做）
+## 6. 合并步骤（2027-01-01 已在主 checkout 执行）
 
 ```bash
 # 1. 确认主 checkout 状态（其他会话的未提交改动与未跟踪 *参考的结果计划指南.md 不参与合并）
@@ -184,6 +184,16 @@ npm run test:fast   # 或在 worktree 口径：X100_FAST=1 node --test --test-co
 # 5. 推送（等用户指令；本分支未动 site/）
 git push origin main
 ```
+
+**合并记录（2027-01-01 执行）**：
+
+- 预演复跑（main @ `8f80c35`，`origin/main` 同点）：`git merge-tree --write-tree --name-only feat/hexstrike-mcp main` → 树 `c7872b2b7b24649a3f739903e616bd1122f440a2`、exit 1，唯一冲突 `CHANGELOG.md`（与 §7 预判一致）。
+- 冲突解决（按 §7 指引两全）：`### 新增` 顶部依次为 main 的 `evals/agentic` 行 → 本分支 `100x mcp` 行 → 既有 `评审 brief 增加两条轴…` 起；无冲突标记残留。
+- `git merge --no-ff feat/hexstrike-mcp` → merge commit **`f61f82a`**（父 `8f80c35` + `365ee98`；20 文件 +838/−4）。
+- 合并后门禁全绿：`validate` ok；`validate --prose` ok；`node --test test/mcp.test.mjs test/help.test.mjs test/validate.test.mjs test/claude-plugin.test.mjs test/no-personal-paths.test.mjs` **64/64**；`npm run lint` exit 0；`npm run test:fast` **1169 tests / 1116 pass / 0 fail / 53 skipped**（234.2 s，exit 0）；`verify status` exit 0（110 holds + 5 waived，0 stale）。
+- 站点：本分支改了 `docs/cli(.en).md` → site build 49 页 + verify-static ok → gh-pages **`f363c58`**（`c212a9f` → `f363c58`；docs/cli 中英页、首页 commands 29→30 / test files 94→95、render-time）→ `verify-online` **59/59**。
+- 清理：worktree `Desktop/100x/.worktrees/hexstrike-mcp` 已删（`node_modules` junction 先拆）；分支 `feat/hexstrike-mcp` 已删（`git branch -d`，was `365ee98`）。
+- 推送：`git push origin main`（`8f80c35` → 含 merge `f61f82a`、本文档标记提交）；未发版（0.2.3）。
 
 ## 7. 冲突预判（merge-tree 实测，2027-01-01 收尾轮末次复测）
 
