@@ -1,0 +1,36 @@
+name: gitleaks
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: gitleaks-${{ github.event.pull_request.number || github.sha }}
+  cancel-in-progress: true
+
+jobs:
+  gitleaks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      # The release archive is pinned by version and SHA-256, the value in gitleaks_8.30.1_checksums.txt of the v8.30.1 release, so a
+      # replaced asset fails the job instead of running. The same gitleaks 8.30.1 binary scans on a developer machine.
+      # It reads .gitleaks.toml at the root: the default rules plus the allowlist for the fake key that test/trust-skill-lint.test.mjs
+      # plants for the skill-lint secret rule. Add a real false positive to that allowlist; do not widen it to a folder.
+      - name: Scan the history for committed secrets
+        run: |
+          mkdir -p "$RUNNER_TEMP/gitleaks"
+          cd "$RUNNER_TEMP/gitleaks"
+          curl --proto '=https' --tlsv1.2 -fsSLO https://github.com/gitleaks/gitleaks/releases/download/v8.30.1/gitleaks_8.30.1_linux_x64.tar.gz
+          echo "551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb  gitleaks_8.30.1_linux_x64.tar.gz" | sha256sum -c -
+          tar -xzf gitleaks_8.30.1_linux_x64.tar.gz gitleaks
+          echo "GITLEAKS_BIN=$RUNNER_TEMP/gitleaks/gitleaks" >> "$GITHUB_ENV"
+      - run: '"$GITLEAKS_BIN" git --config .gitleaks.toml --no-banner --redact --verbose'
