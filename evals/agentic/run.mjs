@@ -16,7 +16,7 @@ import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { parseArgs } from 'node:util';
 import { TASKS, taskById, seedWorkspace, applyRef } from './tasks.mjs';
-import { compare, summarize, scoreSelftest } from './score.mjs';
+import { compare, summarize, scoreSelftest, x100ArtifactCounts } from './score.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 
@@ -88,6 +88,20 @@ async function selftest() {
   } catch (error) {
     line(false, `score: ${error.message}`);
   }
+  try {
+    const dir = freshDir('agentic-selftest-x100-');
+    try {
+      line(x100Artifacts(dir) === 'none', 'x100 artifacts: a bare workspace reads none');
+      fs.mkdirSync(path.join(dir, '.100x'));
+      line(x100Artifacts(dir) === 'dir', 'x100 artifacts: a .100x directory without finished.json reads dir');
+      fs.writeFileSync(path.join(dir, '.100x', 'finished.json'), '{}\n');
+      line(x100Artifacts(dir) === 'finished', 'x100 artifacts: finished.json reads finished');
+    } finally {
+      removeDir(dir);
+    }
+  } catch (error) {
+    line(false, `x100 artifacts: ${error.message}`);
+  }
   for (const task of TASKS) {
     const dir = freshDir(`agentic-selftest-${task.id}-`);
     const badDir = freshDir(`agentic-selftest-${task.id}-bad-`);
@@ -143,6 +157,15 @@ function sourceLinesAdded(dir, seedSha) {
   return added;
 }
 
+// What 100x left in the workspace: none (no .100x/), dir (.100x/ exists without finished.json),
+// or finished (100x finish wrote finished.json). The three states say whether the skill's run flow
+// was touched at all -- an agent can pass the hidden check without ever starting one.
+function x100Artifacts(dir) {
+  const root = path.join(dir, '.100x');
+  if (!fs.existsSync(root)) return 'none';
+  return fs.existsSync(path.join(root, 'finished.json')) ? 'finished' : 'dir';
+}
+
 function startRunner(runner, task, dir, briefFile, timeout) {
   const reportFile = path.join(os.tmpdir(), `agentic-report-${process.pid}-${Date.now()}-${Math.random().toString(36).slice(2)}.json`);
   const env = {
@@ -187,7 +210,7 @@ async function runTask(task, runner, { repeat, timeout, arm, keep }) {
     const seconds = Math.round((Date.now() - started) / 100) / 10;
     const srcLoc = seeded ? sourceLinesAdded(dir, seeded) : null;
     const verdict = await check(task, dir);
-    const run = { task: task.id, arm, ok: verdict.ok, detail: verdict.detail ?? null, srcLoc, seconds, runner: runnerResult };
+    const run = { task: task.id, arm, ok: verdict.ok, detail: verdict.detail ?? null, srcLoc, seconds, x100: x100Artifacts(dir), runner: runnerResult };
     runs.push(run);
     const where = srcLoc === null ? '' : `, +${srcLoc} src lines`;
     const why = verdict.ok ? '' : ` -- ${run.detail}`;
@@ -207,6 +230,11 @@ function printCompare(armRuns, baseRuns) {
   }
   const ci = cmp.ci ? ` (95% CI ${num(cmp.ci[0], 2)}..${num(cmp.ci[1], 2)})` : '';
   console.log(`source lines added, arm / baseline: geomean ${num(cmp.ratio, 2)}${ci}; wins ${cmp.wins}, losses ${cmp.losses}, sign test p = ${num(cmp.p, 4)}`);
+  const artifacts = (runs) => {
+    const c = x100ArtifactCounts(runs);
+    return c.counted ? `${c.dir}/${c.counted} with .100x (${c.finished} finished)` : 'n/a';
+  };
+  console.log(`100x artifacts: arm ${artifacts(armRuns)}, baseline ${artifacts(baseRuns)}`);
 }
 
 async function main() {

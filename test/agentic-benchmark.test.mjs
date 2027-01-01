@@ -52,6 +52,7 @@ test('the fake runners prove the whole pipeline offline: seed, brief, runner, hi
     assert.equal(goodData.runs.length, TASK_IDS.length);
     assert.ok(goodData.runs.every((r) => r.ok === true), 'the good reference passes every task');
     assert.ok(goodData.runs.every((r) => typeof r.srcLoc === 'number' && r.srcLoc > 0), 'source lines added are counted');
+    assert.ok(goodData.runs.every((r) => r.x100 === 'none'), 'a runner that leaves no .100x/ reads x100 none');
     const badRun = run(['--runner', 'fake-bad', '--arm', 'bad', '--out', bad]);
     assert.equal(badRun.status, 0, badRun.stderr);
     const badData = JSON.parse(fs.readFileSync(bad, 'utf8'));
@@ -74,6 +75,32 @@ test('an agent that commits its own work still shows its source lines: the diff 
     const data = JSON.parse(fs.readFileSync(out, 'utf8'));
     assert.ok(data.runs.every((r) => r.ok === true));
     assert.ok(data.runs.every((r) => typeof r.srcLoc === 'number' && r.srcLoc > 0), 'committed lines still count');
+  } finally {
+    fs.rmSync(dir, { recursive: true, force: true, maxRetries: 5, retryDelay: 50 });
+  }
+});
+
+test('a runner that leaves .100x run artifacts in the workspace is recorded: dir, then finished', () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'agentic-x100-'));
+  try {
+    const script = path.join(dir, 'leave-artifacts.cjs');
+    fs.writeFileSync(script, [
+      "const fs = require('node:fs');",
+      "fs.mkdirSync('.100x');",
+      "if (process.argv[2] === 'finish') fs.writeFileSync('.100x/finished.json', '{}\\n');",
+      '',
+    ].join('\n'));
+    const runWith = (arg, name) => {
+      const out = path.join(dir, name);
+      const result = run(['--runner', `"${process.execPath}" "${script}" ${arg}`, '--tasks', 'coupon-fix', '--out', out]);
+      assert.equal(result.status, 0, result.stderr || result.stdout);
+      return JSON.parse(fs.readFileSync(out, 'utf8')).runs;
+    };
+    const dirRuns = runWith('start', 'dir.json');
+    assert.equal(dirRuns[0].x100, 'dir', 'a .100x/ directory without finished.json reads dir');
+    assert.equal(dirRuns[0].ok, false, 'leaving artifacts does not pass the hidden check');
+    const finishedRuns = runWith('finish', 'finished.json');
+    assert.equal(finishedRuns[0].x100, 'finished', 'finished.json inside .100x reads finished');
   } finally {
     fs.rmSync(dir, { recursive: true, force: true, maxRetries: 5, retryDelay: 50 });
   }
