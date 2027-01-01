@@ -3,7 +3,7 @@
 > 分支：`feat/codex-security-gap-batch`
 > Worktree：`C:\Users\<name>\Desktop\100x\100x-engineer-skill\.worktrees\feat-codex-security-gap-batch`（根与 `site/` 的 `node_modules` 为指向主工作区的 Junction）
 > 基线：`main` @ `efed4e2`（`docs(memory): record the feat/hexstrike-mcp merge in the ledgers`）= 分支创建时的 main HEAD、分支 merge-base
-> 分支提交：`9989c78`（docs(rules)）→ `0ccaa7f`（feat(evals) 路由评测）→ `21cdd2b`（docs(plans) check-skills 设计稿）→ `53d3ea9`（对接合并文档初版）→ `83ccec9`（fix(evals)：关闭 Critic 首轮发现）→ `2ff494c`（fix(evals)：result subtype 门 + 技能数口径）→ `a94bcc5`（docs(plans)：audit 已合 main，技能数 14）→ `c50fbc2`（docs：对接文档更新）→ `75e5e93`（docs：对齐 main 5516b50）→ `55b40dd`（docs：补 §0 一两句话 + §0.5 计划 + §11 速查）→ `aaeef93`（Merge main into branch：并入 main@d07ecbb）→ `580e751`（feat(skill)：`100x-check-skill` 独立技能 + 全套登记，B-P2-1 选 A）→ `a5e0b73`（feat(evals)：check-skill QA 靶子 5 个）→ 本提交（对接文档重写：B-P2-1 已实施、数字对齐 main `b935e19`、Critic Round 3 记录）
+> 分支提交：`9989c78`（docs(rules)）→ `0ccaa7f`（feat(evals) 路由评测）→ `21cdd2b`（docs(plans) check-skills 设计稿）→ `53d3ea9`（对接合并文档初版）→ `83ccec9`（fix(evals)：关闭 Critic 首轮发现）→ `2ff494c`（fix(evals)：result subtype 门 + 技能数口径）→ `a94bcc5`（docs(plans)：audit 已合 main，技能数 14）→ `c50fbc2`（docs：对接文档更新）→ `75e5e93`（docs：对齐 main 5516b50）→ `55b40dd`（docs：补 §0 一两句话 + §0.5 计划 + §11 速查）→ `aaeef93`（Merge main into branch：并入 main@d07ecbb）→ `580e751`（feat(skill)：`100x-check-skill` 独立技能 + 全套登记，B-P2-1 选 A）→ `a5e0b73`（feat(evals)：check-skill QA 靶子 5 个）→ `b5021b2`（fix：关闭 Critic Round 3 的 6 条 MINOR/NOTE）→ 本提交（对接文档重写：B-P2-1 已实施、数字对齐 main `b935e19`、Critic Round 3 记录）
 > 写入日期：2027-01-01
 > 状态：**等待合并指令**（不 push、不合 main）
 
@@ -23,7 +23,7 @@
 | 技能数 | 14（含 100x-audit） | **15**：新增 `100x-check-skill`（装前审技能包，只读） |
 | 第三方技能预装审查 | 无流程（`skill-lint` 自述不是扫描器） | `100x-check-skill` 技能（四判定 + 五要素 finding + 目标已启用则停手）+ `evals/check-skill` 5 靶子 QA 期望表 |
 | 仓库规则 | `.agent/rules.md` 无 CLI 面/投机防御口径 | §2 多第 4、5 条：公共 CLI 面 = 公共 API；不做投机性防御 |
-| 路由器 | 已到 5000 token 上限（4986/5000） | +1 行新技能表 + 描述加名，同时 5 处微修剪，**4997/5000 token** |
+| 路由器 | 已到 5000 token 上限（4986/5000） | +1 行新技能表 + 描述加名，同时微修剪，**4995/5000 token** |
 | evals 索引 | 只有 `evals/agentic/README.md` | `evals/README.md` 总表三套：agentic / routing / check-skill |
 | CI | 1 条 eval selftest | +2 条（routing、check-skill selftest；Actions 被禁期间只本地跑） |
 | 依赖 / CLI / 配置 | — | 不变：零新依赖；无命令/旗标/环境变量/默认值变化；无新配置键 |
@@ -97,14 +97,14 @@
 | A4 | `.agent/rules.md` 两条政策 | 完成（+2 条 + 头部行） |
 | A5 | 设计稿：与 `100x-audit` 对账 + QA 期望表 + 三选一 | 完成（用户选 A） |
 | A6 | `validate` / `validate --prose` / eslint / 相关测试 / test:fast | 完成（§5） |
-| A7 | 独立 Critic 审查 | R1 Request Changes → 修 `83ccec9` → R2 **Approve**；R3（B-P2-1 实施）见文末 Critic 记录 |
+| A7 | 独立 Critic 审查 | R1 Request Changes → 修 `83ccec9` → R2 **Approve**；R3（B-P2-1 实施）**Approve**（6 条 MINOR/NOTE，已随 `b5021b2` 关闭） |
 | A8 | 不 push、不合 main、不碰其它会话未提交改动 | 遵守 |
 | A9 | B-P2-1 实施（选 A）：`skills/100x-check-skill/`（SKILL.md 42 行 + references/risks.md 35 行）+ 全套登记 + `evals/check-skill/` 5 靶子 QA | 完成（`580e751` + `a5e0b73`） |
 | A10 | 套件一致性：15 个技能在路由器/README/名单/预算/策略/插件副本/测试里一致 | 完成（validate ok、191 项定向测试全过、plugin --check ok） |
 
 ## 3. 改动总览
 
-`git diff --shortstat d07ecbb..a5e0b73`（对 merge-base 的净改动，含 Critic 修复与分支内并入 main 后的全部）：**48 files changed, 1302 insertions(+), 38 deletions(-)**。本提交只再改本文件。
+`git diff --shortstat d07ecbb..b5021b2`（对 merge-base 的净改动，含 Critic 修复与分支内并入 main 后的全部）：**48 files changed, 1357 insertions(+), 38 deletions(-)**。本提交只再改本文件。
 
 ### 3.1 路由评测 + 规则 + 设计稿（`9989c78` / `0ccaa7f` / `21cdd2b` 及 Critic 修复）
 
@@ -127,7 +127,7 @@
 |---|---|---|
 | `skills/100x-check-skill/SKILL.md` | 新（42 行 / 4728 B） | 四判定、五要素 finding、目标已启用则停手、只读不执行不抓 URL、回复格式 |
 | `skills/100x-check-skill/references/risks.md` | 新（35 行 / 2447 B） | 风险清单：指令越权 / 外部文本与下载 / 凭证与外发 / 输入入险 / 什么不算 finding |
-| `skills/100x/SKILL.md` | 改 | description 加 `100x-check-skill`；表加 1 行；5 处微修剪（body 4997/5000 token） |
+| `skills/100x/SKILL.md` | 改 | description 加 `100x-check-skill`；表加 1 行；微修剪（body 4995/5000 token） |
 | `plugins/100x/skills/100x-check-skill/{SKILL.md,references/risks.md}` | 新 | `build-claude-plugin.mjs` 生成的副本 |
 | `plugins/100x/skills/100x/SKILL.md` | 改 | 路由器的插件副本（同上） |
 | `lib/context-budget.json` | 改 | files caps：`100x-check-skill/SKILL.md` 5500、`references/risks.md` 3000；uses：`check-skill`（SKILL+risks+voice，max 13700 = caps 之和） |
@@ -149,7 +149,7 @@
 
 ## 4. 行为变更面
 
-- **技能**：**14 → 15**，新增 `100x-check-skill`（`/100x-check-skill` 调用，或描述触发词 "check this skill" 等）。路由器 description 与表各 +1；路由器 body 5 处微修剪（4997/5000 token）；`plugins/100x/` 重建（副本与 manifest 一致）。
+- **技能**：**14 → 15**，新增 `100x-check-skill`（`/100x-check-skill` 调用，或描述触发词 "check this skill" 等）。路由器 description 与表各 +1；路由器 body 微修剪（4995/5000 token）；`plugins/100x/` 重建（副本与 manifest 一致）。
 - **CLI**：本分支不加不改命令、旗标、环境变量、默认值。
 - **evals**：新增两套（routing 10 用例、check-skill 5 靶子）；`evals/README.md` 总表三行。
 - **CI**：`ci.yml` 多两行 selftest（Actions 当前被禁，见 §10；`workflows.test` 覆盖）。
@@ -174,7 +174,7 @@
 | 定向测试（22 文件：名单/校验/插件/README 系/dsh/voice/文本守卫/workflows/安装/模板/must-not-break） | `node --test test/skill-lists.test.mjs … test/templates.test.mjs` | **191 pass / 0 fail**（中途发现 4 处 14→15 与 1 处插件副本过期，已修后复跑全过） |
 | 全量 test:fast | `X100_FAST=1 node --test --test-concurrency=2 test/*.test.mjs`（worktree） | 第三轮（B-P1 完工时）：1169 / 1116 pass / 0 fail / 53 skip，exit 0；**第四轮（含 100x-check-skill，`580e751`）**：**tests 1205 / pass 1152 / fail 0 / skipped 53，exit 0，≈21.5 分钟**（文末） |
 | 站点构建与静态校验 | `cd site && npm ci && npm run build && node scripts/verify-static.mjs`（worktree；本机 site deps 原为空，先 npm ci） | `routes 48 / htmlFiles 49 / internalLinks 2590 / anchorMisses 0 / failures [] / ok true`，exit 0 |
-| merge-tree 预演 | `git merge-tree --write-tree --name-only feat/codex-security-gap-batch main`（分支 `a5e0b73` × main `b935e19`） | tree `4959d9f832bf21d776f7b43eb1572dbb3c88cd43`，exit 0，无冲突文件 |
+| merge-tree 预演 | `git merge-tree --write-tree --name-only feat/codex-security-gap-batch main`（分支 `b5021b2` × main `b935e19`） | tree `d98f57b196d7177d9cfec84a39a2be9f0fd59dab`，exit 0，无冲突文件 |
 | 独立 Critic | 只读子代理审 `efed4e2..HEAD` | R1 Request Changes（3M+3m）→ 修 `83ccec9` → R2 **Approve**（N1/N2 随 `2ff494c`/`a94bcc5` 关闭）→ R3 见文末 |
 
 ## 6. 合并步骤
@@ -188,7 +188,7 @@
 
 ## 7. 冲突预判
 
-`git merge-tree --write-tree --name-only feat/codex-security-gap-batch main`（分支 `a5e0b73` × main `b935e19`）实测输出只有一行 tree OID `4959d9f832bf21d776f7b43eb1572dbb3c88cd43`（exit 0），**没有冲突文件**。
+`git merge-tree --write-tree --name-only feat/codex-security-gap-batch main`（分支 `b5021b2` × main `b935e19`）实测输出只有一行 tree OID `d98f57b196d7177d9cfec84a39a2be9f0fd59dab`（exit 0），**没有冲突文件**。
 
 - 本分支在 `aaeef93` 已把 main@`d07ecbb` 并入（merge-base 现为 `d07ecbb`），此后的 diff 只含本分支自己的 48 个文件。
 - main 在 `d07ecbb` 之后又合了 `feat/write-denied-hint`（`d18146e` → `b935e19`，动 `lib/errors.mjs`、`test/errors.test.mjs`、`workflow_status.md`、台账等），与本分支 48 个文件无交叉。
@@ -218,7 +218,7 @@
 - **路由器余量**：body 4997/5000 token（余 3 tokens）——再加内容要先修剪。
 - **计数硬编码**：15 这个数写在 4 处测试断言与多处文档里；若 main 再合新技能需同步。
 - **`docs/plans/` 是新目录**：待决策→已决策文档放这里（受 prose lint 约束，已通过）；归档时按惯例可移到 `docs/archive/plans/20270101/`。
-- **Critic**：R1 RC → R2 Approve → **R3（B-P2-1 实施）见文末**。
+- **Critic**：R1 RC → R2 Approve → **R3 Approve**（6 条 MINOR/NOTE 已随 `b5021b2` 关闭）→ 见文末。
 
 ## 11. 复现命令速查（审计用）
 
@@ -273,6 +273,7 @@ node evals/routing/run.mjs --runner claude --out evals/routing/results/<date>-cl
   - **Round 1：Request Changes** — MAJOR-1「止于加载」与数据矛盾；MAJOR-2 负例在 CLI 缺失/超时/空流/缺 init 时假通过；MAJOR-3 对接文档 main 状态与 merge-tree、shortstat 过期；MINOR-4 cases 来源表述；MINOR-5 文档占位悬空；MINOR-6 `ROUTING_CLAUDE_TIMEOUT` 缺头部、结果顶层 model null。全部核实成立。
   - **修复**：`83ccec9`（`judge()` 有效性门 + 7 条 gate 断言 + 文案如实化 + 派生字段）。
   - **Round 2（复验 `53d3ea9..83ccec9`）：Approve** — 原 6 条关闭；新 MINOR N1（subtype 白名单，`2ff494c`）与 N2（技能数 14 口径，`a94bcc5`/`c50fbc2`）已关闭。
-  - **Round 3（B-P2-1 实施 `580e751` + `a5e0b73` 的审查）**：见下（收尾补记）。
+  - **Round 3（B-P2-1 实施 `580e751` + `a5e0b73` 的审查）：Approve** — 无 MAJOR。新 6 条 MINOR/NOTE 全部核实并关闭（`b5021b2` + 本提交）：①计数残留（routing README「当前 14 个」→15、设计稿「13 个技能」→15、results md 补 15 个）②`evals/README.md`「两套评估」→三套 ③路由器修剪丢了 "helpers and judges too" 范围 → 补回尾句 `helpers and judges too.`（同时把新技能行改短，body 4995/5000）④停手路径补「仓库自身 `skills/` 文件夹」（对齐设计稿）⑤`evals/check-skill/run.mjs` 域名守卫 `endsWith('example.com')` 会放过 `evil-example.com` → 改为 `host === 'example.com' || host.endsWith('.example.com')`（且小写化）⑥check-skill README「两条手测」实列三处 → 「三处手测」。Critic 实测：check-skill selftest 10 项 ok、routing selftest ok、validate/--prose ok、68+36+52 项测试过、validate-spec 15 技能 Valid、plugin 副本一致。
+- 收尾实跑（R3 修复后）：`b5021b2` 后 `validate --prose` ok；`npx eslint .` exit 0；routing selftest ok（router 4995/5000）；check-skill selftest ok；`node --test` 73/73（skill-lists/validate/voice/claude-plugin/readme-spec/workflows）；`build-claude-plugin --check` 重建后 current。
 - 复验后实跑（R2 后）：routing selftest 30 项 ok；eslint exit 0；`validate --prose` ok。
 - 收尾实跑（R3 后）：`validate --prose` ok；eslint 0；skill-lint ok；stamp/plugin --check ok；定向 191/191；routing selftest 30 项 ok（suite 15）；check-skill selftest 11 项 ok。
