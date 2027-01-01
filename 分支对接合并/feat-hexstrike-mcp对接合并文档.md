@@ -49,7 +49,7 @@
 
 | # | 步骤 | 谁 | 命令 / 动作 | 完成标志 |
 |---|---|---|---|---|
-| 1 | （可选）看分支差异 | 用户 / 执行者 | `git -C "C:/Users/<name>/Desktop/100x/.worktrees/hexstrike-mcp" diff b98ec31..HEAD --stat` | 20 个左右文件，+760 行左右（§3 数字） |
+| 1 | （可选）看分支差异 | 用户 / 执行者 | `git -C "C:/Users/<name>/Desktop/100x/.worktrees/hexstrike-mcp" diff b98ec31..HEAD --stat` | 20 files / +837 行（§3 实测） |
 | 2 | 用户回「合并」 | 用户 | 一句话 | 指令到达 |
 | 3 | 合并预演 + merge | 执行者 | `git merge-tree --write-tree --name-only feat/hexstrike-mcp main`（应 exit 0、其后无文件名）→ `git merge --no-ff feat/hexstrike-mcp` | merge commit 生成 |
 | 4 | 合并后门禁（全部 exit 0） | 执行者 | `node bin/100x.mjs validate`；`node bin/100x.mjs validate --prose`；`node --test test/mcp.test.mjs test/help.test.mjs test/validate.test.mjs test/claude-plugin.test.mjs test/no-personal-paths.test.mjs`；`npm run lint`；`npm run test:fast`（或 `npm test` 全量）；`node bin/100x.mjs verify status` | 全绿；见 §6 第 4 步完整命令 |
@@ -87,7 +87,7 @@
 
 `git diff --shortstat b98ec31..d82f291`：**13 files changed, 348 insertions(+), 4 deletions(-)**（实现提交）
 Critic 修复轮 + 台账 + 对接文档（`7c42e58`）：**8 files changed, 373 insertions(+), 9 deletions(-)**（含 `verify/red/mcp-envelope-per-call.txt` 与 `verify/mutation/mcp-envelope-per-call.txt` 两个台账产物）。
-收尾轮（`09f3a65` + 本提交，2027-01-01 第二轮）：`09f3a65` = **7 files changed, 179 insertions(+), 104 deletions(-)**（14 例测试、SDK e2e 证据 2 文件、台账 4 文件）；本提交 = 对接文档重写（前后对比 + §0.5 完整计划 + 收尾轮记录）。分支合计 `b98ec31..HEAD` 以合并前最后一次 `git diff --shortstat` 为准（约 22 files / +870 行）。
+收尾轮（`09f3a65` + 本提交，2027-01-01 第二轮）：`09f3a65` = **7 files changed, 179 insertions(+), 104 deletions(-)**（14 例测试、SDK e2e 证据 2 文件、台账 4 文件）；本提交 = 对接文档重写（前后对比 + §0.5 完整计划 + 收尾轮记录）。分支合计 `b98ec31..4fb9554` 实测：**20 files changed, 837 insertions(+), 4 deletions(-)**（其后仅本文档的数字微调提交）。
 
 | 类别 | 文件 | 变化 |
 |---|---|---|
