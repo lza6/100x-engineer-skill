@@ -159,6 +159,11 @@ function problemsOf(name, text) {
     if (!/run: npm run verify:static/.test(build)) out.push('pages.yml: the build job uploads without running verify:static');
     if (!/run: npm run verify:e2e/.test(build)) out.push('pages.yml: the build job deploys without running verify:e2e');
     if (!/run: npx playwright install --with-deps chromium/.test(build)) out.push('pages.yml: verify:e2e runs without installing Chromium');
+    const atInstall = build.indexOf('run: npx playwright install --with-deps chromium');
+    const atE2e = build.indexOf('run: npm run verify:e2e');
+    const atUpload = build.indexOf('upload-pages-artifact');
+    if (atInstall !== -1 && atE2e !== -1 && atInstall > atE2e) out.push('pages.yml: verify:e2e runs before Chromium is installed');
+    if (atE2e !== -1 && atUpload !== -1 && atE2e > atUpload) out.push('pages.yml: verify:e2e runs after the artifact upload');
     if (!/^concurrency:\n {2}group: pages\n {2}cancel-in-progress: false$/m.test(text)) out.push('pages.yml: no single pages concurrency group');
   }
   return out;
@@ -227,6 +232,14 @@ test('planted: a pages build without the e2e step or its Chromium, and a release
   const noCheck = release.replace('      - name: The CHANGELOG names the version being released\n        if: github.event_name == \'push\' && github.ref_type == \'tag\'\n        run: node scripts/release-check.mjs --tag "$GITHUB_REF_NAME"\n', '');
   assert.notEqual(noCheck, release, 'the plant changed the file');
   assert.match(problemsOf('release.yml', noCheck).join('\n'), /release\.yml: the tag build does not run release-check against the pushed tag/);
+  const e2eLine = '      - run: npm run verify:e2e\n';
+  const installLine = '      - run: npx playwright install --with-deps chromium\n';
+  const swapped = pages.replace(e2eLine, '').replace(installLine, `${e2eLine}${installLine}`);
+  assert.notEqual(swapped, pages, 'the plant changed the file');
+  assert.match(problemsOf('pages.yml', swapped).join('\n'), /pages\.yml: verify:e2e runs before Chromium is installed/);
+  const late = pages.replace(e2eLine, '').replace('          path: site/dist\n', `          path: site/dist\n${e2eLine}`);
+  assert.notEqual(late, pages, 'the plant changed the file');
+  assert.match(problemsOf('pages.yml', late).join('\n'), /pages\.yml: verify:e2e runs after the artifact upload/);
 });
 
 test('planted: a gitleaks run without its checksum, its full history or its config, and a dependency review that cannot fail, each fail the check', () => {
