@@ -378,6 +378,19 @@ test('--no-checks takes screenshots without findings', { skip }, () => {
   box.cleanup();
 });
 
+test('faded text is a weak contrast finding measured on the screenshot, and ink on paper stays quiet', { skip }, () => {
+  const box = sandbox();
+  const faded = shots([fixture('low-contrast.html'), '--viewports', '390x844'], box);
+  const findings = faded.json.viewports[0].states[0].findings.filter((f) => f.check === 'contrast');
+  assert.equal(findings.length, 1, JSON.stringify(faded.json.viewports[0].states[0].findings));
+  assert.equal(findings[0].severity, 'weak');
+  assert.ok(findings[0].text.startsWith('The fine print fades into the paper'), findings[0].text);
+  assert.match(findings[0].detail, /body text needs 4\.5:1/);
+  const clean = shots([fixture('clean.html'), '--viewports', '390x844'], box);
+  assert.equal(clean.json.viewports[0].states[0].findings.filter((f) => f.check === 'contrast').length, 0, 'black on white stays quiet');
+  box.cleanup();
+});
+
 test('inside a project the default output folder is .100x/shots/<label>', { skip }, () => {
   const box = sandbox();
   cli(['init', '--no-git'], { cwd: box.project, env: box.env });

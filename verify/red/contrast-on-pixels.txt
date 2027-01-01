@@ -1,0 +1,107 @@
+# made by 100x verify mutate
+# command: node --test test/pixel-contrast.test.mjs
+# defect: lib/pixel-contrast.mjs:6 number: 2 becomes 3
+# exit: 1
+# digest: 68729964673a29a8
+FAIL  contrast-on-pixels. a planted defect made the check fail at lib/pixel-contrast.mjs:6: number: 2 becomes 3 (exit 1)
+✖ decodePng reads the pixels of a screenshot back out (1.4142ms)
+✖ PNG rows under every scanline filter decode back to the same pixels (0.3745ms)
+✔ junk is refused instead of guessed at (0.503ms)
+✖ Black on white passes and gray on gray is a contrast finding (0.5838ms)
+✖ large text gets the 3:1 line, not the 4.5:1 line (1.2244ms)
+✖ a box smaller than the sampling floor, or off the picture, is skipped quietly (0.6083ms)
+✔ the WCAG ratio helpers agree with the standard numbers (0.1945ms)
+✖ glyph pixels in the text color are rejected before the ground is read (0.4888ms)
+✖ a dark patch under one line fails the weakest decile even when the median passes (0.819ms)
+ℹ tests 9
+ℹ suites 0
+ℹ pass 2
+ℹ fail 7
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 93.9846
+
+✖ failing tests:
+
+test at test\pixel-contrast.test.mjs:53:1
+✖ decodePng reads the pixels of a screenshot back out (1.4142ms)
+  Error: unsupported PNG: depth 8, color type 2, interlace 0
+      at decodePng (file://<project>/lib/pixel-contrast.mjs:34:58)
+      at TestContext.<anonymous> (file://<project>/test/pixel-contrast.test.mjs:55:17)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.start (node:internal/test_runner/test:1262:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17)
+
+test at test\pixel-contrast.test.mjs:113:1
+✖ PNG rows under every scanline filter decode back to the same pixels (0.3745ms)
+  Error: unsupported PNG: depth 8, color type 2, interlace 0
+      at decodePng (file://<project>/lib/pixel-contrast.mjs:34:58)
+      at TestContext.<anonymous> (file://<project>/test/pixel-contrast.test.mjs:115:17)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3)
+
+test at test\pixel-contrast.test.mjs:132:1
+✖ Black on white passes and gray on gray is a contrast finding (0.5838ms)
+  Error: unsupported PNG: depth 8, color type 2, interlace 0
+      at decodePng (file://<project>/lib/pixel-contrast.mjs:34:58)
+      at TestContext.<anonymous> (file://<project>/test/pixel-contrast.test.mjs:133:17)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+
+test at test\pixel-contrast.test.mjs:145:1
+✖ large text gets the 3:1 line, not the 4.5:1 line (1.2244ms)
+  Error: unsupported PNG: depth 8, color type 2, interlace 0
+      at decodePng (file://<project>/lib/pixel-contrast.mjs:34:58)
+      at TestContext.<anonymous> (file://<project>/test/pixel-contrast.test.mjs:147:17)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+
+test at test\pixel-contrast.test.mjs:156:1
+✖ a box smaller than the sampling floor, or off the picture, is skipped quietly (0.6083ms)
+  Error: unsupported PNG: depth 8, color type 2, interlace 0
+      at decodePng (file://<project>/lib/pixel-contrast.mjs:34:58)
+      at TestContext.<anonymous> (file://<project>/test/pixel-contrast.test.mjs:157:17)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+
+test at test\pixel-contrast.test.mjs:167:1
+✖ glyph pixels in the text color are rejected before the ground is read (0.4888ms)
+  Error: unsupported PNG: depth 8, color type 2, interlace 0
+      at decodePng (file://<project>/lib/pixel-contrast.mjs:34:58)
+      at TestContext.<anonymous> (file://<project>/test/pixel-contrast.test.mjs:170:17)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+
+test at test\pixel-contrast.test.mjs:174:1
+✖ a dark patch under one line fails the weakest decile even when the median passes (0.819ms)
+  Error: unsupported PNG: depth 8, color type 2, interlace 0
+      at decodePng (file://<project>/lib/pixel-contrast.mjs:34:58)
+      at TestContext.<anonymous> (file://<project>/test/pixel-contrast.test.mjs:177:17)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)

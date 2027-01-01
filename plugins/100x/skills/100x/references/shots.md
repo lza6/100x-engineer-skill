@@ -46,7 +46,7 @@ Make the seed hit every number the page can show at its longest. Coins at 1e45, 
 ## Reading the result
 
 - Broken is a real defect. Overflow, clipped text, text that sticks out of its chip or button (`spill`), a stretched or blurry canvas, a broken image, a console error, a failed step, a blank page. Fix all of them.
-- Weak is a guideline miss. Tap target under 44 px, text under 12 px on a phone, overlap, no viewport meta. Fix each or write one line saying why it stays.
+- Weak is a guideline miss. Tap target under 44 px, text under 12 px on a phone, overlap, no viewport meta, text contrast under the WCAG line (4.5:1 body, 3:1 large) on the ground the screenshot shows. Fix each or write one line saying why it stays.
 - Info is context, such as safe area use.
 - Counts come with totals. `matrix.md` states how many elements were looked at. A zero over very few elements means the check had little to look at.
 - Open `contact-sheet.png`, one image holding every shot with its counts, then open single screenshots for the smallest phone, the landscape phone and the widest desktop. Mechanical checks do not see a layout that is technically intact and plainly wrong.

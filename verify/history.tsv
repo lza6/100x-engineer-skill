@@ -2350,3 +2350,10 @@ ts	id	event	commit	hash	note	result
 2027-01-01T14:20:15Z	finding-detail-own	sync	d741c85	c421322b635fd663	review.mjs UI rubric gains the Template tells item (demolab P2-2); check green	holds
 2027-01-01T14:20:15Z	brief-forged-mark	sync	d741c85	50cd345ea4b1f06f	review.mjs UI rubric gains the Template tells item (demolab P2-2); check green	holds
 2027-01-01T14:20:16Z	triage-id-case	sync	d741c85	e3cc8a58ae3acee7	review.mjs UI rubric gains the Template tells item (demolab P2-2); check green	holds
+2027-01-01T15:44:05Z	contrast-on-pixels	add	8232c0a	df875eb56ed3d80b	The contrast check reads the saved screenshot's pixels: black ink on white passes at about 21:1, gray on gray is a weak contrast finding, large text needs 3:1 and body text 4.5:1, and malformed PNG input is refused	unchecked
+2027-01-01T15:44:05Z	contrast-on-pixels	run	8232c0a	df875eb56ed3d80b	exit 0, 0.2 s	holds
+2027-01-01T15:46:14Z	contrast-on-pixels	mutate	8232c0a	df875eb56ed3d80b	killed 133, survived 140, invalid 0. 273 planted. Report in verify/mutation/contrast-on-pixels.txt	killed 133 of 273
+2027-01-01T15:52:50Z	contrast-on-pixels	run	8232c0a	df875eb56ed3d80b	exit 0, 0.3 s	holds
+2027-01-01T15:52:51Z	contrast-on-pixels	sync	8232c0a	df875eb56ed3d80b	tests expanded: scanline filters, glyph rejection, worst-decile branch	holds
+2027-01-01T15:54:16Z	contrast-on-pixels	mutate	8232c0a	df875eb56ed3d80b	killed 172, survived 101, invalid 0. 273 planted. Report in verify/mutation/contrast-on-pixels.txt	killed 172 of 273
+2027-01-01T15:54:17Z	contrast-on-pixels	run	8232c0a	df875eb56ed3d80b	exit 0, 0.2 s	holds
