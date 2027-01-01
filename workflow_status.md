@@ -427,3 +427,18 @@
 | 清理 | worktree 已删（junction 先拆）；分支已删（was `1835213`）；~/.claude/skills/100x-audit 改链主仓；%TEMP% 残留已清 | `git worktree list` |
 | 发布 | 未发版 0.2.3；Actions 仍禁 | 对接文档 §9 |
 | 留痕 | 对接文档标已合并 + §6 合并记录；状态文件 `安全审计参考的结果计划指南.md` 补「已合并」；audit-history 同轮一节 | 本提交 |
+
+---
+
+# workflow_status.md — 合并 feat/write-denied-hint（2027-01-01）
+
+| 项 | 状态 | 证据 |
+|---|---|---|
+| 预演 + 合并 | merge-tree 对 main `d4ff32d` 树 `6bfcf0e3` exit 0 零冲突 → merge --no-ff **`d18146e`**（父 `d4ff32d`+`d017cbe`；5 文件 +356/−3） | `git log` |
+| 合并后适配 | `b935e19` 沙箱归因加 Claude Code（`CLAUDECODE` / `CLAUDE_CODE_SANDBOXED`；Codex 优先）；errors 12→15 例；CHANGELOG 同步 | 该 commit |
+| 合并后门禁 | validate + --prose ok；eslint 0；errors 15/15；readme-message ok；test:fast **1216 / 1163 pass / 0 fail / 53 skip**（404.8 s；首轮 2 fail = 文档示例路径占位用户名 `x`（`C:\Users\<x>\…`，不在白名单）→ 改 `you` 后 16/16 + 全量复跑） | 本轮输出 |
+| 台账 resync | `b29f93f`：13 行 install-lifecycle 行 stale（`lib/package-copy.mjs:193`）→ `verify/lifecycle.mjs` 是 POSIX 检查（Windows sh launcher 结构性 fail）→ WSL 满量搜索 1884 步 78.4 s 0 失败（1482 状态 / 108 doctor）→ 13 行 verify run + sync → `verify status` exit 0（111 holds + 5 waived，0 stale） | 该 commit |
+| 站点 | 无站点同步内容变化（lib/test/CHANGELOG/文档）→ gh-pages 不重建 | 对接文档 §6 |
+| 清理 | worktree `.worktrees/feat-write-denied-hint` 已删（junction 先拆）；分支已删（was `d017cbe`） | `git worktree list` |
+| 发布 | 未发版 0.2.3；Actions 仍禁 | 对接文档 §9 |
+| 留痕 | 对接文档标已合并 + §6 合并记录；状态文件 `设计品味参考的结果计划指南.md` 补「已合并」；audit-history 同轮一节 | 本提交 |

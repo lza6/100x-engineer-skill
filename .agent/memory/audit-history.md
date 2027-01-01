@@ -146,3 +146,12 @@
 - 站点：README + docs 改动 → build 49 页 ok → gh-pages `b5d3345`→`fd8ba29`（skills 13→14、commands 30→31、test files 96→97）→ verify-online 59/59。
 - 清理：worktree `Desktop/100x/.worktrees/security-audit-mode` 已删（junction 先拆）；分支已删（was `1835213`）；`~/.claude/skills/100x-audit` 改链主仓；%TEMP% 残留（x100-audit-bin、audit-e2e*、agentic-*）已清；未发版（0.2.3）。
 - 留痕：对接文档标已合并 + §6 合并记录；状态文件 `安全审计参考的结果计划指南.md` 已补「已合并」。
+
+## 2027-01-01 · 合并 feat/write-denied-hint（不可写报错指路 + Claude Code 沙箱适配）
+
+- merge `d18146e`（父 `d4ff32d` + `d017cbe`；5 文件 +356/−3；预演对 main `d4ff32d` 树 `6bfcf0e3` exit 0 零冲突）。分支 5 提交 `33d7d13`→`d017cbe`：`lib/errors.mjs` 报错分流（own 目录 → `X100_HOME` 逃生口；`CODEX_SANDBOX` → 沙箱归因 + 终端重跑；其余不变）+ `package-copy.mjs:193` `{ wayOut: false }` + errors 测试 4→12 例 + CHANGELOG；Critic 2 轮（Request Changes → Approve）。
+- 合并后追加（用户要求适配 Claude Code CLI）：`b935e19`——`sandboxHost()`：`CODEX_SANDBOX` → Codex；`CLAUDECODE` / `CLAUDE_CODE_SANDBOXED` → Claude Code；双置位 Codex 胜。errors 测试 12→15 例（+3；withEnv 默认剥 CLAUDECODE/CLAUDE_CODE_SANDBOXED 防会话串味）；CHANGELOG 同步。
+- 合并后门禁：validate + --prose ok；eslint 0；errors 15/15；readme-message --check ok；test:fast 首轮 1216/1161/2 fail/53——2 fail 同根因 = 对接文档示例路径的占位用户名写作单个 `x`（`C:\Users\<x>\…`，不在 no-personal-paths 白名单 `example/me/user/you/…` 里）+ test-select `--run` 用例下游→ 占位用户名 4 处改 `x`→`you`（`C:\Users\<x>\` → `C:\Users\you\`）→ 两文件 16/16 → 全量复跑 **1216 tests / 1163 pass / 0 fail / 53 skip**（404.8 s，exit 0）。
+- 台账 resync：合并后首跑 `verify status` exit 1 → `lib/package-copy.mjs:193` 让 13 行 install-lifecycle 台账 stale；`verify/lifecycle.mjs` 自述 POSIX 检查（Windows 上 sh launcher 结构性 fail）→ WSL（Ubuntu / node 22.23.2）满量搜索 **1884 步 78.4 s，0 失败**（1482 状态 / 108 次 doctor）→ 13 行 `verify run` + `verify sync --note` → `b29f93f` → `verify status` exit 0（111 holds + 5 waived，0 stale）。
+- 清理：worktree `.worktrees/feat-write-denied-hint` 已删（junction 先拆）；分支已删（was `d017cbe`）；gh-pages 不重建（无站点同步内容变化）；未发版（0.2.3）。
+- 留痕：对接文档标已合并 + §6 合并记录；状态文件 `设计品味参考的结果计划指南.md` 已补「已合并」。
