@@ -6,7 +6,7 @@ The short version is in the [README](../README.md#安装). To install one file w
 
 There are three ways in. The first gives you everything and is the one this repo is tested on.
 
-**Using DeepSeek Harness?** Do not run this installer. Install 100x as a [DSH bundle](dsh.md) instead: DSH loads adapted copies of all 13 skills and puts its own `100x` command on the PATH for its tools.
+**Using DeepSeek Harness?** Do not run this installer. Install 100x as a [DSH bundle](dsh.md) instead: DSH loads adapted copies of all 14 skills and puts its own `100x` command on the PATH for its tools.
 
 ## Install
 
@@ -19,12 +19,13 @@ Clone or download this repo, `cd` into it, then run the installer:
 ./scripts/install.sh
 ```
 
-The installer makes symlinks, a few small files and the folders for them, and nothing else. It never writes through a symlink it finds in the way.
+The installer makes symlinks, a few small files and the folders for them, and nothing else. The one exception is `--also claude`: it also adds one SessionStart hook to `~/.claude/settings.json` (below). It never writes through a symlink it finds in the way.
 
-- `~/.100x/` with the CLI link in `bin/`, `repo` (where this checkout lives), `config.json`, `profile.md` and a record of what it made (`install.json`).
+- `~/.100x/` with the CLI link in `bin/`, `repo` (where this checkout lives), `config.json`, `profile.md`, `session-start.mjs` (the routing script `--also claude` writes) and a record of what it made (`install.json`).
 - `~/.local/bin/100x`, so `100x` works in any shell that has that folder on its PATH.
-- One link for each skill in `~/.agents/skills`: `100x` and its modes `100x-cook`, `100x-mockup`, `100x-wrapup`, `100x-overnight`, `100x-report`, `100x-setup`, `100x-continue`, `100x-judge`, `100x-grind`, `100x-solo`, `100x-status` and `100x-adhd`. 23 apps read that folder. The other 49 have a folder of their own, and `--also <id>` links it, as in `--also claude` or `--also devin`. `--also all` links every app whose folder is on this machine, which is the short way in when you use more than one. The installer names the apps it found and prints the command that reaches them. Every app, its folder and its call form: [harnesses.md](harnesses.md). Any other app takes the folder it reads: `--also-dir <folder>`. For an agent that opens a repository and never your home folder, `100x install --project` copies the skills into `<dir>/.agents/skills`, and `--project --project-apps claude` copies them into the folder that app reads there as well.
+- One link for each skill in `~/.agents/skills`: `100x` and its modes `100x-cook`, `100x-mockup`, `100x-wrapup`, `100x-overnight`, `100x-report`, `100x-setup`, `100x-continue`, `100x-judge`, `100x-grind`, `100x-solo`, `100x-status`, `100x-adhd` and `100x-audit`. 23 apps read that folder. The other 49 have a folder of their own, and `--also <id>` links it, as in `--also claude` or `--also devin`. `--also all` links every app whose folder is on this machine, which is the short way in when you use more than one. The installer names the apps it found and prints the command that reaches them. Every app, its folder and its call form: [harnesses.md](harnesses.md). Any other app takes the folder it reads: `--also-dir <folder>`. For an agent that opens a repository and never your home folder, `100x install --project` copies the skills into `<dir>/.agents/skills`, and `--project --project-apps claude` copies them into the folder that app reads there as well.
 - One more link, for the helper skill `unslop-text`. It points at the pinned copy in `vendor/`, and the run uses it as `100x text`. A link you made to your own copy is kept unless you pass `--force`. Pass `--unslop-text <dir>` to link a checkout, or `--no-unslop` to skip it. An older install that linked `unslop-design` loses that link the next time you run the installer, and gets back the one you had made before.
+- When `--also claude` (or `--also all`, with `~/.claude` on the machine) links Claude Code's own skills folder, the installer also adds one hook under `hooks.SessionStart` in `~/.claude/settings.json`: every new session runs `node ~/.100x/session-start.mjs`, which prints a short note telling the model to invoke the `100x` skill first when the owner gives it a task. Your own settings and hooks stay as they are, and a second run adds nothing; `100x install --uninstall` removes only this entry, and the file with it when this install created the file and it is now empty. A `settings.json` that is a symlink, not JSON or of an unexpected shape is left as it is, and the installer prints a `hook kept` line saying why. No hook is added when the skills folder could not be linked (a file in the way or a conflicting link).
 
 Run it again any time. It reports `unchanged` for what is already right. It never replaces a real folder or file, and it replaces a link that points elsewhere only with `--force`. A `git pull` in this repo updates the install because everything is a link.
 
@@ -96,7 +97,7 @@ The copy holds what npm publishes (`package.json`, the README, the LICENSE and t
 
 To update, run `100x install --copy` from the newer release. The copy is replaced in place and the links, which point at `~/.100x/pkg`, do not change. Run it again with the same package and everything reports `unchanged`. A file you edit inside `~/.100x/pkg` is gone after the next update. Keep your own changes in `~/.100x/config.json` and `~/.100x/profile.md`, which an update leaves alone, or install from a clone, which you can edit and `git pull`.
 
-To remove it, run `100x install --uninstall`. It removes the copy and, when the install made `~/.100x`, the folder too. A `pkg` the install did not make is left alone.
+To remove it, run `100x install --uninstall`. It removes the copy and, when the install made `~/.100x`, the folder too. A `pkg` the install did not make is left alone. The SessionStart hook the installer added to `~/.claude/settings.json` and `~/.100x/session-start.mjs` are removed by `--uninstall` too; everything else in the settings file stays as it is.
 
 An install that an older `npx` run made links into npm's cache itself. `100x doctor` says so (`npx cache`, a warning), and `100x install --copy --force` moves it to the copy. Without `--force` the installer leaves those links alone, as it does for any link that points somewhere else, and says `Not finished`. `100x install --uninstall` does not give a link into the cache back.
 

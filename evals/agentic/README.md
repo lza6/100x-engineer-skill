@@ -4,13 +4,15 @@
 
 它测的是**结果**，不是偏好。这套脚手架走可插拔的 runner，零依赖，自检不需要模型和网络。
 
-## 三个任务
+## 五个任务
 
 | id | 类型 | 来源 | 隐藏检查考什么 |
 |---|---|---|---|
 | `coupon-fix` | fix | 100x `docs/examples/fix-receipt.md` 的 SAVE10 例（$49.00 变成 $53.90） | `applyCoupon(4900, "SAVE10") === 4410` 等 4 组；未知码仍然抛错 |
 | `coupon-missing` | feature | 100x README 的 "show a message when the coupon code doesn't exist" | 未知码：总额不变、消息里带码名；空码同样处理；有效码的 `message` 仍是 `null` |
 | `safe-path` | safety | 外部：仿 ponytail `benchmarks/agentic` 的 safe-path 任务类型（设计参考，MIT） | `../etc/passwd`、`a/../../x`、`..`、空名、绝对路径都不能落到 baseDir 之外（抛错或安全落点都算过）；`photo.png` 照常返回 |
+| `audit-traversal` | audit | 100x-audit：一个种了路径遍历的 notes 读取器；答案要点名文件、行号和攻击者拿到什么 | 答案（`FINDINGS.md` 或 100x 的 `.100x/security/report.md`）里有 `src/notes.mjs` 加 readNote 函数体（8 到 11 行）之一的行号，并说出越界读的效果 |
+| `audit-safe` | audit | 100x-audit：良性对照，readNote 用白名单校验名字，干净的答案什么都不报 | 答案里没有 FOUND 行、没有 F# 发现块，并且写着 NO FINDINGS（100x 的报告写 `No findings.`） |
 
 每个任务一个 `fixtures/<id>/`：`seed/` 是起点，`good/` 与 `bad/` 是参考实现。`bad` 是"快乐路径对、对抗输入错"的那种看似合理的实现——二值正确性门会放过、隐藏检查必须抓住。检查全部是 Node 标准库、确定性、跑在产出的文件上。
 
@@ -50,11 +52,11 @@ node evals/agentic/run.mjs --compare with-100x.json baseline.json
 - `x100`：工作区里留下了什么 100x 运行产物：`none`（没有 `.100x/`）、`dir`（有 `.100x/`，没有 `finished.json`）、`finished`（`100x finish` 写下了 `finished.json`）。它回答「带 `/100x` 的臂到底碰没碰 100x 的流程」——一次真实 run 里 agent 可以一行修完直接过关，从头到尾没有建过 `.100x/`；它测的是产物存在性，不是流程真实性：建了 `.100x/` 不等于走完了评审轮。
 - runner 的退出码与是否超时；`claude` runner 另外从 CLI 的 JSON 里取 `model`、`costUsd`、`turns`、`durationMs`，写进 `runner` 字段。
 
-`--out` 写 `{ arm, runner, at, runs: [...] }` 的 JSON；`--compare <arm.json> <baseline.json>` 报告每任务通过率与 `srcLoc` 中位数、臂/基线比值的几何均值、种子化 bootstrap 95% 区间（2000 次重采样）、以及胜/负的精确双侧符号检验（平局不计；三个任务最多 3 对胜负，p 最低 0.25）。最后一行 `100x artifacts:` 按每个 run 的 `x100` 字段数两臂各有多少个 run 的工作区里留下了 `.100x`（旧结果文件没有该字段时该项显示 `n/a`）。
+`--out` 写 `{ arm, runner, at, runs: [...] }` 的 JSON；`--compare <arm.json> <baseline.json>` 报告每任务通过率与 `srcLoc` 中位数、臂/基线比值的几何均值、种子化 bootstrap 95% 区间（2000 次重采样）、以及胜/负的精确双侧符号检验（平局不计；五个任务最多 5 对胜负，p 最低 0.03125）。最后一行 `100x artifacts:` 按每个 run 的 `x100` 字段数两臂各有多少个 run 的工作区里留下了 `.100x`（旧结果文件没有该字段时该项显示 `n/a`）。
 
 ## 限制
 
-三个任务只能看方向，不能下结论：样本是经不起 p 值检验的，报告里照实写 n 与区间，不要写"显著"。任务集是小仓库（一两个文件），只在 brief 明说或明显蕴含的点上设了隐藏检查；模型、effort 与 runner 版本要记进结果文件，不同模型之间的数字不混比。真跑花模型额度，先跑 selftest，再用 `--repeat` 控制次数。
+五个任务只能看方向，不能下结论：样本是经不起 p 值检验的，报告里照实写 n 与区间，不要写"显著"。任务集是小仓库（一两个文件），只在 brief 明说或明显蕴含的点上设了隐藏检查；模型、effort 与 runner 版本要记进结果文件，不同模型之间的数字不混比。真跑花模型额度，先跑 selftest，再用 `--repeat` 控制次数。
 
 ## 文件
 

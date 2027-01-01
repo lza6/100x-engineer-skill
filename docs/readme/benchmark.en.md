@@ -34,7 +34,7 @@ Three apps, each built twice by <agent and model> from the same sentence. The on
 
 ## Run the scaffold (evals/agentic)
 
-The section above is the hand-filled comparison. `evals/agentic/` is a small outcome benchmark that selftests offline: three tasks (two from the examples above, one external security task), each with a deterministic hidden check and good/bad references.
+The section above is the hand-filled comparison. `evals/agentic/` is a small outcome benchmark that selftests offline: five tasks (two from the examples above, one external security task, two 100x-audit detection and benign-control tasks), each with a deterministic hidden check and good/bad references.
 
 - Selftest (no model, no network; CI runs it every time): `node evals/agentic/run.mjs --selftest`
 - Real run (a logged-in headless CLI): `node evals/agentic/run.mjs --runner claude --arm baseline --out baseline.json`; for the skill arm put `AGENTIC_PREFIX=/100x` before the command and give `--arm` another name

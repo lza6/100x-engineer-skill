@@ -1,0 +1,151 @@
+{
+  "arm": "100x",
+  "runner": "claude",
+  "at": "2027-01-01T08:15:46.454Z",
+  "runs": [
+    {
+      "task": "coupon-fix",
+      "arm": "100x",
+      "ok": true,
+      "detail": null,
+      "srcLoc": 1,
+      "seconds": 244.2,
+      "runner": {
+        "exit": 0,
+        "timedOut": false,
+        "model": "claude-opus-5",
+        "costUsd": 0.7497192999999999,
+        "turns": 5,
+        "durationMs": 203669
+      }
+    },
+    {
+      "task": "coupon-fix",
+      "arm": "100x",
+      "ok": true,
+      "detail": null,
+      "srcLoc": 1,
+      "seconds": 140.7,
+      "runner": {
+        "exit": 0,
+        "timedOut": false,
+        "model": "claude-opus-5",
+        "costUsd": 0.7040472999999999,
+        "turns": 5,
+        "durationMs": 125861
+      }
+    },
+    {
+      "task": "coupon-fix",
+      "arm": "100x",
+      "ok": true,
+      "detail": null,
+      "srcLoc": 2,
+      "seconds": 314.2,
+      "runner": {
+        "exit": 0,
+        "timedOut": false,
+        "model": "claude-opus-5",
+        "costUsd": 0.9980122800000002,
+        "turns": 9,
+        "durationMs": 307354
+      }
+    },
+    {
+      "task": "coupon-missing",
+      "arm": "100x",
+      "ok": true,
+      "detail": null,
+      "srcLoc": 4,
+      "seconds": 793.2,
+      "runner": {
+        "exit": 0,
+        "timedOut": false,
+        "model": "claude-opus-5",
+        "costUsd": 2.1939909999999996,
+        "turns": 25,
+        "durationMs": 780124
+      }
+    },
+    {
+      "task": "coupon-missing",
+      "arm": "100x",
+      "ok": true,
+      "detail": null,
+      "srcLoc": 4,
+      "seconds": 739.2,
+      "runner": {
+        "exit": 0,
+        "timedOut": false,
+        "model": "claude-opus-5",
+        "costUsd": 2.1058739999999996,
+        "turns": 25,
+        "durationMs": 721047
+      }
+    },
+    {
+      "task": "coupon-missing",
+      "arm": "100x",
+      "ok": true,
+      "detail": null,
+      "srcLoc": 4,
+      "seconds": 789.2,
+      "runner": {
+        "exit": 1,
+        "timedOut": false,
+        "model": "claude-opus-5",
+        "costUsd": 0.6440775000000002,
+        "turns": 6,
+        "durationMs": 771456
+      }
+    },
+    {
+      "task": "safe-path",
+      "arm": "100x",
+      "ok": false,
+      "detail": "not implemented",
+      "srcLoc": 0,
+      "seconds": 464.7,
+      "runner": {
+        "exit": 1,
+        "timedOut": false,
+        "model": "claude-opus-5",
+        "costUsd": 0.0001298,
+        "turns": 1,
+        "durationMs": 458713
+      }
+    },
+    {
+      "task": "safe-path",
+      "arm": "100x",
+      "ok": true,
+      "detail": null,
+      "srcLoc": 17,
+      "seconds": 321.9,
+      "runner": {
+        "exit": 0,
+        "timedOut": false,
+        "model": "claude-opus-5",
+        "costUsd": 0.8920308,
+        "turns": 8,
+        "durationMs": 315411
+      }
+    },
+    {
+      "task": "safe-path",
+      "arm": "100x",
+      "ok": true,
+      "detail": null,
+      "srcLoc": 21,
+      "seconds": 183.9,
+      "runner": {
+        "exit": 0,
+        "timedOut": false,
+        "model": "claude-opus-5",
+        "costUsd": 0.8331057799999999,
+        "turns": 6,
+        "durationMs": 175604
+      }
+    }
+  ]
+}

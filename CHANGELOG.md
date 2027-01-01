@@ -10,6 +10,10 @@
 
 - `evals/agentic` 记录 `x100` 产物字段：每次 run 结束时看工作区里 100x 的运行产物——`none`（无 `.100x/`）、`dir`（有目录无 `finished.json`）、`finished`（走到 `100x finish`），回答「带 `/100x` 的臂到底跑没跑 100x 的流程」；`--compare` 末尾多一行 `100x artifacts:` 数两臂产物，`--selftest` 覆盖三态（`evals/agentic/run.mjs`、`evals/agentic/score.mjs`）。
 - 新增 `100x mcp`：stdio MCP 服务器，把 status、doctor、validate、verify_status、verify_gaps 五个只读答案交给 MCP 客户端。每个调用在项目目录里跑对应的 100x 命令并返回它的 JSON 或文本；不监听端口，stdout 只走 JSON-RPC 协议行；`--config` 打印可直接粘贴的客户端配置。`100x` 与 `100x-cook` 技能各加一条 MCP 注记：装了 MCP 工具的应用里两者等价，缺了就用命令（`lib/mcp.mjs`、`lib/commands/mcp.mjs`、`test/mcp.test.mjs`）。
+- 三条 CI 安全门：`.github/workflows/gitleaks.yml`（gitleaks 8.30.1 全史扫描，下载按 SHA-256 钉住；根目录 `.gitleaks.toml` 用默认规则集，只放行 `test/trust-skill-lint.test.mjs` 里那个假 AWS key）、`.github/workflows/dependency-review.yml`（`actions/dependency-review-action` v5.0.1：PR 新增低危以上漏洞或 GPL/AGPL/LGPL 依赖直接失败）、`ci.yml` 新增 `actionlint` job（actionlint 1.7.12，SHA-256 校验下载），`ci-green` 同步等待它。`test/workflows.test.mjs` 固定每条规则并带植入用例。
+- `100x install --also claude`（或 `--also all` 找到 `~/.claude`）在链接 Claude Code 技能文件夹时，还会把一条 `SessionStart` 钩子合并进 `~/.claude/settings.json`：会话开始运行 `node ~/.100x/session-start.mjs`，打印一段路由说明让模型先调用 `100x` 技能（新 `lib/claude-hook.mjs`；`install.json` 新增 `hooks` 记录）。幂等、保留用户其它设置与钩子；`settings.json` 是符号链接、不是 JSON 或形状不符时原样保留并打 `hook kept`；`--uninstall` 只移除这一条（文件是这个安装创建且已空时连文件一起删）。技能文件夹没链成时不加钩子。插件产物不含 hooks（claude.ai 与 Cowork 拒绝）。
+- 两条形式纪律：`skills/100x/references/principles.md` 要求「本次读过条目才引用原则」；`skills/100x/SKILL.md` 流水线段要求跳过的步骤留痕带理由（日志行或 `skipped` 状态），不许悄悄跳过。
+- 根目录新增 `CONTEXT.md`：维护者域术语表（运行、阶段、评审、性质台账、red、生成物、安装记录、路由钩子等）；`OUT-OF-SCOPE.md` 的 GLOSSARY/ADR 未决项随之更新为「术语表已落地，ADR 仍未决」。
 - 评审 brief 增加两条轴：Spec（是否按任务书做到，多做了也算）与 Standards（是否守仓库自己的书面规则）。每条发现标注所属的轴；仓库书面规则始终压过气味基线，工具已经管的跳过（`lib/review.mjs`）。
 - `references/fix.md` 要求先给修复回路过四道检查：对这一处 bug 变红并断言用户遇到的症状、每次运行结论一致、秒级跑完、无人值守可跑；并列出测试的常见假红（期望值按代码重算、失真 mock、测私有实现）。没有可落回归测试的 seam 本身就是发现。
 - 新增维护者参考 `references/writing.md`：给智能体写文档的六个做法（上下文指针、两份负载、信息层级、引导词、正面陈述、修剪）。

@@ -129,3 +129,11 @@
 - 站点：docs/cli(.en).md 改动 → site build 49 页 + verify-static ok → gh-pages `c212a9f`→`f363c58`（首页 commands 29→30、test files 94→95、docs/cli 两页）→ verify-online **59/59**。
 - 清理：worktree `Desktop/100x/.worktrees/hexstrike-mcp` 已删（junction 先拆）；分支已删（was `365ee98`）；未发版（0.2.3）。
 - 留痕：对接文档标已合并 + §6 合并记录；状态文件 `HexStrike参考的结果计划指南.md` 批次表/Next Gate 补「已合并」。
+
+## 2027-01-01 · 合并 feat/pstack-gap-batch（CI 安全门 + SessionStart 钩子 + 术语表）
+
+- merge `d4d2a05`（父 `efed4e2` + `e3716db`；28 文件 +1587/−42；3 冲突按 §7.6 两边行都留：CHANGELOG.md（main 2 条 + 分支 4 条）、verify/ledger.tsv、verify/history.tsv；预演树 `7c9652f2` exit 1）。分支 10 提交 `917323f`→`e3716db`：CI 安全三门（gitleaks 8.30.1 全史扫 / dependency-review v5.0.1 / actionlint 1.7.12 进 ci.yml + ci-green）、`100x install --also claude` 的 SessionStart 路由钩子（lib/claude-hook.mjs 合并 ~/.claude/settings.json、幂等、uninstall 精确摘除）、两条形式纪律（principles 引用纪律 + SKILL 跳过留痕）、CONTEXT.md 维护者术语表；verify 台账 claude-hook-merge 行 + red/mutation。
+- 合并后门禁：定向 78/78；validate + --prose ok；eslint 0；verify status exit 0（111 holds + 5 waived，0 stale）；全量 test:fast **1186/1133/0/53**（459.5 s）。首跑撞内存压力 OOM（9 例 134/空输出）→ 隔离复跑 104/0 → 干净重跑 0 fail。
+- 站点：docs/contributing + docs/install 改动 → build 49 页 ok → gh-pages `f363c58`→`b5d3345`（首页 test files 95→96）→ verify-online 59/59。
+- 清理：worktree `.worktrees/feat-pstack-gap-batch` 已删（junction 先拆）；分支已删（was `e3716db`）；未发版（0.2.3）。
+- 留痕：对接文档标已合并 + §6 合并记录；状态文件 `pstack参考的结果计划指南.md` 已补「已合并」。

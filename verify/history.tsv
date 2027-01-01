@@ -2137,3 +2137,81 @@ ts	id	event	commit	hash	note	result
 2027-01-01T06:19:17Z	mcp-envelope-per-call	run	11b6507	e15487ea6c45073d	exit 0, 6 s	holds
 2027-01-01T06:19:23Z	mcp-envelope-per-call	sync	11b6507	e15487ea6c45073d	added the stderr envelope test after seed-2 survivor triage (14 tests)	holds
 2027-01-01T06:21:41Z	mcp-envelope-per-call	mutate	11b6507	e15487ea6c45073d	killed 22 (1 by a timeout), survived 2, invalid 0. 24 planted of 311 possible, seed 2. Report in verify/mutation/mcp-envelope-per-call.txt	killed 22 of 24
+2027-01-01T05:54:59Z	claude-hook-merge	add	b98ec31	c37c2c3f49633595	Adding the SessionStart hook to a Claude settings object or file never changes a setting, hook group or entry it did not write: add is idempotent and answers present the second time, remove hands the owner's settings back key for key, and a settings shape or file the code cannot handle is left exactly as it was	unchecked
+2027-01-01T05:55:00Z	claude-hook-merge	run	b98ec31	c37c2c3f49633595	exit 0, 0.2 s	holds
+2027-01-01T05:59:39Z	claude-hook-merge	mutate	b98ec31	c37c2c3f49633595	killed 196, survived 46, invalid 0. 242 planted. Report in verify/mutation/claude-hook-merge.txt	killed 196 of 242
+2027-01-01T06:02:58Z	release-pin	run	b98ec31	8ae7b4d03951fb8a	exit 0, 1.3 s	holds
+2027-01-01T06:02:59Z	release-dispatch	run	b98ec31	03404c6ecd28d574	exit 0, 0.6 s	holds
+2027-01-01T06:03:00Z	claude-hook-merge	run	b98ec31	c37c2c3f49633595	exit 0, 0.3 s	holds
+2027-01-01T06:03:34Z	release-pin	sync	b98ec31	8ae7b4d03951fb8a	test/workflows.test.mjs grew the gitleaks and dependency-review rules; the pin-check tests are unchanged and pass	holds
+2027-01-01T06:03:35Z	release-dispatch	sync	b98ec31	03404c6ecd28d574	test/workflows.test.mjs grew the gitleaks and dependency-review rules; the release workflow is unchanged and its test passes	holds
+2027-01-01T06:03:35Z	claude-hook-merge	sync	b98ec31	c37c2c3f49633595	new row: the hook merge checker; verify mutate planted compare defects in lib/claude-hook.mjs and the check caught them	holds
+2027-01-01T06:10:28Z	survives-wipe	run	2101bcd	62dfab17b3602ca8	exit 0, 252.8 s	holds
+2027-01-01T06:14:41Z	survives-wipe	sync	2101bcd	62dfab17b3602ca8	lifecycle row re-run after the SessionStart hook change: the steps without --also claude touch no settings file, every property still holds (WSL Ubuntu, node 22)	holds
+2027-01-01T06:14:41Z	no-cache-links	run	2101bcd	62dfab17b3602ca8	exit 0, 0.1 s	holds
+2027-01-01T06:14:42Z	no-cache-links	sync	2101bcd	62dfab17b3602ca8	lifecycle row re-run after the SessionStart hook change: the steps without --also claude touch no settings file, every property still holds (WSL Ubuntu, node 22)	holds
+2027-01-01T06:14:42Z	links-into-copy	run	2101bcd	62dfab17b3602ca8	exit 0, 0.1 s	holds
+2027-01-01T06:14:42Z	links-into-copy	sync	2101bcd	62dfab17b3602ca8	lifecycle row re-run after the SessionStart hook change: the steps without --also claude touch no settings file, every property still holds (WSL Ubuntu, node 22)	holds
+2027-01-01T06:14:42Z	copy-whole	run	2101bcd	62dfab17b3602ca8	exit 0, 0.1 s	holds
+2027-01-01T06:14:42Z	copy-whole	sync	2101bcd	62dfab17b3602ca8	lifecycle row re-run after the SessionStart hook change: the steps without --also claude touch no settings file, every property still holds (WSL Ubuntu, node 22)	holds
+2027-01-01T06:14:42Z	clone-leaves-pkg	run	2101bcd	62dfab17b3602ca8	exit 0, 0.1 s	holds
+2027-01-01T06:14:43Z	clone-leaves-pkg	sync	2101bcd	62dfab17b3602ca8	lifecycle row re-run after the SessionStart hook change: the steps without --also claude touch no settings file, every property still holds (WSL Ubuntu, node 22)	holds
+2027-01-01T06:14:43Z	dry-run-writes-nothing	run	2101bcd	62dfab17b3602ca8	exit 0, 0.1 s	holds
+2027-01-01T06:14:43Z	dry-run-writes-nothing	sync	2101bcd	62dfab17b3602ca8	lifecycle row re-run after the SessionStart hook change: the steps without --also claude touch no settings file, every property still holds (WSL Ubuntu, node 22)	holds
+2027-01-01T06:14:43Z	rerun-changes-nothing	run	2101bcd	62dfab17b3602ca8	exit 0, 0.1 s	holds
+2027-01-01T06:14:43Z	rerun-changes-nothing	sync	2101bcd	62dfab17b3602ca8	lifecycle row re-run after the SessionStart hook change: the steps without --also claude touch no settings file, every property still holds (WSL Ubuntu, node 22)	holds
+2027-01-01T06:14:43Z	uninstall-restores	run	2101bcd	62dfab17b3602ca8	exit 0, 0.1 s	holds
+2027-01-01T06:14:44Z	uninstall-restores	sync	2101bcd	62dfab17b3602ca8	lifecycle row re-run after the SessionStart hook change: the steps without --also claude touch no settings file, every property still holds (WSL Ubuntu, node 22)	holds
+2027-01-01T06:14:44Z	keeps-owners-files	run	2101bcd	62dfab17b3602ca8	exit 0, 0.1 s	holds
+2027-01-01T06:14:44Z	keeps-owners-files	sync	2101bcd	62dfab17b3602ca8	lifecycle row re-run after the SessionStart hook change: the steps without --also claude touch no settings file, every property still holds (WSL Ubuntu, node 22)	holds
+2027-01-01T06:14:44Z	writes-only-its-roots	run	2101bcd	62dfab17b3602ca8	exit 0, 0.1 s	holds
+2027-01-01T06:14:44Z	writes-only-its-roots	sync	2101bcd	62dfab17b3602ca8	lifecycle row re-run after the SessionStart hook change: the steps without --also claude touch no settings file, every property still holds (WSL Ubuntu, node 22)	holds
+2027-01-01T06:14:44Z	failed-copy-leaves-old-install	run	2101bcd	62dfab17b3602ca8	exit 0, 0.1 s	holds
+2027-01-01T06:14:44Z	failed-copy-leaves-old-install	sync	2101bcd	62dfab17b3602ca8	lifecycle row re-run after the SessionStart hook change: the steps without --also claude touch no settings file, every property still holds (WSL Ubuntu, node 22)	holds
+2027-01-01T06:14:45Z	uninstall-twice-changes-nothing	run	2101bcd	62dfab17b3602ca8	exit 0, 0.1 s	holds
+2027-01-01T06:14:45Z	uninstall-twice-changes-nothing	sync	2101bcd	62dfab17b3602ca8	lifecycle row re-run after the SessionStart hook change: the steps without --also claude touch no settings file, every property still holds (WSL Ubuntu, node 22)	holds
+2027-01-01T06:14:45Z	ends-honestly	run	2101bcd	62dfab17b3602ca8	exit 0, 0.1 s	holds
+2027-01-01T06:14:45Z	ends-honestly	sync	2101bcd	62dfab17b3602ca8	lifecycle row re-run after the SessionStart hook change: the steps without --also claude touch no settings file, every property still holds (WSL Ubuntu, node 22)	holds
+2027-01-01T06:32:10Z	claude-hook-merge	run	bb7595a	d1bbc29b0ceaaed1	exit 0, 0.3 s	holds
+2027-01-01T06:32:11Z	claude-hook-merge	sync	bb7595a	d1bbc29b0ceaaed1	hook checker: the placeholder home path in the checker is now an allowed placeholder, the property is unchanged and the check passes	holds
+2027-01-01T07:28:01Z	claude-hook-merge	mutate	4901d0d	adfc95f2208219c8	killed 199, survived 43, invalid 0. 242 planted. Report in verify/mutation/claude-hook-merge.txt	killed 199 of 242
+2027-01-01T07:30:16Z	claude-hook-merge	run	4901d0d	adfc95f2208219c8	exit 0, 0.2 s	holds
+2027-01-01T07:30:16Z	claude-hook-merge	sync	4901d0d	adfc95f2208219c8	review fixes: checker now models dry-run add/remove and an unreadable path; mutation re-ran 242 edits, 199 killed 82.2%, the three real survivors the Critic named are caught; the check passes	holds
+2027-01-01T07:34:18Z	survives-wipe	run	e20e471	8f222f9e96ab5dcd	exit 0, 154.1 s	holds
+2027-01-01T07:36:53Z	survives-wipe	sync	e20e471	8f222f9e96ab5dcd	lifecycle row re-run after the review fix to lib/install.mjs (the --project hook gate): the lifecycle steps pass no --also claude, every property still holds (WSL Ubuntu, node 22)	holds
+2027-01-01T07:36:53Z	no-cache-links	run	e20e471	8f222f9e96ab5dcd	exit 0, 0 s	holds
+2027-01-01T07:36:53Z	no-cache-links	sync	e20e471	8f222f9e96ab5dcd	lifecycle row re-run after the review fix to lib/install.mjs (the --project hook gate): the lifecycle steps pass no --also claude, every property still holds (WSL Ubuntu, node 22)	holds
+2027-01-01T07:36:53Z	links-into-copy	run	e20e471	8f222f9e96ab5dcd	exit 0, 0.1 s	holds
+2027-01-01T07:36:53Z	links-into-copy	sync	e20e471	8f222f9e96ab5dcd	lifecycle row re-run after the review fix to lib/install.mjs (the --project hook gate): the lifecycle steps pass no --also claude, every property still holds (WSL Ubuntu, node 22)	holds
+2027-01-01T07:36:53Z	copy-whole	run	e20e471	8f222f9e96ab5dcd	exit 0, 0.1 s	holds
+2027-01-01T07:36:54Z	copy-whole	sync	e20e471	8f222f9e96ab5dcd	lifecycle row re-run after the review fix to lib/install.mjs (the --project hook gate): the lifecycle steps pass no --also claude, every property still holds (WSL Ubuntu, node 22)	holds
+2027-01-01T07:36:54Z	clone-leaves-pkg	run	e20e471	8f222f9e96ab5dcd	exit 0, 0 s	holds
+2027-01-01T07:36:54Z	clone-leaves-pkg	sync	e20e471	8f222f9e96ab5dcd	lifecycle row re-run after the review fix to lib/install.mjs (the --project hook gate): the lifecycle steps pass no --also claude, every property still holds (WSL Ubuntu, node 22)	holds
+2027-01-01T07:36:54Z	dry-run-writes-nothing	run	e20e471	8f222f9e96ab5dcd	exit 0, 0.1 s	holds
+2027-01-01T07:36:55Z	dry-run-writes-nothing	sync	e20e471	8f222f9e96ab5dcd	lifecycle row re-run after the review fix to lib/install.mjs (the --project hook gate): the lifecycle steps pass no --also claude, every property still holds (WSL Ubuntu, node 22)	holds
+2027-01-01T07:36:55Z	rerun-changes-nothing	run	e20e471	8f222f9e96ab5dcd	exit 0, 0.1 s	holds
+2027-01-01T07:36:55Z	rerun-changes-nothing	sync	e20e471	8f222f9e96ab5dcd	lifecycle row re-run after the review fix to lib/install.mjs (the --project hook gate): the lifecycle steps pass no --also claude, every property still holds (WSL Ubuntu, node 22)	holds
+2027-01-01T07:36:55Z	uninstall-restores	run	e20e471	8f222f9e96ab5dcd	exit 0, 0 s	holds
+2027-01-01T07:36:55Z	uninstall-restores	sync	e20e471	8f222f9e96ab5dcd	lifecycle row re-run after the review fix to lib/install.mjs (the --project hook gate): the lifecycle steps pass no --also claude, every property still holds (WSL Ubuntu, node 22)	holds
+2027-01-01T07:36:55Z	keeps-owners-files	run	e20e471	8f222f9e96ab5dcd	exit 0, 0 s	holds
+2027-01-01T07:36:55Z	keeps-owners-files	sync	e20e471	8f222f9e96ab5dcd	lifecycle row re-run after the review fix to lib/install.mjs (the --project hook gate): the lifecycle steps pass no --also claude, every property still holds (WSL Ubuntu, node 22)	holds
+2027-01-01T07:36:55Z	writes-only-its-roots	run	e20e471	8f222f9e96ab5dcd	exit 0, 0 s	holds
+2027-01-01T07:36:56Z	writes-only-its-roots	sync	e20e471	8f222f9e96ab5dcd	lifecycle row re-run after the review fix to lib/install.mjs (the --project hook gate): the lifecycle steps pass no --also claude, every property still holds (WSL Ubuntu, node 22)	holds
+2027-01-01T07:36:56Z	failed-copy-leaves-old-install	run	e20e471	8f222f9e96ab5dcd	exit 0, 0 s	holds
+2027-01-01T07:36:56Z	failed-copy-leaves-old-install	sync	e20e471	8f222f9e96ab5dcd	lifecycle row re-run after the review fix to lib/install.mjs (the --project hook gate): the lifecycle steps pass no --also claude, every property still holds (WSL Ubuntu, node 22)	holds
+2027-01-01T07:36:56Z	uninstall-twice-changes-nothing	run	e20e471	8f222f9e96ab5dcd	exit 0, 0 s	holds
+2027-01-01T07:36:56Z	uninstall-twice-changes-nothing	sync	e20e471	8f222f9e96ab5dcd	lifecycle row re-run after the review fix to lib/install.mjs (the --project hook gate): the lifecycle steps pass no --also claude, every property still holds (WSL Ubuntu, node 22)	holds
+2027-01-01T07:36:56Z	ends-honestly	run	e20e471	8f222f9e96ab5dcd	exit 0, 0 s	holds
+2027-01-01T07:36:56Z	ends-honestly	sync	e20e471	8f222f9e96ab5dcd	lifecycle row re-run after the review fix to lib/install.mjs (the --project hook gate): the lifecycle steps pass no --also claude, every property still holds (WSL Ubuntu, node 22)	holds
+2027-01-01T10:05:57Z	msg-locale	run	5516b50	f2774ca358452892	exit 0, 2.4 s	holds
+2027-01-01T10:06:01Z	brief-boundary	run	5516b50	e5ba5e2518e081c1	exit 0, 11.1 s	holds
+2027-01-01T10:06:13Z	brief-markers	run	5516b50	5fd01db75d5c13e5	exit 0, 7.1 s	holds
+2027-01-01T10:06:21Z	finding-detail-own	run	5516b50	086ba3c87d395456	exit 0, 1.8 s	holds
+2027-01-01T10:06:24Z	brief-forged-mark	run	5516b50	721d65403d704fa3	exit 0, 9.3 s	holds
+2027-01-01T10:06:34Z	triage-id-case	run	5516b50	76cb1aefa352e5d7	exit 0, 1.5 s	holds
+2027-01-01T10:07:22Z	msg-locale	sync	5516b50	f2774ca358452892	read the security-audit merge diff: test/voice.test.mjs fixture wording changed (100x-audit counts); lib/report.mjs untouched; locale line logic unchanged; check passes	holds
+2027-01-01T10:07:23Z	brief-boundary	sync	5516b50	e5ba5e2518e081c1	read lib/review.mjs diff (5da3a4a judge security rubric 5th rule + Ruled out section whitelist, e472422 CRLF + 64KB fixes); brief assembly and the boundary rule text unchanged; check passes	holds
+2027-01-01T10:07:24Z	brief-markers	sync	5516b50	5fd01db75d5c13e5	read lib/review.mjs diff from the security-audit merge (parser whitelist gained the Ruled out line); marker forging logic unchanged; check passes	holds
+2027-01-01T10:07:26Z	finding-detail-own	sync	5516b50	086ba3c87d395456	read lib/review.mjs diff (Format adds Ruled out; DETAIL_LINE reads the same detail lines); recipe check findings passes	holds
+2027-01-01T10:07:27Z	brief-forged-mark	sync	5516b50	721d65403d704fa3	read lib/review.mjs + test/rounds.test.mjs diff from the security-audit merge; quote-a-mark-line logic unchanged; check passes	holds
+2027-01-01T10:07:28Z	triage-id-case	sync	5516b50	76cb1aefa352e5d7	read lib/review.mjs + test/review.test.mjs diff (Ruled out parse, CRLF findings); parseTriage and the lowercase id case unchanged; check passes	holds
