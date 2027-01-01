@@ -2210,3 +2210,10 @@ ts	id	event	commit	hash	note	result
 2027-01-01T10:17:04Z	rules-sync-manifest	run	63f4745	3b6f8e48479ef0a9	exit 0, 6.3 s	holds
 2027-01-01T10:17:11Z	rules-sync-manifest	sync	63f4745	3b6f8e48479ef0a9	survivor triage: added id-list, empty dir, manifest shape, read-only message, dryRun field, first-line diff and file-project cases; then mutate 24 of 24 killed, seed 1	holds
 2027-01-01T10:20:09Z	waived-lib-commands-index-mjs	amend	63f4745		by hand: the waived text now names the rules command; waived rows ignore the covers hash	waived
+2027-01-01T10:58:06Z	rules-sync-manifest	run	c26f6e4	7f2e435d61cc6bea	exit 0, 9.2 s	holds
+2027-01-01T10:58:15Z	rules-sync-manifest	sync	c26f6e4	7f2e435d61cc6bea	Critic round 1 Approve with 5 MINOR: newline-only diff note, read-only pre-check before backups, temp cleanup on failed rename, file-where-folder refusal, linked rule files read; 4 new cases, 20 tests pass	holds
+2027-01-01T11:01:10Z	rules-sync-manifest	mutate	c26f6e4	7f2e435d61cc6bea	killed 20 (1 by a timeout), survived 4, invalid 0. 24 planted of 496 possible, seed 1. Report in verify/mutation/rules-sync-manifest.txt	killed 20 of 24
+2027-01-01T11:08:16Z	rules-sync-manifest	mutate	c26f6e4	6d1b431424d4ccd0	killed 23 (2 by a timeout), survived 1, invalid 0. 24 planted of 496 possible, seed 1. Report in verify/mutation/rules-sync-manifest.txt	killed 23 of 24
+2027-01-01T11:13:29Z	rules-sync-manifest	mutate	c26f6e4	74b5c3b7929bfc9b	killed 24, survived 0, invalid 0. 24 planted of 496 possible, seed 1. Report in verify/mutation/rules-sync-manifest.txt	killed 24 of 24
+2027-01-01T11:14:06Z	rules-sync-manifest	run	c26f6e4	74b5c3b7929bfc9b	exit 0, 15.5 s	holds
+2027-01-01T11:14:22Z	rules-sync-manifest	sync	c26f6e4	74b5c3b7929bfc9b	round 2 survivors: files:null manifest shape, exact diff block tie order, backup stamp format, first-line minus-before-plus order; mutate 24 of 24 killed, seed 1	holds
