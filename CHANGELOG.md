@@ -9,6 +9,7 @@
 ### 新增
 
 - `evals/agentic` 记录 `x100` 产物字段：每次 run 结束时看工作区里 100x 的运行产物——`none`（无 `.100x/`）、`dir`（有目录无 `finished.json`）、`finished`（走到 `100x finish`），回答「带 `/100x` 的臂到底跑没跑 100x 的流程」；`--compare` 末尾多一行 `100x artifacts:` 数两臂产物，`--selftest` 覆盖三态（`evals/agentic/run.mjs`、`evals/agentic/score.mjs`）。
+- 新增 `100x mcp`：stdio MCP 服务器，把 status、doctor、validate、verify_status、verify_gaps 五个只读答案交给 MCP 客户端。每个调用在项目目录里跑对应的 100x 命令并返回它的 JSON 或文本；不监听端口，stdout 只走 JSON-RPC 协议行；`--config` 打印可直接粘贴的客户端配置。`100x` 与 `100x-cook` 技能各加一条 MCP 注记：装了 MCP 工具的应用里两者等价，缺了就用命令（`lib/mcp.mjs`、`lib/commands/mcp.mjs`、`test/mcp.test.mjs`）。
 - 评审 brief 增加两条轴：Spec（是否按任务书做到，多做了也算）与 Standards（是否守仓库自己的书面规则）。每条发现标注所属的轴；仓库书面规则始终压过气味基线，工具已经管的跳过（`lib/review.mjs`）。
 - `references/fix.md` 要求先给修复回路过四道检查：对这一处 bug 变红并断言用户遇到的症状、每次运行结论一致、秒级跑完、无人值守可跑；并列出测试的常见假红（期望值按代码重算、失真 mock、测私有实现）。没有可落回归测试的 seam 本身就是发现。
 - 新增维护者参考 `references/writing.md`：给智能体写文档的六个做法（上下文指针、两份负载、信息层级、引导词、正面陈述、修剪）。

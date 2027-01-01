@@ -2124,3 +2124,16 @@ ts	id	event	commit	hash	note	result
 2026-12-31T19:11:31Z	triage-id-case	sync	a4dd67b	3ec40dc5272fa559	read lib/review.mjs: parseTriage untouched; triage now prints quote warnings only when quoting; check passes	holds
 2027-01-01T03:31:05Z	release-dispatch	run	df57daf	299f1c9caf53fda0	exit 0, 3.2 s	holds
 2027-01-01T03:31:39Z	release-dispatch	sync	df57daf	299f1c9caf53fda0	read d9546e9 in .github/workflows/release.yml: tag release body now comes from docs/releases/<tag>.md when present (--notes-file), --generate-notes otherwise, plus a checkout step with persist-credentials false; the workflow_dispatch path that only reports the checksum is unchanged; test/workflows.test.mjs unchanged since last sync; check passes	holds
+2027-01-01T05:33:46Z	mcp-envelope-per-call	add	d82f291	17bd8531fce07409	A request with an id gets one line back carrying the same id, in the order lines arrived; a notification gets no line; every tools/call answer is one envelope whose ok is exitCode === 0, carrying the JSON result or the text output of the command the tool names, and nothing is cached between calls.	unchecked
+2027-01-01T05:33:46Z	mcp-envelope-per-call	run	d82f291	17bd8531fce07409	exit 0, 2.4 s	holds
+2027-01-01T05:36:03Z	mcp-envelope-per-call	mutate	d82f291	17bd8531fce07409	killed 15 (2 by a timeout), survived 9, invalid 0. 24 planted of 311 possible, seed 1. Report in verify/mutation/mcp-envelope-per-call.txt	killed 15 of 24
+2027-01-01T05:39:02Z	mcp-envelope-per-call	run	d82f291	663adea391b7ca6d	exit 0, 6.6 s	holds
+2027-01-01T05:39:09Z	mcp-envelope-per-call	sync	d82f291	663adea391b7ca6d	E2E pins version, content type and doctor after survivor triage; 10 tests pass	holds
+2027-01-01T05:39:09Z	waived-lib-commands-index-mjs	waive	d82f291		The command registry: one import and one array entry name the mcp command; test/help.test.mjs pins that every command sits in exactly one help group and test/mcp.test.mjs runs the command end to end	waived
+2027-01-01T05:42:02Z	mcp-envelope-per-call	mutate	d82f291	663adea391b7ca6d	killed 19 (2 by a timeout), survived 5, invalid 0. 24 planted of 311 possible, seed 1. Report in verify/mutation/mcp-envelope-per-call.txt	killed 19 of 24
+2027-01-01T06:14:41Z	mcp-envelope-per-call	run	11b6507	ae6d714f52b66523	exit 0, 3.5 s	holds
+2027-01-01T06:14:45Z	mcp-envelope-per-call	sync	11b6507	ae6d714f52b66523	added invalid-request, spawn-failure and output-error tests (13 tests total)	holds
+2027-01-01T06:17:01Z	mcp-envelope-per-call	mutate	11b6507	ae6d714f52b66523	killed 21 (1 by a timeout), survived 3, invalid 0. 24 planted of 311 possible, seed 2. Report in verify/mutation/mcp-envelope-per-call.txt	killed 21 of 24
+2027-01-01T06:19:17Z	mcp-envelope-per-call	run	11b6507	e15487ea6c45073d	exit 0, 6 s	holds
+2027-01-01T06:19:23Z	mcp-envelope-per-call	sync	11b6507	e15487ea6c45073d	added the stderr envelope test after seed-2 survivor triage (14 tests)	holds
+2027-01-01T06:21:41Z	mcp-envelope-per-call	mutate	11b6507	e15487ea6c45073d	killed 22 (1 by a timeout), survived 2, invalid 0. 24 planted of 311 possible, seed 2. Report in verify/mutation/mcp-envelope-per-call.txt	killed 22 of 24

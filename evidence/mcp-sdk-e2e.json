@@ -1,0 +1,23 @@
+{
+  "task_id": "mcp-sdk-e2e",
+  "status": "passed",
+  "timestamp": "2027-01-01T14:04:23+08:00",
+  "round": "feat/hexstrike-mcp 收尾：官方 @modelcontextprotocol/sdk 客户端真实连接 100x mcp",
+  "sdk": "@modelcontextprotocol/sdk 1.32.3 (installed in a temp dir, not a repo dependency)",
+  "command": "node client.mjs <worktree>/bin/100x.mjs <sandbox project>",
+  "sandbox": "temp dir project initialized with `100x init --json --no-git` (X100_HOME in temp home)",
+  "observed": {
+    "serverInfo": { "name": "100x", "version": "0.2.3" },
+    "tools": ["status", "doctor", "validate", "verify_status", "verify_gaps"],
+    "status": { "ok": true, "exitCode": 0, "stage": "0 Open" },
+    "verify_status": { "ok": false, "exitCode": 1, "output": "The ledger is empty. ..." },
+    "doctor": { "ok": false, "exitCode": 1, "checks": 21 },
+    "validate": { "ok": true, "exitCode": 0, "findings": 0 }
+  },
+  "notes": [
+    "The SDK ran its own initialize handshake and accepted the server's protocolVersion response.",
+    "listTools returned the five read-only tools with the expected names.",
+    "callTool returned one text content block per call; the envelope parsed as {ok, exitCode, result|output, stderr}.",
+    "doctor exits 1 in a sandbox home (missing ~/.100x install), which is a check result (ok false), not a tool error."
+  ]
+}
