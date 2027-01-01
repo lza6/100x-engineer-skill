@@ -137,6 +137,7 @@ At the end of every stage, update `.100x/STATE.md` (`Stage:`, `Next:`, `Open ris
 - **Children.** At most `subagents.atOnce` helpers at once, 1 by default. The cap never blocks a judge, which runs alone. Apart from judges, a child starts only from `100x-overnight` or for parallel versions, on the `target` that `100x config target overnight` prints. `100x ref apps "how many"` has the rest.
 - **Failure.** Say what failed in the log row, continue from the best truthful state. Three failed attempts at one thing means simplify it and move on. A needs-work verdict is a legitimate result.
 - **Companion skills.** `unslop-text` (copy) ships with 100x. Read its file once, and where it says `node <skill folder>/scripts/unslop.mjs` or `unslop`, run `100x text` with the same arguments: that is the pinned copy. `boneworks` makes game assets when it is installed.
+- **MCP.** Where the app exposes the 100x MCP tools (status, doctor, validate, verify_status, verify_gaps), each answers what the matching `100x` command answers and the two are interchangeable. A tool that is missing changes nothing: run the command.
 
 ## Where things are
 

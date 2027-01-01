@@ -37,6 +37,7 @@
 | `text` | 用 `vendor/` 中固定版本的 `unslop-text` 对文案做 lint 和检查。 |
 | `doctor` | 检查安装情况。 |
 | `validate` | 检查技能文件。`--prose` 还会运行 `unslop-text` lint。 |
+| `mcp` | 运行一个 stdio MCP 服务器，把 status、doctor、validate、verify_status、verify_gaps 五个只读答案交给 MCP 客户端；`--config` 打印可直接粘贴的客户端配置。 |
 
 ## 退出码
 

@@ -27,6 +27,7 @@ Messages to the owner follow `100x ref voice`: the answer first, one idea per li
    - No idea and no project: one line asking what to make. Create nothing.
    - A solo run (`run.json` says mode solo) cannot cook, because a fresh judge has to say it is ready. Say so in one line and stop.
 2. Follow the `100x` skill from Stage 0, as an app, with these changes at step 6.
+   - Where the app exposes the 100x MCP tools, the MCP note in the `100x` skill applies here too: each answers what the matching command answers, and either works.
    - Under Modifiers in `.100x/project.md` write `Mode: cook` and `Grind: yes`.
    - `100x config set review.grind true --local`, then `100x config preset full --local --keep-mine`.
    - `100x config set depth.max 0 --local`, unless the owner asked for extras. The product list is the scope, and nothing is built past it.
