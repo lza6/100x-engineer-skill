@@ -120,7 +120,7 @@ Read a stage's reference when you enter that stage, not before, and read each on
 
 With a fill clock (`100x clock` says use all the time) stage 8 waits. After stage 7 do rounds from `references/fill.md` until the work time is over. `100x finish` refuses before then.
 
-A skipped step is logged, never dropped quietly: whatever a guide lets you skip (core with `core.enabled` false, depth at 0, `quick-only`, a step that needs the owner in an unattended run, anything `no verification` turns off) is written down with its reason, in the log row or the `skipped` status the guide names.
+A skipped step is logged, not dropped quietly: what a guide lets you skip (core off, depth 0, `quick-only`, unattended steps, `no verification`) keeps its log row or `skipped` status, with the reason.
 
 At the end of every stage, update `.100x/STATE.md` (`Stage:`, `Next:`, `Open risks:`), close the asks that stage satisfied with evidence, commit, tag, log a row. Run `100x handoff check` (the app's reading if there is one; never estimate) and `references/handoff.md` on HANDOFF. Skip that check after stage 8. Config and the owner's number phrases set the numbers: `polish.passes`, `depth.max`, `core.enabled`, `variants.count`, `test.budget`, `subagents.atOnce`.
 
