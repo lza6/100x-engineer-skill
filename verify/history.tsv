@@ -2203,3 +2203,9 @@ ts	id	event	commit	hash	note	result
 2027-01-01T07:36:56Z	uninstall-twice-changes-nothing	sync	e20e471	8f222f9e96ab5dcd	lifecycle row re-run after the review fix to lib/install.mjs (the --project hook gate): the lifecycle steps pass no --also claude, every property still holds (WSL Ubuntu, node 22)	holds
 2027-01-01T07:36:56Z	ends-honestly	run	e20e471	8f222f9e96ab5dcd	exit 0, 0 s	holds
 2027-01-01T07:36:56Z	ends-honestly	sync	e20e471	8f222f9e96ab5dcd	lifecycle row re-run after the review fix to lib/install.mjs (the --project hook gate): the lifecycle steps pass no --also claude, every property still holds (WSL Ubuntu, node 22)	holds
+2027-01-01T10:10:34Z	release-pin	run	63f4745	09534a688f975bbb	exit 0, 2.3 s	holds
+2027-01-01T10:10:37Z	release-dispatch	run	63f4745	6c062f0df8157888	exit 0, 1.2 s	holds
+2027-01-01T10:10:38Z	mcp-envelope-per-call	run	63f4745	54bcf422884230b7	exit 0, 10.8 s	holds
+2027-01-01T10:11:38Z	release-pin	sync	63f4745	09534a688f975bbb	test/workflows.test.mjs only gained the pages/release rules and one planted test; the two release-pin tests are unchanged and pass on this branch	holds
+2027-01-01T10:11:39Z	release-dispatch	sync	63f4745	6c062f0df8157888	release.yml only gained the tag-gated release-check step in the build job; publish/npm jobs unchanged; 'builds in one job with read access' passes; release-check locally ok on v0.2.3 and fails on v9.9.9	holds
+2027-01-01T10:11:39Z	mcp-envelope-per-call	sync	63f4745	54bcf422884230b7	lib/mcp.mjs gained READ_ONLY annotations and the 2025-11-25 version echo/fallback; envelope and ordering semantics unchanged; node --test test/mcp.test.mjs passes	holds
