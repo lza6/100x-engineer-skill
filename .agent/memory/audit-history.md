@@ -162,3 +162,11 @@
 - 合并后门禁：agentic/skill selftest ok；guides:check 14 技能 ok；validate + --prose ok；定向 25/25；eslint（--ignore-pattern `.worktrees/**`）0（`npm run lint` 的 2 个错仅来自别会话 worktree 临时文件 `.worktrees/feat-bloodwright-engine/test/.tmp/flags-probe.mjs`）；test:fast **1223 / 1170 pass / 0 fail / 53 skip**（335.6 s，exit 0）；verify status exit 0（111 holds + 5 waived，0 stale）。
 - 清理：worktree `.worktrees/feat-compound-eval-isolation` 已删；分支已删（was `277422c`）；gh-pages 不重建（未动 site/、README，维持 `302e49e`）；未发版（0.2.3）。
 - 留痕：对接文档标已合并 + §6 合并记录；状态文件 `Compound参考的结果计划指南.md` 已补「已合并」。
+
+## 2027-01-02 · 合并 feat/startup-budget 与 feat/pack-smoke（OpenSpec 对标两批：CLI 懒加载 + 发版包冒烟）
+
+- merge **`defaab2`**（startup-budget；父 `442a24a` + `628c11a`；11 文件 +300/−18；预演树 `c263c11e` exit 1，冲突 `verify/ledger.tsv` + `verify/history.tsv` 追加型 → main 版 `claude-hook-merge` 行 + 分支 `waived-lib-commands-defs-mjs` 行；history 分支 waive 行按时间序在 main 125 行前）→ merge **`aac4738`**（pack-smoke；父 `defaab2` + `b21fddb`；6 文件 +314/−2；预演树 `87b8edd6` exit 1，冲突 `CHANGELOG.md` → main 5 行在前 + 分支 1 行接后）。startup-budget：`lib/commands/defs.mjs` 静态命令表 + `lib/cli.mjs` 按名懒加载 + `test/startup-modules.test.mjs` 模块预算（help 169→74ms 等）+ waive 行；pack-smoke：`scripts/pack-smoke.mjs`（npm pack → 临装 → bin --version/help/validate）+ 10 测试 + contributing 发布步骤一句。
+- 合并后门禁：startup 定向 13/13；pack-smoke 10/10 + 真跑 ok（`pack-smoke ok: 100x-engineer-skill-0.2.3.tgz installs and its bin answers --version (0.2.3), help and validate`）；validate + --prose ok；verify status exit 0（111 holds + 5 waived，0 stale）；eslint（--ignore-pattern `.worktrees/**`）0（`npm run lint` 2 错仍只来自别会话 worktree 临时文件）；全量 test:fast **1239 / 1186 pass / 0 fail / 53 skip**（199.3 s，exit 0；首跑撞系统 OOM `Zone Allocation failed` exit 134 → 隔离复跑 agentic-benchmark 9/9 → 重跑全绿）。
+- 并发插曲：合并期间 main checkout 有并发会话未提交改动（「重复纠正的写回口径」5 文件含 CHANGELOG）→ 临时 stash CHANGELOG 后合并、完成后 stash pop 恢复；随后该会话把改动挪到 `feat/brainmaxxing-profile-writeback` 并还原工作树；未提交他人改动。
+- 清理：worktree `.worktrees/feat-startup-budget`、`.worktrees/feat-pack-smoke` 已删；分支已删（was `628c11a`、`b21fddb`）；gh-pages 不重建（未动 site/）；未发版（0.2.3）。
+- 留痕：两份对接文档标已合并 + §6 合并记录；状态文件 `OpenSpec参考的结果计划指南.md` 已补「已合并」。

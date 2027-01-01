@@ -455,3 +455,18 @@
 | 清理 | worktree `.worktrees/feat-compound-eval-isolation` 已删；分支已删（was `277422c`） | `git worktree list` |
 | 发布 | 未发版 0.2.3；CHANGELOG 5 条留 `[Unreleased]` | 对接文档 §9 |
 | 留痕 | 对接文档标已合并 + §6 合并记录；状态文件 `Compound参考的结果计划指南.md` 补「已合并」；audit-history 同轮一节 | 本提交 |
+
+---
+
+# workflow_status.md — 合并 feat/startup-budget 与 feat/pack-smoke（2027-01-02）
+
+| 项 | 状态 | 证据 |
+|---|---|---|
+| 预演 + 合并 ① | startup-budget 对 main `442a24a` 树 `c263c11e` exit 1（`verify/ledger.tsv`、`verify/history.tsv` 追加型冲突）→ 解决（ledger：main 版 `claude-hook-merge` 行 + 分支 `waived-lib-commands-defs-mjs` 行；history：分支 waive 行按时间序在 main 125 行前）→ merge --no-ff **`defaab2`**（父 `442a24a`+`628c11a`；11 文件 +300/−18） | `git log` |
+| 预演 + 合并 ② | pack-smoke 对 main `defaab2` 树 `87b8edd6` exit 1（`CHANGELOG.md` 1 冲突）→ 解决（main 5 行在前 + 分支 1 行接后）→ merge --no-ff **`aac4738`**（父 `defaab2`+`b21fddb`；6 文件 +314/−2） | `git log` |
+| 合并后门禁 | startup 定向 13/13；pack-smoke 10/10 + 真跑 ok；validate + --prose ok；verify status exit 0（111 holds + 5 waived，0 stale）；eslint（--ignore-pattern `.worktrees/**`）0；全量 test:fast **1239 / 1186 pass / 0 fail / 53 skip**（199.3 s，exit 0；首跑撞系统 OOM `Zone Allocation failed` exit 134 → 隔离复跑 agentic-benchmark 9/9 → 重跑全绿） | 本轮输出 |
+| 并发改动 | 合并期间 main checkout 有并发会话未提交改动（「重复纠正的写回口径」5 文件含 CHANGELOG）挡路：临时 stash CHANGELOG → 合并 → stash pop 恢复；随后该会话自行把改动挪到分支 `feat/brainmaxxing-profile-writeback` 并还原工作树；本会话未提交/未改他人改动 | `git log --all` |
+| 站点 | 未动 site/ 与 README → gh-pages 不重建 | 对接文档 §6 |
+| 清理 | worktree `.worktrees/feat-startup-budget`、`.worktrees/feat-pack-smoke` 已删；分支已删（was `628c11a`、`b21fddb`） | `git worktree list` |
+| 发布 | 未发版 0.2.3；CHANGELOG 条目留 `[Unreleased]` | 对接文档 §9 |
+| 留痕 | 两份对接文档标已合并 + §6 合并记录；状态文件 `OpenSpec参考的结果计划指南.md` 补「已合并」；audit-history 同轮一节 | 本提交 |
