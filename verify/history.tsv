@@ -2164,3 +2164,29 @@ ts	id	event	commit	hash	note	result
 2027-01-01T07:28:01Z	claude-hook-merge	mutate	4901d0d	adfc95f2208219c8	killed 199, survived 43, invalid 0. 242 planted. Report in verify/mutation/claude-hook-merge.txt	killed 199 of 242
 2027-01-01T07:30:16Z	claude-hook-merge	run	4901d0d	adfc95f2208219c8	exit 0, 0.2 s	holds
 2027-01-01T07:30:16Z	claude-hook-merge	sync	4901d0d	adfc95f2208219c8	review fixes: checker now models dry-run add/remove and an unreadable path; mutation re-ran 242 edits, 199 killed 82.2%, the three real survivors the Critic named are caught; the check passes	holds
+2027-01-01T07:34:18Z	survives-wipe	run	e20e471	8f222f9e96ab5dcd	exit 0, 154.1 s	holds
+2027-01-01T07:36:53Z	survives-wipe	sync	e20e471	8f222f9e96ab5dcd	lifecycle row re-run after the review fix to lib/install.mjs (the --project hook gate): the lifecycle steps pass no --also claude, every property still holds (WSL Ubuntu, node 22)	holds
+2027-01-01T07:36:53Z	no-cache-links	run	e20e471	8f222f9e96ab5dcd	exit 0, 0 s	holds
+2027-01-01T07:36:53Z	no-cache-links	sync	e20e471	8f222f9e96ab5dcd	lifecycle row re-run after the review fix to lib/install.mjs (the --project hook gate): the lifecycle steps pass no --also claude, every property still holds (WSL Ubuntu, node 22)	holds
+2027-01-01T07:36:53Z	links-into-copy	run	e20e471	8f222f9e96ab5dcd	exit 0, 0.1 s	holds
+2027-01-01T07:36:53Z	links-into-copy	sync	e20e471	8f222f9e96ab5dcd	lifecycle row re-run after the review fix to lib/install.mjs (the --project hook gate): the lifecycle steps pass no --also claude, every property still holds (WSL Ubuntu, node 22)	holds
+2027-01-01T07:36:53Z	copy-whole	run	e20e471	8f222f9e96ab5dcd	exit 0, 0.1 s	holds
+2027-01-01T07:36:54Z	copy-whole	sync	e20e471	8f222f9e96ab5dcd	lifecycle row re-run after the review fix to lib/install.mjs (the --project hook gate): the lifecycle steps pass no --also claude, every property still holds (WSL Ubuntu, node 22)	holds
+2027-01-01T07:36:54Z	clone-leaves-pkg	run	e20e471	8f222f9e96ab5dcd	exit 0, 0 s	holds
+2027-01-01T07:36:54Z	clone-leaves-pkg	sync	e20e471	8f222f9e96ab5dcd	lifecycle row re-run after the review fix to lib/install.mjs (the --project hook gate): the lifecycle steps pass no --also claude, every property still holds (WSL Ubuntu, node 22)	holds
+2027-01-01T07:36:54Z	dry-run-writes-nothing	run	e20e471	8f222f9e96ab5dcd	exit 0, 0.1 s	holds
+2027-01-01T07:36:55Z	dry-run-writes-nothing	sync	e20e471	8f222f9e96ab5dcd	lifecycle row re-run after the review fix to lib/install.mjs (the --project hook gate): the lifecycle steps pass no --also claude, every property still holds (WSL Ubuntu, node 22)	holds
+2027-01-01T07:36:55Z	rerun-changes-nothing	run	e20e471	8f222f9e96ab5dcd	exit 0, 0.1 s	holds
+2027-01-01T07:36:55Z	rerun-changes-nothing	sync	e20e471	8f222f9e96ab5dcd	lifecycle row re-run after the review fix to lib/install.mjs (the --project hook gate): the lifecycle steps pass no --also claude, every property still holds (WSL Ubuntu, node 22)	holds
+2027-01-01T07:36:55Z	uninstall-restores	run	e20e471	8f222f9e96ab5dcd	exit 0, 0 s	holds
+2027-01-01T07:36:55Z	uninstall-restores	sync	e20e471	8f222f9e96ab5dcd	lifecycle row re-run after the review fix to lib/install.mjs (the --project hook gate): the lifecycle steps pass no --also claude, every property still holds (WSL Ubuntu, node 22)	holds
+2027-01-01T07:36:55Z	keeps-owners-files	run	e20e471	8f222f9e96ab5dcd	exit 0, 0 s	holds
+2027-01-01T07:36:55Z	keeps-owners-files	sync	e20e471	8f222f9e96ab5dcd	lifecycle row re-run after the review fix to lib/install.mjs (the --project hook gate): the lifecycle steps pass no --also claude, every property still holds (WSL Ubuntu, node 22)	holds
+2027-01-01T07:36:55Z	writes-only-its-roots	run	e20e471	8f222f9e96ab5dcd	exit 0, 0 s	holds
+2027-01-01T07:36:56Z	writes-only-its-roots	sync	e20e471	8f222f9e96ab5dcd	lifecycle row re-run after the review fix to lib/install.mjs (the --project hook gate): the lifecycle steps pass no --also claude, every property still holds (WSL Ubuntu, node 22)	holds
+2027-01-01T07:36:56Z	failed-copy-leaves-old-install	run	e20e471	8f222f9e96ab5dcd	exit 0, 0 s	holds
+2027-01-01T07:36:56Z	failed-copy-leaves-old-install	sync	e20e471	8f222f9e96ab5dcd	lifecycle row re-run after the review fix to lib/install.mjs (the --project hook gate): the lifecycle steps pass no --also claude, every property still holds (WSL Ubuntu, node 22)	holds
+2027-01-01T07:36:56Z	uninstall-twice-changes-nothing	run	e20e471	8f222f9e96ab5dcd	exit 0, 0 s	holds
+2027-01-01T07:36:56Z	uninstall-twice-changes-nothing	sync	e20e471	8f222f9e96ab5dcd	lifecycle row re-run after the review fix to lib/install.mjs (the --project hook gate): the lifecycle steps pass no --also claude, every property still holds (WSL Ubuntu, node 22)	holds
+2027-01-01T07:36:56Z	ends-honestly	run	e20e471	8f222f9e96ab5dcd	exit 0, 0 s	holds
+2027-01-01T07:36:56Z	ends-honestly	sync	e20e471	8f222f9e96ab5dcd	lifecycle row re-run after the review fix to lib/install.mjs (the --project hook gate): the lifecycle steps pass no --also claude, every property still holds (WSL Ubuntu, node 22)	holds
