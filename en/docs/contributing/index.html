@@ -47,7 +47,7 @@
 <p>The card GitHub shows when a link to this repository is unfurled is <code>docs/img/brand/social-preview.png</code>, drawn by <code>node scripts/social-card.mjs</code>. GitHub takes 1280 by 640 and no more than 1 MB, and has no API for it, so the upload is by hand in Settings; <code>test/social-card.test.mjs</code> holds the file to that size and to the words on it, so a rebuild that drifts fails in <code>npm test</code>.</p>
 <p>The picture of the report page at the top of this file is stamped with the page it was drawn from. <code>npm test</code> fails when the page changes and the picture does not. <code>node scripts/readme-picture.mjs &lt;page.html&gt;</code> redraws it from a page the command in the <code>morning</code> row above wrote, and stamps it.</p>
 <h2 id="the-trust-checks">The trust checks</h2>
-<p><code>ci-green</code> in <code>.github/workflows/ci.yml</code> is the one check to require in branch protection, and the <code>shield</code> ruleset on <code>main</code> requires it, together with one approving review. There is one maintainer, who can bypass the ruleset and does, so the approval rule is a record that a merge went around review, not a second pair of eyes. <code>ci-green</code> waits for <code>test</code>, <code>lint</code>, <code>skill-lint</code>, <code>scorecard</code> and <code>coderabbit</code>, and fails when one failed, was cancelled or was skipped (<code>scripts/ci-green.mjs</code>). What each one proves, and what it does not:</p>
+<p><code>ci-green</code> in <code>.github/workflows/ci.yml</code> is the one check to require in branch protection, and the <code>shield</code> ruleset on <code>main</code> requires it, together with one approving review. There is one maintainer, who can bypass the ruleset and does, so the approval rule is a record that a merge went around review, not a second pair of eyes. <code>ci-green</code> waits for <code>test</code>, <code>lint</code>, <code>skill-lint</code>, <code>actionlint</code>, <code>scorecard</code> and <code>coderabbit</code>, and fails when one failed, was cancelled or was skipped (<code>scripts/ci-green.mjs</code>). What each one proves, and what it does not:</p>
 <table>
 <thead>
 <tr>
@@ -68,6 +68,11 @@
 <td>that Snyk, Socket or Gen Agent Trust Hub pass. It is a guard, not a scanner</td>
 </tr>
 <tr>
+<td><code>actionlint</code></td>
+<td>every workflow under <code>.github/workflows/</code> passes actionlint 1.7.12 syntax, expression and shell checks (version and SHA-256 pinned in the job)</td>
+<td>that a third-party action a workflow uses is safe or needed, or that GitHub accepts the workflow. It is a linter, not a run</td>
+</tr>
+<tr>
 <td><code>scorecard</code></td>
 <td>OpenSSF Scorecard in local mode, on a clean export of the commit, meets the floors in <code>.github/scorecard-policy.json</code></td>
 <td>the checks that need GitHub’s API (branch protection, code review, SAST). The published result is judged by <code>audit-status</code></td>
@@ -79,7 +84,7 @@
 </tr>
 </tbody>
 </table>
-<p>The <code>fuzz</code> workflow (<code>.github/workflows/fuzz.yml</code>) is not one of those five, on purpose: its build image comes from <code>gcr.io</code> and moves, so a red run asks to be looked at and does not stop a merge. It runs the targets in <code>test/fuzz/</code> with <a href="https://google.github.io/clusterfuzzlite/">ClusterFuzzLite</a>: each one feeds a parser that reads text this repository did not write (a <code>SKILL.md</code>, a reviewer’s findings, a skills.sh answer, a deadline typed by the owner) with whatever bytes the fuzzer makes. A target fails on a throw or on an answer that breaks what the tool relies on. A pull request that touches <code>lib/</code>, <code>scripts/</code> or <code>test/fuzz/</code> gets two minutes, and every Monday gets ten. The build image gets only the files the targets load, named one by one in <code>.clusterfuzzlite/Dockerfile</code>, and <code>npm ci --ignore-scripts</code> installs Jazzer.js from its lock file; <code>test/fuzz-targets.test.mjs</code> runs every target from exactly those files, so a target that starts to read one more file fails in <code>npm test</code> first. Before the workflow was merged, a throwaway pull request put the front matter bug back, and the job went red on it, with the input, about 14 seconds into the run. It proves those parsers survive the inputs it tried. It does not prove they are correct for every input, and the targets run on the Node of the build image, not on the Node the tool asks for. Running the targets by hand before the workflow existed found three bugs, each now fixed and tested where the code lives: a front matter key named <code>constructor</code> was called a duplicate, a deadline of <code>99999999999999999999 days</code> came back as a date that is not a date, and a triage line that wrote <code>f2</code> in lowercase did not count for finding <code>F2</code>.</p>
+<p>The <code>fuzz</code> workflow (<code>.github/workflows/fuzz.yml</code>) is not one of those six, on purpose: its build image comes from <code>gcr.io</code> and moves, so a red run asks to be looked at and does not stop a merge. It runs the targets in <code>test/fuzz/</code> with <a href="https://google.github.io/clusterfuzzlite/">ClusterFuzzLite</a>: each one feeds a parser that reads text this repository did not write (a <code>SKILL.md</code>, a reviewer’s findings, a skills.sh answer, a deadline typed by the owner) with whatever bytes the fuzzer makes. A target fails on a throw or on an answer that breaks what the tool relies on. A pull request that touches <code>lib/</code>, <code>scripts/</code> or <code>test/fuzz/</code> gets two minutes, and every Monday gets ten. The build image gets only the files the targets load, named one by one in <code>.clusterfuzzlite/Dockerfile</code>, and <code>npm ci --ignore-scripts</code> installs Jazzer.js from its lock file; <code>test/fuzz-targets.test.mjs</code> runs every target from exactly those files, so a target that starts to read one more file fails in <code>npm test</code> first. Before the workflow was merged, a throwaway pull request put the front matter bug back, and the job went red on it, with the input, about 14 seconds into the run. It proves those parsers survive the inputs it tried. It does not prove they are correct for every input, and the targets run on the Node of the build image, not on the Node the tool asks for. Running the targets by hand before the workflow existed found three bugs, each now fixed and tested where the code lives: a front matter key named <code>constructor</code> was called a duplicate, a deadline of <code>99999999999999999999 days</code> came back as a date that is not a date, and a triage line that wrote <code>f2</code> in lowercase did not count for finding <code>F2</code>.</p>
 <p>When a check is red, open this first:</p>
 <ul>
 <li>
@@ -87,6 +92,9 @@
 </li>
 <li>
 <p><code>skill-lint</code>: run <code>node scripts/skill-lint.mjs</code>. Each line is <code>file:line rule: message</code>, and <code>why</code> says which scanner finding the rule guards.</p>
+</li>
+<li>
+<p><code>actionlint</code>: run <code>actionlint</code> (1.7.12; else download its release and check the checksum). With no file arguments it finds every workflow under <code>.github/workflows</code>, one <code>file:line:column: message</code> per finding.</p>
 </li>
 <li>
 <p><code>scorecard</code>: run <code>node scripts/trust.mjs --only scorecard</code>. The first line says which floor was missed.</p>
@@ -98,7 +106,7 @@
 <p><code>test</code>: open the failing leg of the matrix, and run <code>npm run test:fast</code> on your checkout.</p>
 </li>
 <li>
-<p><code>ci-green</code>: it is red because one of the five above is not green. Its first lines list each job and its result.</p>
+<p><code>ci-green</code>: it is red because one of the six above is not green. Its first lines list each job and its result.</p>
 </li>
 <li>
 <p><code>fuzz</code> (a separate workflow): a crash is reported with the input that caused it. To run a target by hand, work on a copy, because Jazzer.js cannot load a file that starts with <code>#!</code> and the build removes that line from <code>scripts/*.mjs</code> in its copy:</p>
