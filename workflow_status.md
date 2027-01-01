@@ -442,3 +442,16 @@
 | 清理 | worktree `.worktrees/feat-write-denied-hint` 已删（junction 先拆）；分支已删（was `d017cbe`） | `git worktree list` |
 | 发布 | 未发版 0.2.3；Actions 仍禁 | 对接文档 §9 |
 | 留痕 | 对接文档标已合并 + §6 合并记录；状态文件 `设计品味参考的结果计划指南.md` 补「已合并」；audit-history 同轮一节 | 本提交 |
+
+---
+
+# workflow_status.md — 合并 feat/compound-eval-isolation（2027-01-02）
+
+| 项 | 状态 | 证据 |
+|---|---|---|
+| 预演 + 合并 | merge-tree 对 main `01c9aed` 树 `288d59e7` exit 0 零冲突 → merge --no-ff **`75d4390`**（父 `01c9aed`+`277422c`；35 文件 +2398/−40；`skills/`、`plugins/` 零 diff） | `git log` |
+| 合并后门禁 | agentic + skill selftest ok；`guides:check` 14 技能 ok；validate + --prose ok；定向 25/25（agentic-benchmark / skill-eval / skill-guides / no-personal-paths / readme-spec 加命名守卫）；eslint（--ignore-pattern `.worktrees/**`）0；test:fast **1223 / 1170 pass / 0 fail / 53 skip**（335.6 s）；verify status exit 0（111 holds + 5 waived，0 stale） | 本轮输出 |
+| 站点 | 未动 site/ 与 README → gh-pages 维持 `302e49e`，不重建 | 对接文档 §6 |
+| 清理 | worktree `.worktrees/feat-compound-eval-isolation` 已删；分支已删（was `277422c`） | `git worktree list` |
+| 发布 | 未发版 0.2.3；CHANGELOG 5 条留 `[Unreleased]` | 对接文档 §9 |
+| 留痕 | 对接文档标已合并 + §6 合并记录；状态文件 `Compound参考的结果计划指南.md` 补「已合并」；audit-history 同轮一节 | 本提交 |

@@ -155,3 +155,10 @@
 - 台账 resync：合并后首跑 `verify status` exit 1 → `lib/package-copy.mjs:193` 让 13 行 install-lifecycle 台账 stale；`verify/lifecycle.mjs` 自述 POSIX 检查（Windows 上 sh launcher 结构性 fail）→ WSL（Ubuntu / node 22.23.2）满量搜索 **1884 步 78.4 s，0 失败**（1482 状态 / 108 次 doctor）→ 13 行 `verify run` + `verify sync --note` → `b29f93f` → `verify status` exit 0（111 holds + 5 waived，0 stale）。
 - 清理：worktree `.worktrees/feat-write-denied-hint` 已删（junction 先拆）；分支已删（was `d017cbe`）；gh-pages 不重建（无站点同步内容变化）；未发版（0.2.3）。
 - 留痕：对接文档标已合并 + §6 合并记录；状态文件 `设计品味参考的结果计划指南.md` 已补「已合并」。
+
+## 2027-01-02 · 合并 feat/compound-eval-isolation（评测隔离 + 技能评测骨架 + 技能指南 + 贡献契约）
+
+- merge `75d4390`（父 `01c9aed` + `277422c`；35 文件 +2398/−40；预演对 main `01c9aed` 树 `288d59e7` exit 0 零冲突；`skills/`、`plugins/` 零 diff）。分支 11 提交 `1c520b2`→`277422c`：claude runner 隔离（`--setting-sources project,local`、`CLAUDE_CODE_DISABLE_AUTO_MEMORY=1`、清父会话标记、settings env 透传、技能 staging、srcLoc 不计 `.claude/`；`AGENTIC_CLAUDE_SETTING_SOURCES` 回旧口径）+ 记录字段（requestedModel/requestedEffort/cliVersion/settingSources/stagedSkills）+ `evals/skill` 行为级评测骨架（lonely-word 场景、selftest）+ `docs/skills/` 14 技能指南页（`scripts/skill-guides.mjs`，`guides:check`）+ `contributing.yaml` 贡献契约 + `.agent/rules.md` §1 第 6 条 durable bar；隔离口径真跑 18 run 全过（≈$12.01，预算 $16.7）。
+- 合并后门禁：agentic/skill selftest ok；guides:check 14 技能 ok；validate + --prose ok；定向 25/25；eslint（--ignore-pattern `.worktrees/**`）0（`npm run lint` 的 2 个错仅来自别会话 worktree 临时文件 `.worktrees/feat-bloodwright-engine/test/.tmp/flags-probe.mjs`）；test:fast **1223 / 1170 pass / 0 fail / 53 skip**（335.6 s，exit 0）；verify status exit 0（111 holds + 5 waived，0 stale）。
+- 清理：worktree `.worktrees/feat-compound-eval-isolation` 已删；分支已删（was `277422c`）；gh-pages 不重建（未动 site/、README，维持 `302e49e`）；未发版（0.2.3）。
+- 留痕：对接文档标已合并 + §6 合并记录；状态文件 `Compound参考的结果计划指南.md` 已补「已合并」。
