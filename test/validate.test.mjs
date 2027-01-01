@@ -323,3 +323,26 @@ test('every row a skill tells the agent to log uses a phase the decisions guide 
   }
   assert.deepEqual(unlisted, [], 'a phase that is not in skills/100x/references/decisions.md');
 });
+
+test('entry docs: relative links resolve (code examples excluded) and byte budgets hold', () => {
+  const ok = repo(sandbox(), { extra: {
+    'AGENTS.md': '# A\n\nRead [the guide](docs/guide.md) and [the rules](.agent/rules.md).\n',
+    'docs/guide.md': '# Guide\n',
+    '.agent/rules.md': '# Rules\n\nSee [guide](../docs/guide.md).\n',
+    'CONTEXT.md': '# Glossary\n\nTerm: [the guide](docs/guide.md).\n',
+  } });
+  assert.deepEqual(rules(ok), []);
+
+  const dead = repo(sandbox(), { extra: { 'AGENTS.md': '# A\n\nRead [gone](docs/gone.md).\n' } });
+  assert.deepEqual(rules(dead), ['entry-link-missing']);
+
+  const examples = repo(sandbox(), { extra: {
+    'AGENTS.md': '# A\n\n```md\n[x](also/gone.md)\n```\n\nUse `[y](not/a/link.md)` for examples.\n',
+  } });
+  assert.deepEqual(rules(examples), [], 'links inside code fences and code spans are examples, not links');
+
+  const big = repo(sandbox(), { extra: { 'AGENTS.md': `# A\n\n${'x'.repeat(9000)}\n` } });
+  assert.deepEqual(rules(big), ['entry-budget']);
+
+  assert.equal(validateRepo(ROOT, { commands: commandNames, usages: commandUsages }).filter((f) => f.rule.startsWith('entry-')).length, 0);
+});

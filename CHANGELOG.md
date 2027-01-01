@@ -8,6 +8,7 @@
 
 ### 新增
 
+- `100x validate` 增加入口文档守卫：根 `AGENTS.md`、`.agent/rules.md`、`CONTEXT.md` 各有字节预算（8192 / 12288 / 12288，`lib/validate.mjs` 的 `ENTRY_BUDGET`），相对 Markdown 链接必须可达，代码块与行内 code 里的示例链接不计；违者报 `entry-budget` / `entry-link-missing`（`lib/validate.mjs`、`test/validate.test.mjs`）。
 - `evals/agentic` 的 `claude` runner 默认隔离：加 `--setting-sources project,local`、设 `CLAUDE_CODE_DISABLE_AUTO_MEMORY=1`、清父会话 `CLAUDE*` 环境标记，操作者用户级的 `CLAUDE.md`、rules、技能、settings 与 hooks 不再进入被测运行；`AGENTIC_CLAUDE_SETTING_SOURCES=user,project,local` 恢复旧口径。隔离后用户级技能不加载，`/100x` 前缀先把本仓 `skills/` 全套派进 `<工作区>/.claude/skills/`（`srcLoc` 不计 `.claude/` 下的源文件）；操作者 `settings.json` 的 `env` 块（凭证与模型路由）显式带进子进程。runner 记录新增 `requestedModel`、`requestedEffort`、`cliVersion`、`settingSources`、`stagedSkills`（`evals/agentic/runners/claude.mjs`、`evals/agentic/run.mjs`、`test/agentic-benchmark.test.mjs`）。
 - `evals/skill`：行为级技能评测骨架——场景模块（确定性检查 + rubric）、盲评包（anon id、arm 与工作区路径打码，`mapping.json` 分开存）、`--apply-grades` 按 arm 聚合 `report.json`、`--selftest` 零模型自检；首个场景 `lonely-word`（一个词的消息应当只问一个短问题）。`claude` runner 复用 `evals/agentic/runners/claude.mjs`，隔离与技能 staging 同口径（`evals/skill/run.mjs`、`test/skill-eval.test.mjs`）。
 - `docs/skills/`：每技能一页用户指南（13 页 + 索引），由 `node scripts/skill-guides.mjs` 从各 `SKILL.md` frontmatter 生成，`--check` 报过期，`npm run guides` / `npm run guides:check`；`test/skill-guides.test.mjs` 断言在同步与过期能被抓住。
