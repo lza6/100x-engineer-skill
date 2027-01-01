@@ -14,20 +14,7 @@
   },
   "blocks": [
     {
-      "component": "skyline",
-      "name": "100x",
-      "props": {
-        "mark": "100x",
-        "layout": "social",
-        "name": "100x Engineer Skill",
-        "tagline": {
-          "headline": "一句话进去，成品出来",
-          "credit": "MIT 开源 · 给编程智能体"
-        }
-      },
-      "look": {
-        "motion": "lively"
-      }
+      "markdown": "<p align=\"center\">\n  <img src=\"docs/img/brand/logo.jpg\" width=\"820\" alt=\"100x Engineer Skill 的标志 TF：两枚带电路纹路的米色立体字母 · 一句话进去，成品出来 · MIT 开源 · 给编程智能体\">\n</p>"
     },
     {
       "markdown": "<div align=\"center\">\n\n# 100x ENGINEER SKILL"
@@ -37,7 +24,7 @@
       "markdown": "<p align=\"center\">\n<a href=\"https://github.com/lza6/100x-engineer-skill/releases\" title=\"版本: {{release}} · beta\"><img src=\"docs/img/badges/release.svg\" alt=\"版本: {{release}} · beta\"></a>\n<a href=\"https://nodejs.org/\" title=\"node: ≥ 22\"><img src=\"docs/img/badges/node.svg\" alt=\"node: ≥ 22\"></a>\n<a href=\"LICENSE\" title=\"许可证: MIT\"><img src=\"docs/img/badges/license.svg\" alt=\"许可证: MIT\"></a>\n</p>"
     },
     {
-      "markdown": "*100x 让你的编程智能体把活干完*\n\n</div>\n\n你的智能体说已经做完了。你点了那个新按钮，却什么也没发生。\n\n**100x 让它把结果拿出来证明。** 它是给现有的编程智能体用的技能。它会按你的要求构建，像你一样实际使用，并且在能给你演示之前绝不会说“做完了”。\n\n**[放手让它做](#放手让它做)** · [快速上手](#快速上手) · [安装](#安装) · [更新](#更新) · [模式](#模式) · [文档](#文档)\n\n## 放手让它做\n\n```text\n/100x-cook a booking app for my barbershop\n```\n\n**说一句话，然后去忙别的**\n\n大多数智能体做到演示就停了。看着像那么回事，可陌生人一碰就露馅。`/100x-cook` 会弄清楚一个完整的预约应用需要什么，包括那些你没想到要提前说明的部分，然后把这些全都做出来。"
+      "markdown": "*100x 让你的编程智能体把活干完。一句话进去，成品出来。*\n\n</div>\n\n你的智能体说已经做完了。你点了那个新按钮，却什么也没发生。\n\n**100x 让它把结果拿出来证明。** 它是给现有编程智能体用的技能：按你的要求构建，像你一样实际使用，在能给你演示之前绝不会说“做完了”。\n\n**[放手让它做](#放手让它做)** · [快速上手](#快速上手) · [安装](#安装) · [更新](#更新) · [模式](#模式) · [文档](#文档) · [更新日志](CHANGELOG.md)\n\n## 放手让它做\n\n```text\n/100x-cook a booking app for my barbershop\n```\n\n**说一句话，然后去忙别的**\n\n大多数智能体做到演示就停了：看着像那么回事，可陌生人一碰就露馅。`/100x-cook` 会弄清楚一个完整的预约应用需要什么（包括那些你没想到要提前说明的部分），然后把这些全都做出来。"
     },
     {
       "row": [
@@ -263,10 +250,10 @@
       "markdown": "## 测试漏掉了什么\n\n从我们的付款示例里删掉整数检查，测试全都通过了。因为没有一项测试用到了非整数金额。\n\n我们对这个示例做了 95 处改动，一次试一处。原来的检查器抓到了 **95 处中的 77 处**。在改写检查时，我们已经知道它漏掉了哪些改动。新的检查器在同一组改动里抓到了 **95 处中的 95 处**。这说明我们补上了那些缺口，但并不能说明我们没试过的 bug 会怎样。\n\n[阅读实验](docs/verification.md#一次通过能掩盖什么) · [查看回归测试](test/property-checker-strength.test.mjs)\n\n<details>\n<summary>在克隆的仓库里重现这个失败<br>&nbsp;</summary>\n\n按原样运行这个示例。\n\n```sh\nnode skills/100x/assets/property-checker.mjs\n```\n\n复制一份那个文件。在副本里，从 `pay` 的实现中删掉 `!Number.isInteger(amount) ||`，模型保持不动。运行副本。留意 `FAIL  guard:pay` 和 `Steps: pay(1.5)` 这两行。\n\n</details>"
     },
     {
-      "markdown": "## 常见问题\n\n**我的智能体本来就能跑上好几个小时，为什么还要用这个？** 跑得久只是让模型一直忙着。它并没有告诉模型“做完”是什么意思，而且模型还是在给自己打分。`/100x-cook` 把这两样都补上了：一份产品需要什么的清单，还有一位必须点头的独立评审。\n\n**如果运行停下来了怎么办？** 等用量上限重置后，在同一个文件夹里用 `/100x-continue`。你的进度保存在 `.100x/STATE.md` 里。\n\n**我可以只用一个模型吗？** 可以。用 `/100x-solo` 时，构建者会以书面形式挑战自己的工作。报告里会写明没有其他人评审过。常规运行如果没有可用的评审者，会被标记为 `UNREVIEWED`。\n\n**检查通过就能证明应用完全正确吗？** 不能。穷举检查会遍历模型所有可达的状态。有界搜索会在达到上限时停下。抽样检查只覆盖它实际试过的那些情况。[如何解读结果](docs/verification.md)。\n\n**它会改动我的智能体设置吗？** 设置只会保存 100x 自己的配置，不会动你智能体的模型、推理强度和登录状态。对于一个还没有 `.100x/` 的项目，要在本地设置的话，`100x init` 会创建项目文件，必要时初始化 Git，并把 `.100x/` 加入 `.git/info/exclude`。"
+      "markdown": "## 常见问题\n\n**我的智能体本来就能跑上好几个小时，为什么还要用这个？** 跑得久只是让模型一直忙着。它并没有告诉模型“做完”是什么意思，而且模型还是在给自己打分。`/100x-cook` 把这两样都补上了：一份产品需要什么的清单，还有一位必须点头的独立评审。\n\n**如果运行停下来了怎么办？** 等用量上限重置后，在同一个文件夹里用 `/100x-continue`。你的进度保存在 `.100x/STATE.md` 里。\n\n**我可以只用一个模型吗？** 可以。用 `/100x-solo` 时，构建者会以书面形式挑战自己的工作。报告里会写明没有其他人评审过。常规运行如果没有可用的评审者，会被标记为 `UNREVIEWED`。\n\n**检查通过就能证明应用完全正确吗？** 不能。穷举检查会遍历模型所有可达的状态。有界搜索会在达到上限时停下。抽样检查只覆盖它实际试过的那些情况。[如何解读结果](docs/verification.md)。\n\n**它会改动我的智能体设置吗？** 设置只会保存 100x 自己的配置，不会动你智能体的模型、推理强度和登录状态。对于一个还没有 `.100x/` 的项目，要在本地设置的话，`100x init` 会创建项目文件，必要时初始化 Git，并把 `.100x/` 加入 `.git/info/exclude`。\n\n**能用 MCP 工具调用 100x 吗？** 可以。`100x mcp` 是一个 stdio MCP 服务器，把 status、doctor、validate、verify_status、verify_gaps 五个只读答案交给支持 MCP 的客户端；`100x mcp --config` 打印可直接粘贴的客户端配置。装了 MCP 工具的应用里，技能和它等价，缺了就用命令。"
     },
     {
-      "markdown": "## 文档\n\n在线站点：[lza6.github.io/100x-engineer-skill](https://lza6.github.io/100x-engineer-skill/)（中英双语）。\n\n| 页面 | 里面有什么 |\n|---|---|\n| [完整安装说明](docs/install.md) | 所有安装选项，以及安装程序涉及的每个文件 |\n| [支持的智能体](docs/harnesses.md) | 每个能加载 `SKILL.md` 的应用、它的技能文件夹，以及它如何调用技能 |\n| [使用 100x](docs/using.md) | 离开一晚、报告页面、辅助技能 |\n| [形式化验证](docs/verification.md) | 六项性质、台账、已验证是什么意思，以及各个模块如何组成一个系统 |\n| [流程与最终消息](docs/pipeline.md) | 每个步骤的完整说明，以及 `100x finish` 检查什么 |\n| [设置与套餐](docs/plans-and-setup.md) | 推荐的 Claude Code 设置、lite 预设，以及各套餐的配置方法 |\n| [设置项](docs/settings.md) | 所有配置键 |\n| [CLI 与文件布局](docs/cli.md) | 每个 `100x` 命令，以及文件存放的位置 |\n| [示例](docs/examples/stock-comparison-prompt.md) | [一次修复的真实回执](docs/examples/fix-receipt.md)、股票图表的完整提示词、[预算应用](docs/examples/budget-app-prompt.md)的提示词，以及[评审在这份 README 里发现了什么](docs/examples/readme-review.md) |\n| [反例对照](docs/anti-patterns.md) | 三个失败模式的 ❌/✅ 对照：智能体常怎么做，100x 怎么做 |\n| [深入参与贡献](docs/contributing.md) | 仓库的结构、每项 CI 检查能证明什么，以及如何测试你的改动 |\n| [设计说明](docs/design.md) | 100x 为什么这样设计 |\n| [安全](SECURITY.md) | 如何报告问题、工具会动你机器上的哪些东西，以及如何核对发布版本 |",
+      "markdown": "## 文档\n\n在线站点：[lza6.github.io/100x-engineer-skill](https://lza6.github.io/100x-engineer-skill/)（中英双语）。\n\n| 页面 | 里面有什么 |\n|---|---|\n| [更新日志](CHANGELOG.md) | 每次显著变更的中文记录：新增、变更、修复 |\n| [完整安装说明](docs/install.md) | 所有安装选项，以及安装程序涉及的每个文件 |\n| [支持的智能体](docs/harnesses.md) | 每个能加载 `SKILL.md` 的应用、它的技能文件夹，以及它如何调用技能 |\n| [使用 100x](docs/using.md) | 离开一晚、报告页面、辅助技能 |\n| [形式化验证](docs/verification.md) | 六项性质、台账、已验证是什么意思，以及各个模块如何组成一个系统 |\n| [流程与最终消息](docs/pipeline.md) | 每个步骤的完整说明，以及 `100x finish` 检查什么 |\n| [设置与套餐](docs/plans-and-setup.md) | 推荐的 Claude Code 设置、lite 预设，以及各套餐的配置方法 |\n| [设置项](docs/settings.md) | 所有配置键 |\n| [CLI 与文件布局](docs/cli.md) | 每个 `100x` 命令（含 `100x mcp` 只读 MCP 服务器），以及文件存放的位置 |\n| [示例](docs/examples/stock-comparison-prompt.md) | [一次修复的真实回执](docs/examples/fix-receipt.md)、股票图表的完整提示词、[预算应用](docs/examples/budget-app-prompt.md)的提示词，以及[评审在这份 README 里发现了什么](docs/examples/readme-review.md) |\n| [反例对照](docs/anti-patterns.md) | 三个失败模式的 ❌/✅ 对照：智能体常怎么做，100x 怎么做 |\n| [深入参与贡献](docs/contributing.md) | 仓库的结构、每项 CI 检查能证明什么，以及如何测试你的改动 |\n| [设计说明](docs/design.md) | 100x 为什么这样设计 |\n| [安全](SECURITY.md) | 如何报告问题、工具会动你机器上的哪些东西，以及如何核对发布版本 |",
       "name": "docs"
     },
     {

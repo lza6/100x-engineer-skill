@@ -54,7 +54,7 @@ test('the README can be rebuilt from the spec: every markdown block is in README
     const text = (block.markdown ?? '').replaceAll('{{release}}', version);
     if (text.trim()) assert.ok(readme.includes(text), 'a markdown block is not in README.md: ' + text.slice(0, 60));
   }
-  assert.ok(readme.includes(`${SPEC.dir}/100x.sm.svg`), 'the spec dir is the zh pictures folder the README uses');
+  assert.ok(readme.includes(`${SPEC.dir}/asked.svg`), 'the spec dir is the zh pictures folder the README uses');
 });
 
 test('the copy in the component blocks is the Chinese copy README.md shows', () => {

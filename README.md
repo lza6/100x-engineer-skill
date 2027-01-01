@@ -1,12 +1,7 @@
 <!-- Built with github-readmes. The pictures are generated files, edit the spec and build again. -->
 
 <p align="center">
-  <picture>
-    <source media="(prefers-reduced-motion: reduce) and (min-width: 760px)" srcset="docs/img/readme/zh/100x.lg.still.svg">
-    <source media="(prefers-reduced-motion: reduce)" srcset="docs/img/readme/zh/100x.sm.still.svg">
-    <source media="(min-width: 760px)" srcset="docs/img/readme/zh/100x.lg.svg">
-    <img src="docs/img/readme/zh/100x.sm.svg" width="100%" alt="100x Engineer Skill · 一句话进去，成品出来 · MIT 开源 · 给编程智能体 · Guy Fawkes 面具悬在夜晚的蓝色城市上空">
-  </picture>
+  <img src="docs/img/brand/logo.jpg" width="820" alt="100x Engineer Skill 的标志 TF：两枚带电路纹路的米色立体字母 · 一句话进去，成品出来 · MIT 开源 · 给编程智能体">
 </p>
 
 <div align="center">
@@ -19,15 +14,15 @@
 <a href="LICENSE" title="许可证: MIT"><img src="docs/img/badges/license.svg" alt="许可证: MIT"></a>
 </p>
 
-*100x 让你的编程智能体把活干完*
+*100x 让你的编程智能体把活干完。一句话进去，成品出来。*
 
 </div>
 
 你的智能体说已经做完了。你点了那个新按钮，却什么也没发生。
 
-**100x 让它把结果拿出来证明。** 它是给现有的编程智能体用的技能。它会按你的要求构建，像你一样实际使用，并且在能给你演示之前绝不会说“做完了”。
+**100x 让它把结果拿出来证明。** 它是给现有编程智能体用的技能：按你的要求构建，像你一样实际使用，在能给你演示之前绝不会说“做完了”。
 
-**[放手让它做](#放手让它做)** · [快速上手](#快速上手) · [安装](#安装) · [更新](#更新) · [模式](#模式) · [文档](#文档)
+**[放手让它做](#放手让它做)** · [快速上手](#快速上手) · [安装](#安装) · [更新](#更新) · [模式](#模式) · [文档](#文档) · [更新日志](CHANGELOG.md)
 
 ## 放手让它做
 
@@ -37,7 +32,7 @@
 
 **说一句话，然后去忙别的**
 
-大多数智能体做到演示就停了。看着像那么回事，可陌生人一碰就露馅。`/100x-cook` 会弄清楚一个完整的预约应用需要什么，包括那些你没想到要提前说明的部分，然后把这些全都做出来。
+大多数智能体做到演示就停了：看着像那么回事，可陌生人一碰就露馅。`/100x-cook` 会弄清楚一个完整的预约应用需要什么（包括那些你没想到要提前说明的部分），然后把这些全都做出来。
 
 <p align="center">
   <img src="docs/img/readme/zh/asked.svg" width="400" align="top" alt="你输入的内容 · 一个预约应用 · 给我的理发店用">
@@ -432,12 +427,15 @@ node skills/100x/assets/property-checker.mjs
 
 **它会改动我的智能体设置吗？** 设置只会保存 100x 自己的配置，不会动你智能体的模型、推理强度和登录状态。对于一个还没有 `.100x/` 的项目，要在本地设置的话，`100x init` 会创建项目文件，必要时初始化 Git，并把 `.100x/` 加入 `.git/info/exclude`。
 
+**能用 MCP 工具调用 100x 吗？** 可以。`100x mcp` 是一个 stdio MCP 服务器，把 status、doctor、validate、verify_status、verify_gaps 五个只读答案交给支持 MCP 的客户端；`100x mcp --config` 打印可直接粘贴的客户端配置。装了 MCP 工具的应用里，技能和它等价，缺了就用命令。
+
 ## 文档
 
 在线站点：[lza6.github.io/100x-engineer-skill](https://lza6.github.io/100x-engineer-skill/)（中英双语）。
 
 | 页面 | 里面有什么 |
 |---|---|
+| [更新日志](CHANGELOG.md) | 每次显著变更的中文记录：新增、变更、修复 |
 | [完整安装说明](docs/install.md) | 所有安装选项，以及安装程序涉及的每个文件 |
 | [支持的智能体](docs/harnesses.md) | 每个能加载 `SKILL.md` 的应用、它的技能文件夹，以及它如何调用技能 |
 | [使用 100x](docs/using.md) | 离开一晚、报告页面、辅助技能 |
@@ -445,7 +443,7 @@ node skills/100x/assets/property-checker.mjs
 | [流程与最终消息](docs/pipeline.md) | 每个步骤的完整说明，以及 `100x finish` 检查什么 |
 | [设置与套餐](docs/plans-and-setup.md) | 推荐的 Claude Code 设置、lite 预设，以及各套餐的配置方法 |
 | [设置项](docs/settings.md) | 所有配置键 |
-| [CLI 与文件布局](docs/cli.md) | 每个 `100x` 命令，以及文件存放的位置 |
+| [CLI 与文件布局](docs/cli.md) | 每个 `100x` 命令（含 `100x mcp` 只读 MCP 服务器），以及文件存放的位置 |
 | [示例](docs/examples/stock-comparison-prompt.md) | [一次修复的真实回执](docs/examples/fix-receipt.md)、股票图表的完整提示词、[预算应用](docs/examples/budget-app-prompt.md)的提示词，以及[评审在这份 README 里发现了什么](docs/examples/readme-review.md) |
 | [反例对照](docs/anti-patterns.md) | 三个失败模式的 ❌/✅ 对照：智能体常怎么做，100x 怎么做 |
 | [深入参与贡献](docs/contributing.md) | 仓库的结构、每项 CI 检查能证明什么，以及如何测试你的改动 |

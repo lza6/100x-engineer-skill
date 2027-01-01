@@ -1,12 +1,7 @@
 <!-- Built with github-readmes. The pictures are generated files, edit the spec and build again. -->
 
 <p align="center">
-  <picture>
-    <source media="(prefers-reduced-motion: reduce) and (min-width: 760px)" srcset="../img/readme/100x.lg.still.svg">
-    <source media="(prefers-reduced-motion: reduce)" srcset="../img/readme/100x.sm.still.svg">
-    <source media="(min-width: 760px)" srcset="../img/readme/100x.lg.svg">
-    <img src="../img/readme/100x.sm.svg" width="100%" alt="100x Engineer Skill. One sentence in, finished product out. Open source under MIT. Built for coding agents. The Guy Fawkes mask above a blue city at night.">
-  </picture>
+  <img src="../img/brand/logo.jpg" width="820" alt="The TF mark of 100x Engineer Skill: two beige 3D letters with circuit traces. One sentence in, finished product out. Open source under MIT. Built for coding agents.">
 </p>
 
 <div align="center">
