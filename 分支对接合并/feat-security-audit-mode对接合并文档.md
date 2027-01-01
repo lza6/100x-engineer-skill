@@ -62,7 +62,7 @@
 |---|---|
 | 仓库 | `lza6/100x-engineer-skill` |
 | 分支 | `feat/security-audit-mode` |
-| Worktree | `C:\Users\Administrator.DESKTOP-EGNE9ND\Desktop\100x\.worktrees\security-audit-mode` |
+| Worktree | `C:\Users\<name>\Desktop\100x\.worktrees\security-audit-mode` |
 | 基线（merge-base） | `main` @ `b98ec31222340326d753a93af348bbb88497017d`（2027-01-01 11:57:19 +0800） |
 | HEAD（写文档时） | `e30050ddcc25ff6faeb5f69e29daca4faf6081a0`（+ 本文档提交） |
 | 分支 commit 数 | 7 + 本文档提交（+ 合计修订提交） |
@@ -265,7 +265,7 @@
 | audit-traversal | 1/3 | 3/3（/100x-audit） | 415.4 / 227.6 s | $0.65 / $0.79 |
 | audit-safe | 3/3 | 3/3（/100x-audit） | 233.5 / 204.4 s | $0.88 / $0.89 |
 
-- 30 次里 3 次是 1 轮 exit 1、费用近 $0 的瞬时错误（基线 2、/100x 1）；去掉后唯一分叉是 audit-traversal（base 1/2 vs 3/3）。
+- 30 次里 2 次是 1 轮 exit 1、费用近 $0 的瞬时错误（基线 1、/100x 1）；另有 1 次基线 audit-traversal 6 轮 exit 1（$0.65，没写 FINDINGS.md）；去掉两次抖动后唯一分叉是 audit-traversal（base 1/2 vs 3/3）。
 - 100x 不更好的一处：coupon-missing 上 /100x 臂两次 25 轮、约 790 s、$2.1。
 - compare：geomean 1.31（95% CI 1.00..2.00），wins 0 losses 2，sign test p = 0.5。
 - 审计任务的 `/100x-audit` 臂没走 `100x audit` 流程（brief 驱动直写 FINDINGS.md，保留的工作区没有 .100x/security）；完整流程靠 §5.1 的 E2E 证。
@@ -274,7 +274,7 @@
 
 - **Round 1**（对 5 个提交、50 文件的 diff）：**Request Changes**。无 BLOCKER、无 MAJOR；7 个 MINOR（M1 中文 contributing 漏 fourteen；M2 英文镜像 5 处没跟 100x-audit/audit；M3 六个主流程应为七个；M4 benchmark.en.md 还写 three tasks；M5 `review-call --audit` 绕过 solo 锁而 review-run 拒绝；M6 单个 64–128 KB 文件会成超 64 KB 的单元；M7 findings.md 用 CRLF 时解析为 0 条）+ 8 个 NOTE（N1 重复 id/缺 severity 只是警告；N2 字段下限未写进 usage；N3 Ruled out 不下传下一轮；N4 测试缺口 7 条；N5 audit-traversal 检查会把「Refuted」里的命中算过；N6 cap 无理由；N7 审计 deadline 不看 clock；N8 review-run 状态措辞仍是 Judge）。
 - **修复**（`e472422` + `e30050d`）：M1–M7 全修；N2（usage 写字段下限）、N4（+5 条测试：CRLF、非 git、>64 KB 跳过、重复 id/verdict/空 verify、ask 拒写、solo 拒绝）、N5（auditPositive 截断 Refuted）、N8（Verifier 字样）；N6 理由写进 e472422 的提交说明；N1、N3、N7 有意保留并记入 §10。
-- **Round 2**：见 §5.5（复验结论）。
+- **Round 2**：**Approve**（同一只读子代理，对 `e30050d` 复验；第一轮 7 MINOR + N2/N4/N5/N8 全部确认关闭；新发现 1 个 MINOR：benchmark 段的瞬时错误计数写错，已修；残留 1 个 NOTE 已顺手修）。详见 §5.5。
 
 ### 5.4 定向复跑（Critic 修复后）
 
@@ -286,13 +286,18 @@
 
 ### 5.5 Critic 第二轮（复验结论）
 
-（见文末「Critic 复验记录」小节，由复验返回后填入。）
+- **结论：Approve**（同一只读子代理，对 `e30050d` 复验；未改任何文件）。
+- 第一轮 7 个 MINOR（M1–M7）与 N2/N4/N5/N6/N8 全部在文件里逐条确认关闭；N1/N3/N7 有意保留（§10）。
+- 复验跑的命令：`node --test test/audit.test.mjs test/review.test.mjs test/validate.test.mjs test/readme-spec.test.mjs test/readme-links.test.mjs test/agentic-benchmark.test.mjs` → 101/101；`node bin/100x.mjs validate --prose` ok；`node evals/agentic/run.mjs --selftest` ok；`git status` clean。第一次跑出现过一次 spawn 争用的偶发（review.test 的 JSON 截断），单跑与全跑均过，非分支缺陷。
+- **新发现 1 个 MINOR（已修）**：benchmark 段的瞬时错误计数写错（写成「3 次 1 轮、基线 2 次、去掉三次，基线 1/2」自相矛盾；实际是 2 次 1 轮近 $0 瞬时错误（基线 1、`/100x` 1）+ 1 次基线 audit-traversal 6 轮 exit 1、$0.65 的真实失败）。已改 spec block→README、`docs/i18n/README.en.md`、r2.md、本文档 §5.2 共 4 处。
+- 残留 1 个 NOTE（已顺手修）：`review-run --status`（不带 `--audit`）对 audit 记录仍说 Judge；`reviewStatus` 现返回 `role`，命令按 `out.role === 'audit'` 显示 Verifier。
+- 关闭状态：无未关闭的 BLOCKER / MAJOR / MINOR。
 
 ---
 
 ## 6. 合并步骤
 
-在主 checkout（`C:\Users\Administrator.DESKTOP-EGNE9ND\Desktop\100x\100x-engineer-skill`）执行；未得用户指令不执行。
+在主 checkout（`C:\Users\<name>\Desktop\100x\100x-engineer-skill`）执行；未得用户指令不执行。
 
 ```bash
 # 0) 确认主 checkout 状态（只读）。并发会话的未跟踪/已改文件不参与合并。
@@ -323,9 +328,9 @@ cd site && npm run build && node scripts/verify-static.mjs && cd ..
 git push origin main
 
 # 6) 清理（可选，等确认合并已提交后）
-git worktree remove "C:/Users/Administrator.DESKTOP-EGNE9ND/Desktop/100x/.worktrees/security-audit-mode"
+git worktree remove "C:/Users/<name>/Desktop/100x/.worktrees/security-audit-mode"
 git branch -d feat/security-audit-mode
-cmd //c "rmdir C:\Users\Administrator.DESKTOP-EGNE9ND\.claude\skills\100x-audit"   # 删 junction（E2E 用）
+cmd //c "rmdir C:\Users\<name>\.claude\skills\100x-audit"   # 删 junction（E2E 用）
 # %TEMP%\x100-audit-bin 可删（E2E 的 PATH shim）
 # 合并后 100x-audit 技能已在主仓 skills/，重跑 `100x install` 或把 ~/.claude/skills/100x-audit 重新链到主仓即可
 ```

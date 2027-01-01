@@ -75,7 +75,7 @@
 | 用时（30 次中位） | 234 秒 | 322 秒（`/100x` 三个任务）· 216 秒（`/100x-audit` 两个任务） |
 | 花费（各臂合计） | $11.88（15 次） | $9.12（9 次）· $5.24（6 次） |
 
-30 次运行里 3 次是只跑了 1 轮就以退出码 1 结束、费用近 $0 的瞬时错误（基线 2 次、`/100x` 臂 1 次，任务没做）；去掉这三次，两臂唯一的分叉在 `audit-traversal`：基线 1/2，`/100x-audit` 3/3（基线的另一次失败是 6 轮后退出码 1，没留下 `FINDINGS.md`）。100x 不更好的一处：`coupon-missing` 上 `/100x` 臂两次各 25 轮、约 790 秒、$2.1（基线约 200 秒、$0.79），`/100x` 的流程更重。两个审计任务在 `/100x-audit` 臂里按 brief 直接写 `FINDINGS.md` 作答，没走 `100x audit` 的流程；走完整流程的实跑记在 [evals/agentic/results/2027-01-01-claude-r2.md](evals/agentic/results/2027-01-01-claude-r2.md)。方法与限制见 [evals/agentic/README.md](evals/agentic/README.md)，本轮记录在 [evals/agentic/results/2027-01-01-claude-r2.md](evals/agentic/results/2027-01-01-claude-r2.md)，三臂原始结果在 [baseline](evals/agentic/results/2027-01-01-claude-r2-baseline.json)、[100x](evals/agentic/results/2027-01-01-claude-r2-100x.json) 和 [100x-audit](evals/agentic/results/2027-01-01-claude-r2-audit.json)。
+30 次运行里 2 次是只跑了 1 轮就以退出码 1 结束、费用近 $0 的瞬时错误（基线 1 次、`/100x` 臂 1 次，任务没做）；去掉这 2 次，两臂唯一的分叉在 `audit-traversal`：基线 1/2，`/100x-audit` 3/3（基线的另一次失败是 6 轮后退出码 1、$0.65，没留下 `FINDINGS.md`）。100x 不更好的一处：`coupon-missing` 上 `/100x` 臂两次各 25 轮、约 790 秒、$2.1（基线约 200 秒、$0.79），`/100x` 的流程更重。两个审计任务在 `/100x-audit` 臂里按 brief 直接写 `FINDINGS.md` 作答，没走 `100x audit` 的流程；走完整流程的实跑记在 [evals/agentic/results/2027-01-01-claude-r2.md](evals/agentic/results/2027-01-01-claude-r2.md)。方法与限制见 [evals/agentic/README.md](evals/agentic/README.md)，本轮记录在 [evals/agentic/results/2027-01-01-claude-r2.md](evals/agentic/results/2027-01-01-claude-r2.md)，三臂原始结果在 [baseline](evals/agentic/results/2027-01-01-claude-r2-baseline.json)、[100x](evals/agentic/results/2027-01-01-claude-r2-100x.json) 和 [100x-audit](evals/agentic/results/2027-01-01-claude-r2-audit.json)。
 
 ## 或者只交给它一件事
 
