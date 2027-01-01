@@ -34,10 +34,10 @@ test('--version loads the CLI and no command module', (t) => {
   assert.deepEqual(commandModules(result.lib), [], '100x --version loaded a command module');
 });
 
-test('100x help and --help read the static definitions and load no command module', (t) => {
+test('100x help, --help and -h read the static definitions and load no command module', (t) => {
   const box = sandbox();
   t.after(box.cleanup);
-  for (const args of [['help'], ['--help']]) {
+  for (const args of [['help'], ['--help'], ['-h']]) {
     const result = loadedBy(args, box);
     assert.equal(result.status, 0, result.stderr);
     assert.ok(result.lib.includes('lib/commands/defs.mjs'), `100x ${args[0]} did not read lib/commands/defs.mjs`);
@@ -55,7 +55,7 @@ test('every command answers --help by loading only its own module', (t) => {
   }
 });
 
-test('running a command loads only its own module among the commands', (t) => {
+test('running ref or status loads only that command module, and an unknown command loads none', (t) => {
   const box = sandbox();
   t.after(box.cleanup);
   const ref = loadedBy(['ref', 'apps'], box);
@@ -68,6 +68,16 @@ test('running a command loads only its own module among the commands', (t) => {
   assert.equal(unknown.status, 1);
   assert.match(unknown.stderr, /unknown command "nope"\. Run `100x help`\./);
   assert.deepEqual(commandModules(unknown.lib), [], 'an unknown command loaded a command module');
+});
+
+test('validate is the one documented exception: a run reads the whole registry it checks against', (t) => {
+  const box = sandbox();
+  t.after(box.cleanup);
+  const result = loadedBy(['validate'], box);
+  assert.equal(result.status, 0, result.stderr);
+  const loaded = commandModules(result.lib);
+  assert.ok(result.lib.includes('lib/commands/index.mjs'), 'validate no longer reads the full command registry; narrow this exception');
+  assert.equal(loaded.length, commandNames.length + 1, `validate loaded ${loaded.length} files under lib/commands, expected every command module plus index.mjs`);
 });
 
 test('the static definitions match the modules: names, order and summaries', async () => {
