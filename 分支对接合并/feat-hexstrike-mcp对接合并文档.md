@@ -1,9 +1,9 @@
 # feat/hexstrike-mcp 对接合并文档
 
 > 分支：`feat/hexstrike-mcp`
-> Worktree：`C:\Users\Administrator.DESKTOP-EGNE9ND\Desktop\100x\.worktrees\hexstrike-mcp`
+> Worktree：`C:\Users\<name>\Desktop\100x\.worktrees\hexstrike-mcp`
 > 基线：`main` @ `b98ec31222340326d753a93af348bbb88497017d`（2026-12-31，`docs(handoff): record the gh-pages rebuild in the feat/instructor-gap-batch merge document`）= merge-base
-> 分支提交：`d82f291`（实现）→ `7c42e58`（Critic 修复轮 + 台账 + 本文档）→（数字订正提交）
+> 分支提交：`d82f291`（实现）→ `7c42e58`（Critic 修复轮 + 台账 + 对接文档）→ `d1aba46` → `11b6507`（对接文档数字/预演行）→ `09f3a65`（survivor 补测 + 官方 SDK e2e 证据 + red 重生成）→ 本提交（对接文档重写：前后对比、§0.5 完整计划、收尾轮）
 > 写入日期：2027-01-01
 > 状态：**等待合并指令**（分支完成，未 push、未合并）
 
@@ -11,9 +11,21 @@
 
 ## 0. 一两句话
 
-**这份文档解决什么问题：** 它是 `feat/hexstrike-mcp` 分支的交接 + 合并说明书。分支新增 `100x mcp` 命令：一个零依赖的 stdio MCP 服务器，把 100x 的五个只读答案（status、doctor、validate、verify_status、verify_gaps）交给任何 MCP 客户端；每个工具调用在项目目录里跑对应的 `100x` 命令并返回统一信封。设计融合自参考仓库 `Didixbtt/hexstrike-ai` 的 MCP 双层桥（stdio 薄壳 → 后端）、一致信封与能力自检；丢弃了它的 HTTP 端口、无认证 0.0.0.0、缓存与 151 工具的工具面。
+**这份文档解决什么问题：** `feat/hexstrike-mcp` 分支的交接 + 合并说明书。分支新增 `100x mcp` 命令：一个零依赖的 stdio MCP 服务器，把 100x 的五个只读答案（status、doctor、validate、verify_status、verify_gaps）交给任何 MCP 客户端；每个工具调用在项目目录里跑对应的 `100x` 命令并返回统一信封。设计融合自参考仓库 `Didixbtt/hexstrike-ai` 的 MCP 双层桥（stdio 薄壳 → 后端）、一致信封与能力自检；丢弃了它的 HTTP 端口、无认证 0.0.0.0、缓存与 151 工具的工具面。
 
-**照它改完能得到什么：** ①MCP-only 客户端（Claude Desktop 等）第一次有了 100x 入口；②`100x` 与 `100x-cook` 技能各加一条 MCP 注记，装了 MCP 工具的应用里两者等价，`/100x-cook` 的运行自动受益；③`100x mcp --config` 一键打印可直接粘贴的客户端配置；④对既有行为零改动（纯新增命令 + 文档行）。
+**照它做完（合并 + 复跑门禁）能得到什么：** 任何 MCP 客户端（Claude Desktop 等）第一次有了 100x 入口——五个只读工具加 `--config` 粘贴即用配置；`100x` 与 `100x-cook` 技能各多一条 MCP 注记，装了 MCP 工具的应用里工具与同名命令等价、`/100x-cook` 的运行自动复用；对既有行为零改动（CLI 29→30、技能各 +1 行、无新依赖、无端口）。
+
+### 前后对比
+
+| 维度 | 合并前（main @ `3263b19`） | 合并后（本分支） |
+|---|---|---|
+| MCP 客户端入口 | 无；100x 只能经 SKILL.md + `100x` CLI 使用 | `100x mcp`：stdio MCP 服务器，5 个只读工具 + `--config` |
+| 技能对 MCP 的认知 | 无注记 | `100x`（Always 节）与 `100x-cook`（step 2）各一条：工具与同名命令等价、缺了就用命令 |
+| CLI 命令数 | 29 | 30（`mcp`，Setup and health 组） |
+| 依赖 / 端口 / 缓存 | 无依赖、无端口、无缓存 | 不变：零依赖、不监听端口、不缓存（每次现跑命令） |
+| verify 台账 | 113 行 | +1 行 `mcp-envelope-per-call` +1 行 waiver `waived-lib-commands-index-mjs`（合并时以 main 当前数为准） |
+| 测试 | 94 个 `*.test.mjs` | +`test/mcp.test.mjs` 14 例（含真进程 E2E；另有官方 MCP SDK 客户端实测证据 `evidence/mcp-sdk-e2e.{json,txt}`） |
+| 文档 / 产物 | — | `docs/cli(.en).md` 命令表、`docs/design(.en).md` 命令串、`CHANGELOG.md` Unreleased、`plugins/100x/` 重建 |
 
 ### 优点
 
@@ -21,22 +33,41 @@
 - 与 CLI 单一事实源：每个工具就是 `[命令, --json]` 一行（`lib/mcp.mjs` 的 `TOOLS` 表），答案就是命令本来的输出包一层信封（`{ok, exitCode, result|output, stderr}`）；命令改了工具自动跟着改，不会漂移。
 - 小工具面：5 个只读工具（参考仓库 151 个工具撞过 MCP 客户端的工具上限，commit 55b9191）。
 - 失败语义清晰：检查不通过（exit 1 带内容）是正常答案 `ok:false`，不设 `isError`；只有命令起不来或超时才是 `isError:true`。
-- 真 E2E：`test/mcp.test.mjs` 用 `spawnSync` 驱动真进程——`100x init` 出来的沙箱项目、真握手、真 tools/call。
+- 真 E2E：`test/mcp.test.mjs` 用 `spawnSync` 驱动真进程——`100x init` 出来的沙箱项目、真握手、真 tools/call；另有官方 `@modelcontextprotocol/sdk@1.32.3` 客户端（临时目录安装，不进仓库依赖）真实连接成功。
 
 ### 缺点
 
 - 工具面只读：不能通过 MCP 跑 `100x finish`、`100x proof` 等写操作（有意为之：MCP 客户端里的模型不了解 100x 的运行纪律，先只给读）。
-- stdio MCP 只在自造的 JSON-RPC 客户端（测试里的 spawnSync）里验证过，未在真实 Claude Desktop 里实测（环境没有该客户端）。
+- 未在 Claude Desktop 桌面端实测（环境没有该客户端）；用官方 MCP SDK 客户端（1.32.3）替代验证握手、listTools 与 callTool。
 - `validate` 工具校验的是 100x 安装仓库自身（`REPO_ROOT`），不是 --project 指向的项目；这是 `100x validate` 命令本来的语义，工具如实转达。
+
+---
+
+## 0.5 下一步怎么做，以及从 P0 到全部完成的完整计划
+
+**当前状态**（2027-01-01 收尾轮后）：分支工作全部完成，本地验收全绿（§5），停在合并门。Phase A 结论 = **无 P0/P1/P2 批次**（hexstrike-ai 无可迁移差距）；本分支 = **B-P3-1**（P3→实施：用户拍板「完整实现」MCP 方向）。**P0 为空，所以没有「先 P0 再 P1/P2」的排序问题**——从这扇门到「全部完成」是一条直线：合并 → 复跑门禁 → 推送 → 清理 → 收尾记录。
+
+| # | 步骤 | 谁 | 命令 / 动作 | 完成标志 |
+|---|---|---|---|---|
+| 1 | （可选）看分支差异 | 用户 / 执行者 | `git -C "C:/Users/<name>/Desktop/100x/.worktrees/hexstrike-mcp" diff b98ec31..HEAD --stat` | 20 个左右文件，+760 行左右（§3 数字） |
+| 2 | 用户回「合并」 | 用户 | 一句话 | 指令到达 |
+| 3 | 合并预演 + merge | 执行者 | `git merge-tree --write-tree --name-only feat/hexstrike-mcp main`（应 exit 0、其后无文件名）→ `git merge --no-ff feat/hexstrike-mcp` | merge commit 生成 |
+| 4 | 合并后门禁（全部 exit 0） | 执行者 | `node bin/100x.mjs validate`；`node bin/100x.mjs validate --prose`；`node --test test/mcp.test.mjs test/help.test.mjs test/validate.test.mjs test/claude-plugin.test.mjs test/no-personal-paths.test.mjs`；`npm run lint`；`npm run test:fast`（或 `npm test` 全量）；`node bin/100x.mjs verify status` | 全绿；见 §6 第 4 步完整命令 |
+| 5 | 推送 | 执行者（用户指令后） | `git push origin main` | push 成功（Actions 被禁 → gh-pages 按现状手工，见 §9） |
+| 6 | 清理 | 执行者 | `git worktree remove ../.worktrees/hexstrike-mcp`；`git branch -d feat/hexstrike-mcp` | worktree / 分支移除 |
+| 7 | 收尾记录 | 执行者 | 状态文件 `HexStrike参考的结果计划指南.md` 标「已合并」+ merge commit；ICM 沉淀 | 状态文件更新 |
+| 8 | **全部完成** | - | - | 步骤 4–7 完成；无未关闭 BLOCKER/MAJOR |
+
+规则：P0/P1/P2 无项 → 无跳过问题；任何批次不混入无关重构；未获批准的事不做（版本 bump、发版、部署）；若 main 再前进，合并前重跑 §7 的 merge-tree 预演并按结果处理。
 
 ---
 
 ## 1. 元信息
 
-- 仓库：`C:\Users\Administrator.DESKTOP-EGNE9ND\Desktop\100x\100x-engineer-skill`（worktree 同名副本）
+- 仓库：`C:\Users\<name>\Desktop\100x\100x-engineer-skill`（worktree 同名副本）
 - 分支：`feat/hexstrike-mcp`（worktree `Desktop/100x/.worktrees/hexstrike-mcp`）
 - 基线 / merge-base：`b98ec31`（= 分支创建时的 main HEAD）
-- 分支 commit：`d82f291 feat(mcp): add 100x mcp, a stdio MCP server for the read-only 100x answers` → `7c42e58 fix(mcp): close the Critic findings; add the ledger row and the merge document` →（数字订正提交）
+- 分支 commit：`d82f291 feat(mcp): add 100x mcp, a stdio MCP server for the read-only 100x answers` → `7c42e58 fix(mcp): close the Critic findings; add the ledger row and the merge document` → `d1aba46 docs: fix the merge document stats and commit list` → `11b6507 docs: refresh the merge-tree preview line in the merge document` → `09f3a65 test(mcp): close the survivor edges and add the official SDK client e2e evidence` → 本提交（docs: rewrite the merge document summary and add the full plan）
 - 撰写日期：2027-01-01
 - 状态：等待合并指令；未 push、未合并 main
 
@@ -55,7 +86,8 @@
 ## 3. 改动总览
 
 `git diff --shortstat b98ec31..d82f291`：**13 files changed, 348 insertions(+), 4 deletions(-)**（实现提交）
-Critic 修复轮 + 台账 + 对接文档（`7c42e58`）：**8 files changed, 373 insertions(+), 9 deletions(-)**（含 `verify/red/mcp-envelope-per-call.txt` 与 `verify/mutation/mcp-envelope-per-call.txt` 两个台账产物）；分支合计 `b98ec31..HEAD`：**18 files changed, 712 insertions(+), 4 deletions(-)**
+Critic 修复轮 + 台账 + 对接文档（`7c42e58`）：**8 files changed, 373 insertions(+), 9 deletions(-)**（含 `verify/red/mcp-envelope-per-call.txt` 与 `verify/mutation/mcp-envelope-per-call.txt` 两个台账产物）。
+收尾轮（`09f3a65` + 本提交，2027-01-01 第二轮）：`09f3a65` = **7 files changed, 179 insertions(+), 104 deletions(-)**（14 例测试、SDK e2e 证据 2 文件、台账 4 文件）；本提交 = 对接文档重写（前后对比 + §0.5 完整计划 + 收尾轮记录）。分支合计 `b98ec31..HEAD` 以合并前最后一次 `git diff --shortstat` 为准（约 22 files / +870 行）。
 
 | 类别 | 文件 | 变化 |
 |---|---|---|
@@ -90,14 +122,14 @@ Critic 修复轮 + 台账 + 对接文档（`7c42e58`）：**8 files changed, 373
 
 | 命令 | 结果 |
 |---|---|
-| `node --test test/mcp.test.mjs` | **10 tests / 10 pass / 0 fail**（含 E2E：init 沙箱 → 真 `100x mcp` 进程 → initialize/notifications/tools/list/tools/call status/verify_status/validate/doctor → 坏行 -32700 → ping → string id） |
+| `node --test test/mcp.test.mjs` | **14 tests / 14 pass / 0 fail**（含 E2E：init 沙箱 → 真 `100x mcp` 进程 → initialize/notifications/tools/list/tools/call status/verify_status/validate/doctor → 坏行 -32700 → ping → string id；另有无效请求 -32600、spawn 失败 isError、输出流报错后继续应答、无运行目录 stderr 信封 等断言） |
 | `node --test test/help.test.mjs test/validate.test.mjs` | 34 tests / 34 pass（helpGroups 全覆盖、命令列表规则、validate 真实仓库全绿） |
 | `npm run test:changed` | 选出的受影响集全跑；唯一失败 `test/claude-plugin.test.mjs`（plugins/100x 落后于 skills 源）→ 跑 `node scripts/build-claude-plugin.mjs`（wrote 2）→ `node --test test/claude-plugin.test.mjs` **13/13 pass** |
 | `npx eslint lib/mcp.mjs lib/commands/mcp.mjs lib/commands/index.mjs test/mcp.test.mjs` | exit 0 |
 | `node bin/100x.mjs validate` | `validate ok` |
 | `node bin/100x.mjs validate --prose` | `validate ok. prose lint ok` |
 | `100x verify add/run/sync/waive`（台账） | 新行 `mcp-envelope-per-call`（invariant, sampled, holds；red 由 `verify mutate --replace-red` 工具生成）＋ waiver `waived-lib-commands-index-mjs`；`verify status` exit 0、`verify gaps` exit 0 |
-| `X100_FAST=1 100x verify mutate mcp-envelope-per-call --max 24` | 首轮 15/24（62.5%）→ survivor triage 补断言后 **19/24（79.2%）**；剩余 5 survivor 为 spawn 'error' 事件名与 EPIPE 事件名等不可达/无断言边（见 §10） |
+| `X100_FAST=1 100x verify mutate mcp-envelope-per-call --max 24 --replace-red` | seed 1：15/24 → survivor triage 后 19/24；**seed 2（最终）：22/24（91.7%）**，剩余 2 survivor 为等价边（`windowsHide` 外观、`null` 消息守卫，见 §10）；red 为 seed 2 工具生成（digest 自洽、无本机路径） |
 | 手工冒烟（真机，非测试） | `100x mcp --config` 输出已核对；`doctor` 工具经 MCP 调用 0.77s 返回 27 项检查 JSON；`100x help` / `help mcp` 输出已核对 |
 
 字节预算余量（`lib/context-budget.json`，未改 cap）：
@@ -120,16 +152,30 @@ Critic 修复轮 + 台账 + 对接文档（`7c42e58`）：**8 files changed, 373
   - 未改（记录）：NOTE-2 E2E 环境继承未过滤 judge 变量（当前五命令不读这些变量）；NOTE-4 非对象/数组消息静默不回复（MCP 客户端不发 batch）；NOTE-5 `--config` 绝对路径失效面（设计取舍，见 §10）。
 - 残余：survivor 5 项（`child.on('error')`/`output.on('error')` 事件名、非法消息守卫）无自动化断言，属低可达边（见 §10）。
 
+### 收尾轮（2027-01-01，用户要求「解决上文所有问题」）
+
+- **官方 MCP SDK 真客户端实测**：临时目录安装 `@modelcontextprotocol/sdk@1.32.3`（不是仓库依赖），`StdioClientTransport` 真连 `100x mcp --project <沙箱>`：官方 initialize 握手通过，`listTools` 返回 5 个工具，`callTool` 的 status（ok:true，stage "0 Open"）/ verify_status（ok:false，空台账）/ doctor（21 项检查）/ validate（0 findings）全部按信封返回 → `evidence/mcp-sdk-e2e.json` + `evidence/mcp-sdk-e2e.txt`。
+- **survivor 补测**（10 → 14 例）：无效请求（有 id → -32600；无 id 的通知 → 不应答）、spawn 失败（ENOENT）→ isError、`serveMcp` 输出流报错后继续应答（注入 PassThrough）；seed-2 triage 再补「无运行目录里的 status → 信封 stderr」。至此 Critic 列出的 EPIPE / 非法消息 / spawn 失败三条 survivor 均已有断言，剩余 2 个 survivor 判为等价边。
+- **台账重刷**：`verify run` + `verify sync`；`--seed 2 --max 24` mutate **22/24（91.7%）**，red 用 seed 2 重新生成（tool 生成、digest 自洽）。旧 red 的失败输出里带本机临时目录绝对路径，被 `test/no-personal-paths.test.mjs` 抓到 → 换 seed 重生成；同时把对接文档里 5 处真实用户路径改成 `C:\Users\<name>` 占位（§1、§6 等）。
+- **`npm test` 全量**：首次全量暴露出上述 no-personal-paths 1 失败（管道曾把退出码盖掉，已改直写文件捕获）；修复后复跑结果见下方「全量复跑」。
+- **`npm run trust`**：FAIL（1 of 3：skill-lint **pass** 6 rules 含 `plugins\100x\skills`；audit-status **fail** 24 problems，首条为 Gen Agent Trust Hub unknown —— skills.sh 尚未收录 lza6 slug，`.agent/memory/known-issues.md`「去原作者化后状态」记录的环境态，与 main 相同；scorecard skipped 未安装）。与本分支改动无关。
+
+### 全量复跑（收尾轮最终树）
+
+- `npm test`（全量，含浏览器项）：**1168 tests / 1158 pass / 0 fail / 10 skipped**（duration ≈498 s，EXIT=0；首次全量的 1 失败 = no-personal-paths，已修复，见上）
+- `node bin/100x.mjs validate --prose`：`validate ok. prose lint ok`
+- `node bin/100x.mjs verify status`：exit 0（`mcp-envelope-per-call` holds + waiver）
+
 ## 6. 合并步骤（等用户指令后由执行者照做）
 
 ```bash
 # 1. 确认主 checkout 状态（其他会话的未提交改动与未跟踪 *参考的结果计划指南.md 不参与合并）
-git -C "C:/Users/Administrator.DESKTOP-EGNE9ND/Desktop/100x/100x-engineer-skill" status --short
+git -C "C:/Users/<name>/Desktop/100x/100x-engineer-skill" status --short
 # 2. 重新预演冲突（main 可能又前进）
-git -C "C:/Users/Administrator.DESKTOP-EGNE9ND/Desktop/100x/100x-engineer-skill" merge-tree --write-tree --name-only feat/hexstrike-mcp main
+git -C "C:/Users/<name>/Desktop/100x/100x-engineer-skill" merge-tree --write-tree --name-only feat/hexstrike-mcp main
 # 期望：exit 0，首行是 tree OID，其后没有任何文件名。若列出文件 → 按 §7 指引处理。
 # 3. 合并（--no-ff 保留分支记录）
-git -C "C:/Users/Administrator.DESKTOP-EGNE9ND/Desktop/100x/100x-engineer-skill" merge --no-ff feat/hexstrike-mcp
+git -C "C:/Users/<name>/Desktop/100x/100x-engineer-skill" merge --no-ff feat/hexstrike-mcp
 # 4. 合并后复跑门禁（全部期望 exit 0）
 node bin/100x.mjs validate && node bin/100x.mjs validate --prose
 node --test test/mcp.test.mjs test/help.test.mjs test/validate.test.mjs test/claude-plugin.test.mjs
@@ -141,8 +187,8 @@ git push origin main
 
 ## 7. 冲突预判（merge-tree 实测，2027-01-01）
 
-- 对当前 main（`3263b19`，`docs(handoff): record the R2 approve in the closeout ledgers`）：
-  `git merge-tree --write-tree --name-only feat/hexstrike-mcp main` → exit 0，**无冲突文件名**（干净可合并）。tree OID：`d1aba46` 时点 `7cd0cdd93ffc66edd91a72e065aaae947dc92ca2`（`d82f291` 时点为 `7467efee967ad96abe25fec686b0f065636ac77c`）。
+- 对当前 main（`3263b19`，`docs(handoff): record the R2 approve in the closeout ledgers`；2027-01-01 收尾轮复测）：
+  `git merge-tree --write-tree --name-only feat/hexstrike-mcp main` → exit 0，**无冲突文件名**（干净可合并）。tree OID 随分支提交变化（`d82f291` 时点 `7467efee…`、`d1aba46` 时点 `7cd0cdd9…`），以合并前 §6 第 2 步的实测为准。
 - 对在途分支（同一命令，各自实测）：
   - `feat/eval-artifact-metrics`（`05ad27d`）：**CONFLICT（content）`CHANGELOG.md`** —— 两边都在 `## [Unreleased]` → `### 新增` 顶部加条目。整合指引：保留两条，按各自语义排序即可（本分支条目以 `- 新增 \`100x mcp\`…` 开头）。
   - `feat/pstack-gap-batch`（`b98ec31`）：exit 0，干净（首行 `8a6db998`）。
@@ -166,13 +212,13 @@ git push origin main
 
 ## 10. 已知限制
 
-- **真实 MCP 客户端未实测**：没有 Claude Desktop / 其他 MCP 客户端环境；协议按 MCP 规范（stdio、newline-delimited JSON-RPC、initialize/tools）手写并用自造客户端（spawnSync）验证。若真实客户端有额外要求（如更多通知、初始化顺序差异），可能需要小修。
+- **Claude Desktop 桌面端未实测**：环境没有该客户端。已用官方 `@modelcontextprotocol/sdk@1.32.3` 客户端（临时目录安装，非仓库依赖）真连验证握手、listTools、callTool 四工具（`evidence/mcp-sdk-e2e.*`）；桌面端若还有额外要求，可能需要小修。
 - **只读工具面**：不提供写操作（finish/proof/verify add 等）；有意。
 - **工具无参数**：五个工具都不收参数（inputSchema `additionalProperties:false`）；`verify gaps --base <ref>` 等选项透不过来。
 - **validate 工具的语义**：校验的是 100x 安装仓库（`REPO_ROOT`），不是 `--project` 项目；与命令语义一致，不是缺陷但可能与使用者的直觉不同。
 - **超时固定 120s**：`doctor --deep` 之类的慢调用不在工具面里；`validate --prose` 未暴露（工具调 `validate --json`，不带 --prose）。
-- **npm test 全套未跑**（含 53 个浏览器项）：本分支未动浏览器/站点代码；收尾只跑了受影响集 + 定向 + validate/lint。合并后按 §6 第 4 步复跑 fast 全量。
-- **verify 台账**：已补 `mcp-envelope-per-call`（covers `lib/mcp.mjs,lib/commands/mcp.mjs,test/mcp.test.mjs`，`X100_FAST=1 node --test test/mcp.test.mjs`，red 工具生成）与 `waived-lib-commands-index-mjs`（纯注册行，waiver 理由在行内）。mutate `--max 24` 采样 19/24（79.2%），剩余 5 survivor：`child.on('error')` 与 `output.on('error')` 的事件名（spawn 失败/EPIPE 在测试里不触发；Critic 手工验证过 EPIPE 行为）、非法消息守卫（`typeof message === 'object'`，只有不合规客户端会走到）。均为低可达边，无断言；
+- **`npm test` 全量**：已在收尾轮跑过（结果见 §5「全量复跑」）；`npm run trust` 为 FAIL 1/3，原因是 skills.sh 未收录 lza6 的环境态（与 main 相同，与本分支无关）。
+- **verify 台账**：已补 `mcp-envelope-per-call`（covers `lib/mcp.mjs,lib/commands/mcp.mjs,test/mcp.test.mjs`，`X100_FAST=1 node --test test/mcp.test.mjs`，red 为 seed 2 工具生成）与 `waived-lib-commands-index-mjs`（纯注册行，waiver 理由在行内）。mutate `--max 24 --seed 2` 采样 22/24（91.7%），剩余 2 survivor：`lib/mcp.mjs:83 windowsHide: true`（纯 Windows 窗口外观，不可由测试观察）与 `lib/mcp.mjs:105` 首个 `||`→`&&`（只在 `null` 消息这种不合规输入下行为不同；合规客户端不发）。均判为等价边；
 - **`--config` 绝对路径**：`command` 是 `process.execPath`、`args[0]` 是 bin 绝对路径（不依赖 PATH 上的 node）。移动仓库、换 node 版本或清 npx 缓存后要重新生成配置；
 - **MCP 工具环境继承**：`100x mcp` 的子进程继承服务器自身环境（含 X100_* 变量）；当前五个命令不读 judge 类变量，无实际影响（Critic NOTE-2）。
 
@@ -181,8 +227,10 @@ git push origin main
 ## 附录：提交记录
 
 ```
+（本提交）docs: rewrite the merge document summary and add the full plan
+09f3a65 test(mcp): close the survivor edges and add the official SDK client e2e evidence
+11b6507 docs: refresh the merge-tree preview line in the merge document
 d1aba46 docs: fix the merge document stats and commit list
-（本提交）docs: refresh the merge-tree preview line in the merge document
 7c42e58 fix(mcp): close the Critic findings; add the ledger row and the merge document
 d82f291 feat(mcp): add 100x mcp, a stdio MCP server for the read-only 100x answers
 ```
