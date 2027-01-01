@@ -53,6 +53,33 @@ Ready to ship: no
   assert.deepEqual(later.findings.map((f) => f.id), ['F2'], 'a finding after those sections still counts');
 });
 
+test('a Ruled out section is the reviewer\'s own, and its lines are not findings', () => {
+  const { findings } = parseFindings(`## F1 [major] Real finding
+Evidence: read it
+
+## Ruled out
+- F2 [major] injection in the search box: the query is parameterized (src/search.mjs:18)
+F3 [blocker] stale session: logout clears the cookie (src/auth.mjs:44)
+
+## Verdict
+Ready to ship: yes
+`);
+  assert.deepEqual(findings.map((f) => f.id), ['F1']);
+});
+
+test('the brief carries the security contract and the Ruled out section', () => {
+  const box = sandbox();
+  makeProject(box);
+  const result = cli(['brief'], { cwd: box.project, env: box.env });
+  assert.equal(result.code, 0, result.err);
+  const text = fs.readFileSync(path.join(box.project, '.100x', 'review', 'brief.md'), 'utf8');
+  assert.match(text, /A security finding names who can do it, the input or action they use, the check or boundary it crosses, and the concrete result\./);
+  assert.match(text, /Severity follows that result: a deviation from a checklist with no result is at most a nit/);
+  assert.match(text, /A security finding's severity follows what an attacker gets\./);
+  assert.match(text, /"Ruled out" lists the suspicions you checked and dropped/);
+  box.cleanup();
+});
+
 test('triage lines accept the ways a model writes them', () => {
   const { entries, errors } = parseTriage(`F1 accept. fixed in abc
 - F2: rejected - the button is hidden on purpose
