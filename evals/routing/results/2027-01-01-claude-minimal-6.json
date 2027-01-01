@@ -1,6 +1,6 @@
 {
   "runner": "claude",
-  "model": null,
+  "model": "claude-opus-5",
   "at": "2027-01-01T08:31:47.842Z",
   "passed": 6,
   "cases": 6,

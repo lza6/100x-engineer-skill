@@ -105,6 +105,20 @@ export function verdict(testCase, loaded, suite) {
     : { ok: false, detail: `a negative case loaded ${hit.join(', ')}` };
 }
 
+// A run is judged only when the CLI actually started a session: the stream carried events and a result,
+// the init event listed the environment's skills, and the run did not time out. Anything else fails the
+// case; without this gate a negative case would pass on an empty stream (a vacuous pass).
+export function judge(testCase, parsed, meta, suite) {
+  if (meta?.timedOut) return { ok: false, detail: 'the run timed out before a route could be judged' };
+  if (parsed.events === 0) return { ok: false, detail: `the stream is empty (exit ${meta?.exit ?? 'null'})` };
+  if (parsed.initSkills.length === 0) return { ok: false, detail: 'the init event listed no skills; the CLI did not start a session' };
+  if (parsed.subtype === null) return { ok: false, detail: 'the stream has no result event' };
+  if (testCase.expect && !parsed.initSkills.includes(testCase.expect)) {
+    return { ok: false, detail: `skill ${testCase.expect} is not installed in this environment (${parsed.initSkills.length} skills listed at init)` };
+  }
+  return verdict(testCase, parsed.loaded, suite);
+}
+
 const freshDir = (prefix) => fs.mkdtempSync(path.join(fs.realpathSync.native(os.tmpdir()), prefix));
 
 // On Windows a just-finished model session can still hold a handle in the folder for a moment, so clean up best-effort.
@@ -215,6 +229,17 @@ async function selftest() {
     'stream parser: init, Skill tool calls, result fields, and a garbage line',
   );
 
+  // The gate: an unfinished run fails, never a vacuous pass (an empty stream must not pass a negative case).
+  const valid = { events: 9, badLines: 0, model: 'test-model', initSkills: ['100x', 'other'], loaded: [], subtype: 'error_max_turns', costUsd: 0.5, turns: 2 };
+  const okMeta = { exit: 1, timedOut: false };
+  line(pos && judge(pos, { ...valid, loaded: ['100x'] }, okMeta, names).ok === true, 'gate: a valid positive run passes when its skill loaded');
+  line(neg && judge(neg, valid, okMeta, names).ok === true, 'gate: a valid negative run passes with nothing loaded');
+  line(neg && judge(neg, { ...valid, events: 0, subtype: null }, okMeta, names).ok === false, 'gate: an empty stream fails a negative case instead of passing it');
+  line(neg && judge(neg, { ...valid, initSkills: [] }, okMeta, names).ok === false, 'gate: a stream without init skills fails');
+  line(neg && judge(neg, { ...valid, subtype: null }, okMeta, names).ok === false, 'gate: a stream without a result event fails');
+  line(neg && judge(neg, valid, { exit: 124, timedOut: true }, names).ok === false, 'gate: a timed out run fails');
+  line(pos && judge(pos, { ...valid, initSkills: ['other'] }, okMeta, names).ok === false, 'gate: a positive case fails when its skill is not in the environment');
+
   line(CASES.every((c) => verdict(c, fakeLoaded('fake-ok', c), names).ok), 'fake-ok: every case passes its route');
   line(CASES.every((c) => !verdict(c, fakeLoaded('fake-miss', c), names).ok), 'fake-miss: every case is caught');
 
@@ -272,14 +297,9 @@ async function main() {
         subtype: parsed.subtype,
         events: parsed.events,
       };
-      if (testCase.expect && parsed.initSkills.length && !parsed.initSkills.includes(testCase.expect)) {
-        run.ok = false;
-        run.detail = `skill ${testCase.expect} is not installed in this environment (${parsed.initSkills.length} skills listed at init)`;
-      } else {
-        const judged = verdict(testCase, parsed.loaded, names);
-        run.ok = judged.ok;
-        run.detail = judged.detail;
-      }
+      const judged = judge(testCase, parsed, meta, names);
+      run.ok = judged.ok;
+      run.detail = judged.detail;
       if (values.keep) console.log(`kept ${dir}`);
       else removeDir(dir);
     } else {
@@ -299,7 +319,8 @@ async function main() {
   console.log(`${passed}/${runs.length} routes ok`);
   if (values.out) {
     fs.mkdirSync(path.dirname(path.resolve(values.out)), { recursive: true });
-    const doc = { runner, model: values.model ?? null, at: new Date().toISOString(), passed, cases: runs.length, runs };
+    const reportedModel = runs.map((r) => r.runner?.model).find(Boolean) ?? null;
+    const doc = { runner, model: values.model ?? reportedModel, at: new Date().toISOString(), passed, cases: runs.length, runs };
     fs.writeFileSync(values.out, `${JSON.stringify(doc, null, 2)}\n`);
     console.log(`wrote ${values.out}`);
   }

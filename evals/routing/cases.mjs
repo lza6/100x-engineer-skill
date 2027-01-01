@@ -4,8 +4,10 @@
 //               for 10 hours, 5 rounds of judging, max 5 subagents).
 // kind negative -- an ordinary request with no 100x word; no skill of this suite should load.
 // expect -- the skill name as skills/*/SKILL.md declares it, or null for a negative case.
-// The word and phrase prompts are the docs/using.md examples with the leading slash removed: a typed
-// /100x command is expanded by the CLI itself, not chosen by the model, so cases carry no slash.
+// Three word prompts are the docs/using.md /100x examples with the leading slash removed (word-coupon,
+// word-dark-mode, word-lighthouse); word-fix is a same-shape variant, and phrase-versions is the using.md
+// overnight example started with 100x instead of /100x-overnight. A typed /100x command is expanded by the
+// CLI itself, not chosen by the model, so cases carry no slash.
 export const CASES = [
   { id: 'word-fix', kind: 'word', prompt: '100x fix the coupon bug on the cart page', expect: '100x' },
   { id: 'word-dark-mode', kind: 'word', prompt: '100x add dark mode to my settings page', expect: '100x' },

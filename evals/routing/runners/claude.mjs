@@ -1,11 +1,12 @@
 #!/usr/bin/env node
 // The Claude Code CLI runner for the routing eval: sends one prompt to `claude -p` and keeps what the CLI printed.
-// ROUTING_PROMPT_FILE   the prompt, sent on stdin
-// ROUTING_WORKSPACE     the temp workspace, the CLI's cwd
-// ROUTING_STREAM_FILE   where the CLI's stream-json stdout goes; run.mjs parses it
-// ROUTING_REPORT        one line of JSON: exit and whether the run timed out
-// ROUTING_MAX_TURNS     passed as --max-turns: the run stops soon after the skill loads
-// ROUTING_CLAUDE_ARGS   extra CLI flags split on spaces, for example "--model haiku"
+// ROUTING_PROMPT_FILE     the prompt, sent on stdin
+// ROUTING_WORKSPACE       the temp workspace, the CLI's cwd
+// ROUTING_STREAM_FILE     where the CLI's stream-json stdout goes; run.mjs parses it
+// ROUTING_REPORT          one line of JSON: exit and whether the run timed out
+// ROUTING_MAX_TURNS       passed as --max-turns: the run is cut at this turn cap (error_max_turns)
+// ROUTING_CLAUDE_TIMEOUT  the CLI timeout in seconds (default 240)
+// ROUTING_CLAUDE_ARGS     extra CLI flags split on spaces, for example "--model haiku"
 import fs from 'node:fs';
 import { spawnSync } from 'node:child_process';
 
