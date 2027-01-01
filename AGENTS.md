@@ -5,6 +5,7 @@
 ## 先读
 
 - `.agent/rules.md`：本仓库的 Agent 工作规则（改前读调用方、证据落 `evidence/`、并发共享工作树、审查零容忍）。
+- `contributing.yaml`：智能体贡献契约，CONTRIBUTING.md 硬规则的机器可读镜像（工作种类、must、禁区）。
 - `docs/contributing.md`：仓库结构，以及每项检查能证明什么。
 - `docs/cli.md`：每个 `100x` 命令、退出码与文件位置。
 - `docs/verification.md`：六类性质、台账与 `verify` 命令。
