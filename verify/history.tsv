@@ -2217,3 +2217,29 @@ ts	id	event	commit	hash	note	result
 2027-01-01T10:07:28Z	triage-id-case	sync	5516b50	76cb1aefa352e5d7	read lib/review.mjs + test/review.test.mjs diff (Ruled out parse, CRLF findings); parseTriage and the lowercase id case unchanged; check passes	holds
 2027-01-01T10:51:57Z	mcp-envelope-per-call	run	5516b50	1d0f579247d3a454	exit 0, 3.9 s	holds
 2027-01-01T10:53:30Z	mcp-envelope-per-call	sync	5516b50	1d0f579247d3a454	bloodwright engine: only the doctor tool description in lib/mcp.mjs gained 'bloodwright-core' words; envelope unchanged; verify run passed	holds
+2027-01-01T11:07:15Z	survives-wipe	run	no-commit	80d7d78e8c91fb02	exit 0, 308 s	holds
+2027-01-01T11:17:10Z	no-cache-links	run	no-commit	80d7d78e8c91fb02	exit 0, 2 s	holds
+2027-01-01T11:17:14Z	no-cache-links	sync	no-commit	80d7d78e8c91fb02	lib/doctor.mjs gained the bloodwright check item; lifecycle property re-run in WSL and holds	holds
+2027-01-01T11:17:15Z	links-into-copy	run	no-commit	80d7d78e8c91fb02	exit 0, 2.3 s	holds
+2027-01-01T11:17:19Z	links-into-copy	sync	no-commit	80d7d78e8c91fb02	lib/doctor.mjs gained the bloodwright check item; lifecycle property re-run in WSL and holds	holds
+2027-01-01T11:17:21Z	copy-whole	run	no-commit	80d7d78e8c91fb02	exit 0, 2 s	holds
+2027-01-01T11:17:25Z	copy-whole	sync	no-commit	80d7d78e8c91fb02	lib/doctor.mjs gained the bloodwright check item; lifecycle property re-run in WSL and holds	holds
+2027-01-01T11:17:27Z	clone-leaves-pkg	run	no-commit	80d7d78e8c91fb02	exit 0, 2.3 s	holds
+2027-01-01T11:17:31Z	clone-leaves-pkg	sync	no-commit	80d7d78e8c91fb02	lib/doctor.mjs gained the bloodwright check item; lifecycle property re-run in WSL and holds	holds
+2027-01-01T11:17:33Z	dry-run-writes-nothing	run	no-commit	80d7d78e8c91fb02	exit 0, 1.9 s	holds
+2027-01-01T11:17:36Z	dry-run-writes-nothing	sync	no-commit	80d7d78e8c91fb02	lib/doctor.mjs gained the bloodwright check item; lifecycle property re-run in WSL and holds	holds
+2027-01-01T11:17:38Z	rerun-changes-nothing	run	no-commit	80d7d78e8c91fb02	exit 0, 1.9 s	holds
+2027-01-01T11:17:41Z	rerun-changes-nothing	sync	no-commit	80d7d78e8c91fb02	lib/doctor.mjs gained the bloodwright check item; lifecycle property re-run in WSL and holds	holds
+2027-01-01T11:17:43Z	uninstall-restores	run	no-commit	80d7d78e8c91fb02	exit 0, 2 s	holds
+2027-01-01T11:17:46Z	uninstall-restores	sync	no-commit	80d7d78e8c91fb02	lib/doctor.mjs gained the bloodwright check item; lifecycle property re-run in WSL and holds	holds
+2027-01-01T11:17:48Z	ends-honestly	run	no-commit	80d7d78e8c91fb02	exit 0, 2 s	holds
+2027-01-01T11:17:52Z	ends-honestly	sync	no-commit	80d7d78e8c91fb02	lib/doctor.mjs gained the bloodwright check item; lifecycle property re-run in WSL and holds	holds
+2027-01-01T11:17:55Z	keeps-owners-files	run	no-commit	80d7d78e8c91fb02	exit 0, 2.9 s	holds
+2027-01-01T11:18:00Z	keeps-owners-files	sync	no-commit	80d7d78e8c91fb02	lib/doctor.mjs gained the bloodwright check item; lifecycle property re-run in WSL and holds	holds
+2027-01-01T11:18:02Z	writes-only-its-roots	run	no-commit	80d7d78e8c91fb02	exit 0, 2.2 s	holds
+2027-01-01T11:18:06Z	writes-only-its-roots	sync	no-commit	80d7d78e8c91fb02	lib/doctor.mjs gained the bloodwright check item; lifecycle property re-run in WSL and holds	holds
+2027-01-01T11:18:07Z	failed-copy-leaves-old-install	run	no-commit	80d7d78e8c91fb02	exit 0, 2.5 s	holds
+2027-01-01T11:18:12Z	failed-copy-leaves-old-install	sync	no-commit	80d7d78e8c91fb02	lib/doctor.mjs gained the bloodwright check item; lifecycle property re-run in WSL and holds	holds
+2027-01-01T11:18:15Z	uninstall-twice-changes-nothing	run	no-commit	80d7d78e8c91fb02	exit 0, 2.2 s	holds
+2027-01-01T11:18:19Z	uninstall-twice-changes-nothing	sync	no-commit	80d7d78e8c91fb02	lib/doctor.mjs gained the bloodwright check item; lifecycle property re-run in WSL and holds	holds
+2027-01-01T11:18:20Z	survives-wipe	sync	no-commit	80d7d78e8c91fb02	lib/doctor.mjs gained the bloodwright check item; lifecycle property re-run in WSL and holds	holds

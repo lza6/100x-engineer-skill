@@ -8,6 +8,7 @@
 
 ### 新增
 
+- `100x shots` 与站点 `verify-e2e` 换用 bloodwright 引擎：装了 `bloodwright-core` 时由它的启动器起浏览器（低内存 flags、自动找系统 Chrome/Edge 或钉住的 Playwright Chromium、剥离浏览器进程的敏感环境变量），没装时回到原 Playwright 启动（`lib/engine.mjs`、`lib/bloodwright.mjs`、`lib/matrix.mjs`、`site/scripts/playwright.mjs`）。`100x browsers` 一并安装 bloodwright-core 0.7.1（`--legacy-peer-deps` 保持 Playwright 1.65.1 的 pin，`--omit=optional` 跳过 Blood Browser；新增 pins：bloodwright-core、tldts、tldts-core、yaml），doctor 新增 `bloodwright` 项，deep 检查改走引擎（`test/engine.test.mjs`、`test/browsers.test.mjs`）。
 - `evals/agentic` 记录 `x100` 产物字段：每次 run 结束时看工作区里 100x 的运行产物——`none`（无 `.100x/`）、`dir`（有目录无 `finished.json`）、`finished`（走到 `100x finish`），回答「带 `/100x` 的臂到底跑没跑 100x 的流程」；`--compare` 末尾多一行 `100x artifacts:` 数两臂产物，`--selftest` 覆盖三态（`evals/agentic/run.mjs`、`evals/agentic/score.mjs`）。
 - 新增 `100x mcp`：stdio MCP 服务器，把 status、doctor、validate、verify_status、verify_gaps 五个只读答案交给 MCP 客户端。每个调用在项目目录里跑对应的 100x 命令并返回它的 JSON 或文本；不监听端口，stdout 只走 JSON-RPC 协议行；`--config` 打印可直接粘贴的客户端配置。`100x` 与 `100x-cook` 技能各加一条 MCP 注记：装了 MCP 工具的应用里两者等价，缺了就用命令（`lib/mcp.mjs`、`lib/commands/mcp.mjs`、`test/mcp.test.mjs`）。
 - 三条 CI 安全门：`.github/workflows/gitleaks.yml`（gitleaks 8.30.1 全史扫描，下载按 SHA-256 钉住；根目录 `.gitleaks.toml` 用默认规则集，只放行 `test/trust-skill-lint.test.mjs` 里那个假 AWS key）、`.github/workflows/dependency-review.yml`（`actions/dependency-review-action` v5.0.1：PR 新增低危以上漏洞或 GPL/AGPL/LGPL 依赖直接失败）、`ci.yml` 新增 `actionlint` job（actionlint 1.7.12，SHA-256 校验下载），`ci-green` 同步等待它。`test/workflows.test.mjs` 固定每条规则并带植入用例。
