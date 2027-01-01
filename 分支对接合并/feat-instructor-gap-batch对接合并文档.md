@@ -58,8 +58,11 @@
 | c2 | `f500f39` | `feat(review): parse a Quote line and warn when the quote is not in the project` —— R2：`lib/review.mjs`、`test/review.test.mjs`、`verify/ledger.tsv`、`verify/history.tsv`（两轮 run+sync） |
 | c3 | `442685a` | `docs: contributing test:changed line, changelog and the merge document for feat/instructor-gap-batch` —— `docs/contributing.md`、`docs/contributing.en.md`、`CHANGELOG.md`、本文件 |
 | c4 | `ec9c346` | `docs(handoff): record the merge-tree preflight and Critic review in the merge document` —— 本文件 §5.5 / §7 回填 |
+| c5 | `803f7b9` | `docs(handoff): align the merge document with the measured numbers` —— 11 文件 +826/−9 等实测数字对齐 |
+| c6 | `3fd2250` | `docs(handoff): re-run the merge preflight after main merged context-budget-gate (only CHANGELOG.md conflicts)` —— main 前进到 `f8549f3` 后 §7 重跑回填 |
+| c7 | 本文件的 docs commit（仅补 §1.1 表） | 见 `git log` |
 
-（合并前以 `git log --oneline main..feat/instructor-gap-batch` 为准。）
+（合并前以 `git log --oneline main..feat/instructor-gap-batch` 为准；c3–c7 只动文档与 CHANGELOG，不动代码与台账。代码终态 = c1+c2。）
 
 ## 2. 背景与验收范围
 
