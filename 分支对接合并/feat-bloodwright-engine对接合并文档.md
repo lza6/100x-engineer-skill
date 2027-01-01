@@ -117,7 +117,7 @@
 
 ## 3. 改动总览
 
-合入前最终实测（merge-base = main @ `b935e19`；`git diff --shortstat main...HEAD`，截至 `b3a1cc7`，其后仅本文件文字收尾）：**61 files changed, 888 insertions(+), 115 deletions(-)**（4 added / 57 modified）。其中实现提交 `1771c38` 单独为 58 files +463/−100；其后为 headless-shell 修复（`5d3bd9a`）、台账/CHANGELOG（`934f639`）、两次 merge main（`10b3bbb`、`bc526b0`）、对接文档 + 合并后重同步（`2d17e57`）、占位名修复（`b3a1cc7`，第 57 个 modified = main 带入的 feat-write-denied-hint 合并文档 4 处 `C:\Users\x\` → `<name>`）。4 个新增文件：`lib/bloodwright.mjs`、`lib/engine.mjs`、`test/engine.test.mjs`、本文件。
+合入前最终实测（merge-base = main @ `b935e19`；`git diff --shortstat main...HEAD`，截至 `b3a1cc7`，其后仅本文件文字收尾）：**61 files changed, 888 insertions(+), 115 deletions(-)**（4 added / 57 modified）。其中实现提交 `1771c38` 单独为 58 files +463/−100；其后为 headless-shell 修复（`5d3bd9a`）、台账/CHANGELOG（`934f639`）、两次 merge main（`10b3bbb`、`bc526b0`）、对接文档 + 合并后重同步（`2d17e57`）、占位名修复（`b3a1cc7`，第 57 个 modified = main 带入的 feat-write-denied-hint 合并文档 4 处占位名 `x` → `<name>`）。4 个新增文件：`lib/bloodwright.mjs`、`lib/engine.mjs`、`test/engine.test.mjs`、本文件。
 
 | 领域 | 文件 | 变化 |
 |---|---|---|
@@ -226,7 +226,7 @@
 | `node scripts/release-check.mjs` | `release-check ok: 0.2.3 has a CHANGELOG entry.` |
 | `node bin/100x.mjs verify status` | **exit 0**（0 stale；13 条 lifecycle 在 WSL 重跑 `pass · exit 0` 后 `verify sync`；mcp-envelope-per-call `run pass` + `sync`） |
 | `npm run test:fast` 全量（1771c38+10b3bbb 树，engine shell 改动前） | **1213 tests / 1160 pass / 0 fail / 53 skipped**（53=浏览器用例；`--test-concurrency=2`，约 23 分钟） |
-| `npm run test:fast` 全量（合并后树 `bc526b0`+`2d17e57`，即最终代码树） | **1225 tests / 1170 pass / 2 fail / 53 skipped**。2 个失败**不是本分支的改动**：main 在 `b935e19` 带入的 `分支对接合并/feat-write-denied-hint对接合并文档.md` 用 `C:\Users\x\`（占位名 `x` 不在 no-personal-paths 白名单）→ `no-personal-paths` 红 + `test-select --run` 连坐红（main 自身此刻也是红的）。本分支已把它 2 行 4 处改成 `C:\Users\<name>\`（与既往文档惯例一致），重跑 `test/no-personal-paths.test.mjs` + `test/test-select.test.mjs` → **16/16 pass**；其余 1170 项全过 |
+| `npm run test:fast` 全量（合并后树 `bc526b0`+`2d17e57`，即最终代码树） | **1225 tests / 1170 pass / 2 fail / 53 skipped**。2 个失败**不是本分支的改动**：main 在 `b935e19` 带入的 `分支对接合并/feat-write-denied-hint对接合并文档.md` 用了占位名 `x` 的用户路径（x 不在 no-personal-paths 白名单）→ `no-personal-paths` 红 + `test-select --run` 连坐红（main 自身此刻也是红的）。本分支已把它 2 行 4 处改成 `C:\Users\<name>\`（与既往文档惯例一致），重跑 `test/no-personal-paths.test.mjs` + `test/test-select.test.mjs` → **16/16 pass**；其余 1170 项全过 |
 
 ## 6. 合并步骤（等用户「合并」指令后执行）
 
@@ -262,7 +262,7 @@ git push origin main
   - main 在 `b935e19` 自身 `verify status` 为 **exit 1**（12 条 lifecycle stale——feat/write-denied-hint 覆盖了 `lib/package-copy.mjs`、`lib/errors.mjs`，main 未在 WSL 重跑这些 POSIX 检查）。
   - 本分支（`bc526b0`，含 main `b935e19`）的 13 条 lifecycle 已在 WSL 全部重跑 `pass · exit 0` 并 `verify sync` → 本分支 `verify status` **exit 0**。合并若以 `b935e19` 为 main 端，合并后保持 exit 0。
   - 若合并时 main 又前进且动到 lifecycle covers 里的文件（`lib/package-copy.mjs`、`lib/install.mjs`、`lib/doctor.mjs`、`lib/links.mjs`、`lib/paths.mjs`、`lib/errors.mjs`、`lib/proc.mjs`、`lib/skill-hash.mjs`、`lib/companions.mjs`、`lib/install-record.mjs`、`lib/commands/install.mjs`、`bin/100x.mjs`、`verify/lifecycle.mjs`）→ 需在 WSL 再跑一轮（做法同 `test/.tmp/lifecycle-resync.sh`：循环 `node bin/100x.mjs verify run <id>` → `verify sync <id> --note "…"`，期望 13/13 pass）。
-- **main 自带的红（本分支已修）**：main @ `b935e19` 的 `分支对接合并/feat-write-denied-hint对接合并文档.md` 有 `C:\Users\x\`（2 行 4 处，占位名 `x` 不在 no-personal-paths 白名单）→ `no-personal-paths` 测试红，并连坐 `test-select --run` 测试（它 spawn 该测试）——**main 自己此刻 test:fast 不绿**。本分支把它改成 `C:\Users\<name>\`（既往文档惯例），`node --test test/no-personal-paths.test.mjs test/test-select.test.mjs` → 16/16 pass。若 main 端也自行修同一处 → 改动同义（同两行），至多一条 trivia 冲突。
+- **main 自带的红（本分支已修）**：main @ `b935e19` 的 `分支对接合并/feat-write-denied-hint对接合并文档.md` 有占位名 `x` 的用户路径（2 行 4 处，x 不在 no-personal-paths 白名单）→ `no-personal-paths` 测试红，并连坐 `test-select --run` 测试（它 spawn 该测试）——**main 自己此刻 test:fast 不绿**。本分支把它改成 `C:\Users\<name>\`（既往文档惯例），`node --test test/no-personal-paths.test.mjs test/test-select.test.mjs` → 16/16 pass。若 main 端也自行修同一处 → 改动同义（同两行），至多一条 trivia 冲突。
 - 冲突高发文件与整合指引：
   - `CHANGELOG.md`：双方都在 `[Unreleased] 新增` 加条目 → **两条都保留**（各占一行）。
   - `verify/ledger.tsv` / `verify/history.tsv`：append-only → `history.tsv` 按时间序 union；`ledger.tsv` 同一行两侧都动时取"哈希与合并后代码一致"的那侧（或跑一轮 `verify run` + `sync` 让它自己对齐）。
