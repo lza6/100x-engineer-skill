@@ -48,12 +48,12 @@ Each mode is its own skill, and the owner picks it by calling it. A word inside 
 | `100x-continue` | pick up the unfinished run in this folder |
 | `100x-judge` | judge rounds on what is built. Nothing new builds |
 | `100x-grind` | judge, fix and judge again until a judge says ready to ship; a brief builds first. It stops early after three ship tests in a row that bring nothing better, at 15 rounds, or when the clock has no room |
-| `100x-audit` | a read-only security audit: findings name who can do it and what they get, a second look confirms or refutes each one, and the report lists what was ruled out |
+| `100x-audit` | read-only security audit of the codebase or one change: findings name who can do it, the boundary crossed and what they get; a second look confirms or refutes each; the report lists what was ruled out |
 | `100x-solo` | the whole run in this one chat: no subagents, no helpers, no second model. It judges its own work in writing, from another chair, and says so in the report and final message |
 | `100x-status` | where we are at, answered short |
 | `100x-adhd` | a short back and forth, one question at a time. It answers questions about the project and shapes a loose idea into a brief. Nothing builds until you say go |
 
-Call a skill the way your app does: `/100x-status` in Claude Code and Cursor, `$100x-status` in Codex, `/skill:100x-status` in Pi; the Claude plugin adds its name in front: `/100x-engineer:100x-status`.
+Call a skill the way your app does: `/100x-status` in Claude Code and Cursor, `$100x-status` in Codex, `/skill:100x-status` in Pi. As the Claude plugin, Claude Code puts its name in front: `/100x-engineer:100x-status`.
 
 ## Number phrases
 
@@ -79,7 +79,7 @@ Do not ask about taste (pick the better one), about a choice that is cheap to un
 
 ## The owner's rules
 
-The owner's agent rules (`CLAUDE.md`, `AGENTS.md`, `.cursor/rules`), read in step 4 of Stage 0, come before this skill's defaults. Follow minor differences quietly; a major one gets one short question when the owner is here, or the stricter reading plus a logged row when they are away. `references/rules.md` has the files and the sorting.
+The owner's global and local agent rules (`CLAUDE.md`, `AGENTS.md`, `.cursor/rules`), read in step 4 of Stage 0, come before this skill's defaults. Follow minor differences quietly. A major one, where a rule forbids something the run needs ("never use subagents" against the judge), gets one short question when the owner is here, and the stricter reading plus a logged row when they are away. `references/rules.md` has the files and the sorting.
 
 ## Stage 0. Open
 
@@ -106,7 +106,7 @@ No brief and no run to continue. Reply with one line asking for the brief.
 
 ## Pipeline
 
-Read a stage's reference when you enter that stage, and read each one once. Of a long one, read only the part you need: `100x ref looks contents` lists the parts, `100x ref looks "deep sea"` prints one.
+Read a stage's reference when you enter that stage, not before, and read each one once. Of a long one, read only the part you need: `100x ref looks contents` lists the parts, and `100x ref looks "deep sea"` prints one.
 
 | # | Stage | You do | Ends when | Tag |
 |---|---|---|---|---|
@@ -121,7 +121,7 @@ Read a stage's reference when you enter that stage, and read each one once. Of a
 
 With a fill clock (`100x clock` says use all the time) stage 8 waits. After stage 7 do rounds from `references/fill.md` until the work time is over. `100x finish` refuses before then.
 
-A skipped step is logged, not dropped quietly: what a guide lets you skip (core off, depth 0, `quick-only`, unattended steps, `no verification`) keeps its log row or `skipped` status, with the reason.
+A skipped step keeps a log row or `skipped` status, with the reason: core off, depth 0, `quick-only`, unattended steps, `no verification`.
 
 At the end of every stage, update `.100x/STATE.md` (`Stage:`, `Next:`, `Open risks:`), close the asks that stage satisfied with evidence, commit, tag, log a row. Run `100x handoff check` (the app's reading if there is one; never estimate) and `references/handoff.md` on HANDOFF. Skip that check after stage 8. Config and the owner's number phrases set the numbers: `polish.passes`, `depth.max`, `core.enabled`, `variants.count`, `test.budget`, `subagents.atOnce`.
 
@@ -140,7 +140,7 @@ At the end of every stage, update `.100x/STATE.md` (`Stage:`, `Next:`, `Open ris
 - **Children.** At most `subagents.atOnce` helpers at once, 1 by default. The cap never blocks a judge, which runs alone. Apart from judges, a child starts only from `100x-overnight` or for parallel versions, on the `target` that `100x config target overnight` prints. `100x ref apps "how many"` has the rest.
 - **Failure.** Say what failed in the log row, continue from the best truthful state. Three failed attempts at one thing means simplify it and move on. A needs-work verdict is a legitimate result.
 - **Companion skills.** `unslop-text` (copy) ships with 100x. Read its file once, and where it says `node <skill folder>/scripts/unslop.mjs` or `unslop`, run `100x text` with the same arguments: that is the pinned copy. `boneworks` makes game assets when it is installed.
-- **MCP.** Where the app exposes the 100x MCP tools (status, doctor, validate, verify_status, verify_gaps), each answers what the matching `100x` command answers and the two are interchangeable. A tool that is missing changes nothing: run the command.
+- **MCP.** Where the app exposes the 100x MCP tools, each answers as the matching `100x` command does; no tool, run the command.
 
 ## Where things are
 

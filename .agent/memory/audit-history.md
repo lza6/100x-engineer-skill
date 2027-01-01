@@ -137,3 +137,12 @@
 - 站点：docs/contributing + docs/install 改动 → build 49 页 ok → gh-pages `f363c58`→`b5d3345`（首页 test files 95→96）→ verify-online 59/59。
 - 清理：worktree `.worktrees/feat-pstack-gap-batch` 已删（junction 先拆）；分支已删（was `e3716db`）；未发版（0.2.3）。
 - 留痕：对接文档标已合并 + §6 合并记录；状态文件 `pstack参考的结果计划指南.md` 已补「已合并」。
+
+## 2027-01-01 · 合并 feat/security-audit-mode（100x-audit 安全审计模式）
+
+- merge `317ad35`（父 `63f4745` + `1835213`；59 文件 +2333/−90；5 冲突按 §7 合成：docs/design{,.en}.md、evals/agentic/README.md、lib/commands/index.mjs（→ …, validate, audit, mcp）、test/agentic-benchmark.test.mjs（三条断言共存）；预演树 `e44d2976` exit 1）。分支 10 提交 `5da3a4a`→`1835213`：判官安全判据边界+影响契约 + `Ruled out` 段、`100x-audit` 模式（`100x audit plan|check|ask|report` + `review-call/--audit` + skills/100x-audit + cook 第 8 步、14 技能）、evals 第三轮 5 任务×3 臂×3 次 30 run（$26.24）、README 成本实测标定。
+- 合并后才现形：`skills/100x/SKILL.md` body ≈ 5040 tokens 超 5000（分支 audit 行 + hexstrike MCP bullet + pstack skipped 行叠加）→ `5516b50` 裁三行 + 重建 plugins → validate ok；另 6 行台账（review 波）因分支改 lib/review.mjs/voice.test 而 stale → 逐行 run+sync → `d07ecbb`。
+- 合并后门禁：validate + --prose ok；validate:spec 14 技能 ok；plugin --check current；eslint 0；定向 95 pass/0 fail/1 skip；test:fast **1205/1152/0/53**（382.3 s）；verify status exit 0（111 holds + 5 waived，0 stale）。
+- 站点：README + docs 改动 → build 49 页 ok → gh-pages `b5d3345`→`fd8ba29`（skills 13→14、commands 30→31、test files 96→97）→ verify-online 59/59。
+- 清理：worktree `Desktop/100x/.worktrees/security-audit-mode` 已删（junction 先拆）；分支已删（was `1835213`）；`~/.claude/skills/100x-audit` 改链主仓；%TEMP% 残留（x100-audit-bin、audit-e2e*、agentic-*）已清；未发版（0.2.3）。
+- 留痕：对接文档标已合并 + §6 合并记录；状态文件 `安全审计参考的结果计划指南.md` 已补「已合并」。
