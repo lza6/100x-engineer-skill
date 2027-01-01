@@ -2131,3 +2131,9 @@ ts	id	event	commit	hash	note	result
 2027-01-01T05:39:09Z	mcp-envelope-per-call	sync	d82f291	663adea391b7ca6d	E2E pins version, content type and doctor after survivor triage; 10 tests pass	holds
 2027-01-01T05:39:09Z	waived-lib-commands-index-mjs	waive	d82f291		The command registry: one import and one array entry name the mcp command; test/help.test.mjs pins that every command sits in exactly one help group and test/mcp.test.mjs runs the command end to end	waived
 2027-01-01T05:42:02Z	mcp-envelope-per-call	mutate	d82f291	663adea391b7ca6d	killed 19 (2 by a timeout), survived 5, invalid 0. 24 planted of 311 possible, seed 1. Report in verify/mutation/mcp-envelope-per-call.txt	killed 19 of 24
+2027-01-01T06:14:41Z	mcp-envelope-per-call	run	11b6507	ae6d714f52b66523	exit 0, 3.5 s	holds
+2027-01-01T06:14:45Z	mcp-envelope-per-call	sync	11b6507	ae6d714f52b66523	added invalid-request, spawn-failure and output-error tests (13 tests total)	holds
+2027-01-01T06:17:01Z	mcp-envelope-per-call	mutate	11b6507	ae6d714f52b66523	killed 21 (1 by a timeout), survived 3, invalid 0. 24 planted of 311 possible, seed 2. Report in verify/mutation/mcp-envelope-per-call.txt	killed 21 of 24
+2027-01-01T06:19:17Z	mcp-envelope-per-call	run	11b6507	e15487ea6c45073d	exit 0, 6 s	holds
+2027-01-01T06:19:23Z	mcp-envelope-per-call	sync	11b6507	e15487ea6c45073d	added the stderr envelope test after seed-2 survivor triage (14 tests)	holds
+2027-01-01T06:21:41Z	mcp-envelope-per-call	mutate	11b6507	e15487ea6c45073d	killed 22 (1 by a timeout), survived 2, invalid 0. 24 planted of 311 possible, seed 2. Report in verify/mutation/mcp-envelope-per-call.txt	killed 22 of 24

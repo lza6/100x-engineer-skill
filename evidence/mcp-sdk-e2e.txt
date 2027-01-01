@@ -1,0 +1,37 @@
+# mcp-sdk-e2e raw output (2027-01-01, @modelcontextprotocol/sdk 1.32.3 client -> 100x mcp)
+# client: temp dir script using StdioClientTransport({command: process.execPath, args: [bin, 'mcp', '--project', project]})
+{
+  "sdk": "1.32.3",
+  "serverInfo": {
+    "name": "100x",
+    "version": "0.2.3"
+  },
+  "tools": [
+    "status",
+    "doctor",
+    "validate",
+    "verify_status",
+    "verify_gaps"
+  ],
+  "status": {
+    "ok": true,
+    "exitCode": 0,
+    "stage": "0 Open",
+    "next": "write the prompt in project.md (references/prompt.md), check"
+  },
+  "verify_status": {
+    "ok": false,
+    "exitCode": 1,
+    "output": "The ledger is empty. No rule covers this code, so start the "
+  },
+  "doctor": {
+    "ok": false,
+    "exitCode": 1,
+    "checks": 21
+  },
+  "validate": {
+    "ok": true,
+    "exitCode": 0,
+    "findings": 0
+  }
+}

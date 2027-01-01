@@ -1,92 +1,52 @@
 # made by 100x verify mutate
 # command: X100_FAST=1 node --test test/mcp.test.mjs
-# defect: lib/commands/mcp.mjs:20 word: 'string' becomes 'boolean'
+# defect: lib/commands/mcp.mjs:22 operand: delete || !fs.statSync(project).isDirectory()
 # exit: 1
-# digest: adfaba73292f5b32
-FAIL  mcp-envelope-per-call. a planted defect made the check fail at lib/commands/mcp.mjs:20: word: 'string' becomes 'boolean' (exit 1)
-✔ initialize answers the version asked when supported, and the latest one otherwise (2.0083ms)
-✔ tools/list names the five read-only answers, each with a schema and a description (0.3328ms)
-✔ unknown methods and tools are JSON-RPC errors, and a failed check is an answer with ok false (0.4187ms)
-✔ a run that cannot start is the one case the client is told isError (0.2709ms)
-✔ the envelope parses the JSON commands and keeps text commands as text (0.2918ms)
-✔ each tool runs the command it names, and two calls are two runs (0.2969ms)
-✖ end to end: a real run answers over stdio, a bad line is a parse error, and stdout is protocol lines only (420.3404ms)
-✖ mcp --config prints a block that starts this server when followed (480.686ms)
-✖ mcp refuses a project folder that does not exist or is not a folder, and --help prints its usage (194.6563ms)
-✔ the mcp command is listed in the CLI docs and the changelog (0.6175ms)
-ℹ tests 10
+# digest: 5b2313a9fb6c796d
+FAIL  mcp-envelope-per-call. a planted defect made the check fail at lib/commands/mcp.mjs:22: operand: delete || !fs.statSync(project).isDirectory() (exit 1)
+✔ initialize answers the version asked when supported, and the latest one otherwise (3.649ms)
+✔ tools/list names the five read-only answers, each with a schema and a description (1.0238ms)
+✔ unknown methods and tools are JSON-RPC errors, and a failed check is an answer with ok false (0.6858ms)
+✔ a run that cannot start is the one case the client is told isError (0.3734ms)
+✔ a message with no method is an invalid request when it carries an id, and silent without one (0.2959ms)
+✔ a tool whose command cannot even start answers isError instead of crashing (11.1091ms)
+✔ serveMcp keeps answering after its output stream reports an error (22.2995ms)
+✔ the envelope parses the JSON commands and keeps text commands as text (0.844ms)
+✔ each tool runs the command it names, and two calls are two runs (0.8632ms)
+✔ end to end: a real run answers over stdio, a bad line is a parse error, and stdout is protocol lines only (2834.693ms)
+✔ a tool call in a folder without a run carries the command stderr in its envelope (476.0183ms)
+✔ mcp --config prints a block that starts this server when followed (334.0542ms)
+✖ mcp refuses a project folder that does not exist or is not a folder, and --help prints its usage (325.1827ms)
+✔ the mcp command is listed in the CLI docs and the changelog (0.6927ms)
+ℹ tests 14
 ℹ suites 0
-ℹ pass 7
-ℹ fail 3
+ℹ pass 13
+ℹ fail 1
 ℹ cancelled 0
 ℹ skipped 0
 ℹ todo 0
-ℹ duration_ms 1512.1722
+ℹ duration_ms 4398.4519
 
 ✖ failing tests:
 
-test at test\mcp.test.mjs:86:1
-✖ end to end: a real run answers over stdio, a bad line is a parse error, and stdout is protocol lines only (420.3404ms)
-  AssertionError [ERR_ASSERTION]: 100x mcp exited 1: 100x: Unexpected argument '<tmp>\100x-test-X7jVmQ\project'. This command does not take positional arguments
+test at test\mcp.test.mjs:194:1
+✖ mcp refuses a project folder that does not exist or is not a folder, and --help prints its usage (325.1827ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
   
+  0 !== 1
   
-  1 !== 0
-  
-      at mcpSession (file://<project>/test/mcp.test.mjs:19:10)
-      at TestContext.<anonymous> (file://<project>/test/mcp.test.mjs:90:17)
+      at TestContext.<anonymous> (file://<project>/test/mcp.test.mjs:202:10)
       at Test.runInAsyncScope (node:async_hooks:227:14)
       at Test.run (node:internal/test_runner/test:1402:25)
       at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
       at Test.postRun (node:internal/test_runner/test:1542:19)
       at Test.run (node:internal/test_runner/test:1467:12)
-      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
-    generatedMessage: false,
-    code: 'ERR_ASSERTION',
-    actual: 1,
-    expected: 0,
-    operator: 'strictEqual',
-    diff: 'simple'
-  }
-
-test at test\mcp.test.mjs:124:1
-✖ mcp --config prints a block that starts this server when followed (480.686ms)
-  AssertionError [ERR_ASSERTION]: 100x: Unexpected argument '<tmp>\100x-test-UiWQC4\project'. This command does not take positional arguments
-  
-  
-  1 !== 0
-  
-      at TestContext.<anonymous> (file://<project>/test/mcp.test.mjs:137:10)
-      at Test.runInAsyncScope (node:async_hooks:227:14)
-      at Test.run (node:internal/test_runner/test:1402:25)
-      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
-      at Test.postRun (node:internal/test_runner/test:1542:19)
-      at Test.run (node:internal/test_runner/test:1467:12)
-      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
-    generatedMessage: false,
-    code: 'ERR_ASSERTION',
-    actual: 1,
-    expected: 0,
-    operator: 'strictEqual',
-    diff: 'simple'
-  }
-
-test at test\mcp.test.mjs:142:1
-✖ mcp refuses a project folder that does not exist or is not a folder, and --help prints its usage (194.6563ms)
-  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /No folder at/. Input:
-  
-  "100x: Unexpected argument 'C:\\Users\\Administrator.DESKTOP-EGNE9ND\\AppData\\Local\\Temp\\100x-test-OvCqwv\\nowhere'. This command does not take positional arguments\n"
-  
-      at TestContext.<anonymous> (file://<project>/test/mcp.test.mjs:146:10)
-      at Test.runInAsyncScope (node:async_hooks:227:14)
-      at Test.run (node:internal/test_runner/test:1402:25)
-      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
-      at Test.postRun (node:internal/test_runner/test:1542:19)
-      at Test.run (node:internal/test_runner/test:1467:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
       at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
     generatedMessage: true,
     code: 'ERR_ASSERTION',
-    actual: "100x: Unexpected argument 'C:\\Users\\Administrator.DESKTOP-EGNE9ND\\AppData\\Local\\Temp\\100x-test-OvCqwv\\nowhere'. This command does not take positional arguments\n",
-    expected: /No folder at/,
-    operator: 'match',
+    actual: 0,
+    expected: 1,
+    operator: 'strictEqual',
     diff: 'simple'
   }

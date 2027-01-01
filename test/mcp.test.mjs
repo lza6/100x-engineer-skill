@@ -2,8 +2,9 @@ import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
+import { PassThrough } from 'node:stream';
 import test from 'node:test';
-import { createMcpServer, envelope, TOOLS } from '../lib/mcp.mjs';
+import { createMcpServer, envelope, serveMcp, TOOLS } from '../lib/mcp.mjs';
 import { BIN, cli, ROOT, sandbox } from './helpers.mjs';
 
 const init = (extra = {}) => ({ jsonrpc: '2.0', id: 1, method: 'initialize', params: { protocolVersion: '2025-06-18', capabilities: {}, clientInfo: { name: 'test', version: '0' }, ...extra } });
@@ -58,6 +59,42 @@ test('a run that cannot start is the one case the client is told isError', async
   const call = await server.handle({ jsonrpc: '2.0', id: 6, method: 'tools/call', params: { name: 'doctor', arguments: {} } });
   assert.equal(call.result.isError, true);
   assert.equal(JSON.parse(call.result.content[0].text).error, 'spawn failed');
+});
+
+test('a message with no method is an invalid request when it carries an id, and silent without one', async () => {
+  const server = createMcpServer({ run: async () => ({ code: 0, stdout: '{}', stderr: '' }) });
+  const invalid = await server.handle({ jsonrpc: '2.0', id: 8 });
+  assert.equal(invalid.error.code, -32600);
+  assert.equal(await server.handle({ jsonrpc: '2.0' }), undefined, 'no id means a notification, and a notification takes no answer');
+});
+
+test('a tool whose command cannot even start answers isError instead of crashing', async () => {
+  const box = sandbox();
+  const server = createMcpServer({ project: path.join(box.dir, 'gone') });
+  const call = await server.handle({ jsonrpc: '2.0', id: 9, method: 'tools/call', params: { name: 'status', arguments: {} } });
+  assert.equal(call.result.isError, true);
+  assert.match(JSON.parse(call.result.content[0].text).error, /ENOENT/);
+  box.cleanup();
+});
+
+test('serveMcp keeps answering after its output stream reports an error', async () => {
+  const input = new PassThrough();
+  const output = new PassThrough();
+  const chunks = [];
+  output.on('data', (chunk) => chunks.push(String(chunk)));
+  const served = serveMcp({ project: process.cwd(), input, output });
+  const waitFor = async (n) => {
+    for (let i = 0; i < 200 && chunks.length < n; i += 1) await new Promise((resolve) => setTimeout(resolve, 10));
+    assert.ok(chunks.length >= n, `expected ${n} responses, saw ${chunks.length}`);
+  };
+  input.write(`${JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'ping' })}\n`);
+  await waitFor(1);
+  output.emit('error', new Error('EPIPE'));
+  input.write(`${JSON.stringify({ jsonrpc: '2.0', id: 2, method: 'ping' })}\n`);
+  await waitFor(2);
+  input.end();
+  await served;
+  assert.equal(JSON.parse(chunks[1]).id, 2);
 });
 
 test('the envelope parses the JSON commands and keeps text commands as text', () => {
@@ -118,6 +155,21 @@ test('end to end: a real run answers over stdio, a bad line is a parse error, an
   assert.equal(lines[6].error.code, -32700);
   assert.deepEqual(lines[7].result, {});
   assert.deepEqual(lines[8].result, {});
+  box.cleanup();
+});
+
+test('a tool call in a folder without a run carries the command stderr in its envelope', () => {
+  const box = sandbox();
+  const plain = path.join(box.dir, 'plain');
+  fs.mkdirSync(plain, { recursive: true });
+  const lines = mcpSession(plain, [
+    init(),
+    { jsonrpc: '2.0', id: 2, method: 'tools/call', params: { name: 'status', arguments: {} } },
+  ], box.env);
+  const status = JSON.parse(lines[1].result.content[0].text);
+  assert.equal(status.ok, false);
+  assert.equal(status.exitCode, 1);
+  assert.match(status.stderr, /No run in this folder/);
   box.cleanup();
 });
 
