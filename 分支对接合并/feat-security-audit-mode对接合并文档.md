@@ -5,7 +5,7 @@
 > 基线：`main` @ `b98ec31222340326d753a93af348bbb88497017d`（2027-01-01 11:57:19 +0800，`docs(handoff): record the gh-pages rebuild in the feat/instructor-gap-batch merge document`）= merge-base
 > 分支提交（`b98ec31..HEAD`）：`5da3a4a` → `f532b81` → `b6ba7a7` → `f8d7433` → `80a964a` → `e472422` → `e30050d` →（本文档与合计提交）
 > 写入日期：2027-01-01
-> 状态：**等待合并指令**（分支已完成并本地验收；未合并、未推送）
+> 状态：**已合并**（2027-01-01，merge commit `317ad35`）；origin/main 已推，gh-pages `fd8ba29`，worktree 与分支已清理
 
 ---
 
@@ -67,7 +67,7 @@
 | HEAD（写文档时） | `e30050ddcc25ff6faeb5f69e29daca4faf6081a0`（+ 本文档提交） |
 | 分支 commit 数 | 7 + 本文档提交（+ 合计修订提交） |
 | 撰写日期 | 2027-01-01 |
-| 状态 | 等待合并指令 |
+| 状态 | **已合并**（2027-01-01，merge commit `317ad35`；origin/main 已推） |
 
 ### 1.1 分支 commit 列表
 
@@ -295,9 +295,9 @@
 
 ---
 
-## 6. 合并步骤
+## 6. 合并步骤（2027-01-01 已在主 checkout 执行）
 
-在主 checkout（`C:\Users\<name>\Desktop\100x\100x-engineer-skill`）执行；未得用户指令不执行。
+在主 checkout（`C:\Users\<name>\Desktop\100x\100x-engineer-skill`）执行（2027-01-01 已执行，记录见本节末）。
 
 ```bash
 # 0) 确认主 checkout 状态（只读）。并发会话的未跟踪/已改文件不参与合并。
@@ -334,6 +334,17 @@ cmd //c "rmdir C:\Users\<name>\.claude\skills\100x-audit"   # 删 junction（E2E
 # %TEMP%\x100-audit-bin 可删（E2E 的 PATH shim）
 # 合并后 100x-audit 技能已在主仓 skills/，重跑 `100x install` 或把 ~/.claude/skills/100x-audit 重新链到主仓即可
 ```
+
+**合并记录（2027-01-01 执行）**：
+
+- 预演复跑（main @ `63f4745`，`origin/main` 同点；比 §7 实测点 `efed4e2` 又前进 pstack 合并一轮——`d4d2a05`/`1afd62d`/`63f4745`，冲突面不变）：`git merge-tree --write-tree --name-only feat/security-audit-mode main` → 树 `e44d2976`、exit 1，**5 个冲突文件**：`docs/design.md`、`docs/design.en.md`、`evals/agentic/README.md`、`lib/commands/index.mjs`、`test/agentic-benchmark.test.mjs`——与 §7 清单逐字一致。
+- 冲突解决（按 §7 逐文件合成表）：`lib/commands/index.mjs` → `[..., validate, audit, mcp]`；`docs/design.md`/`.en.md` CLI 行 → `…|doctor|validate|audit|mcp`；`evals/agentic/README.md` = 分支的「五个任务最多 5 对胜负，p 最低 0.03125」+ 保留 main 的 `100x artifacts:` 句；`test/agentic-benchmark.test.mjs` 三条断言共存（WRITES_SOURCE 过滤 + answer-only 0 行 + `x100 === 'none'`）。
+- `git merge --no-ff feat/security-audit-mode` → merge commit **`317ad35`**（父 `63f4745` + `1835213`；59 文件 +2333/−90）。
+- **合并后才现形的问题（已在 main 上修复）**：`skills/100x/SKILL.md` 两边各自通过、叠加后 body ≈ **5040 tokens 超 5000 上限**（分支加 `100x-audit` 行、hexstrike 加 MCP bullet、pstack 加 skipped 行）→ `5516b50` 裁剪三行（audit 行 / MCP bullet 去工具清单——清单在 docs/cli / skipped 行），重建 plugins 副本 → validate ok。另 6 行台账（msg-locale、brief-boundary、brief-markers、finding-detail-own、brief-forged-mark、triage-id-case）因本分支改 lib/review.mjs + test/voice.test.mjs 而 stale → 逐行 `verify run`（pass）+ `verify sync --note` → `d07ecbb` → `verify status` exit 0（111 holds + 5 waived，0 stale）。
+- 合并后门禁全绿：`validate` ok；`validate --prose` ok；`npm run validate:spec` 14 技能 ok；`node scripts/build-claude-plugin.mjs --check` current；`npx eslint .` exit 0；定向 prompt/skill-spec/validate/audit/help **95 pass / 0 fail / 1 skip**；全量 `npm run test:fast` **1205 tests / 1152 pass / 0 fail / 53 skipped**（382.3 s，exit 0）。
+- 站点：README/docs（design、cli、contributing、install）改动 → site build 49 页 + verify-static ok → gh-pages **`fd8ba29`**（`b5d3345` → `fd8ba29`；skills 13→14、commands 30→31、test files 96→97、docs 页）→ `verify-online` **59/59**。
+- 清理：worktree `Desktop/100x/.worktrees/security-audit-mode` 已删（junction 先拆）；分支 `feat/security-audit-mode` 已删（`git branch -d`，was `1835213`）；`~/.claude/skills/100x-audit` 改链主仓 `skills/100x-audit`（不再指 worktree）；`%TEMP%\x100-audit-bin`、`%TEMP%\audit-e2e*`、`%TEMP%\agentic-*` 已清。
+- 推送：`git push origin main`（`63f4745` → 含 merge `317ad35`、修复 `5516b50`、resync `d07ecbb`、本文档标记提交）；未发版（0.2.3）。
 
 ---
 
