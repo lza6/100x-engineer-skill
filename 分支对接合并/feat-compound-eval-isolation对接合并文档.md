@@ -5,7 +5,7 @@
 > 基线：`main` @ `efed4e2`（2027-01-01，`docs(memory): record the feat/hexstrike-mcp merge in the ledgers`）= 创建分支时的 merge-base；撰写期间 main 前进两次（`63f4745` pstack → `317ad35` security-audit），`b2328ff` 已把 `317ad35` 同步进本分支（main 现为分支祖先）
 > 分支提交（时间序）：`1c520b2` → `933d972` → `aa98887` → `f4cabd6` → `b2328ff`（同步 main）→（plugins/100x 重建）→（本文档更新提交）
 > 写入日期：2027-01-01
-> 状态：**等用户合并指令**（未合 main、未 push）
+> 状态：**已合并**（2027-01-02，merge commit `75d4390`，父 `01c9aed` + `277422c`）；origin/main 已推，worktree 与分支已清理；合并记录见 §6 末
 
 ---
 
@@ -73,9 +73,9 @@
 | 真跑（隔离口径） | 完整一轮 3 任务 × 2 臂 × 3 重复 = 18 run + 2 次 smoke | **DONE** | §5 真跑一节 |
 | 对接合并文档 | 本文件（10 章 + §0/§0.5 + 附录） | **DONE**（`f4cabd6`；后随同步更新） | 本文件 |
 | 同步 main（撰写期间 main 多次前进） | `63f4745` 零冲突；`317ad35` 时 `evals/agentic/README.md` 冲突 → `b2328ff` 解冲突 + 重生成 docs/skills（14 技能）+ 自修 token 红；`d4ff32d` 时两个 SKILL.md 冲突（main 自己已修）→ `2fa429b` 取 main 版，`skills/`、`plugins/` 零 diff | **DONE**（`b2328ff`、`9c7d6de`、`2fa429b`） | §7 |
-| 合并 | 用户说「合并」→ main checkout `git merge --no-ff feat/compound-eval-isolation` → 复跑门禁 → push | **PENDING（等用户指令）** | §6、§7 |
-| 上线 | 未动 site/、未 bump 版本；push 后 Pages 照常重建，无额外产物 | **PENDING（随合并）** | §9 |
-| 收尾 | 合并后 `git worktree remove` + 可选 `git branch -d`；状态文件 Next Gate 补「已合并（merge sha）」 | PENDING（随合并） | 状态文件附录 G |
+| 合并 | 用户说「合并」→ main checkout `git merge --no-ff feat/compound-eval-isolation` → 复跑门禁 → push | **DONE**（2027-01-02：预演对 main `01c9aed` 树 `288d59e7` exit 0 零冲突 → merge `75d4390`） | §6、§7 |
+| 上线 | 未动 site/、未 bump 版本；push 后 Pages 照常重建，无额外产物 | **DONE**（未动 site/，gh-pages 维持 `302e49e`，不重建） | §9 |
+| 收尾 | 合并后 `git worktree remove` + 可选 `git branch -d`；状态文件 Next Gate 补「已合并（merge sha）」 | **DONE**（worktree 与分支已删；状态文件、台账、本文档同轮更新） | 状态文件附录 G |
 
 **P0 为空**：Phase A 判定主项目无 P0（状态文件 §6.2；20261230 指南同样结论），本轮实施未产生新 P0。规则「P0 未闭环不得跳 P2」以「无 P0 ⇒ 直入 P1」满足；P1 两项闭环后再落 P2（本分支按用户批准的整批一次做完，逐项有独立验证与 revert 点）。
 
@@ -108,7 +108,7 @@
   8. `2fa429b` `Merge main into feat/compound-eval-isolation: take main's own router trim`（两个 SKILL.md 冲突取 main 版）
   9. （本文档更新提交）`docs(handoff): record the final sync and the zero skills diff`
 - 撰写日期：2027-01-01
-- 状态：**等用户合并指令**（分支已同步 main@d4ff32d；未合 main、未 push）
+- 状态：**已合并**（2027-01-02，merge `75d4390`；分支曾同步 main@`d4ff32d`，合并时 main 已到 `01c9aed`，预演零冲突）
 
 ## 2. 背景与验收范围
 
@@ -273,6 +273,16 @@ git push origin main
 git worktree remove .worktrees/feat-compound-eval-isolation
 git branch -d feat/compound-eval-isolation   # 可留可删
 ```
+
+**合并记录（2027-01-02 执行）**：
+
+- 预演复跑（main @ `01c9aed`；比 §7 最后快照 `d4ff32d` 又前进 7 笔：write-denied-hint 合并、其 verify resync 与文档、品牌换标 + README 重写三笔）：`git merge-tree --write-tree --name-only feat/compound-eval-isolation main` → 树 `288d59e7`、**exit 0，零冲突**。
+- `git merge --no-ff feat/compound-eval-isolation` → merge commit **`75d4390`**（父 `01c9aed` + `277422c`；35 文件 +2398/−40；`skills/`、`plugins/` 零 diff）。
+- 合并后门禁全绿：`node evals/agentic/run.mjs --selftest` ok；`node evals/skill/run.mjs --selftest` ok；`npm run guides:check` → `skill guides ok (14 skills)`；`node bin/100x.mjs validate` + `validate --prose` ok；定向 `agentic-benchmark + skill-eval + skill-guides + no-personal-paths + readme-spec` 加命名守卫 **25/25**；`eslint . --ignore-pattern '.worktrees/**'` exit 0（`npm run lint` 的 2 个错只来自别会话 worktree 的临时文件 `.worktrees/feat-bloodwright-engine/test/.tmp/flags-probe.mjs`，与本次合并无关）；全量 `npm run test:fast` **1223 tests / 1170 pass / 0 fail / 53 skipped**（335.6 s，exit 0）；`verify status` exit 0（111 holds + 5 waived，0 stale，无需 resync）。
+- 推送：`git push origin main`（`01c9aed` → `75d4390` → 本文档标记提交 → 台账提交）。
+- 站点：未动 `site/` 与 README（gh-pages 维持 README 重写那轮 `302e49e`），不重建。
+- 清理：worktree `.worktrees/feat-compound-eval-isolation` 已删；分支 `feat/compound-eval-isolation` 已删（was `277422c`）。
+- 未发版（main 仍 0.2.3；CHANGELOG 的 5 条留在 `[Unreleased]`）。
 
 ## 7. 冲突预判与同步合并（merge-tree 实测）
 

@@ -1,11 +1,11 @@
 # Compound参考对标 Phase A 报告与状态文件
 
-> 任务：单仓库参考对标、差距审计与渐进改造工作流（v2）· Phase A（ANALYSIS_ONLY）已交付 → **Phase B 完工，等合并指令**
+> 任务：单仓库参考对标、差距审计与渐进改造工作流（v2）· Phase A（ANALYSIS_ONLY）已交付 → **Phase B 完工并已合并**（2027-01-02，merge `75d4390`）
 > 主项目：`100x-engineer-skill`（`<主项目>`）
 > 参考仓库：`https://github.com/EveryInc/compound-engineering-plugin`
 > 编制：2027-01-01 · 本文件是本任务唯一状态源。
 >
-> 状态（2027-01-01 Phase B 完成后）：用户经 AskUserQuestion 批准 B0——范围 = P1-1、P1-2、P2-1、P2-2、P2-3、P2-4 全部；真跑 = 完整一轮（≈$16.7）；分支 `feat/compound-eval-isolation`（worktree `.worktrees/feat-compound-eval-isolation`，分支基线 main @ `efed4e2`，已同步到 main@`d4ff32d`）。分支提交、验收与真跑结果见 §0、附录 D、附录 E。对接文档：`分支对接合并/feat-compound-eval-isolation对接合并文档.md`。Phase A 期间未修改任何源码（当时只写本文件）；Phase B 的改动全部在分支上，未合 main、未 push。
+> 状态（2027-01-01 Phase B 完成后）：用户经 AskUserQuestion 批准 B0——范围 = P1-1、P1-2、P2-1、P2-2、P2-3、P2-4 全部；真跑 = 完整一轮（≈$16.7）；分支 `feat/compound-eval-isolation`（worktree `.worktrees/feat-compound-eval-isolation`，分支基线 main @ `efed4e2`，已同步到 main@`d4ff32d`）。分支提交、验收与真跑结果见 §0、附录 D、附录 E。对接文档：`分支对接合并/feat-compound-eval-isolation对接合并文档.md`。Phase A 期间未修改任何源码（当时只写本文件）；Phase B 的改动全部在分支上，未合 main、未 push。**2027-01-02 用户明示「合并」：预演对 main `01c9aed` 树 `288d59e7` exit 0 零冲突 → merge `75d4390`（父 `01c9aed` + `277422c`）→ 合并后门禁全绿 → push origin/main → worktree 与分支已删。**
 
 ## Task Contract
 
@@ -34,7 +34,7 @@
 - Phase A（本文件 §1–§9）已交付；用户拍板（AskUserQuestion）：范围 = **P1-1、P1-2、P2-1、P2-2、P2-3、P2-4 全部**；真跑 = **完整一轮**（3 任务 × 2 臂 × 3 次，约 $16.7，已获批准）；分支 `feat/compound-eval-isolation`、worktree `.worktrees/feat-compound-eval-isolation`（基线 main @ `efed4e2`）。
 - 分支提交：`1c520b2`（evals 隔离 + skill eval 骨架）、`933d972`（技能指南页 + 贡献契约 + durable bar 口径）、`b2328ff`/`9c7d6de`/`1789fa2`（同步 main@317ad35 + 当时自修 token 红）、`2fa429b`（再同步 main@d4ff32d，取 main 版 router 修）；本状态文件与隔离口径结果/对接文档的提交见附录 D 与对接文档 §1。
 - 本地验收：见附录 E（分支自测：定向测试、全量 `test:fast` 1176 / 1123 pass / 0 fail / 53 skip、eslint、`validate`、`validate --prose`、隔离口径真跑；同步 main@317ad35 后复验：55/55、`validate ok`、14 技能、`test:fast` 1212 / 1159 / 0 / 53）。
-- **现在停在合并审批门**：等用户说「合并」。
+- **已合并并推送（全部完成，2027-01-02）**：用户明示「合并」→ merge `75d4390` → 门禁全绿（`test:fast` 1223 / 1170 pass / 0 fail / 53 skip）→ push → 清理。见附录 G 与对接文档 §6 合并记录。
 
 ### 0.2 从 P0 到全部完成（总表）
 
@@ -52,8 +52,8 @@
 | 真跑（隔离口径） | 完整一轮 3 任务 × 2 臂 × 3 重复 = 18 run，结果 `evals/agentic/results/2027-01-01-claude-isolated-*` | DONE（数字见附录 E / 结果 md） | 结果 json + `2027-01-01-claude-isolated.md` |
 | 对接合并文档 | `分支对接合并/feat-compound-eval-isolation对接合并文档.md`（10 章 + §0/§0.5 + 附录） | DONE（`f4cabd6`；后随同步更新） | 文件本身 |
 | 同步 main | 撰写期间 main 多次前进（`63f4745` pstack → `317ad35` security-audit → `5516b50`+`d07ecbb`+`d4ff32d` 其自修）：`b2328ff` 合入 `317ad35`（解 `evals/agentic/README.md` 冲突、重生成 `docs/skills` 14 技能、当时自修 SKILL.md token 红 5040→4987）；`2fa429b` 合入 `d4ff32d`（两个 SKILL.md 冲突取 main 版——main 自己已修 → `skills/`、`plugins/` 零 diff） | DONE（`b2328ff`、`9c7d6de`、`1789fa2`、`2fa429b`） | 附录 E、对接文档 §7 |
-| 合并 | 用户说「合并」→ main checkout `git merge --no-ff feat/compound-eval-isolation` → 复跑门禁 → push | PENDING（等用户指令；main=`d4ff32d` 已是分支祖先，无冲突） | 附录 G、对接文档 §6/§7 |
-| 上线/收尾 | 本分支未动 site/、未 bump 版本；push 后 Pages 照常重建，无额外产物；合并后清理 worktree/分支 | PENDING（随合并） | 对接文档 §9 |
+| 合并 | 用户说「合并」→ main checkout `git merge --no-ff feat/compound-eval-isolation` → 复跑门禁 → push | DONE（2027-01-02：预演对 main `01c9aed` 树 `288d59e7` exit 0 零冲突 → merge `75d4390`；门禁全绿后 push） | 附录 G、对接文档 §6/§7 |
+| 上线/收尾 | 本分支未动 site/、未 bump 版本；push 后 Pages 照常重建，无额外产物；合并后清理 worktree/分支 | DONE（未动 site/，gh-pages 维持 `302e49e` 不重建；worktree 与分支已删；台账与对接文档同轮更新） | 对接文档 §6、§9 |
 
 **P0 为空**：Phase A 判定主项目无 P0（§6.2），本轮实施也未产生新 P0；规则「P0 未闭环不得跳过做 P2」以「无 P0 ⇒ 直入 P1」满足。
 
@@ -329,7 +329,7 @@
 | 真跑 | — | 隔离口径完整一轮 18 run + 2 smoke | B-P1-1/2 | `evals/agentic/results/2027-01-01-claude-isolated*` | 18 run 全部出数；compare 输出；花费 ≤ 预算 | — | DONE（数字见附录 E） |
 | 对接合并文档 | — | `分支对接合并/feat-compound-eval-isolation对接合并文档.md` | 全部 | 本文件 | 10 章 + §0/§0.5 + 附录 | — | DONE（`f4cabd6`，后更新） |
 | 同步 main 两次（`b2328ff`、`2fa429b`） | — | 第一次合入 317ad35：解 README 冲突、重生成 docs/skills（14 技能）、当时自修 token 红、重建 plugins；第二次合入 d4ff32d：两个 SKILL.md 冲突取 main 版（main 自修 5516b50）→ skills/plugins 零 diff | 撰写期间 main 多次前进 | `evals/agentic/README.md`、`docs/skills/` | validate ok + 14 skills + 68/68 + test:fast 1212/1159/0/53 | revert `2fa429b` | DONE |
-| 合并 | — | 用户说「合并」→ merge --no-ff → 复跑门禁 → push | 用户指令 | main | 门禁全绿 + push | `git revert -m 1 <merge sha>` | PENDING（等用户指令；main=`d4ff32d` 已是分支祖先，无冲突） |
+| 合并 | — | 用户说「合并」→ merge --no-ff → 复跑门禁 → push | 用户指令 | main | 门禁全绿 + push | `git revert -m 1 75d4390` | DONE（2027-01-02：预演对 main `01c9aed` 树 `288d59e7` exit 0 → merge `75d4390` → 门禁全绿 → push；worktree 与分支已删） |
 
 规则：P0 未闭环不得跳过做 P2（本项目无 P0，直接以 B0 为门）；任何批次不混无关重构；每批可独立验证与回滚。
 
@@ -356,7 +356,7 @@
 
 - Phase A 时点：`ANALYSIS_ONLY`，未授权修改任何文件。
 - **Phase B 授权（2027-01-01，AskUserQuestion）**：范围 = P1-1、P1-2、P2-1、P2-2、P2-3、P2-4 全部；真跑 = 完整一轮（≈$16.7）；分支 `feat/compound-eval-isolation`；工作区 仓库内 `.worktrees/`。
-- **执行结果**：以上全部在分支上完成并本地验收（提交 `1c520b2`、`933d972`、结果/状态文件 commit、对接文档 commit；见 §0 / 附录 D）。**未合 main、未 push**——等用户明确指令。
+- **执行结果**：以上全部在分支上完成并本地验收（提交 `1c520b2`、`933d972`、结果/状态文件 commit、对接文档 commit；见 §0 / 附录 D）。**2027-01-02 用户明示「合并」后已合并（merge `75d4390`）并 push origin/main，worktree 与分支已删。**
 - 未授权且未做的事项：`skills/` 产品文本修改、`lib/`/`bin/` CLI 修改、站点修改、verify 台账修改、版本 bump、任何 push/部署/发布。旧结果文件未改。
 - 需用户单独批准才执行的事项（本分支已获批的除外）：任何新的付费评测运行（本轮额度已用完：18 run + 2 smoke）、任何合并/推送动作、任何涉及产品行为的修改。
 
@@ -483,12 +483,11 @@ Phase B 收尾自检结果：本文件 `wc -l` = 496；`git status` 干净（分
 - Phase B：未跑独立 Critic 子代理（改动以 L1 为主 + 一次数据回收；如需要可补）。新文件均经定向测试 + 守护测试 + 全量 `test:fast` + validate/--prose + eslint；隔离口径真跑 18 run 全 pass 且 runner 字段自证 `settingSources`/`stagedSkills`。唯一操作坑（Git Bash MSYS 改写 `AGENTIC_PREFIX`）已写进 `evals/agentic/README.md`，并按实记录 smoke1 花销。`evals/skill` 真实评分流程与站点构建未跑（原因见附录 E「未运行的验证」）。同步 main 时发现 main 自带一处红（`skills/100x/SKILL.md` 正文 ≈5040 > 5000 tokens，security-audit 合并引入），第一次同步（`b2328ff`）曾自行瘦身；随后 main 自己修了同一处（`5516b50`，4986 tokens），第二次同步（`2fa429b`）两个 SKILL.md 冲突取 main 版——本分支最终对 `skills/`、`plugins/` 零 diff（过程见对接文档 §7/§10）。
 - 剩余风险：见附录 C。
 
-## 附录 G：Next Gate（2027-01-01 Phase B 完成后）
+## 附录 G：Next Gate（2027-01-02 已合并收尾）
 
-- 下一步动作：**等用户说「合并」**。合并步骤与门禁命令在 `分支对接合并/feat-compound-eval-isolation对接合并文档.md` §6；已同步 main@`d4ff32d`（`2fa429b`），main 是分支祖先、合并无冲突，`skills/`、`plugins/` 零 diff；若 main 再前进，按对接文档 §7 复演。
-- 是否需要用户批准：是（合并审批门）。
-- 已授权的都已完成：P1-1、P1-2、P2-1、P2-2、P2-3、P2-4、隔离口径真跑 18 run + 2 smoke、状态文件与对接文档。**未合 main、未 push**。
-- 若用户暂不合并：可继续的只读工作——核对主项目 workflow action pin（消掉 §4 安全行 UNVERIFIED）、深读 `docs/solutions/skill-design` 54 篇、给 `evals/skill` 加更多场景（不产生付费调用）。
+- 状态：**已合并并推送（全部完成）**——2027-01-02 用户明示「合并」→ 预演对 main `01c9aed` 树 `288d59e7` exit 0 零冲突 → merge `75d4390`（35 文件 +2398/−40）→ 合并后门禁全绿（`test:fast` 1223 / 1170 pass / 0 fail / 53 skip）→ push origin/main → worktree 与分支已删。见 `分支对接合并/feat-compound-eval-isolation对接合并文档.md` §6 合并记录。
+- 已授权的都已完成：P1-1、P1-2、P2-1、P2-2、P2-3、P2-4、隔离口径真跑 18 run + 2 smoke、合并与推送、状态文件与台账收尾。
+- 后续可选（只读，不产生付费调用）：核对主项目 workflow action pin（消掉 §4 安全行 UNVERIFIED）、深读 `docs/solutions/skill-design` 54 篇、给 `evals/skill` 加更多场景。
 - 若阻塞，缺少什么：无阻塞。
 
 
