@@ -113,6 +113,9 @@ export function judge(testCase, parsed, meta, suite) {
   if (parsed.events === 0) return { ok: false, detail: `the stream is empty (exit ${meta?.exit ?? 'null'})` };
   if (parsed.initSkills.length === 0) return { ok: false, detail: 'the init event listed no skills; the CLI did not start a session' };
   if (parsed.subtype === null) return { ok: false, detail: 'the stream has no result event' };
+  if (parsed.subtype !== 'success' && parsed.subtype !== 'error_max_turns') {
+    return { ok: false, detail: `the run ended with ${parsed.subtype}, not a finished session` };
+  }
   if (testCase.expect && !parsed.initSkills.includes(testCase.expect)) {
     return { ok: false, detail: `skill ${testCase.expect} is not installed in this environment (${parsed.initSkills.length} skills listed at init)` };
   }
@@ -237,6 +240,8 @@ async function selftest() {
   line(neg && judge(neg, { ...valid, events: 0, subtype: null }, okMeta, names).ok === false, 'gate: an empty stream fails a negative case instead of passing it');
   line(neg && judge(neg, { ...valid, initSkills: [] }, okMeta, names).ok === false, 'gate: a stream without init skills fails');
   line(neg && judge(neg, { ...valid, subtype: null }, okMeta, names).ok === false, 'gate: a stream without a result event fails');
+  line(neg && judge(neg, { ...valid, subtype: 'success' }, okMeta, names).ok === true, 'gate: a run that ended with success passes');
+  line(neg && judge(neg, { ...valid, subtype: 'error_during_execution' }, okMeta, names).ok === false, 'gate: a run that ended with an execution error fails');
   line(neg && judge(neg, valid, { exit: 124, timedOut: true }, names).ok === false, 'gate: a timed out run fails');
   line(pos && judge(pos, { ...valid, initSkills: ['other'] }, okMeta, names).ok === false, 'gate: a positive case fails when its skill is not in the environment');
 
