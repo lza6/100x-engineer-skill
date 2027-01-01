@@ -101,10 +101,15 @@ test('a refused write with no path names where it stood: here', () => {
   });
 });
 
-test('a caller that names its own way out gets no second one', () => {
+test('a caller that names its own way out gets no second one, and the sandbox still says why', () => {
   withEnv({ X100_HOME: undefined, CODEX_SANDBOX: '1' }, () => {
     for (const at of [path.join(os.homedir(), '.100x', 'install.lock'), path.join(os.homedir(), '.agents', 'skills')]) {
-      assert.match(plainMessage(osError('EACCES', at), { wayOut: false }), /Work in a folder you can write to, or change who may write there\.$/);
+      const message = plainMessage(osError('EACCES', at), { wayOut: false });
+      assert.match(message, /It is read-only for you\. Codex runs commands in a sandbox that can only write inside this project: run this once in your own terminal, then try again\.$/);
+      assert.doesNotMatch(message, /X100_HOME/);
     }
+  });
+  withEnv({ X100_HOME: undefined, CODEX_SANDBOX: undefined }, () => {
+    assert.match(plainMessage(osError('EACCES', path.join(os.homedir(), '.100x', 'install.lock')), { wayOut: false }), /Work in a folder you can write to, or change who may write there\.$/);
   });
 });
