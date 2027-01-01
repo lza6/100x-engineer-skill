@@ -144,7 +144,7 @@
 
 ## 3. 改动总览
 
-**本分支并入 main 的净改动**（`git diff main..HEAD --shortstat`，main = `d4ff32d`）：**35 files changed, 2385 insertions(+), 40 deletions(-)**；`skills/`、`plugins/` **零 diff**。分提交（`efed4e2..f4cabd6`）：`1c520b2` 9 files +659/−38；`933d972` 20 files +297/−2；`aa98887` 4 files +1073；`f4cabd6` 本文件初版。`b2328ff`、`2fa429b` 为两次同步 main 的合并提交（冲突解决、`docs/skills` 13→14 技能重生成 15 文件；`b2328ff` 时期对 SKILL.md 的瘦身与 plugins 重建已被 `2fa429b` 取 main 版覆盖）。
+**本分支并入 main 的净改动**（`git diff main..HEAD --shortstat`，main = `d4ff32d`）：**35 files changed, 2398 insertions(+), 40 deletions(-)**；`skills/`、`plugins/` **零 diff**。分提交（`efed4e2..f4cabd6`）：`1c520b2` 9 files +659/−38；`933d972` 20 files +297/−2；`aa98887` 4 files +1073；`f4cabd6` 本文件初版。`b2328ff`、`2fa429b` 为两次同步 main 的合并提交（冲突解决、`docs/skills` 13→14 技能重生成 15 文件；`b2328ff` 时期对 SKILL.md 的瘦身与 plugins 重建已被 `2fa429b` 取 main 版覆盖）。
 
 | 文件 | 增/改 | 内容 |
 |---|---|---|
@@ -301,7 +301,7 @@ git branch -d feat/compound-eval-isolation   # 可留可删
 
 ### 现在的合并状态
 
-`2fa429b` 之后 **main（`d4ff32d`）是本分支的祖先**：`git merge --no-ff feat/compound-eval-isolation` 无冲突、无人工整合文件；`git diff main..HEAD --shortstat` = **35 files changed, +2385/−40**（`skills/`、`plugins/` 零 diff）。
+`2fa429b` 之后 **main（`d4ff32d`）是本分支的祖先**：`git merge --no-ff feat/compound-eval-isolation` 无冲突、无人工整合文件；`git diff main..HEAD --shortstat` = **35 files changed, +2398/−40**（`skills/`、`plugins/` 零 diff）。
 
 若合并指令到来时 main 又前进：重跑 `git merge-tree --write-tree --name-only feat/compound-eval-isolation main`；若列出文件，按「main 版为底 + 重放本分支新增」处理，易被同改的文件仍是 `evals/agentic/README.md`、`CHANGELOG.md` 与 `skills/100x/SKILL.md`（如 main 再动它）。
 
