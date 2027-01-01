@@ -191,6 +191,7 @@
 - `node --test test/matrix.test.mjs`（**真浏览器全量**）→ **31 pass / 0 fail**（含 2 条 contrast browser 测试：low-contrast.html @390x844@3 恰 1 条 weak finding（透明祖先下文字不量）、overflow-wide.html fullPage@3 溢出页 0 条误报；其余 30 条既有 shots 测试同绿）
 - `node bin/100x.mjs verify add/run/mutate/sync contrast-on-pixels` → 行状态 **holds**（invariant, sampled, covers lib/pixel-contrast.mjs, command `node --test test/pixel-contrast.test.mjs`）；`verify mutate` 207/285 = **72.6% killed**（Critic 第 2 轮前 172/273 = 63%）；`verify status` → exit 0
 - `node bin/100x.mjs validate --prose` → ok；`npx eslint` 改动文件 → 0；`node scripts/build-claude-plugin.mjs --check` → current（plugins/100x 副本已重建）
+- `X100_FAST=1 node --test --test-concurrency=2 test/*.test.mjs`（B-P2-3 修复后全量，head=`7e75c85`）→ **1237 tests / 1182 pass / 0 fail / 55 skip**（731s，exit 0）。途中一次全量 1227/1171/**2 fail** 同根因（对接文档写了真实用户路径）已修（见 §5 前文与状态文件）。
 - 实验归档：`%TEMP%\demolab-contrast-exp\`（exp.mjs + good.html + bad.html，不入仓）
 - **Critic 第 2 轮**（只读子代理，2027-01-02）：**Request Changes**（2 MAJOR + 4 MINOR + 3 NOTE）→ 全部处置：
   - G1 MAJOR：`scale = png.width / viewportSize().width` 在两种真实形态错——fullPage + 横向溢出（PNG 宽 = 内容宽×dpr）与缺 viewport meta 的手机（布局宽 980）。修：`collectContrastBoxes` 回传 `width`（fullPage：`max(scrollWidth, innerWidth)`；否则 `innerWidth`），scale = `png.width / width`；faded 测试改 @3 dpr、新增 overflow-wide fullPage 测试、单测补 scale≠1。
@@ -201,7 +202,7 @@
   - G6 MINOR：mutate survivors 里的真 gap → 补 9 条单测（上列）；mutate 63%→72.6%。
   - G7 NOTE：「weakest decile」→「weakest 15%」。
   - G8 NOTE：worktree dirty 的文档已随 `3878ab8` 提交；G9 NOTE：ledger covers 仍只 lib/pixel-contrast.mjs（接缝在 matrix/page-checks，已由 2 条 browser 测试覆盖；matrix.mjs 本有 waived 行）。
-  - 复验：（待填）
+  - 复验（原 Critic 代理，head=`7e75c85`）：**Approve** —— 逐项实跑确认 G1（溢出页 scale 3 / 无 meta 手机 1.194 均对，误报消失）、G2（实验只打印 std、文档留痕）、G3（灰度拒收）、G4（祖先 opacity 复测通过）、G5（oklch→[50,117,180]、rgba 0.3 → 2.1:1 finding、skipped info）、G6（9 新单测过、mutate 72.6%、点名 survivor 全灭）、G7-G9（文案/提交/ledger 不变）；worktree 干净。**残留 NOTE（不阻塞，记 §10.6）**：元素/祖先 opacity∈(0,1) 未折算进墨色 alpha（G5 残余假阴性）；`rgb(1,2,3)` 与哨兵 #010203 相撞极小概率被计 skipped；b 通道索引 mutant 仍存活（蓝底用例只断言条数）。
 
 ## 6. 合并步骤
 
@@ -290,7 +291,7 @@ merge-tree exit=0
 3. **AGY marketplace schema 无官方文档**：结构照 demolab 同名文件；`category: "Developer Tools"` 是 demolab 原值（同仓其它清单用 Productivity/workflow，AGY 是否枚举未验证）；`source.path` 已按仓库规则改指 `./plugins/100x`（demolab 因根目录只有 skills 才写 `./`；100x 根目录有 `bin/`，`docs/contributing.md:37` 明文点过「绝不要把 claude.ai 市场条目的 source 指向仓库根」的坑）；`plugins/100x` 没有根 `plugin.json`（只有 `.claude-plugin/plugin.json`），AGY 是否认这个位置待发版前核实（Critic 复验确认的残留 UNVERIFIED）。
 4. **verify 台账联动**：本次改 `lib/review.mjs` 一行触发 covering 的 5 行 stale，已 run+sync（`b2248b9`，ledger 5 行 + history +10）。**合并后任何再动 `lib/review.mjs`（或解决冲突时重排其字节）的改动都要在最后重跑 `verify status`，必要时再 run+sync**——sync 后再动 covered 文件会重新 stale。
 5. **judge rubric 第 9 条为 prompt 文本变更**：judge 此后会多报「template tells」类 minor finding（12 项 tells，`minor` 是 SEVERITIES 词表内词）；对既有 judge 流程属可预期增量噪音，triage 按需忽略。
-6. **B-P2-3 已实现（L2 批）与其边界**：像素对比度检查为 weak 级只报告（不进 `--fail-on-broken`）；每 state 最多量 16 个文本框（字号降序；视口盒按当前视口坐标，full-page 用文档坐标）；**scale 从截图本身读**（`png.width / 该截图覆盖的 CSS 宽`，fullPage 取 `max(scrollWidth, innerWidth)`），zoom-out 手机与 fullPage 横向溢出都映射正确（Critic G1 修复）；glyph 剔除阈值 Manhattan 90、ground<20% 回退全像素、0.85 最差 15%（P15）容差为 demolab 参数（照参数设计、代码重写）；**bg luma std 未进实现**（实验里它只打印不参与 pass/fail；busy 照片背景的误报照旧出 weak，忽略即可）；半透明墨色按「墨色在该像素上的混合」逐像素算，oklch 等新色彩经页内 canvas 解析，读不了颜色的 box 计入 skipped 并发一条 info；`decodePng` 只收 8-bit 非隔行 RGB/RGBA（灰度/16-bit/隔行直接拒 → info finding）；每 state 多一次整屏 PNG 解码（几十~几百 ms；`--no-checks` 零开销）；`verify mutate contrast-on-pixels` 72.6% killed（207/285），survivors 是常量 ±1 类等价编辑。
+6. **B-P2-3 已实现（L2 批）与其边界**：像素对比度检查为 weak 级只报告（不进 `--fail-on-broken`）；每 state 最多量 16 个文本框（字号降序；视口盒按当前视口坐标，full-page 用文档坐标）；**scale 从截图本身读**（`png.width / 该截图覆盖的 CSS 宽`，fullPage 取 `max(scrollWidth, innerWidth)`），zoom-out 手机与 fullPage 横向溢出都映射正确（Critic G1 修复）；glyph 剔除阈值 Manhattan 90、ground<20% 回退全像素、0.85 最差 15%（P15）容差为 demolab 参数（照参数设计、代码重写）；**bg luma std 未进实现**（实验里它只打印不参与 pass/fail；busy 照片背景的误报照旧出 weak，忽略即可）；半透明墨色按「墨色在该像素上的混合」逐像素算，oklch 等新色彩经页内 canvas 解析，读不了颜色的 box 计入 skipped 并发一条 info；`decodePng` 只收 8-bit 非隔行 RGB/RGBA（灰度/16-bit/隔行直接拒 → info finding）；每 state 多一次整屏 PNG 解码（几十~几百 ms；`--no-checks` 零开销）；`verify mutate contrast-on-pixels` 72.6% killed（207/285），survivors 是常量 ±1 类等价编辑。Critic 复验残留 NOTE（不阻塞）：元素或祖先 opacity∈(0,1) 未折算进墨色 alpha（假阴性方向）；`rgb(1,2,3)` 与哨兵 #010203 相撞会被计入 skipped（极小概率）；b 通道索引 mutant 仍存活（蓝底用例只断言条数，未钉具体比值）。
 7. **`docs/harnesses.md:48` Antigravity 行「没有出处说明」本次未动**：该列语义是「技能调用形式」（slash/dollar/…），`agy plugin install` 是插件安装不是调用形式，故未改 `lib/apps.mjs`（改了会破坏 callDoc 的语义）。Grok 安装命令未列（不在 B0 批准范围；清单句已含 `.grok-plugin/`）。
 8. **本分支没做**：README.md 的安装节未动（README 由仓外 spec 生成，spec 改动超本分支范围）；`plugins/100x/README.md` 未动（Claude 插件安装说明已在那）；站点未重建（§9）。
 
