@@ -2243,3 +2243,29 @@ ts	id	event	commit	hash	note	result
 2027-01-01T11:18:15Z	uninstall-twice-changes-nothing	run	no-commit	80d7d78e8c91fb02	exit 0, 2.2 s	holds
 2027-01-01T11:18:19Z	uninstall-twice-changes-nothing	sync	no-commit	80d7d78e8c91fb02	lib/doctor.mjs gained the bloodwright check item; lifecycle property re-run in WSL and holds	holds
 2027-01-01T11:18:20Z	survives-wipe	sync	no-commit	80d7d78e8c91fb02	lib/doctor.mjs gained the bloodwright check item; lifecycle property re-run in WSL and holds	holds
+2027-01-01T12:20:11Z	survives-wipe	run	no-commit	5a00aa2faa06459f	exit 0, 124 s	holds
+2027-01-01T12:22:17Z	survives-wipe	sync	no-commit	5a00aa2faa06459f	merged main (write-denied-hint: lib/package-copy.mjs, lib/errors.mjs) on top of the bloodwright doctor item; lifecycle property re-run in WSL and holds	holds
+2027-01-01T12:22:18Z	no-cache-links	run	no-commit	5a00aa2faa06459f	exit 0, 1.9 s	holds
+2027-01-01T12:22:22Z	no-cache-links	sync	no-commit	5a00aa2faa06459f	merged main (write-denied-hint: lib/package-copy.mjs, lib/errors.mjs) on top of the bloodwright doctor item; lifecycle property re-run in WSL and holds	holds
+2027-01-01T12:22:23Z	links-into-copy	run	no-commit	5a00aa2faa06459f	exit 0, 1.8 s	holds
+2027-01-01T12:22:29Z	links-into-copy	sync	no-commit	5a00aa2faa06459f	merged main (write-denied-hint: lib/package-copy.mjs, lib/errors.mjs) on top of the bloodwright doctor item; lifecycle property re-run in WSL and holds	holds
+2027-01-01T12:22:30Z	copy-whole	run	no-commit	5a00aa2faa06459f	exit 0, 1.4 s	holds
+2027-01-01T12:22:33Z	copy-whole	sync	no-commit	5a00aa2faa06459f	merged main (write-denied-hint: lib/package-copy.mjs, lib/errors.mjs) on top of the bloodwright doctor item; lifecycle property re-run in WSL and holds	holds
+2027-01-01T12:22:34Z	clone-leaves-pkg	run	no-commit	5a00aa2faa06459f	exit 0, 1.5 s	holds
+2027-01-01T12:22:37Z	clone-leaves-pkg	sync	no-commit	5a00aa2faa06459f	merged main (write-denied-hint: lib/package-copy.mjs, lib/errors.mjs) on top of the bloodwright doctor item; lifecycle property re-run in WSL and holds	holds
+2027-01-01T12:22:39Z	dry-run-writes-nothing	run	no-commit	5a00aa2faa06459f	exit 0, 1.5 s	holds
+2027-01-01T12:22:42Z	dry-run-writes-nothing	sync	no-commit	5a00aa2faa06459f	merged main (write-denied-hint: lib/package-copy.mjs, lib/errors.mjs) on top of the bloodwright doctor item; lifecycle property re-run in WSL and holds	holds
+2027-01-01T12:22:43Z	rerun-changes-nothing	run	no-commit	5a00aa2faa06459f	exit 0, 2.1 s	holds
+2027-01-01T12:22:47Z	rerun-changes-nothing	sync	no-commit	5a00aa2faa06459f	merged main (write-denied-hint: lib/package-copy.mjs, lib/errors.mjs) on top of the bloodwright doctor item; lifecycle property re-run in WSL and holds	holds
+2027-01-01T12:22:48Z	uninstall-restores	run	no-commit	5a00aa2faa06459f	exit 0, 1.4 s	holds
+2027-01-01T12:22:50Z	uninstall-restores	sync	no-commit	5a00aa2faa06459f	merged main (write-denied-hint: lib/package-copy.mjs, lib/errors.mjs) on top of the bloodwright doctor item; lifecycle property re-run in WSL and holds	holds
+2027-01-01T12:22:52Z	ends-honestly	run	no-commit	5a00aa2faa06459f	exit 0, 1.4 s	holds
+2027-01-01T12:22:54Z	ends-honestly	sync	no-commit	5a00aa2faa06459f	merged main (write-denied-hint: lib/package-copy.mjs, lib/errors.mjs) on top of the bloodwright doctor item; lifecycle property re-run in WSL and holds	holds
+2027-01-01T12:22:56Z	keeps-owners-files	run	no-commit	5a00aa2faa06459f	exit 0, 1.5 s	holds
+2027-01-01T12:22:58Z	keeps-owners-files	sync	no-commit	5a00aa2faa06459f	merged main (write-denied-hint: lib/package-copy.mjs, lib/errors.mjs) on top of the bloodwright doctor item; lifecycle property re-run in WSL and holds	holds
+2027-01-01T12:22:59Z	writes-only-its-roots	run	no-commit	5a00aa2faa06459f	exit 0, 4.6 s	holds
+2027-01-01T12:23:05Z	writes-only-its-roots	sync	no-commit	5a00aa2faa06459f	merged main (write-denied-hint: lib/package-copy.mjs, lib/errors.mjs) on top of the bloodwright doctor item; lifecycle property re-run in WSL and holds	holds
+2027-01-01T12:23:07Z	failed-copy-leaves-old-install	run	no-commit	5a00aa2faa06459f	exit 0, 1.6 s	holds
+2027-01-01T12:23:10Z	failed-copy-leaves-old-install	sync	no-commit	5a00aa2faa06459f	merged main (write-denied-hint: lib/package-copy.mjs, lib/errors.mjs) on top of the bloodwright doctor item; lifecycle property re-run in WSL and holds	holds
+2027-01-01T12:23:11Z	uninstall-twice-changes-nothing	run	no-commit	5a00aa2faa06459f	exit 0, 1.7 s	holds
+2027-01-01T12:23:14Z	uninstall-twice-changes-nothing	sync	no-commit	5a00aa2faa06459f	merged main (write-denied-hint: lib/package-copy.mjs, lib/errors.mjs) on top of the bloodwright doctor item; lifecycle property re-run in WSL and holds	holds
