@@ -6,7 +6,7 @@
 
 有三种安装方式。第一种会给你全部内容，也是本仓库测试所依据的方式。
 
-**使用 DeepSeek Harness？** 不要运行这个安装器。请改为把 100x 作为 [DSH bundle](dsh.md) 安装：DSH 会加载全部 14 个技能的适配副本，并为其工具把自带的 `100x` 命令放到 PATH 上。
+**使用 DeepSeek Harness？** 不要运行这个安装器。请改为把 100x 作为 [DSH bundle](dsh.md) 安装：DSH 会加载全部 15 个技能的适配副本，并为其工具把自带的 `100x` 命令放到 PATH 上。
 
 ## 安装
 
@@ -23,7 +23,7 @@
 
 - `~/.100x/`，其中 `bin/` 里是 CLI 链接，还有 `repo`（本检出所处的位置）、`config.json`、`profile.md`、`session-start.mjs`（`--also claude` 写入的路由脚本），以及一份记录它创建了什么的文件（`install.json`）。
 - `~/.local/bin/100x`，这样只要某个 shell 的 PATH 里有该目录，`100x` 就能用。
-- 在 `~/.agents/skills` 中为每个技能创建一个链接：`100x` 及其模式 `100x-cook`、`100x-mockup`、`100x-wrapup`、`100x-overnight`、`100x-report`、`100x-setup`、`100x-continue`、`100x-judge`、`100x-grind`、`100x-solo`、`100x-status`、`100x-adhd`、`100x-audit`。有 23 个应用会读取该文件夹。其余 49 个各有自己的文件夹，`--also <id>` 会为其建立链接，比如 `--also claude` 或 `--also devin`。`--also all` 会为本机上拥有文件夹的每个应用建立链接，当你使用不止一个应用时，这是捷径。安装器会列出它找到的应用，并打印能触达它们的命令。每个应用、其文件夹及调用形式见 [harnesses.md](harnesses.md)。其他任何应用则使用它读取的文件夹：`--also-dir <folder>`。对于只打开仓库、从不打开你主目录的智能体，`100x install --project` 会把技能复制到 `<dir>/.agents/skills`，而 `--project --project-apps claude` 还会把它们复制到该应用在那里读取的文件夹。
+- 在 `~/.agents/skills` 中为每个技能创建一个链接：`100x` 及其模式 `100x-cook`、`100x-mockup`、`100x-wrapup`、`100x-overnight`、`100x-report`、`100x-setup`、`100x-continue`、`100x-judge`、`100x-grind`、`100x-solo`、`100x-status`、`100x-adhd`、`100x-audit`、`100x-check-skill`。有 23 个应用会读取该文件夹。其余 49 个各有自己的文件夹，`--also <id>` 会为其建立链接，比如 `--also claude` 或 `--also devin`。`--also all` 会为本机上拥有文件夹的每个应用建立链接，当你使用不止一个应用时，这是捷径。安装器会列出它找到的应用，并打印能触达它们的命令。每个应用、其文件夹及调用形式见 [harnesses.md](harnesses.md)。其他任何应用则使用它读取的文件夹：`--also-dir <folder>`。对于只打开仓库、从不打开你主目录的智能体，`100x install --project` 会把技能复制到 `<dir>/.agents/skills`，而 `--project --project-apps claude` 还会把它们复制到该应用在那里读取的文件夹。
 - 还有一个链接，给帮手技能 `unslop-text`。它指向 `vendor/` 中固定版本的那份副本，运行时会以 `100x text` 的形式使用它。你自行创建、指向自己副本的链接会保留，除非传入 `--force`。传入 `--unslop-text <dir>` 可链接一个检出，`--no-unslop` 则跳过它。较旧的安装如果链接了 `unslop-design`，在你下次运行安装器时会失去该链接，并恢复你之前自己做过的那个链接。
 - 用 `--also claude`（或 `--also all` 找到了 `~/.claude`）链接 Claude Code 自己的技能文件夹时，安装器还会在 `~/.claude/settings.json` 的 `hooks.SessionStart` 下加一条钩子：每个新会话开始时运行 `node ~/.100x/session-start.mjs`，打印一段说明，让模型在给任务时先调用 `100x` 技能。你已有的设置与钩子原样保留，再跑一次不会重复添加；`100x install --uninstall` 只移除这一条，文件是这个安装创建且已空时连文件一起删。`settings.json` 是符号链接、不是 JSON 或形状不符时，安装器原样保留它，并在输出里打一行 `hook kept` 说明原因。技能文件夹没能链接成功（被文件挡住或链接冲突）时不加钩子。
 
@@ -118,7 +118,7 @@ gh attestation verify 100x-engineer-skill-<version>.tgz \
 [skills.sh](https://skills.sh) 是一个技能目录，也是一个命令行工具 `skills`，它会把技能复制到你使用的应用中。无需提交任何东西：一旦有人用该工具安装某个仓库，它就会被列出。
 
 ```bash
-npx skills add lza6/100x-engineer-skill --skill '*' -g   # all 14 skills, copied into your global skills folder (-g, or `100x install` does not see them)
+npx skills add lza6/100x-engineer-skill --skill '*' -g   # all 15 skills, copied into your global skills folder (-g, or `100x install` does not see them)
 npx skills add lza6/100x-engineer-skill --list         # what is in the repo, installing nothing
 npx skills update -g                                                  # bring the copies up to date
 ```
@@ -170,7 +170,7 @@ npx skills update -g
 100x doctor
 ```
 
-`skills` 只更新它复制到 `~/.agents/skills` 的那 14 个技能文件夹，不更新 `100x` 命令本身。工具本身按「从克隆」或「从固定版本的发布包」更新，更新之后再跑一次 `100x install`，让它看到新版本。
+`skills` 只更新它复制到 `~/.agents/skills` 的那 15 个技能文件夹，不更新 `100x` 命令本身。工具本身按「从克隆」或「从固定版本的发布包」更新，更新之后再跑一次 `100x install`，让它看到新版本。
 
 #### 更新包副本
 

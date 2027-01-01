@@ -1,6 +1,6 @@
 # check-skills 型技能预装审查：可行性设计稿
 
-> 2027-01-01 · B-P2-1 · 状态：**待用户拍板，未实施**（只读设计稿，不落代码）。
+> 2027-01-01 · B-P2-1 · **已拍板（2027-01-01：选 A 独立技能），已在本分支实施为 `skills/100x-check-skill/`**（SKILL.md + references/risks.md；登记点与验收见 `分支对接合并/feat-codex-security-gap-batch对接合并文档.md`）。
 > 来源：`openai/codex-security` 对标（`Codex安全参考的结果计划指南.md`，commit `a843a8c`）。
 > 参考仓库的对应物：`plugins/codex-security/skills/check-skills/SKILL.md` 与 `evals/check-skills/README.md`（只取设计思想，不复制文本）。
 
@@ -55,3 +55,5 @@
 | C 不做 | 零成本 | 第三方技能预装无审查流程（维持现状） |
 
 不选也成立：本项是扩品类，不是缺口修复。
+
+拍板（2027-01-01）：**A 独立技能**。

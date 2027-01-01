@@ -375,6 +375,7 @@ Every file each step touches, and how to tell which install you have: [the Updat
 | `/100x-judge` | Review | Reviews something already built. Builds nothing new. |
 | `/100x-grind` | Review | Review, fix, review again until a judge says ready to ship. Stops if three reviews in a row find nothing better, at 15 rounds, or when time runs out. |
 | `/100x-audit` | Review | Read-only security audit: each finding names who can do it, the way in, the boundary crossed and what they get; a second model confirms or refutes each one, and the report lists what was ruled out. |
+| `/100x-check-skill` | Review | An agent skill bundle checked before install, read-only: PASS, REVIEW, BLOCK or INCOMPLETE, each finding with its file and line. |
 | `/100x-status` | A run | Where the run is, in six lines or fewer. |
 | `/100x-continue` | A run | Picks up a run that stopped, for example at a usage limit. |
 | `/100x-report` | A run | Shows everything that finished, best first. Builds nothing. |

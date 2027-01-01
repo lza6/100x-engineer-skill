@@ -4,9 +4,9 @@
 
 ## 技能内部
 
-`skills/100x/` 放着路由器与流水线。`SKILL.md` 是路由器，`references/` 存放各阶段指南以及每次运行共享的两个帮手 `must-not-break.md` 与 `watchdog.md`，`assets/` 存放可运行的测试模板。其余每个模式都是紧邻它的文件夹，各自带有 `SKILL.md`：`100x-cook`、`100x-mockup`、`100x-wrapup`、`100x-overnight`、`100x-report`、`100x-setup`、`100x-continue`、`100x-judge`、`100x-grind`、`100x-solo`、`100x-status`、`100x-adhd`、`100x-audit`。它们通过 `100x ref <name>` 读取共享内容。你从不打开这些，智能体才会。
+`skills/100x/` 放着路由器与流水线。`SKILL.md` 是路由器，`references/` 存放各阶段指南以及每次运行共享的两个帮手 `must-not-break.md` 与 `watchdog.md`，`assets/` 存放可运行的测试模板。其余每个模式都是紧邻它的文件夹，各自带有 `SKILL.md`：`100x-cook`、`100x-mockup`、`100x-wrapup`、`100x-overnight`、`100x-report`、`100x-setup`、`100x-continue`、`100x-judge`、`100x-grind`、`100x-solo`、`100x-status`、`100x-adhd`、`100x-audit`、`100x-check-skill`。它们通过 `100x ref <name>` 读取共享内容。你从不打开这些，智能体才会。
 
-每个技能都遵循 [Agent Skills 规范](https://agentskills.io/specification)，即 Claude Code、Codex、Cursor、Pi 和 `skills` 工具加载的 `SKILL.md` 格式：一个包含 `name` 和 `description` 的 `SKILL.md`，之后是 `license`、`compatibility` 和 `metadata`，长指南放在 `references/`，可运行文件放在 `assets/`。license、compatibility 语句和 metadata 来自 `package.json`：`node scripts/stamp-skills.mjs` 把它们写入十四个文件，当有一个不一致时 `100x validate` 会失败。
+每个技能都遵循 [Agent Skills 规范](https://agentskills.io/specification)，即 Claude Code、Codex、Cursor、Pi 和 `skills` 工具加载的 `SKILL.md` 格式：一个包含 `name` 和 `description` 的 `SKILL.md`，之后是 `license`、`compatibility` 和 `metadata`，长指南放在 `references/`，可运行文件放在 `assets/`。license、compatibility 语句和 metadata 来自 `package.json`：`node scripts/stamp-skills.mjs` 把它们写入十五个文件，当有一个不一致时 `100x validate` 会失败。
 
 ### 写一个技能的口径
 
@@ -26,7 +26,7 @@
 
 ## Claude 插件
 
-Anthropic 的插件目录只读取仓库中的一个文件夹，即包含 `.claude-plugin/plugin.json` 的那个，并且只安装该文件夹。本仓库还包含 CLI、测试和基准测试，因此插件是 `plugins/100x/`：十四个技能、一个清单、一个 README、一个图标以及许可证。该目录不接受符号链接，所以技能是真实副本，由 `node scripts/build-claude-plugin.mjs` 写入。在你改动技能、版本或 `LICENSE` 之后运行它。`--check` 会说明该文件夹是否为最新，CI 也会运行它。README 和图标是唯一手工编写的文件。README 是列表文案，当某个技能提到会离开本机的内容而 README 没有提到时，`test/claude-plugin.test.mjs` 会失败。
+Anthropic 的插件目录只读取仓库中的一个文件夹，即包含 `.claude-plugin/plugin.json` 的那个，并且只安装该文件夹。本仓库还包含 CLI、测试和基准测试，因此插件是 `plugins/100x/`：十五个技能、一个清单、一个 README、一个图标以及许可证。该目录不接受符号链接，所以技能是真实副本，由 `node scripts/build-claude-plugin.mjs` 写入。在你改动技能、版本或 `LICENSE` 之后运行它。`--check` 会说明该文件夹是否为最新，CI 也会运行它。README 和图标是唯一手工编写的文件。README 是列表文案，当某个技能提到会离开本机的内容而 README 没有提到时，`test/claude-plugin.test.mjs` 会失败。
 
 插件携带技能而不携带工具。插件安装只复制一个文件夹，而技能会调用 PATH 上的 `100x`，因此 README 告知人们还要从 npm 安装该工具。该目录的检查清单位于 <https://claude.com/docs/plugins/pre-submission-checklist>。`claude plugin validate ./plugins/100x` 运行其中 Claude Code 能做到的部分。
 
@@ -53,7 +53,7 @@ npm test                      # every test, including the ones that drive a real
 npm run test:fast             # the same without the browser tests: run it after every change, and npm test before you commit
 npm run test:changed          # only the tests the changed files can move (scripts/test-select.mjs): the quick loop while you work
 100x validate --prose         # skill structure, the Agent Skills spec rules, links, command names, prose lint
-npm run validate:spec         # the same fourteen skills through `skills-ref`, the specification's own validator
+npm run validate:spec         # the same fifteen skills through `skills-ref`, the specification's own validator
 100x doctor --deep            # the install on this machine, including a real browser launch
 ```
 

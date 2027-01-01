@@ -1,6 +1,6 @@
 # DeepSeek Harness
 
-100x 是面向 [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) 的 DSH 插件包。它把全部 14 个技能和 `100x` 命令带入 DSH。它把技能适配到 DSH 自己的子智能体和模型工具，而不是让模型使用 Cursor 的工具。
+100x 是面向 [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) 的 DSH 插件包。它把全部 15 个技能和 `100x` 命令带入 DSH。它把技能适配到 DSH 自己的子智能体和模型工具，而不是让模型使用 Cursor 的工具。
 
 该插件包面向 DSH `>=0.3.0-rc.4 <0.4.0`。已在 desktop 配置下的 DSH `0.3.0-rc.4` 上测试。
 
@@ -24,7 +24,7 @@ dsh plugin --profile desktop remove 100x-engineer-skill
 
 ## DSH 获得的内容
 
-- **14 个技能，加载时适配。** 插件包注册一个只读的 `100x-dsh` 技能提供方，排名 350。磁盘上已签入的 `SKILL.md` 文件不会被改动。加载时，提供方会在每个技能正文之前放入 DeepSeek Harness 适配器。它把 100x 的 `delegateTask` 映射到 DSH 的 `subagent` 工具，映射所请求的提供方、模型和推理强度，并告诉 `100x-setup` 用 DSH 的 `list_subagent_models` 工具列出模型。DSH 的子智能体只接受提供方/模型对和推理强度；当 100x 要求的路线或选项无法被 DSH 精确复现时，适配器会遵循 100x 的回退规则，而不是悄悄用 DSH 的默认值启动。项目自身的技能和自定义技能目录中的技能仍然优先。
+- **15 个技能，加载时适配。** 插件包注册一个只读的 `100x-dsh` 技能提供方，排名 350。磁盘上已签入的 `SKILL.md` 文件不会被改动。加载时，提供方会在每个技能正文之前放入 DeepSeek Harness 适配器。它把 100x 的 `delegateTask` 映射到 DSH 的 `subagent` 工具，映射所请求的提供方、模型和推理强度，并告诉 `100x-setup` 用 DSH 的 `list_subagent_models` 工具列出模型。DSH 的子智能体只接受提供方/模型对和推理强度；当 100x 要求的路线或选项无法被 DSH 精确复现时，适配器会遵循 100x 的回退规则，而不是悄悄用 DSH 的默认值启动。项目自身的技能和自定义技能目录中的技能仍然优先。
 - **`100x` 命令。** 启动时，插件包会创建一个小的临时 bin 目录，并将其前置到插件进程的 PATH。它的 `100x` 启动器使用 DSH 的 Node 运行时运行内置 CLI，因此不需要全局 `npm install`。插件停止时该目录会被删除。
 - **没有安装器副作用。** 安装插件包不会写入 `.100x` 项目文件、`~/.100x` 设置文件，也不会在 `~/.agents`、`~/.dsh` 或应用目录下创建链接。这些都由 100x 自身在你首次配置或运行项目时创建。
 

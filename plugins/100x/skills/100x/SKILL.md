@@ -1,6 +1,6 @@
 ---
 name: 100x
-description: "Use when the owner types 100x, with or without a brief: a bug to fix, a feature to add or an app to build. Also for a prototype worth keeping, or a fix with proof that it works. It sizes the job, does it, uses the result and shows proof. A message that starts with 100x is a brief to build, even when the brief holds the name of a mode below as a word, as in '100x a status page'. Number phrases in the brief set the run: 3 versions, for 10 hours, 5 rounds of judging, max 5 subagents. The other modes are skills of their own: 100x-cook, 100x-mockup, 100x-wrapup, 100x-overnight, 100x-report, 100x-setup, 100x-continue, 100x-judge, 100x-grind, 100x-solo, 100x-status, 100x-adhd, 100x-audit."
+description: "Use when the owner types 100x, with or without a brief: a bug to fix, a feature to add or an app to build. Also for a prototype worth keeping, or a fix with proof that it works. It sizes the job, does it, uses the result and shows proof. A message that starts with 100x is a brief to build, even when the brief holds the name of a mode below as a word, as in '100x a status page'. Number phrases in the brief set the run: 3 versions, for 10 hours, 5 rounds of judging, max 5 subagents. The other modes are skills of their own: 100x-cook, 100x-mockup, 100x-wrapup, 100x-overnight, 100x-report, 100x-setup, 100x-continue, 100x-judge, 100x-grind, 100x-solo, 100x-status, 100x-adhd, 100x-audit, 100x-check-skill."
 license: MIT
 compatibility: "Needs the 100x command line tool on PATH (Node 22 or newer, and git) and the other 100x skills that this one names. Loads in any app that reads a SKILL.md folder; the installer knows 74 of them (72 installable) and docs/harnesses.md lists each app's folder. The owner installs the tool from the pinned release named in docs/install.md of the repository, whose commands check its SHA-256 first, and the agent installs nothing. Browser checks use Playwright, which `100x browsers` installs."
 metadata:
@@ -30,7 +30,7 @@ This file sizes the job (Stage 0, step 2) and holds the full run for an app. A f
 - **Quiet machine.** Never play audio here. Mute every browser you drive.
 - **Plain words.** Never show a setting name, a setting value or an internal stage name as if it were English. Say "one careful test of the one thing that must not break", not `after-polish`; `references/words.md` has the phrase for each.
 - **Voice.** Short and easy to scan, in every mode: at most three points, one idea per line, the answer on line 1 and the one question last with your guess attached. A status answer is at most six lines. `references/voice.md` has the whole shape. The `100x-adhd` skill holds a whole thread to a smaller shape still.
-- **Short, never thin.** Name the file and line, paste no code. Cut words, never facts: keep every error, trade-off, uncertainty and exact name, value, command or number that matters. Brevity never replaces a check or hides a failure, in any mode, for helpers and judges too.
+- **Short, never thin.** Name the file and line, paste no code. Cut words, never facts: keep every error, trade-off, uncertainty and exact name, value, command or number that matters. Brevity never replaces a check or hides a failure.
 
 ## Modes are skills
 
@@ -49,6 +49,7 @@ Each mode is its own skill, and the owner picks it by calling it. A word inside 
 | `100x-judge` | judge rounds on what is built. Nothing new builds |
 | `100x-grind` | judge, fix and judge again until a judge says ready to ship; a brief builds first. It stops early after three ship tests in a row that bring nothing better, at 15 rounds, or when the clock has no room |
 | `100x-audit` | read-only security audit of the codebase or one change: findings name who can do it, the boundary crossed and what they get; a second look confirms or refutes each; the report lists what was ruled out |
+| `100x-check-skill` | one agent skill bundle checked before install, read-only: PASS, REVIEW, BLOCK or INCOMPLETE with the lines behind it |
 | `100x-solo` | the whole run in this one chat: no subagents, no helpers, no second model. It judges its own work in writing, from another chair, and says so in the report and final message |
 | `100x-status` | where we are at, answered short |
 | `100x-adhd` | a short back and forth, one question at a time. It answers questions about the project and shapes a loose idea into a brief. Nothing builds until you say go |
@@ -65,7 +66,7 @@ These phrases change a run, in `100x` and `100x-overnight`; nothing else in a br
 | `for 10 hours`, `for 2 days`, `until 6am` | use all that time. Finish refuses before it is over |
 | `5 rounds of judging` | that many judge rounds |
 | `max 5 subagents` | at most 5 helpers at the same time. Default 1 |
-One more phrase removes work: `no verification` skips the property checks, as `100x config set verify.enabled false --local`. They are on by default. `100x-judge` and `100x-grind` read the rounds phrase too; in a grind it sets the rounds before the extra ones. `100x-mockup` ignores all of them and says in its first line what it dropped. Name the phrases you read in the pre-flight, or say there are none: that line is how the owner catches a wrong reading.
+One more phrase removes work: `no verification` skips the property checks, as `100x config set verify.enabled false --local`. `100x-judge` and `100x-grind` read the rounds phrase too; in a grind it sets the rounds before the extras. `100x-mockup` ignores them and says in its first line what it dropped. Name the phrases you read in the pre-flight, or say there are none: the owner catches a wrong reading there.
 
 ## When you are not sure
 
@@ -106,7 +107,7 @@ No brief and no run to continue. Reply with one line asking for the brief.
 
 ## Pipeline
 
-Read a stage's reference when you enter that stage, not before, and read each one once. Of a long one, read only the part you need: `100x ref looks contents` lists the parts, and `100x ref looks "deep sea"` prints one.
+Read a stage's reference when you enter that stage, and read each one once. Of a long one, read only the part you need: `100x ref looks contents` lists the parts, and `100x ref looks "deep sea"` prints one.
 
 | # | Stage | You do | Ends when | Tag |
 |---|---|---|---|---|
