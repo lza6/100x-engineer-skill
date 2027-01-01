@@ -2133,3 +2133,29 @@ ts	id	event	commit	hash	note	result
 2027-01-01T06:03:34Z	release-pin	sync	b98ec31	8ae7b4d03951fb8a	test/workflows.test.mjs grew the gitleaks and dependency-review rules; the pin-check tests are unchanged and pass	holds
 2027-01-01T06:03:35Z	release-dispatch	sync	b98ec31	03404c6ecd28d574	test/workflows.test.mjs grew the gitleaks and dependency-review rules; the release workflow is unchanged and its test passes	holds
 2027-01-01T06:03:35Z	claude-hook-merge	sync	b98ec31	c37c2c3f49633595	new row: the hook merge checker; verify mutate planted compare defects in lib/claude-hook.mjs and the check caught them	holds
+2027-01-01T06:10:28Z	survives-wipe	run	2101bcd	62dfab17b3602ca8	exit 0, 252.8 s	holds
+2027-01-01T06:14:41Z	survives-wipe	sync	2101bcd	62dfab17b3602ca8	lifecycle row re-run after the SessionStart hook change: the steps without --also claude touch no settings file, every property still holds (WSL Ubuntu, node 22)	holds
+2027-01-01T06:14:41Z	no-cache-links	run	2101bcd	62dfab17b3602ca8	exit 0, 0.1 s	holds
+2027-01-01T06:14:42Z	no-cache-links	sync	2101bcd	62dfab17b3602ca8	lifecycle row re-run after the SessionStart hook change: the steps without --also claude touch no settings file, every property still holds (WSL Ubuntu, node 22)	holds
+2027-01-01T06:14:42Z	links-into-copy	run	2101bcd	62dfab17b3602ca8	exit 0, 0.1 s	holds
+2027-01-01T06:14:42Z	links-into-copy	sync	2101bcd	62dfab17b3602ca8	lifecycle row re-run after the SessionStart hook change: the steps without --also claude touch no settings file, every property still holds (WSL Ubuntu, node 22)	holds
+2027-01-01T06:14:42Z	copy-whole	run	2101bcd	62dfab17b3602ca8	exit 0, 0.1 s	holds
+2027-01-01T06:14:42Z	copy-whole	sync	2101bcd	62dfab17b3602ca8	lifecycle row re-run after the SessionStart hook change: the steps without --also claude touch no settings file, every property still holds (WSL Ubuntu, node 22)	holds
+2027-01-01T06:14:42Z	clone-leaves-pkg	run	2101bcd	62dfab17b3602ca8	exit 0, 0.1 s	holds
+2027-01-01T06:14:43Z	clone-leaves-pkg	sync	2101bcd	62dfab17b3602ca8	lifecycle row re-run after the SessionStart hook change: the steps without --also claude touch no settings file, every property still holds (WSL Ubuntu, node 22)	holds
+2027-01-01T06:14:43Z	dry-run-writes-nothing	run	2101bcd	62dfab17b3602ca8	exit 0, 0.1 s	holds
+2027-01-01T06:14:43Z	dry-run-writes-nothing	sync	2101bcd	62dfab17b3602ca8	lifecycle row re-run after the SessionStart hook change: the steps without --also claude touch no settings file, every property still holds (WSL Ubuntu, node 22)	holds
+2027-01-01T06:14:43Z	rerun-changes-nothing	run	2101bcd	62dfab17b3602ca8	exit 0, 0.1 s	holds
+2027-01-01T06:14:43Z	rerun-changes-nothing	sync	2101bcd	62dfab17b3602ca8	lifecycle row re-run after the SessionStart hook change: the steps without --also claude touch no settings file, every property still holds (WSL Ubuntu, node 22)	holds
+2027-01-01T06:14:43Z	uninstall-restores	run	2101bcd	62dfab17b3602ca8	exit 0, 0.1 s	holds
+2027-01-01T06:14:44Z	uninstall-restores	sync	2101bcd	62dfab17b3602ca8	lifecycle row re-run after the SessionStart hook change: the steps without --also claude touch no settings file, every property still holds (WSL Ubuntu, node 22)	holds
+2027-01-01T06:14:44Z	keeps-owners-files	run	2101bcd	62dfab17b3602ca8	exit 0, 0.1 s	holds
+2027-01-01T06:14:44Z	keeps-owners-files	sync	2101bcd	62dfab17b3602ca8	lifecycle row re-run after the SessionStart hook change: the steps without --also claude touch no settings file, every property still holds (WSL Ubuntu, node 22)	holds
+2027-01-01T06:14:44Z	writes-only-its-roots	run	2101bcd	62dfab17b3602ca8	exit 0, 0.1 s	holds
+2027-01-01T06:14:44Z	writes-only-its-roots	sync	2101bcd	62dfab17b3602ca8	lifecycle row re-run after the SessionStart hook change: the steps without --also claude touch no settings file, every property still holds (WSL Ubuntu, node 22)	holds
+2027-01-01T06:14:44Z	failed-copy-leaves-old-install	run	2101bcd	62dfab17b3602ca8	exit 0, 0.1 s	holds
+2027-01-01T06:14:44Z	failed-copy-leaves-old-install	sync	2101bcd	62dfab17b3602ca8	lifecycle row re-run after the SessionStart hook change: the steps without --also claude touch no settings file, every property still holds (WSL Ubuntu, node 22)	holds
+2027-01-01T06:14:45Z	uninstall-twice-changes-nothing	run	2101bcd	62dfab17b3602ca8	exit 0, 0.1 s	holds
+2027-01-01T06:14:45Z	uninstall-twice-changes-nothing	sync	2101bcd	62dfab17b3602ca8	lifecycle row re-run after the SessionStart hook change: the steps without --also claude touch no settings file, every property still holds (WSL Ubuntu, node 22)	holds
+2027-01-01T06:14:45Z	ends-honestly	run	2101bcd	62dfab17b3602ca8	exit 0, 0.1 s	holds
+2027-01-01T06:14:45Z	ends-honestly	sync	2101bcd	62dfab17b3602ca8	lifecycle row re-run after the SessionStart hook change: the steps without --also claude touch no settings file, every property still holds (WSL Ubuntu, node 22)	holds
