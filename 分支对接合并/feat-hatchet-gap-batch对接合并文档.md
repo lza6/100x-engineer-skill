@@ -3,7 +3,7 @@
 > 分支：`feat/hatchet-gap-batch`
 > Worktree：`C:\Users\<name>\Desktop\100x\100x-engineer-skill\.worktrees\feat-hatchet-gap-batch`
 > 基线：`main` @ `d4ff32d86b397e8ff315ed7c4ba98038e44f5198`（2027-01-01，`docs(memory): record the feat/security-audit-mode merge in the ledgers`）= merge-base
-> 分支提交：`5959d80`（mcp install）→ `edc60d0`（site llms）→ `0dc5a0c`（mcp survivor 补测）→ `27bc2e6`（llms 入口测试）→ `a7445bc`（台账）→ `f7e0d5c`（Critic 修复）→ `5133eb9`（台账重跑 + red 重生成）
+> 分支提交：`5959d80`（mcp install）→ `edc60d0`（site llms）→ `0dc5a0c`（mcp survivor 补测）→ `27bc2e6`（llms 入口测试）→ `a7445bc`（台账）→ `f7e0d5c`（Critic 修复）→ `5133eb9`（台账重跑 + red 重生成）→ `8b074ee`（本对接合并文档）→ 本提交（数字 pin）
 > 撰写日期：2027-01-01
 > 状态：**等待合并指令**（本地验收完成，未合并、未推送）
 
@@ -51,7 +51,7 @@
 
 | # | 步骤 | 谁 | 命令 / 动作 | 完成标志 |
 |---|---|---|---|---|
-| 1 | （可选）看分支差异 | 用户 / 执行者 | `git -C ".worktrees/feat-hatchet-gap-batch" diff d4ff32d..HEAD --stat` | 15 files / +866 −9（§3 实测） |
+| 1 | （可选）看分支差异 | 用户 / 执行者 | `git -C ".worktrees/feat-hatchet-gap-batch" diff d4ff32d..HEAD --stat` | 16 files / +1193 −9（§3 实测） |
 | 2 | 用户回「合并」 | 用户 | 一句话 | 指令到达 |
 | 3 | 合并预演 | 执行者 | `git merge-tree --write-tree --name-only feat/hatchet-gap-batch main`（§7） | 干净：当前 main `b935e19` 实测无冲突文件（树 `04ab6f88`） |
 | 4 | merge | 执行者 | 主 checkout 切 main → `git merge --no-ff feat/hatchet-gap-batch` → commit | merge commit 生成（预演树 `a7975ce` 同形，§5.4） |
@@ -68,7 +68,7 @@
 - 仓库：`C:\Users\<name>\Desktop\100x\100x-engineer-skill`（worktree `…\.worktrees\feat-hatchet-gap-batch`）
 - 分支：`feat/hatchet-gap-batch`
 - 基线 / merge-base：`d4ff32d86b397e8ff315ed7c4ba98038e44f5198`（2027-01-01，`docs(memory): record the feat/security-audit-mode merge in the ledgers`）
-- 分支 commit（7 个，按顺序）：
+- 分支 commit（8 个 + 数字 pin 提交，按顺序）：
   1. `5959d80` `feat(mcp): add 100x mcp install, writing the 100x server into the project .mcp.json`（5 files，+109 −6）
   2. `edc60d0` `feat(site): write llms.txt and per-page markdown for the docs site`（5 files，+183 −2）
   3. `0dc5a0c` `test(mcp): close the mcp install survivor edges the first mutation run showed`（1 file，+6 −1）
@@ -76,6 +76,8 @@
   5. `a7445bc` `docs(verify): add the mcp-install-merge and llms-covers-docs rows, resync the mcp row`（6 files，+399 −1）
   6. `f7e0d5c` `fix(mcp,site): close the Critic findings: mcpServers null refused, a folder .mcp.json named, the llms manifest guarded`（4 files，+48 −2）
   7. `5133eb9` `docs(verify): rerun the mcp and llms ledger rows after the Critic fixes and regenerate the red runs without a personal path`（6 files，+295 −217）
+  8. `8b074ee` `docs: the merge document for feat/hatchet-gap-batch`（1 file，+327）
+  9. `本提交` `docs(handoff): pin the branch totals and the final test run in the merge document`
 - 撰写日期：2027-01-01
 - 状态：**等待合并指令**
 - 关联的状态文件（主项目根，未跟踪）：`工作流引擎参考的结果计划指南.md`（Phase A 结论与 B0 批准记录）
@@ -95,7 +97,7 @@
 
 ## 3. 改动总览
 
-- 实测 `git diff --shortstat d4ff32d..HEAD` → **15 files changed, 866 insertions(+), 9 deletions(-)**
+- 实测 `git diff --shortstat d4ff32d..HEAD` → **16 files changed, 1193 insertions(+), 9 deletions(-)**（不含本 pin 提交）
 - 文件清单（`git diff --name-status d4ff32d..HEAD`）：
 
 | 状态 | 文件 | 说明 |
@@ -114,6 +116,7 @@
 | A | `verify/red/llms-covers-docs.txt` | 同上 |
 | A | `verify/mutation/mcp-install-merge.txt` | 变异报告（112/114，98.2%） |
 | A | `verify/mutation/llms-covers-docs.txt` | 变异报告（119/121，98.3%） |
+| A | `分支对接合并/feat-hatchet-gap-batch对接合并文档.md` | 本对接合并文档 |
 
 - 无删除的文件；无新依赖（`package.json` 根未动；`site/package.json` 只加脚本）；无配置键变更。
 
