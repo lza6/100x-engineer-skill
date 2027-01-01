@@ -8,6 +8,10 @@
 
 ### 新增
 
+- 三条 CI 安全门：`.github/workflows/gitleaks.yml`（gitleaks 8.30.1 全史扫描，下载按 SHA-256 钉住；根目录 `.gitleaks.toml` 用默认规则集，只放行 `test/trust-skill-lint.test.mjs` 里那个假 AWS key）、`.github/workflows/dependency-review.yml`（`actions/dependency-review-action` v5.0.1：PR 新增低危以上漏洞或 GPL/AGPL/LGPL 依赖直接失败）、`ci.yml` 新增 `actionlint` job（actionlint 1.7.12，SHA-256 校验下载），`ci-green` 同步等待它。`test/workflows.test.mjs` 固定每条规则并带植入用例。
+- `100x install --also claude`（或 `--also all` 找到 `~/.claude`）在链接 Claude Code 技能文件夹时，还会把一条 `SessionStart` 钩子合并进 `~/.claude/settings.json`：会话开始运行 `node ~/.100x/session-start.mjs`，打印一段路由说明让模型先调用 `100x` 技能（新 `lib/claude-hook.mjs`；`install.json` 新增 `hooks` 记录）。幂等、保留用户其它设置与钩子；`settings.json` 是符号链接、不是 JSON 或形状不符时原样保留并打 `hook kept`；`--uninstall` 只移除这一条（文件是这个安装创建且已空时连文件一起删）。技能文件夹没链成时不加钩子。插件产物不含 hooks（claude.ai 与 Cowork 拒绝）。
+- 两条形式纪律：`skills/100x/references/principles.md` 要求「本次读过条目才引用原则」；`skills/100x/SKILL.md` 流水线段要求跳过的步骤留痕带理由（日志行或 `skipped` 状态），不许悄悄跳过。
+- 根目录新增 `CONTEXT.md`：维护者域术语表（运行、阶段、评审、性质台账、red、生成物、安装记录、路由钩子等）；`OUT-OF-SCOPE.md` 的 GLOSSARY/ADR 未决项随之更新为「术语表已落地，ADR 仍未决」。
 - 评审 brief 增加两条轴：Spec（是否按任务书做到，多做了也算）与 Standards（是否守仓库自己的书面规则）。每条发现标注所属的轴；仓库书面规则始终压过气味基线，工具已经管的跳过（`lib/review.mjs`）。
 - `references/fix.md` 要求先给修复回路过四道检查：对这一处 bug 变红并断言用户遇到的症状、每次运行结论一致、秒级跑完、无人值守可跑；并列出测试的常见假红（期望值按代码重算、失真 mock、测私有实现）。没有可落回归测试的 seam 本身就是发现。
 - 新增维护者参考 `references/writing.md`：给智能体写文档的六个做法（上下文指针、两份负载、信息层级、引导词、正面陈述、修剪）。
