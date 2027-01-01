@@ -32,7 +32,7 @@
 
 - 仓库：100x-engineer-skill（主工作区 `Desktop/100x/100x-engineer-skill`）
 - 分支：`feat/demolab-p2-batches`（worktree `.worktrees/feat-demolab-p2-batches`，从 main @ `8095ef8` 开出）
-- 基线（merge-base = main HEAD）：main @ `8095ef892fdac14b63b2a2ebb8a2c98538da2921`（`docs(memory): record the feat/write-denied-hint merge in the ledgers`）
+- 基线（merge-base）：main @ `8095ef892fdac14b63b2a2ebb8a2c98538da2921`（`docs(memory): record the feat/write-denied-hint merge in the ledgers`）。**合并时的 main 已前进**（2027-01-02 @ `defaab22`，并发合入 feat/compound-eval-isolation 与 feat/startup-budget 等 83 文件，与本分支零文件重叠；唯一冲突 verify/ledger.tsv 双追加，整合指引见 §7）。
 - 分支 commit（按序）：
   1. `7494ac6` feat(install): name the plugin marketplace channels beside skills.sh（B-P2-1）
   2. `d741c85` feat(review): the UI rubric names the template tells（B-P2-2）
@@ -253,22 +253,28 @@ git worktree list   # 确认已删
 
 ## 7. 冲突预判
 
-`git merge-tree --write-tree --name-only feat/demolab-p2-batches main`（main @ `8095ef8`，2027-01-01 实测两次）：
+**最新实测（2027-01-02，main @ `defaab227b3549e30a121256108e1a8369d7c082`）**：`git merge-tree --write-tree --name-only feat/demolab-p2-batches main` → **exit 1**，仅一个冲突：
 
 ```
-44b15bd7243e46645c3e0db6e143fafa3351625b    # 首轮（3 commits 时）
-7d1ab60b82bee1884ee4f04ae37cb65251a46793    # 复核（4 commits 时）
-merge-tree exit=0
+CONFLICT (content): Merge conflict in verify/ledger.tsv
+Auto-merging verify/history.tsv        # 自动合并成功，无需手工
 ```
 
-零冲突。main 若在合并前前进，冲突面只可能在：
+- 冲突成因：main 侧并发合入 feat/startup-budget 在 `verify/ledger.tsv` 文件尾追加了 `waived-lib-commands-defs-mjs` 行；本分支在同一位置追加了 `contrast-on-pixels` 行（双追加）。
+- **整合指引（唯一需要手工的一步）**：`git merge --no-ff feat/demolab-p2-batches` 报 ledger 冲突后，**两行都保留**——main 的 `waived-lib-commands-defs-mjs …` 行 + 分支的 `contrast-on-pixels …` 行（都在 118 行附近，tab 分隔单行，行序无关）。解决后 `git add verify/ledger.tsv` 再 `git commit` 完成合并。
+- 合并后立即 `node bin/100x.mjs verify status`：期望 **exit 0**（`contrast-on-pixels` 的 covers_hash 对 `lib/pixel-contrast.mjs` 现字节成立——已在 `7e75c85` 验过；`waived-lib-commands-defs-mjs` 的 covers `lib/commands/defs.mjs` 本分支未动）。若报 stale 再按 `verify run <id>` + `verify sync <id> --note` 修。
+- main 新进（8095ef8→defaab22，83 文件 +2794/−174：feat/compound-eval-isolation、feat/startup-budget、README 首页重写、品牌图等）**与本分支零文件重叠**（`git diff 8095ef8..main --stat -- <本分支全部文件>` 为空）——除 ledger 外全部自动合并。
 
-- `docs/install.md` / `docs/install.en.md`：若别的分支也改了「使用 skills.sh」与「更新」之间的区域——两边都是追加内容时保留双方（本分支是小节级插入，位置独立）。
+**前次实测（main @ `8095ef8`，2027-01-01）**：merge-tree exit 0 零冲突（首轮 `44b15bd7`、4 commits 时 `7d1ab60b`）——历史记录，仅供对照。
+
+main 若在合并前再次前进，冲突面只会是同类追加型文件：
+
+- `docs/install.md` / `docs/install.en.md`：若别的分支也改「使用 skills.sh」与「更新」之间——两边追加都留（本分支是小节级插入，位置独立）。
 - `test/manifest-versions.test.mjs`：若别的分支在文件尾追加测试——两边都留。
-- `verify/ledger.tsv` / `verify/history.tsv`：任何触到 `lib/review.mjs` 或相邻 covers 行的分支都会动这两本账——追加型冲突，两边行都留，然后跑 `verify status` 看 stale，必要时对合并后状态重跑 `verify run` + `sync`。
+- `verify/ledger.tsv` / `verify/history.tsv`：任何触到 `lib/review.mjs` 或相邻 covers 行的分支都会动这两本账——追加型，两边行都留，然后 `verify status`，必要时重跑 `verify run` + `sync`。
 - `workflow_status.md` / `CHANGELOG.md`（若别的分支也写合并记录）：追加型，两边都留。
 
-以上皆为「合并前重跑 merge-tree 确认」的依据；不得靠猜。
+以上以「合并前重跑 merge-tree」为准；不得靠猜。
 
 ## 8. 回滚
 
