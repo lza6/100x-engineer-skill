@@ -83,7 +83,7 @@
 
 ### 下一步怎么做（按顺序照做即可）
 
-1. **看分支差异**（可选）：`git -C .worktrees/feat-compound-eval-isolation diff main..HEAD --shortstat`（main = `317ad35`；净改动 37 files / +2372 / −49）；看本文件 §0 的前后对比表。
+1. **看分支差异**（可选）：`git -C .worktrees/feat-compound-eval-isolation diff main..HEAD --shortstat`（main = `d4ff32d`；净改动 35 files / +2398 / −40；`skills/`、`plugins/` 零 diff）；看本文件 §0 的前后对比表。
 2. **回一句「合并」**：在 main checkout 上执行 `git merge --no-ff feat/compound-eval-isolation -m "Merge feat/compound-eval-isolation: isolated evals, skill eval skeleton, guides, contribution contract"`（main 已是本分支祖先——`2fa429b` 已同步 `d4ff32d`——无冲突、无人工整合；若 main 又前进，先重跑一次 `merge-tree` 预演，见 §7）。
 3. **合并后复跑门禁**（全部期望 exit 0）：`node evals/agentic/run.mjs --selftest`、`node evals/skill/run.mjs --selftest`、`node --test test/agentic-benchmark.test.mjs test/skill-eval.test.mjs test/skill-guides.test.mjs test/no-personal-paths.test.mjs`、`npm run lint`、`node bin/100x.mjs validate --prose`（§6 有完整命令表）。
 4. **push**：`git push origin main`（Pages 工作流重建站点——本分支未动 `site/`、未动 `README.md`，无额外产物；不改版本、不进 release）。
