@@ -47,6 +47,8 @@ jobs:
       - run: npm run test:fast
       # The agentic benchmark selftest: every hidden check passes its good reference and catches its bad one. No model, no network.
       - run: node evals/agentic/run.mjs --selftest
+      # The routing eval selftest: the cases hold against skills/*/SKILL.md and the verdict catches a wrong or missing route. No model, no network.
+      - run: node evals/routing/run.mjs --selftest
       - run: node bin/100x.mjs validate --prose
       - run: node scripts/vendor-companions.mjs --check
       - run: node scripts/stamp-skills.mjs --check

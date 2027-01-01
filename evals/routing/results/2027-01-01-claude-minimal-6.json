@@ -1,0 +1,125 @@
+{
+  "runner": "claude",
+  "model": null,
+  "at": "2027-01-01T08:31:47.842Z",
+  "passed": 6,
+  "cases": 6,
+  "runs": [
+    {
+      "id": "word-fix",
+      "kind": "word",
+      "expect": "100x",
+      "ok": true,
+      "detail": null,
+      "loaded": [
+        "100x"
+      ],
+      "seconds": 140.1,
+      "runner": {
+        "exit": 1,
+        "timedOut": false,
+        "model": "claude-opus-5",
+        "costUsd": 0.6673135,
+        "turns": 4,
+        "subtype": "error_max_turns",
+        "events": 132
+      }
+    },
+    {
+      "id": "word-dark-mode",
+      "kind": "word",
+      "expect": "100x",
+      "ok": true,
+      "detail": null,
+      "loaded": [
+        "100x"
+      ],
+      "seconds": 187.3,
+      "runner": {
+        "exit": 1,
+        "timedOut": false,
+        "model": "claude-opus-5",
+        "costUsd": 0.21869490000000003,
+        "turns": 4,
+        "subtype": "error_max_turns",
+        "events": 180
+      }
+    },
+    {
+      "id": "word-lighthouse",
+      "kind": "word",
+      "expect": "100x",
+      "ok": true,
+      "detail": null,
+      "loaded": [
+        "100x"
+      ],
+      "seconds": 125.1,
+      "runner": {
+        "exit": 1,
+        "timedOut": false,
+        "model": "claude-opus-5",
+        "costUsd": 0.6773557000000001,
+        "turns": 4,
+        "subtype": "error_max_turns",
+        "events": 136
+      }
+    },
+    {
+      "id": "phrase-versions",
+      "kind": "phrase",
+      "expect": "100x",
+      "ok": true,
+      "detail": null,
+      "loaded": [
+        "100x"
+      ],
+      "seconds": 109.4,
+      "runner": {
+        "exit": 1,
+        "timedOut": false,
+        "model": "claude-opus-5",
+        "costUsd": 0.682722,
+        "turns": 4,
+        "subtype": "error_max_turns",
+        "events": 160
+      }
+    },
+    {
+      "id": "neg-test-fix",
+      "kind": "negative",
+      "expect": null,
+      "ok": true,
+      "detail": null,
+      "loaded": [],
+      "seconds": 133.3,
+      "runner": {
+        "exit": 1,
+        "timedOut": false,
+        "model": "claude-opus-5",
+        "costUsd": 0.6434696,
+        "turns": 4,
+        "subtype": "error_max_turns",
+        "events": 123
+      }
+    },
+    {
+      "id": "neg-ui-spacing",
+      "kind": "negative",
+      "expect": null,
+      "ok": true,
+      "detail": null,
+      "loaded": [],
+      "seconds": 161.6,
+      "runner": {
+        "exit": 1,
+        "timedOut": false,
+        "model": "claude-opus-5",
+        "costUsd": 0.6382810000000001,
+        "turns": 4,
+        "subtype": "error_max_turns",
+        "events": 82
+      }
+    }
+  ]
+}
