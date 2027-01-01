@@ -71,7 +71,7 @@ Decisions columns. `ts phase decision why evidence result`, tab separated, appen
 
 ## CLI
 
-`100x init|install|config|clock|log|status|handoff|run|shots|port|prompt|proof|ref|verify|brief|review-call|review-run|solo|triage|report|finish|registry|morning|night|watchdog|browsers|text|doctor|validate|mcp`. Run `100x help` for flags.
+`100x init|install|config|clock|log|status|handoff|run|shots|port|prompt|proof|ref|verify|brief|review-call|review-run|solo|triage|report|finish|registry|morning|night|watchdog|browsers|text|doctor|validate|mcp|rules`. Run `100x help` for flags.
 
 ## Guardrails
 

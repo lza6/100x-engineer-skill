@@ -2203,3 +2203,10 @@ ts	id	event	commit	hash	note	result
 2027-01-01T07:36:56Z	uninstall-twice-changes-nothing	sync	e20e471	8f222f9e96ab5dcd	lifecycle row re-run after the review fix to lib/install.mjs (the --project hook gate): the lifecycle steps pass no --also claude, every property still holds (WSL Ubuntu, node 22)	holds
 2027-01-01T07:36:56Z	ends-honestly	run	e20e471	8f222f9e96ab5dcd	exit 0, 0 s	holds
 2027-01-01T07:36:56Z	ends-honestly	sync	e20e471	8f222f9e96ab5dcd	lifecycle row re-run after the review fix to lib/install.mjs (the --project hook gate): the lifecycle steps pass no --also claude, every property still holds (WSL Ubuntu, node 22)	holds
+2027-01-01T10:04:53Z	rules-sync-manifest	add	63f4745	d1ab0db518f1347f	One sync of .agents/rules writes every target from the same composed body: a hand-written or edited target is copied to .agents/.backup before it is replaced, a target that still matches its manifest hash is rewritten without a backup, diff exits 1 exactly when a target differs from the composed body, and a linked, read-only or non-file target is refused before anything is written	unchecked
+2027-01-01T10:04:55Z	rules-sync-manifest	run	63f4745	d1ab0db518f1347f	exit 0, 21.6 s	holds
+2027-01-01T10:08:24Z	rules-sync-manifest	mutate	63f4745	d1ab0db518f1347f	killed 16, survived 8, invalid 0. 24 planted of 442 possible, seed 1. Report in verify/mutation/rules-sync-manifest.txt	killed 16 of 24
+2027-01-01T10:16:11Z	rules-sync-manifest	mutate	63f4745	3b6f8e48479ef0a9	killed 24, survived 0, invalid 0. 24 planted of 442 possible, seed 1. Report in verify/mutation/rules-sync-manifest.txt	killed 24 of 24
+2027-01-01T10:17:04Z	rules-sync-manifest	run	63f4745	3b6f8e48479ef0a9	exit 0, 6.3 s	holds
+2027-01-01T10:17:11Z	rules-sync-manifest	sync	63f4745	3b6f8e48479ef0a9	survivor triage: added id-list, empty dir, manifest shape, read-only message, dryRun field, first-line diff and file-project cases; then mutate 24 of 24 killed, seed 1	holds
+2027-01-01T10:20:09Z	waived-lib-commands-index-mjs	amend	63f4745		by hand: the waived text now names the rules command; waived rows ignore the covers hash	waived

@@ -1,0 +1,206 @@
+# made by 100x verify mutate
+# command: X100_FAST=1 node --test test/rules.test.mjs
+# defect: lib/commands/rules.mjs:22 word: 'sync' becomes 'string'
+# exit: 1
+# digest: 235c72ac45dd0354
+FAIL  rules-sync-manifest. a planted defect made the check fail at lib/commands/rules.mjs:22: word: 'sync' becomes 'string' (exit 1)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 1,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test\rules.test.mjs:113:1
+✖ sync --dry-run prints the diff and writes nothing (526.2046ms)
+  AssertionError [ERR_ASSERTION]: 100x: rules takes sync or diff. Run `100x help rules`.
+  
+  
+  1 !== 0
+  
+      at TestContext.<anonymous> (file://<project>/test/rules.test.mjs:118:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 1,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test\rules.test.mjs:139:1
+✖ a project without .agents/rules is told what to create (553.2151ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /\.agents[\\/]rules/. Input:
+  
+  '100x: rules takes sync or diff. Run `100x help rules`.\n'
+  
+      at TestContext.<anonymous> (file://<project>/test/rules.test.mjs:144:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '100x: rules takes sync or diff. Run `100x help rules`.\n',
+    expected: /\.agents[\\/]rules/,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at test\rules.test.mjs:151:1
+✖ a corrupt manifest is named, not ignored (619.7403ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /Invalid JSON in /. Input:
+  
+  '100x: rules takes sync or diff. Run `100x help rules`.\n'
+  
+      at TestContext.<anonymous> (file://<project>/test/rules.test.mjs:158:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '100x: rules takes sync or diff. Run `100x help rules`.\n',
+    expected: /Invalid JSON in /,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at test\rules.test.mjs:165:1
+✖ a directory where a target belongs is refused with its path (583.6199ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /CLAUDE\.md/. Input:
+  
+  '100x: rules takes sync or diff. Run `100x help rules`.\n'
+  
+      at TestContext.<anonymous> (file://<project>/test/rules.test.mjs:172:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '100x: rules takes sync or diff. Run `100x help rules`.\n',
+    expected: /CLAUDE\.md/,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at test\rules.test.mjs:179:1
+✖ a read-only target is refused (528.3305ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  1 !== 0
+  
+      at TestContext.<anonymous> (file://<project>/test/rules.test.mjs:183:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 1,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test\rules.test.mjs:197:1
+✖ a target replaced by a link is refused and the link target is left alone (605.2725ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /symbolic link/. Input:
+  
+  '100x: rules takes sync or diff. Run `100x help rules`.\n'
+  
+      at TestContext.<anonymous> (file://<project>/test/rules.test.mjs:206:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '100x: rules takes sync or diff. Run `100x help rules`.\n',
+    expected: /symbolic link/,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at test\rules.test.mjs:213:1
+✖ an empty .agents/rules is told what to add (525.628ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /No Markdown rule files/. Input:
+  
+  '100x: rules takes sync or diff. Run `100x help rules`.\n'
+  
+      at TestContext.<anonymous> (file://<project>/test/rules.test.mjs:219:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '100x: rules takes sync or diff. Run `100x help rules`.\n',
+    expected: /No Markdown rule files/,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at test\rules.test.mjs:239:1
+✖ a first line that differs shows as a minus and a plus in the diff (608.107ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  1 !== 0
+  
+      at TestContext.<anonymous> (file://<project>/test/rules.test.mjs:243:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 1,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test\rules.test.mjs:257:1
+✖ a --project that is a file is named, not walked into (553.7258ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /No folder at/. Input:
+  
+  '100x: rules takes sync or diff. Run `100x help rules`.\n'
+  
+      at TestContext.<anonymous> (file://<project>/test/rules.test.mjs:264:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '100x: rules takes sync or diff. Run `100x help rules`.\n',
+    expected: /No folder at/,
+    operator: 'match',
+    diff: 'simple'
+  }
