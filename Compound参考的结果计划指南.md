@@ -437,7 +437,7 @@
 | B-P2-3 贡献契约 YAML | P2 | `contributing.yaml` + `AGENTS.md` | L1 | revert | DONE（`933d972`） |
 | B-P2-4 每技能指南页 | P2 | `scripts/skill-guides.mjs`、`docs/skills/`（14 文件）、`package.json` scripts、`test/skill-guides.test.mjs` | L1 | revert | DONE（`933d972`） |
 | 真跑（隔离口径） | — | `evals/agentic/results/2027-01-01-claude-isolated-{baseline,100x}.json` + `-claude-isolated.md` | — | 删结果文件 | DONE（附录 E） |
-| 状态文件 + 对接文档 | — | `Compound参考的结果计划指南.md`、`分支对接合并/feat-compound-eval-isolation对接合并文档.md` | — | revert | DONE（结果/文档 commit） |
+| 状态文件 + 对接文档 | — | `Compound参考的结果计划指南.md`、`分支对接合并/feat-compound-eval-isolation对接合并文档.md` | — | revert | DONE（结果与状态文件 `aa98887`；对接文档见本文件提交） |
 
 ## 附录 E：Validation Matrix
 
