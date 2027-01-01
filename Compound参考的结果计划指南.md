@@ -33,7 +33,7 @@
 
 - Phase A（本文件 §1–§9）已交付；用户拍板（AskUserQuestion）：范围 = **P1-1、P1-2、P2-1、P2-2、P2-3、P2-4 全部**；真跑 = **完整一轮**（3 任务 × 2 臂 × 3 次，约 $16.7，已获批准）；分支 `feat/compound-eval-isolation`、worktree `.worktrees/feat-compound-eval-isolation`（基线 main @ `efed4e2`）。
 - 分支提交：`1c520b2`（evals 隔离 + skill eval 骨架）、`933d972`（技能指南页 + 贡献契约 + durable bar 口径）、本状态文件与隔离口径结果/对接文档的提交见附录 D。
-- 本地验收：见附录 E（定向测试、全量 `test:fast` 1176 / 1123 pass / 0 fail / 53 skip、eslint、`validate`、`validate --prose`、隔离口径真跑）。
+- 本地验收：见附录 E（分支自测：定向测试、全量 `test:fast` 1176 / 1123 pass / 0 fail / 53 skip、eslint、`validate`、`validate --prose`、隔离口径真跑；同步 main@317ad35 后复验：55/55、`validate ok`、14 技能、`test:fast` 1212 / 1159 / 0 / 53）。
 - **现在停在合并审批门**：等用户说「合并」。
 
 ### 0.2 从 P0 到全部完成（总表）
@@ -50,15 +50,16 @@
 | B-P2-4 | `docs/skills/` 每技能指南页 13 页 + 索引（生成器 `scripts/skill-guides.mjs`，`--check` 报过期） | DONE（`933d972`） | §6.4、附录 E |
 | 验证 | 定向测试、全量 `test:fast`、eslint、validate、validate --prose | DONE（附录 E） | 实跑输出 |
 | 真跑（隔离口径） | 完整一轮 3 任务 × 2 臂 × 3 重复 = 18 run，结果 `evals/agentic/results/2027-01-01-claude-isolated-*` | DONE（数字见附录 E / 结果 md） | 结果 json + `2027-01-01-claude-isolated.md` |
-| 对接合并文档 | `分支对接合并/feat-compound-eval-isolation对接合并文档.md`（10 章 + §0/§0.5 + 附录） | DONE（本节提交） | 文件本身 |
-| 合并 | 用户说「合并」→ main checkout `git merge --no-ff feat/compound-eval-isolation` → 复跑门禁 → push | PENDING（等用户指令） | 附录 G、对接文档 §6/§7 |
+| 对接合并文档 | `分支对接合并/feat-compound-eval-isolation对接合并文档.md`（10 章 + §0/§0.5 + 附录） | DONE（`f4cabd6`；后随同步更新） | 文件本身 |
+| 同步 main | 撰写期间 main 两次前进（`63f4745` pstack → `317ad35` security-audit）：`b2328ff` 把 `317ad35` 合入本分支，解 `evals/agentic/README.md` 冲突、重生成 `docs/skills`（14 技能）、修 main 自带 SKILL.md token 红（5040→4987）、重建 `plugins/100x` | DONE（`b2328ff` + 重建提交） | 附录 E、对接文档 §7 |
+| 合并 | 用户说「合并」→ main checkout `git merge --no-ff feat/compound-eval-isolation` → 复跑门禁 → push | PENDING（等用户指令；main 已是分支祖先，无冲突） | 附录 G、对接文档 §6/§7 |
 | 上线/收尾 | 本分支未动 site/、未 bump 版本；push 后 Pages 照常重建，无额外产物；合并后清理 worktree/分支 | PENDING（随合并） | 对接文档 §9 |
 
 **P0 为空**：Phase A 判定主项目无 P0（§6.2），本轮实施也未产生新 P0；规则「P0 未闭环不得跳过做 P2」以「无 P0 ⇒ 直入 P1」满足。
 
 ### 0.3 下一步怎么做（按顺序照做即可）
 
-1. 看分支差异：`git -C .worktrees/feat-compound-eval-isolation diff efed4e2..HEAD --stat` 与 `分支对接合并/feat-compound-eval-isolation对接合并文档.md`（§0/§0.5 已写清这份文档解决什么、改完得到什么、优缺点与前后对比）。
+1. 看分支差异：`git -C .worktrees/feat-compound-eval-isolation diff main..HEAD --stat`（main = `317ad35`，净改动 37 files / +2372 / −49）与 `分支对接合并/feat-compound-eval-isolation对接合并文档.md`（§0/§0.5 已写清这份文档解决什么、改完得到什么、优缺点与前后对比）。
 2. 回一句「合并」。
 3. 在 main checkout 上：`git merge --no-ff feat/compound-eval-isolation -m "Merge feat/compound-eval-isolation: isolated evals, skill eval skeleton, guides, contribution contract"`（冲突预演以对接文档 §7 的 merge-tree 实测为准；main 前进后先重跑一次预演）。
 4. 合并后复跑门禁：`node evals/agentic/run.mjs --selftest`、`node evals/skill/run.mjs --selftest`、`node --test test/agentic-benchmark.test.mjs test/skill-eval.test.mjs test/skill-guides.test.mjs test/no-personal-paths.test.mjs`、`npm run lint`、`node bin/100x.mjs validate --prose`。
@@ -326,8 +327,9 @@
 | B-P2-3 | P2 | `contributing.yaml` 贡献契约 + AGENTS.md 指针 | B0 | 根 YAML、`AGENTS.md` | 文件在盘（无防漂移测试，披露） | revert | DONE（`933d972`） |
 | B-P2-4 | P2 | 每技能指南页 `docs/skills/`（13+1） | B0 | `scripts/skill-guides.mjs`、`docs/skills/`、`package.json`、`test/skill-guides.test.mjs` | `--check` + 2 tests | revert | DONE（`933d972`） |
 | 真跑 | — | 隔离口径完整一轮 18 run + 2 smoke | B-P1-1/2 | `evals/agentic/results/2027-01-01-claude-isolated*` | 18 run 全部出数；compare 输出；花费 ≤ 预算 | — | DONE（数字见附录 E） |
-| 对接合并文档 | — | `分支对接合并/feat-compound-eval-isolation对接合并文档.md` | 全部 | 本文件 | 10 章 + §0/§0.5 + 附录 | — | DONE |
-| 合并 | — | 用户说「合并」→ merge --no-ff → 复跑门禁 → push | 用户指令 | main | 门禁全绿 + push | `git revert -m 1 <merge sha>` | PENDING（等用户指令） |
+| 对接合并文档 | — | `分支对接合并/feat-compound-eval-isolation对接合并文档.md` | 全部 | 本文件 | 10 章 + §0/§0.5 + 附录 | — | DONE（`f4cabd6`，后更新） |
+| 同步 main（`b2328ff`） | — | main@317ad35 合入：解 README 冲突、重生成 docs/skills（14 技能）、SKILL.md 瘦身 5040→4987、重建 plugins/100x | 撰写期间 main 前进 | `evals/agentic/README.md`、`docs/skills/`、`skills/100x/SKILL.md`、`plugins/100x/` | 55/55 + validate ok + 14 skills + test:fast | revert `b2328ff` | DONE |
+| 合并 | — | 用户说「合并」→ merge --no-ff → 复跑门禁 → push | 用户指令 | main | 门禁全绿 + push | `git revert -m 1 <merge sha>` | PENDING（等用户指令；main 已是分支祖先，无冲突） |
 
 规则：P0 未闭环不得跳过做 P2（本项目无 P0，直接以 B0 为门）；任何批次不混无关重构；每批可独立验证与回滚。
 
@@ -437,7 +439,8 @@
 | B-P2-3 贡献契约 YAML | P2 | `contributing.yaml` + `AGENTS.md` | L1 | revert | DONE（`933d972`） |
 | B-P2-4 每技能指南页 | P2 | `scripts/skill-guides.mjs`、`docs/skills/`（14 文件）、`package.json` scripts、`test/skill-guides.test.mjs` | L1 | revert | DONE（`933d972`） |
 | 真跑（隔离口径） | — | `evals/agentic/results/2027-01-01-claude-isolated-{baseline,100x}.json` + `-claude-isolated.md` | — | 删结果文件 | DONE（附录 E） |
-| 状态文件 + 对接文档 | — | `Compound参考的结果计划指南.md`、`分支对接合并/feat-compound-eval-isolation对接合并文档.md` | — | revert | DONE（结果与状态文件 `aa98887`；对接文档见本文件提交） |
+| 状态文件 + 对接文档 | — | `Compound参考的结果计划指南.md`、`分支对接合并/feat-compound-eval-isolation对接合并文档.md` | — | revert | DONE（`aa98887`、`f4cabd6`，同步后更新） |
+| 同步 main | — | main@`317ad35` 合入：解 README 冲突、重生成 docs/skills（14 技能）、SKILL.md 5040→4987、重建 plugins/100x | — | revert `b2328ff` | DONE（`b2328ff` + 重建提交） |
 
 ## 附录 E：Validation Matrix
 
@@ -464,21 +467,24 @@
 | 隔离口径 smoke ×2（付费，已批） | `--tasks coupon-fix --keep`（1 次伪前缀 + 1 次 `/100x` 臂） | 实跑 | smoke1：前缀被 MSYS 改写未进技能臂（$0.606、6 turns、`settingSources: project,local` 已生效、`stagedSkills: []`）；smoke2：`stagedSkills` 13 项、工作区 `.claude/skills/` 在盘、$0.536、14 turns、pass | 2027-01-01（/tmp 结果 json） |
 | 隔离口径完整一轮（付费，已批） | `--repeat 3`，两臂并行 | `node evals/agentic/run.mjs --compare …` | 18/18 run pass；baseline $3.98 / 100x $6.89；compare：geomean 1.03（95% CI 1.00..1.09），wins 0 / losses 1 / p=1.0000；artifacts 0/9 对 0/9；两臂 `settingSources` 全 `project,local`、`cliVersion` 全 `2.1.358 (Claude Code)`、`model` 全 `claude-opus-5`；`stagedSkills` 100x 臂 13×9、baseline 0×9 | `evals/agentic/results/2027-01-01-claude-isolated*.{json,md}` |
 | merge-tree 预演 | 命令 | `git merge-tree --write-tree --name-only feat/compound-eval-isolation main` | exit 0、无文件名（零冲突）；OID 与复演见对接文档 §7 | 对接文档 §7 |
-| 分支收尾自检 | `git log --oneline`、`git status --short`、`wc -l` | 结束时 | 分支提交见对接文档 §1；`git status` 干净；本文件 489 行 | 2027-01-01 |
+| 同步 main（`b2328ff`） | `git merge main`（main = `317ad35`，security-audit 合入） | 冲突 1 处：`evals/agentic/README.md`（已解：main 版五个任务 + 本分支隔离/记录句）；`CHANGELOG.md`、`test/agentic-benchmark.test.mjs` 自动合并 | 完成 | `b2328ff`、对接文档 §7 |
+| 同步后修复 | `node scripts/skill-guides.mjs`（14 技能重生成）；`skills/100x/SKILL.md` 4 行瘦身（5040→4987 tokens）；`npm run plugin` | `skill guides ok (14 skills)`；`validate ok`（main@317ad35 自身红已修）；`test/claude-plugin` 13/13 | 通过 | 实跑 2027-01-01 |
+| 同步后复验 | 7 文件定向测试；`validate --prose`；`validate-spec`；`agentic --selftest`；全量 `test:fast` | 55/55 pass；`validate ok. prose lint ok`；14 skills Valid；`selftest ok`（5 任务）；`test:fast` 1212 / 1159 pass / 0 fail / 53 skip / 305 s / exit 0（首跑 1 fail = plugins 副本未重建，`npm run plugin` 后复跑全绿） | 通过 | 实跑 2027-01-01 |
+| 分支收尾自检 | `git log --oneline`、`git status --short`、`wc -l` | 结束时 | 分支提交见对接文档 §1；`git status` 干净；本文件 495 行 | 2027-01-01 |
 
-Phase B 收尾自检结果：本文件 `wc -l` = 489；`git status` 干净（分支全部改动已提交）；分支提交列表见对接文档 §1。
+Phase B 收尾自检结果：本文件 `wc -l` = 495；`git status` 干净（分支全部改动已提交）；分支提交列表见对接文档 §1。
 
 ## 附录 F：Review Findings
 
 - 覆盖限制披露：本轮未启动独立子 Agent；全部深读由协调者直接执行，证据均为 file:line 或命令输出（附录 A 逐条列明）。参考仓单仓 2480 文件已做全量计数盘点，深读聚焦 M1–M6 与 M13 文件；M7/M9/M10/M11 为入口级读取（README/配置/注释），未逐篇读 86 篇 solutions 与 365 篇 references——文本资产不迁移，故不影响结论。
 - 未验证项：主项目 workflow 的 action pin 细节、marketplace 上架现状（标 UNVERIFIED，未写入任何结论）。
 - Critic/Evaluator：Phase A 无代码修改，无 Critic 轮次；状态文件收尾自检（九部分标题齐全、行数、git status）见上。
-- Phase B：未跑独立 Critic 子代理（改动以 L1 为主 + 一次数据回收；如需要可补）。新文件均经定向测试 + 守护测试 + 全量 `test:fast` + validate/--prose + eslint；隔离口径真跑 18 run 全 pass 且 runner 字段自证 `settingSources`/`stagedSkills`。唯一操作坑（Git Bash MSYS 改写 `AGENTIC_PREFIX`）已写进 `evals/agentic/README.md`，并按实记录 smoke1 花销。`evals/skill` 真实评分流程与站点构建未跑（原因见附录 E「未运行的验证」）。
+- Phase B：未跑独立 Critic 子代理（改动以 L1 为主 + 一次数据回收；如需要可补）。新文件均经定向测试 + 守护测试 + 全量 `test:fast` + validate/--prose + eslint；隔离口径真跑 18 run 全 pass 且 runner 字段自证 `settingSources`/`stagedSkills`。唯一操作坑（Git Bash MSYS 改写 `AGENTIC_PREFIX`）已写进 `evals/agentic/README.md`，并按实记录 smoke1 花销。`evals/skill` 真实评分流程与站点构建未跑（原因见附录 E「未运行的验证」）。同步 main 时发现并修了 main 自带的一处红（`skills/100x/SKILL.md` 正文 ≈5040 > 5000 tokens，security-audit 合并引入）——这是本分支对 `skills/` 的唯一改动（4 行措辞收紧 + `npm run plugin` 重建副本），已在对接文档 §7/§10 记录。
 - 剩余风险：见附录 C。
 
 ## 附录 G：Next Gate（2027-01-01 Phase B 完成后）
 
-- 下一步动作：**等用户说「合并」**。合并步骤与门禁命令在 `分支对接合并/feat-compound-eval-isolation对接合并文档.md` §6；冲突预演 §7（撰写时对 main @ `efed4e2` 零冲突）。
+- 下一步动作：**等用户说「合并」**。合并步骤与门禁命令在 `分支对接合并/feat-compound-eval-isolation对接合并文档.md` §6；已同步 main@`317ad35`（`b2328ff`），main 是分支祖先、合并无冲突；若 main 再前进，按对接文档 §7 复演。
 - 是否需要用户批准：是（合并审批门）。
 - 已授权的都已完成：P1-1、P1-2、P2-1、P2-2、P2-3、P2-4、隔离口径真跑 18 run + 2 smoke、状态文件与对接文档。**未合 main、未 push**。
 - 若用户暂不合并：可继续的只读工作——核对主项目 workflow action pin（消掉 §4 安全行 UNVERIFIED）、深读 `docs/solutions/skill-design` 54 篇、给 `evals/skill` 加更多场景（不产生付费调用）。

@@ -2,8 +2,8 @@
 
 > 分支：`feat/compound-eval-isolation`
 > Worktree：`.worktrees/feat-compound-eval-isolation`（仓库内；`.worktrees/` 已写入 `.git/info/exclude`，不进 git status）
-> 基线：`main` @ `efed4e2`（2027-01-01，`docs(memory): record the feat/hexstrike-mcp merge in the ledgers`）= merge-base
-> 分支提交（`efed4e2..HEAD`，时间序）：`1c520b2` → `933d972` → `aa98887` →（本文档提交）
+> 基线：`main` @ `efed4e2`（2027-01-01，`docs(memory): record the feat/hexstrike-mcp merge in the ledgers`）= 创建分支时的 merge-base；撰写期间 main 前进两次（`63f4745` pstack → `317ad35` security-audit），`b2328ff` 已把 `317ad35` 同步进本分支（main 现为分支祖先）
+> 分支提交（时间序）：`1c520b2` → `933d972` → `aa98887` → `f4cabd6` → `b2328ff`（同步 main）→（plugins/100x 重建）→（本文档更新提交）
 > 写入日期：2027-01-01
 > 状态：**等用户合并指令**（未合 main、未 push）
 
@@ -39,7 +39,7 @@
 
 ### 前后对比
 
-| 维度 | 之前（main @ efed4e2） | 之后（本分支） |
+| 维度 | 之前（main @ efed4e2，分支创建时） | 之后（本分支） |
 |---|---|---|
 | `claude` runner 设置来源 | 操作者 user settings + 全局 CLAUDE.md + 用户技能全加载 | 默认 `--setting-sources project,local`；`CLAUDE_CODE_DISABLE_AUTO_MEMORY=1`；清 `CLAUDECODE`/父会话 `CLAUDE*`、`ANTHROPIC*`；settings `env` 透传凭证 |
 | `/100x` 臂的技能来源 | 本机 `~/.claude/skills/100x`（机器上要装好） | runner 把本仓 `skills/` 13 个全套 staging 到 `<工作区>/.claude/skills/` |
@@ -71,7 +71,8 @@
 | B-P2-4 | `docs/skills/` 13 页 + 索引（生成器 + `--check` + npm scripts） | **DONE**（`933d972`） | §5 |
 | 验证 | 定向测试 9/9 + 2/2 + 2/2、守护 51/51、全量 `test:fast` 1176/1123/0/53、eslint、validate、validate --prose | **DONE** | §5 表 |
 | 真跑（隔离口径） | 完整一轮 3 任务 × 2 臂 × 3 重复 = 18 run + 2 次 smoke | **DONE** | §5 真跑一节 |
-| 对接合并文档 | 本文件（10 章 + §0/§0.5 + 附录） | **DONE**（本文档提交） | 本文件 |
+| 对接合并文档 | 本文件（10 章 + §0/§0.5 + 附录） | **DONE**（`f4cabd6`；后随同步更新） | 本文件 |
+| 同步 main（撰写期间 main 两次前进） | `63f4745` 时零冲突复演；`317ad35`（security-audit 合入）时 `evals/agentic/README.md` 冲突 → `git merge main` 解冲突 + `docs/skills` 重生成（14 技能）+ 修 main 自带 SKILL.md token 红（5040→4987）+ 重建 `plugins/100x` | **DONE**（`b2328ff` + 重建提交） | §7 |
 | 合并 | 用户说「合并」→ main checkout `git merge --no-ff feat/compound-eval-isolation` → 复跑门禁 → push | **PENDING（等用户指令）** | §6、§7 |
 | 上线 | 未动 site/、未 bump 版本；push 后 Pages 照常重建，无额外产物 | **PENDING（随合并）** | §9 |
 | 收尾 | 合并后 `git worktree remove` + 可选 `git branch -d`；状态文件 Next Gate 补「已合并（merge sha）」 | PENDING（随合并） | 状态文件附录 G |
@@ -82,8 +83,8 @@
 
 ### 下一步怎么做（按顺序照做即可）
 
-1. **看分支差异**（可选）：`git -C .worktrees/feat-compound-eval-isolation diff efed4e2..HEAD --shortstat`；看本文件 §0 的前后对比表。
-2. **回一句「合并」**：在 main checkout 上执行 `git merge --no-ff feat/compound-eval-isolation -m "Merge feat/compound-eval-isolation: isolated evals, skill eval skeleton, guides, contribution contract"`（§7 实测对 main @ `efed4e2` 零冲突；若 main 又前进，先重跑一次 `merge-tree` 预演）。
+1. **看分支差异**（可选）：`git -C .worktrees/feat-compound-eval-isolation diff main..HEAD --shortstat`（main = `317ad35`；净改动 37 files / +2372 / −49）；看本文件 §0 的前后对比表。
+2. **回一句「合并」**：在 main checkout 上执行 `git merge --no-ff feat/compound-eval-isolation -m "Merge feat/compound-eval-isolation: isolated evals, skill eval skeleton, guides, contribution contract"`（main 已是本分支祖先——`b2328ff` 已同步 `317ad35`——无冲突、无人工整合；若 main 又前进，先重跑一次 `merge-tree` 预演，见 §7）。
 3. **合并后复跑门禁**（全部期望 exit 0）：`node evals/agentic/run.mjs --selftest`、`node evals/skill/run.mjs --selftest`、`node --test test/agentic-benchmark.test.mjs test/skill-eval.test.mjs test/skill-guides.test.mjs test/no-personal-paths.test.mjs`、`npm run lint`、`node bin/100x.mjs validate --prose`（§6 有完整命令表）。
 4. **push**：`git push origin main`（Pages 工作流重建站点——本分支未动 `site/`、未动 `README.md`，无额外产物；不改版本、不进 release）。
 5. **清理**：`git worktree remove .worktrees/feat-compound-eval-isolation`；`git branch -d feat/compound-eval-isolation` 可留可删。
@@ -95,14 +96,16 @@
 
 - 仓库：`100x-engineer-skill`（`package.json` v0.2.3，MIT，Node ≥ 22）
 - 分支：`feat/compound-eval-isolation`；worktree：`.worktrees/feat-compound-eval-isolation`（仓库内，`.worktrees/` 在 `.git/info/exclude`）
-- 基线：`main` @ `efed4e2`（= merge-base）。撰写期间 main 前进到 `63f4745`（`feat/pstack-gap-batch` 合入）：对 `63f4745` 复演 merge-tree 仍零冲突，见 §7。
+- 基线：`main` @ `efed4e2`（创建分支时的 merge-base）。撰写期间 main 先后前进两次：`63f4745`（pstack-gap-batch 合入）→ `317ad35`（security-audit-mode 合入，也改了 `evals/agentic`）；`b2328ff` 把 `317ad35` 同步进本分支，解掉唯一冲突（`evals/agentic/README.md`）并修掉 main 自带的 `validate` 红（见 §7）。**现在 main（`317ad35`）是本分支的祖先，合并即入、无冲突。**
 - 分支 commit 列表（时间序）：
   1. `1c520b2` `feat(evals): isolate the claude runner and add the skill behavior eval skeleton`（9 files, +659/−38）
   2. `933d972` `docs: add per-skill guide pages, the agent contribution contract and the durable-bar rule`（20 files, +297/−2）
-  3. `aa98887` `docs(evals): record the isolated full-round results and the Compound state file`
-  4. （本文档提交）`docs(handoff): add the feat/compound-eval-isolation merge document`
+  3. `aa98887` `docs(evals): record the isolated full-round results and the Compound state file`（4 files, +1073）
+  4. `f4cabd6` `docs(handoff): add the feat/compound-eval-isolation merge document`
+  5. `b2328ff` `Merge main into feat/compound-eval-isolation: sync with the security-audit merge`（冲突解决 + `docs/skills` 重生成 + SKILL.md token 修复）
+  6. （本文档更新提交）`docs(handoff): record the main sync, the conflict resolution and the token fix`
 - 撰写日期：2027-01-01
-- 状态：**等用户合并指令**（未合 main、未 push）
+- 状态：**等用户合并指令**（分支已同步 main@317ad35；未合 main、未 push）
 
 ## 2. 背景与验收范围
 
@@ -138,7 +141,7 @@
 
 ## 3. 改动总览
 
-`git diff efed4e2..HEAD --shortstat`（截至 `aa98887`，本文件提交前）：**33 files changed, 2029 insertions(+), 40 deletions(-)**；本文件提交再加 1 个新文件（`分支对接合并/feat-compound-eval-isolation对接合并文档.md`）。分提交：`1c520b2` 9 files +659/−38；`933d972` 20 files +297/−2；`aa98887` 4 files +1073/−0（隔离口径两个结果 json + 结果 md + 状态文件）。
+**本分支并入 main 的净改动**（`git diff main..HEAD --shortstat`，main = `317ad35`）：**37 files changed, 2372 insertions(+), 49 deletions(-)**。分提交（`efed4e2..f4cabd6`）：`1c520b2` 9 files +659/−38；`933d972` 20 files +297/−2；`aa98887` 4 files +1073；`f4cabd6` 本文件初版。`b2328ff` 为同步 main 的合并提交：冲突解决（`evals/agentic/README.md`）+ `docs/skills` 13→14 技能重生成（15 文件）+ `skills/100x/SKILL.md` 4 行改写（−205 字符，token 5040→4987）。
 
 | 文件 | 增/改 | 内容 |
 |---|---|---|
@@ -198,6 +201,18 @@
 
 基线对照：分支基线 `efed4e2` 时同一批测试的既有用例全绿；本次新增用例即上表前三行（9/2/2）。
 
+### 同步 main 后的复验（`b2328ff` = main@317ad35 + 冲突解决 + token 修复）
+
+| 命令 | 结果 |
+|---|---|
+| `node --test test/agentic-benchmark.test.mjs test/skill-eval.test.mjs test/skill-guides.test.mjs test/no-personal-paths.test.mjs test/skill-lists.test.mjs test/validate.test.mjs test/voice.test.mjs` | **55/55 pass** |
+| `node bin/100x.mjs validate` | **`validate ok`**；`skills/100x/SKILL.md` 正文 19449 字符 ≈ **4987 tokens**（上限 5000；main@317ad35 修前 ≈5040 红） |
+| `node bin/100x.mjs validate --prose` | **`validate ok. prose lint ok`** |
+| `node scripts/validate-spec.mjs` | 14 个技能 `Valid skill`（含 `100x-audit`） |
+| `npm run guides:check` | **`skill guides ok (14 skills)`** |
+| `node evals/agentic/run.mjs --selftest` | **`selftest ok`**（5 任务） |
+| `npm run test:fast` | **1212 tests / 1159 pass / 0 fail / 53 skipped / 305048 ms / exit 0**（首跑 1212 / 1158 / 1 fail：`plugins/100x` 副本未随 SKILL.md 瘦身重建；`npm run plugin` 后 `claude-plugin` 13/13，复跑全绿） |
+
 ### 隔离口径真跑（用户已批完整一轮，≈$16.7 预算）
 
 两臂并行（2027-01-01 16:30 起跑；baseline 17:05 完成，100x 约 17:20 完成；同机负载，用时只作方向参考）。命令、模型与字段口径见 `evals/agentic/results/2027-01-01-claude-isolated.md`。
@@ -228,7 +243,7 @@ cd "C:/Users/<name>/Desktop/100x/100x-engineer-skill"        # main checkout
 
 # 1. 确认 main 状态（别的会话的未跟踪 *参考的结果计划指南.md 与本分支无冲突，不参与合并）
 git -c core.quotepath=false status --short
-git log --oneline -1                       # 预演时 main = efed4e2；若已前进，先做第 2 步重演
+git log --oneline -1                       # 应至少是 317ad35（已同步进本分支）；若又前进，先做第 2 步重演
 
 # 2. 重跑冲突预演（以实测为准）
 git merge-tree --write-tree --name-only feat/compound-eval-isolation main
@@ -254,35 +269,31 @@ git worktree remove .worktrees/feat-compound-eval-isolation
 git branch -d feat/compound-eval-isolation   # 可留可删
 ```
 
-## 7. 冲突预判（merge-tree 实测）
+## 7. 冲突预判与同步合并（merge-tree 实测）
 
-预演时点（分支 `933d972`，main @ `efed4e2`）：
+### 预演史
 
-```
-$ git merge-tree --write-tree --name-only feat/compound-eval-isolation main
-82d76b70bdb3cfb9f06fbb35169c2863a17e294d
-exit 0（其后无文件名输出 = 零冲突）
-```
+| 时点 | 分支 HEAD | main | 结果 |
+|---|---|---|---|
+| 撰写初 | `933d972` | `efed4e2` | exit 0，tree `82d76b70…`，无冲突文件 |
+| 补写结果与文档后 | `aa98887` | `63f4745`（pstack 合入） | exit 0，tree `bd76fe61…`，无冲突；合并树 archive 模拟：guides --check（13 skills）/ validate --prose / skill-eval selftest / 13 tests 全绿 |
+| main 再前进（security-audit 合入） | `f4cabd6` | `317ad35` | **CONFLICT（content）：`evals/agentic/README.md`**；`CHANGELOG.md`、`test/agentic-benchmark.test.mjs` 自动合并 |
 
-最终提交后复演：撰写期间 main 前进到 `63f4745`（`feat/pstack-gap-batch` 合入：`skills/100x/SKILL.md` 正文 +2 行、`CONTEXT.md`、`lib/claude-hook.mjs`、CI 安全门等 30 文件）。分支 HEAD `aa98887` 对 main @ `63f4745` 再演一次：
+### 冲突与已做的处理（`b2328ff`，`git merge main` 进本分支）
 
-```
-$ git merge-tree --write-tree --name-only feat/compound-eval-isolation main
-bd76fe6179730f03bb991d046f01e3e3e00dd715
-exit 0（其后无文件名输出 = 零冲突）
-```
+main@317ad35 的 security-audit 合并也改了 `evals/agentic`：五个任务（+`audit-traversal`、`audit-safe`）、fixtures、`tasks.mjs`、r2 结果、README、测试。冲突只有一处，另修两处 main 遗留：
 
-对合并树（`bd76fe6` 的 archive 副本）做了合并后模拟，全绿：
+1. **`evals/agentic/README.md`（内容冲突，已解）**：以 main 版为底（「五个任务」标题、audit 两行、`--compare` 的「五个任务最多 5 对胜负，p 最低 0.03125」），重放本分支新增：隔离一节、requestedModel/requestedEffort/cliVersion 记录、Git Bash 提示、「文件」清单更新；限制段合成一句——「五个任务只能看方向……（`requestedModel` / `requestedEffort` / `cliVersion`），不同模型之间的数字不混比；隔离前后的数字也不混比（看 `runner.settingSources`）。……」
+2. **`docs/skills/` 过期（已重生成）**：main 新增 `skills/100x-audit/`（技能 13 → 14），`skill-guides --check` 报 `missing docs/skills/100x-audit.md`；`node scripts/skill-guides.mjs` 重生成 15 文件（新增 `100x-audit.md`、索引 14 行），`skill guides ok (14 skills)`。
+3. **main 自带 `validate` 红（已修，非本分支引入）**：`main@317ad35` 自身 `node bin/100x.mjs validate` 报 `spec-body-tokens skills/100x/SKILL.md: about 5040 tokens`（上限 5000）——security-audit 的 audit 表格行（约 243 字符）叠在 pstack 的 skipped-step 行（+2 行）上越线。在裸 `317ad35` 的 archive 副本复现过。同步合并里做最小瘦身：audit 行 243→177 字符；owner's-rules 摘要 446→339 字符（细节本就在 `references/rules.md`：minor/major 怎么分、owner 在/不在怎么处理）；「Call a skill…」与「Read a stage's reference…」各紧一档。正文 19654→19449 字符 ≈ **4987 tokens**（余量 13），`validate ok`。
+4. 自动合并核对：`CHANGELOG.md` 两边条目都在（我方 `[Unreleased]/新增` 5 条 + main 的 pstack/audit 条目）；`test/agentic-benchmark.test.mjs` 的 `TASK_IDS` 为五个任务，文件里 9 个测试（原 6 + 本分支 3）。
+5. **`plugins/100x` 重建**：改 `skills/100x/SKILL.md` 后 `test/claude-plugin.test.mjs` 首跑报 `skills/100x/SKILL.md differs from its source`（plugins 是 skills 的构建副本）；`npm run plugin` 重建（wrote 1, removed 0）后 13/13 pass。这是同步与瘦身的连带，不算独立缺陷。
 
-- `node scripts/skill-guides.mjs --check` → `skill guides ok (13 skills)`（main 没改 SKILL.md frontmatter，`docs/skills/` 不因 pstack 合并而过期）。
-- `node bin/100x.mjs validate --prose` → `validate ok. prose lint ok`。
-- `node evals/skill/run.mjs --selftest` → `selftest ok`。
-- `node --test test/agentic-benchmark.test.mjs test/skill-eval.test.mjs test/skill-guides.test.mjs` → 13/13 pass。
-- `CHANGELOG.md` 双方改动自动合并、两边条目都在（我方 `[Unreleased]/新增` 顶部 5 条 + 对方 5 条），无文本冲突。
+### 现在的合并状态
 
-本文档提交只新增 `分支对接合并/feat-compound-eval-isolation对接合并文档.md` 一个文件，不再改变冲突面；若合并指令到来时 main 又前进，先重跑上面这条 `merge-tree` 命令。
+`b2328ff` 之后 **main（`317ad35`）是本分支的祖先**：`git merge --no-ff feat/compound-eval-isolation` 无冲突、无人工整合文件；`git diff main..HEAD --shortstat` = **37 files changed, +2372/−49**（本分支并入 main 的净改动）。
 
-逐文件整合指引：零冲突时无需整合；若 main 前进后出现冲突，按「main 版为底、重放本分支新增」原则——本分支改动集中在 `evals/agentic/`、`evals/skill/`、`docs/skills/`、`test/` 新文件与 `contributing.yaml`，与 15 个未跟踪指南文件、`分支对接合并/` 其他文档无交集；`CHANGELOG.md` `[Unreleased]` 与 `package.json` scripts 是唯二可能被并发会话同改的区域，冲突时保留两边条目即可。
+若合并指令到来时 main 又前进：重跑 `git merge-tree --write-tree --name-only feat/compound-eval-isolation main`；若列出文件，按「main 版为底 + 重放本分支新增」处理，重点仍是 `evals/agentic/README.md` 与 `CHANGELOG.md` 两个会被多方同改的文件。
 
 ## 8. 回滚
 
@@ -309,6 +320,8 @@ exit 0（其后无文件名输出 = 零冲突）
 - `contributing.yaml` 是纯数据文件，未加防漂移测试；`CONTRIBUTING.md` 规则变化时需手改。
 - 未跑独立 Critic 子代理（改动以 L1 为主 + 一次数据回收；如需可补审）。
 - 旧口径遗留的临时工作区目录（`%TEMP%/agentic-*`，前几轮 `--keep` 留下）不在本分支范围，未清理。
+- **`skills/` 唯一一处改动**（同步 main 时，非 Phase B 功能范围）：`skills/100x/SKILL.md` 4 行措辞收紧（audit 行、owner's-rules 摘要、调用说明、Pipeline 引导行）并 `npm run plugin` 重建 `plugins/100x` 副本；目的是把 main@317ad35 自带的 `validate` 红（≈5040 > 5000 tokens）修回绿色（4987）。属纯文本收紧、无逻辑变化；若 security-audit 侧另有自己的修法，按字面取其一即可。
+- 隔离口径真跑只覆盖原先的三个任务（`coupon-fix`、`coupon-missing`、`safe-path`）；main 的 security-audit 合并带来的 `audit-traversal` / `audit-safe` 两个任务**没有**在隔离口径下真跑过（它们的数据来自 security-audit 分支自己的口径，记在 `2027-01-01-claude-r2.md`）。
 
 ---
 
@@ -318,8 +331,11 @@ exit 0（其后无文件名输出 = 零冲突）
   1. `1c520b2` `feat(evals): isolate the claude runner and add the skill behavior eval skeleton`
   2. `933d972` `docs: add per-skill guide pages, the agent contribution contract and the durable-bar rule`
   3. `aa98887` `docs(evals): record the isolated full-round results and the Compound state file`
-  4. （本文档提交）`docs(handoff): add the feat/compound-eval-isolation merge document`
-- 新增文件：`evals/skill/run.mjs`、`evals/skill/scenarios/lonely-word.mjs`、`evals/skill/README.md`、`scripts/skill-guides.mjs`、`test/skill-eval.test.mjs`、`test/skill-guides.test.mjs`、`docs/skills/*.md`（14）、`contributing.yaml`、`Compound参考的结果计划指南.md`、`evals/agentic/results/2027-01-01-claude-isolated-baseline.json`、`evals/agentic/results/2027-01-01-claude-isolated-100x.json`、`evals/agentic/results/2027-01-01-claude-isolated.md`、本文件。
-- 修改文件：`evals/agentic/runners/claude.mjs`、`evals/agentic/run.mjs`、`evals/agentic/README.md`、`test/agentic-benchmark.test.mjs`、`AGENTS.md`、`.agent/rules.md`、`package.json`、`CHANGELOG.md`。
-- 未改：`skills/`、`bin/`、`lib/`、`site/`、`verify/`、`plugins/`、`.github/`、`README.md`。
-- 状态文件：`Compound参考的结果计划指南.md`（489 行；§0 计划 + §1–§9 九部分 + 附录 A–G，Phase B 后更新）。
+  4. `f4cabd6` `docs(handoff): add the feat/compound-eval-isolation merge document`
+  5. `b2328ff` `Merge main into feat/compound-eval-isolation: sync with the security-audit merge`
+  6. （重建提交）`fix(plugin): rebuild plugins/100x for the trimmed 100x SKILL.md`
+  7. （本文档更新提交）`docs(handoff): record the main sync, the conflict resolution and the token fix`
+- 新增文件：`evals/skill/run.mjs`、`evals/skill/scenarios/lonely-word.mjs`、`evals/skill/README.md`、`scripts/skill-guides.mjs`、`test/skill-eval.test.mjs`、`test/skill-guides.test.mjs`、`docs/skills/*.md`（15：14 技能 + 索引）、`contributing.yaml`、`Compound参考的结果计划指南.md`、`evals/agentic/results/2027-01-01-claude-isolated-baseline.json`、`evals/agentic/results/2027-01-01-claude-isolated-100x.json`、`evals/agentic/results/2027-01-01-claude-isolated.md`、本文件。
+- 修改文件：`evals/agentic/runners/claude.mjs`、`evals/agentic/run.mjs`、`evals/agentic/README.md`、`test/agentic-benchmark.test.mjs`、`AGENTS.md`、`.agent/rules.md`、`package.json`、`CHANGELOG.md`，以及同步合并里的 `skills/100x/SKILL.md`（−205 字符）与 `plugins/100x/skills/100x/SKILL.md`（重建副本）。
+- 未改：`bin/`、`lib/`、`site/`、`verify/`、`.github/`、`README.md`；`skills/` 除上述 SKILL.md 瘦身外未动。
+- 状态文件：`Compound参考的结果计划指南.md`（§0 计划 + §1–§9 九部分 + 附录 A–G，Phase B 后与同步后更新）。
