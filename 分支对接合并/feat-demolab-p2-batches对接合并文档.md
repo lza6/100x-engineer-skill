@@ -1,114 +1,257 @@
 # feat/demolab-p2-batches 对接合并文档
 
+## 0. 一两句话总结
+
+**本文档解决什么问题**：把 `feat/demolab-p2-batches` 分支的 4 个 commit（2 个功能 commit + 1 个 Critic 修复 commit + 本对接文档）安全交给主分支——合并后，100x 的安装文档补齐 Codex / Cursor / Antigravity / Context7 四个插件市场的安装命令，仓库补上 AGY 插件市场清单 `.agents/plugins/marketplace.json`（带版本守卫），judge 的 UI 评审 rubric 多一条可枚举的「模板味」禁则（12 项）。
+
+**按这份文档改完之后能得到什么**：
+
+1. 用户第一次能从 `docs/install.md`（中英双语）看到每个平台的插件安装入口——此前 `.codex-plugin/`、`.cursor-plugin/` 的 manifest 早已备好（2026-11-28 起），但安装文档 0 行对应命令，属断头路；
+2. judge 评审网页交付物时逐条报出 eyebrow 眉题、装饰徽章、50-50 分割 hero、假 LIVE/SCROLL 提示、stat strip、em-dash、`transition: all`、3+ 字号档、首屏 <13px 字等 12 类模板味（每条是一个 minor finding），评审不再只有第 2 条里一句泛泛的 "the look"；
+3. 下次发版时 `test/manifest-versions.test.mjs` 会拦住「package.json 版本变了但 AGY 清单版本/名称/来源路径漏改」这类漂移（此前 6 处 plugin manifest 有守卫，新增的 .agents 清单在守卫网之外）。
+
+**优缺点**：
+
+- 优点：纯增量、零行为破坏（无 CLI 命令 / 技能文件 / 配置键 / 数据格式变化）；4 个 commit 各自可独立 revert；全部本地验证过（test:fast 1217 tests / 0 fail 修复前后各跑一次、verify 0 stale、Critic 独立审查两轮后 Approve）。
+- 代价与风险：4 条渠道命令原文来自 demolab README（本机无对应 CLI，未实机复核，文档内已加「各平台的命令写法以它自己当版的文档为准」兜底句）；AGY marketplace schema 无官方文档（结构照 demolab 同构，`source.path` 按仓库规则改指 `./plugins/100x`，发版前建议 `agy --help` 核对）；judge 从此会多报一类 minor finding（可预期噪音，按需在 triage 里忽略即可）。
+
+**前后对比**：
+
+| 面 | 合并前（main @ 8095ef8） | 合并后 |
+|---|---|---|
+| docs/install 安装渠道 | 克隆 / 固定版本包 / 包副本 / skills.sh（4 条；Claude 插件市场只写在 plugins/100x/README） | 多了「通过插件市场安装」一节：Claude Code、Codex、Cursor、Antigravity、Context7 五平台命令（中英双语） |
+| `.agents/plugins/marketplace.json` | 不存在（仓库无 `.agents/` 目录） | 存在：AGY 市场清单（`name`=100x-engineer、`version`=0.2.3、`source`=`./plugins/100x`、`policy` AVAILABLE/ON_INSTALL、`category` Developer Tools） |
+| judge UI rubric（`lib/review.mjs` 的 `RUBRICS.product`） | 8 条 | 9 条（+ `9. Template tells.`，12 个 tells，每条 minor finding） |
+| manifest 版本守卫（`test/manifest-versions.test.mjs`） | 6 处 plugin manifest + claude marketplace | + AGY marketplace（name / version / source.path 三个断言，该文件 2→3 个测试） |
+| verify 台账 | 111 holds + 5 waived，0 stale | 照旧 0 stale（`lib/review.mjs` 改动覆盖的 5 行已 `verify run` + `verify sync`，`b2248b9`） |
+| 测试总数 | 1216 tests（1163 pass / 53 skip） | 1217 tests（1164 pass / 53 skip，+1 = AGY 版本守卫） |
+
 ## 1. 元信息
 
 - 仓库：100x-engineer-skill（主工作区 `Desktop/100x/100x-engineer-skill`）
-- 分支：`feat/demolab-p2-batches`（worktree `.worktrees/feat-demolab-p2-batches`）
-- 基线（merge-base = main HEAD）：main @ `8095ef8`（`docs(memory): record the feat/write-denied-hint merge in the ledgers`）
-- 分支 commit：
-  - `7494ac6` feat(install): name the plugin marketplace channels beside skills.sh（B-P2-1）
-  - `d741c85` feat(review): the UI rubric names the template tells（B-P2-2）
-  - `b2248b9` fix: critic round 1 on the demolab batches（Critic 修复轮：AGY manifest 指 plugins/100x、ctx7 交互式、rubric 措辞、verify 5 行 run+sync）
-  - 本对接文档 commit（见 `git log`）
+- 分支：`feat/demolab-p2-batches`（worktree `.worktrees/feat-demolab-p2-batches`，从 main @ `8095ef8` 开出）
+- 基线（merge-base = main HEAD）：main @ `8095ef892fdac14b63b2a2ebb8a2c98538da2921`（`docs(memory): record the feat/write-denied-hint merge in the ledgers`）
+- 分支 commit（按序）：
+  1. `7494ac6` feat(install): name the plugin marketplace channels beside skills.sh（B-P2-1）
+  2. `d741c85` feat(review): the UI rubric names the template tells（B-P2-2）
+  3. `b2248b9` fix: critic round 1 on the demolab batches（Critic 修复轮：AGY manifest 指 plugins/100x 并改 name、ctx7 交互式全装、`small`→`minor` 及 rubric 措辞、清单补 `.grok-plugin/`、verify 5 行 run+sync）
+  4. `8fc8aa7` docs(handoff): feat/demolab-p2-batches merge document（本对接文档首版）
+  5. 本扩写版 commit（见 `git log`；只改本文件）
 - 撰写日期：2027-01-01
-- 状态：等待合并指令
+- 状态：**等待合并指令**（不 push、不 merge；用户明确「等我指令我会叫你合并进主分支」）
 
 ## 2. 背景与验收范围
 
-- 背景：Phase A 对标参考仓库 `google-gemini/demolab`（main @ `19edd06`，22 文件，Apache-2.0）。状态文件：仓库根 `DemoLab参考的结果计划指南.md`。结论无 P0/P1，3 个 P2 候选。
+- 背景：Phase A 对标参考仓库 `google-gemini/demolab`（main @ `19edd06`，22 文件 / 12 commits / Apache-2.0，4 个创意研究技能 + 5 套平台 manifest）。完整分析见状态文件 `DemoLab参考的结果计划指南.md`（仓库根，513 行，九部分 + 附录）。Phase A 结论：无 P0/P1，3 个 P2 候选。
 - 用户 B0 拍板（2027-01-01，AskUserQuestion）：
   1. 实施范围 = 三批全批（B-P2-1 + B-P2-2 + B-P2-3 先最小实验）；
   2. B-P2-1 一并新增 `.agents/plugins/marketplace.json`；
-  3. B-P2-2 落在 judge 维度（`lib/review.mjs`）；
-  4. B-P2-3 先做最小实验，由实验决定是否立项 L2 代码批。
+  3. B-P2-2 落在 judge 维度（`lib/review.mjs` 的 `RUBRICS.product`），不落 skills 文本；
+  4. B-P2-3 先做最小实验，由实验数据决定是否立项 L2 代码批。
 - 批次边界：
-  - B-P2-1：`docs/install.md` + `docs/install.en.md` 新增「通过插件市场安装 / Install from a plugin marketplace」小节（Codex / Cursor / Antigravity / Context7 四条渠道命令，Claude Code 两条一并列出）；新增 `.agents/plugins/marketplace.json`；`test/manifest-versions.test.mjs` 加版本守卫测试。
-  - B-P2-2：`lib/review.mjs` 的 `RUBRICS.product` 加第 9 条 `Template tells`（demolab 禁则中模型无关的条目，12 项）。
+  - B-P2-1：`docs/install.md` + `docs/install.en.md` 新增「通过插件市场安装 / Install from a plugin marketplace」小节（Codex / Cursor / Antigravity / Context7 四条渠道命令，Claude Code 两条一并列出）；新增 `.agents/plugins/marketplace.json`；`test/manifest-versions.test.mjs` 加 name/version/source.path 守卫。
+  - B-P2-2：`lib/review.mjs` 的 `RUBRICS.product` 加第 9 条 `Template tells`（demolab 禁则中模型无关的 12 项 tells）。
   - B-P2-3：最小实验在 `%TEMP%\demolab-contrast-exp\`（不入仓），结论见 §5。
-- 明确不含：README.md、docs/harnesses.md、lib/apps.mjs 未动；无无关重构。
+- 明确不含（范围外勿混入）：README.md（由仓外 spec 生成，未动）、`docs/harnesses.md` / `lib/apps.mjs`（harnesses 页由生成器管，未动；Antigravity 行的「没有出处说明」是 call 列语义，`agy plugin install` 是插件安装不是技能调用形式，刻意不改）、`.claude-plugin/marketplace.json`（未动）、无无关重构。
+
+### 2.1 从 P0 到全部完成的完整计划与当前状态
+
+| 序 | 阶段 | 目标与内容 | 状态 | 证据 |
+|---|---|---|---|---|
+| 1 | Phase A 分析 | 全量识别 demolab、模块评分、差距审计、路线图（P0/P1/P2 分级） | **DONE** | 状态文件 `DemoLab参考的结果计划指南.md`（513 行） |
+| 2 | B0 拍板 | 用户经 AskUserQuestion 选：三批全批 + 加 manifest + judge 维度 + B-P2-3 最小实验 | **DONE**（2027-01-01） | 状态文件 Task Contract |
+| 3 | P0 | 无（Phase A 结论：demolab 无可动摇 100x 核心路径的东西） | **N/A** | 状态文件 §6.1 |
+| 4 | P1 | 无（100x 在 QA/校验/台账面优势全面） | **N/A** | 状态文件 §6.1 |
+| 5 | B-P2-1 安装渠道补全 | docs/install 双语插件市场小节 + .agents/plugins/marketplace.json + manifest-versions 守卫 | **DONE** | `7494ac6` + 修复 `b2248b9` |
+| 6 | B-P2-2 judge rubric 模板味 | lib/review.mjs `RUBRICS.product` 第 9 条（12 项 tells，每条 minor finding） | **DONE** | `d741c85` + 修复 `b2248b9` |
+| 7 | B-P2-3 像素对比度最小实验 | Playwright 截图 + 像素采样实验（不入仓） | **DONE**（真阳性 2/2、真页 14/14 零误报） | §5 实验节；`%TEMP%\demolab-contrast-exp\` |
+| 8 | Critic 独立审查 | 只读子代理第 1 轮 Request Changes（1 MAJOR + 3 MINOR + 5 NOTE）→ 修复 → 复验 **Approve** | **DONE** | §5 Critic 节 |
+| 9 | 收尾回归 | 定向测试 + test:fast 全量 ×2 + validate --prose + verify status + eslint | **DONE**（1217 / 1164 pass / 0 fail / 53 skip 两次） | §5 |
+| 10 | 对接合并文档 | 10 章 + §0 摘要（本文件，含完整计划） | **DONE** | 本文件 |
+| 11 | **合并进 main** | `git merge --no-ff feat/demolab-p2-batches`（用户下指令后执行） | **PENDING（等用户指令）** | §6 步骤 |
+| 12 | 合并后门禁复跑 | validate --prose / 定向测试 / verify status / plugin --check / harnesses --check | **PENDING（合并时）** | §6 步骤 3 |
+| 13 | 合并后留痕 | workflow_status.md 合并记录 + 状态文件标已合并 + 删 worktree/分支 | **PENDING（合并时）** | §6 步骤 4–5 |
+| 14 | 站点重建（如需要） | docs/install 是站点内容源 → `cd site && npm ci && npm run build && node scripts/verify-static.mjs` + gh-pages | **PENDING（合并后按需）** | §9 |
+| 15 | 发版前复核 | 用各平台 CLI `--help` 复核 4 条渠道命令 + AGY schema（下次发版时，不在本分支） | **PENDING（发版时）** | §10 |
+| 16 | B-P2-3 L2 代码批 | 像素对比度检查进 shots/finish（实验已给依据） | **PENDING（等用户拍板）** | 状态文件 §9 |
+
+**明确规则**：P0 未闭环不跳级（本任务无 P0/P1）；剩余 PENDING 项全部卡在「等用户指令/拍板」，不阻塞本分支合并。
 
 ## 3. 改动总览
 
 `git diff --shortstat 8095ef8..b2248b9`（实测）：`7 files changed, 128 insertions(+), 5 deletions(-)`
 
-- 修改 6 文件：`docs/install.md`、`docs/install.en.md`、`lib/review.mjs`、`test/manifest-versions.test.mjs`、`verify/ledger.tsv`、`verify/history.tsv`（后两者为 verify run+sync 的工具链写入）
-- 新增 1 文件：`.agents/plugins/marketplace.json`
-- 不含本对接文档 commit
+| 文件 | 增/删 | 改动内容 |
+|---|---|---|
+| `docs/install.md` | 约 +42 | 新增「### 通过插件市场安装」小节（在「使用 skills.sh」之后、「更新」之前）：引言一句（列 `.claude-plugin/`、`.codex-plugin/`、`.cursor-plugin/`、`.grok-plugin/`、`.agents/plugins/marketplace.json`，并说明插件只分发技能、工具仍要装）+ 五平台命令块（Claude Code 2 条 / Codex 2 条 / Cursor 1 条 / Antigravity 1 条 / Context7 1 条，ctx7 带交互式注释）+ 末句「各平台的命令写法以它自己当版的文档为准」 |
+| `docs/install.en.md` | 约 +42 | 英文对照小节「### Install from a plugin marketplace」，与中文逐句对应（同顺序、同命令、同注释语义） |
+| `.agents/plugins/marketplace.json` | 新增 22 行 | AGY/Antigravity 插件市场清单：`name`=100x-engineer-skill（外层，仓库名） / `interface.displayName`=100x Engineer Skill / `plugins[0].name`=100x-engineer（= `plugins/100x/.claude-plugin/plugin.json` 的 name）/ `version`=0.2.3 / `description` 与 .claude marketplace 同文 / `source`={source:local, path:./plugins/100x} / `policy`={installation:AVAILABLE, authentication:ON_INSTALL} / `category`=Developer Tools |
+| `lib/review.mjs` | +1 行 | `RUBRICS.product` 加第 9 条 `9. Template tells.`（12 项：eyebrow 眉题 / 装饰 chips 徽章 / 01-02 编号前缀（除非真实步骤序列）/ 假 LIVE·SCROLL·rotated edge text / 50-50 分割 hero / hero 底部 stat strip / 每节 >1 主按钮 / 卡片套卡片 / 正文 >3 字号档 / 首屏 <13px 文字 / transition: all / em-dash；句末 `Each one is a minor finding on its own.`） |
+| `test/manifest-versions.test.mjs` | +12 行 | 新测试 `the Antigravity plugin marketplace lists the installable plugin at the version of package.json`：断言 AGY 清单 `plugins[].name` == plugins/100x manifest name、`version` == package.json version、`source.path` == `./plugins/100x`（防指回仓库根）；带 3 行注释说明为何在第一个测试的收集规则之外 |
+| `verify/ledger.tsv` + `verify/history.tsv` | 5 行重同步 + 10 行 history | `lib/review.mjs` 修改导致 covering 的 5 行（brief-boundary / brief-markers / finding-detail-own / brief-forged-mark / triage-id-case）stale；`verify run` ×5 全绿后 `verify sync --note` ×5（工具链写入，不手改 hash） |
+
+- 不含本对接文档 commit；不含任何其它文件。
+- 删除：0（纯增量）。
 
 ## 4. 行为变更面
 
-- `docs/install.md` / `docs/install.en.md`：安装文档多一节「通过插件市场安装 / Install from a plugin marketplace」——列 Claude Code、OpenAI Codex、Cursor、Antigravity、Context7 skills CLI 五个平台的命令，末句「各平台的命令写法以它自己当版的文档为准」。
-- `.agents/plugins/marketplace.json`：新文件。AGY/Antigravity 插件市场清单（`name` / `interface.displayName` / `plugins[].{name,version,description,source,policy,category}`），结构与 demolab 的同名文件同构；`version` 0.2.3 与 package.json 对齐；`plugins[0].name` = `100x-engineer`（与 `plugins/100x/.claude-plugin/plugin.json` 的 name 一致）；`source.path` = `./plugins/100x`（只含技能的插件目录，不是含 CLI 的仓库根）。
-- `lib/review.mjs`：judge 的 UI rubric（`RUBRICS.product`）从 8 条变 9 条，新增 `9. Template tells.`（12 个 model 无关 tells，每条为 minor finding）。judge 收到的 prompt 文本随之变化。
-- `test/manifest-versions.test.mjs`：新增 1 个测试 `the Antigravity plugin marketplace lists the installable plugin at the version of package.json`（守 name/version/source.path 三样；该文件测试数 2→3）。
-- 兼容性：无 CLI 命令变化、无技能文件变化、无配置键变化、无数据格式变化。版本未 bump（两批都是 P2 增强；`0.2.3` 未发版状态不变）。
+**用户可见变化**：
+
+- 安装文档（中英）多一节插件市场安装指引；`docs/install.md` 是站点内容源，站点重建后 install 页多这一节（其余页面、信息架构、导航不变）。
+- 仓库根新增 `.agents/plugins/marketplace.json`（对外：AGY 平台可读的插件市场清单）。
+- judge 的评审 prompt 文本变化（`lib/review.mjs` `RUBRICS.product` 第 9 条）：此后每次 judge 评审 UI/UX 时多一个检查维度——12 类模板味各按 minor finding 报。judge 的 findings 解析器只认 `blocker|major|minor|nit` 四词，`minor` 为词表内词，解析不受影响。
+- 测试面：`test/manifest-versions.test.mjs` 测试数 2→3；test:fast 总测试数 1216→1217。
+
+**兼容性与迁移**：
+
+- 无 CLI 命令增删、无技能文件变化、无配置键变化、无数据格式变化、无迁移。
+- 版本号不 bump：两批均为 P2 增强，`0.2.3` 的「未发版」状态不变；本分支不改 manifest 版本值（新 manifest 直接写 0.2.3 与 package.json 对齐，由新守卫保证后续发版同步）。
+
+**前后对比（与本分支合并前 main 对照）**：见 §0 表。
 
 ## 5. 验收证据
 
-- `node --test test/manifest-versions.test.mjs` → 3 pass / 0 fail（修复轮后复跑）
-- `node --test test/review.test.mjs test/review-run.test.mjs test/rounds.test.mjs` → 78 pass / 0 fail（修复轮后复跑；48 + 30）
-- `node --test test/readme-spec.test.mjs test/lib-mentions.test.mjs test/harness-adaptation.test.mjs test/claude-plugin.test.mjs` → 47 pass / 1 skip / 0 fail
-- `node bin/100x.mjs validate --prose` → `validate ok. prose lint ok`（修复轮后复跑）
-- `node scripts/harnesses-docs.mjs --check` → match；`node scripts/build-claude-plugin.mjs --check` → current
-- `node bin/100x.mjs verify status` → **exit 0**（修复轮后；5 行 covering `lib/review.mjs` 的 stale — brief-boundary / brief-markers / finding-detail-own / brief-forged-mark / triage-id-case — 已按工具链 `verify run` + `verify sync --note` 修复，见 `b2248b9`。初轮曾误报 exit 0，Critic F1 抓出）
-- `npm run lint`（eslint）→ exit 0
-- `X100_FAST=1 node --test --test-concurrency=2 test/*.test.mjs` → **1217 tests / 1164 pass / 0 fail / 53 skip**（修复轮后复跑 622.8s；修复轮前 635.99s 同数）。对照 main 基线（1216/1163/53，`workflow_status.md`）：+1 test = 本分支新增的 AGY manifest 测试
-- **Critic 独立审查**（只读子代理，2027-01-01）→ 第 1 轮 Verdict: **Request Changes**（1 MAJOR + 3 MINOR + 5 NOTE）→ 全部处置（`b2248b9`）→ 原 Critic 复验 **Approve**：
-  - F1 MAJOR（verify status 实为 exit 1，5 行 stale）→ 已 `verify run` + `verify sync` 5 行，status exit 0
-  - F2 MINOR（ctx7 只装 1 个技能）→ 改交互式全装 + 注释说明（模式技能互相引用）
-  - F3 MINOR（清单句漏 `.grok-plugin/`）→ 补入
-  - F4 MINOR（AGY `source.path: "./"` 指向整仓库）→ 改 `./plugins/100x`（只含技能），name 改 `100x-engineer` 并加进测试断言
-  - F6 NOTE（rubric 收窄）→ 补回「除非真实步骤序列」例外、拆开 50/50 hero 与 stat strip、加 rotated edge text 与 nested cards
-  - F7 NOTE（「small finding」非定义严重度词）→ 改 `minor finding`
-  - F8 NOTE（测试不守 name）→ 加 name/source.path 断言
-  - F5/F9 NOTE（codex 名字歧义 / category 值）→ 记入 §10 已知限制
-  - F10 NOTE（对接文档数字）→ 已随本版更正
-  - 残留 UNVERIFIED（不阻塞，Critic 复验确认）：`plugins/100x` 没有根 `plugin.json`（只有 `.claude-plugin/plugin.json`），AGY 是否认这个插件目录位置待发版前核实
+全部在 worktree `feat-demolab-p2-batches` 中实跑（2027-01-01）。
 
-**B-P2-3 最小实验（不入仓）**：`%TEMP%\demolab-contrast-exp\exp.mjs`（Playwright 截图 + 进程内 PNG 解码 + 文字框背景像素采样，WCAG 3.0/4.5 分档 + P15 + bg luma std，参数照 demolab `checkPixelContrast`）：
+**定向测试（修复轮后复跑）**：
+
+- `node --test test/manifest-versions.test.mjs` → 3 pass / 0 fail
+- `node --test test/review.test.mjs test/review-run.test.mjs` → 48 pass / 0 fail
+- `node --test test/rounds.test.mjs` → 30 pass / 0 fail（`RUBRICS` 的另一处消费者）
+- 合并跑 `review.test + review-run.test + rounds.test` → 78 pass / 0 fail
+- `node --test test/readme-spec.test.mjs test/lib-mentions.test.mjs test/harness-adaptation.test.mjs test/claude-plugin.test.mjs` → 47 pass / 1 skip / 0 fail（文档守卫四件套）
+
+**文档与静态门（修复轮后复跑）**：
+
+- `node bin/100x.mjs validate --prose` → `validate ok. prose lint ok`
+- `node scripts/harnesses-docs.mjs --check` → `The harness page and the README section match the table.`
+- `node scripts/build-claude-plugin.mjs --check` → `plugins/100x is current`
+- `npm run lint`（eslint）→ exit 0
+
+**台账**：
+
+- `node bin/100x.mjs verify status` → **exit 0**（修复轮后，0 stale）。
+  - 过程记录：初轮改 `lib/review.mjs` 后此命令实际 exit 1、5 行 stale（brief-boundary / brief-markers / finding-detail-own / brief-forged-mark / triage-id-case——它们的 covers 含 `lib/review.mjs`，hashCovers 按整文件字节哈希）；Critic F1 抓出（Builder 曾拿改动前的一次 exit 0 误报）；修复轮对 5 行 `verify run`（全 green）+ `verify sync <id> --note "review.mjs UI rubric gains the Template tells item (demolab P2-2); check green"` ×5，落 `b2248b9`。
+
+**全量回归**：
+
+- `X100_FAST=1 node --test --test-concurrency=2 test/*.test.mjs`（修复轮前）→ **1217 tests / 1164 pass / 0 fail / 53 skip**（635.99s）
+- 修复轮后复跑 → 同数（622.82s，exit 0）。对照 main 基线（1216/1163/53）：+1 test = 本分支新增的 AGY manifest 测试。
+
+**独立 Critic（只读子代理，两轮）**：
+
+第 1 轮 Verdict **Request Changes**（1 MAJOR + 3 MINOR + 5 NOTE），全部处置于 `b2248b9`：
+
+| # | 级 | 发现 | 处置 |
+|---|---|---|---|
+| F1 | MAJOR | verify status 实跑 exit 1（5 行 stale）；Builder 曾声明过期事实 exit 0 | 5 行 verify run + sync → exit 0 |
+| F2 | MINOR | ctx7 命令只装 1 个技能（`100x`），模式技能互相引用会缺 | 改交互式全装 `npx ctx7 skills install /lza6/100x-engineer-skill` + 注释「模式技能按名称互相引用，需全部选中」 |
+| F3 | MINOR | 清单句只列 4 个目录，漏 `.grok-plugin/`（与 commit 自述矛盾） | 补 `.grok-plugin/`（Grok 安装命令不补，超批准范围） |
+| F4 | MINOR | AGY `source.path: "./"` 指整仓库，与「只分发技能」冲突（contributing.md:37 先例：根目录有 bin/） | 改 `./plugins/100x`；plugins[].name 改 `100x-engineer` 对齐该目录 manifest |
+| F5 | NOTE | `codex plugin add 100x-engineer-skill@...` 的 plugin 名有两种可能（.codex-plugin 名 vs claude 市场条名） | §10 记录备用写法 `100x-engineer@100x-engineer-skill`，发版前 `codex plugin --help` 核对 |
+| F6 | NOTE | rubric 第 9 条相对 demolab 收窄（删 genuine-sequence 例外、把 stat strip 并入 50/50、漏 rotated edge text 与 nested cards） | 全部补回 |
+| F7 | NOTE | 「small finding」不是 SEVERITIES 词（回复也误称「与 4/7 条一致」） | 改 `minor finding` |
+| F8 | NOTE | 新测试只守 version，不守 name（与 claude 市场测试不对称） | 加 name + source.path 断言 |
+| F9 | NOTE | `category: "Developer Tools"` 与同仓其它清单（Productivity/workflow）不一致 | 保留 demolab 原值并 §10 记录（AGY 枚举 UNVERIFIED） |
+| F10 | NOTE | 对接文档数字与实测不符（21 行/+106、verify exit 0 声明、small 措辞） | 随本版更正 |
+
+第 2 轮复验（原 Critic 代理，head=`b2248b9`）：**Approve**。逐项确认 F1（exit 0、0 stale、ledger/history 哈希与 review.mjs 终文本一致）、F6/F7（新文本逐项）、F4/F8（name/path/断言 3/3 pass）、F2/F3（中英等价 + .grok-plugin/）、F5/F9（§10 记录）、F10（shortstat 一致）；确认未越界（新增仅修复轮允许的 2 个台账文件）。**残留 UNVERIFIED（不阻塞）**：`plugins/100x` 没有根 `plugin.json`（只有 `.claude-plugin/plugin.json`），AGY 是否认这个插件目录位置待发版前核实。
+
+**B-P2-3 最小实验（不入仓）**：`%TEMP%\demolab-contrast-exp\exp.mjs`（Playwright 截图 → 进程内 PNG 解码（zlib+5 种 filter，无 sharp）→ 文字框内剔除近 fg 色像素 → 采样背景算 WCAG 对比度；分档 3.0/4.5、median + P15、bg luma std，参数照 demolab `checkPixelContrast`）：
 
 - `good.html`（#111 on #FFF）：2/2 PASS（h1 med=18.88、p med=6.85，bgStd=0）
 - `bad.html`（中灰字压渐变）：2/2 FAIL（h1 med=1.78<3、p med=1.6<4.5）——真阳性
 - 100x 站点真页 `site/dist/index.html`：14/14 PASS，0 误报（med=21，bgStd=0；1 个带背景链接框 bgStd=0.126 仍 med=21 过）
-- 结论：机制在 100x 纯色底页零误报、能抓低对比度合成页。L2 代码批是否立项待用户拍板（误报风险集中于 busy 照片背景）。
+- 结论：机制在 100x 纯色底页零误报、能抓低对比度合成页；误报风险集中于 busy 照片背景。**L2 代码批是否立项 = 待用户拍板**（状态文件 §9）。
 
 ## 6. 合并步骤
 
-1. 主工作区 `git status --short`，确认没有会与本次合并冲突的未提交改动（`docs/install.md`、`lib/review.mjs`、`test/manifest-versions.test.mjs` 需干净）。
-2. `git merge --no-ff feat/demolab-p2-batches`（已预演零冲突，见 §7）。
-3. 复跑门禁：`node bin/100x.mjs validate --prose`、`node scripts/build-claude-plugin.mjs --check`、`node scripts/harnesses-docs.mjs --check`、定向 `node --test test/manifest-versions.test.mjs test/review.test.mjs test/review-run.test.mjs test/rounds.test.mjs`、`node bin/100x.mjs verify status`。
-4. 更新台账（`workflow_status.md` 合并记录、状态文件 `DemoLab参考的结果计划指南.md` 标已合并）。
-5. 删除 worktree（先拆 junction）与分支。
+### 6.1 合并前检查（主工作区执行）
+
+1. `git -C C:\Users\Administrator.DESKTOP-EGNE9ND\Desktop\100x\100x-engineer-skill status --short`——确认 5 个受影响路径（`docs/install.md`、`docs/install.en.md`、`lib/review.mjs`、`test/manifest-versions.test.mjs`、`.agents/`）在主工作区干净。其它会话的未提交改动（若有）不属本分支，保留即可，不清理。
+2. `git log --oneline main -1`——若 main 已前进（并发合并），重跑 §7 的 merge-tree 预演，零冲突才继续；有冲突按 §7 的整合指引处理（两边追加均保留）。
+3. `git rev-parse feat/demolab-p2-batches` 应为 `8fc8aa7` 或其后（本扩写 commit）；`git log --oneline main..feat/demolab-p2-batches` 应列出 4–5 个 commit。
+
+### 6.2 合并
+
+```bash
+cd C:\Users\Administrator.DESKTOP-EGNE9ND\Desktop\100x\100x-engineer-skill
+git merge --no-ff feat/demolab-p2-batches -m "Merge feat/demolab-p2-batches: plugin marketplace channels, .agents manifest, template-tells rubric"
+```
+
+（已预演零冲突，见 §7。）
+
+### 6.3 合并后门禁复跑（必须实跑，输出 OK 才算合并成功）
+
+```bash
+node bin/100x.mjs validate --prose                    # 期望 validate ok. prose lint ok
+node scripts/harnesses-docs.mjs --check               # 期望 The harness page and the README section match the table.
+node scripts/build-claude-plugin.mjs --check          # 期望 plugins/100x is current
+node --test test/manifest-versions.test.mjs           # 期望 3 pass
+node --test test/review.test.mjs test/review-run.test.mjs test/rounds.test.mjs   # 期望 78 pass
+node bin/100x.mjs verify status                       # 期望 exit 0（0 stale）
+```
+
+注意：`verify status` 必须放在所有编辑（含任何合并冲突解决）之后——`lib/review.mjs` 的字节一变，5 行 covers 立刻 stale（§10 第 4 条）。若合并冲突解决动了 `lib/review.mjs`，重跑映射的 verify run + sync。
+
+### 6.4 合并后留痕
+
+1. `workflow_status.md` 追加一节「合并 feat/demolab-p2-batches」记录（照既有格式：预演 + 合并 commit + 门禁结果 + 清理 + 站点）。
+2. 状态文件 `DemoLab参考的结果计划指南.md` 的 End-to-End Plan 行改 DONE 并标已合并。
+3. （可选）`.agent/memory/audit-history.md` 同轮一节。
+
+### 6.5 清理
+
+```bash
+# 先拆 junction（PowerShell），再删 worktree 与分支
+# cmd 或 PowerShell：删除 .worktrees\feat-demolab-p2-batches\node_modules 与 site\node_modules 两个 junction
+git worktree remove .worktrees/feat-demolab-p2-batches
+git branch -d feat/demolab-p2-batches
+git worktree list   # 确认已删
+```
 
 ## 7. 冲突预判
 
-`git merge-tree --write-tree --name-only feat/demolab-p2-batches main`（main @ `8095ef8`，2027-01-01 实测）：
+`git merge-tree --write-tree --name-only feat/demolab-p2-batches main`（main @ `8095ef8`，2027-01-01 实测两次）：
 
 ```
-44b15bd7243e46645c3e0db6e143fafa3351625b
+44b15bd7243e46645c3e0db6e143fafa3351625b    # 首轮（3 commits 时）
+7d1ab60b82bee1884ee4f04ae37cb65251a46793    # 复核（4 commits 时）
 merge-tree exit=0
 ```
 
-零冲突。main 若在合并前前进：可能冲突面只在共享追加型文件（若别的分支也动 `docs/install.md` 同一小节或 `test/manifest-versions.test.mjs` 尾部）。届时重新预演并以重新预演结果为准；两边都是追加时保留双方。
+零冲突。main 若在合并前前进，冲突面只可能在：
+
+- `docs/install.md` / `docs/install.en.md`：若别的分支也改了「使用 skills.sh」与「更新」之间的区域——两边都是追加内容时保留双方（本分支是小节级插入，位置独立）。
+- `test/manifest-versions.test.mjs`：若别的分支在文件尾追加测试——两边都留。
+- `verify/ledger.tsv` / `verify/history.tsv`：任何触到 `lib/review.mjs` 或相邻 covers 行的分支都会动这两本账——追加型冲突，两边行都留，然后跑 `verify status` 看 stale，必要时对合并后状态重跑 `verify run` + `sync`。
+- `workflow_status.md` / `CHANGELOG.md`（若别的分支也写合并记录）：追加型，两边都留。
+
+以上皆为「合并前重跑 merge-tree 确认」的依据；不得靠猜。
 
 ## 8. 回滚
 
-- 合并前：丢弃分支即可（无副作用）。
-- 合并后：`git revert -m 1 <merge sha>` 一次还原两批；或分别 revert `7494ac6`（B-P2-1）、`d741c85`（B-P2-2）与 `b2248b9`（修复轮；单独 revert 修复轮会回到 Critic 前的状态，不建议）。单批回滚互不依赖。
-- 无数据、无迁移、无发布面动作需要回滚。
+- 合并前：丢弃分支即可（`git worktree remove` + `git branch -D`），无任何副作用（主工作区未被本分支动过）。
+- 合并后：`git revert -m 1 <merge sha>` 一次还原全部（推荐）。若只想撤其中一批：单 revert `d741c85` 只撤 rubric（`b2248b9` 对 review.mjs 的措辞修复会残留，属无害的英文文本）；单 revert `7494ac6` 会与 `b2248b9` 的 AGY manifest/测试改动冲突（同文件两边改过，需手工解）——`b2248b9` 是混合修复轮，不建议单独 revert（会回到 Critic 前状态）。
+- 无数据库、无迁移、无发布动作需要回滚；`verify` 台账随 revert 一起还原。
 
 ## 9. 上线注意
 
-- 版本号不 bump（0.2.3 未发版）；下次发版时 `manifest-versions.test.mjs` 会要求 `.agents/plugins/marketplace.json` 的 version 随 package.json 一起改（本分支已加守卫）。
-- 站点：docs 正文（install.md/en）是站点内容源 → 合并后按需 `cd site && npm run build && node scripts/verify-static.mjs` 与 gh-pages 重建（视觉/信息架构无变化，属内容更新）。注意：主工作区 `site/node_modules` 当前为空目录（0 项），重建前需先 `cd site && npm ci`。
-- Actions 仍禁：无 CI 实跑，全部验证本地完成。
-- 4 条渠道命令原文取 demolab README（2026-12-24）——若要给外部用户当权威指引，建议发版前用对应 CLI `--help` 复核（见 §10）。
+- **版本号不 bump**：0.2.3 未发版；下次发版时 `manifest-versions.test.mjs` 会要求 `.agents/plugins/marketplace.json` 的 version 随 package.json 一起改（本分支已加守卫，漏改即红）。
+- **站点**：`docs/install.md`/`install.en.md` 是站点内容源 → 合并后若重建站点：`cd site && npm ci && npm run build && node scripts/verify-static.mjs`，然后按既有流程更新 gh-pages。**注意主工作区 `site/node_modules` 当前为空目录（0 项）**，不 `npm ci` 直接 build 会失败；本次文档改动不影响站点信息架构，不重建也不影响功能。
+- **Actions 仍禁**：CI 不会自动跑，全部验证靠本地（§6.3 已列）。
+- **发版前复核（下次发版顺手做）**：4 条渠道命令（Codex/Cursor/AGY/ctx7）原文来自 demolab README（2026-12-24），本机无对应 CLI 未实机验证——用各家 CLI `--help` 或当版本文档核对一次；AGY marketplace schema 无官方文档，核对 `source.path: "./plugins/100x"` 与 `plugins[0].name: 100x-engineer` 是否被 `agy` 接受。
+- **push**：本分支不 push；合并后的 push 由用户/合并流程决定（gh-pages 重建同前例）。
 
 ## 10. 已知限制
 
-- Codex / Cursor / Antigravity / Context7 的命令写法来自 demolab README（Google Gemini 团队，main @ `19edd06`），本机无对应 CLI，未实机复验；文档内已加「以各平台当版文档为准」兜底句。Claude Code 两条与 `plugins/100x/README.md` 一致（仓库内既有）。
-- **Codex 插件名歧义（Critic F5）**：仓库内插件名有两种（`.codex-plugin/plugin.json` 与根 `plugin.json` 为 `100x-engineer-skill`；`.claude-plugin/marketplace.json` 条名为 `100x-engineer`）。文档按 codex 读 `.codex-plugin/plugin.json` 的假设写 `codex plugin add 100x-engineer-skill@100x-engineer-skill`；若实机不认，备用写法 `100x-engineer@100x-engineer-skill`。发版前用 `codex plugin --help` 核对一次。
-- `.agents/plugins/marketplace.json` 的 schema 无官方文档可查，结构照 demolab 同名文件（`policy.installation: AVAILABLE`、`policy.authentication: ON_INSTALL`、`category: "Developer Tools"`——category 是 demolab 原值，同仓其它清单用 Productivity/workflow，AGY 是否枚举未验证）；`source.path` 已按仓库规则改指 `./plugins/100x`（demolab 因根目录只有 skills 才写 `./`，100x 根目录有 `bin/`，contributing.md 明文点过这个坑）。
-- `lib/review.mjs` 第 9 条为 judge prompt 文本变更：judge 输出会开始报「template tells」类 minor finding，对既有 judge 流程属增量噪音容忍项（严重度词 `minor` 与 SEVERITIES 词表一致）。
-- B-P2-3 未进代码：像素对比度检查仍为仅参考设计 + 实验脚本（`%TEMP%` 易失）。
-- `docs/harnesses.md:48` Antigravity 行「没有出处说明」本次**未动**（call 列指技能调用形式，`agy plugin install` 是插件安装，不是调用形式，故未改 apps.mjs）。Grok 安装命令未列（不在 B0 批准范围；清单句已含 `.grok-plugin/`）。
+1. **渠道命令未实机复核**：Codex / Cursor / Antigravity / Context7 的命令写法来自 demolab README（Google Gemini 团队，main @ `19edd06`）；本机无对应 CLI。文档内已加「各平台的命令写法以它自己当版的文档为准」兜底句。Claude Code 两条与 `plugins/100x/README.md` 一致（仓库内既有先例）。
+2. **Codex 插件名歧义（Critic F5）**：仓库内插件名有两种（`.codex-plugin/plugin.json` 与根 `plugin.json` 为 `100x-engineer-skill`；`.claude-plugin/marketplace.json` 条名为 `100x-engineer`）。文档按「codex 读 `.codex-plugin/plugin.json`」的假设写 `codex plugin add 100x-engineer-skill@100x-engineer-skill`；若实机不认，备用写法 `100x-engineer@100x-engineer-skill`（发版前 `codex plugin --help` 核对）。
+3. **AGY marketplace schema 无官方文档**：结构照 demolab 同名文件；`category: "Developer Tools"` 是 demolab 原值（同仓其它清单用 Productivity/workflow，AGY 是否枚举未验证）；`source.path` 已按仓库规则改指 `./plugins/100x`（demolab 因根目录只有 skills 才写 `./`；100x 根目录有 `bin/`，`docs/contributing.md:37` 明文点过「绝不要把 claude.ai 市场条目的 source 指向仓库根」的坑）；`plugins/100x` 没有根 `plugin.json`（只有 `.claude-plugin/plugin.json`），AGY 是否认这个位置待发版前核实（Critic 复验确认的残留 UNVERIFIED）。
+4. **verify 台账联动**：本次改 `lib/review.mjs` 一行触发 covering 的 5 行 stale，已 run+sync（`b2248b9`，ledger 5 行 + history +10）。**合并后任何再动 `lib/review.mjs`（或解决冲突时重排其字节）的改动都要在最后重跑 `verify status`，必要时再 run+sync**——sync 后再动 covered 文件会重新 stale。
+5. **judge rubric 第 9 条为 prompt 文本变更**：judge 此后会多报「template tells」类 minor finding（12 项 tells，`minor` 是 SEVERITIES 词表内词）；对既有 judge 流程属可预期增量噪音，triage 按需忽略。
+6. **B-P2-3 未进代码**：像素对比度检查仍是「仅参考设计 + %TEMP% 实验脚本」（`%TEMP%\demolab-contrast-exp\exp.mjs`，易失）；L2 立项与否待用户拍板。
+7. **`docs/harnesses.md:48` Antigravity 行「没有出处说明」本次未动**：该列语义是「技能调用形式」（slash/dollar/…），`agy plugin install` 是插件安装不是调用形式，故未改 `lib/apps.mjs`（改了会破坏 callDoc 的语义）。Grok 安装命令未列（不在 B0 批准范围；清单句已含 `.grok-plugin/`）。
+8. **本分支没做**：README.md 的安装节未动（README 由仓外 spec 生成，spec 改动超本分支范围）；`plugins/100x/README.md` 未动（Claude 插件安装说明已在那）；站点未重建（§9）。
+
+
