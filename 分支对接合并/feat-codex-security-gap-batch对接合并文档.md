@@ -3,7 +3,7 @@
 > 分支：`feat/codex-security-gap-batch`
 > Worktree：`C:\Users\<name>\Desktop\100x\100x-engineer-skill\.worktrees\feat-codex-security-gap-batch`（根与 `site/` 的 `node_modules` 为指向主工作区的 Junction）
 > 基线：`main` @ `efed4e2`（2027-01-01，`docs(memory): record the feat/hexstrike-mcp merge in the ledgers`）= merge-base = 分支创建时的 main HEAD
-> 分支提交：`9989c78`（docs(rules)）→ `0ccaa7f`（feat(evals)）→ `21cdd2b`（docs(plans)）→ `53d3ea9`（对接合并文档）→ `83ccec9`（fix(evals)：关闭 Critic 首轮发现）→ `2ff494c`（fix(evals)：result subtype 门 + 技能数口径）→ `a94bcc5`（docs(plans)：audit 已合 main，技能数 14）→ 本提交（对接文档更新：main `317ad35`、test:fast 终态、Critic 记录）
+> 分支提交：`9989c78`（docs(rules)）→ `0ccaa7f`（feat(evals)）→ `21cdd2b`（docs(plans)）→ `53d3ea9`（对接合并文档）→ `83ccec9`（fix(evals)：关闭 Critic 首轮发现）→ `2ff494c`（fix(evals)：result subtype 门 + 技能数口径）→ `a94bcc5`（docs(plans)：audit 已合 main，技能数 14）→ `c50fbc2`（docs：对接文档更新，main 317ad35、终态与 Critic 记录）→ 本提交（对齐 main `5516b50`）
 > 写入日期：2027-01-01
 > 状态：**等待合并指令**（不 push、不合 main）
 
@@ -12,7 +12,7 @@
 ## 1. 元信息
 
 - 仓库：`C:\Users\<name>\Desktop\100x\100x-engineer-skill`（worktree 为其 `.worktrees\feat-codex-security-gap-batch` 副本）
-- 基线 / merge-base：`efed4e2`（= 分支创建时的 main HEAD）。分支存续期间 `main` 前进到 `317ad35`：另一会话先合 `feat/pstack-gap-batch`（`d4d2a05`，16:55）与台账（`63f4745`，17:25），再合 `feat/security-audit-mode`（`317ad35`，17:38，新增 `skills/100x-audit`，main 技能数 13 → 14）。与本分支 11 个文件无交叉，merge-tree 无冲突（见 §7）
+- 基线 / merge-base：`efed4e2`（= 分支创建时的 main HEAD）。分支存续期间 `main` 前进到 `5516b50`：另一会话先合 `feat/pstack-gap-batch`（`d4d2a05`，16:55）与台账（`63f4745`，17:25），再合 `feat/security-audit-mode`（`317ad35`，17:38，新增 `skills/100x-audit`，main 技能数 13 → 14），再修 `skills/100x/SKILL.md` 与 `plugins/100x` 副本各 6 行（`5516b50`，18:01）。与本分支 11 个文件无交叉，merge-tree 无冲突（见 §7）
 - 参考对标：`openai/codex-security` @ `a843a8c`（Phase A 状态文件 `Codex安全参考的结果计划指南.md`；Apache-2.0，只迁设计思想，未复制代码或文本）
 - 批次：B-P1-1（路由评测，全量）+ B-P1-2（`.agent/rules.md` 2 条）+ B-P2-1（check-skills 设计稿，只出设计稿）
 
@@ -40,7 +40,7 @@
 
 ## 3. 改动总览
 
-`git diff --shortstat efed4e2..a94bcc5`（本轮全部修复提交，含对接文档首版）：**11 files changed, 797 insertions(+), 1 deletion(-)**。本更新提交只再改本文件。
+`git diff --shortstat efed4e2..c50fbc2`（含 Critic 修复与对接文档更新）：**11 files changed, 804 insertions(+), 1 deletion(-)**。本提交只再改本文件。
 
 | 文件 | 类别 | 说明 |
 |---|---|---|
@@ -88,7 +88,7 @@
 
 ## 6. 合并步骤
 
-1. 确认 main 仍为 `63f4745`（若再前进，重跑 §7 的 merge-tree 预演并按结果处理）。
+1. 确认 main 仍为 `5516b50`（若再前进，重跑 §7 的 merge-tree 预演并按结果处理）。
 2. `git -C "C:/Users/<name>/Desktop/100x/100x-engineer-skill" merge --no-ff feat/codex-security-gap-batch`
 3. 无冲突（见 §7）。合并后复跑门禁：`node bin/100x.mjs validate --prose`；`node evals/routing/run.mjs --selftest`；`node evals/agentic/run.mjs --selftest`；`node --test test/workflows.test.mjs`；`npm run test:fast`（或 `test:changed`）。
 4. 更新状态文件 `Codex安全参考的结果计划指南.md` 标「已合并」+ merge commit；归档时按既有惯例（`docs/archive/plans/20270101/`）。
@@ -96,7 +96,7 @@
 
 ## 7. 冲突预判
 
-`git merge-tree --write-tree --name-only feat/codex-security-gap-batch main`（分支 `a94bcc5` × main `317ad35`）实测输出只有一行 tree OID `64b9ea9f55876fe8d137c891426a2c9630361ffa`（exit 0），**没有冲突文件**。分支存续期间 main 从 `efed4e2` 前进到 `317ad35`（feat/pstack-gap-batch 合并 `d4d2a05` + 台账 + feat/security-audit-mode 合并 `317ad35`，新增 `skills/100x-audit`）；main 侧改动（`skills/100x/SKILL.md`、`references/principles.md`、新技能等）与本分支 11 个文件无交叉。本更新提交只改本文件，不改变冲突结论。
+`git merge-tree --write-tree --name-only feat/codex-security-gap-batch main`（分支 `c50fbc2` × main `5516b50`）实测输出只有一行 tree OID `be9bbff3eed3454e5b52d6f819b385f18eb23836`（exit 0），**没有冲突文件**。分支存续期间 main 从 `efed4e2` 前进到 `5516b50`（feat/pstack-gap-batch 合并 `d4d2a05`、台账 `63f4745`、feat/security-audit-mode 合并 `317ad35` 新增 `skills/100x-audit`、router 修剪 `5516b50`）；main 侧改动（`skills/100x/SKILL.md`、`references/principles.md`、`plugins/100x/skills/100x/SKILL.md`、新技能等）与本分支 11 个文件无交叉。本提交只改本文件，不改变冲突结论。
 
 ## 8. 回滚
 
