@@ -34,6 +34,9 @@
 
 ### 变更
 
+- `100x mcp` 的工具在 `tools/list` 里带 MCP annotations（`readOnlyHint: true`、`destructiveHint: false`、`idempotentHint: true`、`openWorldHint: false`）；`initialize` 新增回显协议版本 `2025-11-25`，不认识的版本回退到它（`lib/mcp.mjs`、`test/mcp.test.mjs`）。
+- Pages 部署进门禁：`pages.yml` 的 build job 在 `verify:static` 之后 `npx playwright install --with-deps chromium` 再跑 `verify:e2e`（40 项），任一失败就不上传不部署；`test/workflows.test.mjs` 钉住这两步并带植入用例（`site/README.md` 同步）。
+- `release.yml` 的标签构建先跑 `node scripts/release-check.mjs --tag "$GITHUB_REF_NAME"`：`CHANGELOG.md` 没有该版本的日期条目或丢了 `## [Unreleased]` 段时发布失败；`test/workflows.test.mjs` 钉住该步并带植入用例（`docs/contributing.md` 同步）。
 - 移除 Cursor helper 栈：`lib/cursor-sdk.mjs`（helper 锁、provenance、delegate、receipt、spend）、`review-verify` 与 `eval` 命令、`100x-bakeoff` 技能、`evals/` 及其测试，共 41 个文件；命令数 29。
 - 技能写作口径 5 条写入 `.agent/rules.md`，`.agent/memory/index.md` 作为记忆索引入口；文档站新增 cookbook 与 glossary 两页（中英双语，路由 40 → 44），文档计数从构建期 manifest 推导。
 - PR 模板（中英）「在请求评审之前」加一条：verify 覆盖的代码或测试改动跑 `100x verify run` + `verify sync --note`；生成物（`plugins/100x`、`docs/harnesses.md`）改动时对应的 `--check` 通过。

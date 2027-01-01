@@ -39,6 +39,9 @@ jobs:
             echo "The tag is $GITHUB_REF_NAME and package.json says $version. Nothing was built." >&2
             exit 1
           fi
+      - name: The CHANGELOG names the version being released
+        if: github.event_name == 'push' && github.ref_type == 'tag'
+        run: node scripts/release-check.mjs --tag "$GITHUB_REF_NAME"
       - name: Build the release file and its checksum
         run: |
           mkdir dist
