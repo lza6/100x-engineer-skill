@@ -13,7 +13,7 @@
 | 一句话效果 | 合并后：push/PR 多三道安全门（Actions 恢复即生效）；`100x install --also claude` 会往 `~/.claude/settings.json` 加一条 SessionStart 钩子，Claude Code 每个新会话开头读到几行路由说明（`--uninstall` 精确移除，插件产物仍无 hooks 可上 Anthropic 目录）；技能两条纪律与根目录 `CONTEXT.md` 术语表落地；verify 台账 +1 行性质（exhaustive）且 13 条 lifecycle 行重跑同步 |
 | 改动规模 | **27 文件 +1221/−42**（不含本合并文档；含它 28 文件 +1536/−42）：新 9（`lib/claude-hook.mjs` 149 行、`verify/claude-hook.check.mjs` 187 行、`test/claude-hook.test.mjs` 251 行、`CONTEXT.md`、`gitleaks.yml`、`dependency-review.yml`、`.gitleaks.toml`、`verify/red/claude-hook-merge.txt`、`verify/mutation/claude-hook-merge.txt`）+ 改 18；无新依赖；CLI 命令数仍 29；不改 package.json 版本 |
 | 风险等级 | 唯一 L2 = 钩子（动 `lib/install.mjs` 安装链路 + 合并用户 `settings.json`；只增不改既有行为、`--uninstall` 精确还原、13 条 lifecycle 台账在 WSL 重跑通过）。其余三批 L1（纯新增 workflow / 文档 / 技能文本） |
-| 回滚 | 八个 commit（c1–c8）可分别 revert，整分支 `git revert -m 1 <merge-sha>`；已安装用户跑一次 `100x install --uninstall` 即移除钩子（§8） |
+| 回滚 | 十个 commit（c1–c10）可分别 revert，整分支 `git revert -m 1 <merge-sha>`；已安装用户跑一次 `100x install --uninstall` 即移除钩子（§8） |
 
 ### 0.1 前后对比（合并前 → 合并后）
 
@@ -65,7 +65,9 @@
 | c5 | `4901d0d` | `fix(test): the placeholder home path and the ci-green job list after the full suite` —— 全量套件抓到的两处回归：`test/claude-hook.test.mjs` 的占位家目录名改 `owner`（`no-personal-paths` 白名单）；`test/trust-ci-scripts.test.mjs` 的 ci-green 岗位清单加 `actionlint`；`claude-hook-merge` 行随检查器改动重跑 sync |
 | c6 | `e20e471` | `fix(review): actionlint in the contributing docs, the --project hook gate, checker dry-run cases` —— 独立 Critic（Approve + 3 MINOR + 1 NOTE）的处置：contributing 中英补 `actionlint`；`--project --also claude` 也加钩子（去掉 `!o.project` 门）+ 第 16 个测试；检查器加 dry-run add/remove 与不可读路径（EISDIR）用例并重跑 mutate（199/242 killed）；合并文档真实路径改占位符 |
 | c7 | `0c6ac5c` | `verify: rerun and sync the install lifecycle rows after the review fix` —— 13 条 lifecycle 行因 c6 再改 `lib/install.mjs` 在 WSL 重跑 run+sync，拷回 ledger/history |
-| c8 | （本文件） | `docs: the merge document for feat/pstack-gap-batch`（含 §5.5 Critic 记录与最终数字） |
+| c8 | `1576430` | `docs: the merge document for feat/pstack-gap-batch`（含 §5.5 Critic 记录与最终数字） |
+| c9 | `6fad888` | `fix(skills): tighten the skipped-step line so the merged skill stays under the spec token cap` —— main 并入 hexstrike（`efed4e2`）后 SKILL.md 正文约 5007 tokens 超 spec 5000 上限；本分支那段从 315 缩到 200 字节（同义），插件副本重建 |
+| c10 | （本文件补记） | `docs(handoff): record the merge rehearsal against the hexstrike main`（§7.6、§5.4 二轮演练） |
 
 ## 2. 背景与验收范围
 
@@ -114,7 +116,7 @@
 | `lib/install-record.mjs` | 改 | `readManifest` 校验新 `hooks` 数组（path/command 字符串；`created` 布尔可选；`prior.hooks`/`prior.sessionStart` 布尔可选） |
 | `lib/commands/install.mjs` | 改 | usage 文案：「Nothing outside these paths is touched」加「except one SessionStart hook this command adds to ~/.claude/settings.json when it links Claude Code's skills folder (--uninstall removes it)」 |
 | `plugins/100x/skills/100x/SKILL.md` + `plugins/100x/skills/100x/references/principles.md` | 改（生成物） | `node scripts/build-claude-plugin.mjs` 从技能源重建的副本（2 文件） |
-| `skills/100x/SKILL.md` | 改 | Pipeline 表后一段：`A skipped step is logged, never dropped quietly: …`（100x 适配版「跳过留痕带理由」） |
+| `skills/100x/SKILL.md` | 改 | Pipeline 表后一段：`A skipped step is logged, not dropped quietly: …`（100x 适配版「跳过留痕带理由」；c9 缩到 200 字节） |
 | `skills/100x/references/principles.md` | 改 | 引言加一句：`Cite a principle only after reading its entry in this file this run.` |
 | `test/claude-hook.test.mjs` | 新（251 行） | 16 个测试：命令正斜杠化、脚本输出、add/present、保其它设置+round-trip、混合组、空容器 prior 还原、5 种非法形状拒绝、文件级 created/owner-merge/symlink/non-JSON、6 个 CLI 端到端（安装/幂等/卸载、合并用户 settings 并原样还回、plain install 与 dry-run 不碰、非 JSON 保留、skills 被挡不加钩子） |
 | `test/trust-ci-scripts.test.mjs` | 改 | ci-green 岗位清单加 `actionlint`（与 ci.yml 同步的防漂移断言） |
@@ -143,7 +145,7 @@
   - **`~/.100x/session-start.mjs`**：新文件（记在 `files`，内容与版本同步更新，用户改过则 uninstall 保留）。
 - **`~/.claude/settings.json`**：只有满足上述条件的安装才被合并写（2 空格 JSON 规范化）；用户其它键、事件、SessionStart 组、混合组里的自有条目、空容器（按 `prior`）都原样还原。
 - **CI**：`ci.yml` 的 ci-green 等 6 个 job（+actionlint）；新增 2 个 workflow（gitleaks 计入 push main/PR；dependency-review 只在 PR）。`test/workflows.test.mjs` 的 `files()` 期望清单 6 → 8。
-- **技能文本**：`100x` 主技能 Pipeline 段多一段（约 +1 行/330 字节）；`principles.md` 引言 +1 句（+85 字节）。都仍在 `lib/context-budget.json` 的字节上限内（validate 通过：SKILL 20611/22400，principles 2608/2800）。插件副本同步重建。
+- **技能文本**：`100x` 主技能 Pipeline 段多一段（c9 后该段 200 字节；初版 315 字节，因与 hexstrike 在 main 上的增量叠加后正文约 5007 tokens、越过 Agent Skills spec 的 5000 上限而缩短）；`principles.md` 引言 +1 句（+85 字节）。仍在 `lib/context-budget.json` 的字节上限内（validate 通过；principles 2608/2800）。插件副本同步重建。
 - **文档**：`CONTEXT.md`（根新文件，未上站点）；`docs/install.md/.en.md`（上站点，Pages 重建后才显示新文案）；`OUT-OF-SCOPE.md`、`CHANGELOG.md` 各一处。
 - **verify 台账**：+1 行（114 行）；13 条 lifecycle 行与 release-pin/release-dispatch 的 covers_hash 随代码/测试更新并已 sync。
 - **兼容性与迁移**：无需数据迁移；无公开 API/协议破坏；老安装记录向后兼容；新 hook 只在显式 `--also claude` 时出现。
@@ -186,6 +188,7 @@ clone → `git checkout feat/pstack-gap-batch` → `git merge main`（main @ 8f8
 - `node bin/100x.mjs validate --prose` → **validate ok. prose lint ok**
 - `node --test test/context-budget.test.mjs test/validate.test.mjs test/workflows.test.mjs test/claude-hook.test.mjs` → **66/66 pass**
 （演练 clone 在 /tmp，未 push、未回写仓库。）
+- **第二轮演练（main 前进到 `efed4e2`，已并入 feat/hexstrike-mcp 之后）**：merge-tree 现实为 3 处冲突（CHANGELOG.md、verify/history.tsv、verify/ledger.tsv，§7.6）；三处都按「两边行都留」串联后 commit → 合并树 `node bin/100x.mjs validate` 先报 `spec-body-tokens skills/100x/SKILL.md: the body is about 5007 tokens`（两分支各自通过，叠加超 7 tokens）→ c9 缩短那段到 200 字节 → 复验：**validate ok、validate --prose ok、`node --test test/context-budget.test.mjs test/validate.test.mjs test/workflows.test.mjs test/claude-hook.test.mjs test/skill-spec.test.mjs` 81/81 pass、`build-claude-plugin --check` current、`verify status` exit 0**（演练 clone 在 /tmp/rehearse2）。
 
 ### 5.5 独立 Critic 审查
 
@@ -220,7 +223,8 @@ git merge-tree --write-tree --name-only feat/pstack-gap-batch main
 # 2) 合并（预期只有 CHANGELOG.md 一个内容冲突）
 git merge feat/pstack-gap-batch
 
-# 3) 解冲突：冲突两侧的行全留（§7.2/7.3；改完 rg 确认零冲突标记）
+# 3) 解冲突：冲突两侧的行全留。main < efed4e2 时只有 CHANGELOG.md（§7.2/7.3）；
+#    main ≥ efed4e2（含 hexstrike）时是 3 个文件：CHANGELOG.md、verify/ledger.tsv、verify/history.tsv（§7.6，同样两边行都留）
 #    然后：git add CHANGELOG.md
 
 # 4) 合并树上门禁复跑
@@ -280,6 +284,48 @@ console.log('markers left:',(t.match(/^(<<<<<<<|=======|>>>>>>>)/gm)||[]).length
 
 `git merge-tree --write-tree --name-only feat/pstack-gap-batch main` 再跑一次；若出现 CHANGELOG.md 之外的新冲突，以那次输出为准更新本节再合。
 
+### 7.6 撰写后更新：main 又并入 hexstrike（`efed4e2`）后的预演
+
+撰写本文档之后 main 又前进到 `efed4e2`（`docs(memory): record the feat/hexstrike-mcp merge in the ledgers`，已把 `feat/hexstrike-mcp` 合入——正是 §7.4 预演过的那个分支）。此刻的 merge-tree 实测输出：
+
+```
+$ git merge-tree --write-tree --name-only feat/pstack-gap-batch main
+38969cf9a5cffa135fd6d80e346d506d0ba7d887
+CHANGELOG.md
+verify/history.tsv
+verify/ledger.tsv
+
+Auto-merging CHANGELOG.md
+CONFLICT (content): Merge conflict in CHANGELOG.md
+Auto-merging plugins/100x/skills/100x/SKILL.md
+Auto-merging skills/100x/SKILL.md
+Auto-merging verify/history.tsv
+CONFLICT (content): Merge conflict in verify/history.tsv
+Auto-merging verify/ledger.tsv
+CONFLICT (content): Merge conflict in verify/ledger.tsv
+```
+
+- **3 个冲突文件**，全是「两边在同一个追加点加行」：
+  - `CHANGELOG.md`：`### 新增` 顶部，我方 4 条 vs hexstrike 的 mcp 条目。解法同 §7.2/7.3。
+  - `verify/ledger.tsv`：尾部，我方 `claude-hook-merge` 一行 vs 对方 `mcp-envelope-per-call` + `waived-lib-commands-index-mjs` 两行。**两边行都留**（行按 id 唯一，双方新增行不同 id）。
+  - `verify/history.tsv`：末段，双方各自的 add/run/sync/mutate 追加块。**两边块都留**（只增不改）。
+- 一脚本解三个文件（演练实测，每行末尾应打印 0）：
+
+```bash
+node -e "
+const fs=require('fs');
+for (const f of ['CHANGELOG.md','verify/ledger.tsv','verify/history.tsv']) {
+  let t=fs.readFileSync(f,'utf8');
+  t=t.replace(/<<<<<<< HEAD\n([\s\S]*?)=======\n([\s\S]*?)>>>>>>> main\n/g,(m,a,b)=>a+b);
+  fs.writeFileSync(f,t);
+  console.log(f,(t.match(/^(<<<<<<<|=======|>>>>>>>)/gm)||[]).length);
+}"
+```
+
+- `skills/100x/SKILL.md` 与 `plugins/100x/skills/100x/SKILL.md` 自动合并（两分支改的是不同段落）。
+- **合并树门禁与一个只在合并后才现形的问题**：解完冲突 commit 后 `node bin/100x.mjs validate` 报 `spec-body-tokens skills/100x/SKILL.md: the body is about 5007 tokens, the spec asks for under 5000`（两边各自通过，叠加超 7 tokens）→ 已由 c9 把本分支那段从 315 缩到 200 字节 → 复验 **validate ok、prose ok、81/81 tests（context-budget/validate/workflows/claude-hook/skill-spec）、plugin --check current、verify status exit 0**。
+- main 若继续前进：以最新一次 `git merge-tree` 输出为准，本节即以 `efed4e2` 为快照。
+
 ## 8. 回滚
 
 - **合并前**：`git worktree remove .worktrees/feat-pstack-gap-batch && git branch -D feat/pstack-gap-batch`（main 未受影响）。
@@ -316,4 +362,5 @@ console.log('markers left:',(t.match(/^(<<<<<<<|=======|>>>>>>>)/gm)||[]).length
 9. `CONTEXT.md` 为中文单语、不上站点（跟随根文档惯例）；`docs/glossary.md`（面向所有者）未动。
 10. 状态文件 `pstack参考的结果计划指南.md` 未入库（未跟踪，在主工作树根）；其「全量 fast 套件」数字已与本文档 §5.1 同步为 1170 / 1117 / 0 / 53。
 11. 独立 Critic 的发现与处置见 §5.5。
+12. 针对 main `efed4e2`（已含 hexstrike）的合并会撞 3 个文件（§7.6）；且两分支的 SKILL.md 增量叠加后曾越过 spec 5000-token 上限（c9 已缩短；合并后 validate 通过但余量不大——再给 SKILL.md 加字前先跑 validate）。
 
