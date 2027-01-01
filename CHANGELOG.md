@@ -42,6 +42,7 @@
 
 ### 修复
 
+- 写不进去的报错会指路：目标在 100x 自己的目录（`~/.100x` / `X100_HOME`）时提示把该目录设为可写或设 `X100_HOME`；在 Codex 沙箱里（`CODEX_SANDBOX` 置位）或 Claude Code 的沙箱里（`CLAUDECODE` / `CLAUDE_CODE_SANDBOXED` 置位）提示在自己的终端重跑一次。覆盖 `100x finish` 的 run 记录与 `100x install` 写 home 配置目录两类失败，其他路径与其余文案不变（`lib/errors.mjs`）。
 - `100x morning --serve` 并发启动时，`server.json` 的认领改为在 `server.json.lock` 锁内一步完成：两个 `--serve` 都通过预检时，后认领的那个关掉自己的服务器并报 already running，不再互相覆盖记录。
 - `100x morning --stop` 等进程真正退出后才删记录，且只删仍记录该 pid 的记录；3 秒内没停住时报错并保留记录，可以再停一次。
 - gallery 服务器退出时只删仍记录自己 pid 的 `server.json`，不再连带删掉新服务器发布的记录。
