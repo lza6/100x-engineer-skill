@@ -2,18 +2,19 @@
 
 ## 0. 一两句话总结
 
-**本文档解决什么问题**：把 `feat/demolab-p2-batches` 分支的 4 个 commit（2 个功能 commit + 1 个 Critic 修复 commit + 本对接文档）安全交给主分支——合并后，100x 的安装文档补齐 Codex / Cursor / Antigravity / Context7 四个插件市场的安装命令，仓库补上 AGY 插件市场清单 `.agents/plugins/marketplace.json`（带版本守卫），judge 的 UI 评审 rubric 多一条可枚举的「模板味」禁则（12 项）。
+**本文档解决什么问题**：把 `feat/demolab-p2-batches` 分支的 6 个 commit 安全交给主分支——合并后：100x 的安装文档补齐 Codex / Cursor / Antigravity / Context7 四个插件市场的安装命令，仓库补上 AGY 插件市场清单 `.agents/plugins/marketplace.json`（带版本守卫），judge 的 UI 评审 rubric 多一条可枚举的「模板味」禁则（12 项），`100x shots` 的机械检查多一条「渲染后像素对比度」weak finding（截图解码后按 WCAG 线采样文字框的真实背景）。
 
 **按这份文档改完之后能得到什么**：
 
 1. 用户第一次能从 `docs/install.md`（中英双语）看到每个平台的插件安装入口——此前 `.codex-plugin/`、`.cursor-plugin/` 的 manifest 早已备好（2026-11-28 起），但安装文档 0 行对应命令，属断头路；
 2. judge 评审网页交付物时逐条报出 eyebrow 眉题、装饰徽章、50-50 分割 hero、假 LIVE/SCROLL 提示、stat strip、em-dash、`transition: all`、3+ 字号档、首屏 <13px 字等 12 类模板味（每条是一个 minor finding），评审不再只有第 2 条里一句泛泛的 "the look"；
-3. 下次发版时 `test/manifest-versions.test.mjs` 会拦住「package.json 版本变了但 AGY 清单版本/名称/来源路径漏改」这类漂移（此前 6 处 plugin manifest 有守卫，新增的 .agents 清单在守卫网之外）。
+3. 下次发版时 `test/manifest-versions.test.mjs` 会拦住「package.json 版本变了但 AGY 清单版本/名称/来源路径漏改」这类漂移（此前 6 处 plugin manifest 有守卫，新增的 .agents 清单在守卫网之外）；
+4. `100x shots` 每张截图多跑一个确定性对比度检查：进程内解码 PNG → 采样文字框真实背景像素 → 低于 WCAG 线（body 4.5:1 / large 3.0:1，最差十分位 0.85 容差）的文本框报 weak finding `contrast`——「CSS 颜色看着合规、压在照片上实际看不清」这类事故第一次有机械检查能抓到。只报告不阻断（weak 级，不影响 `--fail-on-broken` 退出码）。
 
 **优缺点**：
 
-- 优点：纯增量、零行为破坏（无 CLI 命令 / 技能文件 / 配置键 / 数据格式变化）；4 个 commit 各自可独立 revert；全部本地验证过（test:fast 1217 tests / 0 fail 修复前后各跑一次、verify 0 stale、Critic 独立审查两轮后 Approve）。
-- 代价与风险：4 条渠道命令原文来自 demolab README（本机无对应 CLI，未实机复核，文档内已加「各平台的命令写法以它自己当版的文档为准」兜底句）；AGY marketplace schema 无官方文档（结构照 demolab 同构，`source.path` 按仓库规则改指 `./plugins/100x`，发版前建议 `agy --help` 核对）；judge 从此会多报一类 minor finding（可预期噪音，按需在 triage 里忽略即可）。
+- 优点：只增不改——既有 CLI 命令 / 配置键 / 数据格式、退出码不变；shots 新增的 `contrast` 只是 weak finding（不参与 `--fail-on-broken`；`--no-checks` 照旧可关全部检查）；6 个 commit 职责分明，整支可一次 revert；全部本地验证过（test:fast 1217 tests ×2、matrix.test 真浏览器 30/30、verify 0 stale、Critic 独立审查两轮后 Approve）。
+- 代价与风险：4 条渠道命令原文来自 demolab README（本机无对应 CLI，未实机复核，文档内已加「各平台的命令写法以它自己当版的文档为准」兜底句）；AGY marketplace schema 无官方文档（结构照 demolab 同构，`source.path` 按仓库规则改指 `./plugins/100x`，发版前建议 `agy --help` 核对）；judge 会多报一类 minor finding（可预期噪音，按需在 triage 里忽略）；shots 每 state 多一次整屏 PNG 解码（几十到几百 ms）且多一类 weak finding（每 state 最多量 16 个文本框，误报主因是 busy 照片背景——只报 weak 不阻断）。
 
 **前后对比**：
 
@@ -23,8 +24,9 @@
 | `.agents/plugins/marketplace.json` | 不存在（仓库无 `.agents/` 目录） | 存在：AGY 市场清单（`name`=100x-engineer、`version`=0.2.3、`source`=`./plugins/100x`、`policy` AVAILABLE/ON_INSTALL、`category` Developer Tools） |
 | judge UI rubric（`lib/review.mjs` 的 `RUBRICS.product`） | 8 条 | 9 条（+ `9. Template tells.`，12 个 tells，每条 minor finding） |
 | manifest 版本守卫（`test/manifest-versions.test.mjs`） | 6 处 plugin manifest + claude marketplace | + AGY marketplace（name / version / source.path 三个断言，该文件 2→3 个测试） |
-| verify 台账 | 111 holds + 5 waived，0 stale | 照旧 0 stale（`lib/review.mjs` 改动覆盖的 5 行已 `verify run` + `verify sync`，`b2248b9`） |
-| 测试总数 | 1216 tests（1163 pass / 53 skip） | 1217 tests（1164 pass / 53 skip，+1 = AGY 版本守卫） |
+| shots 的 weak 检查 | tap 目标 / 小字体 / overlap / viewport meta 等 | + `contrast`：截图解码后像素采样的文字对比度（weak，不阻断） |
+| verify 台账 | 111 holds + 5 waived，0 stale | 照旧 0 stale + 新行 `contrast-on-pixels`（invariant, sampled，covers lib/pixel-contrast.mjs；ledger 已 run + mutate + sync） |
+| 测试总数 | 1216 tests（1163 pass / 53 skip）+ matrix 30 | 1217（+AGY 守围 1）+ test/pixel-contrast.test.mjs 9 例 + matrix 31 |
 
 ## 1. 元信息
 
@@ -36,8 +38,10 @@
   2. `d741c85` feat(review): the UI rubric names the template tells（B-P2-2）
   3. `b2248b9` fix: critic round 1 on the demolab batches（Critic 修复轮：AGY manifest 指 plugins/100x 并改 name、ctx7 交互式全装、`small`→`minor` 及 rubric 措辞、清单补 `.grok-plugin/`、verify 5 行 run+sync）
   4. `8fc8aa7` docs(handoff): feat/demolab-p2-batches merge document（本对接文档首版）
-  5. 本扩写版 commit（见 `git log`；只改本文件）
-- 撰写日期：2027-01-01
+  5. `8232c0a` docs(handoff): expand the merge document（扩写：§0 摘要 + 完整计划 §2.1 + 前后对比）
+  6. `5ccd18c` feat(shots): a weak contrast finding read from the screenshot's pixels（B-P2-3：用户拍板 L2 代码批）
+  7. 本次更新本文件的 commit（见 `git log`；只改本文件）
+- 撰写日期：2027-01-01（B-P2-3 批与最终版更新：2027-01-02）
 - 状态：**等待合并指令**（不 push、不 merge；用户明确「等我指令我会叫你合并进主分支」）
 
 ## 2. 背景与验收范围
@@ -51,7 +55,7 @@
 - 批次边界：
   - B-P2-1：`docs/install.md` + `docs/install.en.md` 新增「通过插件市场安装 / Install from a plugin marketplace」小节（Codex / Cursor / Antigravity / Context7 四条渠道命令，Claude Code 两条一并列出）；新增 `.agents/plugins/marketplace.json`；`test/manifest-versions.test.mjs` 加 name/version/source.path 守卫。
   - B-P2-2：`lib/review.mjs` 的 `RUBRICS.product` 加第 9 条 `Template tells`（demolab 禁则中模型无关的 12 项 tells）。
-  - B-P2-3：最小实验在 `%TEMP%\demolab-contrast-exp\`（不入仓），结论见 §5。
+  - B-P2-3：最小实验在 `%TEMP%\demolab-contrast-exp\`（不入仓），实验通过后用户（2027-01-02）拍板「立项 L2 代码批」→ 实现为 shots 的像素对比度 weak 检查（`5ccd18c`：lib/pixel-contrast.mjs + page-checks 采集 + matrix 接线 + 文案 + 测试 + verify 行），见 §3/§5。
 - 明确不含（范围外勿混入）：README.md（由仓外 spec 生成，未动）、`docs/harnesses.md` / `lib/apps.mjs`（harnesses 页由生成器管，未动；Antigravity 行的「没有出处说明」是 call 列语义，`agy plugin install` 是插件安装不是技能调用形式，刻意不改）、`.claude-plugin/marketplace.json`（未动）、无无关重构。
 
 ### 2.1 从 P0 到全部完成的完整计划与当前状态
@@ -64,7 +68,7 @@
 | 4 | P1 | 无（100x 在 QA/校验/台账面优势全面） | **N/A** | 状态文件 §6.1 |
 | 5 | B-P2-1 安装渠道补全 | docs/install 双语插件市场小节 + .agents/plugins/marketplace.json + manifest-versions 守卫 | **DONE** | `7494ac6` + 修复 `b2248b9` |
 | 6 | B-P2-2 judge rubric 模板味 | lib/review.mjs `RUBRICS.product` 第 9 条（12 项 tells，每条 minor finding） | **DONE** | `d741c85` + 修复 `b2248b9` |
-| 7 | B-P2-3 像素对比度最小实验 | Playwright 截图 + 像素采样实验（不入仓） | **DONE**（真阳性 2/2、真页 14/14 零误报） | §5 实验节；`%TEMP%\demolab-contrast-exp\` |
+| 7 | B-P2-3 像素对比度最小实验 | Playwright 截图 + 像素采样实验（不入仓） | **DONE**（真阳性 2/2、真页 14/14 零误报）；随后用户拍板立项 L2 | §5 实验节；`%TEMP%\demolab-contrast-exp\` |
 | 8 | Critic 独立审查 | 只读子代理第 1 轮 Request Changes（1 MAJOR + 3 MINOR + 5 NOTE）→ 修复 → 复验 **Approve** | **DONE** | §5 Critic 节 |
 | 9 | 收尾回归 | 定向测试 + test:fast 全量 ×2 + validate --prose + verify status + eslint | **DONE**（1217 / 1164 pass / 0 fail / 53 skip 两次） | §5 |
 | 10 | 对接合并文档 | 10 章 + §0 摘要（本文件，含完整计划） | **DONE** | 本文件 |
@@ -73,7 +77,7 @@
 | 13 | 合并后留痕 | workflow_status.md 合并记录 + 状态文件标已合并 + 删 worktree/分支 | **PENDING（合并时）** | §6 步骤 4–5 |
 | 14 | 站点重建（如需要） | docs/install 是站点内容源 → `cd site && npm ci && npm run build && node scripts/verify-static.mjs` + gh-pages | **PENDING（合并后按需）** | §9 |
 | 15 | 发版前复核 | 用各平台 CLI `--help` 复核 4 条渠道命令 + AGY schema（下次发版时，不在本分支） | **PENDING（发版时）** | §10 |
-| 16 | B-P2-3 L2 代码批 | 像素对比度检查进 shots/finish（实验已给依据） | **PENDING（等用户拍板）** | 状态文件 §9 |
+| 16 | B-P2-3 L2 代码批 | shots 像素对比度 weak 检查：lib/pixel-contrast.mjs（PNG 解码 + WCAG 采样）+ page-checks.collectContrastBoxes + matrix 接线 + 文案 + 测试 + verify 行 | **DONE**（`5ccd18c`；Critic 第 2 轮见 §5） | §5 B-P2-3 节 |
 
 **明确规则**：P0 未闭环不跳级（本任务无 P0/P1）；剩余 PENDING 项全部卡在「等用户指令/拍板」，不阻塞本分支合并。
 
@@ -90,6 +94,21 @@
 | `test/manifest-versions.test.mjs` | +12 行 | 新测试 `the Antigravity plugin marketplace lists the installable plugin at the version of package.json`：断言 AGY 清单 `plugins[].name` == plugins/100x manifest name、`version` == package.json version、`source.path` == `./plugins/100x`（防指回仓库根）；带 3 行注释说明为何在第一个测试的收集规则之外 |
 | `verify/ledger.tsv` + `verify/history.tsv` | 5 行重同步 + 10 行 history | `lib/review.mjs` 修改导致 covering 的 5 行（brief-boundary / brief-markers / finding-detail-own / brief-forged-mark / triage-id-case）stale；`verify run` ×5 全绿后 `verify sync --note` ×5（工具链写入，不手改 hash） |
 
+**B-P2-3（`5ccd18c`）**：`git diff --shortstat 8095ef8..5ccd18c` 全支（含前两批与两份文档）→ `19 files changed, 1300 insertions(+), 11 deletions(-)`。本批文件：
+
+| 文件 | 增/删 | 改动内容 |
+|---|---|---|
+| `lib/pixel-contrast.mjs` | 新 147 行 | `decodePng`（zlib.inflate + 5 种 scanline filter 逆运算；8-bit colorType 0/2/4/6；拒 interlace 与非 8-bit/非法 magic）、`luma` / `wcagRatio`（导出供测试）、`contrastFindings(image, boxes, {scale})`：逐 box 采样（Manhattan<90 判 glyph 剔除；ground<20% 回退全像素；median + P15 最差十分位；large=fontSize≥24 或 ≥18.66 且 weight≥700 → 3.0 否则 4.5；`median ≥ need && worst ≥ need×0.85` 过，否则 `{check:'contrast', severity:'weak', sel, text, detail}`） |
+| `lib/page-checks.mjs` | +50 行 | 新 in-page 函数 `collectContrastBoxes({fullPage})`：文本元素选择器表（h1-h6/p/li/button/a/label/td/th/blockquote/figcaption/summary/dt/dd/caption）、有直接文本子节点、可见、≥12×10、视口内（fullPage 用文档坐标 + scroll）、按字号降序、最多 16 个 |
+| `lib/matrix.mjs` | +19/−2 | snap() 在 `options.checks && measure` 时采 boxes；screenshotTo 之后 `decodePng(fs.readFileSync(shotPath))` + `contrastFindings(..., {scale: png.width / page.viewportSize().width})`；decode/finding 异常 → 一条 info finding `the contrast check could not run. ...`；findings 并入排序 |
+| `lib/commands/shots.mjs` | 1 行 | usage 的 Weak 枚举加 "low text contrast on the rendered ground" |
+| `skills/100x/references/shots.md` | 1 行 | Weak 行加 "text contrast under the WCAG line (4.5:1 body, 3:1 large) on the ground the screenshot shows" |
+| `plugins/100x/skills/100x/references/shots.md` | 1 行 | `build-claude-plugin.mjs` 重建副本（`--check` current） |
+| `test/pixel-contrast.test.mjs` | 新 9 例 | decode 往返、4 种 filter + mixed filter、junk 拒绝、黑白/灰灰、large 3:1 vs body 4.5、skip 条件、glyph 剔除、worst-decile 分支、ratio 常量 |
+| `test/fixtures/low-contrast.html` | 新 fixture | #b0b0b0 16px 段落在 #fff 上（2.17:1）+ #111 28px 标题（通过） |
+| `test/matrix.test.mjs` | +13 行 | browser 测试：low-contrast.html 恰 1 条 contrast weak finding（text 前缀/`body text needs 4.5:1`）；clean.html 0 条 |
+| `verify/ledger.tsv` + `verify/history.tsv` + `verify/red/contrast-on-pixels.txt` + `verify/mutation/contrast-on-pixels.txt` | 新行 + add/run/mutate/sync 记录 | 新行 `contrast-on-pixels`（invariant, sampled, command `node --test test/pixel-contrast.test.mjs`, covers lib/pixel-contrast.mjs）；mutate 172/273 = 63% killed，red 文件由 mutate 生成 |
+
 - 不含本对接文档 commit；不含任何其它文件。
 - 删除：0（纯增量）。
 
@@ -101,6 +120,8 @@
 - 仓库根新增 `.agents/plugins/marketplace.json`（对外：AGY 平台可读的插件市场清单）。
 - judge 的评审 prompt 文本变化（`lib/review.mjs` `RUBRICS.product` 第 9 条）：此后每次 judge 评审 UI/UX 时多一个检查维度——12 类模板味各按 minor finding 报。judge 的 findings 解析器只认 `blocker|major|minor|nit` 四词，`minor` 为词表内词，解析不受影响。
 - 测试面：`test/manifest-versions.test.mjs` 测试数 2→3；test:fast 总测试数 1216→1217。
+- **`100x shots` 行为变化（B-P2-3）**：每张截图后新增 `contrast` 类 **weak** finding（只报告不阻断：不进 `--fail-on-broken` 退出码；`--no-checks` 仍关全部检查；navigation 失败 / measure=false 的 snap 不测；无 boxes 时不 decode）。每 state 最多量 16 个文本框（按字号降序取视口内文本）；matrix.json / matrix.md 的 weak 计数可能比旧版多出 contrast 条目；decode 异常只出一条 info finding `the contrast check could not run. ...`，不让 run 崩。
+- **测试与台账面（B-P2-3）**：+ `test/pixel-contrast.test.mjs` 9 例 + `test/matrix.test.mjs` 1 个浏览器测试 + fixture `low-contrast.html`；verify 台账 +1 行 `contrast-on-pixels`。
 
 **兼容性与迁移**：
 
@@ -162,21 +183,30 @@
 - `good.html`（#111 on #FFF）：2/2 PASS（h1 med=18.88、p med=6.85，bgStd=0）
 - `bad.html`（中灰字压渐变）：2/2 FAIL（h1 med=1.78<3、p med=1.6<4.5）——真阳性
 - 100x 站点真页 `site/dist/index.html`：14/14 PASS，0 误报（med=21，bgStd=0；1 个带背景链接框 bgStd=0.126 仍 med=21 过）
-- 结论：机制在 100x 纯色底页零误报、能抓低对比度合成页；误报风险集中于 busy 照片背景。**L2 代码批是否立项 = 待用户拍板**（状态文件 §9）。
+- 结论：机制在 100x 纯色底页零误报、能抓低对比度合成页；误报风险集中于 busy 照片背景。**用户 2027-01-02 拍板「立项 L2 代码批」** → 见下节。
+
+**B-P2-3 L2 代码批（`5ccd18c`）验收**：
+
+- `node --test test/pixel-contrast.test.mjs` → **9 pass / 0 fail**（decode 往返 / 4 种 filter + mixed / junk 拒绝 / 黑白·灰灰 / large 3:1 vs body 4.5 / skip / glyph 剔除 / worst-decile 分支 / ratio 常数）
+- `node --test test/matrix.test.mjs`（**真浏览器全量**）→ **30 pass / 0 fail**（133.6s）——新 contrast browser 测试（low-contrast.html 恰 1 条 weak contrast finding；clean.html 0 条）与全部既有 shots 测试（clean standard matrix totals {0,0,0}、contact-sheet 自扫 clean、--no-checks 等）同绿
+- `node bin/100x.mjs verify add/run/mutate/sync contrast-on-pixels` → 行状态 **holds**（invariant, sampled, covers lib/pixel-contrast.mjs, command `node --test test/pixel-contrast.test.mjs`）；`verify mutate` 172/273 = **63% killed**；`verify status` → exit 0
+- `node bin/100x.mjs validate --prose` → ok；`npx eslint` 改动文件 → 0；`node scripts/build-claude-plugin.mjs --check` → current（plugins/100x 副本已重建）
+- 实验归档：`%TEMP%\demolab-contrast-exp\`（exp.mjs + good.html + bad.html，不入仓）
+- Critic 第 2 轮（只读子代理，2027-01-02）：（待填）
 
 ## 6. 合并步骤
 
 ### 6.1 合并前检查（主工作区执行）
 
-1. `git -C C:\Users\Administrator.DESKTOP-EGNE9ND\Desktop\100x\100x-engineer-skill status --short`——确认 5 个受影响路径（`docs/install.md`、`docs/install.en.md`、`lib/review.mjs`、`test/manifest-versions.test.mjs`、`.agents/`）在主工作区干净。其它会话的未提交改动（若有）不属本分支，保留即可，不清理。
+1. `git -C C:\Users\you\Desktop\100x\100x-engineer-skill status --short`（把 `you` 换成本机用户名）——确认本分支触到的路径在主工作区干净（全部文件见 §3：`docs/install*.md`、`lib/review.mjs`、`lib/pixel-contrast.mjs`、`lib/page-checks.mjs`、`lib/matrix.mjs`、`lib/commands/shots.mjs`、`skills/100x/references/shots.md`、`plugins/100x/…`、`test/…`、`verify/…`、`.agents/…`）。其它会话的未提交改动（若有）不属本分支，保留即可，不清理。
 2. `git log --oneline main -1`——若 main 已前进（并发合并），重跑 §7 的 merge-tree 预演，零冲突才继续；有冲突按 §7 的整合指引处理（两边追加均保留）。
 3. `git rev-parse feat/demolab-p2-batches` 应为 `8fc8aa7` 或其后（本扩写 commit）；`git log --oneline main..feat/demolab-p2-batches` 应列出 4–5 个 commit。
 
 ### 6.2 合并
 
 ```bash
-cd C:\Users\Administrator.DESKTOP-EGNE9ND\Desktop\100x\100x-engineer-skill
-git merge --no-ff feat/demolab-p2-batches -m "Merge feat/demolab-p2-batches: plugin marketplace channels, .agents manifest, template-tells rubric"
+cd C:\Users\you\Desktop\100x\100x-engineer-skill   # 把 you 换成本机用户名
+git merge --no-ff feat/demolab-p2-batches -m "Merge feat/demolab-p2-batches: plugin marketplace channels, .agents manifest, template-tells rubric, pixel-contrast check"
 ```
 
 （已预演零冲突，见 §7。）
@@ -188,6 +218,7 @@ node bin/100x.mjs validate --prose                    # 期望 validate ok. pros
 node scripts/harnesses-docs.mjs --check               # 期望 The harness page and the README section match the table.
 node scripts/build-claude-plugin.mjs --check          # 期望 plugins/100x is current
 node --test test/manifest-versions.test.mjs           # 期望 3 pass
+node --test test/pixel-contrast.test.mjs              # 期望 9 pass
 node --test test/review.test.mjs test/review-run.test.mjs test/rounds.test.mjs   # 期望 78 pass
 node bin/100x.mjs verify status                       # 期望 exit 0（0 stale）
 ```
@@ -250,7 +281,7 @@ merge-tree exit=0
 3. **AGY marketplace schema 无官方文档**：结构照 demolab 同名文件；`category: "Developer Tools"` 是 demolab 原值（同仓其它清单用 Productivity/workflow，AGY 是否枚举未验证）；`source.path` 已按仓库规则改指 `./plugins/100x`（demolab 因根目录只有 skills 才写 `./`；100x 根目录有 `bin/`，`docs/contributing.md:37` 明文点过「绝不要把 claude.ai 市场条目的 source 指向仓库根」的坑）；`plugins/100x` 没有根 `plugin.json`（只有 `.claude-plugin/plugin.json`），AGY 是否认这个位置待发版前核实（Critic 复验确认的残留 UNVERIFIED）。
 4. **verify 台账联动**：本次改 `lib/review.mjs` 一行触发 covering 的 5 行 stale，已 run+sync（`b2248b9`，ledger 5 行 + history +10）。**合并后任何再动 `lib/review.mjs`（或解决冲突时重排其字节）的改动都要在最后重跑 `verify status`，必要时再 run+sync**——sync 后再动 covered 文件会重新 stale。
 5. **judge rubric 第 9 条为 prompt 文本变更**：judge 此后会多报「template tells」类 minor finding（12 项 tells，`minor` 是 SEVERITIES 词表内词）；对既有 judge 流程属可预期增量噪音，triage 按需忽略。
-6. **B-P2-3 未进代码**：像素对比度检查仍是「仅参考设计 + %TEMP% 实验脚本」（`%TEMP%\demolab-contrast-exp\exp.mjs`，易失）；L2 立项与否待用户拍板。
+6. **B-P2-3 已实现（L2 批）与其边界**：像素对比度检查为 weak 级只报告（不进 `--fail-on-broken`）；每 state 最多量 16 个文本框（字号降序，取视口内；full-page 时取文档坐标）；glyph 像素剔除阈值 Manhattan 90、ground<20% 回退全像素、0.85 最差十分位容差为 demolab 参数（照抄参数设计、代码重写）；busy 照片背景上的误报是主要噪音源（weak 不阻断即可忽略）；每 state 多一次整屏 PNG 解码（几十~几百 ms；`--no-checks` 时零开销）；`verify mutate contrast-on-pixels` 63% killed（172/273），survivors 是常量 ±1 类等价编辑与未测色彩类型边界（colorType 0/4 的灰度读取路径未测——真实 Playwright 截图不走那两种）；`decodePng` 只支持 8-bit 非隔行（非此形状直接抛出→info finding）。
 7. **`docs/harnesses.md:48` Antigravity 行「没有出处说明」本次未动**：该列语义是「技能调用形式」（slash/dollar/…），`agy plugin install` 是插件安装不是调用形式，故未改 `lib/apps.mjs`（改了会破坏 callDoc 的语义）。Grok 安装命令未列（不在 B0 批准范围；清单句已含 `.grok-plugin/`）。
 8. **本分支没做**：README.md 的安装节未动（README 由仓外 spec 生成，spec 改动超本分支范围）；`plugins/100x/README.md` 未动（Claude 插件安装说明已在那）；站点未重建（§9）。
 
