@@ -3,6 +3,7 @@
 > 分支：`feat/eval-artifact-metrics`
 > Worktree：`C:\Users\<name>\Desktop\100x\100x-engineer-skill\.worktrees\feat-eval-artifact-metrics`
 > 基线：`main` @ `b98ec31`（2027-01-01，`docs(handoff): record the gh-pages rebuild in the feat/instructor-gap-batch merge document`）= merge-base
+> main 前进：撰写期间并发会话推进到 `8d5cfb4`（6 个 commit：`dfb343b` → `9d33f5d` → `bb4fe7f` → `98869b5` → `59236cd` → `8d5cfb4`）；对 `8d5cfb4` 复演无冲突，见 §7
 > 分支提交（`b98ec31..HEAD`）：`54e3d7c` → `8c1b0ad` →（本文档提交）
 > 写入日期：2027-01-01
 > 状态：**等待合并指令**
@@ -243,6 +244,15 @@ exit=0
 ```
 
 首行 tree OID、其后**零文件名** → 与 main **无冲突**，无需任何逐文件整合。（同一命令对 `origin/main`：同结果。）
+
+**main 前进后复演（最终态）**：撰写期间 main 由并发会话推进 6 个 commit 到 `8d5cfb4`（`dfb343b` CHANGELOG 一行 → `9d33f5d` memory → `bb4fe7f` agent skill → `98869b5` verify logs → `59236cd` 收尾报告 → `8d5cfb4` evidence 措辞），对最新 main 再跑同一命令：
+
+```text
+a7a082c57b939cbb5ec646c4ff2f4a995c865569
+exit=0
+```
+
+仍零冲突。其中 `dfb343b` 也在 `CHANGELOG.md` 的 `[Unreleased]/新增` 段加了一行（context budget gate）——与本分支的 x100 行自动合并成功（merge-tree exit 0），无需手工整合。
 
 同时在途的远端 feat 分支预演（同一命令，把 `main` 换成相应 ref）：
 
