@@ -1,6 +1,6 @@
 # feat/pstack-gap-batch 对接合并文档
 
-> 分支：`feat/pstack-gap-batch` · 状态：**等待合并指令**（未合并 main、未 push）· 撰写：2027-01-01 (+0800)
+> 分支：`feat/pstack-gap-batch` · 状态：**已合并**（2027-01-01，merge commit `d4d2a05`）；origin/main 已推，gh-pages `b5d3345`，worktree 与分支已清理 · 撰写：2027-01-01 (+0800)
 > 主项目：`100x-engineer-skill` v0.2.3 · 分支基点（merge-base）= main @ `b98ec31`（`docs(handoff): record the gh-pages rebuild in the feat/instructor-gap-batch merge document`）
 > 依据：`pstack参考的结果计划指南.md`（Phase A 对标 `michael-denyer/pstack-claude` 的结论 + Phase B 记录；该状态文件未入库，在主工作树根）
 > 撰写时 main HEAD = `8f80c35`（并发会话已把 feat/eval-artifact-metrics 等合入；§7 预演即对它做的）
@@ -51,7 +51,7 @@
 | 改动规模 | 25 文件 +1158/−36（不含本合并文档；含它的总数见 §3.1） |
 | 本分支覆盖的批次 | B-P2-1（CI 安全门）+ B-P2-2（CONTEXT 术语表）+ B-P2-3（两条形式纪律）+ B-P2-4（SessionStart 路由钩子），依据 `pstack参考的结果计划指南.md` §6 |
 | 是否变更版本号 | 否（`package.json` 0.2.3 不动；CHANGELOG 只在 `## [Unreleased]` 加 4 条） |
-| 是否 push / 合并 | **未合并、未 push**（等用户指令） |
+| 是否 push / 合并 | 已合并（2027-01-01，merge commit `d4d2a05`）、已推 origin/main；worktree 与分支已清理（§6 合并记录） |
 | 基线 | 分支基点 = main b98ec31；撰写时 main 已前进到 `8f80c35`（并发会话合入 eval-artifact-metrics 等），§7 预演对 8f80c35 做 |
 
 ### 1.1 分支 commit 列表
@@ -208,7 +208,7 @@ clone → `git checkout feat/pstack-gap-batch` → `git merge main`（main @ 8f8
 - `npm test`（含真实浏览器的 lane）未跑：本分支不碰站点/浏览器页面；fast lane 已覆盖全部非浏览器测试（1170 条）。
 - `site` 构建未跑：docs/install 文案改动不影响构建逻辑（sync-content 在构建期从 docs/ 取）。
 
-## 6. 合并步骤（用户执行；分支作者不合并、不 push）
+## 6. 合并步骤（2027-01-01 已在主 checkout 执行）
 
 ```bash
 cd C:\Users\<name>\Desktop\100x\100x-engineer-skill
@@ -238,6 +238,17 @@ git push origin main
 ```
 
 合并后（可选，等 Actions 恢复）：开一个测试 PR 看 `dependency-review`；push main 看 `gitleaks`；ci run 里看 `actionlint`。
+
+**合并记录（2027-01-01 执行）**：
+
+- 预演复跑（main @ `efed4e2`，`origin/main` 同点）：`git merge-tree --write-tree --name-only feat/pstack-gap-batch main` → 树 `7c9652f2eb5dcec867be130b2b6ee63d416bb015`、exit 1，3 个冲突文件（`CHANGELOG.md`、`verify/history.tsv`、`verify/ledger.tsv`）——与 §7.6 完全一致。
+- 冲突解决（§7.6「两边行都留」；脚本把 `>>>>>>> main` 换成实际标签 `>>>>>>> feat/pstack-gap-batch` 后逐文件清零）：`CHANGELOG.md` = main 两条（x100 字段 / 100x mcp）在前 + 本分支四条（CI 三门 / install 钩子 / 两条纪律 / CONTEXT.md）接后；`verify/ledger.tsv` 双方新增行都在（claude-hook-merge + mcp-envelope-per-call + waived-lib-commands-index-mjs）；`verify/history.tsv` 双方追加块都留；`skills/100x/SKILL.md` 与插件副本自动合并（c9 缩短段生效，validate 不再报 body tokens）。
+- `git merge --no-ff feat/pstack-gap-batch` → merge commit **`d4d2a05`**（父 `efed4e2` + `e3716db`；28 文件 +1587/−42）。
+- 合并后门禁：`node --test test/workflows.test.mjs test/claude-hook.test.mjs test/trust-ci-scripts.test.mjs test/context-budget.test.mjs test/validate.test.mjs` **78/78**；`validate` ok；`validate --prose` ok；`npm run lint` exit 0；`verify status` exit 0（111 holds + 5 waived，0 stale）；全量 `npm run test:fast` **1186 tests / 1133 pass / 0 fail / 53 skipped**（459.5 s，exit 0）。
+  - 首跑注意：与 site 构建并发时撞整机内存压力（`FATAL ERROR: Zone Allocation failed - process out of memory`，9 例 exit 134 / 空 JSON 连锁）→ 7 个失败文件隔离复跑 **104 pass / 0 fail** → 干净重跑 **0 fail**（flakes，非回归）。
+- 站点：`docs/contributing(.en).md` + `docs/install(.en).md` 改动 → site build 49 页 + verify-static ok → gh-pages **`b5d3345`**（`f363c58` → `b5d3345`；contributing + install 中英页、首页 test files 95→96、render-time）→ `verify-online` **59/59**。
+- 清理：worktree `.worktrees/feat-pstack-gap-batch` 已删（`node_modules` junction 先拆）；分支 `feat/pstack-gap-batch` 已删（`git branch -d`，was `e3716db`）。
+- 推送：`git push origin main`（`efed4e2` → 含 merge `d4d2a05`、本文档标记提交）；未发版（0.2.3）。
 
 ## 7. 冲突预判（实测：main @ `8f80c35`，merge-base `b98ec31`）
 
@@ -346,7 +357,7 @@ for (const f of ['CHANGELOG.md','verify/ledger.tsv','verify/history.tsv']) {
 - **版本**：不 bump（package.json 0.2.3 不动；CHANGELOG 只在 `[Unreleased]` 累积 4 条，等下次发版改名）。
 - **GitHub Actions 被禁**（既有，known-issues）：合并 push 后三条新 workflow **不会跑**。恢复后：`gitleaks.yml` 随 push main / PR 触发；`dependency-review.yml` 需要开 PR（public 仓 Dependency Graph 默认开启）；`actionlint` 随 ci.yml 的 ci run。首跑若 gitleaks 误报：改 `.gitleaks.toml` 的 allowlist（别放宽到目录）。
 - **站点**：`docs/install.md` + `.en.md` 改了 → 站点 install 页来自 docs/*.md（构建期 sync-content）；当前 gh-pages 是手工快照 → Pages 重建（Actions 恢复后 workflow → 或手工推 gh-pages）后才显示新文案。不影响功能。
-- **推送**：作者未 push；等用户指令按 §6 执行。
+- **推送**：已由用户在 2027-01-01 指令后执行（merge `d4d2a05` → push origin/main；gh-pages `b5d3345`）。
 - **数据**：无迁移；老 `install.json`（无 `hooks` 字段）向后兼容。
 
 ## 10. 已知限制
