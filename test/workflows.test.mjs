@@ -91,6 +91,21 @@ function problemsOf(name, text) {
     if (!/^concurrency:\n {2}group: ci-\$\{\{ github\.event\.pull_request\.number \|\| github\.sha \}\}\n {2}cancel-in-progress: true$/m.test(code)) out.push('ci.yml: no concurrency group that cancels an older pull request run and spares every run of main');
     if (names.includes('coderabbit') && !/PR_DRAFT: \$\{\{ github\.event\.pull_request\.draft \}\}/.test(jobBlock(text, 'coderabbit'))) out.push('ci.yml: the coderabbit job does not pass whether the pull request is a draft');
     if (names.includes('scorecard') && !/sha256sum -c -/.test(jobBlock(text, 'scorecard'))) out.push('ci.yml: the scorecard job downloads the binary without checking its SHA-256');
+    if (names.includes('actionlint') && !/sha256sum -c -/.test(jobBlock(text, 'actionlint'))) out.push('ci.yml: the actionlint job downloads the binary without checking its SHA-256');
+  }
+  if (name === 'gitleaks.yml') {
+    const code = text.replace(/^\s*#.*$/gm, '');
+    if (!/^ {2}pull_request:/m.test(code)) out.push('gitleaks.yml: does not run on a pull request');
+    if (!/^ {2}push:\n {4}branches: \[main\]/m.test(code)) out.push('gitleaks.yml: does not run on a push to main');
+    if (!/fetch-depth: 0/.test(code)) out.push('gitleaks.yml: does not fetch the full history, so older commits go unscanned');
+    if (!/sha256sum -c -/.test(code)) out.push('gitleaks.yml: downloads the binary without checking its SHA-256');
+    if (!/--config \.gitleaks\.toml/.test(code)) out.push('gitleaks.yml: does not read .gitleaks.toml, so the allowlist never applies');
+  }
+  if (name === 'dependency-review.yml') {
+    const code = text.replace(/^\s*#.*$/gm, '');
+    if (!/^on:\n {2}pull_request:\n/m.test(code) || /^ {2}(push|schedule|workflow_dispatch):/m.test(code)) out.push('dependency-review.yml: runs on something other than a pull request');
+    if (!/^ {10}fail-on-severity: low$/m.test(code)) out.push('dependency-review.yml: does not fail on low-severity advisories');
+    if (!/^ {10}deny-licenses: \S/m.test(code)) out.push('dependency-review.yml: names no copyleft licenses to deny');
   }
   if (name === 'scorecard.yml') {
     const names = jobNames(text);
@@ -147,7 +162,7 @@ function problemsOf(name, text) {
 }
 
 test('every workflow pins every action to a commit, and holds only the permissions its steps need', () => {
-  assert.deepEqual(files(), ['audit-status.yml', 'ci.yml', 'fuzz.yml', 'pages.yml', 'release.yml', 'scorecard.yml']);
+  assert.deepEqual(files(), ['audit-status.yml', 'ci.yml', 'dependency-review.yml', 'fuzz.yml', 'gitleaks.yml', 'pages.yml', 'release.yml', 'scorecard.yml']);
   for (const name of files()) assert.deepEqual(problemsOf(name, read(name)), [], name);
   for (const name of files()) assert.ok(usesOf(read(name)).length > 0, `${name} uses at least one action, so the pin check has something to read`);
 });
@@ -195,6 +210,17 @@ test('planted: a tag that moves, a missing attestation and write access at the t
   assert.match(problemsOf('release.yml', release.replace('dist/SHA256SUMS\n      - name: Publish', 'dist/other\n      - name: Publish')).join('\n'), /does not cover the file and SHA256SUMS/);
   assert.match(problemsOf('release.yml', release.replace('      id-token: write\n', '')).join('\n'), /publish asks for something other than/);
   assert.match(problemsOf('release.yml', `${release}\n# ${'${{ secrets.NPM_TOKEN }}'}\n`).join('\n'), /reads a secret/);
+});
+
+test('planted: a gitleaks run without its checksum, its full history or its config, and a dependency review that cannot fail, each fail the check', () => {
+  const gl = read('gitleaks.yml');
+  assert.match(problemsOf('gitleaks.yml', gl.replace('sha256sum -c -', 'cat')).join('\n'), /gitleaks\.yml: downloads the binary without checking its SHA-256/);
+  assert.match(problemsOf('gitleaks.yml', gl.replace('fetch-depth: 0', 'fetch-depth: 1')).join('\n'), /gitleaks\.yml: does not fetch the full history/);
+  assert.match(problemsOf('gitleaks.yml', gl.replace('--config .gitleaks.toml ', '')).join('\n'), /gitleaks\.yml: does not read \.gitleaks\.toml/);
+  const dr = read('dependency-review.yml');
+  assert.match(problemsOf('dependency-review.yml', dr.replace('on:\n  pull_request:\n', 'on:\n  push:\n')).join('\n'), /dependency-review\.yml: runs on something other than a pull request/);
+  assert.match(problemsOf('dependency-review.yml', dr.replace('fail-on-severity: low', 'fail-on-severity: high')).join('\n'), /dependency-review\.yml: does not fail on low-severity advisories/);
+  assert.match(problemsOf('dependency-review.yml', dr.replace(/deny-licenses: .*\n/, '')).join('\n'), /dependency-review\.yml: names no copyleft licenses to deny/);
 });
 
 test('dependabot keeps the pinned actions, the fuzz build image and Jazzer.js current, at most one pull request a week each', () => {
@@ -272,11 +298,13 @@ test('the install page pins a version and a checksum that the check can read, an
 test('planted: ci-green that can be skipped, a job it does not wait for, and a workflow that feeds it each fail the check', () => {
   const ci = read('ci.yml');
   assert.match(problemsOf('ci.yml', ci.replace('    if: always()\n    needs: [test,', '    needs: [test,')).join('\n'), /ci-green does not run with if: always\(\)/);
-  assert.match(problemsOf('ci.yml', ci.replace('needs: [test, lint, skill-lint, scorecard, coderabbit]', 'needs: [test, lint, skill-lint, scorecard]')).join('\n'), /ci-green needs \[test, lint, skill-lint, scorecard\]/);
-  assert.match(problemsOf('ci.yml', ci.replace('--expect test,lint,skill-lint,scorecard,coderabbit', '--expect test,lint')).join('\n'), /ci-green expects test,lint/);
+  assert.match(problemsOf('ci.yml', ci.replace('needs: [test, lint, skill-lint, actionlint, scorecard, coderabbit]', 'needs: [test, lint, skill-lint, actionlint, scorecard]')).join('\n'), /ci-green needs \[test, lint, skill-lint, actionlint, scorecard\]/);
+  assert.match(problemsOf('ci.yml', ci.replace('--expect test,lint,skill-lint,actionlint,scorecard,coderabbit', '--expect test,lint')).join('\n'), /ci-green expects test,lint/);
   assert.match(problemsOf('ci.yml', `${ci}\n  extra:\n    runs-on: ubuntu-latest\n    steps:\n      - run: true\n`).join('\n'), /ci-green needs/);
   assert.match(problemsOf('ci.yml', ci.replace('      checks: read\n', '')).join('\n'), /coderabbit job does not hold checks: read/);
-  assert.match(problemsOf('ci.yml', ci.replace('sha256sum -c -', 'cat')).join('\n'), /downloads the binary without checking its SHA-256/);
+  const withoutSha = (job) => problemsOf('ci.yml', ci.replace(jobBlock(ci, job), jobBlock(ci, job).replace('sha256sum -c -', 'cat'))).join('\n');
+  assert.match(withoutSha('scorecard'), /the scorecard job downloads the binary without checking its SHA-256/);
+  assert.match(withoutSha('actionlint'), /the actionlint job downloads the binary without checking its SHA-256/);
   assert.match(problemsOf('ci.yml', `${ci}\n      - run: gh workflow run audit-status.yml\n`).join('\n'), /refers to the audit-status workflow/);
 });
 
