@@ -121,3 +121,11 @@
 - 合并后门禁：selftest ok；`test/agentic-benchmark.test.mjs` 6/6；eslint 0；validate --prose ok；`npm run test:fast` **1155 tests / 1102 pass / 0 fail / 53 skipped**（293.6 s，exit 0）。
 - 清理：worktree `.worktrees/feat-eval-artifact-metrics` 已删（node_modules junction 先拆）；分支已删（was `05ad27d`）；gh-pages 仍 `c212a9f`（无站点同步内容变化，不重建）；未发版（0.2.3）。
 - 留痕：对接文档标已合并 + §6 合并记录；状态文件 `深度研究参考的结果计划指南.md` 批次表/Next Gate 补「已合并」。
+
+## 2027-01-01 · 合并 feat/hexstrike-mcp（100x mcp stdio 服务器）
+
+- merge `f61f82a`（父 `8f80c35` + `365ee98`；20 文件 +838/−4；唯一冲突 `CHANGELOG.md` 按 §7 两全：main 的 evals/agentic 行在前 + 本分支 100x mcp 行接后；预演树 `c7872b2b` exit 1）。分支 8 提交 `d82f291`→`365ee98`：`100x mcp` stdio MCP 服务器（5 只读工具 status/doctor/validate/verify_status/verify_gaps + --config + 技能注记）、官方 @modelcontextprotocol/sdk 1.32.3 客户端 e2e 证据（`evidence/mcp-sdk-e2e.{json,txt}`）、verify 台账 2 行（mcp-envelope-per-call）。
+- 合并后门禁：validate + --prose ok；定向 mcp/help/validate/claude-plugin/no-personal-paths **64/64**；eslint 0；test:fast **1169 tests / 1116 pass / 0 fail / 53 skipped**（234.2 s，exit 0）；verify status exit 0（110 holds + 5 waived，0 stale）。
+- 站点：docs/cli(.en).md 改动 → site build 49 页 + verify-static ok → gh-pages `c212a9f`→`f363c58`（首页 commands 29→30、test files 94→95、docs/cli 两页）→ verify-online **59/59**。
+- 清理：worktree `Desktop/100x/.worktrees/hexstrike-mcp` 已删（junction 先拆）；分支已删（was `365ee98`）；未发版（0.2.3）。
+- 留痕：对接文档标已合并 + §6 合并记录；状态文件 `HexStrike参考的结果计划指南.md` 批次表/Next Gate 补「已合并」。

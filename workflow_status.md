@@ -387,3 +387,16 @@
 | 清理 | worktree `.worktrees/feat-eval-artifact-metrics` 已删（junction 先拆）；分支已删（was `05ad27d`） | `git worktree list` |
 | 站点/发布 | gh-pages 未动 `c212a9f`（无站点同步内容变化）；未发版 0.2.3；Actions 仍禁 | 对接文档 §9 |
 | 留痕 | 对接文档标已合并 + §6 合并记录；状态文件 `深度研究参考的结果计划指南.md` 补「已合并」；audit-history 同轮一节 | 本提交 |
+
+---
+
+# workflow_status.md — 合并 feat/hexstrike-mcp（2027-01-01）
+
+| 项 | 状态 | 证据 |
+|---|---|---|
+| 预演 + 合并 | merge-tree 对 main `8f80c35` 树 `c7872b2b` exit 1（仅 CHANGELOG.md）→ 两全解决 → merge --no-ff **`f61f82a`**（父 `8f80c35`+`365ee98`；20 文件 +838/−4） | `git log` |
+| 合并后门禁 | validate + --prose ok；定向 64/64；eslint 0；test:fast **1169 / 1116 pass / 0 fail / 53 skip**（234.2 s）；verify status exit 0（110 holds + 5 waived，0 stale） | 本轮输出 |
+| 站点 | docs/cli 改动 → build 49 页、verify-static ok；gh-pages `c212a9f`→`f363c58`；verify-online 59/59 | 本轮输出 |
+| 清理 | worktree `Desktop/100x/.worktrees/hexstrike-mcp` 已删（junction 先拆）；分支已删（was `365ee98`） | `git worktree list` |
+| 发布 | 未发版 0.2.3；Actions 仍禁 | 对接文档 §9 |
+| 留痕 | 对接文档标已合并 + §6 合并记录；状态文件 `HexStrike参考的结果计划指南.md` 补「已合并」；audit-history 同轮一节 | 本提交 |
