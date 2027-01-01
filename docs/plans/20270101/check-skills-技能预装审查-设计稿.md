@@ -12,7 +12,7 @@
 
 ## 先对账：与 `100x-audit` 的边界
 
-`100x-audit`（分支 `feat/security-audit-mode`，未合 main）审的是**代码库或一次变更的代码安全缺陷**：每条 finding 必须给出「谁 → 输入或动作 → 越过的检查或边界 → 得到什么」的 attacker path，第二只眼由 judge 确认，报告落 `.100x/security/report.md`。
+`100x-audit`（已合 main：`317ad35` 合并 `feat/security-audit-mode`，2027-01-01）审的是**代码库或一次变更的代码安全缺陷**：每条 finding 必须给出「谁 → 输入或动作 → 越过的检查或边界 → 得到什么」的 attacker path，第二只眼由 judge 确认，报告落 `.100x/security/report.md`。
 
 本项审的是**一个 agent 技能包**：被审对象是给模型读的指令、脚本、references 与它们声明的权限和外部依赖。技能的危害不是代码里的漏洞路径，而是指令本身的行为风险（冒充、外发、静默更新、作用域外的工具调用）。
 
@@ -50,7 +50,7 @@
 
 | 选项 | 优点 | 缺点 |
 |---|---|---|
-| A 独立技能（本文档推荐的形态） | 对象清晰；可以有自己的判定与 QA 表 | 技能数 13 → 14（含未合的 audit 是 15），要过 context-budget 与路由描述避让 |
+| A 独立技能（本文档推荐的形态） | 对象清晰；可以有自己的判定与 QA 表 | 技能数 14 → 15（`100x-audit` 已合 main），要过 context-budget 与路由描述避让 |
 | B 并进 `100x-audit` 做一个模式 | 不给路由加新技能 | audit 的 finding 契约（attacker path）对技能包不成立，两种判定混一个报告 |
 | C 不做 | 零成本 | 第三方技能预装无审查流程（维持现状） |
 
