@@ -26,7 +26,7 @@
 | manifest 版本守卫（`test/manifest-versions.test.mjs`） | 6 处 plugin manifest + claude marketplace | + AGY marketplace（name / version / source.path 三个断言，该文件 2→3 个测试） |
 | shots 的 weak 检查 | tap 目标 / 小字体 / overlap / viewport meta 等 | + `contrast`：截图解码后像素采样的文字对比度（weak，不阻断） |
 | verify 台账 | 111 holds + 5 waived，0 stale | 照旧 0 stale + 新行 `contrast-on-pixels`（invariant, sampled，covers lib/pixel-contrast.mjs；ledger 已 run + mutate + sync） |
-| 测试总数 | 1216 tests（1163 pass / 53 skip）+ matrix 30 | 1217（+AGY 守围 1）+ test/pixel-contrast.test.mjs 9 例 + matrix 31 |
+| 测试总数 | 1216 tests（1163 pass / 53 skip）+ matrix 30 | 1217（+AGY 守卫 1）+ test/pixel-contrast.test.mjs 18 例 + matrix 31 |
 
 ## 1. 元信息
 
@@ -98,16 +98,16 @@
 
 | 文件 | 增/删 | 改动内容 |
 |---|---|---|
-| `lib/pixel-contrast.mjs` | 新 147 行 | `decodePng`（zlib.inflate + 5 种 scanline filter 逆运算；8-bit colorType 0/2/4/6；拒 interlace 与非 8-bit/非法 magic）、`luma` / `wcagRatio`（导出供测试）、`contrastFindings(image, boxes, {scale})`：逐 box 采样（Manhattan<90 判 glyph 剔除；ground<20% 回退全像素；median + P15 最差十分位；large=fontSize≥24 或 ≥18.66 且 weight≥700 → 3.0 否则 4.5；`median ≥ need && worst ≥ need×0.85` 过，否则 `{check:'contrast', severity:'weak', sel, text, detail}`） |
-| `lib/page-checks.mjs` | +50 行 | 新 in-page 函数 `collectContrastBoxes({fullPage})`：文本元素选择器表（h1-h6/p/li/button/a/label/td/th/blockquote/figcaption/summary/dt/dd/caption）、有直接文本子节点、可见、≥12×10、视口内（fullPage 用文档坐标 + scroll）、按字号降序、最多 16 个 |
-| `lib/matrix.mjs` | +19/−2 | snap() 在 `options.checks && measure` 时采 boxes；screenshotTo 之后 `decodePng(fs.readFileSync(shotPath))` + `contrastFindings(..., {scale: png.width / page.viewportSize().width})`；decode/finding 异常 → 一条 info finding `the contrast check could not run. ...`；findings 并入排序 |
+| `lib/pixel-contrast.mjs` | 新 131 行 | `decodePng`（zlib.inflate + 5 种 scanline filter 逆运算；8-bit colorType 2/6 = RGB/RGBA，灰度/16-bit/隔行直接拒）、`luma` / `wcagRatio`（导出供测试）、`contrastFindings(image, boxes, {scale})`：逐 box 采样（Manhattan<90 判 glyph 剔除；ground<20% 回退全像素；alpha<1 半透明墨色逐像素混合；median + P15 最差 15%；large=fontSize≥24 或 ≥18.66 且 weight≥700 → 3.0 否则 4.5；`median ≥ need && worst ≥ need×0.85` 过，否则 `{check:'contrast', severity:'weak', sel, text, detail}`） |
+| `lib/page-checks.mjs` | +75 行 | 新 in-page 函数 `collectContrastBoxes({fullPage})` 返回 `{boxes, width, skipped}`：文本元素选择器表、有直接文本子节点、可见（含祖先 opacity 0 链）、≥12×10、视口内（fullPage 用文档坐标 + scroll）、颜色解析（rgb 快路径 + 1×1 canvas 兜底 oklch 等任意 CSS 色，#010203 哨兵辨别拒绝）、按字号降序取 16 个；`width` = 截图覆盖的 CSS 宽 |
+| `lib/matrix.mjs` | +27/−2 | snap() 在 `options.checks && measure` 时采 `{boxes, width, skipped}`；screenshotTo 之后 `decodePng(fs.readFileSync(shotPath))` + `contrastFindings(..., {scale: png.width / width})`；decode/finding 异常 → 一条 info finding `the contrast check could not run. ...`；skipped>0 → 一条 info finding；findings 并入排序 |
 | `lib/commands/shots.mjs` | 1 行 | usage 的 Weak 枚举加 "low text contrast on the rendered ground" |
 | `skills/100x/references/shots.md` | 1 行 | Weak 行加 "text contrast under the WCAG line (4.5:1 body, 3:1 large) on the ground the screenshot shows" |
 | `plugins/100x/skills/100x/references/shots.md` | 1 行 | `build-claude-plugin.mjs` 重建副本（`--check` current） |
-| `test/pixel-contrast.test.mjs` | 新 9 例 | decode 往返、4 种 filter + mixed filter、junk 拒绝、黑白/灰灰、large 3:1 vs body 4.5、skip 条件、glyph 剔除、worst-decile 分支、ratio 常量 |
-| `test/fixtures/low-contrast.html` | 新 fixture | #b0b0b0 16px 段落在 #fff 上（2.17:1）+ #111 28px 标题（通过） |
-| `test/matrix.test.mjs` | +13 行 | browser 测试：low-contrast.html 恰 1 条 contrast weak finding（text 前缀/`body text needs 4.5:1`）；clean.html 0 条 |
-| `verify/ledger.tsv` + `verify/history.tsv` + `verify/red/contrast-on-pixels.txt` + `verify/mutation/contrast-on-pixels.txt` | 新行 + add/run/mutate/sync 记录 | 新行 `contrast-on-pixels`（invariant, sampled, command `node --test test/pixel-contrast.test.mjs`, covers lib/pixel-contrast.mjs）；mutate 172/273 = 63% killed，red 文件由 mutate 生成 |
+| `test/pixel-contrast.test.mjs` | 新 18 例 | decode 往返、4 种 filter + mixed、junk 拒绝、黑白/灰灰、large 3:1 vs body 4.5、skip 条件、glyph 剔除、worst-decile 分支、gamma 中点、彩色通道、scale≠1、全 glyph 回退、0.85 容差、bold 14px 仍 body、median 方向、半透明墨色、灰度 PNG 拒绝 |
+| `test/fixtures/low-contrast.html` + `test/fixtures/overflow-wide.html` | 新 fixture ×2 | low-contrast：#b0b0b0 16px 段落在 #fff 上（2.17:1）+ #111 28px 标题（通过）+ `.ghost` 透明祖先下白字（必须不量）；overflow-wide：390 视口 + left:420/600px 的 #444 暗块（fullPage 溢出映射） |
+| `test/matrix.test.mjs` | +25 行 | browser 测试 ×2：low-contrast.html @390x844@3 恰 1 条 contrast weak finding（text 前缀/`body text needs 4.5:1`）、clean.html 0 条；overflow-wide.html fullPage@3 0 条 contrast（scale 正确才成立） |
+| `verify/ledger.tsv` + `verify/history.tsv` + `verify/red/contrast-on-pixels.txt` + `verify/mutation/contrast-on-pixels.txt` | 新行 + add/run/mutate/sync 记录 | 新行 `contrast-on-pixels`（invariant, sampled, command `node --test test/pixel-contrast.test.mjs`, covers lib/pixel-contrast.mjs）；mutate 207/285 = 72.6% killed，red 文件由 mutate 生成 |
 
 - 不含本对接文档 commit；不含任何其它文件。
 - 删除：0（纯增量）。
@@ -178,7 +178,7 @@
 
 第 2 轮复验（原 Critic 代理，head=`b2248b9`）：**Approve**。逐项确认 F1（exit 0、0 stale、ledger/history 哈希与 review.mjs 终文本一致）、F6/F7（新文本逐项）、F4/F8（name/path/断言 3/3 pass）、F2/F3（中英等价 + .grok-plugin/）、F5/F9（§10 记录）、F10（shortstat 一致）；确认未越界（新增仅修复轮允许的 2 个台账文件）。**残留 UNVERIFIED（不阻塞）**：`plugins/100x` 没有根 `plugin.json`（只有 `.claude-plugin/plugin.json`），AGY 是否认这个插件目录位置待发版前核实。
 
-**B-P2-3 最小实验（不入仓）**：`%TEMP%\demolab-contrast-exp\exp.mjs`（Playwright 截图 → 进程内 PNG 解码（zlib+5 种 filter，无 sharp）→ 文字框内剔除近 fg 色像素 → 采样背景算 WCAG 对比度；分档 3.0/4.5、median + P15、bg luma std，参数照 demolab `checkPixelContrast`）：
+**B-P2-3 最小实验（不入仓）**：`%TEMP%\demolab-contrast-exp\exp.mjs`（Playwright 截图 → 进程内 PNG 解码（zlib+5 种 filter，无 sharp）→ 文字框内剔除近 fg 色像素 → 采样背景算 WCAG 对比度；分档 3.0/4.5、median + P15，参数照 demolab `checkPixelContrast`；bg luma std 在实验里只打印、不参与判定——实现同样未采用，见 §10.6）：
 
 - `good.html`（#111 on #FFF）：2/2 PASS（h1 med=18.88、p med=6.85，bgStd=0）
 - `bad.html`（中灰字压渐变）：2/2 FAIL（h1 med=1.78<3、p med=1.6<4.5）——真阳性
@@ -187,12 +187,21 @@
 
 **B-P2-3 L2 代码批（`5ccd18c`）验收**：
 
-- `node --test test/pixel-contrast.test.mjs` → **9 pass / 0 fail**（decode 往返 / 4 种 filter + mixed / junk 拒绝 / 黑白·灰灰 / large 3:1 vs body 4.5 / skip / glyph 剔除 / worst-decile 分支 / ratio 常数）
-- `node --test test/matrix.test.mjs`（**真浏览器全量**）→ **30 pass / 0 fail**（133.6s）——新 contrast browser 测试（low-contrast.html 恰 1 条 weak contrast finding；clean.html 0 条）与全部既有 shots 测试（clean standard matrix totals {0,0,0}、contact-sheet 自扫 clean、--no-checks 等）同绿
-- `node bin/100x.mjs verify add/run/mutate/sync contrast-on-pixels` → 行状态 **holds**（invariant, sampled, covers lib/pixel-contrast.mjs, command `node --test test/pixel-contrast.test.mjs`）；`verify mutate` 172/273 = **63% killed**；`verify status` → exit 0
+- `node --test test/pixel-contrast.test.mjs` → **18 pass / 0 fail**（decode 往返 / 4 种 filter + mixed / junk 拒绝 / 黑白·灰灰 / large 3:1 vs body 4.5 / skip / glyph 剔除 / worst-decile 分支 / gamma 中点 / 彩色通道 / scale≠1 / 全 glyph 回退 / 0.85 容差 / bold 14px 仍 body / median 方向 / 半透明墨色 / 灰度 PNG 拒绝——后 9 例为 Critic 第 2 轮补）
+- `node --test test/matrix.test.mjs`（**真浏览器全量**）→ **31 pass / 0 fail**（含 2 条 contrast browser 测试：low-contrast.html @390x844@3 恰 1 条 weak finding（透明祖先下文字不量）、overflow-wide.html fullPage@3 溢出页 0 条误报；其余 30 条既有 shots 测试同绿）
+- `node bin/100x.mjs verify add/run/mutate/sync contrast-on-pixels` → 行状态 **holds**（invariant, sampled, covers lib/pixel-contrast.mjs, command `node --test test/pixel-contrast.test.mjs`）；`verify mutate` 207/285 = **72.6% killed**（Critic 第 2 轮前 172/273 = 63%）；`verify status` → exit 0
 - `node bin/100x.mjs validate --prose` → ok；`npx eslint` 改动文件 → 0；`node scripts/build-claude-plugin.mjs --check` → current（plugins/100x 副本已重建）
 - 实验归档：`%TEMP%\demolab-contrast-exp\`（exp.mjs + good.html + bad.html，不入仓）
-- Critic 第 2 轮（只读子代理，2027-01-02）：（待填）
+- **Critic 第 2 轮**（只读子代理，2027-01-02）：**Request Changes**（2 MAJOR + 4 MINOR + 3 NOTE）→ 全部处置：
+  - G1 MAJOR：`scale = png.width / viewportSize().width` 在两种真实形态错——fullPage + 横向溢出（PNG 宽 = 内容宽×dpr）与缺 viewport meta 的手机（布局宽 980）。修：`collectContrastBoxes` 回传 `width`（fullPage：`max(scrollWidth, innerWidth)`；否则 `innerWidth`），scale = `png.width / width`；faded 测试改 @3 dpr、新增 overflow-wide fullPage 测试、单测补 scale≠1。
+  - G2 MAJOR（范围）：批准口径提到的 bg luma std / busy 背景未实现。处置：**有意裁剪并留痕**——实验里 std 只打印不参与 pass/fail，实现与判定一致（median + P15 + 0.85）；见本节与 §10.6。
+  - G3 MINOR：decodePng 收 colorType 0/4 却按 RGB 读 → CHANNELS 只留 `{2:3, 6:4}`（灰度 PNG 直接拒），补测试。
+  - G4 MINOR：只查自身 opacity（祖先 opacity:0 下隐形字出 1:1 假 finding）→ 向上走祖先查 opacity 0；fixture 加 `.ghost` 元素钉子。
+  - G5 MINOR：oklch 静默丢弃 + alpha 忽略 → 页内 1×1 canvas 解析任意 CSS 颜色（#010203 哨兵辨别拒绝，实测 oklch→[50,117,180]）；alpha<1 按墨色在该像素上的混合逐像素算；解析不了的 box 计入 skipped 并发一条 info finding。
+  - G6 MINOR：mutate survivors 里的真 gap → 补 9 条单测（上列）；mutate 63%→72.6%。
+  - G7 NOTE：「weakest decile」→「weakest 15%」。
+  - G8 NOTE：worktree dirty 的文档已随 `3878ab8` 提交；G9 NOTE：ledger covers 仍只 lib/pixel-contrast.mjs（接缝在 matrix/page-checks，已由 2 条 browser 测试覆盖；matrix.mjs 本有 waived 行）。
+  - 复验：（待填）
 
 ## 6. 合并步骤
 
@@ -218,7 +227,7 @@ node bin/100x.mjs validate --prose                    # 期望 validate ok. pros
 node scripts/harnesses-docs.mjs --check               # 期望 The harness page and the README section match the table.
 node scripts/build-claude-plugin.mjs --check          # 期望 plugins/100x is current
 node --test test/manifest-versions.test.mjs           # 期望 3 pass
-node --test test/pixel-contrast.test.mjs              # 期望 9 pass
+node --test test/pixel-contrast.test.mjs              # 期望 18 pass
 node --test test/review.test.mjs test/review-run.test.mjs test/rounds.test.mjs   # 期望 78 pass
 node bin/100x.mjs verify status                       # 期望 exit 0（0 stale）
 ```
@@ -281,7 +290,7 @@ merge-tree exit=0
 3. **AGY marketplace schema 无官方文档**：结构照 demolab 同名文件；`category: "Developer Tools"` 是 demolab 原值（同仓其它清单用 Productivity/workflow，AGY 是否枚举未验证）；`source.path` 已按仓库规则改指 `./plugins/100x`（demolab 因根目录只有 skills 才写 `./`；100x 根目录有 `bin/`，`docs/contributing.md:37` 明文点过「绝不要把 claude.ai 市场条目的 source 指向仓库根」的坑）；`plugins/100x` 没有根 `plugin.json`（只有 `.claude-plugin/plugin.json`），AGY 是否认这个位置待发版前核实（Critic 复验确认的残留 UNVERIFIED）。
 4. **verify 台账联动**：本次改 `lib/review.mjs` 一行触发 covering 的 5 行 stale，已 run+sync（`b2248b9`，ledger 5 行 + history +10）。**合并后任何再动 `lib/review.mjs`（或解决冲突时重排其字节）的改动都要在最后重跑 `verify status`，必要时再 run+sync**——sync 后再动 covered 文件会重新 stale。
 5. **judge rubric 第 9 条为 prompt 文本变更**：judge 此后会多报「template tells」类 minor finding（12 项 tells，`minor` 是 SEVERITIES 词表内词）；对既有 judge 流程属可预期增量噪音，triage 按需忽略。
-6. **B-P2-3 已实现（L2 批）与其边界**：像素对比度检查为 weak 级只报告（不进 `--fail-on-broken`）；每 state 最多量 16 个文本框（字号降序，取视口内；full-page 时取文档坐标）；glyph 像素剔除阈值 Manhattan 90、ground<20% 回退全像素、0.85 最差十分位容差为 demolab 参数（照抄参数设计、代码重写）；busy 照片背景上的误报是主要噪音源（weak 不阻断即可忽略）；每 state 多一次整屏 PNG 解码（几十~几百 ms；`--no-checks` 时零开销）；`verify mutate contrast-on-pixels` 63% killed（172/273），survivors 是常量 ±1 类等价编辑与未测色彩类型边界（colorType 0/4 的灰度读取路径未测——真实 Playwright 截图不走那两种）；`decodePng` 只支持 8-bit 非隔行（非此形状直接抛出→info finding）。
+6. **B-P2-3 已实现（L2 批）与其边界**：像素对比度检查为 weak 级只报告（不进 `--fail-on-broken`）；每 state 最多量 16 个文本框（字号降序；视口盒按当前视口坐标，full-page 用文档坐标）；**scale 从截图本身读**（`png.width / 该截图覆盖的 CSS 宽`，fullPage 取 `max(scrollWidth, innerWidth)`），zoom-out 手机与 fullPage 横向溢出都映射正确（Critic G1 修复）；glyph 剔除阈值 Manhattan 90、ground<20% 回退全像素、0.85 最差 15%（P15）容差为 demolab 参数（照参数设计、代码重写）；**bg luma std 未进实现**（实验里它只打印不参与 pass/fail；busy 照片背景的误报照旧出 weak，忽略即可）；半透明墨色按「墨色在该像素上的混合」逐像素算，oklch 等新色彩经页内 canvas 解析，读不了颜色的 box 计入 skipped 并发一条 info；`decodePng` 只收 8-bit 非隔行 RGB/RGBA（灰度/16-bit/隔行直接拒 → info finding）；每 state 多一次整屏 PNG 解码（几十~几百 ms；`--no-checks` 零开销）；`verify mutate contrast-on-pixels` 72.6% killed（207/285），survivors 是常量 ±1 类等价编辑。
 7. **`docs/harnesses.md:48` Antigravity 行「没有出处说明」本次未动**：该列语义是「技能调用形式」（slash/dollar/…），`agy plugin install` 是插件安装不是调用形式，故未改 `lib/apps.mjs`（改了会破坏 callDoc 的语义）。Grok 安装命令未列（不在 B0 批准范围；清单句已含 `.grok-plugin/`）。
 8. **本分支没做**：README.md 的安装节未动（README 由仓外 spec 生成，spec 改动超本分支范围）；`plugins/100x/README.md` 未动（Claude 插件安装说明已在那）；站点未重建（§9）。
 

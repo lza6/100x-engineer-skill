@@ -1,114 +1,91 @@
 $ node --test test/pixel-contrast.test.mjs
 mutate contrast-on-pixels
 files lib/pixel-contrast.mjs
-planted 273 edits, every one this command can make here.
-killed    172. The check failed on a planted defect.
-survived  101. The check passed with the defect in place.
+planted 285 edits, every one this command can make here.
+killed    207. The check failed on a planted defect.
+survived  78. The check passed with the defect in place.
 invalid   0. The edit left code that does not parse, so it was not run.
-score     172 of 273 caught of the defects that ran, 63%.
+score     207 of 285 caught of the defects that ran, 72.6%.
 
 survivors. Each is a defect the check did not notice.
-  lib/pixel-contrast.mjs:6  number: 0 becomes 1
-  lib/pixel-contrast.mjs:6  number: 1 becomes 0
-  lib/pixel-contrast.mjs:6  number: 4 becomes 5
-  lib/pixel-contrast.mjs:6  number: 2 becomes 3
-  lib/pixel-contrast.mjs:6  number: 6 becomes 7
-  lib/pixel-contrast.mjs:6  number: 4 becomes 5
-  lib/pixel-contrast.mjs:11  operand: delete buf.length < 8 ||
-  lib/pixel-contrast.mjs:11  compare: < becomes <=
-  lib/pixel-contrast.mjs:11  number: 8 becomes 9
-  lib/pixel-contrast.mjs:13  number: 0 becomes 1
+  lib/pixel-contrast.mjs:8  number: 6 becomes 7
+  lib/pixel-contrast.mjs:8  number: 4 becomes 5
+  lib/pixel-contrast.mjs:12  operand: delete buf.length < 8 ||
+  lib/pixel-contrast.mjs:12  compare: < becomes <=
+  lib/pixel-contrast.mjs:12  number: 8 becomes 9
   lib/pixel-contrast.mjs:14  number: 0 becomes 1
   lib/pixel-contrast.mjs:15  number: 0 becomes 1
-  lib/pixel-contrast.mjs:16  number: 1 becomes 0
-  lib/pixel-contrast.mjs:17  number: 0 becomes 1
-  lib/pixel-contrast.mjs:19  arithmetic: + becomes -
-  lib/pixel-contrast.mjs:19  number: 8 becomes 9
-  lib/pixel-contrast.mjs:19  compare: <= becomes <
-  lib/pixel-contrast.mjs:22  number: 8 becomes 9
-  lib/pixel-contrast.mjs:29  condition: type === 'IDAT' becomes true
-  lib/pixel-contrast.mjs:30  condition: type === 'IEND' becomes true
-  lib/pixel-contrast.mjs:30  condition: type === 'IEND' becomes false
-  lib/pixel-contrast.mjs:30  compare: === becomes !==
-  lib/pixel-contrast.mjs:30  word: 'IEND' becomes 'latin1'
-  lib/pixel-contrast.mjs:30  word: 'IEND' becomes 'IHDR'
-  lib/pixel-contrast.mjs:30  word: 'IEND' becomes 'IDAT'
-  lib/pixel-contrast.mjs:30  word: 'IEND' becomes 'contrast'
-  lib/pixel-contrast.mjs:30  word: 'IEND' becomes 'weak'
-  lib/pixel-contrast.mjs:34  operand: delete || !channels
-  lib/pixel-contrast.mjs:34  operand: delete || interlace !== 0
-  lib/pixel-contrast.mjs:34  logic: || becomes &&
-  lib/pixel-contrast.mjs:38  compare: < becomes <=
-  lib/pixel-contrast.mjs:43  compare: < becomes <=
-  lib/pixel-contrast.mjs:46  number: 0 becomes 1
-  lib/pixel-contrast.mjs:46  compare: >= becomes >
-  lib/pixel-contrast.mjs:46  number: 0 becomes 1
-  lib/pixel-contrast.mjs:52  arithmetic: - becomes +
-  lib/pixel-contrast.mjs:55  arithmetic: - becomes +
-  lib/pixel-contrast.mjs:56  compare: <= becomes <
-  lib/pixel-contrast.mjs:56  compare: <= becomes <
-  lib/pixel-contrast.mjs:56  compare: <= becomes <
-  lib/pixel-contrast.mjs:66  compare: <= becomes <
-  lib/pixel-contrast.mjs:66  arithmetic: / becomes *
-  lib/pixel-contrast.mjs:66  number: 12.92 becomes 13.92
-  lib/pixel-contrast.mjs:66  number: 2.4 becomes 3.4
-  lib/pixel-contrast.mjs:70  arithmetic: - becomes +
-  lib/pixel-contrast.mjs:70  number: 1 becomes 0
-  lib/pixel-contrast.mjs:70  number: 0 becomes 1
-  lib/pixel-contrast.mjs:70  arithmetic: - becomes +
-  lib/pixel-contrast.mjs:70  number: 1 becomes 0
-  lib/pixel-contrast.mjs:71  arithmetic: * becomes /
-  lib/pixel-contrast.mjs:71  number: 10 becomes 11
-  lib/pixel-contrast.mjs:71  arithmetic: / becomes *
-  lib/pixel-contrast.mjs:71  number: 10 becomes 11
-  lib/pixel-contrast.mjs:74  number: 90 becomes 91
-  lib/pixel-contrast.mjs:81  number: 0 becomes 1
-  lib/pixel-contrast.mjs:81  arithmetic: * becomes /
-  lib/pixel-contrast.mjs:82  number: 0 becomes 1
-  lib/pixel-contrast.mjs:82  arithmetic: * becomes /
-  lib/pixel-contrast.mjs:83  arithmetic: * becomes /
+  lib/pixel-contrast.mjs:16  number: 0 becomes 1
+  lib/pixel-contrast.mjs:17  number: 1 becomes 0
+  lib/pixel-contrast.mjs:18  number: 0 becomes 1
+  lib/pixel-contrast.mjs:20  arithmetic: + becomes -
+  lib/pixel-contrast.mjs:20  number: 8 becomes 9
+  lib/pixel-contrast.mjs:20  compare: <= becomes <
+  lib/pixel-contrast.mjs:23  number: 8 becomes 9
+  lib/pixel-contrast.mjs:30  condition: type === 'IDAT' becomes true
+  lib/pixel-contrast.mjs:31  condition: type === 'IEND' becomes true
+  lib/pixel-contrast.mjs:31  condition: type === 'IEND' becomes false
+  lib/pixel-contrast.mjs:31  compare: === becomes !==
+  lib/pixel-contrast.mjs:31  word: 'IEND' becomes 'latin1'
+  lib/pixel-contrast.mjs:31  word: 'IEND' becomes 'IHDR'
+  lib/pixel-contrast.mjs:31  word: 'IEND' becomes 'IDAT'
+  lib/pixel-contrast.mjs:31  word: 'IEND' becomes 'contrast'
+  lib/pixel-contrast.mjs:31  word: 'IEND' becomes 'weak'
+  lib/pixel-contrast.mjs:35  operand: delete || interlace !== 0
+  lib/pixel-contrast.mjs:39  compare: < becomes <=
+  lib/pixel-contrast.mjs:44  compare: < becomes <=
+  lib/pixel-contrast.mjs:47  number: 0 becomes 1
+  lib/pixel-contrast.mjs:47  compare: >= becomes >
+  lib/pixel-contrast.mjs:47  number: 0 becomes 1
+  lib/pixel-contrast.mjs:53  arithmetic: - becomes +
+  lib/pixel-contrast.mjs:56  arithmetic: - becomes +
+  lib/pixel-contrast.mjs:57  compare: <= becomes <
+  lib/pixel-contrast.mjs:57  compare: <= becomes <
+  lib/pixel-contrast.mjs:57  compare: <= becomes <
+  lib/pixel-contrast.mjs:67  compare: <= becomes <
+  lib/pixel-contrast.mjs:67  arithmetic: / becomes *
+  lib/pixel-contrast.mjs:67  number: 12.92 becomes 13.92
+  lib/pixel-contrast.mjs:71  arithmetic: - becomes +
+  lib/pixel-contrast.mjs:71  number: 1 becomes 0
+  lib/pixel-contrast.mjs:71  number: 0 becomes 1
+  lib/pixel-contrast.mjs:71  arithmetic: - becomes +
+  lib/pixel-contrast.mjs:71  number: 1 becomes 0
+  lib/pixel-contrast.mjs:75  number: 90 becomes 91
+  lib/pixel-contrast.mjs:83  number: 0 becomes 1
+  lib/pixel-contrast.mjs:84  number: 0 becomes 1
   lib/pixel-contrast.mjs:84  arithmetic: * becomes /
-  lib/pixel-contrast.mjs:85  operand: delete || y1 - y0 < 4
-  lib/pixel-contrast.mjs:85  arithmetic: - becomes +
-  lib/pixel-contrast.mjs:85  compare: < becomes <=
-  lib/pixel-contrast.mjs:85  number: 4 becomes 5
-  lib/pixel-contrast.mjs:85  arithmetic: - becomes +
-  lib/pixel-contrast.mjs:85  compare: < becomes <=
-  lib/pixel-contrast.mjs:85  number: 4 becomes 5
-  lib/pixel-contrast.mjs:89  number: 0 becomes 1
-  lib/pixel-contrast.mjs:90  compare: < becomes <=
-  lib/pixel-contrast.mjs:91  arithmetic: + becomes -
-  lib/pixel-contrast.mjs:92  compare: < becomes <=
-  lib/pixel-contrast.mjs:93  number: 1 becomes 0
+  lib/pixel-contrast.mjs:86  arithmetic: * becomes /
+  lib/pixel-contrast.mjs:87  operand: delete || y1 - y0 < 4
+  lib/pixel-contrast.mjs:87  arithmetic: - becomes +
+  lib/pixel-contrast.mjs:87  compare: < becomes <=
+  lib/pixel-contrast.mjs:87  number: 4 becomes 5
+  lib/pixel-contrast.mjs:87  arithmetic: - becomes +
+  lib/pixel-contrast.mjs:87  compare: < becomes <=
+  lib/pixel-contrast.mjs:87  number: 4 becomes 5
+  lib/pixel-contrast.mjs:91  number: 0 becomes 1
+  lib/pixel-contrast.mjs:93  compare: < becomes <=
+  lib/pixel-contrast.mjs:95  compare: < becomes <=
   lib/pixel-contrast.mjs:95  arithmetic: + becomes -
-  lib/pixel-contrast.mjs:95  number: 1 becomes 0
-  lib/pixel-contrast.mjs:96  arithmetic: + becomes -
-  lib/pixel-contrast.mjs:96  number: 2 becomes 3
-  lib/pixel-contrast.mjs:97  arithmetic: - becomes +
-  lib/pixel-contrast.mjs:97  arithmetic: - becomes +
-  lib/pixel-contrast.mjs:97  arithmetic: - becomes +
-  lib/pixel-contrast.mjs:97  compare: < becomes <=
-  lib/pixel-contrast.mjs:103  condition: ground.length < total * 0.2 becomes false
-  lib/pixel-contrast.mjs:103  compare: < becomes <=
-  lib/pixel-contrast.mjs:104  number: 0 becomes 1
-  lib/pixel-contrast.mjs:105  compare: < becomes <=
-  lib/pixel-contrast.mjs:106  arithmetic: * becomes /
-  lib/pixel-contrast.mjs:106  arithmetic: + becomes -
-  lib/pixel-contrast.mjs:106  arithmetic: * becomes /
-  lib/pixel-contrast.mjs:107  compare: < becomes <=
-  lib/pixel-contrast.mjs:107  arithmetic: + becomes -
-  lib/pixel-contrast.mjs:107  number: 1 becomes 0
-  lib/pixel-contrast.mjs:107  arithmetic: + becomes -
-  lib/pixel-contrast.mjs:107  number: 2 becomes 3
-  lib/pixel-contrast.mjs:110  arithmetic: - becomes +
-  lib/pixel-contrast.mjs:111  compare: >= becomes >
-  lib/pixel-contrast.mjs:111  number: 24 becomes 25
-  lib/pixel-contrast.mjs:111  compare: >= becomes >
-  lib/pixel-contrast.mjs:111  logic: && becomes ||
-  lib/pixel-contrast.mjs:113  number: 0.5 becomes 1.5
-  lib/pixel-contrast.mjs:117  compare: >= becomes >
-  lib/pixel-contrast.mjs:117  compare: >= becomes >
-  lib/pixel-contrast.mjs:117  arithmetic: * becomes /
+  lib/pixel-contrast.mjs:95  number: 2 becomes 3
+  lib/pixel-contrast.mjs:98  number: 0 becomes 1
+  lib/pixel-contrast.mjs:102  operand: delete opaque &&
+  lib/pixel-contrast.mjs:102  arithmetic: - becomes +
+  lib/pixel-contrast.mjs:102  arithmetic: - becomes +
+  lib/pixel-contrast.mjs:102  arithmetic: - becomes +
+  lib/pixel-contrast.mjs:102  compare: < becomes <=
+  lib/pixel-contrast.mjs:105  arithmetic: * becomes /
+  lib/pixel-contrast.mjs:105  arithmetic: * becomes /
+  lib/pixel-contrast.mjs:105  arithmetic: * becomes /
+  lib/pixel-contrast.mjs:110  operand: delete opaque &&
+  lib/pixel-contrast.mjs:110  compare: < becomes <=
+  lib/pixel-contrast.mjs:111  number: 0 becomes 1
+  lib/pixel-contrast.mjs:114  arithmetic: - becomes +
+  lib/pixel-contrast.mjs:115  compare: >= becomes >
+  lib/pixel-contrast.mjs:115  number: 24 becomes 25
+  lib/pixel-contrast.mjs:115  compare: >= becomes >
+  lib/pixel-contrast.mjs:117  number: 0.5 becomes 1.5
+  lib/pixel-contrast.mjs:121  compare: >= becomes >
+  lib/pixel-contrast.mjs:121  compare: >= becomes >
 
 next. Read each survivor: is it a gap in the check, or an edit that changes nothing? For a gap, add a case that fails with that defect in, then run this again. --min <percent> makes a lower score exit 1.
 
@@ -118,276 +95,288 @@ Edits are single and come from a fixed list, so a defect that needs two is not m
 The automatic edits read JavaScript and TypeScript. --edits takes a list of edits for any other language.
 
 every defect
-  survived  lib/pixel-contrast.mjs:6  number: 0 becomes 1
-  survived  lib/pixel-contrast.mjs:6  number: 1 becomes 0
-  killed    lib/pixel-contrast.mjs:6  number: 2 becomes 3. exit 1
-  killed    lib/pixel-contrast.mjs:6  number: 3 becomes 4. exit 1
-  survived  lib/pixel-contrast.mjs:6  number: 4 becomes 5
-  survived  lib/pixel-contrast.mjs:6  number: 2 becomes 3
-  survived  lib/pixel-contrast.mjs:6  number: 6 becomes 7
-  survived  lib/pixel-contrast.mjs:6  number: 4 becomes 5
-  killed    lib/pixel-contrast.mjs:11  condition: buf.length < 8 || buf.readUInt32BE(0) !== 0x89504e47 becomes true. exit 1
-  killed    lib/pixel-contrast.mjs:11  condition: buf.length < 8 || buf.readUInt32BE(0) !== 0x89504e47 becomes false. exit 1
-  survived  lib/pixel-contrast.mjs:11  operand: delete buf.length < 8 ||
-  killed    lib/pixel-contrast.mjs:11  operand: delete || buf.readUInt32BE(0) !== 0x89504e47. exit 1
-  survived  lib/pixel-contrast.mjs:11  compare: < becomes <=
-  survived  lib/pixel-contrast.mjs:11  number: 8 becomes 9
-  killed    lib/pixel-contrast.mjs:11  logic: || becomes &&. exit 1
-  killed    lib/pixel-contrast.mjs:11  number: 0 becomes 1. exit 1
-  killed    lib/pixel-contrast.mjs:11  compare: !== becomes ===. exit 1
-  killed    lib/pixel-contrast.mjs:11  throw: delete throw new Error('not a PNG');. exit 1
-  killed    lib/pixel-contrast.mjs:11  throw: throw new Error('not a PNG'); becomes return buf;. exit 1
-  killed    lib/pixel-contrast.mjs:12  number: 8 becomes 9. exit 1
-  survived  lib/pixel-contrast.mjs:13  number: 0 becomes 1
+  killed    lib/pixel-contrast.mjs:8  number: 2 becomes 3. exit 1
+  killed    lib/pixel-contrast.mjs:8  number: 3 becomes 4. exit 1
+  survived  lib/pixel-contrast.mjs:8  number: 6 becomes 7
+  survived  lib/pixel-contrast.mjs:8  number: 4 becomes 5
+  killed    lib/pixel-contrast.mjs:12  condition: buf.length < 8 || buf.readUInt32BE(0) !== 0x89504e47 becomes true. exit 1
+  killed    lib/pixel-contrast.mjs:12  condition: buf.length < 8 || buf.readUInt32BE(0) !== 0x89504e47 becomes false. exit 1
+  survived  lib/pixel-contrast.mjs:12  operand: delete buf.length < 8 ||
+  killed    lib/pixel-contrast.mjs:12  operand: delete || buf.readUInt32BE(0) !== 0x89504e47. exit 1
+  survived  lib/pixel-contrast.mjs:12  compare: < becomes <=
+  survived  lib/pixel-contrast.mjs:12  number: 8 becomes 9
+  killed    lib/pixel-contrast.mjs:12  logic: || becomes &&. exit 1
+  killed    lib/pixel-contrast.mjs:12  number: 0 becomes 1. exit 1
+  killed    lib/pixel-contrast.mjs:12  compare: !== becomes ===. exit 1
+  killed    lib/pixel-contrast.mjs:12  throw: delete throw new Error('not a PNG');. exit 1
+  killed    lib/pixel-contrast.mjs:12  throw: throw new Error('not a PNG'); becomes return buf;. exit 1
+  killed    lib/pixel-contrast.mjs:13  number: 8 becomes 9. exit 1
   survived  lib/pixel-contrast.mjs:14  number: 0 becomes 1
   survived  lib/pixel-contrast.mjs:15  number: 0 becomes 1
-  survived  lib/pixel-contrast.mjs:16  number: 1 becomes 0
-  survived  lib/pixel-contrast.mjs:17  number: 0 becomes 1
-  killed    lib/pixel-contrast.mjs:19  condition: pos + 8 <= buf.length becomes false. exit 1
-  survived  lib/pixel-contrast.mjs:19  arithmetic: + becomes -
-  survived  lib/pixel-contrast.mjs:19  number: 8 becomes 9
-  survived  lib/pixel-contrast.mjs:19  compare: <= becomes <
-  killed    lib/pixel-contrast.mjs:21  word: 'latin1' becomes 'IHDR'. exit 1
-  killed    lib/pixel-contrast.mjs:21  word: 'latin1' becomes 'IDAT'. exit 1
-  killed    lib/pixel-contrast.mjs:21  word: 'latin1' becomes 'IEND'. exit 1
-  killed    lib/pixel-contrast.mjs:21  word: 'latin1' becomes 'contrast'. exit 1
-  killed    lib/pixel-contrast.mjs:21  word: 'latin1' becomes 'weak'. exit 1
-  killed    lib/pixel-contrast.mjs:21  arithmetic: + becomes -. exit 1
-  killed    lib/pixel-contrast.mjs:21  number: 4 becomes 5. exit 1
-  killed    lib/pixel-contrast.mjs:21  arithmetic: + becomes -. exit 1
-  killed    lib/pixel-contrast.mjs:21  number: 8 becomes 9. exit 1
+  survived  lib/pixel-contrast.mjs:16  number: 0 becomes 1
+  survived  lib/pixel-contrast.mjs:17  number: 1 becomes 0
+  survived  lib/pixel-contrast.mjs:18  number: 0 becomes 1
+  killed    lib/pixel-contrast.mjs:20  condition: pos + 8 <= buf.length becomes false. exit 1
+  survived  lib/pixel-contrast.mjs:20  arithmetic: + becomes -
+  survived  lib/pixel-contrast.mjs:20  number: 8 becomes 9
+  survived  lib/pixel-contrast.mjs:20  compare: <= becomes <
+  killed    lib/pixel-contrast.mjs:22  word: 'latin1' becomes 'IHDR'. exit 1
+  killed    lib/pixel-contrast.mjs:22  word: 'latin1' becomes 'IDAT'. exit 1
+  killed    lib/pixel-contrast.mjs:22  word: 'latin1' becomes 'IEND'. exit 1
+  killed    lib/pixel-contrast.mjs:22  word: 'latin1' becomes 'contrast'. exit 1
+  killed    lib/pixel-contrast.mjs:22  word: 'latin1' becomes 'weak'. exit 1
+  killed    lib/pixel-contrast.mjs:22  arithmetic: + becomes -. exit 1
+  killed    lib/pixel-contrast.mjs:22  number: 4 becomes 5. exit 1
   killed    lib/pixel-contrast.mjs:22  arithmetic: + becomes -. exit 1
   killed    lib/pixel-contrast.mjs:22  number: 8 becomes 9. exit 1
-  killed    lib/pixel-contrast.mjs:22  arithmetic: + becomes -. exit 1
-  survived  lib/pixel-contrast.mjs:22  number: 8 becomes 9
-  killed    lib/pixel-contrast.mjs:22  arithmetic: + becomes -. exit 1
-  killed    lib/pixel-contrast.mjs:23  condition: type === 'IHDR' becomes true. exit 1
-  killed    lib/pixel-contrast.mjs:23  condition: type === 'IHDR' becomes false. exit 1
-  killed    lib/pixel-contrast.mjs:23  compare: === becomes !==. exit 1
-  killed    lib/pixel-contrast.mjs:23  word: 'IHDR' becomes 'latin1'. exit 1
-  killed    lib/pixel-contrast.mjs:23  word: 'IHDR' becomes 'IDAT'. exit 1
-  killed    lib/pixel-contrast.mjs:23  word: 'IHDR' becomes 'IEND'. exit 1
-  killed    lib/pixel-contrast.mjs:23  word: 'IHDR' becomes 'contrast'. exit 1
-  killed    lib/pixel-contrast.mjs:23  word: 'IHDR' becomes 'weak'. exit 1
-  killed    lib/pixel-contrast.mjs:24  number: 0 becomes 1. exit 1
-  killed    lib/pixel-contrast.mjs:25  number: 4 becomes 5. exit 1
-  killed    lib/pixel-contrast.mjs:26  number: 8 becomes 9. exit 1
-  killed    lib/pixel-contrast.mjs:27  number: 9 becomes 10. exit 1
-  killed    lib/pixel-contrast.mjs:28  number: 12 becomes 13. exit 1
-  survived  lib/pixel-contrast.mjs:29  condition: type === 'IDAT' becomes true
-  killed    lib/pixel-contrast.mjs:29  condition: type === 'IDAT' becomes false. exit 1
-  killed    lib/pixel-contrast.mjs:29  compare: === becomes !==. exit 1
-  killed    lib/pixel-contrast.mjs:29  word: 'IDAT' becomes 'latin1'. exit 1
-  killed    lib/pixel-contrast.mjs:29  word: 'IDAT' becomes 'IHDR'. exit 1
-  killed    lib/pixel-contrast.mjs:29  word: 'IDAT' becomes 'IEND'. exit 1
-  killed    lib/pixel-contrast.mjs:29  word: 'IDAT' becomes 'contrast'. exit 1
-  killed    lib/pixel-contrast.mjs:29  word: 'IDAT' becomes 'weak'. exit 1
-  survived  lib/pixel-contrast.mjs:30  condition: type === 'IEND' becomes true
-  survived  lib/pixel-contrast.mjs:30  condition: type === 'IEND' becomes false
-  survived  lib/pixel-contrast.mjs:30  compare: === becomes !==
-  survived  lib/pixel-contrast.mjs:30  word: 'IEND' becomes 'latin1'
-  survived  lib/pixel-contrast.mjs:30  word: 'IEND' becomes 'IHDR'
-  survived  lib/pixel-contrast.mjs:30  word: 'IEND' becomes 'IDAT'
-  survived  lib/pixel-contrast.mjs:30  word: 'IEND' becomes 'contrast'
-  survived  lib/pixel-contrast.mjs:30  word: 'IEND' becomes 'weak'
-  killed    lib/pixel-contrast.mjs:31  number: 12 becomes 13. exit 1
-  killed    lib/pixel-contrast.mjs:31  arithmetic: + becomes -. exit 1
-  killed    lib/pixel-contrast.mjs:34  condition: depth !== 8 || !channels || interlace !== 0 becomes true. exit 1
-  killed    lib/pixel-contrast.mjs:34  condition: depth !== 8 || !channels || interlace !== 0 becomes false. exit 1
-  killed    lib/pixel-contrast.mjs:34  operand: delete depth !== 8 ||. exit 1
-  survived  lib/pixel-contrast.mjs:34  operand: delete || !channels
-  survived  lib/pixel-contrast.mjs:34  operand: delete || interlace !== 0
-  killed    lib/pixel-contrast.mjs:34  compare: !== becomes ===. exit 1
-  killed    lib/pixel-contrast.mjs:34  number: 8 becomes 9. exit 1
-  killed    lib/pixel-contrast.mjs:34  logic: || becomes &&. exit 1
-  survived  lib/pixel-contrast.mjs:34  logic: || becomes &&
-  killed    lib/pixel-contrast.mjs:34  compare: !== becomes ===. exit 1
-  killed    lib/pixel-contrast.mjs:34  number: 0 becomes 1. exit 1
-  killed    lib/pixel-contrast.mjs:34  throw: delete throw new Error(`unsupported PNG: depth ${depth}, color type ${colorType}, interlace ${interlace}`);. exit 1
-  killed    lib/pixel-contrast.mjs:34  throw: throw new Error(`unsupported PNG: depth ${depth}, color type ${colorType}, interlace ${interlace}`); becomes return buf;. exit 1
-  killed    lib/pixel-contrast.mjs:35  arithmetic: * becomes /. exit 1
-  killed    lib/pixel-contrast.mjs:37  arithmetic: * becomes /. exit 1
-  killed    lib/pixel-contrast.mjs:38  number: 0 becomes 1. exit 1
-  survived  lib/pixel-contrast.mjs:38  compare: < becomes <=
-  killed    lib/pixel-contrast.mjs:39  arithmetic: * becomes /. exit 1
-  killed    lib/pixel-contrast.mjs:39  arithmetic: + becomes -. exit 1
-  killed    lib/pixel-contrast.mjs:39  number: 1 becomes 0. exit 1
-  killed    lib/pixel-contrast.mjs:40  arithmetic: * becomes /. exit 1
-  killed    lib/pixel-contrast.mjs:40  arithmetic: + becomes -. exit 1
-  killed    lib/pixel-contrast.mjs:40  number: 1 becomes 0. exit 1
-  killed    lib/pixel-contrast.mjs:40  arithmetic: + becomes -. exit 1
-  killed    lib/pixel-contrast.mjs:40  number: 1 becomes 0. exit 1
-  killed    lib/pixel-contrast.mjs:40  arithmetic: + becomes -. exit 1
-  killed    lib/pixel-contrast.mjs:40  number: 1 becomes 0. exit 1
+  killed    lib/pixel-contrast.mjs:23  arithmetic: + becomes -. exit 1
+  killed    lib/pixel-contrast.mjs:23  number: 8 becomes 9. exit 1
+  killed    lib/pixel-contrast.mjs:23  arithmetic: + becomes -. exit 1
+  survived  lib/pixel-contrast.mjs:23  number: 8 becomes 9
+  killed    lib/pixel-contrast.mjs:23  arithmetic: + becomes -. exit 1
+  killed    lib/pixel-contrast.mjs:24  condition: type === 'IHDR' becomes true. exit 1
+  killed    lib/pixel-contrast.mjs:24  condition: type === 'IHDR' becomes false. exit 1
+  killed    lib/pixel-contrast.mjs:24  compare: === becomes !==. exit 1
+  killed    lib/pixel-contrast.mjs:24  word: 'IHDR' becomes 'latin1'. exit 1
+  killed    lib/pixel-contrast.mjs:24  word: 'IHDR' becomes 'IDAT'. exit 1
+  killed    lib/pixel-contrast.mjs:24  word: 'IHDR' becomes 'IEND'. exit 1
+  killed    lib/pixel-contrast.mjs:24  word: 'IHDR' becomes 'contrast'. exit 1
+  killed    lib/pixel-contrast.mjs:24  word: 'IHDR' becomes 'weak'. exit 1
+  killed    lib/pixel-contrast.mjs:25  number: 0 becomes 1. exit 1
+  killed    lib/pixel-contrast.mjs:26  number: 4 becomes 5. exit 1
+  killed    lib/pixel-contrast.mjs:27  number: 8 becomes 9. exit 1
+  killed    lib/pixel-contrast.mjs:28  number: 9 becomes 10. exit 1
+  killed    lib/pixel-contrast.mjs:29  number: 12 becomes 13. exit 1
+  survived  lib/pixel-contrast.mjs:30  condition: type === 'IDAT' becomes true
+  killed    lib/pixel-contrast.mjs:30  condition: type === 'IDAT' becomes false. exit 1
+  killed    lib/pixel-contrast.mjs:30  compare: === becomes !==. exit 1
+  killed    lib/pixel-contrast.mjs:30  word: 'IDAT' becomes 'latin1'. exit 1
+  killed    lib/pixel-contrast.mjs:30  word: 'IDAT' becomes 'IHDR'. exit 1
+  killed    lib/pixel-contrast.mjs:30  word: 'IDAT' becomes 'IEND'. exit 1
+  killed    lib/pixel-contrast.mjs:30  word: 'IDAT' becomes 'contrast'. exit 1
+  killed    lib/pixel-contrast.mjs:30  word: 'IDAT' becomes 'weak'. exit 1
+  survived  lib/pixel-contrast.mjs:31  condition: type === 'IEND' becomes true
+  survived  lib/pixel-contrast.mjs:31  condition: type === 'IEND' becomes false
+  survived  lib/pixel-contrast.mjs:31  compare: === becomes !==
+  survived  lib/pixel-contrast.mjs:31  word: 'IEND' becomes 'latin1'
+  survived  lib/pixel-contrast.mjs:31  word: 'IEND' becomes 'IHDR'
+  survived  lib/pixel-contrast.mjs:31  word: 'IEND' becomes 'IDAT'
+  survived  lib/pixel-contrast.mjs:31  word: 'IEND' becomes 'contrast'
+  survived  lib/pixel-contrast.mjs:31  word: 'IEND' becomes 'weak'
+  killed    lib/pixel-contrast.mjs:32  number: 12 becomes 13. exit 1
+  killed    lib/pixel-contrast.mjs:32  arithmetic: + becomes -. exit 1
+  killed    lib/pixel-contrast.mjs:35  condition: depth !== 8 || !channels || interlace !== 0 becomes true. exit 1
+  killed    lib/pixel-contrast.mjs:35  condition: depth !== 8 || !channels || interlace !== 0 becomes false. exit 1
+  killed    lib/pixel-contrast.mjs:35  operand: delete depth !== 8 ||. exit 1
+  killed    lib/pixel-contrast.mjs:35  operand: delete || !channels. exit 1
+  survived  lib/pixel-contrast.mjs:35  operand: delete || interlace !== 0
+  killed    lib/pixel-contrast.mjs:35  compare: !== becomes ===. exit 1
+  killed    lib/pixel-contrast.mjs:35  number: 8 becomes 9. exit 1
+  killed    lib/pixel-contrast.mjs:35  logic: || becomes &&. exit 1
+  killed    lib/pixel-contrast.mjs:35  logic: || becomes &&. exit 1
+  killed    lib/pixel-contrast.mjs:35  compare: !== becomes ===. exit 1
+  killed    lib/pixel-contrast.mjs:35  number: 0 becomes 1. exit 1
+  killed    lib/pixel-contrast.mjs:35  throw: delete throw new Error(`unsupported PNG: depth ${depth}, color type ${colorType}, interlace ${interlace}`);. exit 1
+  killed    lib/pixel-contrast.mjs:35  throw: throw new Error(`unsupported PNG: depth ${depth}, color type ${colorType}, interlace ${interlace}`); becomes return buf;. exit 1
+  killed    lib/pixel-contrast.mjs:36  arithmetic: * becomes /. exit 1
+  killed    lib/pixel-contrast.mjs:38  arithmetic: * becomes /. exit 1
+  killed    lib/pixel-contrast.mjs:39  number: 0 becomes 1. exit 1
+  survived  lib/pixel-contrast.mjs:39  compare: < becomes <=
   killed    lib/pixel-contrast.mjs:40  arithmetic: * becomes /. exit 1
   killed    lib/pixel-contrast.mjs:40  arithmetic: + becomes -. exit 1
   killed    lib/pixel-contrast.mjs:40  number: 1 becomes 0. exit 1
   killed    lib/pixel-contrast.mjs:41  arithmetic: * becomes /. exit 1
-  killed    lib/pixel-contrast.mjs:42  arithmetic: - becomes +. exit 1
-  killed    lib/pixel-contrast.mjs:43  number: 0 becomes 1. exit 1
-  survived  lib/pixel-contrast.mjs:43  compare: < becomes <=
-  killed    lib/pixel-contrast.mjs:44  compare: >= becomes >. exit 1
-  killed    lib/pixel-contrast.mjs:44  arithmetic: + becomes -. exit 1
-  killed    lib/pixel-contrast.mjs:44  arithmetic: - becomes +. exit 1
+  killed    lib/pixel-contrast.mjs:41  arithmetic: + becomes -. exit 1
+  killed    lib/pixel-contrast.mjs:41  number: 1 becomes 0. exit 1
+  killed    lib/pixel-contrast.mjs:41  arithmetic: + becomes -. exit 1
+  killed    lib/pixel-contrast.mjs:41  number: 1 becomes 0. exit 1
+  killed    lib/pixel-contrast.mjs:41  arithmetic: + becomes -. exit 1
+  killed    lib/pixel-contrast.mjs:41  number: 1 becomes 0. exit 1
+  killed    lib/pixel-contrast.mjs:41  arithmetic: * becomes /. exit 1
+  killed    lib/pixel-contrast.mjs:41  arithmetic: + becomes -. exit 1
+  killed    lib/pixel-contrast.mjs:41  number: 1 becomes 0. exit 1
+  killed    lib/pixel-contrast.mjs:42  arithmetic: * becomes /. exit 1
+  killed    lib/pixel-contrast.mjs:43  arithmetic: - becomes +. exit 1
   killed    lib/pixel-contrast.mjs:44  number: 0 becomes 1. exit 1
-  killed    lib/pixel-contrast.mjs:45  compare: > becomes >=. exit 1
-  killed    lib/pixel-contrast.mjs:45  number: 0 becomes 1. exit 1
+  survived  lib/pixel-contrast.mjs:44  compare: < becomes <=
+  killed    lib/pixel-contrast.mjs:45  compare: >= becomes >. exit 1
   killed    lib/pixel-contrast.mjs:45  arithmetic: + becomes -. exit 1
+  killed    lib/pixel-contrast.mjs:45  arithmetic: - becomes +. exit 1
   killed    lib/pixel-contrast.mjs:45  number: 0 becomes 1. exit 1
   killed    lib/pixel-contrast.mjs:46  compare: > becomes >=. exit 1
-  survived  lib/pixel-contrast.mjs:46  number: 0 becomes 1
-  killed    lib/pixel-contrast.mjs:46  logic: && becomes ||. exit 1
-  survived  lib/pixel-contrast.mjs:46  compare: >= becomes >
+  killed    lib/pixel-contrast.mjs:46  number: 0 becomes 1. exit 1
   killed    lib/pixel-contrast.mjs:46  arithmetic: + becomes -. exit 1
-  killed    lib/pixel-contrast.mjs:46  arithmetic: - becomes +. exit 1
-  survived  lib/pixel-contrast.mjs:46  number: 0 becomes 1
-  killed    lib/pixel-contrast.mjs:48  condition: filter === 1 becomes true. exit 1
-  killed    lib/pixel-contrast.mjs:48  condition: filter === 1 becomes false. exit 1
-  killed    lib/pixel-contrast.mjs:48  compare: === becomes !==. exit 1
-  killed    lib/pixel-contrast.mjs:48  number: 1 becomes 0. exit 1
-  killed    lib/pixel-contrast.mjs:49  condition: filter === 2 becomes true. exit 1
-  killed    lib/pixel-contrast.mjs:49  condition: filter === 2 becomes false. exit 1
+  killed    lib/pixel-contrast.mjs:46  number: 0 becomes 1. exit 1
+  killed    lib/pixel-contrast.mjs:47  compare: > becomes >=. exit 1
+  survived  lib/pixel-contrast.mjs:47  number: 0 becomes 1
+  killed    lib/pixel-contrast.mjs:47  logic: && becomes ||. exit 1
+  survived  lib/pixel-contrast.mjs:47  compare: >= becomes >
+  killed    lib/pixel-contrast.mjs:47  arithmetic: + becomes -. exit 1
+  killed    lib/pixel-contrast.mjs:47  arithmetic: - becomes +. exit 1
+  survived  lib/pixel-contrast.mjs:47  number: 0 becomes 1
+  killed    lib/pixel-contrast.mjs:49  condition: filter === 1 becomes true. exit 1
+  killed    lib/pixel-contrast.mjs:49  condition: filter === 1 becomes false. exit 1
   killed    lib/pixel-contrast.mjs:49  compare: === becomes !==. exit 1
-  killed    lib/pixel-contrast.mjs:49  number: 2 becomes 3. exit 1
-  killed    lib/pixel-contrast.mjs:50  condition: filter === 3 becomes true. exit 1
-  killed    lib/pixel-contrast.mjs:50  condition: filter === 3 becomes false. exit 1
+  killed    lib/pixel-contrast.mjs:49  number: 1 becomes 0. exit 1
+  killed    lib/pixel-contrast.mjs:50  condition: filter === 2 becomes true. exit 1
+  killed    lib/pixel-contrast.mjs:50  condition: filter === 2 becomes false. exit 1
   killed    lib/pixel-contrast.mjs:50  compare: === becomes !==. exit 1
-  killed    lib/pixel-contrast.mjs:50  number: 3 becomes 4. exit 1
-  killed    lib/pixel-contrast.mjs:50  arithmetic: + becomes -. exit 1
-  killed    lib/pixel-contrast.mjs:50  number: 1 becomes 0. exit 1
-  killed    lib/pixel-contrast.mjs:51  condition: filter === 4 becomes true. exit 1
-  killed    lib/pixel-contrast.mjs:51  condition: filter === 4 becomes false. exit 1
+  killed    lib/pixel-contrast.mjs:50  number: 2 becomes 3. exit 1
+  killed    lib/pixel-contrast.mjs:51  condition: filter === 3 becomes true. exit 1
+  killed    lib/pixel-contrast.mjs:51  condition: filter === 3 becomes false. exit 1
   killed    lib/pixel-contrast.mjs:51  compare: === becomes !==. exit 1
-  killed    lib/pixel-contrast.mjs:51  number: 4 becomes 5. exit 1
-  killed    lib/pixel-contrast.mjs:52  arithmetic: + becomes -. exit 1
-  survived  lib/pixel-contrast.mjs:52  arithmetic: - becomes +
-  killed    lib/pixel-contrast.mjs:53  arithmetic: - becomes +. exit 1
+  killed    lib/pixel-contrast.mjs:51  number: 3 becomes 4. exit 1
+  killed    lib/pixel-contrast.mjs:51  arithmetic: + becomes -. exit 1
+  killed    lib/pixel-contrast.mjs:51  number: 1 becomes 0. exit 1
+  killed    lib/pixel-contrast.mjs:52  condition: filter === 4 becomes true. exit 1
+  killed    lib/pixel-contrast.mjs:52  condition: filter === 4 becomes false. exit 1
+  killed    lib/pixel-contrast.mjs:52  compare: === becomes !==. exit 1
+  killed    lib/pixel-contrast.mjs:52  number: 4 becomes 5. exit 1
+  killed    lib/pixel-contrast.mjs:53  arithmetic: + becomes -. exit 1
+  survived  lib/pixel-contrast.mjs:53  arithmetic: - becomes +
   killed    lib/pixel-contrast.mjs:54  arithmetic: - becomes +. exit 1
-  survived  lib/pixel-contrast.mjs:55  arithmetic: - becomes +
-  survived  lib/pixel-contrast.mjs:56  compare: <= becomes <
-  killed    lib/pixel-contrast.mjs:56  logic: && becomes ||. exit 1
-  survived  lib/pixel-contrast.mjs:56  compare: <= becomes <
-  survived  lib/pixel-contrast.mjs:56  compare: <= becomes <
-  killed    lib/pixel-contrast.mjs:58  arithmetic: + becomes -. exit 1
-  killed    lib/pixel-contrast.mjs:58  number: 255 becomes 256. exit 1
-  killed    lib/pixel-contrast.mjs:65  arithmetic: / becomes *. exit 1
-  killed    lib/pixel-contrast.mjs:65  number: 255 becomes 256. exit 1
-  survived  lib/pixel-contrast.mjs:66  compare: <= becomes <
-  killed    lib/pixel-contrast.mjs:66  number: 0.04045 becomes 1.04045. exit 1
-  survived  lib/pixel-contrast.mjs:66  arithmetic: / becomes *
-  survived  lib/pixel-contrast.mjs:66  number: 12.92 becomes 13.92
-  killed    lib/pixel-contrast.mjs:66  arithmetic: + becomes -. exit 1
-  killed    lib/pixel-contrast.mjs:66  number: 0.055 becomes 1.055. exit 1
+  killed    lib/pixel-contrast.mjs:55  arithmetic: - becomes +. exit 1
+  survived  lib/pixel-contrast.mjs:56  arithmetic: - becomes +
+  survived  lib/pixel-contrast.mjs:57  compare: <= becomes <
+  killed    lib/pixel-contrast.mjs:57  logic: && becomes ||. exit 1
+  survived  lib/pixel-contrast.mjs:57  compare: <= becomes <
+  survived  lib/pixel-contrast.mjs:57  compare: <= becomes <
+  killed    lib/pixel-contrast.mjs:59  arithmetic: + becomes -. exit 1
+  killed    lib/pixel-contrast.mjs:59  number: 255 becomes 256. exit 1
   killed    lib/pixel-contrast.mjs:66  arithmetic: / becomes *. exit 1
-  killed    lib/pixel-contrast.mjs:66  number: 1.055 becomes 2.0549999999999997. exit 1
-  survived  lib/pixel-contrast.mjs:66  number: 2.4 becomes 3.4
-  killed    lib/pixel-contrast.mjs:68  number: 0.2126 becomes 1.2126000000000001. exit 1
-  killed    lib/pixel-contrast.mjs:68  arithmetic: * becomes /. exit 1
-  killed    lib/pixel-contrast.mjs:68  arithmetic: + becomes -. exit 1
-  killed    lib/pixel-contrast.mjs:68  number: 0.7152 becomes 1.7151999999999998. exit 1
-  killed    lib/pixel-contrast.mjs:68  arithmetic: * becomes /. exit 1
-  killed    lib/pixel-contrast.mjs:68  arithmetic: + becomes -. exit 1
-  killed    lib/pixel-contrast.mjs:68  number: 0.0722 becomes 1.0722. exit 1
-  killed    lib/pixel-contrast.mjs:68  arithmetic: * becomes /. exit 1
+  killed    lib/pixel-contrast.mjs:66  number: 255 becomes 256. exit 1
+  survived  lib/pixel-contrast.mjs:67  compare: <= becomes <
+  killed    lib/pixel-contrast.mjs:67  number: 0.04045 becomes 1.04045. exit 1
+  survived  lib/pixel-contrast.mjs:67  arithmetic: / becomes *
+  survived  lib/pixel-contrast.mjs:67  number: 12.92 becomes 13.92
+  killed    lib/pixel-contrast.mjs:67  arithmetic: + becomes -. exit 1
+  killed    lib/pixel-contrast.mjs:67  number: 0.055 becomes 1.055. exit 1
+  killed    lib/pixel-contrast.mjs:67  arithmetic: / becomes *. exit 1
+  killed    lib/pixel-contrast.mjs:67  number: 1.055 becomes 2.0549999999999997. exit 1
+  killed    lib/pixel-contrast.mjs:67  number: 2.4 becomes 3.4. exit 1
+  killed    lib/pixel-contrast.mjs:69  number: 0.2126 becomes 1.2126000000000001. exit 1
+  killed    lib/pixel-contrast.mjs:69  arithmetic: * becomes /. exit 1
   killed    lib/pixel-contrast.mjs:69  arithmetic: + becomes -. exit 1
-  killed    lib/pixel-contrast.mjs:69  number: 0.05 becomes 1.05. exit 1
-  killed    lib/pixel-contrast.mjs:69  arithmetic: / becomes *. exit 1
+  killed    lib/pixel-contrast.mjs:69  number: 0.7152 becomes 1.7151999999999998. exit 1
+  killed    lib/pixel-contrast.mjs:69  arithmetic: * becomes /. exit 1
   killed    lib/pixel-contrast.mjs:69  arithmetic: + becomes -. exit 1
-  killed    lib/pixel-contrast.mjs:69  number: 0.05 becomes 1.05. exit 1
-  survived  lib/pixel-contrast.mjs:70  arithmetic: - becomes +
-  survived  lib/pixel-contrast.mjs:70  number: 1 becomes 0
-  survived  lib/pixel-contrast.mjs:70  number: 0 becomes 1
-  survived  lib/pixel-contrast.mjs:70  arithmetic: - becomes +
-  survived  lib/pixel-contrast.mjs:70  number: 1 becomes 0
-  killed    lib/pixel-contrast.mjs:70  arithmetic: * becomes /. exit 1
-  survived  lib/pixel-contrast.mjs:71  arithmetic: * becomes /
-  survived  lib/pixel-contrast.mjs:71  number: 10 becomes 11
-  survived  lib/pixel-contrast.mjs:71  arithmetic: / becomes *
-  survived  lib/pixel-contrast.mjs:71  number: 10 becomes 11
-  survived  lib/pixel-contrast.mjs:74  number: 90 becomes 91
-  killed    lib/pixel-contrast.mjs:78  number: 1 becomes 0. exit 1
-  survived  lib/pixel-contrast.mjs:81  number: 0 becomes 1
-  survived  lib/pixel-contrast.mjs:81  arithmetic: * becomes /
-  survived  lib/pixel-contrast.mjs:82  number: 0 becomes 1
-  survived  lib/pixel-contrast.mjs:82  arithmetic: * becomes /
-  killed    lib/pixel-contrast.mjs:83  arithmetic: + becomes -. exit 1
-  survived  lib/pixel-contrast.mjs:83  arithmetic: * becomes /
-  killed    lib/pixel-contrast.mjs:84  arithmetic: + becomes -. exit 1
+  killed    lib/pixel-contrast.mjs:69  number: 0.0722 becomes 1.0722. exit 1
+  killed    lib/pixel-contrast.mjs:69  arithmetic: * becomes /. exit 1
+  killed    lib/pixel-contrast.mjs:70  arithmetic: + becomes -. exit 1
+  killed    lib/pixel-contrast.mjs:70  number: 0.05 becomes 1.05. exit 1
+  killed    lib/pixel-contrast.mjs:70  arithmetic: / becomes *. exit 1
+  killed    lib/pixel-contrast.mjs:70  arithmetic: + becomes -. exit 1
+  killed    lib/pixel-contrast.mjs:70  number: 0.05 becomes 1.05. exit 1
+  survived  lib/pixel-contrast.mjs:71  arithmetic: - becomes +
+  survived  lib/pixel-contrast.mjs:71  number: 1 becomes 0
+  survived  lib/pixel-contrast.mjs:71  number: 0 becomes 1
+  survived  lib/pixel-contrast.mjs:71  arithmetic: - becomes +
+  survived  lib/pixel-contrast.mjs:71  number: 1 becomes 0
+  killed    lib/pixel-contrast.mjs:71  arithmetic: * becomes /. exit 1
+  killed    lib/pixel-contrast.mjs:72  arithmetic: * becomes /. exit 1
+  killed    lib/pixel-contrast.mjs:72  number: 10 becomes 11. exit 1
+  killed    lib/pixel-contrast.mjs:72  arithmetic: / becomes *. exit 1
+  killed    lib/pixel-contrast.mjs:72  number: 10 becomes 11. exit 1
+  survived  lib/pixel-contrast.mjs:75  number: 90 becomes 91
+  killed    lib/pixel-contrast.mjs:80  number: 1 becomes 0. exit 1
+  survived  lib/pixel-contrast.mjs:83  number: 0 becomes 1
+  killed    lib/pixel-contrast.mjs:83  arithmetic: * becomes /. exit 1
+  survived  lib/pixel-contrast.mjs:84  number: 0 becomes 1
   survived  lib/pixel-contrast.mjs:84  arithmetic: * becomes /
-  killed    lib/pixel-contrast.mjs:85  condition: x1 - x0 < 4 || y1 - y0 < 4 becomes true. exit 1
-  killed    lib/pixel-contrast.mjs:85  condition: x1 - x0 < 4 || y1 - y0 < 4 becomes false. exit 1
-  killed    lib/pixel-contrast.mjs:85  operand: delete x1 - x0 < 4 ||. exit 1
-  survived  lib/pixel-contrast.mjs:85  operand: delete || y1 - y0 < 4
-  survived  lib/pixel-contrast.mjs:85  arithmetic: - becomes +
-  survived  lib/pixel-contrast.mjs:85  compare: < becomes <=
-  survived  lib/pixel-contrast.mjs:85  number: 4 becomes 5
-  killed    lib/pixel-contrast.mjs:85  logic: || becomes &&. exit 1
-  survived  lib/pixel-contrast.mjs:85  arithmetic: - becomes +
-  survived  lib/pixel-contrast.mjs:85  compare: < becomes <=
-  survived  lib/pixel-contrast.mjs:85  number: 4 becomes 5
-  survived  lib/pixel-contrast.mjs:89  number: 0 becomes 1
-  survived  lib/pixel-contrast.mjs:90  compare: < becomes <=
-  killed    lib/pixel-contrast.mjs:91  arithmetic: * becomes /. exit 1
-  survived  lib/pixel-contrast.mjs:91  arithmetic: + becomes -
-  killed    lib/pixel-contrast.mjs:91  arithmetic: * becomes /. exit 1
-  survived  lib/pixel-contrast.mjs:92  compare: < becomes <=
-  survived  lib/pixel-contrast.mjs:93  number: 1 becomes 0
+  killed    lib/pixel-contrast.mjs:85  arithmetic: + becomes -. exit 1
+  killed    lib/pixel-contrast.mjs:85  arithmetic: * becomes /. exit 1
+  killed    lib/pixel-contrast.mjs:86  arithmetic: + becomes -. exit 1
+  survived  lib/pixel-contrast.mjs:86  arithmetic: * becomes /
+  killed    lib/pixel-contrast.mjs:87  condition: x1 - x0 < 4 || y1 - y0 < 4 becomes true. exit 1
+  killed    lib/pixel-contrast.mjs:87  condition: x1 - x0 < 4 || y1 - y0 < 4 becomes false. exit 1
+  killed    lib/pixel-contrast.mjs:87  operand: delete x1 - x0 < 4 ||. exit 1
+  survived  lib/pixel-contrast.mjs:87  operand: delete || y1 - y0 < 4
+  survived  lib/pixel-contrast.mjs:87  arithmetic: - becomes +
+  survived  lib/pixel-contrast.mjs:87  compare: < becomes <=
+  survived  lib/pixel-contrast.mjs:87  number: 4 becomes 5
+  killed    lib/pixel-contrast.mjs:87  logic: || becomes &&. exit 1
+  survived  lib/pixel-contrast.mjs:87  arithmetic: - becomes +
+  survived  lib/pixel-contrast.mjs:87  compare: < becomes <=
+  survived  lib/pixel-contrast.mjs:87  number: 4 becomes 5
+  killed    lib/pixel-contrast.mjs:89  number: 1 becomes 0. exit 1
+  killed    lib/pixel-contrast.mjs:90  compare: >= becomes >. exit 1
+  killed    lib/pixel-contrast.mjs:90  number: 1 becomes 0. exit 1
+  survived  lib/pixel-contrast.mjs:91  number: 0 becomes 1
+  survived  lib/pixel-contrast.mjs:93  compare: < becomes <=
+  killed    lib/pixel-contrast.mjs:94  arithmetic: * becomes /. exit 1
+  killed    lib/pixel-contrast.mjs:94  arithmetic: + becomes -. exit 1
+  killed    lib/pixel-contrast.mjs:94  arithmetic: * becomes /. exit 1
+  survived  lib/pixel-contrast.mjs:95  compare: < becomes <=
+  killed    lib/pixel-contrast.mjs:95  arithmetic: + becomes -. exit 1
+  killed    lib/pixel-contrast.mjs:95  number: 1 becomes 0. exit 1
   survived  lib/pixel-contrast.mjs:95  arithmetic: + becomes -
-  survived  lib/pixel-contrast.mjs:95  number: 1 becomes 0
-  survived  lib/pixel-contrast.mjs:96  arithmetic: + becomes -
-  survived  lib/pixel-contrast.mjs:96  number: 2 becomes 3
-  killed    lib/pixel-contrast.mjs:97  condition: Math.abs(r - fr) + Math.abs(g - fgColor) + Math.abs(b - fb) < GLYPH becomes true. exit 1
-  killed    lib/pixel-contrast.mjs:97  condition: Math.abs(r - fr) + Math.abs(g - fgColor) + Math.abs(b - fb) < GLYPH becomes false. exit 1
-  survived  lib/pixel-contrast.mjs:97  arithmetic: - becomes +
-  killed    lib/pixel-contrast.mjs:97  arithmetic: + becomes -. exit 1
-  survived  lib/pixel-contrast.mjs:97  arithmetic: - becomes +
-  killed    lib/pixel-contrast.mjs:97  arithmetic: + becomes -. exit 1
-  survived  lib/pixel-contrast.mjs:97  arithmetic: - becomes +
-  survived  lib/pixel-contrast.mjs:97  compare: < becomes <=
-  killed    lib/pixel-contrast.mjs:103  condition: ground.length < total * 0.2 becomes true. exit 1
-  survived  lib/pixel-contrast.mjs:103  condition: ground.length < total * 0.2 becomes false
-  survived  lib/pixel-contrast.mjs:103  compare: < becomes <=
-  killed    lib/pixel-contrast.mjs:103  arithmetic: * becomes /. exit 1
-  killed    lib/pixel-contrast.mjs:103  number: 0.2 becomes 1.2. exit 1
-  survived  lib/pixel-contrast.mjs:104  number: 0 becomes 1
-  survived  lib/pixel-contrast.mjs:105  compare: < becomes <=
-  survived  lib/pixel-contrast.mjs:106  arithmetic: * becomes /
-  survived  lib/pixel-contrast.mjs:106  arithmetic: + becomes -
-  survived  lib/pixel-contrast.mjs:106  arithmetic: * becomes /
-  survived  lib/pixel-contrast.mjs:107  compare: < becomes <=
-  survived  lib/pixel-contrast.mjs:107  arithmetic: + becomes -
-  survived  lib/pixel-contrast.mjs:107  number: 1 becomes 0
-  survived  lib/pixel-contrast.mjs:107  arithmetic: + becomes -
-  survived  lib/pixel-contrast.mjs:107  number: 2 becomes 3
-  survived  lib/pixel-contrast.mjs:110  arithmetic: - becomes +
-  survived  lib/pixel-contrast.mjs:111  compare: >= becomes >
-  survived  lib/pixel-contrast.mjs:111  number: 24 becomes 25
-  killed    lib/pixel-contrast.mjs:111  logic: || becomes &&. exit 1
-  survived  lib/pixel-contrast.mjs:111  compare: >= becomes >
-  killed    lib/pixel-contrast.mjs:111  number: 18.66 becomes 19.66. exit 1
-  survived  lib/pixel-contrast.mjs:111  logic: && becomes ||
-  killed    lib/pixel-contrast.mjs:111  compare: >= becomes >. exit 1
-  killed    lib/pixel-contrast.mjs:111  number: 700 becomes 701. exit 1
-  killed    lib/pixel-contrast.mjs:112  number: 3 becomes 4. exit 1
-  killed    lib/pixel-contrast.mjs:112  number: 4.5 becomes 5.5. exit 1
-  survived  lib/pixel-contrast.mjs:113  number: 0.5 becomes 1.5
-  killed    lib/pixel-contrast.mjs:114  number: 0.15 becomes 1.15. exit 1
-  killed    lib/pixel-contrast.mjs:117  condition: median >= need && worst >= need * 0.85 becomes true. exit 1
-  killed    lib/pixel-contrast.mjs:117  condition: median >= need && worst >= need * 0.85 becomes false. exit 1
-  killed    lib/pixel-contrast.mjs:117  operand: delete median >= need &&. exit 1
-  killed    lib/pixel-contrast.mjs:117  operand: delete && worst >= need * 0.85. exit 1
-  survived  lib/pixel-contrast.mjs:117  compare: >= becomes >
-  killed    lib/pixel-contrast.mjs:117  logic: && becomes ||. exit 1
-  survived  lib/pixel-contrast.mjs:117  compare: >= becomes >
-  survived  lib/pixel-contrast.mjs:117  arithmetic: * becomes /
-  killed    lib/pixel-contrast.mjs:117  number: 0.85 becomes 1.85. exit 1
-  killed    lib/pixel-contrast.mjs:119  word: 'contrast' becomes 'latin1'. exit 1
-  killed    lib/pixel-contrast.mjs:119  word: 'contrast' becomes 'IHDR'. exit 1
-  killed    lib/pixel-contrast.mjs:119  word: 'contrast' becomes 'IDAT'. exit 1
-  killed    lib/pixel-contrast.mjs:119  word: 'contrast' becomes 'IEND'. exit 1
-  killed    lib/pixel-contrast.mjs:119  word: 'contrast' becomes 'weak'. exit 1
-  killed    lib/pixel-contrast.mjs:120  word: 'weak' becomes 'latin1'. exit 1
-  killed    lib/pixel-contrast.mjs:120  word: 'weak' becomes 'IHDR'. exit 1
-  killed    lib/pixel-contrast.mjs:120  word: 'weak' becomes 'IDAT'. exit 1
-  killed    lib/pixel-contrast.mjs:120  word: 'weak' becomes 'IEND'. exit 1
-  killed    lib/pixel-contrast.mjs:120  word: 'weak' becomes 'contrast'. exit 1
+  survived  lib/pixel-contrast.mjs:95  number: 2 becomes 3
+  survived  lib/pixel-contrast.mjs:98  number: 0 becomes 1
+  killed    lib/pixel-contrast.mjs:101  number: 1 becomes 0. exit 1
+  killed    lib/pixel-contrast.mjs:102  condition: opaque && Math.abs(r - fr) + Math.abs(g - fgColor) + Math.abs(b - fb) < GLYPH becomes true. exit 1
+  killed    lib/pixel-contrast.mjs:102  condition: opaque && Math.abs(r - fr) + Math.abs(g - fgColor) + Math.abs(b - fb) < GLYPH becomes false. exit 1
+  survived  lib/pixel-contrast.mjs:102  operand: delete opaque &&
+  killed    lib/pixel-contrast.mjs:102  operand: delete && Math.abs(r - fr) + Math.abs(g - fgColor) + Math.abs(b - fb) < GLYPH. exit 1
+  killed    lib/pixel-contrast.mjs:102  logic: && becomes ||. exit 1
+  survived  lib/pixel-contrast.mjs:102  arithmetic: - becomes +
+  killed    lib/pixel-contrast.mjs:102  arithmetic: + becomes -. exit 1
+  survived  lib/pixel-contrast.mjs:102  arithmetic: - becomes +
+  killed    lib/pixel-contrast.mjs:102  arithmetic: + becomes -. exit 1
+  survived  lib/pixel-contrast.mjs:102  arithmetic: - becomes +
+  survived  lib/pixel-contrast.mjs:102  compare: < becomes <=
+  survived  lib/pixel-contrast.mjs:105  arithmetic: * becomes /
+  killed    lib/pixel-contrast.mjs:105  arithmetic: + becomes -. exit 1
+  killed    lib/pixel-contrast.mjs:105  arithmetic: * becomes /. exit 1
+  killed    lib/pixel-contrast.mjs:105  number: 1 becomes 0. exit 1
+  killed    lib/pixel-contrast.mjs:105  arithmetic: - becomes +. exit 1
+  survived  lib/pixel-contrast.mjs:105  arithmetic: * becomes /
+  killed    lib/pixel-contrast.mjs:105  arithmetic: + becomes -. exit 1
+  killed    lib/pixel-contrast.mjs:105  arithmetic: * becomes /. exit 1
+  killed    lib/pixel-contrast.mjs:105  number: 1 becomes 0. exit 1
+  killed    lib/pixel-contrast.mjs:105  arithmetic: - becomes +. exit 1
+  survived  lib/pixel-contrast.mjs:105  arithmetic: * becomes /
+  killed    lib/pixel-contrast.mjs:105  arithmetic: + becomes -. exit 1
+  killed    lib/pixel-contrast.mjs:105  arithmetic: * becomes /. exit 1
+  killed    lib/pixel-contrast.mjs:105  number: 1 becomes 0. exit 1
+  killed    lib/pixel-contrast.mjs:105  arithmetic: - becomes +. exit 1
+  killed    lib/pixel-contrast.mjs:110  condition: opaque && ratios.length < total * 0.2 becomes true. exit 1
+  killed    lib/pixel-contrast.mjs:110  condition: opaque && ratios.length < total * 0.2 becomes false. exit 1
+  survived  lib/pixel-contrast.mjs:110  operand: delete opaque &&
+  killed    lib/pixel-contrast.mjs:110  operand: delete && ratios.length < total * 0.2. exit 1
+  killed    lib/pixel-contrast.mjs:110  logic: && becomes ||. exit 1
+  survived  lib/pixel-contrast.mjs:110  compare: < becomes <=
+  killed    lib/pixel-contrast.mjs:110  arithmetic: * becomes /. exit 1
+  killed    lib/pixel-contrast.mjs:110  number: 0.2 becomes 1.2. exit 1
+  survived  lib/pixel-contrast.mjs:111  number: 0 becomes 1
+  survived  lib/pixel-contrast.mjs:114  arithmetic: - becomes +
+  survived  lib/pixel-contrast.mjs:115  compare: >= becomes >
+  survived  lib/pixel-contrast.mjs:115  number: 24 becomes 25
+  killed    lib/pixel-contrast.mjs:115  logic: || becomes &&. exit 1
+  survived  lib/pixel-contrast.mjs:115  compare: >= becomes >
+  killed    lib/pixel-contrast.mjs:115  number: 18.66 becomes 19.66. exit 1
+  killed    lib/pixel-contrast.mjs:115  logic: && becomes ||. exit 1
+  killed    lib/pixel-contrast.mjs:115  compare: >= becomes >. exit 1
+  killed    lib/pixel-contrast.mjs:115  number: 700 becomes 701. exit 1
+  killed    lib/pixel-contrast.mjs:116  number: 3 becomes 4. exit 1
+  killed    lib/pixel-contrast.mjs:116  number: 4.5 becomes 5.5. exit 1
+  survived  lib/pixel-contrast.mjs:117  number: 0.5 becomes 1.5
+  killed    lib/pixel-contrast.mjs:118  number: 0.15 becomes 1.15. exit 1
+  killed    lib/pixel-contrast.mjs:121  condition: median >= need && worst >= need * 0.85 becomes true. exit 1
+  killed    lib/pixel-contrast.mjs:121  condition: median >= need && worst >= need * 0.85 becomes false. exit 1
+  killed    lib/pixel-contrast.mjs:121  operand: delete median >= need &&. exit 1
+  killed    lib/pixel-contrast.mjs:121  operand: delete && worst >= need * 0.85. exit 1
+  survived  lib/pixel-contrast.mjs:121  compare: >= becomes >
+  killed    lib/pixel-contrast.mjs:121  logic: && becomes ||. exit 1
+  survived  lib/pixel-contrast.mjs:121  compare: >= becomes >
+  killed    lib/pixel-contrast.mjs:121  arithmetic: * becomes /. exit 1
+  killed    lib/pixel-contrast.mjs:121  number: 0.85 becomes 1.85. exit 1
+  killed    lib/pixel-contrast.mjs:123  word: 'contrast' becomes 'latin1'. exit 1
+  killed    lib/pixel-contrast.mjs:123  word: 'contrast' becomes 'IHDR'. exit 1
+  killed    lib/pixel-contrast.mjs:123  word: 'contrast' becomes 'IDAT'. exit 1
+  killed    lib/pixel-contrast.mjs:123  word: 'contrast' becomes 'IEND'. exit 1
+  killed    lib/pixel-contrast.mjs:123  word: 'contrast' becomes 'weak'. exit 1
+  killed    lib/pixel-contrast.mjs:124  word: 'weak' becomes 'latin1'. exit 1
+  killed    lib/pixel-contrast.mjs:124  word: 'weak' becomes 'IHDR'. exit 1
+  killed    lib/pixel-contrast.mjs:124  word: 'weak' becomes 'IDAT'. exit 1
+  killed    lib/pixel-contrast.mjs:124  word: 'weak' becomes 'IEND'. exit 1
+  killed    lib/pixel-contrast.mjs:124  word: 'weak' becomes 'contrast'. exit 1

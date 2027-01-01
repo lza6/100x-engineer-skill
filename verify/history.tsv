@@ -2357,3 +2357,6 @@ ts	id	event	commit	hash	note	result
 2027-01-01T15:52:51Z	contrast-on-pixels	sync	8232c0a	df875eb56ed3d80b	tests expanded: scanline filters, glyph rejection, worst-decile branch	holds
 2027-01-01T15:54:16Z	contrast-on-pixels	mutate	8232c0a	df875eb56ed3d80b	killed 172, survived 101, invalid 0. 273 planted. Report in verify/mutation/contrast-on-pixels.txt	killed 172 of 273
 2027-01-01T15:54:17Z	contrast-on-pixels	run	8232c0a	df875eb56ed3d80b	exit 0, 0.2 s	holds
+2027-01-01T16:46:41Z	contrast-on-pixels	run	3878ab8	b8de14c76951bc3d	exit 0, 0.3 s	holds
+2027-01-01T16:48:13Z	contrast-on-pixels	mutate	3878ab8	b8de14c76951bc3d	killed 207, survived 78, invalid 0. 285 planted. Report in verify/mutation/contrast-on-pixels.txt	killed 207 of 285
+2027-01-01T16:48:14Z	contrast-on-pixels	sync	3878ab8	b8de14c76951bc3d	critic round 2: scale from shot width, alpha ink, colour channels, gamma, 0.85, median, fallback, grey PNG refused; 18 tests	holds

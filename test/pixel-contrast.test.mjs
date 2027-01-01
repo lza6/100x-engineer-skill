@@ -177,5 +177,81 @@ test('a dark patch under one line fails the weakest decile even when the median 
   const image = decodePng(buildPng(40, 40, (x, y) => (y < 7 ? [40, 40, 40] : [255, 255, 255])));
   const findings = contrastFindings(image, [box({ rgb: [0, 0, 0] })]);
   assert.equal(findings.length, 1);
-  assert.match(findings[0].detail, /weakest decile/);
+  assert.match(findings[0].detail, /weakest 15%/);
+});
+
+test('the gamma curve is pinned at a mid grey, not only at the two endpoints', () => {
+  assert.ok(Math.abs(luma(128, 128, 128) - 0.215861) < 1e-4, `luma(128) = ${luma(128, 128, 128)}`);
+});
+
+test('colour channels are read as channels, not as grey', () => {
+  // #000080 deep blue under black ink is about 1.3:1; pure green under black is 15:1.
+  const blue = decodePng(buildPng(40, 40, () => [0, 0, 128]));
+  assert.equal(contrastFindings(blue, [box()]).length, 1, 'deep blue ground fails against black ink');
+  const green = decodePng(buildPng(40, 40, () => [0, 255, 0]));
+  assert.deepEqual(contrastFindings(green, [box()]), [], 'a bright green ground passes');
+});
+
+test('scale maps layout pixels to screenshot pixels (a dpr 3 shot is not read as 1x)', () => {
+  // The left half of the picture is white, the right half black; boxes are given in CSS pixels at scale 2.
+  const image = decodePng(buildPng(80, 80, (x) => (x < 40 ? [255, 255, 255] : [0, 0, 0])));
+  assert.deepEqual(contrastFindings(image, [box({ x: 0, w: 20, h: 20 })], { scale: 2 }), [], 'CSS (0..20) lands on the white half');
+  const dark = contrastFindings(image, [box({ x: 25, w: 10, h: 10 })], { scale: 2 });
+  assert.equal(dark.length, 1, 'CSS (25..35) lands on the black half only with the scale applied');
+});
+
+test('a box that is all glyph paint falls back to reading every pixel as ground', () => {
+  // Black on black: every sample pixel matches the ink color, so the fallback keeps the box and it fails at 1:1.
+  const image = decodePng(buildPng(40, 40, () => [0, 0, 0]));
+  const findings = contrastFindings(image, [box({ rgb: [0, 0, 0] })]);
+  assert.equal(findings.length, 1);
+  assert.match(findings[0].detail, /1:1 at the median/);
+});
+
+test('the weakest-15% tolerance passes a mostly fine ground that dips under the line only in the tail', () => {
+  // 17.5% of the ground is #6e6e6e (about 4.1:1 against black): under the 4.5 line but over 4.5 * 0.85, so it passes.
+  const image = decodePng(buildPng(40, 40, (x, y) => (y < 7 ? [110, 110, 110] : [255, 255, 255])));
+  assert.deepEqual(contrastFindings(image, [box()]), []);
+});
+
+test('bold text counts as large only when it is also 18.66 px or more', () => {
+  // A 3.84:1 ground: large passes at 3:1, body needs 4.5:1 — bold 14 px is still body text.
+  const image = decodePng(buildPng(40, 40, () => [40, 40, 40]));
+  const ink = { rgb: [130, 130, 130] };
+  assert.equal(contrastFindings(image, [box({ ...ink, fontSize: 14, fontWeight: 700 })]).length, 1, 'bold 14 px needs 4.5:1');
+});
+
+test('the median is the middle of the box, not its best pixel', () => {
+  // 60% dark ground drags the median down even though 40% is white at 21:1.
+  const image = decodePng(buildPng(40, 40, (x, y) => (y < 24 ? [40, 40, 40] : [255, 255, 255])));
+  assert.equal(contrastFindings(image, [box()]).length, 1);
+});
+
+test('translucent ink is read as the tint it makes over the ground', () => {
+  // rgba(0, 0, 0, 0.3) on white renders about 2.1:1; read as opaque black it would pass at 21:1.
+  const image = decodePng(buildPng(40, 40, () => [255, 255, 255]));
+  const findings = contrastFindings(image, [box({ alpha: 0.3 })]);
+  assert.equal(findings.length, 1);
+  assert.match(findings[0].detail, /2\.1:1/);
+});
+
+// A grey PNG (colorType 0): decodePng refuses it instead of reading grey bytes through the RGB path.
+function buildGrayPng(width, height, value) {
+  const rows = [];
+  for (let y = 0; y < height; y++) rows.push(Buffer.concat([Buffer.from([0]), Buffer.alloc(width, value)]));
+  const ihdr = Buffer.alloc(13);
+  ihdr.writeUInt32BE(width, 0);
+  ihdr.writeUInt32BE(height, 4);
+  ihdr[8] = 8;
+  ihdr[9] = 0;
+  return Buffer.concat([
+    Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]),
+    chunk('IHDR', ihdr),
+    chunk('IDAT', zlib.deflateSync(Buffer.concat(rows))),
+    chunk('IEND', Buffer.alloc(0)),
+  ]);
+}
+
+test('a grey PNG is refused instead of being read through the RGB path', () => {
+  assert.throws(() => decodePng(buildGrayPng(2, 2, 128)), /unsupported PNG/);
 });

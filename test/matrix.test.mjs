@@ -380,7 +380,7 @@ test('--no-checks takes screenshots without findings', { skip }, () => {
 
 test('faded text is a weak contrast finding measured on the screenshot, and ink on paper stays quiet', { skip }, () => {
   const box = sandbox();
-  const faded = shots([fixture('low-contrast.html'), '--viewports', '390x844'], box);
+  const faded = shots([fixture('low-contrast.html'), '--viewports', '390x844@3'], box);
   const findings = faded.json.viewports[0].states[0].findings.filter((f) => f.check === 'contrast');
   assert.equal(findings.length, 1, JSON.stringify(faded.json.viewports[0].states[0].findings));
   assert.equal(findings[0].severity, 'weak');
@@ -388,6 +388,16 @@ test('faded text is a weak contrast finding measured on the screenshot, and ink 
   assert.match(findings[0].detail, /body text needs 4\.5:1/);
   const clean = shots([fixture('clean.html'), '--viewports', '390x844'], box);
   assert.equal(clean.json.viewports[0].states[0].findings.filter((f) => f.check === 'contrast').length, 0, 'black on white stays quiet');
+  box.cleanup();
+});
+
+test('a full-page shot of a page wider than the viewport keeps the contrast mapping right', { skip }, () => {
+  // The shot is content-width times dpr wide (1020 CSS px at 3x), not the 390 px viewport; a scale read from
+  // the viewport would stretch every box onto the dark block and report readable copy as a contrast failure.
+  const box = sandbox();
+  const { json } = shots([fixture('overflow-wide.html'), '--viewports', '390x844@3', '--full-page'], box);
+  const findings = json.viewports[0].states[0].findings.filter((f) => f.check === 'contrast');
+  assert.deepEqual(findings, [], JSON.stringify(findings));
   box.cleanup();
 });
 
