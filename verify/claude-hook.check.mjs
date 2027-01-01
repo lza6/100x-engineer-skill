@@ -27,7 +27,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { addHook, addHookToFile, EVENT, fileHasHook, hasHook, hookCommand, removeHook, removeHookFromFile } from '../lib/claude-hook.mjs';
 
-const CMD = hookCommand('/home/o/.100x/session-start.mjs');
+const CMD = hookCommand('/home/owner/.100x/session-start.mjs');
 const USER_ENTRY = { type: 'command', command: 'echo mine' };
 const USER_GROUP = { matcher: 'startup', hooks: [USER_ENTRY] };
 const PRE = { matcher: 'bash', hooks: [{ type: 'command', command: 'echo pre' }] };

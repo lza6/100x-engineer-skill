@@ -2159,3 +2159,5 @@ ts	id	event	commit	hash	note	result
 2027-01-01T06:14:45Z	uninstall-twice-changes-nothing	sync	2101bcd	62dfab17b3602ca8	lifecycle row re-run after the SessionStart hook change: the steps without --also claude touch no settings file, every property still holds (WSL Ubuntu, node 22)	holds
 2027-01-01T06:14:45Z	ends-honestly	run	2101bcd	62dfab17b3602ca8	exit 0, 0.1 s	holds
 2027-01-01T06:14:45Z	ends-honestly	sync	2101bcd	62dfab17b3602ca8	lifecycle row re-run after the SessionStart hook change: the steps without --also claude touch no settings file, every property still holds (WSL Ubuntu, node 22)	holds
+2027-01-01T06:32:10Z	claude-hook-merge	run	bb7595a	d1bbc29b0ceaaed1	exit 0, 0.3 s	holds
+2027-01-01T06:32:11Z	claude-hook-merge	sync	bb7595a	d1bbc29b0ceaaed1	hook checker: the placeholder home path in the checker is now an allowed placeholder, the property is unchanged and the check passes	holds

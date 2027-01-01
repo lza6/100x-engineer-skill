@@ -7,7 +7,7 @@ import test from 'node:test';
 import { addHook, addHookToFile, EVENT, fileHasHook, hasHook, hookCommand, MATCHER, removeHook, removeHookFromFile, ROUTING_NOTE, SCRIPT, scriptText } from '../lib/claude-hook.mjs';
 import { cli, ROOT, sandbox } from './helpers.mjs';
 
-const CMD = hookCommand('/home/o/.100x/session-start.mjs');
+const CMD = hookCommand('/home/owner/.100x/session-start.mjs');
 const USER_ENTRY = { type: 'command', command: 'echo mine' };
 const USER_GROUP = { matcher: 'startup', hooks: [USER_ENTRY] };
 
@@ -22,8 +22,8 @@ const ownedSettings = () => ({
 const tmpdir = () => fs.mkdtempSync(path.join(fs.realpathSync(os.tmpdir()), '100x-hook-'));
 
 test('the hook command runs the script through node with forward slashes, whichever platform path it is built from', () => {
-  assert.equal(hookCommand('C:\\Users\\o\\.100x\\session-start.mjs'), 'node "C:/Users/o/.100x/session-start.mjs"');
-  assert.equal(hookCommand('/home/o/.100x/session-start.mjs'), 'node "/home/o/.100x/session-start.mjs"');
+  assert.equal(hookCommand('C:\\Users\\owner\\.100x\\session-start.mjs'), 'node "C:/Users/owner/.100x/session-start.mjs"');
+  assert.equal(hookCommand('/home/owner/.100x/session-start.mjs'), 'node "/home/owner/.100x/session-start.mjs"');
 });
 
 test('the script prints the routing note, which names the skill and the owners rules come first', () => {
