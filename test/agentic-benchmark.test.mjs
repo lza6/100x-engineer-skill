@@ -5,6 +5,7 @@ import os from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
 import { bootstrapCI, compare, geomean, median, signTest } from '../evals/agentic/score.mjs';
+import { planInvocation, stageSkills } from '../evals/agentic/runners/claude.mjs';
 import { ROOT } from './helpers.mjs';
 
 const RUN = path.join(ROOT, 'evals', 'agentic', 'run.mjs');
@@ -109,4 +110,76 @@ test('a runner that leaves .100x run artifacts in the workspace is recorded: dir
 test('CI runs the benchmark selftest on every test run', () => {
   const ci = fs.readFileSync(path.join(ROOT, '.github', 'workflows', 'ci.yml'), 'utf8');
   assert.match(ci, /node evals\/agentic\/run\.mjs --selftest/, 'ci.yml has a step that runs the benchmark selftest');
+});
+
+test('the claude runner plans isolation by default: project,local sources, no parent session markers, settings env carried, suite staged for a prefixed arm', () => {
+  const box = fs.mkdtempSync(path.join(os.tmpdir(), 'agentic-plan-'));
+  try {
+    fs.writeFileSync(path.join(box, 'settings.json'), JSON.stringify({
+      env: { ANTHROPIC_AUTH_TOKEN: 't', ANTHROPIC_BASE_URL: 'http://gateway' },
+    }));
+    const base = { CLAUDE_CONFIG_DIR: box, CLAUDECODE: '1', CLAUDE_CODE_SESSION_ID: 'parent', ANTHROPIC_DEFAULT_OPUS_MODEL: 'x' };
+    const plan = planInvocation({ ...base, AGENTIC_CLAUDE_ARGS: '--permission-mode acceptEdits --model claude-opus-5 --effort high', AGENTIC_PREFIX: '/100x' });
+    assert.deepEqual(plan.args.slice(0, 5), ['-p', '--output-format', 'json', '--setting-sources', 'project,local']);
+    assert.equal(plan.isolated, true);
+    assert.equal(plan.settingSources, 'project,local');
+    assert.equal(plan.requestedModel, 'claude-opus-5');
+    assert.equal(plan.requestedEffort, 'high');
+    assert.ok(plan.stage.includes('100x') && plan.stage.length > 1, 'a /100x prefix stages the whole suite');
+    assert.equal(plan.childEnv.CLAUDECODE, undefined, 'the parent session marker is dropped');
+    assert.equal(plan.childEnv.CLAUDE_CODE_SESSION_ID, undefined);
+    assert.equal(plan.childEnv.CLAUDE_CODE_DISABLE_AUTO_MEMORY, '1');
+    assert.equal(plan.childEnv.ANTHROPIC_AUTH_TOKEN, 't', 'the settings env block is carried: credentials still work');
+    assert.equal(plan.childEnv.ANTHROPIC_DEFAULT_OPUS_MODEL, undefined, 'parent ANTHROPIC overrides are dropped, not inherited');
+
+    const bare = planInvocation({ CLAUDE_CONFIG_DIR: box });
+    assert.deepEqual(bare.stage, [], 'no prefix, no staging');
+    assert.equal(bare.requestedModel, null);
+    assert.equal(bare.requestedEffort, null);
+
+    const open = planInvocation({ ...base, AGENTIC_PREFIX: '/100x', AGENTIC_CLAUDE_SETTING_SOURCES: 'user,project,local' });
+    assert.equal(open.isolated, false);
+    assert.deepEqual(open.stage, [], 'the old reading does not stage');
+    assert.equal(open.args[open.args.indexOf('--setting-sources') + 1], 'user,project,local');
+    assert.equal(open.childEnv.CLAUDE_CODE_DISABLE_AUTO_MEMORY, undefined);
+    assert.equal(open.childEnv.ANTHROPIC_AUTH_TOKEN, undefined, 'not isolated: the CLI loads the user settings itself');
+
+    const explicit = planInvocation({ ...base, AGENTIC_PREFIX: '/100x', AGENTIC_CLAUDE_ARGS: '--setting-sources user,project,local' });
+    assert.equal(explicit.args.filter((a) => a === '--setting-sources').length, 1, 'an explicit --setting-sources is respected, not duplicated');
+    assert.equal(explicit.isolated, false);
+    assert.deepEqual(explicit.stage, []);
+  } finally {
+    fs.rmSync(box, { recursive: true, force: true });
+  }
+});
+
+test('staging copies the suite into the workspace as project skills', () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'agentic-stage-'));
+  try {
+    stageSkills(['100x'], dir);
+    assert.ok(fs.existsSync(path.join(dir, '.claude', 'skills', '100x', 'SKILL.md')));
+  } finally {
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test('source lines under .claude/ are harness files, not agent work: srcLoc stays 0 when a runner only writes staged-skill files', () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'agentic-claude-skip-'));
+  try {
+    const script = path.join(dir, 'write-harness.cjs');
+    fs.writeFileSync(script, [
+      "const fs = require('node:fs');",
+      "fs.mkdirSync('.claude/skills/100x/assets', { recursive: true });",
+      "fs.writeFileSync('.claude/skills/100x/assets/template.mjs', 'export const a = 1;\\nexport const b = 2;\\n');",
+      '',
+    ].join('\n'));
+    const out = path.join(dir, 'skip.json');
+    const result = run(['--runner', `"${process.execPath}" "${script}"`, '--tasks', 'coupon-fix', '--out', out]);
+    assert.equal(result.status, 0, result.stderr || result.stdout);
+    const data = JSON.parse(fs.readFileSync(out, 'utf8'));
+    assert.equal(data.runs[0].srcLoc, 0, 'files the harness stages under .claude/ do not count as source lines');
+    assert.equal(data.runs[0].ok, false, 'the seed still fails the hidden check');
+  } finally {
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
 });

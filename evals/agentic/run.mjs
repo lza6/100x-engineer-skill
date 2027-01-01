@@ -151,6 +151,8 @@ function sourceLinesAdded(dir, seedSha) {
     const hit = /^(\d+|-)\t(\d+|-)\t(.+)$/.exec(row.trim());
     if (!hit || hit[1] === '-') continue;
     const file = hit[3].replaceAll('\\', '/');
+    // The runner stages the 100x skill suite into <workspace>/.claude/skills; those harness files are not the agent's work.
+    if (file.startsWith('.claude/')) continue;
     if (!SOURCE_FILE.test(file) || TEST_FILE.test(file)) continue;
     added += Number(hit[1]);
   }
