@@ -10,7 +10,7 @@
 |---|---|
 | 一句话问题 | Phase A 对标后剩下的两个可解问题：**一改内容文件也要跑全量测试**（91 个测试文件、约 7–15 分钟），与**评审 findings 里的引文（「Quote the ask line」）没人能机械核对**（抄错、编造只能靠人读） |
 | 一句话效果 | 合并后：`npm run test:changed` 按改动选测试（改 skills/docs 等只跑点名它的 24–32 个测试文件；改核心区仍全量）；`100x triage` 对「在 project.md / brief / 受跟踪文件里都找不到的引文」打一行 `warn`（不挡流程、不改 exit code） |
-| 改动规模 | 2 个新文件 + 8 个改动文件；无新依赖；CLI 仍 29 命令；不动 ci.yml；verify 台账 5 行按规 run+sync |
+| 改动规模 | 11 文件（+826/−9）：新 3（2 个代码文件 + 本合并文档）+ 改 8；无新依赖；CLI 仍 29 命令；不动 ci.yml；verify 台账 5 行两轮 run+sync |
 | 风险等级 | R1 = L1（纯新增 + 文档）；R2 = L2（动 `lib/review.mjs` 评审链路；只加警告、只在有 `Quote:` 行时出现） |
 | 回滚 | `git revert <merge-sha>` 或合并前直接删分支（§8） |
 
@@ -44,7 +44,7 @@
 | 分支 | `feat/instructor-gap-batch`（从 main @ `a4dd67b` 切出） |
 | merge-base（分支基点） | `a4dd67b21ea6edcd098e700a3f6d23cb3fabe087`（= 分支创建时的 main HEAD） |
 | 分支 commit（旧 → 新） | 见 §1.1（本文件与代码随分支提交） |
-| 改动规模 | 2 新 + 8 改（不含本目录文档）；`git diff --shortstat` 见 §3.1 |
+| 改动规模 | 11 文件 +826/−9（含本合并文档 335 行）；`git diff --shortstat` 实测见 §3.1 |
 | 本分支覆盖的批次 | B-P3-1（R1 受改测试选择）+ B-P3-2（R2 引文校验）+ B-P3-3（验收/文档），依据 `结构化输出参考的结果计划指南.md` |
 | 是否变更版本号 | 否（未 bump；`CHANGELOG.md` 的 `## [Unreleased]` 加了 2 条，发布时按既有流程改名） |
 | 是否 push / 合并 | 未 push、未合并；等用户指令（§6） |
@@ -56,7 +56,8 @@
 |---|---|---|
 | c1 | `4374dd2` | `feat(test-select): npm run test:changed runs only the tests a change can move` —— R1：`scripts/test-select.mjs`、`test/test-select.test.mjs`、`package.json`（含 Critic 修复后的终态内容） |
 | c2 | `f500f39` | `feat(review): parse a Quote line and warn when the quote is not in the project` —— R2：`lib/review.mjs`、`test/review.test.mjs`、`verify/ledger.tsv`、`verify/history.tsv`（两轮 run+sync） |
-| c3 | 本文件的 docs commit | `docs: contributing test:changed line, changelog, merge doc for feat/instructor-gap-batch` —— `docs/contributing.md`、`docs/contributing.en.md`、`CHANGELOG.md`、本文件 |
+| c3 | `442685a` | `docs: contributing test:changed line, changelog and the merge document for feat/instructor-gap-batch` —— `docs/contributing.md`、`docs/contributing.en.md`、`CHANGELOG.md`、本文件 |
+| c4 | `ec9c346` | `docs(handoff): record the merge-tree preflight and Critic review in the merge document` —— 本文件 §5.5 / §7 回填 |
 
 （合并前以 `git log --oneline main..feat/instructor-gap-batch` 为准。）
 
@@ -76,7 +77,7 @@
 ### 2.2 批次边界（做什么 / 不做什么）
 
 **做**：
-- R1：`scripts/test-select.mjs`（新）、`test/test-select.test.mjs`（新，9 条测试）、`package.json` 加 `"test:changed": "node scripts/test-select.mjs --run"`、`docs/contributing.md` + `docs/contributing.en.md` 验证仓库节、`CHANGELOG.md` Unreleased 两条。
+- R1：`scripts/test-select.mjs`（新）、`test/test-select.test.mjs`（新，13 条测试）、`package.json` 加 `"test:changed": "node scripts/test-select.mjs --run"`、`docs/contributing.md` + `docs/contributing.en.md` 验证仓库节、`CHANGELOG.md` Unreleased 两条。
 - R2：`lib/review.mjs`（`DETAIL_LINE` 加 `Quote`；`FORMAT` 模板加 `Quote:` 行；`quoteSource`/`quoteMissing`；`checkTriage` 警告；`git` import）、`test/review.test.mjs` +5 条测试。
 - 台账：`verify/ledger.tsv` + `verify/history.tsv` —— covers 含 `lib/review.mjs` 的 5 行按规 `verify run` + `verify sync`（`brief-boundary`、`brief-markers`、`finding-detail-own`、`brief-forged-mark`、`triage-id-case`）。
 
@@ -94,8 +95,8 @@
 | AC2 | `test/*.test.mjs` → 自身 + 扫描型测试；`test/` 其它（helpers/fixtures/fuzz）→ 全量 | 通过 | §5.1 + `test/test-select.test.mjs` |
 | AC3 | 内容路径（skills/docs）→ 点名它的测试 + 扫描型；无点名路径 → 只选扫描型；空改动 → 不选 | 通过 | §5.1（skills→32、docs→24、未知→3） |
 | AC4 | `--from <ref>`/`--paths`/`--list`/`--run`/`--json` 可用；`--list` 只打印文件；`--run` 用 node --test + X100_FAST=1 | 通过 | §5.1；`test/test-select.test.mjs` |
-| AC5 | R2：`parseFindings` 解析 `Quote:`（含值在下一行），与 Where/Evidence 同机制；不影响既有解析（fuzz 约束不抛错、id/severity/title 合法） | 通过 | §5.2（loopback fuzz seed 仍过 + review.test 35/35） |
-| AC6 | `checkTriage` 引文找不到 → warnings 一条；errors 与 exit code 不变；无 Quote 行输出不变 | 通过 | §5.2（新增 5 条测试） |
+| AC5 | R2：`parseFindings` 解析 `Quote:`（含值在下一行），与 Where/Evidence 同机制；不影响既有解析（fuzz 约束不抛错、id/severity/title 合法） | 通过 | §5.2（fuzz 约束仍过 + review.test 终态 38/38） |
+| AC6 | `checkTriage` 引文找不到 → warnings 一条；errors 与 exit code 不变；无 Quote 行输出不变 | 通过 | §5.2（新增测试见 6–8 条；含 CLI 级 exit 0） |
 | AC7 | 引文匹配容错：外层引号/整句包裹（`"..."`、“...”、`` `...` `` 的 span ≥8 字符）、空白归一；语料排除 `.100x/`；非 git 沙箱回退 project.md + brief | 通过 | §5.2 |
 | AC8 | 全量 `test:fast` 0 fail（含基线对比） | 通过 | §5.3（1137 tests / 1084 pass / 0 fail / 53 skip，EXIT=0） |
 | AC9 | `eslint` 变更文件 0 错；`node bin/100x.mjs validate --prose` ok；`node scripts/skill-lint.mjs` ok | 通过 | §5.4 |
@@ -107,14 +108,14 @@
 
 ### 3.1 数字
 
-（`git diff --shortstat main..HEAD`，实测见 §5.0 记录）——约 **10 文件、+500 / −20 行**（新 2 文件 ~240 行是主体）。
+**11 files changed, 826 insertions(+), 9 deletions(-)**（`git diff --shortstat a4dd67b..feat/instructor-gap-batch` 实测；含本合并文档 335 行——不含文档则 10 文件、+491/−9）。
 
-### 3.2 新增文件（2）
+### 3.2 新增文件（2 个代码文件，另有本合并文档）
 
 | 文件 | 作用 | 规模 |
 |---|---|---|
-| `scripts/test-select.mjs` | R1 选择器：导出 `allTests`、`repoWide`、`names`、`selectTests`、`changedPaths`；CLI `--from <ref>` / `--paths` / `--list` / `--run` / `--json` / `--help`；`ROOT` 取脚本上一级 | ~150 行 |
-| `test/test-select.test.mjs` | R1 的 9 条测试：候选全集、扫描型动态识别、core→全量、test 其它→全量、test 文件→自身+扫描型、内容点名、未知路径→只扫描型、`names()` 目录形式、确定性/空改动、CLI `--list`/`--json` | ~86 行 |
+| `scripts/test-select.mjs` | R1 选择器：导出 `allTests`、`repoWide`、`names`、`selectTests`、`changedPaths`；CLI `--from <ref>` / `--paths` / `--list` / `--run` / `--json` / `--help`；`ROOT` 取脚本上一级 | 188 行 |
+| `test/test-select.test.mjs` | R1 的 13 条测试：候选全集、扫描型动态识别、core→全量、test 其它→全量、test 文件→自身+扫描型、内容点名、未知路径→只扫描型、`names()` 目录形式、确定性/空改动、CLI `--list`/`--json`、`changedPaths`（临时 git 仓库：分支提交+工作树+untracked）、`--from` 坏 ref → exit 2、未知选项 → usage + exit 2、`--run`（X100_FAST + 退出码传播；剥 NODE_TEST_CONTEXT） | 134 行 |
 
 ### 3.3 修改文件（8）
 
@@ -237,7 +238,7 @@ git merge --no-ff feat/instructor-gap-batch -m "merge: feat/instructor-gap-batch
 
 # 3) 核对合并结果
 git log -1 --format='%H %P %s'                        # 两个父：main 旧 HEAD + 分支 HEAD
-git diff --stat HEAD^1 HEAD | tail -3                 # ≈ 10 文件 +500/−20（含本文档）
+git diff --stat HEAD^1 HEAD | tail -3                 # 11 文件 +826/−9（含本文档）
 node bin/100x.mjs verify status; echo "verify=$?"     # 期望 exit 0，0 stale
 
 # 4) 合并后复跑门禁（主工作树；本地，不依赖 Actions）
