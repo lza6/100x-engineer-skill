@@ -413,3 +413,17 @@
 | 清理 | worktree `.worktrees/feat-pstack-gap-batch` 已删（junction 先拆）；分支已删（was `e3716db`） | `git worktree list` |
 | 发布 | 未发版 0.2.3；Actions 仍禁（三条新 workflow 待首跑，R-02） | 对接文档 §9/§10 |
 | 留痕 | 对接文档标已合并 + §6 合并记录；状态文件 `pstack参考的结果计划指南.md` 补「已合并」；audit-history 同轮一节 | 本提交 |
+
+---
+
+# workflow_status.md — 合并 feat/security-audit-mode（2027-01-01）
+
+| 项 | 状态 | 证据 |
+|---|---|---|
+| 预演 + 合并 | merge-tree 树 `e44d2976` exit 1（5 冲突，§7 合成）→ merge --no-ff **`317ad35`**（父 `63f4745`+`1835213`；59 文件 +2333/−90） | `git log` |
+| 合并后修复 | `5516b50` router 裁三行过 5000 token 上限（5040→~4985）+ plugins 重建；`d07ecbb` 6 行台账 resync（review 波） | 各 commit |
+| 合并后门禁 | validate + --prose ok；validate:spec 14 技能 ok；plugin --check current；eslint 0；定向 95/0/1；test:fast **1205 / 1152 pass / 0 fail / 53 skip**（382.3 s）；verify status exit 0（111 holds + 5 waived，0 stale） | 本轮输出 |
+| 站点 | README + docs 改动 → build 49 页 ok；gh-pages `b5d3345`→`fd8ba29`（skills 13→14、commands 30→31、test files 96→97）；verify-online 59/59 | 本轮输出 |
+| 清理 | worktree 已删（junction 先拆）；分支已删（was `1835213`）；~/.claude/skills/100x-audit 改链主仓；%TEMP% 残留已清 | `git worktree list` |
+| 发布 | 未发版 0.2.3；Actions 仍禁 | 对接文档 §9 |
+| 留痕 | 对接文档标已合并 + §6 合并记录；状态文件 `安全审计参考的结果计划指南.md` 补「已合并」；audit-history 同轮一节 | 本提交 |
