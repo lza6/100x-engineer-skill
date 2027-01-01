@@ -4,6 +4,8 @@
     "100x-adhd/SKILL.md": 5000,
     "100x-audit/references/attack-classes.md": 5100,
     "100x-audit/SKILL.md": 7000,
+    "100x-check-skill/references/risks.md": 3000,
+    "100x-check-skill/SKILL.md": 5500,
     "100x-continue/SKILL.md": 5900,
     "100x-cook/SKILL.md": 6600,
     "100x-grind/SKILL.md": 8000,
@@ -124,6 +126,14 @@
         "100x/references/apps.md"
       ],
       "max": 28700
+    },
+    "check-skill": {
+      "loads": [
+        "100x-check-skill/SKILL.md",
+        "100x-check-skill/references/risks.md",
+        "100x/references/voice.md"
+      ],
+      "max": 13700
     }
   }
 }

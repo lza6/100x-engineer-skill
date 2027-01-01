@@ -16,6 +16,10 @@
       "ath": "unknown",
       "socket": "unknown"
     },
+    "100x-check-skill": {
+      "ath": "unknown",
+      "socket": "unknown"
+    },
     "100x-continue": {
       "ath": "pass",
       "socket": "pass"
