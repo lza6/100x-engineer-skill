@@ -129,7 +129,7 @@ Every skill is complete in its own folder, so one installed alone is not broken.
 
 ### Install from a plugin marketplace
 
-The repo ships plugin manifests for each platform's plugin system: `.claude-plugin/`, `.codex-plugin/`, `.cursor-plugin/` and `.agents/plugins/marketplace.json`. A plugin delivers skills only; the `100x` tool still comes from one of the ways above.
+The repo ships plugin manifests for each platform's plugin system: `.claude-plugin/`, `.codex-plugin/`, `.cursor-plugin/`, `.grok-plugin/` and `.agents/plugins/marketplace.json`. A plugin delivers skills only; the `100x` tool still comes from one of the ways above.
 
 **Claude Code**
 
@@ -160,7 +160,7 @@ agy plugin install https://github.com/lza6/100x-engineer-skill
 **Context7 skills CLI**
 
 ```bash
-npx ctx7 skills install /lza6/100x-engineer-skill 100x
+npx ctx7 skills install /lza6/100x-engineer-skill   # interactive picker; the modes name each other, so install all 14
 ```
 
 The exact command for each platform is the one its own current documentation states.

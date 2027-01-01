@@ -24,11 +24,17 @@ test('every plugin manifest that a release changes by hand names the version of 
 });
 
 // The Antigravity marketplace sits at .agents/plugins/marketplace.json, outside the manifest pattern the first test collects.
-// A release that bumps package.json can leave it behind, so it is checked here.
-test('the Antigravity plugin marketplace lists the version of package.json', () => {
+// A release that bumps package.json can leave it behind, so it is checked here. Its source points at plugins/100x, the
+// skills-only plugin folder, because the repository root also holds the CLI in bin/.
+test('the Antigravity plugin marketplace lists the installable plugin at the version of package.json', () => {
   const market = read('.agents/plugins/marketplace.json');
   assert.ok(market.plugins.length >= 1, 'the Antigravity marketplace lists the plugin');
-  for (const plugin of market.plugins) assert.equal(plugin.version, version, `the Antigravity marketplace lists ${plugin.name} at the version of package.json`);
+  const manifest = read('plugins/100x/.claude-plugin/plugin.json');
+  for (const plugin of market.plugins) {
+    assert.equal(plugin.name, manifest.name, 'the Antigravity marketplace lists the plugin under the name in its manifest');
+    assert.equal(plugin.version, version, `the Antigravity marketplace lists ${plugin.name} at the version of package.json`);
+    assert.equal(plugin.source?.path, './plugins/100x', 'the Antigravity marketplace points at the skills-only plugin folder, not the repository root');
+  }
 });
 
 // claude.ai installs each plugin the marketplace lists, and refuses one with a top-level bin/, hooks/, commands/ or agents/ ("1 plugin failed validation",

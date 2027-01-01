@@ -129,7 +129,7 @@ npx skills update -g                                                  # bring th
 
 ### 通过插件市场安装
 
-仓库给各平台的插件系统备好了清单：`.claude-plugin/`、`.codex-plugin/`、`.cursor-plugin/` 和 `.agents/plugins/marketplace.json`。插件只分发技能，`100x` 工具仍需按上面任一方式安装一次。
+仓库给各平台的插件系统备好了清单：`.claude-plugin/`、`.codex-plugin/`、`.cursor-plugin/`、`.grok-plugin/` 和 `.agents/plugins/marketplace.json`。插件只分发技能，`100x` 工具仍需按上面任一方式安装一次。
 
 **Claude Code**
 
@@ -160,7 +160,7 @@ agy plugin install https://github.com/lza6/100x-engineer-skill
 **Context7 skills CLI**
 
 ```bash
-npx ctx7 skills install /lza6/100x-engineer-skill 100x
+npx ctx7 skills install /lza6/100x-engineer-skill   # 交互式挑选；模式技能按名称互相引用，需全部选中
 ```
 
 各平台的命令写法以它自己当版的文档为准。

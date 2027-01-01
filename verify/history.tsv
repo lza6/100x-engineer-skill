@@ -2340,3 +2340,13 @@ ts	id	event	commit	hash	note	result
 2027-01-01T13:20:29Z	writes-only-its-roots	sync	b935e19	61f5b44cd4adfc24	read lib/package-copy.mjs:193 diff from feat/write-denied-hint (plainMessage(error, { wayOut: false }) at the call site only: message text, no path or behaviour change); lifecycle search re-ran green on the merged tree	holds
 2027-01-01T13:20:31Z	failed-copy-leaves-old-install	sync	b935e19	61f5b44cd4adfc24	read lib/package-copy.mjs:193 diff from feat/write-denied-hint (plainMessage(error, { wayOut: false }) at the call site only: message text, no path or behaviour change); lifecycle search re-ran green on the merged tree	holds
 2027-01-01T13:20:32Z	uninstall-twice-changes-nothing	sync	b935e19	61f5b44cd4adfc24	read lib/package-copy.mjs:193 diff from feat/write-denied-hint (plainMessage(error, { wayOut: false }) at the call site only: message text, no path or behaviour change); lifecycle search re-ran green on the merged tree	holds
+2027-01-01T14:18:48Z	brief-boundary	run	d741c85	16bf9a08b6976cf0	exit 0, 3 s	holds
+2027-01-01T14:19:21Z	brief-boundary	sync	d741c85	16bf9a08b6976cf0	review.mjs UI rubric gains the Template tells item (demolab P2-2); brief text unchanged in kind, check green	holds
+2027-01-01T14:19:22Z	brief-markers	run	d741c85	f7082c88eb3931d4	exit 0, 2.1 s	holds
+2027-01-01T14:19:24Z	finding-detail-own	run	d741c85	c421322b635fd663	exit 0, 0.7 s	holds
+2027-01-01T14:19:25Z	brief-forged-mark	run	d741c85	50cd345ea4b1f06f	exit 0, 2 s	holds
+2027-01-01T14:19:27Z	triage-id-case	run	d741c85	e3cc8a58ae3acee7	exit 0, 0.5 s	holds
+2027-01-01T14:20:15Z	brief-markers	sync	d741c85	f7082c88eb3931d4	review.mjs UI rubric gains the Template tells item (demolab P2-2); check green	holds
+2027-01-01T14:20:15Z	finding-detail-own	sync	d741c85	c421322b635fd663	review.mjs UI rubric gains the Template tells item (demolab P2-2); check green	holds
+2027-01-01T14:20:15Z	brief-forged-mark	sync	d741c85	50cd345ea4b1f06f	review.mjs UI rubric gains the Template tells item (demolab P2-2); check green	holds
+2027-01-01T14:20:16Z	triage-id-case	sync	d741c85	e3cc8a58ae3acee7	review.mjs UI rubric gains the Template tells item (demolab P2-2); check green	holds
