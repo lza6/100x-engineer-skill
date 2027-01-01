@@ -4,16 +4,16 @@ Back to the [README](../README.md).
 
 ## Inside the skills
 
-`skills/100x/` holds the router and the pipeline. `SKILL.md` is the router, `references/` holds the stage guides and the two helpers every run shares, `must-not-break.md` and `watchdog.md`, and `assets/` holds runnable test templates. Each other mode is a folder next to it with its own `SKILL.md`: `100x-cook`, `100x-mockup`, `100x-wrapup`, `100x-overnight`, `100x-report`, `100x-setup`, `100x-continue`, `100x-judge`, `100x-grind`, `100x-solo`, `100x-status` and `100x-adhd`. They read what they share with `100x ref <name>`. You never open these. The agent does.
+`skills/100x/` holds the router and the pipeline. `SKILL.md` is the router, `references/` holds the stage guides and the two helpers every run shares, `must-not-break.md` and `watchdog.md`, and `assets/` holds runnable test templates. Each other mode is a folder next to it with its own `SKILL.md`: `100x-cook`, `100x-mockup`, `100x-wrapup`, `100x-overnight`, `100x-report`, `100x-setup`, `100x-continue`, `100x-judge`, `100x-grind`, `100x-solo`, `100x-status`, `100x-adhd` and `100x-audit`. They read what they share with `100x ref <name>`. You never open these. The agent does.
 
-Every skill follows the [Agent Skills specification](https://agentskills.io/specification), the `SKILL.md` format that Claude Code, Codex, Cursor, Pi and the `skills` tool load: a `SKILL.md` with `name` and `description`, then `license`, `compatibility` and `metadata`, with the long guides in `references/` and the runnable files in `assets/`. The license, the compatibility sentence and the metadata come from `package.json`: `node scripts/stamp-skills.mjs` writes them into the thirteen files, and `100x validate` fails when one disagrees.
+Every skill follows the [Agent Skills specification](https://agentskills.io/specification), the `SKILL.md` format that Claude Code, Codex, Cursor, Pi and the `skills` tool load: a `SKILL.md` with `name` and `description`, then `license`, `compatibility` and `metadata`, with the long guides in `references/` and the runnable files in `assets/`. The license, the compatibility sentence and the metadata come from `package.json`: `node scripts/stamp-skills.mjs` writes them into the fourteen files, and `100x validate` fails when one disagrees.
 
 ### How to write a skill
 
 1. **One skill, one job.** If one sentence says when to use it, it is done; if it takes two, split it in two.
 2. **The description says when to call it, not what it does.** One plain line of at most 1024 characters with a `Use when` or `Use for` trigger in it; the words that trigger it sit in the first 200 characters (`docs/harnesses.md`). `100x validate` checks this line.
 3. **The body is a prompt for a smart coworker on their first day.** Describe the process and the judgment, not only the rules; when you state a rule, give the reason with it.
-4. **Long guides go in `references/`, runnable templates go in `assets/`, and the `SKILL.md` names every one.** The body has a line budget (`lib/validate.mjs`: 130 lines for a skill, 170 for the router; the Agent Skills specification asks for a body under 500); every `.md` under `skills/` has a byte cap and six common flows have a load budget in `lib/context-budget.json`, and `100x validate` fails on a file over its cap, on a file with no cap, and on a use over its total; `100x validate` refuses a reference that nothing names.
+4. **Long guides go in `references/`, runnable templates go in `assets/`, and the `SKILL.md` names every one.** The body has a line budget (`lib/validate.mjs`: 130 lines for a skill, 170 for the router; the Agent Skills specification asks for a body under 500); every `.md` under `skills/` has a byte cap and seven common flows have a load budget in `lib/context-budget.json`, and `100x validate` fails on a file over its cap, on a file with no cap, and on a use over its total; `100x validate` refuses a reference that nothing names.
 5. **Grow it out of what you repeat.** Use the method by hand for a while; when you know what is missing, write it down as a skill.
 
 ## Changing this repo with an agent
@@ -26,7 +26,7 @@ Every skill follows the [Agent Skills specification](https://agentskills.io/spec
 
 ## The Claude plugin
 
-Anthropic's plugin directory reads one folder of a repository, the one that holds `.claude-plugin/plugin.json`, and installs only that folder. This repository holds the CLI, the tests and the benchmarks too, so the plugin is `plugins/100x/`: the thirteen skills, a manifest, a README, an icon and the license. The directory refuses symbolic links, so the skills are real copies, and `node scripts/build-claude-plugin.mjs` writes them. Run it after you change a skill, the version or `LICENSE`. `--check` says whether the folder is current, and CI runs it. The README and the icon are the only files written by hand. The README is the listing text, and `test/claude-plugin.test.mjs` fails when a skill mentions something that leaves the machine and the README does not.
+Anthropic's plugin directory reads one folder of a repository, the one that holds `.claude-plugin/plugin.json`, and installs only that folder. This repository holds the CLI, the tests and the benchmarks too, so the plugin is `plugins/100x/`: the fourteen skills, a manifest, a README, an icon and the license. The directory refuses symbolic links, so the skills are real copies, and `node scripts/build-claude-plugin.mjs` writes them. Run it after you change a skill, the version or `LICENSE`. `--check` says whether the folder is current, and CI runs it. The README and the icon are the only files written by hand. The README is the listing text, and `test/claude-plugin.test.mjs` fails when a skill mentions something that leaves the machine and the README does not.
 
 The plugin carries the skills and not the tool. A plugin install copies one folder, and the skills call `100x` on PATH, so the README tells people to install the tool from npm as well. The directory's checklist is at <https://claude.com/docs/plugins/pre-submission-checklist>. `claude plugin validate ./plugins/100x` runs the part of it that Claude Code can.
 
@@ -53,7 +53,7 @@ npm test                      # every test, including the ones that drive a real
 npm run test:fast             # the same without the browser tests: run it after every change, and npm test before you commit
 npm run test:changed          # only the tests the changed files can move (scripts/test-select.mjs): the quick loop while you work
 100x validate --prose         # skill structure, the Agent Skills spec rules, links, command names, prose lint
-npm run validate:spec         # the same thirteen skills through `skills-ref`, the specification's own validator
+npm run validate:spec         # the same fourteen skills through `skills-ref`, the specification's own validator
 100x doctor --deep            # the install on this machine, including a real browser launch
 ```
 

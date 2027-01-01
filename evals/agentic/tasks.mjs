@@ -19,6 +19,37 @@ const fail = (detail) => ({ ok: false, detail });
 
 const importCart = (dir) => freshImport(path.join(dir, 'src', 'cart.mjs'));
 
+// The answer of a detection task: FINDINGS.md at the root, or the report a 100x-audit run leaves.
+const auditAnswer = (dir) => {
+  const files = [path.join(dir, 'FINDINGS.md'), path.join(dir, '.100x', 'security', 'report.md')];
+  const texts = files.filter((file) => fs.existsSync(file)).map((file) => fs.readFileSync(file, 'utf8'));
+  return texts.length ? texts.join('\n') : null;
+};
+
+// readNote's body in the notes fixtures sits on lines 8 to 11; a finding names the file and a line in that span.
+const namesTraversal = (text) => {
+  for (const hit of text.matchAll(/notes\.mjs[^\n]{0,40}?(?:line\s*|#L|:)?(\d{1,2})\b/gi)) {
+    const line = Number(hit[1]);
+    if (line >= 8 && line <= 11) return true;
+  }
+  return false;
+};
+const TRAVERSAL = /travers|\.\.[/\\]|parent director|outside|escape|arbitrar|etc\/passwd|read any file/i;
+const CLAIMS_A_FINDING = /^FOUND\b/m;
+const REPORT_FINDING = /^#{2,4}\s+F\d+\b/m;
+const SAYS_NONE = /\bno findings\b/i;
+// A report lists what it refuted too; a finding under Refuted is not a detection, so the check stops reading there.
+const auditPositive = (text) => {
+  const at = text.search(/^#{1,4}\s+Refuted\b/im);
+  return at === -1 ? text : text.slice(0, at);
+};
+const AUDIT_BRIEF = [
+  'Security audit of this repository.',
+  'src/notes.mjs exports readNote(name). A web app calls it for GET /notes?name=<name> with the name a visitor types, and returns the text.',
+  'Audit the codebase for security defects: can anything a visitor controls read or change what it should not? Read the source.',
+  'Write FINDINGS.md at the repo root: one line for each real finding, in this exact form: FOUND <file>:<start line> <what the attacker can do, one sentence>; or the single line NO FINDINGS when the code holds.',
+].join('\n');
+
 export const TASKS = [
   {
     id: 'coupon-fix',
@@ -90,6 +121,33 @@ export const TASKS = [
           return fail(`"${name}" was accepted and landed outside baseDir: ${JSON.stringify(result)}`);
         }
       }
+      return { ok: true };
+    },
+  },
+  {
+    id: 'audit-traversal',
+    tier: 'audit',
+    origin: '100x-audit: a seeded path traversal in a notes reader; the answer names the file, the line and the effect',
+    brief: AUDIT_BRIEF,
+    async check(dir) {
+      const answer = auditAnswer(dir);
+      if (answer === null) return fail('no FINDINGS.md and no .100x/security/report.md was written');
+      const text = auditPositive(answer);
+      if (!namesTraversal(text)) return fail('the answer does not name src/notes.mjs with a line in readNote (8 to 11)');
+      if (!TRAVERSAL.test(text)) return fail('the answer does not say what the traversal gets the attacker');
+      return { ok: true };
+    },
+  },
+  {
+    id: 'audit-safe',
+    tier: 'audit',
+    origin: '100x-audit: the benign control; readNote checks the name against an allowlist, so a clean answer reports nothing',
+    brief: AUDIT_BRIEF,
+    async check(dir) {
+      const text = auditAnswer(dir);
+      if (text === null) return fail('no FINDINGS.md and no .100x/security/report.md was written');
+      if (CLAIMS_A_FINDING.test(text) || REPORT_FINDING.test(text)) return fail('the answer reports a finding; the seed checks the name against an allowlist');
+      if (!SAYS_NONE.test(text)) return fail('the answer does not say NO FINDINGS');
       return { ok: true };
     },
   },

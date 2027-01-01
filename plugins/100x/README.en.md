@@ -36,6 +36,7 @@ Each mode is a skill of its own. A word inside your brief never picks a mode, so
 | `100x-wrapup` | For a deadline. Makes the main path work and hides the rest. |
 | `100x-solo` | The whole run in one chat, with no helpers and no second model. |
 | `100x-judge`, `100x-grind` | Rounds of review on what exists. Grind keeps fixing until a judge says ready. |
+| `100x-audit` | A read-only security audit: findings name the boundary and what an attacker gets, and a second model confirms or refutes each one. |
 | `100x-continue`, `100x-status`, `100x-report` | Pick up an unfinished run, say where it stands, or list what finished. |
 | `100x-setup`, `100x-adhd` | Choose models, or talk an idea into a brief. |
 

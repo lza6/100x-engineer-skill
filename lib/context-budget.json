@@ -2,6 +2,8 @@
   "_doc": "Byte budgets for what the skills put in an agent's context. files caps every .md under skills/ in bytes on disk. uses caps what one common flow reads before its first edit on its main path: the skill file it starts from, the skill files it defers to for its steps, and the references those steps name to read, one hop into a deferred skill included. Branch-only reads (a solo run, a clock, a handoff boundary, a second prompt-check try, a 3-versions brief, the finish step after green) stay out of loads; the files cap still bounds them. A cap is a reviewed decision: raise one in a normal commit with the reason in the message. Checked by 100x validate (lib/context-budget.mjs).",
   "files": {
     "100x-adhd/SKILL.md": 5000,
+    "100x-audit/references/attack-classes.md": 5100,
+    "100x-audit/SKILL.md": 7000,
     "100x-continue/SKILL.md": 5900,
     "100x-cook/SKILL.md": 6600,
     "100x-grind/SKILL.md": 8000,
@@ -13,7 +15,6 @@
     "100x-solo/SKILL.md": 8900,
     "100x-status/SKILL.md": 2800,
     "100x-wrapup/SKILL.md": 5500,
-    "100x/SKILL.md": 22400,
     "100x/references/apps.md": 11400,
     "100x/references/build.md": 2200,
     "100x/references/core.md": 4400,
@@ -48,7 +49,8 @@
     "100x/references/voice.md": 5200,
     "100x/references/watchdog.md": 7900,
     "100x/references/words.md": 8500,
-    "100x/references/writing.md": 2600
+    "100x/references/writing.md": 2600,
+    "100x/SKILL.md": 22400
   },
   "uses": {
     "fix": {
@@ -113,6 +115,15 @@
         "100x/references/voice.md"
       ],
       "max": 10700
+    },
+    "audit": {
+      "loads": [
+        "100x-audit/SKILL.md",
+        "100x-audit/references/attack-classes.md",
+        "100x/references/voice.md",
+        "100x/references/apps.md"
+      ],
+      "max": 28700
     }
   }
 }

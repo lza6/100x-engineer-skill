@@ -4,16 +4,16 @@
 
 ## 技能内部
 
-`skills/100x/` 放着路由器与流水线。`SKILL.md` 是路由器，`references/` 存放各阶段指南以及每次运行共享的两个帮手 `must-not-break.md` 与 `watchdog.md`，`assets/` 存放可运行的测试模板。其余每个模式都是紧邻它的文件夹，各自带有 `SKILL.md`：`100x-cook`、`100x-mockup`、`100x-wrapup`、`100x-overnight`、`100x-report`、`100x-setup`、`100x-continue`、`100x-judge`、`100x-grind`、`100x-solo`、`100x-status`、`100x-adhd`。它们通过 `100x ref <name>` 读取共享内容。你从不打开这些，智能体才会。
+`skills/100x/` 放着路由器与流水线。`SKILL.md` 是路由器，`references/` 存放各阶段指南以及每次运行共享的两个帮手 `must-not-break.md` 与 `watchdog.md`，`assets/` 存放可运行的测试模板。其余每个模式都是紧邻它的文件夹，各自带有 `SKILL.md`：`100x-cook`、`100x-mockup`、`100x-wrapup`、`100x-overnight`、`100x-report`、`100x-setup`、`100x-continue`、`100x-judge`、`100x-grind`、`100x-solo`、`100x-status`、`100x-adhd`、`100x-audit`。它们通过 `100x ref <name>` 读取共享内容。你从不打开这些，智能体才会。
 
-每个技能都遵循 [Agent Skills 规范](https://agentskills.io/specification)，即 Claude Code、Codex、Cursor、Pi 和 `skills` 工具加载的 `SKILL.md` 格式：一个包含 `name` 和 `description` 的 `SKILL.md`，之后是 `license`、`compatibility` 和 `metadata`，长指南放在 `references/`，可运行文件放在 `assets/`。license、compatibility 语句和 metadata 来自 `package.json`：`node scripts/stamp-skills.mjs` 把它们写入十三个文件，当有一个不一致时 `100x validate` 会失败。
+每个技能都遵循 [Agent Skills 规范](https://agentskills.io/specification)，即 Claude Code、Codex、Cursor、Pi 和 `skills` 工具加载的 `SKILL.md` 格式：一个包含 `name` 和 `description` 的 `SKILL.md`，之后是 `license`、`compatibility` 和 `metadata`，长指南放在 `references/`，可运行文件放在 `assets/`。license、compatibility 语句和 metadata 来自 `package.json`：`node scripts/stamp-skills.mjs` 把它们写入十四个文件，当有一个不一致时 `100x validate` 会失败。
 
 ### 写一个技能的口径
 
 1. **一个技能只做一件事。** 能用一句话说清「什么时候用它」就够了；要用两句话才说得清，就该拆成两个。
 2. **`description` 写「什么时候调用它」，不是「它是做什么的」。** 一行纯文本、最多 1024 个字符，要有 `Use when` 或 `Use for` 触发词；把触发它的词放在前 200 个字符里（`docs/harnesses.md` 的口径）。`100x validate` 会检查这一行。
 3. **正文是写给第一天上岗的聪明同事的 prompt。** 写过程与判断，不只写规则；写到规则时，把理由一起写上。
-4. **长指南放 `references/`，可运行模板放 `assets/`，并在 `SKILL.md` 里点名。** 正文有行数预算（`lib/validate.mjs`：普通技能 130 行，路由器 170 行；Agent Skills 规范要求正文在 500 行以内）；`skills/` 下每个 `.md` 有字节上限，六个主流程各有一条加载合计上限，数字在 `lib/context-budget.json`，超上限或新文件没登记 `100x validate` 都会失败；`100x validate` 会拒掉没人点名的参考文件。
+4. **长指南放 `references/`，可运行模板放 `assets/`，并在 `SKILL.md` 里点名。** 正文有行数预算（`lib/validate.mjs`：普通技能 130 行，路由器 170 行；Agent Skills 规范要求正文在 500 行以内）；`skills/` 下每个 `.md` 有字节上限，七个主流程各有一条加载合计上限，数字在 `lib/context-budget.json`，超上限或新文件没登记 `100x validate` 都会失败；`100x validate` 会拒掉没人点名的参考文件。
 5. **从你重复做的事里长出来。** 先手工用上一阵，等知道缺什么了，再把它写成技能。
 
 ## 用智能体改这个仓库
@@ -26,7 +26,7 @@
 
 ## Claude 插件
 
-Anthropic 的插件目录只读取仓库中的一个文件夹，即包含 `.claude-plugin/plugin.json` 的那个，并且只安装该文件夹。本仓库还包含 CLI、测试和基准测试，因此插件是 `plugins/100x/`：十三个技能、一个清单、一个 README、一个图标以及许可证。该目录不接受符号链接，所以技能是真实副本，由 `node scripts/build-claude-plugin.mjs` 写入。在你改动技能、版本或 `LICENSE` 之后运行它。`--check` 会说明该文件夹是否为最新，CI 也会运行它。README 和图标是唯一手工编写的文件。README 是列表文案，当某个技能提到会离开本机的内容而 README 没有提到时，`test/claude-plugin.test.mjs` 会失败。
+Anthropic 的插件目录只读取仓库中的一个文件夹，即包含 `.claude-plugin/plugin.json` 的那个，并且只安装该文件夹。本仓库还包含 CLI、测试和基准测试，因此插件是 `plugins/100x/`：十四个技能、一个清单、一个 README、一个图标以及许可证。该目录不接受符号链接，所以技能是真实副本，由 `node scripts/build-claude-plugin.mjs` 写入。在你改动技能、版本或 `LICENSE` 之后运行它。`--check` 会说明该文件夹是否为最新，CI 也会运行它。README 和图标是唯一手工编写的文件。README 是列表文案，当某个技能提到会离开本机的内容而 README 没有提到时，`test/claude-plugin.test.mjs` 会失败。
 
 插件携带技能而不携带工具。插件安装只复制一个文件夹，而技能会调用 PATH 上的 `100x`，因此 README 告知人们还要从 npm 安装该工具。该目录的检查清单位于 <https://claude.com/docs/plugins/pre-submission-checklist>。`claude plugin validate ./plugins/100x` 运行其中 Claude Code 能做到的部分。
 
@@ -53,7 +53,7 @@ npm test                      # every test, including the ones that drive a real
 npm run test:fast             # the same without the browser tests: run it after every change, and npm test before you commit
 npm run test:changed          # only the tests the changed files can move (scripts/test-select.mjs): the quick loop while you work
 100x validate --prose         # skill structure, the Agent Skills spec rules, links, command names, prose lint
-npm run validate:spec         # the same thirteen skills through `skills-ref`, the specification's own validator
+npm run validate:spec         # the same fourteen skills through `skills-ref`, the specification's own validator
 100x doctor --deep            # the install on this machine, including a real browser launch
 ```
 

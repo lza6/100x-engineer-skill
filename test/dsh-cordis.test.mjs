@@ -16,7 +16,7 @@ test('the bundle mounts on a real cordis context and its skills load through Ski
   await ctx.plugin(bundle, {});
   try {
     const listed = await ctx.skills.list({});
-    assert.equal(listed.length, 13);
+    assert.equal(listed.length, 14);
     assert.equal(listed.every((skill) => skill.provider === PROVIDER_NAME), true);
 
     const skill = await ctx.skills.get('100x', {});
