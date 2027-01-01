@@ -326,23 +326,35 @@ test('every row a skill tells the agent to log uses a phase the decisions guide 
 
 test('entry docs: relative links resolve (code examples excluded) and byte budgets hold', () => {
   const ok = repo(sandbox(), { extra: {
-    'AGENTS.md': '# A\n\nRead [the guide](docs/guide.md) and [the rules](.agent/rules.md).\n',
+    'AGENTS.md': '# A\n\nRead [the guide](docs/guide.md) and [the rules](.agent/rules.md).\n\n[site](https://example.com) [top](#top) [part](docs/guide.md#part).\n',
     'docs/guide.md': '# Guide\n',
     '.agent/rules.md': '# Rules\n\nSee [guide](../docs/guide.md).\n',
     'CONTEXT.md': '# Glossary\n\nTerm: [the guide](docs/guide.md).\n',
   } });
-  assert.deepEqual(rules(ok), []);
+  assert.deepEqual(rules(ok), [], 'URLs and anchors are not files');
 
   const dead = repo(sandbox(), { extra: { 'AGENTS.md': '# A\n\nRead [gone](docs/gone.md).\n' } });
   assert.deepEqual(rules(dead), ['entry-link-missing']);
 
+  const rulesLink = repo(sandbox(), { extra: { '.agent/rules.md': '# Rules\n\nSee [gone](../docs/gone.md).\n' } });
+  assert.deepEqual(validateRepo(rulesLink, { commands: commandNames, usages: commandUsages }).map((f) => `${f.file} ${f.rule}`), ['.agent/rules.md entry-link-missing']);
+
   const examples = repo(sandbox(), { extra: {
-    'AGENTS.md': '# A\n\n```md\n[x](also/gone.md)\n```\n\nUse `[y](not/a/link.md)` for examples.\n',
+    'AGENTS.md': '# A\n\n```md\n[x](also/gone.md)\n```\n\nUse `[y](not/a/link.md)` for examples.\n\n- item\n\n    ```md\n    [indent](gone.md)\n    ```\n\n```md\n[unclosed](lost.md)\n',
   } });
-  assert.deepEqual(rules(examples), [], 'links inside code fences and code spans are examples, not links');
+  assert.deepEqual(rules(examples), [], 'links inside code fences and code spans are examples; fences count at any indent and an unclosed fence runs to the end');
+
+  const weird = repo(sandbox(), { extra: { 'AGENTS.md': '# A\n\n```md\n[x](a.md)\n``` not-a-close\n[b](gone.md)\n```\n' } });
+  assert.deepEqual(rules(weird), [], 'a fence closes only on a line that carries nothing else');
 
   const big = repo(sandbox(), { extra: { 'AGENTS.md': `# A\n\n${'x'.repeat(9000)}\n` } });
   assert.deepEqual(rules(big), ['entry-budget']);
+
+  const bigContext = repo(sandbox(), { extra: { 'CONTEXT.md': `# G\n\n${'x'.repeat(13000)}\n` } });
+  assert.deepEqual(rules(bigContext), ['entry-budget']);
+
+  const cjk = repo(sandbox(), { extra: { 'AGENTS.md': `# A\n\n${'字'.repeat(2740)}\n` } });
+  assert.deepEqual(rules(cjk), ['entry-budget'], 'the budget counts UTF-8 bytes, not characters');
 
   assert.equal(validateRepo(ROOT, { commands: commandNames, usages: commandUsages }).filter((f) => f.rule.startsWith('entry-')).length, 0);
 });
