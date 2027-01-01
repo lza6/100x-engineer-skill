@@ -51,7 +51,7 @@
 |---|---|---|---|---|
 | 1 | （可选）看分支差异 | 用户 / 执行者 | `git -C "C:/Users/<name>/Desktop/100x/.worktrees/hexstrike-mcp" diff b98ec31..HEAD --stat` | 20 files / +837 行（§3 实测） |
 | 2 | 用户回「合并」 | 用户 | 一句话 | 指令到达 |
-| 3 | 合并预演 + merge | 执行者 | `git merge-tree --write-tree --name-only feat/hexstrike-mcp main`（应 exit 0、其后无文件名）→ `git merge --no-ff feat/hexstrike-mcp` | merge commit 生成 |
+| 3 | 合并预演 + merge | 执行者 | `git merge-tree --write-tree --name-only feat/hexstrike-mcp main`（当前 main `8f80c35` 起会列出 `CHANGELOG.md` → 按 §7 整合：两条条目都保留）→ `git merge --no-ff feat/hexstrike-mcp` → 解冲突 → commit | merge commit 生成 |
 | 4 | 合并后门禁（全部 exit 0） | 执行者 | `node bin/100x.mjs validate`；`node bin/100x.mjs validate --prose`；`node --test test/mcp.test.mjs test/help.test.mjs test/validate.test.mjs test/claude-plugin.test.mjs test/no-personal-paths.test.mjs`；`npm run lint`；`npm run test:fast`（或 `npm test` 全量）；`node bin/100x.mjs verify status` | 全绿；见 §6 第 4 步完整命令 |
 | 5 | 推送 | 执行者（用户指令后） | `git push origin main` | push 成功（Actions 被禁 → gh-pages 按现状手工，见 §9） |
 | 6 | 清理 | 执行者 | `git worktree remove ../.worktrees/hexstrike-mcp`；`git branch -d feat/hexstrike-mcp` | worktree / 分支移除 |
@@ -173,7 +173,7 @@ Critic 修复轮 + 台账 + 对接文档（`7c42e58`）：**8 files changed, 373
 git -C "C:/Users/<name>/Desktop/100x/100x-engineer-skill" status --short
 # 2. 重新预演冲突（main 可能又前进）
 git -C "C:/Users/<name>/Desktop/100x/100x-engineer-skill" merge-tree --write-tree --name-only feat/hexstrike-mcp main
-# 期望：exit 0，首行是 tree OID，其后没有任何文件名。若列出文件 → 按 §7 指引处理。
+# 期望：exit 0。列出文件名 → 按 §7 的逐文件指引处理（当前 main 8f80c35 下会列出 CHANGELOG.md：两条新增条目都保留）。
 # 3. 合并（--no-ff 保留分支记录）
 git -C "C:/Users/<name>/Desktop/100x/100x-engineer-skill" merge --no-ff feat/hexstrike-mcp
 # 4. 合并后复跑门禁（全部期望 exit 0）
@@ -185,14 +185,13 @@ npm run test:fast   # 或在 worktree 口径：X100_FAST=1 node --test --test-co
 git push origin main
 ```
 
-## 7. 冲突预判（merge-tree 实测，2027-01-01）
+## 7. 冲突预判（merge-tree 实测，2027-01-01 收尾轮末次复测）
 
-- 对当前 main（`3263b19`，`docs(handoff): record the R2 approve in the closeout ledgers`；2027-01-01 收尾轮复测）：
-  `git merge-tree --write-tree --name-only feat/hexstrike-mcp main` → exit 0，**无冲突文件名**（干净可合并）。tree OID 随分支提交变化（`d82f291` 时点 `7467efee…`、`d1aba46` 时点 `7cd0cdd9…`），以合并前 §6 第 2 步的实测为准。
-- 对在途分支（同一命令，各自实测）：
-  - `feat/eval-artifact-metrics`（`05ad27d`）：**CONFLICT（content）`CHANGELOG.md`** —— 两边都在 `## [Unreleased]` → `### 新增` 顶部加条目。整合指引：保留两条，按各自语义排序即可（本分支条目以 `- 新增 \`100x mcp\`…` 开头）。
-  - `feat/pstack-gap-batch`（`b98ec31`）：exit 0，干净（首行 `8a6db998`）。
-  - `feat/security-audit-mode`（`5da3a4a`）：exit 0，干净（首行 `4ed25390`）。
+- main 前进记录：`b98ec31`（分支基线）→ `3263b19`（+7 提交；该时点 merge-tree 干净）→ **`8f80c35`**（`docs(memory): record the feat/eval-artifact-metrics merge in the ledgers`；`feat/eval-artifact-metrics` 并入 main 之后）。
+- 对当前 main（`8f80c35`）：`git merge-tree --write-tree --name-only feat/hexstrike-mcp main` → **CONFLICT（content）`CHANGELOG.md`**（唯一冲突文件；首行 tree OID `e2f66530…`）。
+  - 冲突原因：两边都把新条目插在 `## [Unreleased]` → `### 新增` 的顶部。main 侧新条目 = `- \`evals/agentic\` 记录 \`x100\` 产物字段：…`；本分支条目 = `- 新增 \`100x mcp\`：…`。
+  - 整合指引（保留两条）：`### 新增` 之后依次放 main 的 `evals/agentic` 行 → 本分支的 `100x mcp` 行 → 既有 `评审 brief 增加两条轴…` 及其后的行。其它文件无冲突。
+- 对在途分支（当时实测，供参考）：`feat/pstack-gap-batch`（`b98ec31`）干净、`feat/security-audit-mode`（`5da3a4a`）干净；`feat/eval-artifact-metrics` 已并入 main（它的 CHANGELOG 冲突即转入 main@`8f80c35` 这一处）。
 - 其余分支（若有新增）合并前重跑一次 §6 第 2 步为准。
 
 ## 8. 回滚
@@ -227,7 +226,9 @@ git push origin main
 ## 附录：提交记录
 
 ```
-（本提交）docs: rewrite the merge document summary and add the full plan
+（本提交）docs: update the conflict preview after main merged the eval-artifact-metrics branch
+f788d8b docs: pin the branch totals in the merge document
+4fb9554 docs(handoff): rewrite the merge document summary and add the full plan
 09f3a65 test(mcp): close the survivor edges and add the official SDK client e2e evidence
 11b6507 docs: refresh the merge-tree preview line in the merge document
 d1aba46 docs: fix the merge document stats and commit list
