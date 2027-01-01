@@ -1,6 +1,6 @@
 # feat/instructor-gap-batch 对接合并文档
 
-> 分支：`feat/instructor-gap-batch` · 状态：**等待合并指令**（本地分支，未 push）· 撰写：2027-01-01 (+0800)
+> 分支：`feat/instructor-gap-batch` · 状态：**已合并**（2027-01-01，merge commit `df57daf`）；origin/main 已推，worktree 与分支已清理 · 撰写：2027-01-01 (+0800)
 > 主项目：`100x-engineer-skill` v0.2.3 · 分支基点（merge-base）= main @ `a4dd67b`（`docs(memory): note the troubleshooting description fix in the round-5 audit history`）
 > 依据：`结构化输出参考的结果计划指南.md`（Phase A 对标 `567-labs/instructor` 的结论 + Phase B 记录）
 
@@ -47,7 +47,7 @@
 | 改动规模 | 11 文件 +826/−9（含本合并文档 335 行）；`git diff --shortstat` 实测见 §3.1 |
 | 本分支覆盖的批次 | B-P3-1（R1 受改测试选择）+ B-P3-2（R2 引文校验）+ B-P3-3（验收/文档），依据 `结构化输出参考的结果计划指南.md` |
 | 是否变更版本号 | 否（未 bump；`CHANGELOG.md` 的 `## [Unreleased]` 加了 2 条，发布时按既有流程改名） |
-| 是否 push / 合并 | 未 push、未合并；等用户指令（§6） |
+| 是否 push / 合并 | 已合并（2027-01-01，merge commit `df57daf`）、已推 origin/main；worktree 与分支已清理（§6 合并记录） |
 | 基线实测（改动前，clean detached worktree @ a4dd67b） | 1123 tests / 1070 pass / 0 fail / 53 skip / 892 s / EXIT=0 |
 
 ### 1.1 分支 commit 列表
@@ -221,7 +221,7 @@
   - **NOTE** 「扫描型」= 读 `git ls-files` 的测试（不含 isolation-law 等只读 `test/` 的测试）→ 与批准定义一致，§10 说明。
 - 复验：终态全量见 §5.0 #3；定向 test-select 13/13、review 38/38；eslint / validate --prose / verify status 全过。**无未关闭 BLOCKER/MAJOR。**
 
-## 6. 合并步骤（等用户指令后，在主工作树执行）
+## 6. 合并步骤（2027-01-01 已在主 checkout 执行）
 
 ```bash
 # 0) 在主工作树确认状态（只读）
@@ -256,6 +256,17 @@ git worktree remove "../.worktrees/instructor-gap-batch"
 git worktree remove "../.worktrees/baseline-instructor-gap"
 git branch -d feat/instructor-gap-batch    # -d 拒绝就说明没合干净，别 -D
 ```
+
+**合并记录（2027-01-01 执行）**：
+
+- 预演复跑（main @ `cfdb8f2`，`origin/main` 同点）：`git merge-tree --write-tree --name-only feat/instructor-gap-batch main` → 树 `11ee7955691cbcba42d31169a5328e4f119bf1e6`、exit 1，冲突面与 §7.1 一致（仅 `CHANGELOG.md`；main 比 §7 实测时点前进的 `fa80e22`/`cfdb8f2` 只动 context-budget-gate 的对接文档，不碰本分支的文件；`docs/contributing(.en).md`、`package.json` 仍自动合并）。
+- `git merge --no-ff feat/instructor-gap-batch` → merge commit **`df57daf`**（父：`cfdb8f2` + `b0d2a0e`；11 文件 +826/−9）。
+- 冲突解决（按 §7.1 两全）：`CHANGELOG.md` 保留 main 的 6 条在前，本分支 2 条（`npm run test:changed`、`Quote:` 行）接在 `### 新增` 末尾，一个连续列表；无冲突标记残留。
+- 合并后门禁全绿：`test/test-select.test.mjs` + `test/review.test.mjs` **51/51**（13+38）；`npm run test:fast` **1154 tests / 1101 pass / 0 fail / 53 skipped**（= 上次合并后 1133 + 本分支 21）；`npm run lint` exit 0；`validate --prose` ok；`skill-lint` ok（6 rules）；`readme-message --check` exit 0；`harnesses-docs --check` ok；`evals --selftest` ok。
+- 台账 resync（不是本分支造成）：合并后 `verify status` 见 1 行 stale `release-dispatch`（nanomuse 波 `d9546e9` 改了 `.github/workflows/release.yml`：tag 发布正文支持 `docs/releases/<tag>.md`；dispatch 只报 checksum 的路径未变）→ `verify run release-dispatch` pass → `verify sync release-dispatch --note "…"` → `verify status` **exit 0（0 stale）**。账本改动单独提交 `03da7d2`。
+- 清理：worktree `Desktop/100x/.worktrees/instructor-gap-batch` 已删（`node_modules` junction 先拆，main 的 `node_modules` 未受影响）；分支 `feat/instructor-gap-batch` 已删（`git branch -d`，was `b0d2a0e`）。
+- 推送：`git push origin main`（`cfdb8f2` → 含 merge `df57daf`、resync `03da7d2`、本文档标记提交）。
+- 站点：gh-pages 手动重建（下一个提交记录 SHA 与 verify-online 结果）。
 
 - 本分支**未 push**（远端无此分支名；`git ls-remote` 可验）；合并是本地的，push 由用户按既有流程决定（§9）。
 - 合并后如要归档：把本文件顶部状态改为「已合并（merge commit `<sha>`）」+ `audit-history.md` 记一节（按既有合并收尾惯例）。
