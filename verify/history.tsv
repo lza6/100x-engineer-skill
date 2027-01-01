@@ -2122,3 +2122,5 @@ ts	id	event	commit	hash	note	result
 2026-12-31T19:11:30Z	finding-detail-own	sync	a4dd67b	46f2150e3aca8ab1	read lib/review.mjs: quote check runs only when a finding has a Quote line; detail parsing unchanged since last sync; recipe check passes	holds
 2026-12-31T19:11:31Z	brief-forged-mark	sync	a4dd67b	777610b9ef0ebc57	read lib/review.mjs: quote source lazy, earlierRounds comment; mark-line handling unchanged; check passes	holds
 2026-12-31T19:11:31Z	triage-id-case	sync	a4dd67b	3ec40dc5272fa559	read lib/review.mjs: parseTriage untouched; triage now prints quote warnings only when quoting; check passes	holds
+2027-01-01T03:31:05Z	release-dispatch	run	df57daf	299f1c9caf53fda0	exit 0, 3.2 s	holds
+2027-01-01T03:31:39Z	release-dispatch	sync	df57daf	299f1c9caf53fda0	read d9546e9 in .github/workflows/release.yml: tag release body now comes from docs/releases/<tag>.md when present (--notes-file), --generate-notes otherwise, plus a checkout step with persist-credentials false; the workflow_dispatch path that only reports the checksum is unchanged; test/workflows.test.mjs unchanged since last sync; check passes	holds
