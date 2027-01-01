@@ -1,10 +1,11 @@
 import assert from 'node:assert/strict';
+import { spawnSync } from 'node:child_process';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
 import { fileURLToPath } from 'node:url';
-import { buildLlms, pagePath } from '../site/scripts/generate-llms.mjs';
+import { buildLlms, generate, pagePath } from '../site/scripts/generate-llms.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const ORIGIN = 'https://lza6.github.io';
@@ -97,6 +98,46 @@ test('llms refuses a doc whose synced content is missing, and writes no index fr
   assert.throws(() => build(f), /missing synced content for en\/install/);
   assert.ok(!fs.existsSync(path.join(f.distDir, 'llms.txt')), 'no index after a failed run');
   f.cleanup();
+});
+
+test('generate reads the site manifest and the package name, and writes llms.txt and the pages into the site dist', () => {
+  const dir = fs.mkdtempSync(path.join(fs.realpathSync.native(os.tmpdir()), '100x-llms-site-'));
+  const siteDir = path.join(dir, 'site');
+  fs.mkdirSync(path.join(siteDir, 'src', 'generated'), { recursive: true });
+  fs.writeFileSync(path.join(dir, 'package.json'), JSON.stringify({ name: '100x-engineer-skill', description: '一句话进去，成品出来。' }));
+  fs.writeFileSync(path.join(siteDir, 'src', 'generated', 'manifest.json'), JSON.stringify(manifest));
+  for (const [lang, slug, body] of DOCS) {
+    const file = path.join(siteDir, 'src', 'content', 'docs', lang, `${slug}.md`);
+    fs.mkdirSync(path.dirname(file), { recursive: true });
+    fs.writeFileSync(file, `---\ntitle: "x"\n---\n\n${body}\n`);
+  }
+  const { pages } = generate({ siteDir });
+  assert.equal(pages, 4);
+  const index = fs.readFileSync(path.join(siteDir, 'dist', 'llms.txt'), 'utf8');
+  assert.ok(index.startsWith('# 100x-engineer-skill\n\n> 一句话进去，成品出来。\n'), 'the name and description come from package.json');
+  assert.equal(fs.readFileSync(path.join(siteDir, 'dist', 'docs', 'install.md'), 'utf8'), '# 安装\n\n装法。\n');
+  fs.rmSync(dir, { recursive: true, force: true, maxRetries: 5, retryDelay: 100 });
+});
+
+test('running the script directly writes the index and the pages beside its own site folder', () => {
+  const dir = fs.mkdtempSync(path.join(fs.realpathSync.native(os.tmpdir()), '100x-llms-run-'));
+  const siteDir = path.join(dir, 'site');
+  fs.mkdirSync(path.join(siteDir, 'scripts'), { recursive: true });
+  fs.mkdirSync(path.join(siteDir, 'src', 'generated'), { recursive: true });
+  fs.copyFileSync(path.join(ROOT, 'site', 'scripts', 'generate-llms.mjs'), path.join(siteDir, 'scripts', 'generate-llms.mjs'));
+  fs.writeFileSync(path.join(dir, 'package.json'), JSON.stringify({ name: '100x-engineer-skill', description: '一句话进去，成品出来。' }));
+  fs.writeFileSync(path.join(siteDir, 'src', 'generated', 'manifest.json'), JSON.stringify(manifest));
+  for (const [lang, slug, body] of DOCS) {
+    const file = path.join(siteDir, 'src', 'content', 'docs', lang, `${slug}.md`);
+    fs.mkdirSync(path.dirname(file), { recursive: true });
+    fs.writeFileSync(file, `---\ntitle: "x"\n---\n\n${body}\n`);
+  }
+  const ran = spawnSync(process.execPath, [path.join(siteDir, 'scripts', 'generate-llms.mjs')], { encoding: 'utf8', timeout: 60000 });
+  assert.equal(ran.status, 0, ran.stderr);
+  assert.match(ran.stdout, /generate-llms: llms\.txt \+ 4 markdown pages -> dist/);
+  assert.ok(fs.existsSync(path.join(siteDir, 'dist', 'llms.txt')));
+  assert.ok(fs.existsSync(path.join(siteDir, 'dist', 'en', 'docs', 'install.md')));
+  fs.rmSync(dir, { recursive: true, force: true, maxRetries: 5, retryDelay: 100 });
 });
 
 test('the docs site build runs the llms generator', () => {

@@ -54,16 +54,21 @@ export function buildLlms({ manifest, name, description, contentDir, distDir, or
   return { pages, index: path.join(distDir, 'llms.txt') };
 }
 
-function main() {
-  const manifest = JSON.parse(fs.readFileSync(path.join(SITE, 'src', 'generated', 'manifest.json'), 'utf8'));
-  const pkg = JSON.parse(fs.readFileSync(path.join(SITE, '..', 'package.json'), 'utf8'));
-  const { pages } = buildLlms({
+// 从站点目录读 manifest 与仓库的 package.json，把索引与逐页 .md 写到该站点的 dist/。
+export function generate({ siteDir = SITE } = {}) {
+  const manifest = JSON.parse(fs.readFileSync(path.join(siteDir, 'src', 'generated', 'manifest.json'), 'utf8'));
+  const pkg = JSON.parse(fs.readFileSync(path.join(siteDir, '..', 'package.json'), 'utf8'));
+  return buildLlms({
     manifest,
     name: pkg.name,
     description: pkg.description,
-    contentDir: path.join(SITE, 'src', 'content', 'docs'),
-    distDir: DIST,
+    contentDir: path.join(siteDir, 'src', 'content', 'docs'),
+    distDir: path.join(siteDir, 'dist'),
   });
+}
+
+function main() {
+  const { pages } = generate();
   console.log(`generate-llms: llms.txt + ${pages} markdown pages -> ${path.relative(SITE, DIST)}`);
 }
 
