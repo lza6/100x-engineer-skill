@@ -24,6 +24,7 @@
 - `test/dsh-cordis.test.mjs`：在真实 `@deepseek-ai/cordis` 与 `@deepseek-ai/dsh-skill` 注册表上挂载 bundle（devDependencies 增加这两个 rc 包，在 `engines.dsh` 范围内）。
 - `npm run test:changed`（`scripts/test-select.mjs`）：按改动文件选测试。改 `lib/`、`bin/`、`dsh/`、`scripts/`、`package.json`、`package-lock.json`、`eslint.config.mjs`、`test/` 下非测试文件或仓库外路径时跑全量；内容文件跑源码里点名它（或它所在目录）的测试，加上读 `git ls-files` 的全仓扫描测试；没有测试点名的文件只跑后者。`--from <ref>` 另算自 ref 以来的分支提交；ref 解析不了时 exit 2。
 - 评审 findings 新增可选的 `Quote:` 行：评审者抄下发现的依据原文（Spec 抄任务书原句，Standards 抄规则或代码段）；`100x triage` 对在 project.md、brief 和受跟踪文件里都找不到的引文打一行 `warn`，不改变退出码。
+- 上下文预算门禁：`skills/` 下每个 `.md` 有字节 cap、六个主流程有加载合计上限（`lib/context-budget.json`，现字节 +10% 取整 100 B）；`100x validate` 在未登记、超限、stale、use 超限时报错（`lib/context-budget.mjs`）。
 
 ### 变更
 
