@@ -5,7 +5,7 @@
 > 基线：`main` @ `a4dd67b21ea6edcd098e700a3f6d23cb3fabe087`（2026-12-31，`docs(memory): note the troubleshooting description fix in the round-5 audit history`）= merge-base
 > 分支提交（`a4dd67b..HEAD`）：`ac3b2e1` → `a5b97dd` → `ccb3f8e` → `fba0566` → `14d5c62` → `90845d8` → `f49606f` → `8159d65` →（本文档提交）
 > 写入日期：2027-01-01
-> 状态：**等待合并指令**（分支已提交完毕；合并与推送等用户指令后执行）
+> 状态：**已合并**（2027-01-01，merge commit `f8549f3`）；origin/main 已推送，worktree 与分支已清理
 
 ---
 
@@ -91,7 +91,7 @@
   8. `8159d65` docs: tidy the benchmark section after review
   9. （本文档提交）docs(handoff): add the feat/context-budget-gate merge document
 - 撰写日期：2027-01-01
-- 状态：**等待合并指令**
+- 状态：**已合并**（2027-01-01，merge commit `f8549f3`；origin/main 已推）
 
 ## 2. 背景与验收范围
 
@@ -240,7 +240,7 @@ source lines added, arm / baseline: geomean 1.20 (95% CI 1.00..1.73); wins 0, lo
 
 未发现未关闭的 BLOCKER / MAJOR。
 
-## 6. 合并步骤
+## 6. 合并步骤（2027-01-01 已在主 checkout 执行）
 
 在**主 checkout**（`C:\Users\<name>\Desktop\100x\100x-engineer-skill`）执行：
 
@@ -272,6 +272,14 @@ git push origin main
 git worktree remove "C:/Users/<name>/Desktop/100x/.worktrees/context-budget-gate"
 # git branch -d feat/context-budget-gate   # 可留可删
 ```
+
+**合并记录（2027-01-01 执行）**：
+
+- 预演复跑（main @ `5e4d5c8`，`origin/main` 同点）：`git merge-tree --write-tree --name-only feat/context-budget-gate main` → 单 OID `64892c928eddf0d95bc0606a478ca1b9a10f0653`，exit 0，无冲突。
+- `git merge --no-ff feat/context-budget-gate` → merge commit **`f8549f3`**（ort 策略，22 文件 +1044/−18）。`docs/contributing.md` / `docs/contributing.en.md` 自动合并，两侧改动均在（main 的「用智能体改这个仓库」节 + 分支第 4 条的字节预算句）。
+- main 上复验全绿：`npm run test:fast` **1133 tests / 1080 pass / 0 fail / 53 skipped**（比分支单测时的 1130 多 3 个，来自 main 侧 nanomuse 波新增的测试）；`npm run lint` exit 0；`node bin/100x.mjs validate` ok；`validate --prose` ok；`readme-message --check` exit 0；`harnesses-docs --check` ok；`evals/agentic/run.mjs --selftest` ok。
+- 清理：worktree `Desktop/100x/.worktrees/context-budget-gate` 已删；分支 `feat/context-budget-gate` 已删（`git branch -d`，was `3c6b122`）。
+- 推送：`git push origin main`（origin/main `5e4d5c8` → 含 merge `f8549f3` 与本文档标记提交）。
 
 合并后把 `设计品味参考的结果计划指南.md` 的批次表改为「已合并」（附 merge commit），收尾。
 
