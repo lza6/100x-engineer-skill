@@ -3,7 +3,7 @@
 > 分支：`feat/hexstrike-mcp`
 > Worktree：`C:\Users\Administrator.DESKTOP-EGNE9ND\Desktop\100x\.worktrees\hexstrike-mcp`
 > 基线：`main` @ `b98ec31222340326d753a93af348bbb88497017d`（2026-12-31，`docs(handoff): record the gh-pages rebuild in the feat/instructor-gap-batch merge document`）= merge-base
-> 分支提交：`d82f291`（实现）+（本文档提交）
+> 分支提交：`d82f291`（实现）→ `7c42e58`（Critic 修复轮 + 台账 + 本文档）→（数字订正提交）
 > 写入日期：2027-01-01
 > 状态：**等待合并指令**（分支完成，未 push、未合并）
 
@@ -36,7 +36,7 @@
 - 仓库：`C:\Users\Administrator.DESKTOP-EGNE9ND\Desktop\100x\100x-engineer-skill`（worktree 同名副本）
 - 分支：`feat/hexstrike-mcp`（worktree `Desktop/100x/.worktrees/hexstrike-mcp`）
 - 基线 / merge-base：`b98ec31`（= 分支创建时的 main HEAD）
-- 分支 commit：`d82f291 feat(mcp): add 100x mcp, a stdio MCP server for the read-only 100x answers` +（本文档提交）
+- 分支 commit：`d82f291 feat(mcp): add 100x mcp, a stdio MCP server for the read-only 100x answers` → `7c42e58 fix(mcp): close the Critic findings; add the ledger row and the merge document` →（数字订正提交）
 - 撰写日期：2027-01-01
 - 状态：等待合并指令；未 push、未合并 main
 
@@ -55,7 +55,7 @@
 ## 3. 改动总览
 
 `git diff --shortstat b98ec31..d82f291`：**13 files changed, 348 insertions(+), 4 deletions(-)**（实现提交）
-Critic 修复轮 + 台账 + 对接文档（第二个提交）：**8 files changed, 372 insertions(+), 9 deletions(-)**（含 `verify/red/mcp-envelope-per-call.txt` 与 `verify/mutation/mcp-envelope-per-call.txt` 两个台账产物）
+Critic 修复轮 + 台账 + 对接文档（`7c42e58`）：**8 files changed, 373 insertions(+), 9 deletions(-)**（含 `verify/red/mcp-envelope-per-call.txt` 与 `verify/mutation/mcp-envelope-per-call.txt` 两个台账产物）；分支合计 `b98ec31..HEAD`：**18 files changed, 712 insertions(+), 4 deletions(-)**
 
 | 类别 | 文件 | 变化 |
 |---|---|---|
@@ -181,6 +181,7 @@ git push origin main
 ## 附录：提交记录
 
 ```
-（本文档提交）docs(handoff): add the feat/hexstrike-mcp merge document
+（数字订正提交）docs: fix the merge document stats and commit list
+7c42e58 fix(mcp): close the Critic findings; add the ledger row and the merge document
 d82f291 feat(mcp): add 100x mcp, a stdio MCP server for the read-only 100x answers
 ```
