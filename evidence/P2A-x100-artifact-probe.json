@@ -1,0 +1,35 @@
+{
+  "what": "P2A probe -- one real /100x-arm run, workspace kept, to see what 100x artifacts an agent actually leaves behind",
+  "when": "2027-01-01",
+  "command": "AGENTIC_PREFIX=/100x AGENTIC_CLAUDE_ARGS=\"--permission-mode acceptEdits --permission-prompts none\" node evals/agentic/run.mjs --runner claude --arm 100x --tasks coupon-fix --repeat 1 --keep --timeout 900 --out <tmp>/agentic-keep-probe-100x.json",
+  "result": {
+    "arm": "100x",
+    "runner": "claude",
+    "at": "2027-01-01T04:17:42.832Z",
+    "runs": [
+      {
+        "task": "coupon-fix",
+        "arm": "100x",
+        "ok": true,
+        "detail": null,
+        "srcLoc": 1,
+        "seconds": 186.7,
+        "runner": {
+          "exit": 0,
+          "timedOut": false,
+          "model": "claude-opus-5",
+          "costUsd": 0.7673298,
+          "turns": 6,
+          "durationMs": 180322
+        }
+      }
+    ]
+  },
+  "workspace_kept_at": "<TEMP>/agentic-coupon-fix-R8fvuZ (temp dir, outside the repo)",
+  "workspace_entries": [".git", ".gitignore", ".ignore", "BRIEF.md", "graft/", "src/"],
+  "workspace_had_100x_dir": false,
+  "global_100x_dir_touched": false,
+  "global_check": "no file under ~/.100x has an mtime after 2027-01-01 12:00 local",
+  "conclusion": "The 100x arm passed the hidden check (+1 src line, 6 turns, $0.77) without creating .100x/ anywhere. With the x100 field this run reads none: carrying /100x in the prompt does not mean the 100x run flow ran. The probe is why the field exists and why the README calls it artifact presence, not adherence.",
+  "note": "The probe ran before the x100 field existed, so its result JSON has no x100 key; the field's value for this run (none) is from the kept workspace listing, not from the JSON."
+}
