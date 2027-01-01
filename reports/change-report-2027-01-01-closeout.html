@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>变更报告 — 100x-engineer-skill 01-01 四波合并收尾 + 全量收口（2027-01-01）</title>
+<style>
+  :root{
+    --bg:#f7f6f2; --fg:#1c2330; --muted:#5b6473; --card:#ffffff; --line:#d9dce3;
+    --accent:#1f5eff; --ok:#0f7a3d; --warn:#9a6200; --bad:#b3261e; --code:#f0f1f5;
+    --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{ --bg:#0d1117; --fg:#e6edf3; --muted:#8b949e; --card:#161b22; --line:#30363d;
+      --accent:#6ea8fe; --ok:#3fb950; --warn:#d29922; --bad:#f85149; --code:#1f2630; }
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.65 system-ui,-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+  main{max-width:900px;margin:0 auto;padding:32px 20px 80px}
+  header{border-bottom:2px solid var(--line);padding-bottom:20px;margin-bottom:8px}
+  h1{font-size:28px;line-height:1.25;margin:0 0 8px}
+  h2{font-size:21px;margin:44px 0 12px;padding-top:8px;border-top:1px solid var(--line)}
+  h3{font-size:17px;margin:24px 0 8px}
+  p,li{color:var(--fg)}
+  .meta{color:var(--muted);font-size:14px}
+  .meta a{color:var(--accent)}
+  code{font-family:var(--mono);font-size:.9em;background:var(--code);padding:1px 5px;border-radius:4px}
+  pre{font-family:var(--mono);font-size:13px;line-height:1.5;background:var(--code);border:1px solid var(--line);border-radius:8px;padding:14px 16px;overflow-x:auto}
+  table{border-collapse:collapse;width:100%;margin:12px 0;font-size:14.5px;background:var(--card)}
+  th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+  th{background:var(--code);font-weight:600}
+  .ok{color:var(--ok);font-weight:600}
+  .warn{color:var(--warn);font-weight:600}
+  .bad{color:var(--bad);font-weight:600}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin:14px 0}
+  ol.q{padding-left:22px}
+  ol.q>li{margin:14px 0}
+  .opts{list-style:none;padding-left:0;margin:6px 0 0}
+  .opts li{padding:2px 0}
+  details{margin-top:6px}
+  summary{cursor:pointer;color:var(--accent);font-size:14px}
+  .ans{margin-top:6px;padding:8px 12px;border-left:3px solid var(--ok);background:var(--card);font-size:14.5px}
+  footer{margin-top:48px;color:var(--muted);font-size:13px;border-top:1px solid var(--line);padding-top:14px}
+  @media (max-width:640px){ main{padding:20px 14px 60px} h1{font-size:22px} table{font-size:13px} }
+</style>
+</head>
+<body>
+<main>
+<header>
+  <h1>变更报告：01-01 四波合并收尾 + 全量收口（graphify / nanomuse / context-budget-gate / instructor-gap-batch）</h1>
+  <p class="meta">
+    日期：2027-01-01 ｜ 仓库：<code>lza6/100x-engineer-skill</code> ｜ 线上：<a href="https://lza6.github.io/100x-engineer-skill/">https://lza6.github.io/100x-engineer-skill/</a><br>
+    四波 merge commits：<code>fb2a6e2</code>（graphify）<code>05cd2c6</code>（nanomuse）<code>f8549f3</code>（context-budget-gate）<code>df57daf</code>（instructor-gap-batch）｜ 收尾起点 main：<code>b98ec31</code> ｜ gh-pages：<code>e82fa10</code> → <code>89e72e7</code> → <code>c212a9f</code>
+  </p>
+</header>
+
+<h2>1. 上下文：为什么做这次变更</h2>
+<p>2026-12-31 的六分支收拢轮之后，四个新分支在 2027-01-01 陆续并入 main：<code>feat/graphify-gap-batch</code>（PR 模板、lib-mentions 测试、翻译否决、agent-contributing 文档）、<code>feat/nanomuse-audit</code>（vendor 记录、cordis 插件测试、release notes、记忆冲突顺序）、<code>feat/context-budget-gate</code>（上下文预算门禁 + 死链清理 + 首轮重复 benchmark）、<code>feat/instructor-gap-batch</code>（<code>npm run test:changed</code> 受改测试选择 + triage <code>Quote:</code> 引文警告）。其中后两波由本会话按用户「合并」指令完成 merge → 门禁 → push → gh-pages → 清理。</p>
+<p>本轮（终极主控提示词）收口的是四波合并留下的尾巴：① context-budget-gate 的合并文档 §9 建议补的 <b>CHANGELOG 条目一直没落库</b>；② 四波合并都<b>没在 <code>audit-history.md</code> 留痕</b>（合并 SOP 第 8 步要求）；③ 两个状态文件残留「等合并」文案；④ 两次分支合并收尾只跑了 verify-static / verify-online，<b>没跑浏览器 E2E（verify-e2e 40 项）和本地压测（verify-load）</b>；⑤ 收尾轮需要补 evidence、HTML 报告、记忆与技能沉淀。</p>
+
+<h2>2. 直觉：关键决策和取舍</h2>
+<ul>
+  <li><b>不重开已完成的合并</b>：四波 merge 都在 main 上（<code>fb2a6e2</code>/<code>05cd2c6</code>/<code>f8549f3</code>/<code>df57daf</code>），本轮只补「文档/台账/验证」层，不动任何代码与技能正文。</li>
+  <li><b>不 bump 版本</b>：四波合并都刻意不 bump（既定取舍）；<code>[Unreleased]</code> 累积四波条目，随 owner 决定的下一版发布。Actions 被禁时发布没有 attestation，更不该在收尾轮顺手发版。</li>
+  <li><b>不重建 gh-pages</b>：本轮全部改动（CHANGELOG、<code>.agent/</code>、<code>reports/</code>、<code>evidence/</code>）都不在站点同步内容里（<code>sync-content</code> 只同步 <code>docs/*.md</code> 与 README）；<code>c212a9f</code> 已与 main 站点内容一致。</li>
+  <li><b>E2E 只打本地</b>：verify-e2e 对本地 <code>site/dist</code> 起静态服务用 Playwright 走 40 项；verify-load 只打 127.0.0.1——不碰线上。verify-ui-deep / lighthouse 不重跑（非合并 SOP 验收项，且外链与性能在并行会话负载下会抖）。</li>
+  <li><b>收菜轮只记账</b>：Agent 管理 Agent 的联网调研结果进 <code>optimization-log.md</code> backlog，收尾轮不扩大改动面。</li>
+</ul>
+
+<h2>3. 做了什么</h2>
+<h3>3.1 合并收尾（本会话，用户明示「合并」后执行）</h3>
+<ul>
+  <li><code>feat/context-budget-gate</code> → merge <code>f8549f3</code>（22 文件 +1044/−18，merge-tree 预演 <code>64892c92…</code> exit 0 无冲突；<code>docs/contributing(.en).md</code> 两侧都留）→ 门禁 7/7 → 标记 <code>fa80e22</code> → gh-pages <code>89e72e7</code>（verify-online 59/59）→ 记录 <code>cfdb8f2</code>。</li>
+  <li><code>feat/instructor-gap-batch</code> → merge <code>df57daf</code>（11 文件 +826/−9；唯一冲突 <code>CHANGELOG.md</code> 两全：main 6 条在前 + 分支 2 条接后）→ 合并后 <code>verify status</code> 发现 1 行 stale <code>release-dispatch</code>（nanomuse 波 <code>d9546e9</code> 改 <code>release.yml</code> 的存量漂移）→ <code>verify run</code> + <code>sync --note</code>（<code>03da7d2</code>）→ exit 0 → 标记 <code>8d8299f</code> → gh-pages <code>c212a9f</code>（verify-online 59/59）→ 记录 <code>b98ec31</code>。</li>
+  <li>清理：两个 worktree（先拆 <code>node_modules</code> junction）+ 两个本地分支删除；main 只剩 main。</li>
+</ul>
+<h3>3.2 本轮收口（终极主控提示词轮）</h3>
+<ul>
+  <li><code>CHANGELOG.md</code>：<code>[Unreleased]</code> → <code>### 新增</code> 末尾补「上下文预算门禁」条目（context-budget-gate 合并文档 §9 的文案）。</li>
+  <li><code>.agent/memory/audit-history.md</code>：新增「2027-01-01 · 01-01 四波合并收尾 + E2E 收口」章节（四波 merge SHA、门禁数字、gh-pages 链、verify resync、环境约束）。</li>
+  <li><code>workflow_status.md</code>：新增本轮收口表（清点 / 遗留补齐 / 新工具实跑 / 门禁 / E2E / 压测 / 审查 / 清理 / 阻塞）。</li>
+  <li><code>.agent/memory/tested-scope.md</code>：新增本轮测试表（两次全量 fast、定向 51/51、test:changed 15/15、verify status、站点四件套数字）。</li>
+  <li><code>.agent/skills/git-branch-consolidation.md</code>：常见坑 +6 条（CHANGELOG 同区追加解法、Actions 禁用下 <code>.nojekyll</code> 恢复、遗留回读、junction 清理、gh-pages 回滚点、合并后补遗留）。</li>
+  <li><code>.agent/memory/optimization-log.md</code>：压测基线行 + 第 5 轮 research backlog（见 §9 之后说明）。</li>
+  <li><code>evidence/V23-merge-closeout.json</code>：本轮证据（合并清单、门禁、E2E/压测、审查 verdict、限制）。</li>
+  <li>状态文件（untracked，不进 git）：<code>设计品味参考的结果计划指南.md</code>、<code>结构化输出参考的结果计划指南.md</code> 的过期「等合并」文案清理。</li>
+</ul>
+
+<h2>4. 架构 / 链路图</h2>
+<pre>
+合并链路（2027-01-01）：
+  a4dd67b ─ … ─ fb2a6e2 merge graphify-gap-batch ─ 10fc713 (doc mark)
+           ─ 05cd2c6 merge nanomuse-audit ─ 32d6e0d (site guard fix) ─ 8b21bc5 ─ 5e4d5c8
+           ─ e82fa10 (gh-pages: graphify + nanomuse, main 5e4d5c8)
+           ─ f8549f3 merge context-budget-gate ─ fa80e22 ─ cfdb8f2
+           ─ 89e72e7 (gh-pages; verify-online 59/59)
+           ─ df57daf merge instructor-gap-batch ─ 03da7d2 (verify resync)
+           ─ 8d8299f ─ b98ec31 ─ c212a9f (gh-pages; verify-online 59/59)
+           ─ 本轮收尾 commits：changelog / memory+evidence / change-report
+
+站点链路（本轮不动站点同步内容）：
+  docs/*.md + README ──sync-content──▶ site/dist ──(仅站点内容变时)──▶ gh-pages 分支 ──▶ Pages ──▶ verify-online 59/59
+</pre>
+
+<h2>5. 验证证据</h2>
+<table>
+  <tr><th>门禁</th><th>结果</th></tr>
+  <tr><td>全量 fast（context-budget-gate 合并后）</td><td class="ok">1133 tests / 1080 pass / 0 fail / 53 skip（365 s）</td></tr>
+  <tr><td>全量 fast（instructor-gap-batch 合并后）</td><td class="ok">1154 tests / 1101 pass / 0 fail / 53 skip（346 s）</td></tr>
+  <tr><td>定向 test-select + review</td><td class="ok">51/51（13 + 38）</td></tr>
+  <tr><td><code>npm run test:changed</code> 实跑（R1 真实使用：工作区改 CHANGELOG.md）</td><td class="ok">选中 3 个全仓扫描测试，15/15，exit 0</td></tr>
+  <tr><td>verify status（<code>&gt; out; echo $?</code> 取真退出码）</td><td class="ok">exit 0：109 holds + 4 waived，0 stale（合并后 resync <code>03da7d2</code>）</td></tr>
+  <tr><td>release-check / validate --prose / eslint</td><td class="ok">ok（0.2.3）/ ok / exit 0</td></tr>
+  <tr><td>readme-message / harnesses-docs / evals --selftest / skill-lint</td><td class="ok">0 / ok / ok / ok（6 rules）</td></tr>
+  <tr><td>site build + verify-static</td><td class="ok">49 pages；2590 内链 / 0 anchor miss / ok</td></tr>
+  <tr><td>verify-e2e（Playwright，本地 dist）</td><td class="ok">40/40（截图已 <code>git checkout</code> 还原）</td></tr>
+  <tr><td>verify-load（本地静态压测，127.0.0.1）</td><td class="ok">20 并发 × 5.01 s：9976 req，0 err，1992 QPS，p50 8.92 / p95 17.15 / p99 21.41 ms，gate ok</td></tr>
+  <tr><td>verify-online（gh-pages 后 ×2）</td><td class="ok">59/59（<code>89e72e7</code>、<code>c212a9f</code> 后各一次）</td></tr>
+  <tr><td>no-personal-paths 守卫</td><td class="ok">3/3</td></tr>
+</table>
+
+<h2>6. 风险与回滚</h2>
+<ul>
+  <li>单波回滚：<code>git revert -m 1 f8549f3</code>（context-budget-gate）/ <code>git revert -m 1 df57daf</code>（instructor-gap-batch）；逐文件/逐批回滚见两份对接文档 §8。</li>
+  <li>本轮收尾改动全是文档与台账：<code>git revert &lt;closeout commits&gt;</code> 即可，无代码与数据迁移。</li>
+  <li>站点回滚：gh-pages 旧 tip（<code>e82fa10</code> / <code>89e72e7</code>）仍在历史，<code>git push origin &lt;旧sha&gt;:gh-pages</code> 即回旧站（静态站无状态；禁 force push）。</li>
+  <li>verify 台账回滚后 <code>verify status</code> 复跑，stale 行按 <code>verify run</code> + <code>sync</code> 恢复。</li>
+</ul>
+
+<h2>7. 已知限制</h2>
+<ul>
+  <li><b>Actions 仍被 GitHub 禁用</b>（push 不建 run、<code>gh workflow run</code> 422；owner 需在 Settings→Actions 重新启用）：无 CI、无 attestation；gh-pages 仍是手工部署；恢复后把 <code>test:changed</code> 接进 PR 路径是自然下一步（instructor 合并文档 §11）。</li>
+  <li><b>未发版</b>：main 仍 0.2.3；<code>[Unreleased]</code> 累积四波条目，随下一个 owner 决定的版本走。</li>
+  <li>verify-ui-deep / lighthouse 本轮未重跑（非合并 SOP 验收项）。</li>
+  <li>verify-load 数字在并行会话负载下测得（1992 QPS），低于空载基线 3193 QPS，属预期。</li>
+  <li>状态文件（<code>*参考的结果计划指南.md</code>）是 untracked 本地文件，不进 git。</li>
+</ul>
+
+<h2>8. 独立审查</h2>
+<div class="card">
+<p><b>R1 Verdict: <span class="bad">Request Changes</span></b>（只读 reviewer 子代理，审本轮收尾工作树与台账）：1 BLOCKER + 1 SUGGESTION + 5 NOTE。</p>
+<ul>
+  <li>BLOCKER：audit-history 第 107 行与 workflow_status 的审查行当时写「reviewer APPROVE」，而被引用的 <code>evidence/V23-merge-closeout.json</code> 里还是占位 verdict 且未进 git——真实结论恰是 Request Changes，措辞不实。</li>
+  <li>SUGGESTION：<code>设计品味参考的结果计划指南.md</code> §6 批次表仍是 PENDING 且缺「Phase A 原文（历史）」标注。</li>
+  <li>NOTE：<code>evidence/verify-static.txt / verify-e2e.txt / verify-load.txt</code> 还是 2026-12-28 的旧数字；「本轮 commit」列在审查时还未提交；提交只能用 <code>git add &lt;指定文件&gt;</code>（untracked 状态文件含本机用户名，<code>add -A</code> 会触发 no-personal-paths 守卫并泄露）；reviewer 复跑的 <code>test:fast</code> 撞 2 个 SIGTERM flake（隔离复跑 60/61 pass / 0 fail）；定向复跑撞 <code>test-select.test.mjs:131</code>——根因是收尾自己写的 <code>tested-scope.md</code> 点了命名守卫测试文件的真实名字。</li>
+</ul>
+<p><b>修复</b>：真实 verdict 与逐条处置回填 <code>evidence/V23-merge-closeout.json</code>（并纳入提交）；设计品味 §6 表加历史标注；三份 verify 日志按 2027-01-01 复跑刷新（48 routes / 49 html / 2590 links；e2e 40/40；load 1855 QPS / p95 17.7 ms / 0 err）；<code>tested-scope.md</code> 不再点名守卫测试文件（守卫 3/3、定向 51/51 恢复）；提交只 add 指定文件。<b>R2</b>：同一 reviewer 复验（结论见 <code>evidence/V23-merge-closeout.json</code> 的 review.rounds）。</p>
+</div>
+
+<h2>9. 测验</h2>
+<p class="meta">通过标准：≥ 80%（8 题对 7 题以上）。作者自测：8/8。</p>
+<ol class="q">
+  <li><b>选择题：</b>本轮收尾往 CHANGELOG <code>[Unreleased]</code> 补的条目讲的是哪一项？
+    <ul class="opts"><li>A. 上下文预算门禁（<code>lib/context-budget.mjs</code> + <code>lib/context-budget.json</code>）</li><li>B. 死链清理</li><li>C. benchmark 数据</li></ul>
+    <details><summary>答案</summary><div class="ans">A。给 <code>skills/</code> 下每个 <code>.md</code> 字节 cap + 6 档 use 加载上限；<code>100x validate</code> 在未登记 / 超限 / stale / use 超限时报错。文案取自 context-budget-gate 合并文档 §9。</div></details>
+  </li>
+  <li><b>判断题：</b>instructor-gap-batch 合并时 <code>CHANGELOG.md</code> 的冲突解法是把分支的两条放在 main 条目之前。
+    <details><summary>答案</summary><div class="ans">错。main 的 6 条在前，分支的 2 条接在 <code>### 新增</code> 末尾，保持一个连续列表（<code>git show branch:CHANGELOG.md</code> 逐字取分支条目，别手打）。</div></details>
+  </li>
+  <li><b>选择题：</b>instructor-gap-batch 合并后 <code>verify status</code> 报 <code>release-dispatch</code> stale，原因是什么？
+    <ul class="opts"><li>A. 这个分支改坏了 release 流程</li><li>B. 更早的 nanomuse 波 <code>d9546e9</code> 改了 <code>.github/workflows/release.yml</code> 之后一直没 resync（存量漂移）</li><li>C. 台账误报</li></ul>
+    <details><summary>答案</summary><div class="ans">B。resync 走 <code>verify run release-dispatch</code>（pass）→ <code>verify sync release-dispatch --note "…"</code> → <code>verify status</code> exit 0；账本单独提交 <code>03da7d2</code>。</div></details>
+  </li>
+  <li><b>简答题：</b>合并后 <code>verify status</code> 发现 stale 行的标准处置序列？
+    <details><summary>答案</summary><div class="ans">读 covers 文件改了什么 → <code>node bin/100x.mjs verify run &lt;id&gt;</code> → <code>node bin/100x.mjs verify sync &lt;id&gt; --note "&lt;读了什么&gt;"</code> → 再跑 <code>verify status</code>（用 <code>&gt; out; echo $?</code> 取真退出码，管道 <code>tail</code> 会吞）应 exit 0，账本改动单独 commit。</div></details>
+  </li>
+  <li><b>判断题：</b>重建 gh-pages 时只要把 <code>site/dist</code> 拷到 gh-pages 根目录提交推送就行，不需要别的文件。
+    <details><summary>答案</summary><div class="ans">错。必须恢复 <code>.nojekyll</code>（<code>cp -r site/dist/.</code> 不带它；缺了 legacy Pages 会把站点当 Jekyll 处理）。重建 commit 惯例 <code>site: rebuild for &lt;what&gt; (main &lt;sha&gt;)</code>。</div></details>
+  </li>
+  <li><b>选择题：</b>本轮 verify-e2e 的结果？
+    <ul class="opts"><li>A. 40/40（Playwright，本地 dist，截图跑完已还原）</li><li>B. 39/40</li><li>C. 未跑</li></ul>
+    <details><summary>答案</summary><div class="ans">A。两个合并收尾当时只跑了 verify-static / verify-online；浏览器 E2E 与本地压测是本轮补的。</div></details>
+  </li>
+  <li><b>简答题：</b>为什么本轮收尾不重建 gh-pages？
+    <details><summary>答案</summary><div class="ans">本轮改动全在 <code>CHANGELOG.md</code>、<code>.agent/</code>、<code>reports/</code>、<code>evidence/</code>，都不在站点同步内容里（<code>sync-content</code> 只同步 <code>docs/*.md</code> 与 README）；gh-pages <code>c212a9f</code> 已与 main 的站点内容一致。改 <code>docs/*.md</code> 或 README 才需要重建。</div></details>
+  </li>
+  <li><b>选择题：</b>合并轮为什么不 bump 版本号（main 仍 0.2.3）？
+    <ul class="opts"><li>A. 漏做了</li><li>B. 既定取舍：四波条目留在 <code>[Unreleased]</code> 随 owner 决定的下一版发；Actions 被禁时发布无 attestation</li><li>C. release-check 不允许</li></ul>
+    <details><summary>答案</summary><div class="ans">B。发版是 owner 决策；发布清单见 <code>.agent/skills/release-checklist.md</code>，CHANGELOG 改名 + <code>release-check --tag</code> + release notes 文件 + tag/release 一起走。</div></details>
+  </li>
+</ol>
+
+<footer>
+  生成于 2027-01-01 · 证据：<code>evidence/V23-merge-closeout.json</code> · 记忆：<code>.agent/memory/audit-history.md</code> 2027-01-01 节 · 技能：<code>.agent/skills/git-branch-consolidation.md</code>
+</footer>
+</main>
+</body>
+</html>
