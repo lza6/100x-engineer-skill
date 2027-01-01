@@ -21,17 +21,17 @@ test('the social preview is the 1280 by 640 PNG GitHub asks for, and small enoug
 
 // The words are pinned word for word: the picture is the first thing a reader sees, and a card that says something the
 // README does not is worse than no card. The three lines are pinned as a set because the card holds exactly three.
-test('the card carries the mask, the wordmark, who built it, and the three things it does', () => {
+test('the card carries the TF mark, the wordmark, who built it, and the three things it does', () => {
   assert.equal(CARD.wordmark, '100x', 'the name as the README and the command write it');
   assert.equal(CARD.label, 'ENGINEER SKILL');
-  assert.equal(CARD.headline, 'One sentence in, finished product out', 'the same line as the README banner');
-  assert.equal(CARD.byline, 'MIT open source · github.com/lza6/100x-engineer-skill');
+  assert.equal(CARD.headline, '一句话进去，成品出来', 'the same line as the README banner');
+  assert.equal(CARD.byline, 'MIT 开源 · github.com/lza6/100x-engineer-skill');
   // The number is pinned, so a card cannot keep claiming a score the project no longer holds.
   assert.deepEqual(CARD.scorecard, { label: 'OpenSSF Scorecard', score: 9 });
   assert.deepEqual(CARD.points, [
-    'Works out the parts you forgot to ask for',
-    'Keeps fixing until a fresh judge says ship',
-    'Shows proof that it works, before and after',
+    '还能想到你忘了说的部分',
+    '全新的评审说可以发布才算完',
+    '改前改后，都拿得出证据',
   ]);
   const html = page('data:image/png;base64,AA==');
   for (const word of [CARD.wordmark, CARD.label, CARD.headline, CARD.byline.replaceAll('&', '&amp;'), ...CARD.points]) {
@@ -42,4 +42,5 @@ test('the card carries the mask, the wordmark, who built it, and the three thing
   assert.ok(!html.includes('VERIFIED BY CONSTRUCTION'), 'the line the card used to carry is gone');
   assert.ok(!html.includes('ONE PROMPT'), 'nothing sits under the last line');
   assert.ok(!html.includes('13 SKILLS'), 'no footer on the card');
+  assert.ok(!/Guy Fawkes|mask/i.test(html), 'the old mask is not drawn');
 });

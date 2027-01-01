@@ -52,7 +52,7 @@ const paths = [
   `${BASE}/docs/`,
   `${BASE}/docs/install/`,
   `${BASE}/docs/verification/`,
-  `${BASE}/img/brand/mask.png`,
+  `${BASE}/img/brand/icon.png`,
 ];
 
 const agent = new http.Agent({ keepAlive: true, maxSockets: CONCURRENCY });
