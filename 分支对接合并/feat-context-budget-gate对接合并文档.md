@@ -280,6 +280,7 @@ git worktree remove "C:/Users/<name>/Desktop/100x/.worktrees/context-budget-gate
 - main 上复验全绿：`npm run test:fast` **1133 tests / 1080 pass / 0 fail / 53 skipped**（比分支单测时的 1130 多 3 个，来自 main 侧 nanomuse 波新增的测试）；`npm run lint` exit 0；`node bin/100x.mjs validate` ok；`validate --prose` ok；`readme-message --check` exit 0；`harnesses-docs --check` ok；`evals/agentic/run.mjs --selftest` ok。
 - 清理：worktree `Desktop/100x/.worktrees/context-budget-gate` 已删；分支 `feat/context-budget-gate` 已删（`git branch -d`，was `3c6b122`）。
 - 推送：`git push origin main`（origin/main `5e4d5c8` → 含 merge `f8549f3` 与本文档标记提交）。
+- 站点：仓库 Actions 无新 run（最新 run 停在 2026-12-28T17:21Z，push 不触发 workflow），Pages 走 gh-pages 分支手动更新 → **`89e72e7`**（`site: rebuild for the feat/context-budget-gate merge (main fa80e22)`，10 文件 +6/−24，`.nojekyll` 保留）；推送后 `node scripts/verify-online.mjs` → **59/59 通过**。
 
 合并后把 `设计品味参考的结果计划指南.md` 的批次表改为「已合并」（附 merge commit），收尾。
 
