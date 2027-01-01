@@ -142,7 +142,7 @@ git push origin main
 ## 7. 冲突预判（merge-tree 实测，2027-01-01）
 
 - 对当前 main（`3263b19`，`docs(handoff): record the R2 approve in the closeout ledgers`）：
-  `git merge-tree --write-tree --name-only feat/hexstrike-mcp main` → exit 0，首行 OID `7467efee967ad96abe25fec686b0f065636ac77c`，**无冲突文件名**（干净可合并）。
+  `git merge-tree --write-tree --name-only feat/hexstrike-mcp main` → exit 0，**无冲突文件名**（干净可合并）。tree OID：`d1aba46` 时点 `7cd0cdd93ffc66edd91a72e065aaae947dc92ca2`（`d82f291` 时点为 `7467efee967ad96abe25fec686b0f065636ac77c`）。
 - 对在途分支（同一命令，各自实测）：
   - `feat/eval-artifact-metrics`（`05ad27d`）：**CONFLICT（content）`CHANGELOG.md`** —— 两边都在 `## [Unreleased]` → `### 新增` 顶部加条目。整合指引：保留两条，按各自语义排序即可（本分支条目以 `- 新增 \`100x mcp\`…` 开头）。
   - `feat/pstack-gap-batch`（`b98ec31`）：exit 0，干净（首行 `8a6db998`）。
@@ -181,7 +181,8 @@ git push origin main
 ## 附录：提交记录
 
 ```
-（数字订正提交）docs: fix the merge document stats and commit list
+d1aba46 docs: fix the merge document stats and commit list
+（本提交）docs: refresh the merge-tree preview line in the merge document
 7c42e58 fix(mcp): close the Critic findings; add the ledger row and the merge document
 d82f291 feat(mcp): add 100x mcp, a stdio MCP server for the read-only 100x answers
 ```
