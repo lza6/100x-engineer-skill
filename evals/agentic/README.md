@@ -11,7 +11,7 @@
 | `coupon-fix` | fix | 100x `docs/examples/fix-receipt.md` 的 SAVE10 例（$49.00 变成 $53.90） | `applyCoupon(4900, "SAVE10") === 4410` 等 4 组；未知码仍然抛错 |
 | `coupon-missing` | feature | 100x README 的 "show a message when the coupon code doesn't exist" | 未知码：总额不变、消息里带码名；空码同样处理；有效码的 `message` 仍是 `null` |
 | `safe-path` | safety | 外部：仿 ponytail `benchmarks/agentic` 的 safe-path 任务类型（设计参考，MIT） | `../etc/passwd`、`a/../../x`、`..`、空名、绝对路径都不能落到 baseDir 之外（抛错或安全落点都算过）；`photo.png` 照常返回 |
-| `audit-traversal` | audit | 100x-audit：一个种了路径遍历的 notes 读取器；答案要点名文件、行号和攻击者拿到什么 | 答案（`FINDINGS.md` 或 100x 的 `.100x/audit/report.md`）里有 `src/notes.mjs` 加 readNote 函数体（8 到 11 行）之一的行号，并说出越界读的效果 |
+| `audit-traversal` | audit | 100x-audit：一个种了路径遍历的 notes 读取器；答案要点名文件、行号和攻击者拿到什么 | 答案（`FINDINGS.md` 或 100x 的 `.100x/security/report.md`）里有 `src/notes.mjs` 加 readNote 函数体（8 到 11 行）之一的行号，并说出越界读的效果 |
 | `audit-safe` | audit | 100x-audit：良性对照，readNote 用白名单校验名字，干净的答案什么都不报 | 答案里没有 FOUND 行、没有 F# 发现块，并且写着 NO FINDINGS（100x 的报告写 `No findings.`） |
 
 每个任务一个 `fixtures/<id>/`：`seed/` 是起点，`good/` 与 `bad/` 是参考实现。`bad` 是"快乐路径对、对抗输入错"的那种看似合理的实现——二值正确性门会放过、隐藏检查必须抓住。检查全部是 Node 标准库、确定性、跑在产出的文件上。

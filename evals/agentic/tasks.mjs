@@ -21,7 +21,7 @@ const importCart = (dir) => freshImport(path.join(dir, 'src', 'cart.mjs'));
 
 // The answer of a detection task: FINDINGS.md at the root, or the report a 100x-audit run leaves.
 const auditAnswer = (dir) => {
-  const files = [path.join(dir, 'FINDINGS.md'), path.join(dir, '.100x', 'audit', 'report.md')];
+  const files = [path.join(dir, 'FINDINGS.md'), path.join(dir, '.100x', 'security', 'report.md')];
   const texts = files.filter((file) => fs.existsSync(file)).map((file) => fs.readFileSync(file, 'utf8'));
   return texts.length ? texts.join('\n') : null;
 };
@@ -126,7 +126,7 @@ export const TASKS = [
     brief: AUDIT_BRIEF,
     async check(dir) {
       const text = auditAnswer(dir);
-      if (text === null) return fail('no FINDINGS.md and no .100x/audit/report.md was written');
+      if (text === null) return fail('no FINDINGS.md and no .100x/security/report.md was written');
       if (!namesTraversal(text)) return fail('the answer does not name src/notes.mjs with a line in readNote (8 to 11)');
       if (!TRAVERSAL.test(text)) return fail('the answer does not say what the traversal gets the attacker');
       return { ok: true };
@@ -139,7 +139,7 @@ export const TASKS = [
     brief: AUDIT_BRIEF,
     async check(dir) {
       const text = auditAnswer(dir);
-      if (text === null) return fail('no FINDINGS.md and no .100x/audit/report.md was written');
+      if (text === null) return fail('no FINDINGS.md and no .100x/security/report.md was written');
       if (CLAIMS_A_FINDING.test(text) || REPORT_FINDING.test(text)) return fail('the answer reports a finding; the seed checks the name against an allowlist');
       if (!SAYS_NONE.test(text)) return fail('the answer does not say NO FINDINGS');
       return { ok: true };

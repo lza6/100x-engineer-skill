@@ -9,7 +9,7 @@ export const inject = ['skills'];
 const packageRoot = path.resolve(fileURLToPath(new URL('..', import.meta.url)));
 
 // DSH owns plugin loading and skill selection. The 100x bundle's single job is
-// to make the 13 skills model-invocable in DSH and make the 100x command the
+// to make the 14 skills model-invocable in DSH and make the 100x command the
 // skills call available to the shell. Both effects are undone on unload.
 export function apply(ctx) {
   const provider = createSkillProvider({ skillsDir: path.join(packageRoot, 'skills') });

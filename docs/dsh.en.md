@@ -1,6 +1,6 @@
 # DeepSeek Harness
 
-100x is a DSH plugin bundle for [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness). It brings all 13 skills and the `100x` command into DSH. It adapts the skills to DSH's own subagent and model tools instead of pointing the model at Cursor's.
+100x is a DSH plugin bundle for [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness). It brings all 14 skills and the `100x` command into DSH. It adapts the skills to DSH's own subagent and model tools instead of pointing the model at Cursor's.
 
 The bundle is made for DSH `>=0.3.0-rc.4 <0.4.0`. It was tested on DSH `0.3.0-rc.4` with the desktop profile.
 
@@ -24,7 +24,7 @@ dsh plugin --profile desktop remove 100x-engineer-skill
 
 ## What DSH gets
 
-- **13 skills, adapted when loaded.** The bundle registers a read-only `100x-dsh` skill provider at rank 350. The checked-in `SKILL.md` files are not changed on disk. At load time the provider puts a DeepSeek Harness adapter before each skill's body. It maps a 100x `delegateTask` to DSH's `subagent` tool, maps the requested provider, model and reasoning effort, and tells `100x-setup` to list models with DSH's `list_subagent_models` tool. DSH's subagent takes only a provider/model pair and a reasoning effort; when 100x asks for a route or option DSH cannot reproduce exactly, the adapter follows 100x's fallback rules instead of silently launching on DSH's defaults. A project's own skills and skills in custom skill directories still take precedence.
+- **14 skills, adapted when loaded.** The bundle registers a read-only `100x-dsh` skill provider at rank 350. The checked-in `SKILL.md` files are not changed on disk. At load time the provider puts a DeepSeek Harness adapter before each skill's body. It maps a 100x `delegateTask` to DSH's `subagent` tool, maps the requested provider, model and reasoning effort, and tells `100x-setup` to list models with DSH's `list_subagent_models` tool. DSH's subagent takes only a provider/model pair and a reasoning effort; when 100x asks for a route or option DSH cannot reproduce exactly, the adapter follows 100x's fallback rules instead of silently launching on DSH's defaults. A project's own skills and skills in custom skill directories still take precedence.
 - **The `100x` command.** On startup the bundle makes a small temporary bin directory and prepends it to the plugin process's PATH. Its `100x` launcher runs the bundled CLI with DSH's Node runtime, so no global `npm install` is needed. The directory is removed when the plugin stops.
 - **No installer side effects.** Installing the bundle does not write a `.100x` project file, a `~/.100x` settings file, or a link under `~/.agents`, `~/.dsh`, or an app folder. Those come from 100x itself the first time you configure or run a project.
 

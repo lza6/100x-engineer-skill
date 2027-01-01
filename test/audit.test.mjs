@@ -41,7 +41,7 @@ function gitProject(box) {
 }
 
 const audit = (box, ...args) => cli(['audit', ...args], { cwd: box.project, env: box.env });
-const auditFile = (box, name) => path.join(box.project, '.100x', 'audit', name);
+const auditFile = (box, name) => path.join(box.project, '.100x', 'security', name);
 
 test('units keep one folder each, cap 12 files, and keep path order', () => {
   const files = Array.from({ length: 14 }, (_, i) => ({ path: `src/a/f${String(i).padStart(2, '0')}.mjs`, bytes: 100 }));
@@ -102,7 +102,7 @@ test('audit check fails with no findings file, and passes a complete one', () =>
   gitProject(box);
   const missing = audit(box, 'check');
   assert.equal(missing.code, 1);
-  assert.match(missing.out, /no findings file at \.100x\/audit\/findings\.md/);
+  assert.match(missing.out, /no findings file at \.100x\/security\/findings\.md/);
   write(auditFile(box, 'findings.md'), GOOD);
   const ok = audit(box, 'check');
   assert.equal(ok.code, 0, ok.out);
@@ -168,7 +168,7 @@ test('audit ask writes the verifier brief from the findings, and report merges t
   write(auditFile(box, 'verify.md'), VERIFY);
   const report = audit(box, 'report');
   assert.equal(report.code, 0, report.out);
-  assert.match(report.out, /2 findings: 1 confirmed, 0 unclear, 1 refuted\. Wrote \.100x\/audit\/report\.md/);
+  assert.match(report.out, /2 findings: 1 confirmed, 0 unclear, 1 refuted\. Wrote \.100x\/security\/report\.md/);
   const text = fs.readFileSync(auditFile(box, 'report.md'), 'utf8');
   assert.match(text, /## Confirmed\n\n### F1 \[major\] SQL built from the id parameter/);
   assert.match(text, /Second look: confirmed\. src\/db\.mjs:1 joins the id/);
@@ -205,7 +205,7 @@ test('review-call --audit names the ask and the verifier file, and the harness t
   assert.equal(call.delegateTask.role, 'review');
   assert.match(call.delegateTask.title, /^100x audit verify\./);
   assert.match(call.delegateTask.task, /independent verifier of a security audit/);
-  assert.match(call.delegateTask.task, /\.100x[\\/]audit[\\/]ask\.md/);
+  assert.match(call.delegateTask.task, /\.100x[\\/]security[\\/]ask\.md/);
   assert.match(cli(['review-call', '--audit'], { cwd: box.project, env: box.env }).out, /Audit verifier\. judge-x/);
   box.cleanup();
 });
