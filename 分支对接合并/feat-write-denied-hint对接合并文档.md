@@ -91,7 +91,8 @@
 | 1 | `33d7d13` | `fix(errors): name the way out of a denied write in 100x's own folder, and the Codex sandbox` —— 实现批：`lib/errors.mjs`、`test/errors.test.mjs`、`CHANGELOG.md`（3 files changed, 71 insertions(+), 1 deletion(-)） |
 | 2 | `c4adf00` | `fix(errors): say the way out once per message, and an empty X100_HOME is nobody's folder` —— Critic Round 1 修复：own 文案去 `writable`、`{ wayOut }` 选项 + `package-copy.mjs:193` 传 `{ wayOut: false }`、空 `X100_HOME` 守卫、测试边界扩到 12 例（3 files changed, 47 insertions(+), 11 deletions(-)） |
 | 3 | `58d5957` | `fix(errors): keep the sandbox line when the caller names another way out` —— Critic Round 2 修复：`wayOut:false` 只压 own/X100_HOME 提示，沙箱归因句保留（npx lockInstall 路径在沙箱下能说明原因）；同步测试（2 files changed, 12 insertions(+), 5 deletions(-)） |
-| 4 | 本提交 | `docs(handoff): add the feat/write-denied-hint merge document` —— 本文档 |
+| 4 | `139c1d4` | `docs(handoff): add the feat/write-denied-hint merge document` —— 本文档（235 行） |
+| 5 | 本提交 | `docs(handoff): refresh the merge-tree preview against main d4d2a05` —— main 前移后的 §7 复演更新（README 要求 main 前进即重演） |
 
 ---
 
@@ -189,13 +190,17 @@
 
 ## 7. 冲突预判
 
-实测（2027-01-01，分支 tip `58d5957`，当时 main HEAD = `efed4e2`）：
+实测（2027-01-01，分支 tip `139c1d4`）：
 
 ```
 $ git merge-tree --write-tree --name-only feat/write-denied-hint main
-419d3e2ebc17dd66365b5e43565a2d183b4d14c9
+ae67ae3d1752c71346c8d42675638798b38b90b7
 （exit 0，无冲突文件名输出）
 ```
+
+- 首次复演（分支 tip `58d5957`，main = `efed4e2`）→ tree `419d3e2e…`，无冲突；
+- 文档提交后（tip `139c1d4`，main = `efed4e2`）→ tree `ae67ae3d…`，无冲突；
+- main 被并发会话前移到 `d4d2a05`（merge feat/pstack-gap-batch）后复演 → **仍是 `ae67ae3d…`，无冲突**（两分支改动面不相交）。
 
 **结论：无冲突**。本分支只改 4 个 main 未并行触碰的文件（`lib/errors.mjs`、`lib/package-copy.mjs`、`test/errors.test.mjs`、`CHANGELOG.md`，均为局部小改）+ 新增 `分支对接合并/` 下一个唯一命名的文档（本提交，纯新增，无冲突面）。唯一可能的撞点 = `CHANGELOG.md` 的 Unreleased·修复 一节（并发分支若也在那节加条目）：按附注 merge 常规——两条都保留、按时间/批次顺序排；上面的 merge-tree 预演显示当前 main 无此冲突。若合并时 main 已前进（并发会话持续在提交），**以合并当时重新执行的 merge-tree 输出为准**，本行只是 2027-01-01 的实测快照。
 
