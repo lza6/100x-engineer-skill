@@ -8,6 +8,7 @@
 
 ### 新增
 
+- `scripts/pack-smoke.mjs`：发版包冒烟。`npm pack --ignore-scripts` 后在临时目录 `npm install` 该 tgz，跑装好包的 bin 的 `--version`（须等于 package.json 版本）、`help`、`validate`；`--keep` 保留临时目录；退出码 0/1/2。`verify/lifecycle.mjs` 用仓库自己的文件模拟 npx 缓存、不经过 npm pack 产物，`files` 白名单漏项由它抓（`test/pack-smoke.test.mjs` 用假 run 覆盖正负例；`docs/contributing.md` 发布步骤第 2 步要求在 WSL 跑一遍）。
 - `evals/agentic` 记录 `x100` 产物字段：每次 run 结束时看工作区里 100x 的运行产物——`none`（无 `.100x/`）、`dir`（有目录无 `finished.json`）、`finished`（走到 `100x finish`），回答「带 `/100x` 的臂到底跑没跑 100x 的流程」；`--compare` 末尾多一行 `100x artifacts:` 数两臂产物，`--selftest` 覆盖三态（`evals/agentic/run.mjs`、`evals/agentic/score.mjs`）。
 - 新增 `100x mcp`：stdio MCP 服务器，把 status、doctor、validate、verify_status、verify_gaps 五个只读答案交给 MCP 客户端。每个调用在项目目录里跑对应的 100x 命令并返回它的 JSON 或文本；不监听端口，stdout 只走 JSON-RPC 协议行；`--config` 打印可直接粘贴的客户端配置。`100x` 与 `100x-cook` 技能各加一条 MCP 注记：装了 MCP 工具的应用里两者等价，缺了就用命令（`lib/mcp.mjs`、`lib/commands/mcp.mjs`、`test/mcp.test.mjs`）。
 - 三条 CI 安全门：`.github/workflows/gitleaks.yml`（gitleaks 8.30.1 全史扫描，下载按 SHA-256 钉住；根目录 `.gitleaks.toml` 用默认规则集，只放行 `test/trust-skill-lint.test.mjs` 里那个假 AWS key）、`.github/workflows/dependency-review.yml`（`actions/dependency-review-action` v5.0.1：PR 新增低危以上漏洞或 GPL/AGPL/LGPL 依赖直接失败）、`ci.yml` 新增 `actionlint` job（actionlint 1.7.12，SHA-256 校验下载），`ci-green` 同步等待它。`test/workflows.test.mjs` 固定每条规则并带植入用例。

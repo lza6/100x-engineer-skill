@@ -17,13 +17,16 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
 const tail = (text, lines = 15) => (text ?? '').trimEnd().split('\n').slice(-lines).join('\n');
 
+// What a failed run says: its stderr, else its stdout, else why it could not start (spawn ENOENT), else the exit code.
+const why = (result) => tail(result.stderr) || tail(result.stdout) || result.error?.message || `exit ${result.status}`;
+
 // `run` is replaceable so a test can drive the same verdict without npm; the real one is runProgram.
 export function smoke({ root = ROOT, run = runProgram, keep = false, log = () => {} } = {}) {
   const pkg = JSON.parse(fs.readFileSync(path.join(root, 'package.json'), 'utf8'));
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), '100x-pack-smoke-'));
   try {
     const packed = run('npm', ['pack', '--ignore-scripts', '--no-update-notifier', '--pack-destination', tmp], { cwd: root, encoding: 'utf8' });
-    if (packed.status !== 0) return { ok: false, message: `npm pack failed: ${tail(packed.stderr) || tail(packed.stdout) || `exit ${packed.status}`}` };
+    if (packed.status !== 0) return { ok: false, message: `npm pack failed: ${why(packed)}` };
     const tgz = path.join(tmp, `${pkg.name}-${pkg.version}.tgz`);
     if (!fs.existsSync(tgz)) return { ok: false, message: `npm pack left no ${path.basename(tgz)} in ${tmp}` };
 
@@ -31,7 +34,7 @@ export function smoke({ root = ROOT, run = runProgram, keep = false, log = () =>
     fs.mkdirSync(app);
     fs.writeFileSync(path.join(app, 'package.json'), '{"name":"100x-pack-smoke","private":true}\n');
     const installed = run('npm', ['install', '--ignore-scripts', '--offline', '--no-audit', '--no-fund', '--no-update-notifier', '--loglevel=error', tgz], { cwd: app, encoding: 'utf8' });
-    if (installed.status !== 0) return { ok: false, message: `npm install of the tarball failed: ${tail(installed.stderr) || tail(installed.stdout) || `exit ${installed.status}`}` };
+    if (installed.status !== 0) return { ok: false, message: `npm install of the tarball failed: ${why(installed)}` };
 
     const pkgDir = path.join(app, 'node_modules', pkg.name);
     const installedPkg = JSON.parse(fs.readFileSync(path.join(pkgDir, 'package.json'), 'utf8'));
@@ -40,12 +43,12 @@ export function smoke({ root = ROOT, run = runProgram, keep = false, log = () =>
     if (!fs.existsSync(bin)) return { ok: false, message: 'the installed package has no bin/100x.mjs' };
 
     const version = run(process.execPath, [bin, '--version'], { cwd: app, encoding: 'utf8' });
-    if (version.status !== 0) return { ok: false, message: `the installed bin failed --version: ${tail(version.stderr) || `exit ${version.status}`}` };
+    if (version.status !== 0) return { ok: false, message: `the installed bin failed --version: ${why(version)}` };
     if (version.stdout.trim() !== pkg.version) return { ok: false, message: `the installed bin answered --version with "${version.stdout.trim()}" and package.json says ${pkg.version}` };
 
     for (const name of ['help', 'validate']) {
       const result = run(process.execPath, [bin, name], { cwd: app, encoding: 'utf8' });
-      if (result.status !== 0) return { ok: false, message: `the installed bin failed ${name}: ${tail(result.stderr) || tail(result.stdout) || `exit ${result.status}`}` };
+      if (result.status !== 0) return { ok: false, message: `the installed bin failed ${name}: ${why(result)}` };
     }
 
     return { ok: true, message: `pack-smoke ok: ${path.basename(tgz)} installs and its bin answers --version (${pkg.version}), help and validate` };
