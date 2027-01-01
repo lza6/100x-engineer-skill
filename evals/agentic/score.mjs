@@ -112,6 +112,18 @@ export function compare(armRuns, baseRuns) {
   };
 }
 
+// How many runs left 100x run artifacts (.100x/) in their workspace, from each run's `x100` field:
+// none (no .100x/), dir (.100x/ without finished.json) or finished (finished.json written).
+// Runs without the field -- results files from before it existed -- are left out of the count.
+export function x100ArtifactCounts(runs) {
+  const known = runs.filter((r) => r.x100 === 'none' || r.x100 === 'dir' || r.x100 === 'finished');
+  return {
+    counted: known.length,
+    dir: known.filter((r) => r.x100 !== 'none').length,
+    finished: known.filter((r) => r.x100 === 'finished').length,
+  };
+}
+
 // The fixed vectors --selftest checks against, so a broken statistic fails before any runner starts.
 export function scoreSelftest() {
   assert.equal(median([1, 2, 3]), 2);
@@ -134,4 +146,9 @@ export function scoreSelftest() {
   assert.equal(cmp.losses, 0);
   assert.ok(Math.abs(cmp.ratio - Math.sqrt(0.5)) < 1e-12);
   assert.equal(compare([], []).ratio, null);
+  assert.deepEqual(
+    x100ArtifactCounts([{ x100: 'none' }, { x100: 'dir' }, { x100: 'finished' }, {}]),
+    { counted: 3, dir: 2, finished: 1 },
+  );
+  assert.deepEqual(x100ArtifactCounts([]), { counted: 0, dir: 0, finished: 0 });
 }

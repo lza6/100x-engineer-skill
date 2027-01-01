@@ -47,9 +47,10 @@ node evals/agentic/run.mjs --compare with-100x.json baseline.json
 - `ok`：隐藏检查通过与否（门）。
 - `srcLoc`：相对 seed、`git diff` 加在源文件上的行数，测试文件不计（和 ponytail 的 `src_loc` 同口径）；工作区里 tag 不上 git 时为 `null`。
 - `seconds`：本机时钟的用时。
+- `x100`：工作区里留下了什么 100x 运行产物：`none`（没有 `.100x/`）、`dir`（有 `.100x/`，没有 `finished.json`）、`finished`（`100x finish` 写下了 `finished.json`）。它回答「带 `/100x` 的臂到底碰没碰 100x 的流程」——一次真实 run 里 agent 可以一行修完直接过关，从头到尾没有建过 `.100x/`；它测的是产物存在性，不是流程真实性：建了 `.100x/` 不等于走完了评审轮。
 - runner 的退出码与是否超时；`claude` runner 另外从 CLI 的 JSON 里取 `model`、`costUsd`、`turns`、`durationMs`，写进 `runner` 字段。
 
-`--out` 写 `{ arm, runner, at, runs: [...] }` 的 JSON；`--compare <arm.json> <baseline.json>` 报告每任务通过率与 `srcLoc` 中位数、臂/基线比值的几何均值、种子化 bootstrap 95% 区间（2000 次重采样）、以及胜/负的精确双侧符号检验（平局不计；三个任务最多 3 对胜负，p 最低 0.25）。
+`--out` 写 `{ arm, runner, at, runs: [...] }` 的 JSON；`--compare <arm.json> <baseline.json>` 报告每任务通过率与 `srcLoc` 中位数、臂/基线比值的几何均值、种子化 bootstrap 95% 区间（2000 次重采样）、以及胜/负的精确双侧符号检验（平局不计；三个任务最多 3 对胜负，p 最低 0.25）。最后一行 `100x artifacts:` 按每个 run 的 `x100` 字段数两臂各有多少个 run 的工作区里留下了 `.100x`（旧结果文件没有该字段时该项显示 `n/a`）。
 
 ## 限制
 
