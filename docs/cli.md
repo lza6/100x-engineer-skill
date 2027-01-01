@@ -38,7 +38,7 @@
 | `text` | 用 `vendor/` 中固定版本的 `unslop-text` 对文案做 lint 和检查。 |
 | `doctor` | 检查安装情况。 |
 | `validate` | 检查技能文件。`--prose` 还会运行 `unslop-text` lint。 |
-| `mcp` | 运行一个 stdio MCP 服务器，把 status、doctor、validate、verify_status、verify_gaps 五个只读答案交给 MCP 客户端；`--config` 打印可直接粘贴的客户端配置。 |
+| `mcp` | 运行一个 stdio MCP 服务器，把 status、doctor、validate、verify_status、verify_gaps 五个只读答案交给 MCP 客户端；`--config` 打印可直接粘贴的客户端配置；`mcp install` 把同一个服务器写进项目的 `.mcp.json`（Claude Code 的项目级配置），文件里其他服务器与键原样保留。 |
 
 ## 退出码
 
