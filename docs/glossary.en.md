@@ -23,7 +23,6 @@ The words that come up across the docs and the skills, and what they mean here. 
 | variants | Several versions of one idea, as in "3 versions". |
 | overnight | Leave it running: one or more briefs finish during the night and `/100x-report` ranks them in the morning. |
 | solo run | No subagents, no helpers, no second model; the model in this chat checks its own work. |
-| bake-off | A blind comparison of prototypes made with 100x (skill-on) and by the same model without it (skill-off). |
 | report page | The page written after the wrap-up: the ranking, the runs the judge held back, and the runs still being built. |
 
 More: [Pipeline](pipeline.md), [Using 100x](using.md), [Settings](settings.md), [Verification](verification.md)

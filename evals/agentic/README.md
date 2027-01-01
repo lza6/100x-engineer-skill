@@ -2,7 +2,7 @@
 
 一个小型结果基准脚手架，回答一个问题：同一个编程智能体，用 100x 和不用 100x 做同一句 brief，留下的成品对不对、安不安全、多写了几行源码。
 
-它测的是**结果**，不是偏好。偏好盲评（100x-mockup 对同模型无技能）在 `evals/PROTOCOL.md`，走 Cursor SDK 回执与封存钥匙；这套脚手架走可插拔的 runner，零依赖，自检不需要模型和网络。两者互补，互不替代。
+它测的是**结果**，不是偏好。这套脚手架走可插拔的 runner，零依赖，自检不需要模型和网络。
 
 ## 三个任务
 
@@ -49,7 +49,7 @@ node evals/agentic/run.mjs --compare with-100x.json baseline.json
 - `seconds`：本机时钟的用时。
 - runner 的退出码与是否超时；`claude` runner 另外从 CLI 的 JSON 里取 `model`、`costUsd`、`turns`、`durationMs`，写进 `runner` 字段。
 
-`--out` 写 `{ arm, runner, at, runs: [...] }` 的 JSON；`--compare <arm.json> <baseline.json>` 报告每任务通过率与 `srcLoc` 中位数、臂/基线比值的几何均值、种子化 bootstrap 95% 区间（2000 次重采样）、以及胜/负的精确双侧符号检验（平局不计；5 胜 0 负 p = 0.0625，6 胜 0 负 p = 0.03125——和 `evals/PROTOCOL.md` 的门槛一致）。
+`--out` 写 `{ arm, runner, at, runs: [...] }` 的 JSON；`--compare <arm.json> <baseline.json>` 报告每任务通过率与 `srcLoc` 中位数、臂/基线比值的几何均值、种子化 bootstrap 95% 区间（2000 次重采样）、以及胜/负的精确双侧符号检验（平局不计；三个任务最多 3 对胜负，p 最低 0.25）。
 
 ## 限制
 

@@ -1,6 +1,6 @@
 # The benchmark section
 
-The README has a hidden marker under "Let it cook" for the owner's comparison: three apps, each built twice from the same prompt, once with 100x and once with the same agent without it.
+The README has a benchmark section under "Let it cook" for the owner's comparison: three apps, each built twice from the same prompt, once with 100x and once with the same agent without it. Since 2027-01-01 the section carries the numbers of one real evals/agentic round (see `evals/agentic/results/2027-01-01-claude.md`); re-run the steps below to replace them.
 
 To fill it in:
 
@@ -40,4 +40,4 @@ The section above is the hand-filled comparison. `evals/agentic/` is a small out
 - Real run (a logged-in headless CLI): `node evals/agentic/run.mjs --runner claude --arm baseline --out baseline.json`; for the skill arm put `AGENTIC_PREFIX=/100x` before the command and give `--arm` another name
 - Compare: `node evals/agentic/run.mjs --compare with-100x.json baseline.json`
 
-Each run records whether the hidden check passed, how many source lines were added over the seed, and how long it took; `--compare` reports per-task medians, the geometric mean of the arm/baseline ratios, a bootstrap 95% interval and a sign test. Method and limits: `evals/agentic/README.md`. Until a real run happens, the benchmark section stays the hidden marker in the README.
+Each run records whether the hidden check passed, how many source lines were added over the seed, and how long it took; `--compare` reports per-task medians, the geometric mean of the arm/baseline ratios, a bootstrap 95% interval and a sign test. Method and limits: `evals/agentic/README.md`. The README section currently carries the 2027-01-01 round; after a re-run, replace the numbers together in the `docs/readme/readme.spec.json` benchmark block, README.md and the English archive.
