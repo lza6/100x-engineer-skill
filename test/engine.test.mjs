@@ -130,6 +130,32 @@ test('with BLOODWRIGHT_BROWSER_PATH set the launcher gets no other attempt', asy
   box.cleanup();
 });
 
+test('a headless launch tries the chrome-headless-shell build next to the pinned Chromium first, and a headed one does not', async () => {
+  const box = boxDir();
+  fs.mkdirSync(box.project, { recursive: true });
+  fs.mkdirSync(box.home, { recursive: true });
+  const exe = path.join(box.dir, 'ms-playwright', 'chromium-1255', 'chrome-win64', 'chrome.exe');
+  fs.mkdirSync(path.dirname(exe), { recursive: true });
+  fs.writeFileSync(exe, '');
+  const [shellDir, shellName] = process.platform === 'win32' ? ['chrome-headless-shell-win64', 'chrome-headless-shell.exe']
+    : process.platform === 'linux' ? [`chrome-headless-shell-linux${process.arch === 'arm64' ? '-arm64' : '64'}`, 'chrome-headless-shell']
+      : [`chrome-headless-shell-mac-${process.arch === 'arm64' ? 'arm64' : 'x64'}`, 'chrome-headless-shell'];
+  const shell = path.join(box.dir, 'ms-playwright', 'chromium_headless_shell-1255', shellDir, shellName);
+  fs.mkdirSync(path.dirname(shell), { recursive: true });
+  fs.writeFileSync(shell, '');
+  pwStub(path.join(box.dir, 'pw'), box, { exe });
+  bwStub(path.join(box.dir, 'bw'), box, {});
+  await withEnv({ X100_PLAYWRIGHT_FROM: path.join(box.dir, 'pw'), X100_BLOODWRIGHT_FROM: path.join(box.dir, 'bw'), X100_HOME: box.home, BLOODWRIGHT_BROWSER_PATH: undefined }, async () => {
+    const engine = await resolveEngine(box.project);
+    await engine.launch({ headless: true });
+    assert.equal(readLog(box)[0].executablePath, shell, 'Playwright\'s own headless launch runs the shell; so does this one');
+    fs.rmSync(box.log);
+    await engine.launch({ headless: false });
+    assert.equal(readLog(box)[0].executablePath, exe, 'the shell cannot show a window, so a headed launch takes the full build');
+  });
+  box.cleanup();
+});
+
 test('without bloodwright-core the engine is the plain Playwright launch', async () => {
   const box = boxDir();
   fs.mkdirSync(box.project, { recursive: true });
