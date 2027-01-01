@@ -5,13 +5,13 @@
 > 基线：`main` @ `efed4e2`（`docs(memory): record the feat/hexstrike-mcp merge in the ledgers`，2027-01-01）= merge-base = 分支创建时的 main HEAD
 > 分支提交：见 §1 提交清单
 > 写入日期：2027-01-01
-> 状态：**等待合并指令**（实现、本地验收、Critic 复核、本文档均已完成；等用户明示「合并」）
+> 状态：**已合并**（2027-01-01，merge commit `d18146e`）；origin/main 已推，worktree 与分支已清理；合并后追加的 Claude Code 沙箱适配 `b935e19` 见 §6 合并记录
 
 ---
 
 ## 0. 一两句话
 
-**这份文档解决什么问题：** 100x 在"写不进去"（EACCES/EPERM/EROFS）时的报错只有一句通用话——「Work in a folder you can write to, or change who may write there.」——但对 100x 自己的全局目录（`~/.100x` 或 `X100_HOME`）这句话不成立（命令永远往那里写），在 Codex 沙箱里更是误导（沙箱只放行项目内的写入）。本分支让这条报错按原因分流：写 100x 自己的目录 → 指明 `X100_HOME` 逃生口；在 Codex 沙箱里（`CODEX_SANDBOX` 置位）→ 指明在自己的终端重跑一次；其余情况一字不动。设计取自参考仓库 `pbakaus/impeccable` 新落地的 "Blocked by Codex's sandbox"（检测宿主沙箱环境变量 → 只改文案不改契约 → 给一条能照做的修复）。
+**这份文档解决什么问题：** 100x 在"写不进去"（EACCES/EPERM/EROFS）时的报错只有一句通用话——「Work in a folder you can write to, or change who may write there.」——但对 100x 自己的全局目录（`~/.100x` 或 `X100_HOME`）这句话不成立（命令永远往那里写），在 Codex 沙箱里更是误导（沙箱只放行项目内的写入）。本分支让这条报错按原因分流：写 100x 自己的目录 → 指明 `X100_HOME` 逃生口；在智能体沙箱里（Codex 的 `CODEX_SANDBOX`，或 Claude Code 的 `CLAUDECODE` / `CLAUDE_CODE_SANDBOXED`——Claude Code 适配为合并后按用户要求追加 `b935e19`）→ 指明在自己的终端重跑一次；其余情况一字不动。设计取自参考仓库 `pbakaus/impeccable` 新落地的 "Blocked by Codex's sandbox"（检测宿主沙箱环境变量 → 只改文案不改契约 → 给一条能照做的修复）。
 
 **照它做完（合并 + 复跑门禁）能得到什么：** 写 `~/.100x`（`100x finish` 的 run 记录、`100x install` 的 config.json / 锁）或在 Codex 沙箱里跑 `100x install`（写 `~/.agents/skills` 等 home 配置目录）被拒时，stderr 从一条照做无效的通用句变成一条能照着做的修复指令（设 `X100_HOME`，或在终端重跑）；对既有行为零改动——exit code、`--json` 输出、其他错误的文案全部不变，无新依赖。
 
@@ -19,8 +19,8 @@
 
 | 维度 | 合并前（main @ `efed4e2`） | 合并后（本分支） |
 |---|---|---|
-| 写 `~/.100x` 被拒（如 `100x finish` 记 `runs.jsonl`） | `100x: cannot write C:\Users\x\.100x\runs.jsonl. It is read-only for you. Work in a folder you can write to, or change who may write there.` | `100x: cannot write C:\Users\x\.100x\runs.jsonl. It is read-only for you. 100x keeps this folder for itself: set X100_HOME to a folder you can write to.`（若 `CODEX_SANDBOX` 置位再追加：` Codex runs commands in a sandbox; run this once in your own terminal.`） |
-| Codex 沙箱里 `100x install` 写 `~/.agents/skills` 被拒（非 globalDir 路径） | `100x: cannot write C:\Users\x\.agents\skills. It is read-only for you. Work in a folder you can write to, or change who may write there.`（"换个目录"对安装器无意义） | `100x: cannot write C:\Users\x\.agents\skills. It is read-only for you. Codex runs commands in a sandbox that can only write inside this project: run this once in your own terminal, then try again.` |
+| 写 `~/.100x` 被拒（如 `100x finish` 记 `runs.jsonl`） | `100x: cannot write C:\Users\you\.100x\runs.jsonl. It is read-only for you. Work in a folder you can write to, or change who may write there.` | `100x: cannot write C:\Users\you\.100x\runs.jsonl. It is read-only for you. 100x keeps this folder for itself: set X100_HOME to a folder you can write to.`（若 `CODEX_SANDBOX` 置位再追加：` Codex runs commands in a sandbox; run this once in your own terminal.`） |
+| Codex 沙箱里 `100x install` 写 `~/.agents/skills` 被拒（非 globalDir 路径） | `100x: cannot write C:\Users\you\.agents\skills. It is read-only for you. Work in a folder you can write to, or change who may write there.`（"换个目录"对安装器无意义） | `100x: cannot write C:\Users\you\.agents\skills. It is read-only for you. Codex runs commands in a sandbox that can only write inside this project: run this once in your own terminal, then try again.` |
 | `npx` 安装的 lock 失败（`package-copy.mjs:193` 包装行，自带 `--home` 出路） | `…could not start the install in …: cannot write … Work in a folder you can write to, or change who may write there. Nothing was changed. Name another folder with --home.` | 无沙箱：**与合并前逐字相同**（`{ wayOut: false }` 压掉 own 的 X100_HOME 提示，一路一出口）；`CODEX_SANDBOX` 置位：中间句换成沙箱归因（`Codex runs commands in a sandbox that can only write inside this project: run this once in your own terminal, then try again.`），仍无 `writable`、无 `X100_HOME` |
 | 其他目录被拒（无沙箱；例如项目内只读文件） | 通用句 | 通用句（**不变**） |
 | `lib/errors.mjs` | 16 行，无 import | 41 行：`node:path` + `./paths.mjs`，`inOwnFolder` 判据 + `plainMessage` 三分支（含 `{ wayOut }` 选项）+ 空 `X100_HOME` 守卫 |
@@ -63,13 +63,13 @@
 | 6 | 独立 Critic | 只读子代理 | Round 1 Request Changes（1 BLOCKER + 1 MAJOR + 2 MINOR）→ 修复 `c4adf00` → Round 2 Approve（新提 1 MINOR：`wayOut:false` 连沙箱句也压掉了）→ 修复 `58d5957` | 见 §5 Critic 行 | **DONE** |
 | 7 | Critic 修复 | 执行者 | Round 1：CI 断言（去 `writable`）、一路一出口（`wayOut:false`）、空 `X100_HOME` 守卫、测试边界；Round 2：`wayOut:false` 只压 own 提示、沙箱句保留 | findings 全关 | **DONE**（无未关闭项） |
 | 8 | 分支本地提交 | 执行者 | 分支上 4 个 commit：`33d7d13` + `c4adf00` + `58d5957` + 本文档 | §1 提交清单 | **DONE** |
-| 9 | 等用户「合并」指令 | 用户 | 一句话 | 指令到达 | **PENDING（当前停在这里）** |
-| 10 | 合并预演 + merge | 执行者（受指令） | `git merge-tree --write-tree --name-only feat/write-denied-hint main` → `git merge --no-ff feat/write-denied-hint` → 解冲突（§7 预期无）→ commit | merge commit 生成 | PENDING |
-| 11 | 合并后门禁 | 执行者 | `node bin/100x.mjs validate`；`validate --prose`；`npm run lint`；`node --test test/errors.test.mjs`；`npm run test:fast`；`node scripts/readme-message.mjs --check` | 全绿（test:fast 的 6 个环境 fail 与基线同，见 §10） | PENDING |
-| 12 | 推送 | 执行者（受指令） | `git push origin main`；确认 gh-pages 状态（未动 `site/`，无需重建文档站） | push 成功 | PENDING |
-| 13 | 清理 | 执行者 | `git worktree remove .worktrees/feat-write-denied-hint`；`git branch -d feat/write-denied-hint` | worktree / 分支移除 | PENDING |
-| 14 | 收尾记录 | 执行者 | 状态文件 `设计品味参考的结果计划指南.md` 标「已合并」+ merge commit；ICM 沉淀 | 状态文件更新 | PENDING |
-| 15 | **全部完成** | - | - | 步骤 10–14 完成；无未关闭 BLOCKER/MAJOR | PENDING |
+| 9 | 等用户「合并」指令 | 用户 | 一句话 | 指令到达 | **DONE**（2027-01-01 用户明示「合并」） |
+| 10 | 合并预演 + merge | 执行者（受指令） | `git merge-tree --write-tree --name-only feat/write-denied-hint main` → `git merge --no-ff feat/write-denied-hint` → 解冲突（§7 预期无）→ commit | merge commit 生成 | **DONE**（merge `d18146e`，预演树 `6bfcf0e3` exit 0 零冲突） |
+| 11 | 合并后门禁 | 执行者 | `node bin/100x.mjs validate`；`validate --prose`；`npm run lint`；`node --test test/errors.test.mjs`；`npm run test:fast`；`node scripts/readme-message.mjs --check` | 全绿 | **DONE**（见 §6 合并记录） |
+| 12 | 推送 | 执行者（受指令） | `git push origin main`；确认 gh-pages 状态（未动 `site/`，无需重建文档站） | push 成功 | **DONE** |
+| 13 | 清理 | 执行者 | `git worktree remove .worktrees/feat-write-denied-hint`；`git branch -d feat/write-denied-hint` | worktree / 分支移除 | **DONE**（junction 先拆） |
+| 14 | 收尾记录 | 执行者 | 状态文件 `设计品味参考的结果计划指南.md` 标「已合并」+ merge commit；ICM 沉淀 | 状态文件更新 | **DONE** |
+| 15 | **全部完成** | - | - | 步骤 10–14 完成；无未关闭 BLOCKER/MAJOR | **DONE** |
 
 规则：P0/P1 无项 → 无跳过问题；批次不混无关重构；未获批准的事不做（版本 bump、发版）；若 main 在分支存续期间前进，合并前重跑 §7 的 merge-tree 预演并按实测结果处理；合并不由分支作者自行执行——等用户明确指令。
 
@@ -82,7 +82,7 @@
 - 基线 / merge-base：`efed4e2`（= 分支创建时的 main HEAD，2027-01-01 15:13:25，`docs(memory): record the feat/hexstrike-mcp merge in the ledgers`）
 - 分支 commit：见下方「提交清单」
 - 撰写日期：2027-01-01
-- 状态：**等待合并指令**
+- 状态：**已合并**（2027-01-01，merge commit `d18146e`；origin/main 已推）
 
 ### 提交清单
 
@@ -174,9 +174,9 @@
 
 ---
 
-## 6. 合并步骤
+## 6. 合并步骤（2027-01-01 已在主 checkout 执行）
 
-用户明示「合并」后，由执行者（非分支作者自动）在主 checkout 执行：
+用户明示「合并」后，由执行者（非分支作者自动）在主 checkout 执行（已执行，记录见本节末）：
 
 1. 确认主 checkout 状态：`git -C <repo> status --short`（应只有既有 untracked 指南；无 `M`）；`git -C <repo> log -1 --oneline` 记下当时 main HEAD。
 2. 预演：`git -C <repo> merge-tree --write-tree --name-only feat/write-denied-hint main`（结果与 §7 对照；若 main 已前移则重跑并按实测处理）。
@@ -185,6 +185,18 @@
 5. 推送：`git push origin main`（受用户指令）；观察 gh-pages（未动 `site/`，无需重建）。
 6. 清理：`git worktree remove .worktrees/feat-write-denied-hint`；`git branch -d feat/write-denied-hint`。
 7. 收尾：状态文件 `设计品味参考的结果计划指南.md` 标「已合并」+ merge commit；ICM store。
+
+**合并记录（2027-01-01 执行）**：
+
+- 预演复跑（main @ `d4ff32d` = origin/main 同点；比 §7 快照 `d4d2a05` 又前进 security-audit 合并两笔，冲突面不变）：`git merge-tree --write-tree --name-only feat/write-denied-hint d4ff32d` → 树 `6bfcf0e39d12`、**exit 0，零冲突**。
+- `git merge --no-ff feat/write-denied-hint` → merge commit **`d18146e`**（父 `d4ff32d` + `d017cbe`；5 文件 +356/−3：`lib/errors.mjs`、`lib/package-copy.mjs`、`test/errors.test.mjs`、`CHANGELOG.md`、本文档）。
+- **合并后用户追加要求：沙箱归因别只认 Codex，Claude Code CLI 同样适配** → `b935e19` `feat(errors): the denied-write hint names the Claude Code sandbox too`（3 文件 +44/−7）：`lib/errors.mjs` 新增 `sandboxHost()`——`CODEX_SANDBOX` → Codex；`CLAUDECODE` / `CLAUDE_CODE_SANDBOXED` → Claude Code；两者同置位时 Codex 优先（前者是「本命令在沙箱里跑」的显式标记，`CLAUDECODE=1` 只是 Claude Code Bash 子进程标记）。`test/errors.test.mjs` 12→15 例：`withEnv` 默认剥掉 `CLAUDECODE`/`CLAUDE_CODE_SANDBOXED`（在 Claude Code 会话里跑测试不串味），+3 例（own 路径 + CLAUDECODE 说 Claude Code 且无 X100_HOME/Codex；install 路径 + CLAUDECODE；`CLAUDE_CODE_SANDBOXED` 单独命中 + 双置位时 Codex 胜）；`CHANGELOG.md` 条目同步补 Claude Code 说法。依据：Claude Code 的 Bash 工具子进程带 `CLAUDECODE=1`（本会话 env 实测）；`CLAUDE_CODE_SANDBOXED` 是 Claude Code 的沙箱环境标志（其 trust gate 读取）；Claude Code 自带沙箱 spawn 时不向子进程导出额外沙箱标记，故以 `CLAUDECODE` 为实用触发。
+- 合并后门禁：`validate` ok；`validate --prose` ok；`npx eslint .` exit 0；`node --test test/errors.test.mjs` **15/15**；`node scripts/readme-message.mjs --check` ok。全量 `npm run test:fast` 首轮 **1216 / 1161 pass / 2 fail / 53 skip**——两个 fail 同根因：本文档 §0 前后对比表的示例路径把占位用户名写成单个 `x`（`C:\Users\<x>\…`），不在 `test/no-personal-paths.test.mjs` 的占位符白名单（`example/me/user/you/…`）→ 命中 2 行；`test/test-select.test.mjs` 的 `--run` 用例是它的下游（子进程跑同文件拿 exit 1）。占位用户名 4 处改 `x`→`you`（`C:\Users\<x>\` → `C:\Users\you\`）后两文件 **16/16 pass** → 全量复跑 **1216 tests / 1163 pass / 0 fail / 53 skipped**（404.8 s，exit 0）。
+- 台账 resync（合并后首跑 `verify status` 才暴露，分支验收没跑过它）：`lib/package-copy.mjs:193` 那一行改动让 13 行 install-lifecycle 台账 stale（`survives-wipe`、`no-cache-links`、`links-into-copy`、`copy-whole`、`clone-leaves-pkg`、`dry-run-writes-nothing`、`rerun-changes-nothing`、`uninstall-restores`、`ends-honestly`、`keeps-owners-files`、`writes-only-its-roots`、`failed-copy-leaves-old-install`、`uninstall-twice-changes-nothing`）。`verify/lifecycle.mjs` 是 POSIX 检查（脚本自述 "assumes macOS or Linux paths, no Windows"：Windows 上 `~/.local/bin/100x` 是 sh launcher 文本，`node <launcher>` 解析失败、`realpathSync` 也不落在 `pkg` 下，结构性 fail）→ 在 WSL（Ubuntu，node 22.23.2）跑满量搜索 **1884 步 78.4 s，0 失败**（1482 个 install 状态 / 108 次 doctor）→ 13 行逐个 `verify run`（holds，缓存命中 ~1 s）+ `verify sync --note` → `b29f93f` → `verify status` exit 0（111 holds + 5 waived，0 stale）。
+- 推送：`git push origin main`（`d4ff32d` → `d18146e` → `b935e19` → `b29f93f` → 本文档标记提交 → 台账提交）。
+- 站点：未动 `site/` 或被站点同步的 docs（改动仅 `lib/`、`test/`、`CHANGELOG.md`、`分支对接合并/`）→ gh-pages 不重建。
+- 清理：worktree `.worktrees/feat-write-denied-hint` 已删（node_modules junction 先拆）；分支 `feat/write-denied-hint` 已删（was `d017cbe`）。
+- 未发版（main 仍 0.2.3；CHANGELOG 条目留在 `[Unreleased]`）。
 
 ---
 
