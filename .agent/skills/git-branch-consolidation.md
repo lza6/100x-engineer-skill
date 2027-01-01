@@ -42,3 +42,8 @@
 - `git rm` 对 merge 暂存的新增文件要 `-f`；删文件后记得 `rmdir` 空目录。
 - 合并后语义漂移：分支写的文档可能引用 main 已删的命令（如 `100x helper`、`eval bakeoff`），`validate` 的 `command-unknown` 与定向测试会抓到；按当前 CLI 真实现状改写，而不是回退 main 的删除。
 - 合并同时可能带出 CHANGELOG 的版本缺口：package.json 已发 0.2.3 而新引入的 CHANGELOG 只到 0.2.2 → `release-check` 会红，需把已发布版本补成独立 `## [x.y.z] - 日期` 段。
+- CHANGELOG.md 同区追加冲突（两边都在 `[Unreleased]` → `### 新增` 末尾加条目）：解法 = main 条目在前 + 分支条目接后（`git show <branch>:CHANGELOG.md` 逐字取分支条目，别手打）。
+- Actions 被禁期间（fork lza6，2026-12-29 起）：push 不建 run、`pages.yml` 不会自动部署 → 站点内容有变时必须手动重建 gh-pages（步骤 6）+ verify-online；拷完 `site/dist` 后 **`.nojekyll` 要恢复**（`cp -r site/dist/.` 不带它；缺了 legacy Pages 会做 Jekyll 处理）。改 `CHANGELOG.md` / `.agent/` / `分支对接合并/` 不用重建站点（`sync-content` 只同步 `docs/*.md` 与 README）。
+- 合并后补遗留：对接文档 §9「上线注意」里的合并后建议常没落库（例：context-budget-gate 的 CHANGELOG 条目拖到收尾轮才补）；收尾时回读对接文档逐条落实，并查 `audit-history.md` 有没有该波留痕。
+- 清理 worktree 前先拆 `node_modules` junction（`rm .worktrees/<name>/node_modules`，只删链接、不动 main 的 node_modules），再 `git worktree remove`。
+- gh-pages 重建 commit 惯例 `site: rebuild for <what> (main <sha>)`；gh-pages 上一个 tip 即回滚点（`git push origin <旧sha>:gh-pages`，禁 force push）。
