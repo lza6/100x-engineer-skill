@@ -8,6 +8,11 @@
 
 ### 新增
 
+- `evals/agentic` 的 `claude` runner 默认隔离：加 `--setting-sources project,local`、设 `CLAUDE_CODE_DISABLE_AUTO_MEMORY=1`、清父会话 `CLAUDE*` 环境标记，操作者用户级的 `CLAUDE.md`、rules、技能、settings 与 hooks 不再进入被测运行；`AGENTIC_CLAUDE_SETTING_SOURCES=user,project,local` 恢复旧口径。隔离后用户级技能不加载，`/100x` 前缀先把本仓 `skills/` 全套派进 `<工作区>/.claude/skills/`（`srcLoc` 不计 `.claude/` 下的源文件）；操作者 `settings.json` 的 `env` 块（凭证与模型路由）显式带进子进程。runner 记录新增 `requestedModel`、`requestedEffort`、`cliVersion`、`settingSources`、`stagedSkills`（`evals/agentic/runners/claude.mjs`、`evals/agentic/run.mjs`、`test/agentic-benchmark.test.mjs`）。
+- `evals/skill`：行为级技能评测骨架——场景模块（确定性检查 + rubric）、盲评包（anon id、arm 与工作区路径打码，`mapping.json` 分开存）、`--apply-grades` 按 arm 聚合 `report.json`、`--selftest` 零模型自检；首个场景 `lonely-word`（一个词的消息应当只问一个短问题）。`claude` runner 复用 `evals/agentic/runners/claude.mjs`，隔离与技能 staging 同口径（`evals/skill/run.mjs`、`test/skill-eval.test.mjs`）。
+- `docs/skills/`：每技能一页用户指南（13 页 + 索引），由 `node scripts/skill-guides.mjs` 从各 `SKILL.md` frontmatter 生成，`--check` 报过期，`npm run guides` / `npm run guides:check`；`test/skill-guides.test.mjs` 断言在同步与过期能被抓住。
+- 根目录 `contributing.yaml`：机器可读的智能体贡献契约（CONTRIBUTING.md 硬规则的镜像：工作种类、must、`not_listed`、rules），`AGENTS.md` 先读清单已指向它。
+- `.agent/rules.md` §1 第 6 条「沉淀的最小形式」：先写成测试或 lint 规则，其次规范，最后才写 `.agent/memory/` 条目；过反事实（没有这条记录，未来的人还会重复这个错吗），不会就不写。
 - `evals/agentic` 记录 `x100` 产物字段：每次 run 结束时看工作区里 100x 的运行产物——`none`（无 `.100x/`）、`dir`（有目录无 `finished.json`）、`finished`（走到 `100x finish`），回答「带 `/100x` 的臂到底跑没跑 100x 的流程」；`--compare` 末尾多一行 `100x artifacts:` 数两臂产物，`--selftest` 覆盖三态（`evals/agentic/run.mjs`、`evals/agentic/score.mjs`）。
 - 新增 `100x mcp`：stdio MCP 服务器，把 status、doctor、validate、verify_status、verify_gaps 五个只读答案交给 MCP 客户端。每个调用在项目目录里跑对应的 100x 命令并返回它的 JSON 或文本；不监听端口，stdout 只走 JSON-RPC 协议行；`--config` 打印可直接粘贴的客户端配置。`100x` 与 `100x-cook` 技能各加一条 MCP 注记：装了 MCP 工具的应用里两者等价，缺了就用命令（`lib/mcp.mjs`、`lib/commands/mcp.mjs`、`test/mcp.test.mjs`）。
 - 三条 CI 安全门：`.github/workflows/gitleaks.yml`（gitleaks 8.30.1 全史扫描，下载按 SHA-256 钉住；根目录 `.gitleaks.toml` 用默认规则集，只放行 `test/trust-skill-lint.test.mjs` 里那个假 AWS key）、`.github/workflows/dependency-review.yml`（`actions/dependency-review-action` v5.0.1：PR 新增低危以上漏洞或 GPL/AGPL/LGPL 依赖直接失败）、`ci.yml` 新增 `actionlint` job（actionlint 1.7.12，SHA-256 校验下载），`ci-green` 同步等待它。`test/workflows.test.mjs` 固定每条规则并带植入用例。

@@ -28,7 +28,9 @@
     "stamp": "node scripts/stamp-skills.mjs",
     "plugin": "node scripts/build-claude-plugin.mjs",
     "harnesses": "node scripts/harnesses-docs.mjs",
-    "harnesses:check": "node scripts/harnesses-docs.mjs --check"
+    "harnesses:check": "node scripts/harnesses-docs.mjs --check",
+    "guides": "node scripts/skill-guides.mjs",
+    "guides:check": "node scripts/skill-guides.mjs --check"
   },
   "repository": {
     "type": "git",

@@ -1,0 +1,42 @@
+# 智能体贡献契约：机器可读的入口。人读的完整说明在 CONTRIBUTING.md；两者冲突时以 CONTRIBUTING.md 为准。
+# 谁都可以按下面列出的工作种类干活；仓库的检查是唯一的裁判。
+contract: 1
+
+start_here:
+  - read AGENTS.md and .agent/rules.md; they also apply
+  - read CONTRIBUTING.md, and OUT-OF-SCOPE.md before proposing an idea
+  - check open issues and pull requests so you do not repeat work
+  - pick one kind of work under work; a kind not listed here needs an issue first
+  - make one small change
+  - run the checks under must and show the output
+  - open one pull request: change one thing, say how you checked it
+  - unsure? stop and ask in an issue
+
+work:
+  fixes:
+    about: bug fixes and small corrections
+    must:
+      tests: pass
+      note: one focused change; new behaviour needs a test
+    open_to: anyone, after review
+  docs:
+    about: clearer docs and translation fixes
+    must:
+      prose: node bin/100x.mjs validate --prose
+    open_to: anyone, after review
+  checks:
+    about: new checks and clearer failure messages
+    must:
+      tests: pass
+      proof: a planted failure shows the check can fail
+    open_to: anyone, after review
+
+not_listed: open an issue first; ideas already refused and why live in OUT-OF-SCOPE.md
+
+rules:
+  security: never in a public issue or pull request; SECURITY.md says where to report
+  scope: bigger than a fix (a new mode, a new stage, a different review) needs an agreed issue first
+  evidence: a claim is not evidence; the repository checks it
+  tests: never delete, skip or weaken a test to make a run pass
+  changelog: behaviour changes go under CHANGELOG.md [Unreleased]
+  main: versions, releases and CI permissions are the maintainer's
