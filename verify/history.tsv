@@ -2102,3 +2102,23 @@ ts	id	event	commit	hash	note	result
 2026-12-31T13:17:43Z	skill-frontmatter-keys-own	sync	b136ffb	98c9d54989b82613	test/skill-spec.test.mjs now names the repository package.json names after the de-brand; verify run passes on the merged tree	holds
 2026-12-31T13:45:42Z	page-matches-table	run	0d23e0e	fe59549f21e3ace4	exit 0, 0.2 s	holds
 2026-12-31T13:45:43Z	page-matches-table	sync	0d23e0e	fe59549f21e3ace4	feat/karpathy-benchmark merge (fa7126f): lib/harness-docs.mjs COUNTS gains the installable count (72 installable apps) beside the known apps count; verify run passes on the merged tree	holds
+2026-12-31T18:09:16Z	brief-boundary	run	a4dd67b	f99d2e6c3294b5f5	exit 0, 4.5 s	holds
+2026-12-31T18:10:02Z	brief-boundary	sync	a4dd67b	f99d2e6c3294b5f5	read lib/review.mjs: added the Quote line to the finding detail and a triage quote check; the brief rule order and round text this row covers are unchanged; check passes	holds
+2026-12-31T18:10:30Z	brief-markers	run	a4dd67b	7c8291d9980c9b46	exit 0, 6.4 s	holds
+2026-12-31T18:10:37Z	finding-detail-own	run	a4dd67b	734eb780cda26aa2	exit 0, 1.8 s	holds
+2026-12-31T18:10:40Z	brief-forged-mark	run	a4dd67b	3492e1e453d6aa1f	exit 0, 4.9 s	holds
+2026-12-31T18:10:45Z	triage-id-case	run	a4dd67b	29e357a3a721effd	exit 0, 1.1 s	holds
+2026-12-31T18:11:14Z	brief-markers	sync	a4dd67b	7c8291d9980c9b46	read lib/review.mjs: added the Quote detail line and a triage quote warning; the fence markers around quoted project text this row covers are unchanged; check passes	holds
+2026-12-31T18:11:15Z	finding-detail-own	sync	a4dd67b	734eb780cda26aa2	read lib/review.mjs: DETAIL_LINE now also reads a Quote line; Where and Evidence detail handling is unchanged and verify/recipe.check.mjs findings passes	holds
+2026-12-31T18:11:15Z	brief-forged-mark	sync	a4dd67b	3492e1e453d6aa1f	read lib/review.mjs: added Quote parsing and the triage quote check; the mark line handling this row covers is unchanged; check passes	holds
+2026-12-31T18:11:15Z	triage-id-case	sync	a4dd67b	29e357a3a721effd	read lib/review.mjs: parseTriage is untouched, triage gained a Quote warning besides; the lowercase id check passes	holds
+2026-12-31T19:10:49Z	brief-boundary	run	a4dd67b	982f79a9ecf1535e	exit 0, 3.5 s	holds
+2026-12-31T19:10:53Z	brief-markers	run	a4dd67b	837b8a1d9b6550a8	exit 0, 2.8 s	holds
+2026-12-31T19:10:56Z	finding-detail-own	run	a4dd67b	46f2150e3aca8ab1	exit 0, 0.7 s	holds
+2026-12-31T19:10:57Z	brief-forged-mark	run	a4dd67b	777610b9ef0ebc57	exit 0, 2.1 s	holds
+2026-12-31T19:11:00Z	triage-id-case	run	a4dd67b	3ec40dc5272fa559	exit 0, 0.6 s	holds
+2026-12-31T19:11:30Z	brief-boundary	sync	a4dd67b	982f79a9ecf1535e	read lib/review.mjs: the quote source is now read only when a finding quotes, and earlierRounds notes why a quote is not printed; the brief rule order this row covers is unchanged; check passes	holds
+2026-12-31T19:11:30Z	brief-markers	sync	a4dd67b	837b8a1d9b6550a8	read lib/review.mjs: quote source made lazy, comment added to earlierRounds; the fence markers this row covers are unchanged; check passes	holds
+2026-12-31T19:11:30Z	finding-detail-own	sync	a4dd67b	46f2150e3aca8ab1	read lib/review.mjs: quote check runs only when a finding has a Quote line; detail parsing unchanged since last sync; recipe check passes	holds
+2026-12-31T19:11:31Z	brief-forged-mark	sync	a4dd67b	777610b9ef0ebc57	read lib/review.mjs: quote source lazy, earlierRounds comment; mark-line handling unchanged; check passes	holds
+2026-12-31T19:11:31Z	triage-id-case	sync	a4dd67b	3ec40dc5272fa559	read lib/review.mjs: parseTriage untouched; triage now prints quote warnings only when quoting; check passes	holds

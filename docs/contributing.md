@@ -51,10 +51,13 @@ Anthropic 的插件目录只读取仓库中的一个文件夹，即包含 `.clau
 ```bash
 npm test                      # every test, including the ones that drive a real browser and seeded defects the matrix must catch
 npm run test:fast             # the same without the browser tests: run it after every change, and npm test before you commit
+npm run test:changed          # only the tests the changed files can move (scripts/test-select.mjs): the quick loop while you work
 100x validate --prose         # skill structure, the Agent Skills spec rules, links, command names, prose lint
 npm run validate:spec         # the same thirteen skills through `skills-ref`, the specification's own validator
 100x doctor --deep            # the install on this machine, including a real browser launch
 ```
+
+`npm run test:changed` 只跑这次改动可能影响的测试（规则在 `scripts/test-select.mjs`）：改 `lib/`、`bin/`、`dsh/`、`scripts/`、`package.json`、`package-lock.json`、`eslint.config.mjs`、`test/` 下非测试文件或仓库外路径时是全量；改一个内容文件时，是源码里点名它（或它所在目录）的测试，加上读 `git ls-files` 的全仓扫描测试；没有测试点名的文件只跑后者。不带参数比的是工作树与 HEAD；在分支上跑用 `npm run test:changed -- --from main`。提交前仍以 `test:fast` 为准。
 
 当本仓库的链接被展开时 GitHub 显示的卡片是 `docs/img/brand/social-preview.png`，由 `node scripts/social-card.mjs` 绘制。GitHub 要求 1280 乘 640 且不超过 1 MB，并且没有对应 API，因此在 Settings 中手工上传；`test/social-card.test.mjs` 把该文件约束在这个尺寸以及其上的文字上，所以发生偏移的重新构建会在 `npm test` 中失败。
 
