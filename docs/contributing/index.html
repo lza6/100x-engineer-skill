@@ -7,7 +7,7 @@
 <li><strong>一个技能只做一件事。</strong> 能用一句话说清「什么时候用它」就够了；要用两句话才说得清，就该拆成两个。</li>
 <li><strong><code>description</code> 写「什么时候调用它」，不是「它是做什么的」。</strong> 一行纯文本、最多 1024 个字符，要有 <code>Use when</code> 或 <code>Use for</code> 触发词；把触发它的词放在前 200 个字符里（<code>docs/harnesses.md</code> 的口径）。<code>100x validate</code> 会检查这一行。</li>
 <li><strong>正文是写给第一天上岗的聪明同事的 prompt。</strong> 写过程与判断，不只写规则；写到规则时，把理由一起写上。</li>
-<li><strong>长指南放 <code>references/</code>，可运行模板放 <code>assets/</code>，并在 <code>SKILL.md</code> 里点名。</strong> 正文有行数预算（<code>lib/validate.mjs</code>：普通技能 130 行，路由器 170 行；Agent Skills 规范要求正文在 500 行以内）；<code>100x validate</code> 会拒掉没人点名的参考文件。</li>
+<li><strong>长指南放 <code>references/</code>，可运行模板放 <code>assets/</code>，并在 <code>SKILL.md</code> 里点名。</strong> 正文有行数预算（<code>lib/validate.mjs</code>：普通技能 130 行，路由器 170 行；Agent Skills 规范要求正文在 500 行以内）；<code>skills/</code> 下每个 <code>.md</code> 有字节上限，六个主流程各有一条加载合计上限，数字在 <code>lib/context-budget.json</code>，超上限或新文件没登记 <code>100x validate</code> 都会失败；<code>100x validate</code> 会拒掉没人点名的参考文件。</li>
 <li><strong>从你重复做的事里长出来。</strong> 先手工用上一阵，等知道缺什么了，再把它写成技能。</li>
 </ol>
 <h2 id="用智能体改这个仓库">用智能体改这个仓库</h2>
