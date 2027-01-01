@@ -65,25 +65,27 @@ npm run validate:spec         # the same thirteen skills through `skills-ref`, t
 
 ## 信任检查
 
-`.github/workflows/ci.yml` 中的 `ci-green` 是分支保护中唯一需要要求的检查，`main` 上的 `shield` 规则集要求它，以及一次批准评审。维护者只有一人，他可以绕过该规则集并且确实会绕过，因此批准规则只是记录一次合并绕过了评审，而非第二双眼睛。`ci-green` 等待 `test`、`lint`、`skill-lint`、`scorecard` 和 `coderabbit`，当其中一个失败、被取消或被跳过时即失败（`scripts/ci-green.mjs`）。每个检查证明什么、不证明什么：
+`.github/workflows/ci.yml` 中的 `ci-green` 是分支保护中唯一需要要求的检查，`main` 上的 `shield` 规则集要求它，以及一次批准评审。维护者只有一人，他可以绕过该规则集并且确实会绕过，因此批准规则只是记录一次合并绕过了评审，而非第二双眼睛。`ci-green` 等待 `test`、`lint`、`skill-lint`、`actionlint`、`scorecard` 和 `coderabbit`，当其中一个失败、被取消或被跳过时即失败（`scripts/ci-green.mjs`）。每个检查证明什么、不证明什么：
 
 | 检查 | 证明 | 不证明 |
 |---|---|---|
 | `lint` | JavaScript 遵守 `eslint.config.mjs` 中的规则，包括为行为编写的测试永远不会触达的未使用名称和无用赋值 | 规则集是否正确，或规则接受的代码是否正确。它是 linter，不是评审 |
 | `skill-lint` | 技能不包含此前扫描器点名的一份简短发现清单中的任何一条：丢弃所有者设置的开关、关闭审批的开关、把下载内容通过管道送入 shell、隐藏字符、注入短语、凭据 | Snyk、Socket 或 Gen Agent Trust Hub 通过。它是守卫，不是扫描器 |
+| `actionlint` | `.github/workflows/` 下的每个 workflow 通过 actionlint 1.7.12 的语法、表达式与 shell 检查（版本与 SHA-256 钉在 job 里） | 工作流引用的第三方 action 是否安全或必要，或 GitHub 是否会接受这个 workflow。它是 linter，不是运行 |
 | `scorecard` | 在提交的干净导出上以本地模式运行的 OpenSSF Scorecard 达到 `.github/scorecard-policy.json` 中的下限 | 需要 GitHub API 的检查（分支保护、代码评审、SAST）。已发布的结果由 `audit-status` 判定 |
 | `coderabbit` | CodeRabbit 应用已完成对 head 提交的评审，且没有未关闭的 "changes requested" 评审 | 其评论已被阅读或修复。`.coderabbit.yaml` 设置了 `fail_commit_status`，因此错误会使检查失败。唯一的例外是只改动依赖文件的 dependabot pull request，检查会在采用该例外时说明 |
 
-`fuzz` 工作流（`.github/workflows/fuzz.yml`）故意不属于那五项之一：它的构建镜像来自 `gcr.io` 且会变动，因此一次红色运行只是请求有人查看，并不阻止合并。它用 [ClusterFuzzLite](https://google.github.io/clusterfuzzlite/) 运行 `test/fuzz/` 中的目标：每个目标喂给一个解析器，该解析器读取本仓库之外的文本（`SKILL.md`、评审者的发现、skills.sh 的答复、所有者键入的期限），输入是模糊测试器生成的任意字节。目标在抛出异常，或返回破坏工具所依赖内容的答案时失败。触及 `lib/`、`scripts/` 或 `test/fuzz/` 的 pull request 获得两分钟，每周一获得十分钟。构建镜像只包含目标所加载的文件，这些文件在 `.clusterfuzzlite/Dockerfile` 中逐个列出，`npm ci --ignore-scripts` 从其锁文件安装 Jazzer.js；`test/fuzz-targets.test.mjs` 恰好用这些文件运行每个目标，因此某个目标一旦开始读取更多文件，就会先在 `npm test` 中失败。在该工作流合并之前，一个一次性 pull request 把 front matter 缺陷重新引入，任务随即变红，并带上了输入，大约在运行 14 秒时。它证明那些解析器能在其尝试过的输入下存活。它不证明它们对每个输入都正确，而且目标运行在构建镜像的 Node 上，而非工具所要求的 Node 上。在工作流存在之前手工运行目标发现了三个缺陷，如今都在代码所在处修复并测试：名为 `constructor` 的 front matter 键被判定为重复，`99999999999999999999 days` 的期限返回了一个并非日期的日期，以及把 `f2` 写成小写的分拣行没有计入发现 `F2`。
+`fuzz` 工作流（`.github/workflows/fuzz.yml`）故意不属于那六项之一：它的构建镜像来自 `gcr.io` 且会变动，因此一次红色运行只是请求有人查看，并不阻止合并。它用 [ClusterFuzzLite](https://google.github.io/clusterfuzzlite/) 运行 `test/fuzz/` 中的目标：每个目标喂给一个解析器，该解析器读取本仓库之外的文本（`SKILL.md`、评审者的发现、skills.sh 的答复、所有者键入的期限），输入是模糊测试器生成的任意字节。目标在抛出异常，或返回破坏工具所依赖内容的答案时失败。触及 `lib/`、`scripts/` 或 `test/fuzz/` 的 pull request 获得两分钟，每周一获得十分钟。构建镜像只包含目标所加载的文件，这些文件在 `.clusterfuzzlite/Dockerfile` 中逐个列出，`npm ci --ignore-scripts` 从其锁文件安装 Jazzer.js；`test/fuzz-targets.test.mjs` 恰好用这些文件运行每个目标，因此某个目标一旦开始读取更多文件，就会先在 `npm test` 中失败。在该工作流合并之前，一个一次性 pull request 把 front matter 缺陷重新引入，任务随即变红，并带上了输入，大约在运行 14 秒时。它证明那些解析器能在其尝试过的输入下存活。它不证明它们对每个输入都正确，而且目标运行在构建镜像的 Node 上，而非工具所要求的 Node 上。在工作流存在之前手工运行目标发现了三个缺陷，如今都在代码所在处修复并测试：名为 `constructor` 的 front matter 键被判定为重复，`99999999999999999999 days` 的期限返回了一个并非日期的日期，以及把 `f2` 写成小写的分拣行没有计入发现 `F2`。
 
 当某个检查变红时，先打开这里：
 
 - `lint`：在你的检出上运行 `npm run lint`（在 `npm install` 把 ESLint 放入 `node_modules` 之后）。每行是 `file:line  message  rule`。
 - `skill-lint`：运行 `node scripts/skill-lint.mjs`。每行是 `file:line rule: message`，`why` 说明该规则守卫哪条扫描器发现。
+- `actionlint`：运行 `actionlint`（1.7.12；本机没有就下载它的 release 并核对 checksum）。不带文件参数时它会找出 `.github/workflows` 下的全部 workflow，每行是 `file:line:column: message`。
 - `scorecard`：运行 `node scripts/trust.mjs --only scorecard`。第一行说明错过了哪个下限。
 - `coderabbit`：打开该 pull request 上的 CodeRabbit 评审。检查在存在未关闭的 "changes requested" 评审、评审出错，或 25 分钟内没有评审时以红色结束。当应用宕机或被限流时，没有已完成的评审，门禁会如实说明并失败：那不算通过。在该 pull request 上评论 `@coderabbitai review` 再次请求，评审完成后重新运行该任务。不要为了绕过宕机而把该任务从 `ci-green` 中移除。说机器人没有席位的失败见下一段。
 - `test`：打开矩阵中失败的那条分支，并在你的检出上运行 `npm run test:fast`。
-- `ci-green`：它变红是因为上述五项之一未变绿。它的前几行列出每个任务及其结果。
+- `ci-green`：它变红是因为上述六项之一未变绿。它的前几行列出每个任务及其结果。
 - `fuzz`（独立的工作流）：崩溃会连同触发它的输入一起报告。要手工运行某个目标，请在副本上操作，因为 Jazzer.js 无法加载以 `#!` 开头的文件，而构建会在其副本中从 `scripts/*.mjs` 删除该行：
 
   ```bash

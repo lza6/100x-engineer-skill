@@ -2161,3 +2161,6 @@ ts	id	event	commit	hash	note	result
 2027-01-01T06:14:45Z	ends-honestly	sync	2101bcd	62dfab17b3602ca8	lifecycle row re-run after the SessionStart hook change: the steps without --also claude touch no settings file, every property still holds (WSL Ubuntu, node 22)	holds
 2027-01-01T06:32:10Z	claude-hook-merge	run	bb7595a	d1bbc29b0ceaaed1	exit 0, 0.3 s	holds
 2027-01-01T06:32:11Z	claude-hook-merge	sync	bb7595a	d1bbc29b0ceaaed1	hook checker: the placeholder home path in the checker is now an allowed placeholder, the property is unchanged and the check passes	holds
+2027-01-01T07:28:01Z	claude-hook-merge	mutate	4901d0d	adfc95f2208219c8	killed 199, survived 43, invalid 0. 242 planted. Report in verify/mutation/claude-hook-merge.txt	killed 199 of 242
+2027-01-01T07:30:16Z	claude-hook-merge	run	4901d0d	adfc95f2208219c8	exit 0, 0.2 s	holds
+2027-01-01T07:30:16Z	claude-hook-merge	sync	4901d0d	adfc95f2208219c8	review fixes: checker now models dry-run add/remove and an unreadable path; mutation re-ran 242 edits, 199 killed 82.2%, the three real survivors the Critic named are caught; the check passes	holds

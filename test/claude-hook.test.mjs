@@ -238,3 +238,14 @@ test('a claude skills folder that cannot be linked gets no hook, so no session i
   assert.equal(fs.existsSync(path.join(box.home, '.claude', 'settings.json')), false, 'no hook for skills that could not be linked');
   box.cleanup();
 });
+
+test('a --project run that also passes --also claude links the home folder, so the hook follows the flag too', () => {
+  const box = sandbox();
+  const done = cli(['install', '--project', box.project, '--also', 'claude', '--no-bin', '--no-unslop'], { env: box.env });
+  assert.equal(done.code, 0, done.out + done.err);
+  const settingsFile = path.join(box.home, '.claude', 'settings.json');
+  const settings = JSON.parse(fs.readFileSync(settingsFile, 'utf8'));
+  assert.equal(hasHook(settings, `node "${path.join(box.home, '.100x', SCRIPT).replaceAll('\\', '/')}"`), true, 'the hook is added when --also claude links the home folder');
+  assert.equal(fs.existsSync(path.join(box.project, '.agents', 'skills', '100x')), true, 'and the project copy is still made');
+  box.cleanup();
+});

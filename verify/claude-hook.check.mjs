@@ -16,12 +16,14 @@
 //   postconditions `round-trip`. On every shape the checker lists, add then remove is the settings object the owner had, key for
 //                  key; and addHookToFile on a file holding that shape leaves the owner's settings whole on disk, add then remove.
 //                  `files`. A missing file is created and, when remove empties it, deleted again; a file the owner had is kept even
-//                  when remove leaves it empty; a file that is not JSON or is a symlink is kept byte for byte and named.
+//                  when remove leaves it empty; a dry run answers without writing; a file that is not JSON, a symlink or a path
+//                  that cannot be read as a file (a folder here) is kept byte for byte and named.
 //   invariants     `keeps-owner-data`. No path here changes a value this install did not write: not another key, not another
 //                  hook event, not the owner's own SessionStart group, not their entry inside a mixed group.
 //   liveness       none.
 //   assumptions    settings are JSON values read by JSON.parse, edited whole and written back with two-space indentation. File
-//                  locking, concurrent editors and settings in other formats are not modelled.
+//                  locking, concurrent editors and settings in other formats are not modelled; an unreadable file is modelled as
+//                  a folder in the file's place (EISDIR), not as a permission failure, which a root user would not see anyway.
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -110,6 +112,11 @@ function files() {
     SHAPES.forEach(([label, base], at) => {
       const file = path.join(dir, `shape-${at}.json`);
       fs.writeFileSync(file, `${JSON.stringify(base, null, 2)}\n`);
+      const before = fs.readFileSync(file, 'utf8');
+      if (!hasHook(base, CMD)) {
+        const planned = addHookToFile(file, CMD, { dryRun: true });
+        if (planned.state !== 'added' || fs.readFileSync(file, 'utf8') !== before) bad(`files. ${label}: a dry-run add wrote the file or answered ${planned.state}`);
+      }
       const added = addHookToFile(file, CMD);
       if (hasHook(base, CMD)) {
         if (added.state !== 'present') bad(`files. ${label}: an entry already in the file came back ${added.state}`);
@@ -119,6 +126,8 @@ function files() {
       if (!fileHasHook(file, CMD)) bad(`files. ${label}: the file does not hold the entry after the add`);
       const bytes = fs.readFileSync(file, 'utf8');
       if (addHookToFile(file, CMD).state !== 'present' || fs.readFileSync(file, 'utf8') !== bytes) bad(`files. ${label}: a second add rewrote the file`);
+      const planned = removeHookFromFile(file, CMD, { dryRun: true, prior: added.prior });
+      if (planned.state !== 'removed' || !fileHasHook(file, CMD)) bad(`files. ${label}: a dry-run remove answered ${planned.state} or changed the file`);
       const back = removeHookFromFile(file, CMD, { prior: added.prior });
       if (back.state !== 'removed') { bad(`files. ${label}: removeHookFromFile answered ${back.state}`); return; }
       // The checker wrote this file, so the add did not create it: remove leaves it on disk, holding the owner's settings again.
@@ -143,6 +152,12 @@ function files() {
     if (fileHasHook(kept, CMD)) bad('files. not-json: a file that could not be read was counted as holding the entry');
     if (removeHookFromFile(kept, CMD).state !== 'kept') bad('files. not-json: remove touched a file that is not JSON');
 
+    const blocked = path.join(dir, 'blocked.json');
+    fs.mkdirSync(blocked);
+    const unreadable = addHookToFile(blocked, CMD);
+    if (unreadable.state !== 'kept' || !/cannot be read/.test(unreadable.detail ?? '')) bad('files. unreadable: a path that cannot be read as a file was not kept with its reason');
+    if (removeHookFromFile(blocked, CMD).state !== 'kept') bad('files. unreadable: remove touched a path that cannot be read as a file');
+
     let linked = null;
     try {
       linked = path.join(dir, 'link.json');
@@ -154,7 +169,7 @@ function files() {
       if (removeHookFromFile(linked, CMD).state !== 'kept') bad('files. symlink: remove touched a symlink');
       if (fs.readFileSync(kept, 'utf8') !== 'not json {') bad('files. symlink: text was written through the link');
     }
-    lines.push(`ok files. a missing file is created and, once empty, deleted again; an owner's file keeps their settings on disk through add and remove; a file that is not JSON or is a symlink is kept byte for byte and named. EXHAUSTIVE over the shapes listed in the checker${linked ? '' : ' (the symlink case was skipped: no file symlinks on this machine)'}`);
+    lines.push(`ok files. a missing file is created and, once empty, deleted again; an owner's file keeps their settings on disk through add and remove; a dry run answers without writing; a file that is not JSON, a symlink or a path that cannot be read as a file is kept byte for byte and named. EXHAUSTIVE over the shapes listed in the checker${linked ? '' : ' (the symlink case was skipped: no file symlinks on this machine)'}`);
   } finally {
     fs.rmSync(dir, { recursive: true, force: true });
   }

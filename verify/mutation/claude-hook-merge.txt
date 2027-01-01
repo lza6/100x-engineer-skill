@@ -2,10 +2,10 @@ $ node verify/claude-hook.check.mjs all
 mutate claude-hook-merge
 files lib/claude-hook.mjs
 planted 242 edits, every one this command can make here.
-killed    196. The check failed on a planted defect.
-survived  46. The check passed with the defect in place.
+killed    199. The check failed on a planted defect.
+survived  43. The check passed with the defect in place.
 invalid   0. The edit left code that does not parse, so it was not run.
-score     196 of 242 caught of the defects that ran, 81%.
+score     199 of 242 caught of the defects that ran, 82.2%.
 
 survivors. Each is a defect the check did not notice.
   lib/claude-hook.mjs:8  word: 'SessionStart' becomes 'object'
@@ -21,7 +21,6 @@ survivors. Each is a defect the check did not notice.
   lib/claude-hook.mjs:67  operand: delete || !Array.isArray(group.hooks)
   lib/claude-hook.mjs:67  logic: || becomes &&
   lib/claude-hook.mjs:69  condition: kept.length === group.hooks.length becomes false
-  lib/claude-hook.mjs:83  condition: error.code === 'ENOENT' becomes true
   lib/claude-hook.mjs:107  condition: merged.state === 'invalid' becomes false
   lib/claude-hook.mjs:107  word: 'invalid' becomes 'SessionStart'
   lib/claude-hook.mjs:107  word: 'invalid' becomes 'object'
@@ -33,7 +32,6 @@ survivors. Each is a defect the check did not notice.
   lib/claude-hook.mjs:107  word: 'kept' becomes 'invalid'
   lib/claude-hook.mjs:107  word: 'kept' becomes 'present'
   lib/claude-hook.mjs:107  word: 'kept' becomes 'added'
-  lib/claude-hook.mjs:109  condition: !dryRun becomes true
   lib/claude-hook.mjs:117  condition: fs.lstatSync(file).isSymbolicLink() becomes false
   lib/claude-hook.mjs:117  boolean: false becomes true
   lib/claude-hook.mjs:119  boolean: false becomes true
@@ -53,7 +51,6 @@ survivors. Each is a defect the check did not notice.
   lib/claude-hook.mjs:142  word: 'gone' becomes 'invalid'
   lib/claude-hook.mjs:142  word: 'gone' becomes 'present'
   lib/claude-hook.mjs:142  word: 'gone' becomes 'added'
-  lib/claude-hook.mjs:144  condition: !dryRun becomes true
 
 next. Read each survivor: is it a gap in the check, or an edit that changes nothing? For a gap, add a case that fails with that defect in, then run this again. --min <percent> makes a lower score exit 1.
 
@@ -179,7 +176,7 @@ every defect
   killed    lib/claude-hook.mjs:81  word: 'utf8' becomes 'invalid'. exit 1
   killed    lib/claude-hook.mjs:81  word: 'utf8' becomes 'present'. exit 1
   killed    lib/claude-hook.mjs:81  word: 'utf8' becomes 'added'. exit 1
-  survived  lib/claude-hook.mjs:83  condition: error.code === 'ENOENT' becomes true
+  killed    lib/claude-hook.mjs:83  condition: error.code === 'ENOENT' becomes true. exit 1
   killed    lib/claude-hook.mjs:83  condition: error.code === 'ENOENT' becomes false. exit 1
   killed    lib/claude-hook.mjs:83  compare: === becomes !==. exit 1
   killed    lib/claude-hook.mjs:83  word: 'ENOENT' becomes 'SessionStart'. exit 1
@@ -236,7 +233,7 @@ every defect
   killed    lib/claude-hook.mjs:108  word: 'present' becomes 'invalid'. exit 1
   killed    lib/claude-hook.mjs:108  word: 'present' becomes 'added'. exit 1
   killed    lib/claude-hook.mjs:108  word: 'present' becomes 'utf8'. exit 1
-  survived  lib/claude-hook.mjs:109  condition: !dryRun becomes true
+  killed    lib/claude-hook.mjs:109  condition: !dryRun becomes true. exit 1
   killed    lib/claude-hook.mjs:109  condition: !dryRun becomes false. exit 1
   killed    lib/claude-hook.mjs:110  word: 'added' becomes 'SessionStart'. exit 1
   killed    lib/claude-hook.mjs:110  word: 'added' becomes 'object'. exit 1
@@ -295,7 +292,7 @@ every defect
   killed    lib/claude-hook.mjs:143  logic: && becomes ||. exit 1
   killed    lib/claude-hook.mjs:143  compare: === becomes !==. exit 1
   killed    lib/claude-hook.mjs:143  number: 0 becomes 1. exit 1
-  survived  lib/claude-hook.mjs:144  condition: !dryRun becomes true
+  killed    lib/claude-hook.mjs:144  condition: !dryRun becomes true. exit 1
   killed    lib/claude-hook.mjs:144  condition: !dryRun becomes false. exit 1
   killed    lib/claude-hook.mjs:145  condition: emptied becomes true. exit 1
   killed    lib/claude-hook.mjs:145  condition: emptied becomes false. exit 1

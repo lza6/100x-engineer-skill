@@ -2,7 +2,7 @@
 # command: node verify/claude-hook.check.mjs all
 # defect: lib/claude-hook.mjs:30 compare: !== becomes ===
 # exit: 1
-# digest: 37f7302a409bb8c7
+# digest: 6329ac9a1bb805c4
 FAIL  claude-hook-merge. a planted defect made the check fail at lib/claude-hook.mjs:30: compare: !== becomes === (exit 1)
 file://<project>/lib/claude-hook.mjs:36
   const groups = isObject(settings) && isObject(settings.hooks) ? settings.hooks[EVENT] : undefined;
@@ -11,8 +11,8 @@ file://<project>/lib/claude-hook.mjs:36
 TypeError: Cannot read properties of null (reading 'hooks')
     at hasHook (file://<project>/lib/claude-hook.mjs:36:58)
     at addHook (file://<project>/lib/claude-hook.mjs:48:7)
-    at refuses (file://<project>/verify/claude-hook.check.mjs:99:20)
-    at file://<project>/verify/claude-hook.check.mjs:169:87
+    at refuses (file://<project>/verify/claude-hook.check.mjs:101:20)
+    at file://<project>/verify/claude-hook.check.mjs:184:87
     at ModuleJob.run (node:internal/modules/esm/module_job:561:25)
     at async node:internal/modules/esm/loader:647:26
     at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:101:5)
