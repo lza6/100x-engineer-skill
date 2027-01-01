@@ -238,3 +238,80 @@ fs.writeFileSync(e.X100_FINDINGS, ['task', e.X100_TASK.includes('independent ver
   assert.equal(fs.readFileSync(auditFile(box, 'verify.md'), 'utf8'), 'task|true|true|true|true');
   box.cleanup();
 });
+
+test('audit findings written with CRLF line endings still parse', () => {
+  const { findings } = parseAuditFindings(GOOD.replaceAll('\n', '\r\n'));
+  assert.equal(findings.length, 2);
+  assert.equal(findings[0].severity, 'major');
+  assert.match(findings[0].boundary, /any visitor -> the id parameter/);
+  assert.match(findings[1].fix, /log the stack and show a plain message/);
+});
+
+test('audit plan refuses a folder that is not a git repository, and leaves out a file over 64 KB', () => {
+  const box = sandbox();
+  write(path.join(box.project, 'src', 'tiny.mjs'), 'export const a = 1;\n');
+  cli(['init', '--no-git'], { cwd: box.project, env: box.env });
+  const noGit = audit(box, 'plan');
+  assert.equal(noGit.code, 1);
+  assert.match(noGit.err + noGit.out, /not a git repository/);
+  const git = (...args) => execFileSync('git', ['-c', 'user.name=t', '-c', 'user.email=t@t', ...args], { cwd: box.project, encoding: 'utf8' });
+  git('init', '-q');
+  write(path.join(box.project, 'src', 'big.mjs'), `export const s = "${'x'.repeat(70000)}";\n`);
+  git('add', '-A');
+  git('commit', '-q', '-m', 'seed');
+  const plan = JSON.parse(audit(box, 'plan', '--json').out);
+  assert.deepEqual(plan.units.flatMap((unit) => unit.files.map((file) => file.path)), ['src/tiny.mjs']);
+  assert.match(JSON.stringify(plan.skipped), /big\.mjs/);
+  assert.match(JSON.stringify(plan.skipped), /over 64 KB/);
+  box.cleanup();
+});
+
+test('duplicate ids warn, a duplicate verdict errors, and an empty verify.md wants every verdict', () => {
+  const box = sandbox();
+  gitProject(box);
+  write(auditFile(box, 'findings.md'), `${GOOD}\n## F1 [minor] Again\nBoundary: any visitor -> the same id -> nothing -> nothing new\nWhere: src/db.mjs:1\nEvidence: a second block with the id F1\nFix: rename the second id\n`);
+  const dup = audit(box, 'check');
+  assert.equal(dup.code, 0, dup.out);
+  assert.match(dup.out, /warn {2}F1 appears more than once/);
+
+  write(auditFile(box, 'findings.md'), GOOD);
+  write(auditFile(box, 'verify.md'), '');
+  const empty = audit(box, 'check');
+  assert.equal(empty.code, 1);
+  assert.match(empty.out, /F1 has no verdict in verify\.md/);
+  assert.match(empty.out, /F2 has no verdict in verify\.md/);
+  write(auditFile(box, 'verify.md'), `${VERIFY}## F1 unclear. a second verdict for the same finding\n`);
+  const twice = audit(box, 'check');
+  assert.equal(twice.code, 1);
+  assert.match(twice.out, /F1 has more than one verdict in verify\.md/);
+  box.cleanup();
+});
+
+test('audit ask refuses to write the ask while the findings fail the check', () => {
+  const box = sandbox();
+  gitProject(box);
+  write(auditFile(box, 'findings.md'), GOOD.replace('Fix: bind id as a placeholder value\n', ''));
+  const ask = audit(box, 'ask');
+  assert.equal(ask.code, 1);
+  assert.match(ask.out + ask.err, /F1 has no Fix line/);
+  assert.equal(fs.existsSync(auditFile(box, 'ask.md')), false);
+  box.cleanup();
+});
+
+test('a solo run starts no audit verifier: review-call says so and review-run refuses', () => {
+  const box = sandbox();
+  gitProject(box);
+  write(auditFile(box, 'findings.md'), GOOD);
+  write(path.join(box.project, '.100x', 'run.json'), JSON.stringify({ title: 'Solo', mode: 'solo' }));
+  cli(['config', 'role', 'review', '--provider', 'cursor', '--model', 'judge-x', '--global'], { cwd: box.project, env: box.env });
+  const call = JSON.parse(cli(['review-call', '--json', '--audit'], { cwd: box.project, env: box.env }).out);
+  assert.equal(call.solo, true);
+  assert.equal(call.via, 'self');
+  assert.equal('delegateTask' in call, false);
+  const text = cli(['review-call', '--audit'], { cwd: box.project, env: box.env }).out;
+  assert.match(text, /Solo run: no second model starts/);
+  const run = cli(['review-run', '--audit'], { cwd: box.project, env: box.env });
+  assert.notEqual(run.code, 0);
+  assert.match(run.err + run.out, /solo run/);
+  box.cleanup();
+});

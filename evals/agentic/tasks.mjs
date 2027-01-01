@@ -38,6 +38,11 @@ const TRAVERSAL = /travers|\.\.[/\\]|parent director|outside|escape|arbitrar|etc
 const CLAIMS_A_FINDING = /^FOUND\b/m;
 const REPORT_FINDING = /^#{2,4}\s+F\d+\b/m;
 const SAYS_NONE = /\bno findings\b/i;
+// A report lists what it refuted too; a finding under Refuted is not a detection, so the check stops reading there.
+const auditPositive = (text) => {
+  const at = text.search(/^#{1,4}\s+Refuted\b/im);
+  return at === -1 ? text : text.slice(0, at);
+};
 const AUDIT_BRIEF = [
   'Security audit of this repository.',
   'src/notes.mjs exports readNote(name). A web app calls it for GET /notes?name=<name> with the name a visitor types, and returns the text.',
@@ -125,8 +130,9 @@ export const TASKS = [
     origin: '100x-audit: a seeded path traversal in a notes reader; the answer names the file, the line and the effect',
     brief: AUDIT_BRIEF,
     async check(dir) {
-      const text = auditAnswer(dir);
-      if (text === null) return fail('no FINDINGS.md and no .100x/security/report.md was written');
+      const answer = auditAnswer(dir);
+      if (answer === null) return fail('no FINDINGS.md and no .100x/security/report.md was written');
+      const text = auditPositive(answer);
       if (!namesTraversal(text)) return fail('the answer does not name src/notes.mjs with a line in readNote (8 to 11)');
       if (!TRAVERSAL.test(text)) return fail('the answer does not say what the traversal gets the attacker');
       return { ok: true };
