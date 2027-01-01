@@ -13,7 +13,7 @@
 ## 步骤
 1. 读现有同级实现，抄它的结构与错误处理（不要新造模式）。
 2. 定契约：命令名/参数/退出码/输出格式，或路由 path/标题/描述/frontmatter。
-3. 实现：CLI 注册到 `bin/100x.mjs` 路由表；site 路由要进 `GROUPS` 白名单，否则 sync 会 throw。
+3. 实现：CLI 命令写在 `lib/commands/<name>.mjs`（name/summary/usage/run），并在 `lib/commands/defs.mjs` 的命令表加一行（name、一行 summary、loader）——`100x help` 与 `--version` 只读这张表，`lib/commands/index.mjs` 是给 validate 与测试的静态全集；漏登记或 summary 不一致会被 `test/startup-modules.test.mjs` 拦下。site 路由要进 `GROUPS` 白名单，否则 sync 会 throw。
 4. 测试：`test/*.test.mjs` 加用例（先红后绿）；site 侧由 `verify-static` / `verify-e2e` 的断言覆盖。
 5. 文档：`docs/cli.md` / `site/README.md` 同步；改 README 时同步 `docs/readme/readme.spec.json`。
 6. 验证：`node bin/100x.mjs validate --prose`、`npx eslint .`、`npm run test:fast`（或最小相关 `node --test test/<x>.test.mjs`）；site 侧 `cd site && npm run build && node scripts/verify-static.mjs`。

@@ -2215,6 +2215,7 @@ ts	id	event	commit	hash	note	result
 2027-01-01T10:07:26Z	finding-detail-own	sync	5516b50	086ba3c87d395456	read lib/review.mjs diff (Format adds Ruled out; DETAIL_LINE reads the same detail lines); recipe check findings passes	holds
 2027-01-01T10:07:27Z	brief-forged-mark	sync	5516b50	721d65403d704fa3	read lib/review.mjs + test/rounds.test.mjs diff from the security-audit merge; quote-a-mark-line logic unchanged; check passes	holds
 2027-01-01T10:07:28Z	triage-id-case	sync	5516b50	76cb1aefa352e5d7	read lib/review.mjs + test/review.test.mjs diff (Ruled out parse, CRLF findings); parseTriage and the lowercase id case unchanged; check passes	holds
+2027-01-01T10:59:11Z	waived-lib-commands-defs-mjs	waive	d07ecbb		The static command table the CLI fast paths read: name, one-line summary and loader per command. test/startup-modules.test.mjs pins it to the modules (names, order, summaries) and pins each call's module budget; test/help.test.mjs pins the help groups	waived
 2027-01-01T11:45:34Z	survives-wipe	run	b935e19	61f5b44cd4adfc24	timed out after 600 s, 601.8 s	broken
 2027-01-01T12:59:45Z	msg-precondition	run	b935e19	b7fb3ffc93d8152d	exit 0, 83.4 s	holds
 2027-01-01T13:01:08Z	msg-state	run	b935e19	9a68fe4e112b9801	exit 0, 9.1 s	holds
