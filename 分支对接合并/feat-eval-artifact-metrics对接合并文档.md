@@ -6,7 +6,7 @@
 > main 前进：撰写期间并发会话推进到 `8d5cfb4`（6 个 commit：`dfb343b` → `9d33f5d` → `bb4fe7f` → `98869b5` → `59236cd` → `8d5cfb4`）；对 `8d5cfb4` 复演无冲突，见 §7
 > 分支提交（`b98ec31..HEAD`）：`54e3d7c` → `8c1b0ad` →（本文档提交）
 > 写入日期：2027-01-01
-> 状态：**等待合并指令**
+> 状态：**已合并**（2027-01-01，merge commit `df7aad6`）；origin/main 已推，worktree 与分支已清理
 
 ---
 
@@ -64,9 +64,9 @@
 | B-P3-1 | install 边界只读自查（三问对照 hyperresearch #206 / 0.13.1 / #155） | **DONE**（`8c1b0ad`）：无缺陷，无代码改动 | `evidence/P3A-install-boundary.md` |
 | 验证 | 定向（selftest / 6 tests / eslint / compare 实测）+ 全量 test:fast + validate --prose | **DONE**（§5 表） | 实跑输出 |
 | 对接合并文档 | 本文件（10 章 + §0/§0.5 + 附录） | **DONE**（本文档提交） | 本文件 |
-| 合并 | 用户说「合并」→ `--no-ff` merge → 复跑门禁 → push | **PENDING：等用户指令** | §6、§7（对 main @ b98ec31 实测零冲突） |
-| 上线 | push 后（站点未动无需重建；版本不 bump；Actions 仍被禁，push 不触发 CI） | **PENDING（随合并）** | §9 |
-| 收尾 | 状态文件批次表更新（已在主树更新，见前瞻）；合并后如需要再补「已合并」 | 半 DONE | 状态文件 Next Gate |
+| 合并 | 用户说「合并」→ `--no-ff` merge → 复跑门禁 → push | **DONE**（2027-01-01：merge `df7aad6`，门禁全绿，push + 清理完成） | §6 合并记录 |
+| 上线 | push 后（站点未动无需重建；版本不 bump；Actions 仍被禁，push 不触发 CI） | **DONE**（已 push；gh-pages 未动 `c212a9f`） | §9 |
+| 收尾 | 状态文件批次表更新（已在主树更新，见前瞻）；合并后如需要再补「已合并」 | **DONE**（状态文件已补「已合并」） | 状态文件 Next Gate |
 
 **P0 / P1 为空**：Phase A 逐项对账后判 P0、P1 无新项（主项目既有 P0 级问题——Actions 被禁、trust FAIL——属运营/账号事务，记录在 `.agent/memory/known-issues.md`，不属本次对标）。本条线从 P2 直入，无跳过项。
 
@@ -91,7 +91,7 @@
   2. `8c1b0ad` docs(evidence): add the P2A probe record and the P3A install boundary self-check（3 新文件）
   3. （本文档提交）docs(handoff): add the feat/eval-artifact-metrics merge document（本文件）
 - 撰写日期：2027-01-01
-- 状态：**等待合并指令**
+- 状态：**已合并**（2027-01-01，merge commit `df7aad6`；origin/main 已推）
 
 ## 2. 背景与验收范围
 
@@ -203,9 +203,9 @@ runner 摘要：`claude-opus-5`，`costUsd 0.7673298`，`turns 6`，`durationMs 
 
 本轮**未跑**独立只读子代理 Critic。理由：改动 L1（5 文件 +77/−3，纯观测字段、不改门禁、不改技能/CLI），定向+全量验证均绿。如需补跑，把 §3 修改表与 §5 证据行直接喂给只读子代理即可。
 
-## 6. 合并步骤
+## 6. 合并步骤（2027-01-01 已在主 checkout 执行）
 
-以下在**主 checkout**（`Desktop/100x/100x-engineer-skill`，main）执行，等用户指令后照做：
+以下在**主 checkout**（`Desktop/100x/100x-engineer-skill`，main）执行（2027-01-01 已执行，记录见本节末）：
 
 ```bash
 # 1. 确认主 checkout 状态（别的会话的未跟踪 *参考的结果计划指南.md 与本任务无冲突，不参与合并）
@@ -233,6 +233,14 @@ git push origin main
 git worktree remove .worktrees/feat-eval-artifact-metrics
 # git branch -d feat/eval-artifact-metrics   # 可留可删
 ```
+
+**合并记录（2027-01-01 执行）**：
+
+- 预演复跑（main @ `916463f`，`origin/main` 同点；比 §7 最终复演点 `8d5cfb4` 又前进 `3263b19`/`916463f` 两个纯文档提交——01-01 收尾与计划文档审计，均未碰本分支文件）：`git merge-tree --write-tree --name-only feat/eval-artifact-metrics main` → 单 OID `c661ec6f6e7288b64bc9b3e387df3662e20afcda`，exit 0，零冲突。
+- `git merge --no-ff feat/eval-artifact-metrics` → merge commit **`df7aad6`**（父 `916463f` + `05ad27d`；9 文件 +493/−3；`CHANGELOG.md` 自动合并——x100 条目落在 `[Unreleased] → ### 新增` 首位）。
+- 合并后门禁全绿：`node evals/agentic/run.mjs --selftest` ok；`node --test test/agentic-benchmark.test.mjs` **6/6**；`npm run lint` exit 0；`node bin/100x.mjs validate --prose` ok；`npm run test:fast` **1155 tests / 1102 pass / 0 fail / 53 skipped**（293.6 s，exit 0）。
+- 清理：worktree `.worktrees/feat-eval-artifact-metrics` 已删（`node_modules` junction 先拆，main 的 node_modules 未受影响）；分支 `feat/eval-artifact-metrics` 已删（`git branch -d`，was `05ad27d`）。
+- 推送：`git push origin main`（`916463f` → 含 merge `df7aad6` 与本文档标记提交）；gh-pages 未动（仍 `c212a9f`——本分支无站点同步内容变化）；未发版（0.2.3）。
 
 ## 7. 冲突预判（merge-tree 实测）
 
