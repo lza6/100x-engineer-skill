@@ -2203,3 +2203,15 @@ ts	id	event	commit	hash	note	result
 2027-01-01T07:36:56Z	uninstall-twice-changes-nothing	sync	e20e471	8f222f9e96ab5dcd	lifecycle row re-run after the review fix to lib/install.mjs (the --project hook gate): the lifecycle steps pass no --also claude, every property still holds (WSL Ubuntu, node 22)	holds
 2027-01-01T07:36:56Z	ends-honestly	run	e20e471	8f222f9e96ab5dcd	exit 0, 0 s	holds
 2027-01-01T07:36:56Z	ends-honestly	sync	e20e471	8f222f9e96ab5dcd	lifecycle row re-run after the review fix to lib/install.mjs (the --project hook gate): the lifecycle steps pass no --also claude, every property still holds (WSL Ubuntu, node 22)	holds
+2027-01-01T10:05:57Z	msg-locale	run	5516b50	f2774ca358452892	exit 0, 2.4 s	holds
+2027-01-01T10:06:01Z	brief-boundary	run	5516b50	e5ba5e2518e081c1	exit 0, 11.1 s	holds
+2027-01-01T10:06:13Z	brief-markers	run	5516b50	5fd01db75d5c13e5	exit 0, 7.1 s	holds
+2027-01-01T10:06:21Z	finding-detail-own	run	5516b50	086ba3c87d395456	exit 0, 1.8 s	holds
+2027-01-01T10:06:24Z	brief-forged-mark	run	5516b50	721d65403d704fa3	exit 0, 9.3 s	holds
+2027-01-01T10:06:34Z	triage-id-case	run	5516b50	76cb1aefa352e5d7	exit 0, 1.5 s	holds
+2027-01-01T10:07:22Z	msg-locale	sync	5516b50	f2774ca358452892	read the security-audit merge diff: test/voice.test.mjs fixture wording changed (100x-audit counts); lib/report.mjs untouched; locale line logic unchanged; check passes	holds
+2027-01-01T10:07:23Z	brief-boundary	sync	5516b50	e5ba5e2518e081c1	read lib/review.mjs diff (5da3a4a judge security rubric 5th rule + Ruled out section whitelist, e472422 CRLF + 64KB fixes); brief assembly and the boundary rule text unchanged; check passes	holds
+2027-01-01T10:07:24Z	brief-markers	sync	5516b50	5fd01db75d5c13e5	read lib/review.mjs diff from the security-audit merge (parser whitelist gained the Ruled out line); marker forging logic unchanged; check passes	holds
+2027-01-01T10:07:26Z	finding-detail-own	sync	5516b50	086ba3c87d395456	read lib/review.mjs diff (Format adds Ruled out; DETAIL_LINE reads the same detail lines); recipe check findings passes	holds
+2027-01-01T10:07:27Z	brief-forged-mark	sync	5516b50	721d65403d704fa3	read lib/review.mjs + test/rounds.test.mjs diff from the security-audit merge; quote-a-mark-line logic unchanged; check passes	holds
+2027-01-01T10:07:28Z	triage-id-case	sync	5516b50	76cb1aefa352e5d7	read lib/review.mjs + test/review.test.mjs diff (Ruled out parse, CRLF findings); parseTriage and the lowercase id case unchanged; check passes	holds
