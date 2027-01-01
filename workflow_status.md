@@ -400,3 +400,16 @@
 | 清理 | worktree `Desktop/100x/.worktrees/hexstrike-mcp` 已删（junction 先拆）；分支已删（was `365ee98`） | `git worktree list` |
 | 发布 | 未发版 0.2.3；Actions 仍禁 | 对接文档 §9 |
 | 留痕 | 对接文档标已合并 + §6 合并记录；状态文件 `HexStrike参考的结果计划指南.md` 补「已合并」；audit-history 同轮一节 | 本提交 |
+
+---
+
+# workflow_status.md — 合并 feat/pstack-gap-batch（2027-01-01）
+
+| 项 | 状态 | 证据 |
+|---|---|---|
+| 预演 + 合并 | merge-tree 对 main `efed4e2` 树 `7c9652f2` exit 1（3 冲突：CHANGELOG/ledger/history）→ 两边行都留 → merge --no-ff **`d4d2a05`**（父 `efed4e2`+`e3716db`；28 文件 +1587/−42） | `git log` |
+| 合并后门禁 | 定向 78/78；validate + --prose ok；eslint 0；verify status exit 0（111 holds + 5 waived，0 stale）；test:fast **1186 / 1133 pass / 0 fail / 53 skip**（459.5 s；首跑 OOM 9 例 flake → 隔离 104/0 → 干净重跑 0 fail） | 本轮输出 |
+| 站点 | contributing + install 改动 → build 49 页 ok；gh-pages `f363c58`→`b5d3345`；verify-online 59/59 | 本轮输出 |
+| 清理 | worktree `.worktrees/feat-pstack-gap-batch` 已删（junction 先拆）；分支已删（was `e3716db`） | `git worktree list` |
+| 发布 | 未发版 0.2.3；Actions 仍禁（三条新 workflow 待首跑，R-02） | 对接文档 §9/§10 |
+| 留痕 | 对接文档标已合并 + §6 合并记录；状态文件 `pstack参考的结果计划指南.md` 补「已合并」；audit-history 同轮一节 | 本提交 |
