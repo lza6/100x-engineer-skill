@@ -82,6 +82,26 @@ jobs:
           node-version: 22
       - run: node scripts/skill-lint.mjs
 
+  # The workflow files against actionlint's syntax, expression and shell checks, so a broken workflow is named before GitHub runs it.
+  actionlint:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      # Pinned by version and SHA-256, the value in actionlint_1.7.12_checksums.txt of the v1.7.12 release. The chain stops on a mismatch.
+      - name: Install actionlint 1.7.12
+        run: |
+          mkdir -p "$RUNNER_TEMP/actionlint"
+          cd "$RUNNER_TEMP/actionlint"
+          curl --proto '=https' --tlsv1.2 -fsSLO https://github.com/rhysd/actionlint/releases/download/v1.7.12/actionlint_1.7.12_linux_amd64.tar.gz
+          echo "8aca8db96f1b94770f1b0d72b6dddcb1ebb8123cb3712530b08cc387b349a3d8  actionlint_1.7.12_linux_amd64.tar.gz" | sha256sum -c -
+          tar -xzf actionlint_1.7.12_linux_amd64.tar.gz actionlint
+          echo "ACTIONLINT_BIN=$RUNNER_TEMP/actionlint/actionlint" >> "$GITHUB_ENV"
+      # No file is named: actionlint finds every workflow under .github/workflows.
+      - run: '"$ACTIONLINT_BIN" -no-color'
+
   # OpenSSF Scorecard in local mode on a clean export of the commit. Scorecard's own action refuses to publish from a pull request, so
   # the published result is judged by the audit-status workflow instead. The floors are in .github/scorecard-policy.json.
   scorecard:
@@ -131,7 +151,7 @@ jobs:
   # The one check to require in branch protection. It fails when any job it waits for failed, was cancelled or was skipped.
   ci-green:
     if: always()
-    needs: [test, lint, skill-lint, scorecard, coderabbit]
+    needs: [test, lint, skill-lint, actionlint, scorecard, coderabbit]
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:
@@ -140,6 +160,6 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - run: node scripts/ci-green.mjs --expect test,lint,skill-lint,scorecard,coderabbit
+      - run: node scripts/ci-green.mjs --expect test,lint,skill-lint,actionlint,scorecard,coderabbit
         env:
           NEEDS: ${{ toJSON(needs) }}

@@ -1,0 +1,10 @@
+# gitleaks reads this file from the repository root: the default rule set plus the one allowlist entry for the fake key that
+# test/trust-skill-lint.test.mjs plants to test the skill-lint secret rule. Add a real false positive here; do not widen the
+# allowlist to a folder.
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "the fake AWS key that test/trust-skill-lint.test.mjs plants for the secret rule"
+regexTarget = "match"
+regexes = ['''AKIAABCDEFGHIJKLMNOP''']

@@ -32,7 +32,7 @@ test('the provider lists every shipped skill once, with its own description and 
   const folders = fs.readdirSync(SKILLS, { withFileTypes: true }).filter((entry) => entry.isDirectory()).map((entry) => entry.name).sort();
   assert.equal(provider.name, PROVIDER_NAME);
   assert.deepEqual(listed.map((skill) => skill.name), folders);
-  assert.equal(listed.length, 13);
+  assert.equal(listed.length, 14);
   assert.deepEqual(listed.map((skill) => skill.name), [...new Set(listed.map((skill) => skill.name))]);
   for (const skill of listed) {
     assert.match(skill.name, SKILL_NAME);
@@ -231,7 +231,7 @@ test('apply registers a provider factory and owns its shim through ctx.effect', 
     assert.equal(disposers.length, 1);
     const provider = factories[0]();
     assert.equal(provider.name, PROVIDER_NAME);
-    assert.equal(provider.list().length, 13);
+    assert.equal(provider.list().length, 14);
     assert.equal(provider.get(provider.list().find((skill) => skill.name === '100x')).content.startsWith(DSH_ADAPTER.trim()), true);
     const shimDir = process.env.PATH.split(path.delimiter)[0];
     assert.ok(shimDir.includes('dsh-100x-bin-'));

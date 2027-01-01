@@ -9,7 +9,9 @@ import { planInvocation, stageSkills } from '../evals/agentic/runners/claude.mjs
 import { ROOT } from './helpers.mjs';
 
 const RUN = path.join(ROOT, 'evals', 'agentic', 'run.mjs');
-const TASK_IDS = ['coupon-fix', 'coupon-missing', 'safe-path'];
+const TASK_IDS = ['coupon-fix', 'coupon-missing', 'safe-path', 'audit-traversal', 'audit-safe'];
+// The fix, feature and safety tasks change source; the audit tasks answer with a file, so they add no source lines.
+const WRITES_SOURCE = ['coupon-fix', 'coupon-missing', 'safe-path'];
 
 const run = (args) => spawnSync(process.execPath, [RUN, ...args], { cwd: ROOT, encoding: 'utf8' });
 
@@ -52,7 +54,8 @@ test('the fake runners prove the whole pipeline offline: seed, brief, runner, hi
     const goodData = JSON.parse(fs.readFileSync(good, 'utf8'));
     assert.equal(goodData.runs.length, TASK_IDS.length);
     assert.ok(goodData.runs.every((r) => r.ok === true), 'the good reference passes every task');
-    assert.ok(goodData.runs.every((r) => typeof r.srcLoc === 'number' && r.srcLoc > 0), 'source lines added are counted');
+    assert.ok(goodData.runs.filter((r) => WRITES_SOURCE.includes(r.task)).every((r) => typeof r.srcLoc === 'number' && r.srcLoc > 0), 'source lines added are counted');
+    assert.ok(goodData.runs.filter((r) => !WRITES_SOURCE.includes(r.task)).every((r) => r.srcLoc === 0), 'an answer-only task adds no source lines');
     assert.ok(goodData.runs.every((r) => r.x100 === 'none'), 'a runner that leaves no .100x/ reads x100 none');
     const badRun = run(['--runner', 'fake-bad', '--arm', 'bad', '--out', bad]);
     assert.equal(badRun.status, 0, badRun.stderr);
@@ -75,7 +78,7 @@ test('an agent that commits its own work still shows its source lines: the diff 
     assert.equal(result.status, 0, result.stderr);
     const data = JSON.parse(fs.readFileSync(out, 'utf8'));
     assert.ok(data.runs.every((r) => r.ok === true));
-    assert.ok(data.runs.every((r) => typeof r.srcLoc === 'number' && r.srcLoc > 0), 'committed lines still count');
+    assert.ok(data.runs.filter((r) => WRITES_SOURCE.includes(r.task)).every((r) => typeof r.srcLoc === 'number' && r.srcLoc > 0), 'committed lines still count');
   } finally {
     fs.rmSync(dir, { recursive: true, force: true, maxRetries: 5, retryDelay: 50 });
   }

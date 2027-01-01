@@ -28,6 +28,7 @@ Back to the [README](../README.md).
 | `review-run` | Start, check or stop the reviewer as a shell command, in the background. |
 | `solo` | For a `100x-solo` run: write the challenge file of a stage from its template, and check that every challenge the run owes passes. Starts no model. |
 | `triage` | Check that every finding has a decision and a reason. A passing triage closes the judge round. |
+| `audit` | Read-only security audit. `plan` splits the source files git tracks into units, `check` checks findings and verdicts against the contract, `ask` writes the brief the second model reads, `report` merges them into the report (confirmed, unclear, refuted). |
 | `report` | Rebuild the report from the run facts. |
 | `finish` | Validate and close a run, write the report, register it. |
 | `registry` | List or prune finished runs. |

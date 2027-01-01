@@ -1,6 +1,6 @@
 ---
 name: 100x
-description: "Use when the owner types 100x, with or without a brief: a bug to fix, a feature to add or an app to build. Also for a prototype worth keeping, or a fix with proof that it works. It sizes the job, does it, uses the result and shows proof. A message that starts with 100x is a brief to build, even when the brief holds the name of a mode below as a word, as in '100x a status page'. Number phrases in the brief set the run: 3 versions, for 10 hours, 5 rounds of judging, max 5 subagents. The other modes are skills of their own: 100x-cook, 100x-mockup, 100x-wrapup, 100x-overnight, 100x-report, 100x-setup, 100x-continue, 100x-judge, 100x-grind, 100x-solo, 100x-status, 100x-adhd."
+description: "Use when the owner types 100x, with or without a brief: a bug to fix, a feature to add or an app to build. Also for a prototype worth keeping, or a fix with proof that it works. It sizes the job, does it, uses the result and shows proof. A message that starts with 100x is a brief to build, even when the brief holds the name of a mode below as a word, as in '100x a status page'. Number phrases in the brief set the run: 3 versions, for 10 hours, 5 rounds of judging, max 5 subagents. The other modes are skills of their own: 100x-cook, 100x-mockup, 100x-wrapup, 100x-overnight, 100x-report, 100x-setup, 100x-continue, 100x-judge, 100x-grind, 100x-solo, 100x-status, 100x-adhd, 100x-audit."
 license: MIT
 compatibility: "Needs the 100x command line tool on PATH (Node 22 or newer, and git) and the other 100x skills that this one names. Loads in any app that reads a SKILL.md folder; the installer knows 74 of them (72 installable) and docs/harnesses.md lists each app's folder. The owner installs the tool from the pinned release named in docs/install.md of the repository, whose commands check its SHA-256 first, and the agent installs nothing. Browser checks use Playwright, which `100x browsers` installs."
 metadata:
@@ -48,6 +48,7 @@ Each mode is its own skill, and the owner picks it by calling it. A word inside 
 | `100x-continue` | pick up the unfinished run in this folder |
 | `100x-judge` | judge rounds on what is built. Nothing new builds |
 | `100x-grind` | judge, fix and judge again until a judge says ready to ship; a brief builds first. It stops early after three ship tests in a row that bring nothing better, at 15 rounds, or when the clock has no room |
+| `100x-audit` | a security audit of the codebase or one change, read-only: findings that name who can do it, the boundary crossed and what they get, a second look that confirms or refutes each one, and a report that lists what was ruled out |
 | `100x-solo` | the whole run in this one chat: no subagents, no helpers, no second model. It judges its own work in writing, from another chair, and says so in the report and final message |
 | `100x-status` | where we are at, answered short |
 | `100x-adhd` | a short back and forth, one question at a time. It answers questions about the project and shapes a loose idea into a brief. Nothing builds until you say go |
@@ -119,6 +120,8 @@ Read a stage's reference when you enter that stage, not before, and read each on
 | 8 | Finish | `references/finish.md`, then `100x finish` | `100x finish` succeeds | `100x/finish` |
 
 With a fill clock (`100x clock` says use all the time) stage 8 waits. After stage 7 do rounds from `references/fill.md` until the work time is over. `100x finish` refuses before then.
+
+A skipped step is logged, not dropped quietly: what a guide lets you skip (core off, depth 0, `quick-only`, unattended steps, `no verification`) keeps its log row or `skipped` status, with the reason.
 
 At the end of every stage, update `.100x/STATE.md` (`Stage:`, `Next:`, `Open risks:`), close the asks that stage satisfied with evidence, commit, tag, log a row. Run `100x handoff check` (the app's reading if there is one; never estimate) and `references/handoff.md` on HANDOFF. Skip that check after stage 8. Config and the owner's number phrases set the numbers: `polish.passes`, `depth.max`, `core.enabled`, `variants.count`, `test.budget`, `subagents.atOnce`.
 
