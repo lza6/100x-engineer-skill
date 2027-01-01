@@ -47,16 +47,18 @@ test('a state file that no longer reads names the file, the typo and the one way
 
 test('a write refused in the folder 100x keeps for itself names the one way out: X100_HOME', () => {
   withEnv({ X100_HOME: undefined, CODEX_SANDBOX: undefined }, () => {
-    const message = plainMessage(osError('EACCES', path.join(os.homedir(), '.100x', 'runs.jsonl')));
-    assert.match(message, /^cannot write .*runs\.jsonl\. It is read-only for you\. 100x keeps this folder for itself: make it writable, or set X100_HOME to one that is\.$/);
-    assert.doesNotMatch(message, /Codex/);
+    for (const code of ['EACCES', 'EPERM', 'EROFS']) {
+      const message = plainMessage(osError(code, path.join(os.homedir(), '.100x', 'runs.jsonl')));
+      assert.match(message, /^cannot write .*runs\.jsonl\. It is read-only for you\. 100x keeps this folder for itself: set X100_HOME to a folder you can write to\.$/);
+      assert.doesNotMatch(message, /Codex|writable/);
+    }
   });
 });
 
 test('the same write inside Codex\'s sandbox also says Codex is what blocks it', () => {
   withEnv({ X100_HOME: path.resolve('x100-home-fixture'), CODEX_SANDBOX: '1' }, () => {
     const message = plainMessage(osError('EROFS', path.join(process.env.X100_HOME, 'audit.key')));
-    assert.match(message, /set X100_HOME to one that is\. Codex runs commands in a sandbox; run this once in your own terminal\.$/);
+    assert.match(message, /set X100_HOME to a folder you can write to\. Codex runs commands in a sandbox; run this once in your own terminal\.$/);
   });
 });
 
@@ -73,5 +75,36 @@ test('a refused write elsewhere keeps the plain advice, with no folder or sandbo
     const message = plainMessage(osError('EACCES', '/work/app/data'));
     assert.match(message, /^cannot write \/work\/app\/data\. It is read-only for you\. Work in a folder you can write to, or change who may write there\.$/);
     assert.doesNotMatch(message, /X100_HOME|Codex/);
+  });
+});
+
+test('a folder that only looks like the own folder keeps the plain advice', () => {
+  withEnv({ X100_HOME: path.resolve('x100-home-fixture'), CODEX_SANDBOX: undefined }, () => {
+    for (const sibling of [path.join(`${process.env.X100_HOME}2`, 'runs.jsonl'), path.join(`${process.env.X100_HOME}-old`, 'runs.jsonl')]) {
+      assert.match(plainMessage(osError('EACCES', sibling)), /Work in a folder you can write to, or change who may write there\.$/);
+    }
+  });
+});
+
+test('an empty X100_HOME does not make the current folder the own folder', () => {
+  withEnv({ X100_HOME: '', CODEX_SANDBOX: undefined }, () => {
+    const message = plainMessage(osError('EACCES', path.join(process.cwd(), '.agents', 'skills')));
+    assert.match(message, /Work in a folder you can write to, or change who may write there\.$/);
+    assert.doesNotMatch(message, /X100_HOME/);
+  });
+});
+
+test('a refused write with no path names where it stood: here', () => {
+  withEnv({ X100_HOME: undefined, CODEX_SANDBOX: undefined }, () => {
+    const message = plainMessage(Object.assign(new Error('EACCES: scary operating system words'), { code: 'EACCES' }));
+    assert.match(message, /^cannot write here\. It is read-only for you\. Work in a folder you can write to, or change who may write there\.$/);
+  });
+});
+
+test('a caller that names its own way out gets no second one', () => {
+  withEnv({ X100_HOME: undefined, CODEX_SANDBOX: '1' }, () => {
+    for (const at of [path.join(os.homedir(), '.100x', 'install.lock'), path.join(os.homedir(), '.agents', 'skills')]) {
+      assert.match(plainMessage(osError('EACCES', at), { wayOut: false }), /Work in a folder you can write to, or change who may write there\.$/);
+    }
   });
 });
