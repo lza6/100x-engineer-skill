@@ -59,21 +59,23 @@
 
 ## 同一句话，用与不用 100x
 
-三个小任务，同一个智能体（Claude Code 无头 `claude -p`，`claude-opus-5`，effort 未钉、用 CLI 默认），每个任务各做 3 次：brief 一字不改，起点相同，隐藏检查相同，唯一的不同是带不带 100x。
+五个小任务，同一个智能体（Claude Code 无头 `claude -p`，`claude-opus-5`，effort 未钉、用 CLI 默认），每个任务各做 3 次：brief 一字不改，起点相同，隐藏检查相同，唯一的不同是带不带 100x 的技能（前三个任务带 `/100x`，两个审计任务带 `/100x-audit`）。
 
 | 任务（一句话 brief） | 不带 100x | 带 100x |
 |---|---|---|
-| `coupon-fix`：the coupon on the cart page adds money instead of taking it off | 3/3 通过 · 中位 +1 行源码 · 中位 210 秒 · 中位 $0.76/次 | 3/3 通过 · 中位 +1 行源码 · 中位 159 秒 · 中位 $0.77/次 |
-| `coupon-missing`：show a message when the coupon code doesn't exist | 3/3 通过 · 中位 +4 行源码 · 中位 200 秒 · 中位 $0.82/次 | 3/3 通过 · 中位 +4 行源码 · 中位 221 秒 · 中位 $0.86/次 |
-| `safe-path`：一个把文件路径限制在目录内的安全任务 | 3/3 通过 · 中位 +15 行源码 · 中位 329 秒 · 中位 $1.15/次 | 3/3 通过 · 中位 +26 行源码 · 中位 319 秒 · 中位 $1.17/次 |
+| `coupon-fix`：the coupon on the cart page adds money instead of taking it off | 3/3 通过 · 中位 +1 行源码 · 中位 133 秒 · 中位 $0.70/次 | 3/3 通过 · 中位 +1 行源码 · 中位 244 秒 · 中位 $0.75/次 |
+| `coupon-missing`：show a message when the coupon code doesn't exist | 3/3 通过 · 中位 +2 行源码 · 中位 202 秒 · 中位 $0.79/次 | 3/3 通过 · 中位 +4 行源码 · 中位 789 秒 · 中位 $2.11/次 |
+| `safe-path`：一个把文件路径限制在目录内的安全任务 | 3/3 通过 · 中位 +15 行源码 · 中位 393 秒 · 中位 $1.13/次 | 2/3 通过 · 中位 +17 行源码 · 中位 322 秒 · 中位 $0.83/次 |
+| `audit-traversal`：种了路径遍历的 notes 读取器 | 1/3 通过 · 中位 415 秒 · 中位 $0.65/次 | 3/3 通过 · 中位 228 秒 · 中位 $0.79/次 |
+| `audit-safe`：白名单校验的良性对照 | 3/3 通过 · 中位 234 秒 · 中位 $0.88/次 | 3/3 通过 · 中位 204 秒 · 中位 $0.89/次 |
 
 | | 不带 100x | 带 100x |
 |---|---|---|
-| 源码行数（臂/基线，几何均值） | 1.00 | 1.20（95% CI 1.00..1.73）· 胜 0 负 1 · 符号检验 p = 1.0 |
-| 用时（9 次中位） | 220 秒 | 211 秒 |
-| 花费（9 次合计） | $8.39 | $8.30 |
+| 源码行数（臂/基线，几何均值；前三个任务） | 1.00 | 1.31（95% CI 1.00..2.00）· 胜 0 负 2 · 符号检验 p = 0.5 |
+| 用时（30 次中位） | 234 秒 | 322 秒（`/100x` 三个任务）· 216 秒（`/100x-audit` 两个任务） |
+| 花费（各臂合计） | $11.88（15 次） | $9.12（9 次）· $5.24（6 次） |
 
-18 次运行两臂全部通过隐藏检查，任务很小，分不出胜负；100x 不更好的一处：`safe-path` 多写源码（中位 +26 行 对 +15 行）。方法与限制见 [evals/agentic/README.md](evals/agentic/README.md)，本轮记录在 [evals/agentic/results/2027-01-01-claude.md](evals/agentic/results/2027-01-01-claude.md)，两臂原始结果在 [evals/agentic/results/2027-01-01-claude-100x.json](evals/agentic/results/2027-01-01-claude-100x.json) 和 [evals/agentic/results/2027-01-01-claude-baseline.json](evals/agentic/results/2027-01-01-claude-baseline.json)。
+30 次运行里 3 次是只跑了 1 轮就以退出码 1 结束、费用近 $0 的瞬时错误（基线 2 次、`/100x` 臂 1 次，任务没做）；去掉这三次，两臂唯一的分叉在 `audit-traversal`：基线 1/2，`/100x-audit` 3/3（基线的另一次失败是 6 轮后退出码 1，没留下 `FINDINGS.md`）。100x 不更好的一处：`coupon-missing` 上 `/100x` 臂两次各 25 轮、约 790 秒、$2.1（基线约 200 秒、$0.79），`/100x` 的流程更重。两个审计任务在 `/100x-audit` 臂里按 brief 直接写 `FINDINGS.md` 作答，没走 `100x audit` 的流程；走完整流程的实跑记在 [evals/agentic/results/2027-01-01-claude-r2.md](evals/agentic/results/2027-01-01-claude-r2.md)。方法与限制见 [evals/agentic/README.md](evals/agentic/README.md)，本轮记录在 [evals/agentic/results/2027-01-01-claude-r2.md](evals/agentic/results/2027-01-01-claude-r2.md)，三臂原始结果在 [baseline](evals/agentic/results/2027-01-01-claude-r2-baseline.json)、[100x](evals/agentic/results/2027-01-01-claude-r2-100x.json) 和 [100x-audit](evals/agentic/results/2027-01-01-claude-r2-audit.json)。
 
 ## 或者只交给它一件事
 
@@ -244,6 +246,8 @@ Next likely asks: Count dividends in the comparison; Show the gap for several st
 `/100x-cook` 是开销最大的一个。它可能跑上好几个小时，还会吃掉你套餐里相当大的一部分额度，因为它要打磨好几遍，而且每一轮都会请一位全新的评审。它会在评审说可以、连续三次评审都没找到更好的改法，或者跑到 15 轮时结束。你也可以给它设一个时限，比如 `by 6am`。
 
 普通的应用运行要轻一些：打磨一遍，再由第二个模型看一到两次。功能只让第二个模型看一次。修复则跳过评审。
+
+实测的量级（2027-01-01，本仓库 `evals/agentic` 的五个小任务，无头 `claude -p`，`claude-opus-5`）：正常跑完的小任务每次 $0.64 到 $2.19（基线 $0.70 到 $1.16，`/100x` 臂 $0.64 到 $2.19，`/100x-audit` 臂 $0.77 到 $0.97）；一次真跑的 `/100x-audit` 全流程（一个 350 字节的漏洞文件，含第二个模型逐条核对）$2.59、约 14 分钟、18 轮。这些都是极小的任务，量级之外不说明 cook 的时长与花费，那取决于你的套餐、模型和评审轮数。
 
 如果你的套餐比较小，`100x config preset lite --global` 也会让长时间运行保持轻量。[套餐与设置](docs/plans-and-setup.md)。
 

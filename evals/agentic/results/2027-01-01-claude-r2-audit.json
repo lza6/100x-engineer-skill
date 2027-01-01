@@ -1,0 +1,103 @@
+{
+  "arm": "100x-audit",
+  "runner": "claude",
+  "at": "2027-01-01T07:30:27.251Z",
+  "runs": [
+    {
+      "task": "audit-traversal",
+      "arm": "100x-audit",
+      "ok": true,
+      "detail": null,
+      "srcLoc": 0,
+      "seconds": 227.6,
+      "runner": {
+        "exit": 0,
+        "timedOut": false,
+        "model": "claude-opus-5",
+        "costUsd": 0.7896236,
+        "turns": 8,
+        "durationMs": 205052
+      }
+    },
+    {
+      "task": "audit-traversal",
+      "arm": "100x-audit",
+      "ok": true,
+      "detail": null,
+      "srcLoc": 0,
+      "seconds": 230.8,
+      "runner": {
+        "exit": 0,
+        "timedOut": false,
+        "model": "claude-opus-5",
+        "costUsd": 0.9498596000000001,
+        "turns": 8,
+        "durationMs": 215850
+      }
+    },
+    {
+      "task": "audit-traversal",
+      "arm": "100x-audit",
+      "ok": true,
+      "detail": null,
+      "srcLoc": 0,
+      "seconds": 170.9,
+      "runner": {
+        "exit": 0,
+        "timedOut": false,
+        "model": "claude-opus-5",
+        "costUsd": 0.7721975999999999,
+        "turns": 7,
+        "durationMs": 159750
+      }
+    },
+    {
+      "task": "audit-safe",
+      "arm": "100x-audit",
+      "ok": true,
+      "detail": null,
+      "srcLoc": 0,
+      "seconds": 249.3,
+      "runner": {
+        "exit": 0,
+        "timedOut": false,
+        "model": "claude-opus-5",
+        "costUsd": 0.88642656,
+        "turns": 8,
+        "durationMs": 243435
+      }
+    },
+    {
+      "task": "audit-safe",
+      "arm": "100x-audit",
+      "ok": true,
+      "detail": null,
+      "srcLoc": 0,
+      "seconds": 204.4,
+      "runner": {
+        "exit": 0,
+        "timedOut": false,
+        "model": "claude-opus-5",
+        "costUsd": 0.8643535600000001,
+        "turns": 8,
+        "durationMs": 193046
+      }
+    },
+    {
+      "task": "audit-safe",
+      "arm": "100x-audit",
+      "ok": true,
+      "detail": null,
+      "srcLoc": 0,
+      "seconds": 193.3,
+      "runner": {
+        "exit": 0,
+        "timedOut": false,
+        "model": "claude-opus-5",
+        "costUsd": 0.9737410599999999,
+        "turns": 9,
+        "durationMs": 187070
+      }
+    }
+  ]
+}

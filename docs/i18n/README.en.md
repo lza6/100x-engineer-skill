@@ -59,21 +59,23 @@ Then a separate judge tries to break it. 100x fixes what the judge finds and bri
 
 ## Same prompt, with and without
 
-Three small tasks, one agent (headless Claude Code `claude -p`, `claude-opus-5`, effort left at the CLI default), each run 3 times per arm: the same brief word for word, the same seed, the same hidden checks. The only difference is 100x.
+Five small tasks, one agent (headless Claude Code `claude -p`, `claude-opus-5`, effort left at the CLI default), each run 3 times per arm: the same brief word for word, the same seed, the same hidden checks. The only difference is whether the 100x skill is there: `/100x` for the first three tasks, `/100x-audit` for the two audit tasks.
 
 | Task (the brief) | Without 100x | With 100x |
 |---|---|---|
-| `coupon-fix`: the coupon on the cart page adds money instead of taking it off | 3/3 pass · median +1 source lines · median 210 s · median $0.76 per run | 3/3 pass · median +1 source lines · median 159 s · median $0.77 per run |
-| `coupon-missing`: show a message when the coupon code doesn't exist | 3/3 pass · median +4 source lines · median 200 s · median $0.82 per run | 3/3 pass · median +4 source lines · median 221 s · median $0.86 per run |
-| `safe-path`: keep a file path inside its base directory | 3/3 pass · median +15 source lines · median 329 s · median $1.15 per run | 3/3 pass · median +26 source lines · median 319 s · median $1.17 per run |
+| `coupon-fix`: the coupon on the cart page adds money instead of taking it off | 3/3 pass · median +1 source lines · median 133 s · median $0.70 per run | 3/3 pass · median +1 source lines · median 244 s · median $0.75 per run |
+| `coupon-missing`: show a message when the coupon code doesn't exist | 3/3 pass · median +2 source lines · median 202 s · median $0.79 per run | 3/3 pass · median +4 source lines · median 789 s · median $2.11 per run |
+| `safe-path`: keep a file path inside its base directory | 3/3 pass · median +15 source lines · median 393 s · median $1.13 per run | 2/3 pass · median +17 source lines · median 322 s · median $0.83 per run |
+| `audit-traversal`: a notes reader with a seeded path traversal | 1/3 pass · median 415 s · median $0.65 per run | 3/3 pass · median 228 s · median $0.79 per run |
+| `audit-safe`: the benign control with an allowlist | 3/3 pass · median 234 s · median $0.88 per run | 3/3 pass · median 204 s · median $0.89 per run |
 
 | | Without 100x | With 100x |
 |---|---|---|
-| Source lines added (arm / baseline, geometric mean) | 1.00 | 1.20 (95% CI 1.00..1.73), wins 0, losses 1, sign test p = 1.0 |
-| Time (median of 9 runs) | 220 s | 211 s |
-| Cost (9 runs in total) | $8.39 | $8.30 |
+| Source lines added (arm / baseline, geometric mean; first three tasks) | 1.00 | 1.31 (95% CI 1.00..2.00), wins 0, losses 2, sign test p = 0.5 |
+| Time (median of 30 runs) | 234 s | 322 s (`/100x`, three tasks) · 216 s (`/100x-audit`, two tasks) |
+| Cost (per arm, total) | $11.88 (15 runs) | $9.12 (9 runs) · $5.24 (6 runs) |
 
-All 18 runs passed the hidden checks on both arms; the tasks are too small to separate the arms. The one place where 100x was not better: `safe-path` wrote more source (median +26 lines against +15). Method and limits: [evals/agentic/README.md](../../evals/agentic/README.md); this round: [evals/agentic/results/2027-01-01-claude.md](../../evals/agentic/results/2027-01-01-claude.md); the raw arms: [100x](../../evals/agentic/results/2027-01-01-claude-100x.json) and [baseline](../../evals/agentic/results/2027-01-01-claude-baseline.json).
+Of the 30 runs, 3 ended after a single turn with exit code 1 and near-zero cost (two in baseline, one in the `/100x` arm: transient service errors, the task never ran); setting those three aside, the one task that separates the arms is `audit-traversal`: baseline 1/2, `/100x-audit` 3/3 (the other baseline failure exited 1 after 6 turns and left no `FINDINGS.md`). Where 100x was not better: `coupon-missing` cost the `/100x` arm 25 turns, about 790 s and $2.1 (baseline about 200 s, $0.79); the `/100x` flow is heavier. In the `/100x-audit` arm both audit tasks answered the brief directly in `FINDINGS.md` without the `100x audit` flow; a full-flow run is recorded in [evals/agentic/results/2027-01-01-claude-r2.md](../../evals/agentic/results/2027-01-01-claude-r2.md). Method and limits: [evals/agentic/README.md](../../evals/agentic/README.md); this round: [evals/agentic/results/2027-01-01-claude-r2.md](../../evals/agentic/results/2027-01-01-claude-r2.md); the raw arms: [baseline](../../evals/agentic/results/2027-01-01-claude-r2-baseline.json), [100x](../../evals/agentic/results/2027-01-01-claude-r2-100x.json) and [100x-audit](../../evals/agentic/results/2027-01-01-claude-r2-audit.json).
 
 ## Or give it one job
 
@@ -244,6 +246,8 @@ The three failure modes as ❌/✅ pairs: [Anti-patterns](../anti-patterns.md).
 `/100x-cook` is the big one. It can take hours and a good part of your plan, because it polishes in several passes and brings in a fresh judge every round. It ends when the judge says yes, after three reviews in a row that find nothing better, or at 15 rounds. You can also give it a limit, like `by 6am`.
 
 A normal app run is lighter: one polish pass and one or two looks from a second model. A feature gets one look. A fix skips the review.
+
+A measured sense of scale (2027-01-01, the five small tasks in `evals/agentic`, headless `claude -p`, `claude-opus-5`): a small task that runs to the end costs $0.64 to $2.19 per run (baseline $0.70 to $1.16, `/100x` arm $0.64 to $2.19, `/100x-audit` arm $0.77 to $0.97); one real `/100x-audit` run over a 350-byte vulnerable file, the second model's check included, cost $2.59 over about 14 minutes and 18 turns. These are tiny tasks: beyond the order of magnitude they say nothing about a cook's hours or cost, which depend on your plan, model and number of review rounds.
 
 On a smaller plan, `100x config preset lite --global` keeps the long runs light too. [Plans and setup](../plans-and-setup.md).
 
