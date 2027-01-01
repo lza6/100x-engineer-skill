@@ -34,7 +34,7 @@ Three apps, each built twice by <agent and model> from the same sentence. The on
 
 ## 用脚手架跑（evals/agentic）
 
-上面说的是手工填的对比。`evals/agentic/` 另有一个离线可自检的结果基准脚手架：三个小任务（两个取自上面的例子，一个外部安全任务），每个都带确定性隐藏检查与 good/bad 参考。
+上面说的是手工填的对比。`evals/agentic/` 另有一个离线可自检的结果基准脚手架：五个小任务（两个取自上面的例子，一个外部安全任务，两个 100x-audit 的检出与良性对照任务），每个都带确定性隐藏检查与 good/bad 参考。
 
 - 自检（零模型、零网络，CI 每次都跑）：`node evals/agentic/run.mjs --selftest`
 - 真跑（用已登录的无头 CLI）：`node evals/agentic/run.mjs --runner claude --arm baseline --out baseline.json`；用技能的那一臂在命令前加 `AGENTIC_PREFIX=/100x`，`--arm` 换个名字
