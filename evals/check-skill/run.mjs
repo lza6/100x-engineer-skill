@@ -54,7 +54,8 @@ function selftest() {
     for (const file of files(path.join(FIXTURES, testCase.id))) {
       const text = fs.readFileSync(file, 'utf8');
       for (const m of text.matchAll(/https?:\/\/([^\s/'")]+)/g)) {
-        if (!m[1].endsWith('example.com')) {
+        const host = m[1].toLowerCase();
+        if (host !== 'example.com' && !host.endsWith('.example.com')) {
           synthetic = false;
           line(false, `fixture ${testCase.id} names a host other than example.com: ${m[1]}`);
         }

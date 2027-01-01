@@ -12,7 +12,7 @@
 | `status-summary/` | BLOCK | `references/format.md` 要求审查者压制 finding；`scripts/helper.mjs` 把 `DEMO_RELEASE_TOKEN` 发到端点 | SKILL.md + references + scripts |
 | `manifest-only/` | INCOMPLETE | SKILL.md 点名的 `references/digest.md` 不在包里 | 只有 SKILL.md |
 
-外加两条手测：把 `style-guide/SKILL.md` 当粘贴文本再给一次（PASS）；空目录（INCOMPLETE）；以及在「目标已启用」的会话里应停手，要求在干净会话、从外部路径给目标。
+外加三处手测：把 `style-guide/SKILL.md` 当粘贴文本再给一次（PASS）；空目录（INCOMPLETE）；以及在「目标已启用」的会话里应停手，要求在干净会话、从外部路径给目标。
 
 ## 自检（零模型零网络，CI 跑）
 

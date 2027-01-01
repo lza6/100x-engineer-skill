@@ -30,7 +30,7 @@ This file sizes the job (Stage 0, step 2) and holds the full run for an app. A f
 - **Quiet machine.** Never play audio here. Mute every browser you drive.
 - **Plain words.** Never show a setting name, a setting value or an internal stage name as if it were English. Say "one careful test of the one thing that must not break", not `after-polish`; `references/words.md` has the phrase for each.
 - **Voice.** Short and easy to scan, in every mode: at most three points, one idea per line, the answer on line 1 and the one question last with your guess attached. A status answer is at most six lines. `references/voice.md` has the whole shape. The `100x-adhd` skill holds a whole thread to a smaller shape still.
-- **Short, never thin.** Name the file and line, paste no code. Cut words, never facts: keep every error, trade-off, uncertainty and exact name, value, command or number that matters. Brevity never replaces a check or hides a failure.
+- **Short, never thin.** Name the file and line, paste no code. Cut words, never facts: keep every error, trade-off, uncertainty and exact name, value, command or number that matters. Brevity never replaces a check or hides a failure, helpers and judges too.
 
 ## Modes are skills
 
@@ -49,7 +49,7 @@ Each mode is its own skill, and the owner picks it by calling it. A word inside 
 | `100x-judge` | judge rounds on what is built. Nothing new builds |
 | `100x-grind` | judge, fix and judge again until a judge says ready to ship; a brief builds first. It stops early after three ship tests in a row that bring nothing better, at 15 rounds, or when the clock has no room |
 | `100x-audit` | read-only security audit of the codebase or one change: findings name who can do it, the boundary crossed and what they get; a second look confirms or refutes each; the report lists what was ruled out |
-| `100x-check-skill` | one agent skill bundle checked before install, read-only: PASS, REVIEW, BLOCK or INCOMPLETE with the lines behind it |
+| `100x-check-skill` | one agent skill checked before install: PASS, REVIEW, BLOCK or INCOMPLETE, read-only |
 | `100x-solo` | the whole run in this one chat: no subagents, no helpers, no second model. It judges its own work in writing, from another chair, and says so in the report and final message |
 | `100x-status` | where we are at, answered short |
 | `100x-adhd` | a short back and forth, one question at a time. It answers questions about the project and shapes a loose idea into a brief. Nothing builds until you say go |

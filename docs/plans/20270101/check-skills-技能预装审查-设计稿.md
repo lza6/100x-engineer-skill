@@ -8,7 +8,7 @@
 
 用户装一个第三方技能包之前，没有任何流程回答：这个包里给智能体读的指令和脚本，会不会让它冒充用户或系统、藏起动作、把数据发给意外的人、静默自更新、改 agent 的设置？
 
-仓库现有的东西都不是这个：`scripts/skill-lint.mjs` 是本仓自己 13 个技能的文本回归守卫（文件头明说「It is NOT a security scanner」）；`scripts/audit-status.mjs` 读 skills.sh 对已发布技能的外部审计结果。
+仓库现有的东西都不是这个：`scripts/skill-lint.mjs` 是本仓自己 15 个技能的文本回归守卫（文件头明说「It is NOT a security scanner」）；`scripts/audit-status.mjs` 读 skills.sh 对已发布技能的外部审计结果。
 
 ## 先对账：与 `100x-audit` 的边界
 

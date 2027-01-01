@@ -41,7 +41,7 @@ node evals/routing/run.mjs --runner claude --model haiku --out cheap.json
 claude -p --output-format stream-json --verbose --max-turns 3
 ```
 
-`--max-turns` 默认 3：run 在 3 轮上限处被 CLI 截停（`error_max_turns`）。`Skill` 调用通常发生在第 1–2 轮，截停在其后——**加载之后模型可能还执行了一两轮后续动作，但不会跑完整个任务**。要真正「首个 `Skill` 调用即停」需要在流式输出里边读边杀进程，没有实现（见限制）。从事件流里读三样东西：`init` 事件的模型与技能清单（这个环境里有哪些技能）、每个 `Skill` tool_use 的 `input.skill`（模型的真实选择）、`result` 的 cost/turns。判定：正例 = 期望技能出现在 loaded；负例 = 本套件的技能（`skills/*/SKILL.md` 的名字，当前 14 个）一个都没出现（环境里其它技能不算失败）。先过一道有效性门：流为空、init 没列技能、没有 result 事件、result 不是 `success`/`error_max_turns` 或超时的 run 一律判失败——否则空流会让负例假通过。
+`--max-turns` 默认 3：run 在 3 轮上限处被 CLI 截停（`error_max_turns`）。`Skill` 调用通常发生在第 1–2 轮，截停在其后——**加载之后模型可能还执行了一两轮后续动作，但不会跑完整个任务**。要真正「首个 `Skill` 调用即停」需要在流式输出里边读边杀进程，没有实现（见限制）。从事件流里读三样东西：`init` 事件的模型与技能清单（这个环境里有哪些技能）、每个 `Skill` tool_use 的 `input.skill`（模型的真实选择）、`result` 的 cost/turns。判定：正例 = 期望技能出现在 loaded；负例 = 本套件的技能（`skills/*/SKILL.md` 的名字，当前 15 个）一个都没出现（环境里其它技能不算失败）。先过一道有效性门：流为空、init 没列技能、没有 result 事件、result 不是 `success`/`error_max_turns` 或超时的 run 一律判失败——否则空流会让负例假通过。
 
 `--runner fake-ok|fake-miss` 不调模型：把编造的 loaded 喂给 verdict（全过 / 全抓），离线演示整条管道。
 
