@@ -73,7 +73,7 @@
           "NOTE: working-tree diff grew mid-audit (the closeout's own tested-scope / optimization-log / skill edits); commit must add named files only, never git add -A, because the untracked state files carry the local user path",
           "NOTE: 结构化输出 state file line 5 stale '等用户指令合并 main' phrase existed when workflow_status was written; fixed before R1 returned",
           "NOTE: reviewer's own test:fast rerun under load hit 2 SIGTERM flakes (solo.test.mjs:97, templates.test.mjs:152); isolated rerun 61 tests / 60 pass / 0 fail / 1 skip",
-          "NOTE: reviewer's targeted rerun hit test-select.test.mjs:131 (nested --run exited 1); root cause was the closeout's own tested-scope.md edit naming the guarded unslop-design test file; fixed and rerun 51/51"
+          "NOTE: reviewer's targeted rerun hit test-select.test.mjs:131 (nested --run exited 1); root cause was the closeout's own tested-scope.md edit naming the guarded legacy-design test file; fixed and rerun 51/51"
         ],
         "fixes": [
           "this review record written into the tracked evidence file; the placeholder verdict removed from audit-history/workflow_status/report",
