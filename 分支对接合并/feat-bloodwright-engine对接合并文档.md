@@ -2,8 +2,8 @@
 
 > 分支：`feat/bloodwright-engine`
 > Worktree：`C:\Users\<name>\Desktop\100x\100x-engineer-skill\.worktrees\feat-bloodwright-engine`
-> 基线：`main` @ `5516b50`（分支切出点）→ 分支已并入 main `d4ff32d`（merge `10b3bbb`）→ 当前 main @ 见 §7 实测
-> 分支提交：`1771c38`（feat，实现）→ `10b3bbb`（merge main）→ 后续提交见 §附录
+> 基线：`main` @ `5516b50`（分支切出点）→ 已并入 main `d4ff32d`（merge `10b3bbb`）与 `b935e19`（merge `bc526b0`）→ 末次 merge-tree 实测见 §7
+> 分支提交：`1771c38`（feat，实现）→ `10b3bbb`（merge main）→ `5d3bd9a`（headless shell）→ `934f639`（ledger）→ `bc526b0`（merge main）→ `2d17e57`（对接文档 + 重同步）→ 收尾提交（见附录）
 > 写入日期：2027-01-01
 > 状态：**可合并**（等用户「合并」指令；本地验收全绿，见 §5）
 
@@ -19,7 +19,7 @@
 
 | 维度 | 合并前（main） | 合并后（本分支） |
 |---|---|---|
-| `100x shots` 浏览器启动 | 只能 `playwright.chromium.launch`（Playwright 自带 Chromium + 默认 flags） | `lib/engine.mjs`：bloodwright-core/compat 启动器优先——尝试链：Playwright 钉住的 Chromium exe → channel `chrome` → channel `msedge` → PATH；**仅"浏览器不存在"类错误才换下一个**，崩溃/超时原样抛出；没装 bloodwright-core 回退原 Playwright 启动 |
+| `100x shots` 浏览器启动 | 只能 `playwright.chromium.launch`（Playwright 自带 Chromium + 默认 flags） | `lib/engine.mjs`：bloodwright-core/compat 启动器优先——尝试链：**chrome-headless-shell（钉住构建，headless 时）** → 完整 Chromium exe → channel `chrome` → channel `msedge` → PATH；**仅"浏览器不存在"类错误才换下一个**，崩溃/超时原样抛出；没装 bloodwright-core 回退原 Playwright 启动 |
 | 浏览器来源 | 只有 Playwright 的 chromium 构建（没装就得下载 ~150MB） | 同一 Chromium 也可由 bloodwright 启动；亦可系统 Chrome / Edge / `BLOODWRIGHT_BROWSER_PATH`（后两者需不传 chromium exe 时生效） |
 | 启动 flags / 环境 | Playwright 默认 | bloodwright `lowMemory` 默认开（`--disable-back-forward-cache` 等）+ 浏览器子进程剥离 `*_KEY/TOKEN/SECRET/PASSWORD/…` 环境变量 |
 | `100x browsers` | 装 Playwright 1.65.1 + playwright-core + Chromium 构建 | 再加 bloodwright-core 0.7.1 + tldts + tldts-core + yaml（全部钉版本 + SHA-512，tarball 亲算）；`--legacy-peer-deps` 保持 playwright 1.65.1 的 pin；`--omit=optional` 跳过 Blood Browser；`--check` 逐项报缺（`Missing: …`） |
@@ -28,11 +28,11 @@
 | 技能 / 文档 | compatibility 句与文档写 "Browser checks use Playwright…" | 14 个 SKILL.md 的 compatibility 行（经 `lib/skill-meta.mjs` 重戳）、`skills/100x/references/trust.md`、`docs/cli/install/troubleshooting/judge-commands` 中英 4 对、README（spec 同步）、CHANGELOG 更新 |
 | 100x 自身依赖形态 | 零 runtime 依赖 | 不变（bloodwright-core 是用户机器 `~/.100x` 里的可选安装；仓库 `package.json` 仍零依赖） |
 | verify 台账 | 110 holds + 5 waived | 13 条 lifecycle 行因 `lib/doctor.mjs` 被覆盖而 stale → WSL 重跑全部 pass + sync；`mcp-envelope-per-call` 因 `lib/mcp.mjs` 一句描述 sync；`verify status` exit 0（stale 0） |
-| 测试 | 95 个 `*.test.mjs` | +`test/engine.test.mjs`（7 例）；`test/browsers.test.mjs` 改写（7 例）；`test/pins.test.mjs` 1 例改写 |
+| 测试 | 95 个 `*.test.mjs` | +`test/engine.test.mjs`（8 例）；`test/browsers.test.mjs` 改写（7 例）；`test/pins.test.mjs` 1 例改写 |
 
 ### 优点
 
-- **装上即生效、不装零变化**：`resolveEngine()` 优先 bloodwright；没有 bloodwright-core（或它的 playwright peer 缺失、compat 起不来）就完全回到原 Playwright 路径——既有 95 个测试文件与全套门禁原样通过证明零回归。
+- **装上即生效、不装零变化**：`resolveEngine()` 优先 bloodwright；没有 bloodwright-core（或它的 playwright peer 缺失、compat 起不来）就完全回到原 Playwright 路径——`test:fast` 1160 pass / 0 fail 证明零回归。
 - **省内存的启动器**：bloodwright `lowMemory` 默认开（关 bfcache、后台网络、组件更新等）并剥离浏览器进程的敏感环境变量（`launcher.js` 的 `browserEnvironment`）。
 - **系统浏览器可用**：`BLOODWRIGHT_BROWSER_PATH` 直指任意 CDP 浏览器；缺 Chromium 时可用系统 Chrome / Edge（channel 路径按 Playwright 同款标准安装位找）。
 - **尝试链只对"找不到浏览器"回退**：单测 `test/engine.test.mjs` 钉住——发现类错误逐级换下一个；崩溃/超时一律原样抛，不偷偷二次启动。
@@ -44,7 +44,7 @@
 
 - **仍依赖 playwright 包**：compat 需要 playwright 作为 API 层（optional peer 声明 ^1.66.1）。100x 钉 1.65.1 **在 peer 声明范围之外**——实测可用（launch/context@2x/evaluate/fullPage 截图 + 40 项 e2e 全过；`test/engine.test.mjs` 与 e2e 都是证据），若上游 API 变异需升 pin（升 1.66.1 需重钉 integrity + 可能下 chromium-1260，见指南 §6.2）。
 - **没有砍掉 Playwright 的 Chromium 下载**：`100x browsers` 仍装 Playwright 的 chromium 构建（40 项 e2e 的实测就是它）。要用系统 Chrome，得在不传 chromium exe 的场景/显式 `BLOODWRIGHT_BROWSER_PATH`。
-- **本地对比数据有限**：n=3、单机（Windows 10 + Node 24.22.3 + 同一 chromium-1255 二进制）、单一 fixture（`test/fixtures/clean.html` 6 视口）；bloodwright 官方基准是 Linux + Chrome for Testing 的合成 workload，均**不可外推**。
+- **本地对比数据有限**：n=3、单机（Windows 10 + Node 24.22.3 + 同一 chrome-headless-shell-1255 二进制）、单一 fixture（`test/fixtures/clean.html` 6 视口）；bloodwright 官方基准是 Linux + Chrome for Testing 的合成 workload，均**不可外推**。
 - **Windows 上的台账重跑要在 WSL**：13 条 lifecycle 检查假设 POSIX 路径（在案限制），本分支在 WSL 里重跑 pass 并 sync；Windows 直接 `verify run` 240s 超时。
 - **npmmirror 尚未同步 bloodwright-core 0.7.1**（查时 latest=0.6.1、版本表最高 0.7.0）：镜像源用户的 `100x browsers` 会装不到，需官方源（`npm_config_registry=https://registry.npmjs.org`）或等同步；其他镜像同步状态 UNVERIFIED。
 - **Blood Browser 被跳过**（`--omit=optional`）：它是另一个浏览器引擎（Blood 语言），100x 传 `engine:'chromium'` 不使用它；想用 Blood Browser 不在本分支能力内。
@@ -73,8 +73,8 @@
 
 - 仓库：`100x-engineer-skill`（https://github.com/lza6/100x-engineer-skill）
 - 分支：`feat/bloodwright-engine`，worktree `.worktrees/feat-bloodwright-engine`
-- 基线（merge-base）：`main` @ `d4ff32d`（分支从 `5516b50` 切出；开发期间 main 前进到 `d4ff32d`，已由 merge `10b3bbb` 拉入本分支）
-- 分支提交：`1771c38`（feat：引擎 + 安装 + doctor + 文档 + 测试）→ `10b3bbb`（merge main）→ 台账/CHANGELOG/本文档提交（见附录：提交记录）
+- 基线（merge-base）：`main` @ `b935e19`（分支从 `5516b50` 切出；先后 merge 入 main `d4ff32d`（`10b3bbb`）与 `b935e19`（`bc526b0`，含 feat/write-denied-hint））
+- 分支提交：`1771c38`（feat：引擎 + 安装 + doctor + 文档 + 测试）→ `10b3bbb` → `5d3bd9a` → `934f639` → `bc526b0` → `2d17e57` → 收尾提交（见附录：提交记录）
 - 撰写日期：2027-01-01
 - 状态：**可合并**（等用户「合并」指令）
 - 关联：Phase A 指南 `Bloodwright参考的结果计划指南.md`（§6.4 / 文末「Phase B 记录」）；参考仓库 `raihankhan-rk/bloodwright` @ `1d662560`（v0.7.1，Apache-2.0）
@@ -106,7 +106,7 @@
 
 ### 验收标准清单（§5 逐项对照）
 
-1. 单测：`test/engine.test.mjs`（7 例）、`test/browsers.test.mjs`（7 例）、`test/pins.test.mjs` 全过。
+1. 单测：`test/engine.test.mjs`（8 例）、`test/browsers.test.mjs`（7 例）、`test/pins.test.mjs` 全过。
 2. 真 `100x shots`（bloodwright 引擎）：`test/fixtures/clean.html` 6 视口、0 findings、工件齐全（matrix.json/.seal/.md、contact-sheet.html/png、6 张 png、texts.txt）。
 3. 行为证明：假 `BLOODWRIGHT_BROWSER_PATH` 触发 bloodwright 启动器专有报错（`Configured browser executable is not executable or was not found`）——证明引擎链路真的走 bloodwright（Playwright 不认识这个环境变量）。
 4. e2e：`cd site && node scripts/verify-e2e.mjs` → 40/40，首行 `engine: bloodwright 0.7.1`。
@@ -117,7 +117,7 @@
 
 ## 3. 改动总览
 
-`git diff --shortstat d4ff32d..HEAD`（实现提交 `1771c38`，不含 merge 带入的 main 改动）：**58 files changed, 463 insertions(+), 100 deletions(-)**（3 added / 55 modified）。另加 CHANGELOG、verify 台账与本文档三个提交后，合入前最终数字以 `git diff --shortstat main...HEAD` 实测为准（附录有提交记录）。
+合入前最终实测（merge-base = main @ `b935e19`；`git diff --shortstat main...HEAD`，本文档收尾提交前）：**60 files changed, 886 insertions(+), 113 deletions(-)**（4 added / 56 modified）。其中实现提交 `1771c38` 单独为 58 files +463/−100；其后为 headless-shell 修复（`5d3bd9a`）、台账/CHANGELOG（`934f639`）、两次 merge main（`10b3bbb`、`bc526b0`）、对接文档 + 合并后重同步（`2d17e57` 及收尾提交）。4 个新增文件：`lib/bloodwright.mjs`、`lib/engine.mjs`、`test/engine.test.mjs`、本文件。
 
 | 领域 | 文件 | 变化 |
 |---|---|---|
@@ -226,7 +226,7 @@
 | `node scripts/release-check.mjs` | `release-check ok: 0.2.3 has a CHANGELOG entry.` |
 | `node bin/100x.mjs verify status` | **exit 0**（0 stale；13 条 lifecycle 在 WSL 重跑 `pass · exit 0` 后 `verify sync`；mcp-envelope-per-call `run pass` + `sync`） |
 | `npm run test:fast` 全量（1771c38+10b3bbb 树，engine shell 改动前） | **1213 tests / 1160 pass / 0 fail / 53 skipped**（53=浏览器用例；`--test-concurrency=2`，约 23 分钟） |
-| `npm run test:fast` 全量（最终树，5d3bd9a + 934f639 后） | 见 §5.7 补记（本文件编写时在跑；跑完的数字以最终提交的这条为准） |
+| `npm run test:fast` 全量（合并后树 `bc526b0`+`2d17e57`，即最终代码树） | **1225 tests / 1170 pass / 2 fail / 53 skipped**。2 个失败**不是本分支的改动**：main 在 `b935e19` 带入的 `分支对接合并/feat-write-denied-hint对接合并文档.md` 用 `C:\Users\x\`（占位名 `x` 不在 no-personal-paths 白名单）→ `no-personal-paths` 红 + `test-select --run` 连坐红（main 自身此刻也是红的）。本分支已把它 2 行 4 处改成 `C:\Users\<name>\`（与既往文档惯例一致），重跑 `test/no-personal-paths.test.mjs` + `test/test-select.test.mjs` → **16/16 pass**；其余 1170 项全过 |
 
 ## 6. 合并步骤（等用户「合并」指令后执行）
 
@@ -262,6 +262,7 @@ git push origin main
   - main 在 `b935e19` 自身 `verify status` 为 **exit 1**（12 条 lifecycle stale——feat/write-denied-hint 覆盖了 `lib/package-copy.mjs`、`lib/errors.mjs`，main 未在 WSL 重跑这些 POSIX 检查）。
   - 本分支（`bc526b0`，含 main `b935e19`）的 13 条 lifecycle 已在 WSL 全部重跑 `pass · exit 0` 并 `verify sync` → 本分支 `verify status` **exit 0**。合并若以 `b935e19` 为 main 端，合并后保持 exit 0。
   - 若合并时 main 又前进且动到 lifecycle covers 里的文件（`lib/package-copy.mjs`、`lib/install.mjs`、`lib/doctor.mjs`、`lib/links.mjs`、`lib/paths.mjs`、`lib/errors.mjs`、`lib/proc.mjs`、`lib/skill-hash.mjs`、`lib/companions.mjs`、`lib/install-record.mjs`、`lib/commands/install.mjs`、`bin/100x.mjs`、`verify/lifecycle.mjs`）→ 需在 WSL 再跑一轮（做法同 `test/.tmp/lifecycle-resync.sh`：循环 `node bin/100x.mjs verify run <id>` → `verify sync <id> --note "…"`，期望 13/13 pass）。
+- **main 自带的红（本分支已修）**：main @ `b935e19` 的 `分支对接合并/feat-write-denied-hint对接合并文档.md` 有 `C:\Users\x\`（2 行 4 处，占位名 `x` 不在 no-personal-paths 白名单）→ `no-personal-paths` 测试红，并连坐 `test-select --run` 测试（它 spawn 该测试）——**main 自己此刻 test:fast 不绿**。本分支把它改成 `C:\Users\<name>\`（既往文档惯例），`node --test test/no-personal-paths.test.mjs test/test-select.test.mjs` → 16/16 pass。若 main 端也自行修同一处 → 改动同义（同两行），至多一条 trivia 冲突。
 - 冲突高发文件与整合指引：
   - `CHANGELOG.md`：双方都在 `[Unreleased] 新增` 加条目 → **两条都保留**（各占一行）。
   - `verify/ledger.tsv` / `verify/history.tsv`：append-only → `history.tsv` 按时间序 union；`ledger.tsv` 同一行两侧都动时取"哈希与合并后代码一致"的那侧（或跑一轮 `verify run` + `sync` 让它自己对齐）。
@@ -302,6 +303,5 @@ git push origin main
 | 3 | `5d3bd9a` | feat(engine): prefer chrome-headless-shell for headless launches（+ 新单测；修 bench 发现的 +17% 差） |
 | 4 | `934f639` | docs(ledger): bloodwright engine changelog entry; lifecycle + mcp rows re-synced |
 | 5 | `bc526b0` | Merge branch 'main' into feat/bloodwright-engine（main @ b935e19，feat/write-denied-hint；补 13 lifecycle WSL 重跑 + sync 在其后） |
-| 6 | `（本提交）` | docs(handoff): feat/bloodwright-engine 对接合并文档（本文件）+ post-merge ledger 重同步 |
-
-> 备注：第 5 条 merge 后的 lifecycle 重同步以再有 1 个 docs/ledger 提交落盘（台账行哈希与 `bc526b0` 树对齐），该提交的 hash 以 `git log` 为准；本文件末尾不再附带其 hash 以免自引用。
+| 6 | `2d17e57` | docs(handoff): 对接合并文档（本文件）+ 合并后 lifecycle 重同步（13 条 WSL 重跑 pass + sync） |
+| 7 | 收尾提交 | fix(docs): feat-write-denied-hint 合并文档占位名 `x` → `<name>`（main 带入的红，4 处）+ 本文件 §5.7/§7 更新（fast 最终数字、main 红说明） |
