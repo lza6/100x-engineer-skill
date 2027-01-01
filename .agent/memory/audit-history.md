@@ -114,3 +114,10 @@
 - 保留：`tasks/riper5_20261228_203811.md` / `tasks/weekly.md`（未闭环：P3-101 阻塞、P3-103/P3-104 未排期、P3-105 待用户、ACC-110 部分）；外会话余 15 份根目录指南（1 tracked + 14 untracked）不读不改不删；已归档 20261228/20261230 抽查无改动；无活引用需改（命中的都是历史记录）。
 - 门禁：validate --prose ok；守卫 6/6；`npm run test:changed` 312 tests / 307 pass / 0 fail / 5 skip；verify status exit 0。reviewer 三轮：R1 Request Changes（报告正文点名命名守卫测试文件自踩守卫；tracked md 计数 169→164 为 quotepath 假象；review 字段引用先于存在；`Agent工具链` 实为 tracked 误记 untracked；manifest 回写用户名）→ 逐条修复 → R2 Request Changes（报告/evidence 还写 305 pass，应为 307）→ 修 → **R3 Approve**（`evidence/V24-plan-doc-audit.json` review 字段）。
 - 提交 `docs(plans): archive and remove the two closed 2027-01-01 guides`。
+
+## 2027-01-01 · 合并 feat/eval-artifact-metrics（x100 产物字段）
+
+- merge `df7aad6`（父 `916463f` + `05ad27d`；9 文件 +493/−3；预演对 main `916463f` 树 `c661ec6f` exit 0 零冲突；`CHANGELOG.md` 自动合并，x100 条目落在 `[Unreleased] → ### 新增` 首位）。分支 4 提交：`54e3d7c`（x100 字段：run.mjs/score.mjs/test/README/CHANGELOG）→ `8c1b0ad`（P2A 探针 evidence + P3A install 边界自查）→ `c668f8f`/`05ad27d`（对接文档）。探针实证：1 次真实 100x 臂 run pass 隐藏检查但工作区无 `.100x/`——「带 /100x ≠ 走了 100x 流程」。
+- 合并后门禁：selftest ok；`test/agentic-benchmark.test.mjs` 6/6；eslint 0；validate --prose ok；`npm run test:fast` **1155 tests / 1102 pass / 0 fail / 53 skipped**（293.6 s，exit 0）。
+- 清理：worktree `.worktrees/feat-eval-artifact-metrics` 已删（node_modules junction 先拆）；分支已删（was `05ad27d`）；gh-pages 仍 `c212a9f`（无站点同步内容变化，不重建）；未发版（0.2.3）。
+- 留痕：对接文档标已合并 + §6 合并记录；状态文件 `深度研究参考的结果计划指南.md` 批次表/Next Gate 补「已合并」。

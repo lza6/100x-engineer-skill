@@ -375,3 +375,15 @@
 | 保留 | `tasks/*`（未闭环项不变：P3-101/103/104/105、ACC-110）；外会话余 15 份指南（1 tracked + 14 untracked）不动；20261228/20261230 归档抽查无改动 | 报告 §2.2–2.4 |
 | 门禁 | validate --prose ok；守卫 6/6；test:changed 312/307 pass/0 fail/5 skip；verify status exit 0 | 本轮输出 |
 | 审查 | 只读 reviewer 三轮：R1 Request Changes（报告自点名守卫文件、计数 169→164、review 字段缺、Agent工具链 tracked 误记、manifest 用户名）→ R2 Request Changes（305→307 漏改）→ 修复 → **R3 Approve**（见 `evidence/V24-plan-doc-audit.json` review 字段） | 文件 |
+
+---
+
+# workflow_status.md — 合并 feat/eval-artifact-metrics（2027-01-01）
+
+| 项 | 状态 | 证据 |
+|---|---|---|
+| 预演 + 合并 | merge-tree 对 main `916463f` 树 `c661ec6f` exit 0 零冲突 → merge --no-ff **`df7aad6`**（父 `916463f`+`05ad27d`；9 文件 +493/−3；CHANGELOG 自动合并） | `git log` |
+| 合并后门禁 | selftest ok；agentic 6/6；eslint 0；validate --prose ok；test:fast **1155 tests / 1102 pass / 0 fail / 53 skip**（293.6 s） | 本轮输出 |
+| 清理 | worktree `.worktrees/feat-eval-artifact-metrics` 已删（junction 先拆）；分支已删（was `05ad27d`） | `git worktree list` |
+| 站点/发布 | gh-pages 未动 `c212a9f`（无站点同步内容变化）；未发版 0.2.3；Actions 仍禁 | 对接文档 §9 |
+| 留痕 | 对接文档标已合并 + §6 合并记录；状态文件 `深度研究参考的结果计划指南.md` 补「已合并」；audit-history 同轮一节 | 本提交 |
