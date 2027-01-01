@@ -18,7 +18,7 @@
 <h2 id="形态">形态</h2>
 <ul>
 <li>位于 <code>~/.100x/bin/100x</code> 的单一 CLI 负责机械性工作（配置、日志、截图、任务书、画廊、看门狗检查）。</li>
-<li>一个技能 <code>100x</code> 是路由器与流水线。其余每个模式都是紧邻它的独立技能：<code>100x-cook</code>、<code>100x-mockup</code>、<code>100x-wrapup</code>、<code>100x-overnight</code>、<code>100x-report</code>、<code>100x-setup</code>、<code>100x-continue</code>、<code>100x-judge</code>、<code>100x-grind</code>、<code>100x-solo</code>、<code>100x-status</code>、<code>100x-adhd</code>。所有者通过调用某个模式来选择它，任务书中的任何词语都不会选定模式。每次运行共享的两个帮手，即 must-not-break 与看门狗，位于 <code>skills/100x/references/</code>，可运行的测试模板位于 <code>skills/100x/assets/</code>。（首次构建只有一个技能并读取触发词，一份提到状态页面的任务书可能启动错误的模式。见 <code>docs/decisions.tsv</code>。）</li>
+<li>一个技能 <code>100x</code> 是路由器与流水线。其余每个模式都是紧邻它的独立技能：<code>100x-cook</code>、<code>100x-mockup</code>、<code>100x-wrapup</code>、<code>100x-overnight</code>、<code>100x-report</code>、<code>100x-setup</code>、<code>100x-continue</code>、<code>100x-judge</code>、<code>100x-grind</code>、<code>100x-solo</code>、<code>100x-status</code>、<code>100x-adhd</code>、<code>100x-audit</code>。所有者通过调用某个模式来选择它，任务书中的任何词语都不会选定模式。每次运行共享的两个帮手，即 must-not-break 与看门狗，位于 <code>skills/100x/references/</code>，可运行的测试模板位于 <code>skills/100x/assets/</code>。（首次构建只有一个技能并读取触发词，一份提到状态页面的任务书可能启动错误的模式。见 <code>docs/decisions.tsv</code>。）</li>
 <li>每个技能都是独立成体的文件夹，并遵循 Agent Skills 规范（agentskills.io）。<code>npx skills add --skill &lt;name&gt;</code> 可单独安装一个技能，因此一个技能从不指向自身文件夹之外的文件：它按名称引用另一个技能，并用 <code>100x ref &lt;name&gt;</code> 打印共享指南。<code>name</code>、<code>description</code>、<code>license</code>、<code>compatibility</code> 和 <code>metadata</code> 是仅有的 front matter。license、compatibility 和 metadata 通过 <code>node scripts/stamp-skills.mjs</code> 从 <code>package.json</code> 写入，<code>100x validate</code> 会检查所有这些内容。</li>
 <li>一个配套技能 <code>unslop-text</code> 位于其自己的仓库中。固定版本的副本随 <code>vendor/</code> 发布（见 <code>vendor/companions.json</code>），安装时会为它建立链接，<code>100x text</code> 会调用它。不使用子模块。</li>
 <li>状态保存在文件中。全局状态位于 <code>~/.100x</code>，每个项目的状态位于 <code>&lt;project&gt;/.100x</code>。</li>
@@ -110,7 +110,7 @@
 <p>配置优先级：默认值，然后是全局，然后是项目。对象合并，数组替换。</p>
 <p>决策列：<code>ts phase decision why evidence result</code>，以制表符分隔，只追加，每条决策一行。</p>
 <h2 id="cli">CLI</h2>
-<p><code>100x init|install|config|clock|log|status|handoff|run|shots|port|prompt|proof|ref|verify|brief|review-call|review-run|solo|triage|report|finish|registry|morning|night|watchdog|browsers|text|doctor|validate|mcp</code>。运行 <code>100x help</code> 查看旗标。</p>
+<p><code>100x init|install|config|clock|log|status|handoff|run|shots|port|prompt|proof|ref|verify|brief|review-call|review-run|solo|triage|report|finish|registry|morning|night|watchdog|browsers|text|doctor|validate|audit|mcp</code>。运行 <code>100x help</code> 查看旗标。</p>
 <h2 id="护栏">护栏</h2>
 <ul>
 <li>除非所有者在任务书中明确说明，否则绝不部署到生产环境。</li>
