@@ -227,7 +227,7 @@ test('mcp install keeps the other servers and keys of an existing .mcp.json and 
 test('mcp install refuses a .mcp.json it cannot read as one object, and leaves the file exactly as it was', () => {
   const box = sandbox();
   const file = path.join(box.project, '.mcp.json');
-  for (const [text, says] of [['{not json', /Invalid JSON in/], ['{"mcpServers": []}', /mcpServers/], ['[1]', /not a JSON object/], ['null', /not a JSON object/]]) {
+  for (const [text, says] of [['{not json', /Invalid JSON in/], ['{"mcpServers": []}', /mcpServers/], ['{"mcpServers": "one"}', /mcpServers/], ['[1]', /not a JSON object/], ['5', /not a JSON object/], ['null', /holds null, not a JSON object/]]) {
     fs.writeFileSync(file, text);
     const refused = cli(['mcp', 'install'], { cwd: box.project, env: box.env });
     assert.equal(refused.code, 1, text);
@@ -249,6 +249,11 @@ test('mcp install --project writes into that folder, and a folder that is not th
   const missing = cli(['mcp', 'install', '--project', path.join(box.dir, 'nowhere')], { cwd: box.project, env: box.env });
   assert.equal(missing.code, 1);
   assert.match(missing.err, /No folder at/);
+  const file = path.join(box.dir, 'plain.txt');
+  fs.writeFileSync(file, 'x');
+  const notAFolder = cli(['mcp', 'install', '--project', file], { cwd: box.project, env: box.env });
+  assert.equal(notAFolder.code, 1);
+  assert.match(notAFolder.err, /No folder at/);
   box.cleanup();
 });
 
