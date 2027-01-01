@@ -23,6 +23,14 @@ test('every plugin manifest that a release changes by hand names the version of 
   for (const plugin of market.plugins) assert.equal(plugin.version, version, `the marketplace lists ${plugin.name} at the version of package.json`);
 });
 
+// The Antigravity marketplace sits at .agents/plugins/marketplace.json, outside the manifest pattern the first test collects.
+// A release that bumps package.json can leave it behind, so it is checked here.
+test('the Antigravity plugin marketplace lists the version of package.json', () => {
+  const market = read('.agents/plugins/marketplace.json');
+  assert.ok(market.plugins.length >= 1, 'the Antigravity marketplace lists the plugin');
+  for (const plugin of market.plugins) assert.equal(plugin.version, version, `the Antigravity marketplace lists ${plugin.name} at the version of package.json`);
+});
+
 // claude.ai installs each plugin the marketplace lists, and refuses one with a top-level bin/, hooks/, commands/ or agents/ ("1 plugin failed validation",
 // issue 101). `claude plugin validate` only warns about bin/, so this test is the check. The entry name is the install id and the prefix of every call, so it
 // must equal the name in the plugin's own manifest.

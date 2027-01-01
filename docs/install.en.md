@@ -127,6 +127,44 @@ The `skills` tool installs skills and nothing else, so the `100x` tool still has
 
 Every skill is complete in its own folder, so one installed alone is not broken. It names the other skills by their names and prints the guides they share with `100x ref <name>`, and `100x validate` fails on any skill that points at a file outside its own folder. The `skills` tool counts installs anonymously. `DISABLE_TELEMETRY=1` turns that off.
 
+### Install from a plugin marketplace
+
+The repo ships plugin manifests for each platform's plugin system: `.claude-plugin/`, `.codex-plugin/`, `.cursor-plugin/` and `.agents/plugins/marketplace.json`. A plugin delivers skills only; the `100x` tool still comes from one of the ways above.
+
+**Claude Code**
+
+```text
+/plugin marketplace add lza6/100x-engineer-skill
+/plugin install 100x-engineer --marketplace lza6/100x-engineer-skill
+```
+
+**OpenAI Codex**
+
+```bash
+codex plugin marketplace add https://github.com/lza6/100x-engineer-skill
+codex plugin add 100x-engineer-skill@100x-engineer-skill
+```
+
+**Cursor**
+
+```text
+/add-plugin lza6/100x-engineer-skill
+```
+
+**Antigravity**
+
+```bash
+agy plugin install https://github.com/lza6/100x-engineer-skill
+```
+
+**Context7 skills CLI**
+
+```bash
+npx ctx7 skills install /lza6/100x-engineer-skill 100x
+```
+
+The exact command for each platform is the one its own current documentation states.
+
 ### Updating
 
 100x keeps moving. How you update depends on how you installed: you update the way you installed. Run `100x doctor` once before you start and note what it says; run it again afterwards and check the link rows (`cli link`, `skill ...`) are `ok` (rows that have nothing to do with the update, like `playwright` or `judge`, may already be `warn`).
