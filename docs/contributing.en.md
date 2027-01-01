@@ -22,6 +22,7 @@ Every skill follows the [Agent Skills specification](https://agentskills.io/spec
 - Do not hand-edit generated files: the license / compatibility / metadata in each skill's front matter comes from `package.json` (`npm run stamp`), `plugins/100x/` is a copy of the skills (`npm run plugin`), `docs/harnesses.md` is generated from `lib/apps.mjs` (`npm run harnesses`), and the site content is generated at build time by `site/scripts/sync-content.mjs`. Change the source, then re-run the generator.
 - Prove the old failure before a fix: add a red to the `verify` ledger that fails on the old code, or a regression test that fails first, then fix (`docs/verification.md`).
 - Have the agent run the checks and fill the PR template before it hands over: `npm run test:fast`, `npm run lint`, `node bin/100x.mjs validate --prose`. The description lists the commands actually run and says plainly which parts an agent did.
+- Write commit messages in Chinese: the subject says in one line what changed (the `feat:` / `fix:` / `docs:` type prefix stays English); notable changes also go into `CHANGELOG.md`.
 - One concern per PR, no drive-by refactors.
 
 ## The Claude plugin

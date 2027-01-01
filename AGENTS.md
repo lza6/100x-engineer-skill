@@ -25,5 +25,6 @@
 
 ## 改完
 
+- 提交信息用中文：主题一句话说清改了什么（`feat:`、`fix:`、`docs:` 等类型前缀保留英文）。
 - 动了技能或文档：`node bin/100x.mjs validate --prose`。
 - 动了站点：`cd site && npm run build && node scripts/verify-static.mjs`。

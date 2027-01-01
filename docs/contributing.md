@@ -22,6 +22,7 @@
 - 生成物不手改：技能头部的 license / compatibility / metadata 来自 `package.json`（`npm run stamp`），`plugins/100x/` 是技能副本（`npm run plugin`），`docs/harnesses.md` 由 `lib/apps.mjs` 生成（`npm run harnesses`），站点内容由 `site/scripts/sync-content.mjs` 在构建期生成。改源文件，再重跑生成器。
 - 修 bug 先证明旧失败：在 `verify` 台账加一条会在旧代码上变红的 red，或写一条先红的回归测试，再动修复（`docs/verification.md`）。
 - 交 PR 前由智能体把检查跑完并照 PR 模板填：`npm run test:fast`、`npm run lint`、`node bin/100x.mjs validate --prose`；描述里写实际跑过的命令与结果，并如实说明智能体参与了哪些部分。
+- 提交信息用中文：主题一句话说清改了什么（`feat:`、`fix:`、`docs:` 等类型前缀保留英文）；显著变更同步记进 `CHANGELOG.md`。
 - 一个 PR 只做一件事，不顺手重构。
 
 ## Claude 插件
