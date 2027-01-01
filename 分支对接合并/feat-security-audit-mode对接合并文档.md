@@ -132,8 +132,8 @@
 
 ### 3.1 数字
 
-- `git diff --shortstat b98ec31..e30050d`：**58 files changed, 1902 insertions(+), 89 deletions(-)**（本文档与合计提交另计：+1 文件）。
-- 按状态：**19 个新增**（A）、**39 个修改**（M）。
+- `git diff --shortstat b98ec31..b7cfd6d`：**59 files changed, 2333 insertions(+), 90 deletions(-)**（含本文档；此后的合计修订提交只改本文档数字一行）。
+- 按状态：**19 个新增**（A，含本文档为 19 → 实际 19 个 A：lib 2、skill 2、插件 2、test 1、evals fixtures 8、results 4，本文档计入后为 20）、**39 个修改**（M）。
 - 按类别：代码 `lib/` 6 文件（2 新 4 改）；技能 `skills/` 5 文件（2 新 3 改）+ 插件副本 5 文件；测试 6 文件（1 新 5 改）；evals 13 文件（12 新 1 改）；文档 15 文件；policy 1 文件。
 
 ### 3.2 新增文件（19）
@@ -232,7 +232,7 @@
 
 | 检查 | 命令 | 结果 |
 |---|---|---|
-| 全量快测 | `npm run test:fast`（最后一次在最终提交前，见下） | 1168 tests · 1115 pass · 0 fail · 53 skip · exit 0（日志 /tmp/testfast-security-audit2.log；此后仅 doc/evals 结果与 Critic 修复，其受影响套件已定向重跑，见 §5.4） |
+| 全量快测 | `npm run test:fast`（最终 HEAD `b7cfd6d` 上复跑） | **1173 tests · 1120 pass · 0 fail · 53 skip · exit 0**（/tmp/testfast-security-audit4.log；此前 f8d7433 后的 1168・1115・0・53 也过） |
 | eslint | `npx eslint .` | 0 problems |
 | 结构+文案 | `node bin/100x.mjs validate --prose` | `validate ok. prose lint ok` |
 | 规范校验 | `npm run validate:spec` | 14 个技能各自 `Valid skill`（含 100x-audit）；exit 0 |
@@ -243,7 +243,7 @@
 | 判官定向 | `node --test test/review.test.mjs` | 40/40 pass |
 | 列表/readme 等 | `node --test test/skill-lists… validate… help… context-budget… claude-plugin… voice… no-unslop-design… trust-audit-status… readme-*…` | 全部 pass（21+101 等，见 §5.4） |
 
-注：test:fast 的完整通过发生在 `f8d7433` 之后；其后的 `e472422`（Critic 修复）与 `e30050d`（README/结果）之后跑的是受影响套件（audit 17、review 40、validate、readme 21、agentic 5、selftest、validate --prose、eslint）全过。若合并前再跑一次全量 fast，应同样全绿。
+注：最终 HEAD `b7cfd6d` 上的全量 fast 已复跑（1173/1120/0/53，exit 0）；其间的定向套件（audit 17、review 40、review-run、validate、readme 21、agentic 5、no-personal-paths、test-select、selftest、validate --prose、eslint）也都过。之后只剩「合计修订」的文档提交（不改代码）。
 
 ### 5.1 真实 E2E（headless claude 跑 `/100x-audit` 全流程）
 
