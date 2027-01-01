@@ -138,8 +138,8 @@ git branch -d feat/brainmaxxing-profile-writeback
 
 ## 7. 冲突预判
 
-- 预演时间点 `main` = `aac4738`。
-- `git merge-tree --write-tree --name-only feat/brainmaxxing-profile-writeback main` → **exit 0，无冲突**（`8749715` 时合并树 `fb75f9e4757d1e131c732030775f341084dd163b`；含本文档提交 `8fd4031` 后重演：仍 exit 0，合并树 `2c9e6bb670212ce35b1ccfd64e94ad4fa8f4fa75`）。
+- 预演时间点 `main` = `aac4738`；后 `main` 前进到 `5a4fc9f`（+2 docs 提交：`b62627d`、`5a4fc9f`），已按 README 规则重演。
+- `git merge-tree --write-tree --name-only feat/brainmaxxing-profile-writeback main` → **exit 0，无冲突**（`8749715` 时合并树 `fb75f9e4757d1e131c732030775f341084dd163b`；含本文档提交 `8fd4031` 后重演：仍 exit 0，合并树 `2c9e6bb670212ce35b1ccfd64e94ad4fa8f4fa75`；`main` @ `5a4fc9f` 重演：仍 exit 0，合并树 `3a9277bc2a415037f351e3f42a4ec5b6479b70aa`）。
 - 同次预演对其他本地分支——结果与「它们对 main」的预演逐文件相同，即冲突非本分支引入；本分支 5 个文件里与他支相交的只有 `CHANGELOG.md`（追加型，两边行都留即可）：
 
 | 对方分支 | 对本分支 exit | 冲突文件 | 对 main 对照 | 整合指引 |
