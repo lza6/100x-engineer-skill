@@ -26,7 +26,7 @@ test('initialize answers the version asked when supported, and the latest one ot
   assert.equal(known.result.protocolVersion, '2025-06-18');
   assert.deepEqual(known.result.capabilities, { tools: {} });
   assert.equal(known.result.serverInfo.name, '100x');
-  assert.match(known.result.serverInfo.version, /^\d+\.\d+\.\d+/);
+  assert.equal(known.result.serverInfo.version, JSON.parse(fs.readFileSync(path.join(ROOT, 'package.json'), 'utf8')).version);
   const unknown = await server.handle(init({ protocolVersion: '1999-01-01' }));
   assert.equal(unknown.result.protocolVersion, '2025-06-18');
   assert.equal(await server.handle({ jsonrpc: '2.0', method: 'notifications/initialized' }), undefined, 'a notification takes no answer');
@@ -68,6 +68,21 @@ test('the envelope parses the JSON commands and keeps text commands as text', ()
   assert.deepEqual(envelope(json, { code: 0, stdout: 'not json', stderr: 'why' }), { ok: true, exitCode: 0, output: 'not json', stderr: 'why' });
 });
 
+test('each tool runs the command it names, and two calls are two runs', async () => {
+  assert.deepEqual(Object.fromEntries(TOOLS.map((tool) => [tool.name, tool.command])), {
+    status: ['status', '--json'],
+    doctor: ['doctor', '--json'],
+    validate: ['validate', '--json'],
+    verify_status: ['verify', 'status'],
+    verify_gaps: ['verify', 'gaps'],
+  });
+  let runs = 0;
+  const server = createMcpServer({ run: async () => { runs += 1; return { code: 0, stdout: '{}', stderr: '' }; } });
+  await server.handle({ jsonrpc: '2.0', id: 1, method: 'tools/call', params: { name: 'status', arguments: {} } });
+  await server.handle({ jsonrpc: '2.0', id: 2, method: 'tools/call', params: { name: 'status', arguments: {} } });
+  assert.equal(runs, 2, 'nothing is cached: every call runs the command again');
+});
+
 test('end to end: a real run answers over stdio, a bad line is a parse error, and stdout is protocol lines only', () => {
   const box = sandbox();
   const started = cli(['init', '--json', '--no-git'], { cwd: box.project, env: box.env });
@@ -79,13 +94,16 @@ test('end to end: a real run answers over stdio, a bad line is a parse error, an
     { jsonrpc: '2.0', id: 3, method: 'tools/call', params: { name: 'status', arguments: {} } },
     { jsonrpc: '2.0', id: 4, method: 'tools/call', params: { name: 'verify_status', arguments: {} } },
     { jsonrpc: '2.0', id: 5, method: 'tools/call', params: { name: 'validate', arguments: {} } },
+    { jsonrpc: '2.0', id: 6, method: 'tools/call', params: { name: 'doctor', arguments: {} } },
     '{not json',
     { jsonrpc: '2.0', id: 7, method: 'ping' },
+    { jsonrpc: '2.0', id: 'ping-1', method: 'ping' },
   ], box.env);
   assert.deepEqual(lines.map((line) => line.jsonrpc), lines.map(() => '2.0'));
-  assert.deepEqual(lines.map((line) => line.id), [1, 2, 3, 4, 5, null, 7], 'answers come in order, with no answer to the notification');
+  assert.deepEqual(lines.map((line) => line.id), [1, 2, 3, 4, 5, 6, null, 7, 'ping-1'], 'answers come in order, with no answer to the notification, and a string id comes back as it went');
   assert.equal(lines[0].result.protocolVersion, '2025-06-18');
   assert.equal(lines[1].result.tools.length, 5);
+  assert.equal(lines[2].result.content[0].type, 'text');
   const status = JSON.parse(lines[2].result.content[0].text);
   assert.equal(status.ok, true, JSON.stringify(status));
   assert.match(status.result.stage, /Open/, 'status is the run the init just made in this project');
@@ -95,8 +113,11 @@ test('end to end: a real run answers over stdio, a bad line is a parse error, an
   const validate = JSON.parse(lines[4].result.content[0].text);
   assert.equal(validate.ok, true, JSON.stringify(validate));
   assert.ok(Array.isArray(validate.result), 'validate answers the findings of the repo this copy of 100x ships');
-  assert.equal(lines[5].error.code, -32700);
-  assert.deepEqual(lines[6].result, {});
+  const doctor = JSON.parse(lines[5].result.content[0].text);
+  assert.ok(Array.isArray(doctor.result) && doctor.result.length > 5, 'doctor answers its checks as JSON');
+  assert.equal(lines[6].error.code, -32700);
+  assert.deepEqual(lines[7].result, {});
+  assert.deepEqual(lines[8].result, {});
   box.cleanup();
 });
 
@@ -118,11 +139,16 @@ test('mcp --config prints a block that starts this server when followed', () => 
   box.cleanup();
 });
 
-test('mcp refuses a project folder that does not exist, and --help prints its usage', () => {
+test('mcp refuses a project folder that does not exist or is not a folder, and --help prints its usage', () => {
   const box = sandbox();
   const missing = cli(['mcp', '--project', path.join(box.dir, 'nowhere')], { cwd: box.project, env: box.env });
   assert.equal(missing.code, 1);
   assert.match(missing.err, /No folder at/);
+  const file = path.join(box.dir, 'a-file.txt');
+  fs.writeFileSync(file, 'x');
+  const notAFolder = cli(['mcp', '--config', '--project', file], { cwd: box.project, env: box.env });
+  assert.equal(notAFolder.code, 1);
+  assert.match(notAFolder.err, /No folder at/);
   const help = cli(['mcp', '--help'], { cwd: box.project, env: box.env });
   assert.equal(help.code, 0);
   assert.match(help.out, /^100x mcp\n/);
@@ -130,7 +156,7 @@ test('mcp refuses a project folder that does not exist, and --help prints its us
   box.cleanup();
 });
 
-test('the mcp lib is named in the docs that name lib files', () => {
+test('the mcp command is listed in the CLI docs and the changelog', () => {
   const read = (file) => fs.readFileSync(path.join(ROOT, file), 'utf8');
   assert.match(read('docs/cli.md'), /\| `mcp` \|/);
   assert.match(read('CHANGELOG.md'), /`100x mcp`/);
