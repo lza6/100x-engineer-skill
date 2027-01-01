@@ -82,6 +82,11 @@
           "tested-scope.md no longer names the guarded test file: naming guard 3/3, targeted 51/51",
           "commit adds only the named closeout files; the untracked state files stay untracked"
         ]
+      },
+      {
+        "round": "R2",
+        "verdict": "Approve",
+        "note": "re-review of the fixes at HEAD 8d5cfb4: placeholder removed and evidence tracked, audit-history/workflow_status/report wording consistent with the real verdict, verify logs refreshed (48 routes / 49 html / 2590 links; e2e 40/40; load 1855 QPS / p95 17.7 ms / 0 errors), guards 6/6, test:changed 15/15, targeted 51/51, verify status exit 0; no remaining blockers"
       }
     ]
   },
@@ -89,6 +94,7 @@
     "Actions disabled at the fork (push creates no runs, gh workflow run 422): no CI, no release attestation; owner must re-enable in GitHub Settings",
     "No version bump: main stays 0.2.3; [Unreleased] accumulates the four waves' entries and rides the next owner-taken release",
     "verify-ui-deep and lighthouse not re-run this round (not part of the merge SOP acceptance; verify-e2e + verify-online cover browser and online paths)",
-    "The four merge waves' gates ran in their own sessions; this round re-verified the final tree with the fast gates + site E2E + load"
+    "The four merge waves' gates ran in their own sessions; this round re-verified the final tree with the fast gates + site E2E + load",
+    "verify-load numbers vary with parallel-session load: 1992 QPS / p95 17.15 ms (first run), 1855 QPS / 17.7 ms (the run saved in evidence/verify-load.txt), 2015 QPS / 18.68 ms (reviewer rerun); all 0 errors, gate ok"
   ]
 }

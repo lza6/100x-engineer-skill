@@ -144,7 +144,7 @@
   <li>SUGGESTION：<code>设计品味参考的结果计划指南.md</code> §6 批次表仍是 PENDING 且缺「Phase A 原文（历史）」标注。</li>
   <li>NOTE：<code>evidence/verify-static.txt / verify-e2e.txt / verify-load.txt</code> 还是 2026-12-28 的旧数字；「本轮 commit」列在审查时还未提交；提交只能用 <code>git add &lt;指定文件&gt;</code>（untracked 状态文件含本机用户名，<code>add -A</code> 会触发 no-personal-paths 守卫并泄露）；reviewer 复跑的 <code>test:fast</code> 撞 2 个 SIGTERM flake（隔离复跑 60/61 pass / 0 fail）；定向复跑撞 <code>test-select.test.mjs:131</code>——根因是收尾自己写的 <code>tested-scope.md</code> 点了命名守卫测试文件的真实名字。</li>
 </ul>
-<p><b>修复</b>：真实 verdict 与逐条处置回填 <code>evidence/V23-merge-closeout.json</code>（并纳入提交）；设计品味 §6 表加历史标注；三份 verify 日志按 2027-01-01 复跑刷新（48 routes / 49 html / 2590 links；e2e 40/40；load 1855 QPS / p95 17.7 ms / 0 err）；<code>tested-scope.md</code> 不再点名守卫测试文件（守卫 3/3、定向 51/51 恢复）；提交只 add 指定文件。<b>R2</b>：同一 reviewer 复验（结论见 <code>evidence/V23-merge-closeout.json</code> 的 review.rounds）。</p>
+<p><b>修复</b>：真实 verdict 与逐条处置回填 <code>evidence/V23-merge-closeout.json</code>（并纳入提交）；设计品味 §6 表加历史标注；三份 verify 日志按 2027-01-01 复跑刷新（48 routes / 49 html / 2590 links；e2e 40/40；load 1855 QPS / p95 17.7 ms / 0 err）；<code>tested-scope.md</code> 不再点名守卫测试文件（守卫 3/3、定向 51/51 恢复）；提交只 add 指定文件。<b>R2 Verdict: <span class="ok">Approve</span></b> — 同一 reviewer 复验（HEAD <code>8d5cfb4</code>）：占位与不实措辞清除、证据已跟踪、守卫 6/6、<code>test:changed</code> 15/15、<code>verify status</code> exit 0，无剩余阻塞项；逐条记录见 <code>evidence/V23-merge-closeout.json</code> 的 <code>review.rounds</code>。</p>
 </div>
 
 <h2>9. 测验</h2>
