@@ -5,7 +5,7 @@ import fs from "node:fs";
 import http from "node:http";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { loadPlaywright } from "./playwright.mjs";
+import { loadEngine } from "./playwright.mjs";
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const SITE = path.resolve(HERE, "..");
@@ -70,7 +70,8 @@ const { server, port } = await startServer();
 const origin = `http://127.0.0.1:${port}`;
 const base = `${origin}${BASE}`;
 
-const { chromium } = await loadPlaywright();
+const { chromium, kind: engineKind, version: engineVersion } = await loadEngine();
+console.log(`engine: ${engineKind} ${engineVersion}`);
 
 let browser;
 try {

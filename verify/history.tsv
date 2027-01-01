@@ -2203,3 +2203,5 @@ ts	id	event	commit	hash	note	result
 2027-01-01T07:36:56Z	uninstall-twice-changes-nothing	sync	e20e471	8f222f9e96ab5dcd	lifecycle row re-run after the review fix to lib/install.mjs (the --project hook gate): the lifecycle steps pass no --also claude, every property still holds (WSL Ubuntu, node 22)	holds
 2027-01-01T07:36:56Z	ends-honestly	run	e20e471	8f222f9e96ab5dcd	exit 0, 0 s	holds
 2027-01-01T07:36:56Z	ends-honestly	sync	e20e471	8f222f9e96ab5dcd	lifecycle row re-run after the review fix to lib/install.mjs (the --project hook gate): the lifecycle steps pass no --also claude, every property still holds (WSL Ubuntu, node 22)	holds
+2027-01-01T10:51:57Z	mcp-envelope-per-call	run	5516b50	1d0f579247d3a454	exit 0, 3.9 s	holds
+2027-01-01T10:53:30Z	mcp-envelope-per-call	sync	5516b50	1d0f579247d3a454	bloodwright engine: only the doctor tool description in lib/mcp.mjs gained 'bloodwright-core' words; envelope unchanged; verify run passed	holds

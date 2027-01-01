@@ -7,7 +7,7 @@ Find the symptom, do the next step. For install and tool problems, run `100x doc
 | The terminal says `100x` is not found | Check that it is installed and that `~/.local/bin` is on PATH; run the installer again | `100x install`; [Install, in full](install.md) |
 | The agent does not list the 100x skills | Run the installer again; when the app has a skills folder of its own, add `--also <id>` (the app page has the id; `--also all` finds every app on this machine); open a new session or restart the app | `100x install --also <id>`; [Supported apps](harnesses.md) |
 | `100x doctor` is red | Apply the fix each row names; `--json` lists every check, `--quiet` shows only failures and warnings, `--deep` also launches Chromium once | `100x doctor --deep` |
-| A screenshot or an eval says there is no browser | Let it install Playwright and Chromium into `~/.100x` and let it finish in the foreground; add `--check` to only report | `100x browsers` |
+| A screenshot or an eval says there is no browser | Let it install Playwright, bloodwright-core and Chromium into `~/.100x` and let it finish in the foreground; add `--check` to only report | `100x browsers` |
 | A run stopped midway (plan limit, full context, session closed) | Open a new session in the same folder and call `/100x-continue`; progress is in `.100x/STATE.md` | `100x status`; `100x handoff status` |
 | The report says `UNREVIEWED`, or no second model was available | Use `/100x-solo`: the same conversation challenges its own work in writing, and the report says no other model looked | [Using 100x](using.md) |
 | `100x finish` refuses to close the run | It lists what is still missing; check only first (exits 1 when something blocks) | `100x finish --check` |
