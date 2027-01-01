@@ -117,7 +117,7 @@
 
 ## 3. 改动总览
 
-合入前最终实测（merge-base = main @ `b935e19`；`git diff --shortstat main...HEAD`，本文档收尾提交前）：**60 files changed, 886 insertions(+), 113 deletions(-)**（4 added / 56 modified）。其中实现提交 `1771c38` 单独为 58 files +463/−100；其后为 headless-shell 修复（`5d3bd9a`）、台账/CHANGELOG（`934f639`）、两次 merge main（`10b3bbb`、`bc526b0`）、对接文档 + 合并后重同步（`2d17e57` 及收尾提交）。4 个新增文件：`lib/bloodwright.mjs`、`lib/engine.mjs`、`test/engine.test.mjs`、本文件。
+合入前最终实测（merge-base = main @ `b935e19`；`git diff --shortstat main...HEAD`，截至 `b3a1cc7`，其后仅本文件文字收尾）：**61 files changed, 888 insertions(+), 115 deletions(-)**（4 added / 57 modified）。其中实现提交 `1771c38` 单独为 58 files +463/−100；其后为 headless-shell 修复（`5d3bd9a`）、台账/CHANGELOG（`934f639`）、两次 merge main（`10b3bbb`、`bc526b0`）、对接文档 + 合并后重同步（`2d17e57`）、占位名修复（`b3a1cc7`，第 57 个 modified = main 带入的 feat-write-denied-hint 合并文档 4 处 `C:\Users\x\` → `<name>`）。4 个新增文件：`lib/bloodwright.mjs`、`lib/engine.mjs`、`test/engine.test.mjs`、本文件。
 
 | 领域 | 文件 | 变化 |
 |---|---|---|
@@ -256,7 +256,7 @@ git push origin main
 ## 7. 冲突预判（merge-tree 实测）
 
 - **2027-01-01 末次实测**：main @ `b935e19`（已含 feat/write-denied-hint 合并 `d18146e`）——
-  `git merge-tree --write-tree --name-only feat/bloodwright-engine main` → tree `0b04158047d728ec6c1ff558c620ad0b6adb1467`，**exit 0，无冲突文件名** → 可直接 `git merge --no-ff`。
+  `git merge-tree --write-tree --name-only feat/bloodwright-engine main`（对本分支 HEAD `b3a1cc7`）→ tree `2069469fb2ad9f2139624a7df0d41c2648f52c4e`，**exit 0，无冲突文件名** → 可直接 `git merge --no-ff`。（早前对 `2d17e57` 的实测为 tree `0b041580…`，同样无冲突。）
 - 本分支已两次自动并入 main：`10b3bbb`（main @ `d4ff32d`）与 `bc526b0`（main @ `b935e19`）。第一次 `verify/history.tsv` 有 append 冲突（两侧都追加历史行）→ 按时间序 union 解决；其余全部自动。
 - **verify 台账说明（重要）**：
   - main 在 `b935e19` 自身 `verify status` 为 **exit 1**（12 条 lifecycle stale——feat/write-denied-hint 覆盖了 `lib/package-copy.mjs`、`lib/errors.mjs`，main 未在 WSL 重跑这些 POSIX 检查）。
@@ -304,4 +304,5 @@ git push origin main
 | 4 | `934f639` | docs(ledger): bloodwright engine changelog entry; lifecycle + mcp rows re-synced |
 | 5 | `bc526b0` | Merge branch 'main' into feat/bloodwright-engine（main @ b935e19，feat/write-denied-hint；补 13 lifecycle WSL 重跑 + sync 在其后） |
 | 6 | `2d17e57` | docs(handoff): 对接合并文档（本文件）+ 合并后 lifecycle 重同步（13 条 WSL 重跑 pass + sync） |
-| 7 | 收尾提交 | fix(docs): feat-write-denied-hint 合并文档占位名 `x` → `<name>`（main 带入的红，4 处）+ 本文件 §5.7/§7 更新（fast 最终数字、main 红说明） |
+| 7 | `b3a1cc7` | fix(docs): feat-write-denied-hint 合并文档占位名 `x` → `<name>`（main 带入的红，4 处）+ 本文件 §5.7/§7 更新（fast 最终数字、main 红说明） |
+| 8 | 本提交 | docs(handoff): §3/§7/附录 数字收口到 `b3a1cc7`（仅本文件） |
