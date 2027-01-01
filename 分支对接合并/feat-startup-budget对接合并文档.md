@@ -5,7 +5,7 @@
 > 基线：`main` @ `d07ecbb`（2027-01-01）
 > 分支提交（`d07ecbb..HEAD`）：`08489de`（feat）→ `fbd16ba`（review 修复）→（本文档）
 > 写入日期：2027-01-01
-> 状态：**等待合并指令**（未 push、未合 main）
+> 状态：**已合并**（2027-01-02，merge commit `defaab2`，父 `442a24a` + `628c11a`）；origin/main 已推，worktree 与分支已清理；合并记录见 §6 末
 
 ---
 
@@ -31,7 +31,7 @@
 - 仓库：`100x-engineer-skill`（主工作区 `C:\Users\<name>\Desktop\100x\100x-engineer-skill`；worktree `.worktrees/feat-startup-budget`）
 - 分支：`feat/startup-budget`；基线（merge-base）：`main` @ `d07ecbb`
 - 分支 commit：`08489de feat(cli): load only the command a call runs, and pin the module budget with a test`；`fbd16ba fix(cli): pin validate as the one registry-wide load, drop the unused loadAll, cover -h`；本文档随分支提交
-- 撰写日期：2027-01-01；状态：等待合并指令
+- 撰写日期：2027-01-01；状态：已合并（2027-01-02，`defaab2`）
 
 ## 2. 背景与验收范围
 
@@ -89,6 +89,14 @@ node bin/100x.mjs verify status    # 期望 exit 0（含 waived-lib-commands-def
 npm run lint; node bin/100x.mjs validate --prose
 git worktree remove .worktrees/feat-startup-budget; git branch -d feat/startup-budget
 ```
+
+**合并记录（2027-01-02 执行）**：
+
+- 预演复跑（main @ `442a24a`，比 §7 快照 `b935e19` 又前进 compound-eval-isolation 合并与其文档两笔）：`git merge-tree --write-tree --name-only feat/startup-budget main` → 树 `c263c11e`、**exit 1：`verify/ledger.tsv`、`verify/history.tsv` 两处追加型冲突**。解决：`ledger.tsv` 取 main 版 `claude-hook-merge` 行（已被后续 run 更新到 `b935e19`/13:12:58Z）+ 追分支的 `waived-lib-commands-defs-mjs` 行；`history.tsv` 分支的 waive 行（10:59:11Z）按时间序排在 main 侧 125 行之前，两侧行全留。其余文件自动合并。
+- `git merge --no-ff feat/startup-budget` → merge commit **`defaab2`**（父 `442a24a` + `628c11a`；11 文件 +300/−18）。
+- 合并后门禁：定向 `startup-modules + help + isolation-law` **13/13**；`verify status` exit 0（111 holds + 5 waived，0 stale，含新 waived 行）；`validate` + `validate --prose` ok；`eslint . --ignore-pattern '.worktrees/**'` exit 0（`npm run lint` 的 2 个错仍只来自别会话 worktree 的临时文件）；全量 `test:fast` 两分支合并后一次跑（见 pack-smoke 文档 §6 合并记录）。
+- 合并期间 main checkout 有并发会话的未提交改动（「重复纠正的写回口径」5 文件，含 `CHANGELOG.md`）挡路：只把 `CHANGELOG.md` 临时 `git stash` 保护（有 Orca checkpoint `726daaf` 兜底）→ 合并 → `stash pop` 原样恢复（该会话期间自己 pop 过一次，再 stash 一次后干净 pop）；未提交、未改他人改动。
+- 推送与清理：同轮与 pack-smoke 一并 push；worktree `.worktrees/feat-startup-budget` 与分支 `feat/startup-budget`（was `628c11a`）已删；gh-pages 不重建（未动 site/）；未发版（0.2.3）。
 
 ## 7. 冲突预判
 

@@ -5,7 +5,7 @@
 > 基线：`main` @ `d07ecbb`（2027-01-01）
 > 分支提交（`d07ecbb..HEAD`）：`f908920`（feat）→ `c65d4d7`（review 修复）→（本文档）
 > 写入日期：2027-01-01
-> 状态：**等待合并指令**（未 push、未合 main）
+> 状态：**已合并**（2027-01-02，merge commit `aac4738`，父 `defaab2` + `b21fddb`）；origin/main 已推，worktree 与分支已清理；合并记录见 §6 末
 
 ---
 
@@ -28,7 +28,7 @@
 - 仓库：`100x-engineer-skill`（主工作区 `C:\Users\<name>\Desktop\100x\100x-engineer-skill`；worktree `.worktrees/feat-pack-smoke`）
 - 分支：`feat/pack-smoke`；基线（merge-base）：`main` @ `d07ecbb`
 - 分支 commit：`f908920 feat(release): add pack-smoke to install the npm pack tarball and run its bin`；`c65d4d7 fix(release): pack-smoke reports why a run could not start, and its tests cover every branch`；本文档随分支提交
-- 撰写日期：2027-01-01；状态：等待合并指令
+- 撰写日期：2027-01-01；状态：已合并（2027-01-02，`aac4738`）
 
 ## 2. 背景与验收范围
 
@@ -70,6 +70,16 @@ node scripts/pack-smoke.mjs        # 约 30 s；在 WSL 或本机 Node 22+ 均�
 node bin/100x.mjs validate --prose
 git worktree remove .worktrees/feat-pack-smoke; git branch -d feat/pack-smoke
 ```
+
+**合并记录（2027-01-02 执行）**：
+
+- 预演复跑（main @ `defaab2`，已含 startup-budget 合并）：`git merge-tree --write-tree --name-only feat/pack-smoke main` → 树 `87b8edd6`、**exit 1：仅 `CHANGELOG.md` 一处冲突**（两边都在 `[Unreleased] → 新增` 顶部追加：main 侧 5 行是 compound-eval-isolation 合入的条目，分支 1 行 pack-smoke 条目）。解决：main 侧 5 行在前、分支 1 行接后（同 security-audit 合并先例）；`docs/contributing(.en).md` 自动合并（main 侧已有「提交信息用中文」新句）。
+- `git merge --no-ff feat/pack-smoke` → merge commit **`aac4738`**（父 `defaab2` + `b21fddb`；6 文件 +314/−2）。
+- 合并后门禁：`test/pack-smoke.test.mjs` **10/10**；真跑 `node scripts/pack-smoke.mjs` → `pack-smoke ok: 100x-engineer-skill-0.2.3.tgz installs and its bin answers --version (0.2.3), help and validate`（exit 0）；`validate` + `validate --prose` ok；`verify status` exit 0（111 holds + 5 waived，0 stale）；`eslint . --ignore-pattern '.worktrees/**'` exit 0。两分支合并后全量 `npm run test:fast`：**1239 tests / 1186 pass / 0 fail / 53 skipped**（199.3 s，exit 0；首跑撞系统内存不足 `FATAL ERROR: Zone Allocation failed` exit 134 → 隔离复跑 `agentic-benchmark` 9/9 全过 → 干净重跑全绿）。
+- 推送：`git push origin main`（`442a24a` → `defaab2` → `aac4738` → 文档标记与台账提交）。
+- 站点：未动 `site/` 与 README → gh-pages 不重建。
+- 清理：worktree `.worktrees/feat-pack-smoke` 已删；分支 `feat/pack-smoke` 已删（was `b21fddb`）。
+- 未发版（main 仍 0.2.3）。
 
 ## 7. 冲突预判
 
