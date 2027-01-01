@@ -1,0 +1,102 @@
+$ X100_FAST=1 node --test test/llms.test.mjs
+mutate llms-covers-docs
+files site/scripts/generate-llms.mjs
+planted 81 edits, every one this command can make here.
+killed    79. The check failed on a planted defect.
+survived  2. The check passed with the defect in place.
+invalid   0. The edit left code that does not parse, so it was not run.
+score     79 of 81 caught of the defects that ran, 97.5%.
+
+survivors. Each is a defect the check did not notice.
+  site/scripts/generate-llms.mjs:75  operand: delete process.argv[1] &&
+  site/scripts/generate-llms.mjs:75  number: 1 becomes 0
+
+next. Read each survivor: is it a gap in the check, or an edit that changes nothing? For a gap, add a case that fails with that defect in, then run this again. --min <percent> makes a lower score exit 1.
+
+What this cannot show. A survivor is a defect the check did not notice, or an edit that changes nothing a person could see (an equivalent defect). Only a reader can tell which.
+A count is about the defects planted and says nothing about the ones that were not.
+Edits are single and come from a fixed list, so a defect that needs two is not measured.
+The automatic edits read JavaScript and TypeScript. --edits takes a list of edits for any other language.
+
+every defect
+  killed    site/scripts/generate-llms.mjs:10  word: 'dist' becomes 'zh'. exit 1
+  killed    site/scripts/generate-llms.mjs:10  word: 'dist' becomes 'en'. exit 1
+  killed    site/scripts/generate-llms.mjs:10  word: 'dist' becomes 'src'. exit 1
+  killed    site/scripts/generate-llms.mjs:10  word: 'dist' becomes 'generated'. exit 1
+  killed    site/scripts/generate-llms.mjs:10  word: 'dist' becomes 'utf8'. exit 1
+  killed    site/scripts/generate-llms.mjs:10  word: 'dist' becomes 'content'. exit 1
+  killed    site/scripts/generate-llms.mjs:15  word: 'zh' becomes 'dist'. exit 1
+  killed    site/scripts/generate-llms.mjs:15  word: 'zh' becomes 'en'. exit 1
+  killed    site/scripts/generate-llms.mjs:15  word: 'zh' becomes 'src'. exit 1
+  killed    site/scripts/generate-llms.mjs:15  word: 'zh' becomes 'generated'. exit 1
+  killed    site/scripts/generate-llms.mjs:15  word: 'zh' becomes 'utf8'. exit 1
+  killed    site/scripts/generate-llms.mjs:15  word: 'zh' becomes 'content'. exit 1
+  killed    site/scripts/generate-llms.mjs:15  word: 'en' becomes 'dist'. exit 1
+  killed    site/scripts/generate-llms.mjs:15  word: 'en' becomes 'zh'. exit 1
+  killed    site/scripts/generate-llms.mjs:15  word: 'en' becomes 'src'. exit 1
+  killed    site/scripts/generate-llms.mjs:15  word: 'en' becomes 'generated'. exit 1
+  killed    site/scripts/generate-llms.mjs:15  word: 'en' becomes 'utf8'. exit 1
+  killed    site/scripts/generate-llms.mjs:15  word: 'en' becomes 'content'. exit 1
+  killed    site/scripts/generate-llms.mjs:39  number: 0 becomes 1. exit 1
+  killed    site/scripts/generate-llms.mjs:44  condition: !fs.existsSync(src) becomes true. exit 1
+  killed    site/scripts/generate-llms.mjs:44  condition: !fs.existsSync(src) becomes false. exit 1
+  killed    site/scripts/generate-llms.mjs:44  throw: delete throw new Error(`missing synced content for ${lang}/${item.slug}: ${src}. Run node.... exit 1
+  killed    site/scripts/generate-llms.mjs:46  boolean: true becomes false. exit 1
+  killed    site/scripts/generate-llms.mjs:48  number: 1 becomes 0. exit 1
+  killed    site/scripts/generate-llms.mjs:52  boolean: true becomes false. exit 1
+  killed    site/scripts/generate-llms.mjs:59  word: 'src' becomes 'dist'. exit 1
+  killed    site/scripts/generate-llms.mjs:59  word: 'src' becomes 'zh'. exit 1
+  killed    site/scripts/generate-llms.mjs:59  word: 'src' becomes 'en'. exit 1
+  killed    site/scripts/generate-llms.mjs:59  word: 'src' becomes 'generated'. exit 1
+  killed    site/scripts/generate-llms.mjs:59  word: 'src' becomes 'utf8'. exit 1
+  killed    site/scripts/generate-llms.mjs:59  word: 'src' becomes 'content'. exit 1
+  killed    site/scripts/generate-llms.mjs:59  word: 'generated' becomes 'dist'. exit 1
+  killed    site/scripts/generate-llms.mjs:59  word: 'generated' becomes 'zh'. exit 1
+  killed    site/scripts/generate-llms.mjs:59  word: 'generated' becomes 'en'. exit 1
+  killed    site/scripts/generate-llms.mjs:59  word: 'generated' becomes 'src'. exit 1
+  killed    site/scripts/generate-llms.mjs:59  word: 'generated' becomes 'utf8'. exit 1
+  killed    site/scripts/generate-llms.mjs:59  word: 'generated' becomes 'content'. exit 1
+  killed    site/scripts/generate-llms.mjs:59  word: 'utf8' becomes 'dist'. exit 1
+  killed    site/scripts/generate-llms.mjs:59  word: 'utf8' becomes 'zh'. exit 1
+  killed    site/scripts/generate-llms.mjs:59  word: 'utf8' becomes 'en'. exit 1
+  killed    site/scripts/generate-llms.mjs:59  word: 'utf8' becomes 'src'. exit 1
+  killed    site/scripts/generate-llms.mjs:59  word: 'utf8' becomes 'generated'. exit 1
+  killed    site/scripts/generate-llms.mjs:59  word: 'utf8' becomes 'content'. exit 1
+  killed    site/scripts/generate-llms.mjs:60  word: 'utf8' becomes 'dist'. exit 1
+  killed    site/scripts/generate-llms.mjs:60  word: 'utf8' becomes 'zh'. exit 1
+  killed    site/scripts/generate-llms.mjs:60  word: 'utf8' becomes 'en'. exit 1
+  killed    site/scripts/generate-llms.mjs:60  word: 'utf8' becomes 'src'. exit 1
+  killed    site/scripts/generate-llms.mjs:60  word: 'utf8' becomes 'generated'. exit 1
+  killed    site/scripts/generate-llms.mjs:60  word: 'utf8' becomes 'content'. exit 1
+  killed    site/scripts/generate-llms.mjs:65  word: 'src' becomes 'dist'. exit 1
+  killed    site/scripts/generate-llms.mjs:65  word: 'src' becomes 'zh'. exit 1
+  killed    site/scripts/generate-llms.mjs:65  word: 'src' becomes 'en'. exit 1
+  killed    site/scripts/generate-llms.mjs:65  word: 'src' becomes 'generated'. exit 1
+  killed    site/scripts/generate-llms.mjs:65  word: 'src' becomes 'utf8'. exit 1
+  killed    site/scripts/generate-llms.mjs:65  word: 'src' becomes 'content'. exit 1
+  killed    site/scripts/generate-llms.mjs:65  word: 'content' becomes 'dist'. exit 1
+  killed    site/scripts/generate-llms.mjs:65  word: 'content' becomes 'zh'. exit 1
+  killed    site/scripts/generate-llms.mjs:65  word: 'content' becomes 'en'. exit 1
+  killed    site/scripts/generate-llms.mjs:65  word: 'content' becomes 'src'. exit 1
+  killed    site/scripts/generate-llms.mjs:65  word: 'content' becomes 'generated'. exit 1
+  killed    site/scripts/generate-llms.mjs:65  word: 'content' becomes 'utf8'. exit 1
+  killed    site/scripts/generate-llms.mjs:65  word: 'docs' becomes 'dist'. exit 1
+  killed    site/scripts/generate-llms.mjs:65  word: 'docs' becomes 'zh'. exit 1
+  killed    site/scripts/generate-llms.mjs:65  word: 'docs' becomes 'en'. exit 1
+  killed    site/scripts/generate-llms.mjs:65  word: 'docs' becomes 'src'. exit 1
+  killed    site/scripts/generate-llms.mjs:65  word: 'docs' becomes 'generated'. exit 1
+  killed    site/scripts/generate-llms.mjs:65  word: 'docs' becomes 'utf8'. exit 1
+  killed    site/scripts/generate-llms.mjs:66  word: 'dist' becomes 'zh'. exit 1
+  killed    site/scripts/generate-llms.mjs:66  word: 'dist' becomes 'en'. exit 1
+  killed    site/scripts/generate-llms.mjs:66  word: 'dist' becomes 'src'. exit 1
+  killed    site/scripts/generate-llms.mjs:66  word: 'dist' becomes 'generated'. exit 1
+  killed    site/scripts/generate-llms.mjs:66  word: 'dist' becomes 'utf8'. exit 1
+  killed    site/scripts/generate-llms.mjs:66  word: 'dist' becomes 'content'. exit 1
+  killed    site/scripts/generate-llms.mjs:75  condition: process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url) becomes true. exit 1
+  killed    site/scripts/generate-llms.mjs:75  condition: process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url) becomes false. exit 1
+  survived  site/scripts/generate-llms.mjs:75  operand: delete process.argv[1] &&
+  killed    site/scripts/generate-llms.mjs:75  operand: delete && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url). exit 1
+  survived  site/scripts/generate-llms.mjs:75  number: 1 becomes 0
+  killed    site/scripts/generate-llms.mjs:75  logic: && becomes ||. exit 1
+  killed    site/scripts/generate-llms.mjs:75  number: 1 becomes 0. exit 1
+  killed    site/scripts/generate-llms.mjs:75  compare: === becomes !==. exit 1

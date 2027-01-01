@@ -2215,3 +2215,20 @@ ts	id	event	commit	hash	note	result
 2027-01-01T10:07:26Z	finding-detail-own	sync	5516b50	086ba3c87d395456	read lib/review.mjs diff (Format adds Ruled out; DETAIL_LINE reads the same detail lines); recipe check findings passes	holds
 2027-01-01T10:07:27Z	brief-forged-mark	sync	5516b50	721d65403d704fa3	read lib/review.mjs + test/rounds.test.mjs diff from the security-audit merge; quote-a-mark-line logic unchanged; check passes	holds
 2027-01-01T10:07:28Z	triage-id-case	sync	5516b50	76cb1aefa352e5d7	read lib/review.mjs + test/review.test.mjs diff (Ruled out parse, CRLF findings); parseTriage and the lowercase id case unchanged; check passes	holds
+2027-01-01T10:39:47Z	mcp-envelope-per-call	run	edc60d0	e3287acaf1bd74c7	exit 0, 6.7 s	holds
+2027-01-01T10:40:34Z	mcp-envelope-per-call	sync	edc60d0	e3287acaf1bd74c7	lib/commands/mcp.mjs grew the install form only; the stdio server, the five tools and the envelope are unchanged and test/mcp.test.mjs passes 18/18	holds
+2027-01-01T10:41:00Z	mcp-install-merge	add	edc60d0	6d4d7e480a4f43df	Running 100x mcp install writes the same 100x server that --config prints into the project .mcp.json: other servers and keys stay, the 100x entry is updated in place, a second run changes nothing, and a file that is not one JSON object with an object mcpServers is refused and left exactly as it was	unchecked
+2027-01-01T10:41:01Z	mcp-install-merge	run	edc60d0	6d4d7e480a4f43df	exit 0, 3 s	holds
+2027-01-01T10:45:58Z	mcp-install-merge	mutate	edc60d0	6d4d7e480a4f43df	killed 95, survived 14, invalid 0. 109 planted. Report in verify/mutation/mcp-install-merge.txt	killed 95 of 109
+2027-01-01T10:53:27Z	mcp-install-merge	mutate	edc60d0	3d09fc4f188e0b45	killed 106, survived 3, invalid 0. 109 planted. Report in verify/mutation/mcp-install-merge.txt	killed 106 of 109
+2027-01-01T10:55:13Z	mcp-install-merge	run	edc60d0	3d09fc4f188e0b45	exit 0, 3.4 s	holds
+2027-01-01T10:55:17Z	mcp-install-merge	sync	edc60d0	3d09fc4f188e0b45	read the survivor triage: added the file-as-project, scalar JSON, string mcpServers and null message cases; 106 of 109 planted defects caught, the 3 survivors are one equivalent edit and two edits only the full mcp.test.mjs run sees	holds
+2027-01-01T10:55:18Z	mcp-envelope-per-call	run	edc60d0	6a90a08d4f5eb933	exit 0, 8.5 s	holds
+2027-01-01T10:55:27Z	mcp-envelope-per-call	sync	edc60d0	6a90a08d4f5eb933	test/mcp.test.mjs gained the mcp install cases; the stdio server, tools and envelope are unchanged and the full file passes 18/18	holds
+2027-01-01T10:55:55Z	llms-covers-docs	add	edc60d0	7edf13e1d4ba4052	After the docs sync, node scripts/generate-llms.mjs writes dist/llms.txt and one markdown page per doc per language: every index link names a written file, each page is led by the doc title with no frontmatter, a missing synced doc fails without writing an index, and a second run writes the same bytes	unchecked
+2027-01-01T10:55:55Z	llms-covers-docs	run	edc60d0	7edf13e1d4ba4052	exit 0, 0.6 s	holds
+2027-01-01T10:57:22Z	llms-covers-docs	mutate	edc60d0	7edf13e1d4ba4052	killed 23, survived 52, invalid 0. 75 planted. Report in verify/mutation/llms-covers-docs.txt	killed 23 of 75
+2027-01-01T11:00:09Z	llms-covers-docs	mutate	edc60d0	385e1027c78af533	killed 71, survived 10, invalid 0. 81 planted. Report in verify/mutation/llms-covers-docs.txt	killed 71 of 81
+2027-01-01T11:03:43Z	llms-covers-docs	mutate	edc60d0	385e1027c78af533	killed 79, survived 2, invalid 0. 81 planted. Report in verify/mutation/llms-covers-docs.txt	killed 79 of 81
+2027-01-01T11:04:50Z	llms-covers-docs	run	edc60d0	385e1027c78af533	exit 0, 0.7 s	holds
+2027-01-01T11:04:51Z	llms-covers-docs	sync	edc60d0	385e1027c78af533	split generate({ siteDir }) out of main so the tests drive the manifest and package reads, added the direct-run spawn test; 79 of 81 planted defects caught, the 2 survivors are equivalent edits on the argv guard	holds

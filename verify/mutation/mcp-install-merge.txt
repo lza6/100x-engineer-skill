@@ -1,0 +1,131 @@
+$ X100_FAST=1 node --test --test-name-pattern="mcp install" test/mcp.test.mjs
+mutate mcp-install-merge
+files lib/commands/mcp.mjs
+planted 109 edits, every one this command can make here.
+killed    106. The check failed on a planted defect.
+survived  3. The check passed with the defect in place.
+invalid   0. The edit left code that does not parse, so it was not run.
+score     106 of 109 caught of the defects that ran, 97.2%.
+
+survivors. Each is a defect the check did not notice.
+  lib/commands/mcp.mjs:41  operand: delete !servers ||
+  lib/commands/mcp.mjs:63  condition: values.config becomes true
+  lib/commands/mcp.mjs:64  number: 2 becomes 3
+
+next. Read each survivor: is it a gap in the check, or an edit that changes nothing? For a gap, add a case that fails with that defect in, then run this again. --min <percent> makes a lower score exit 1.
+
+What this cannot show. A survivor is a defect the check did not notice, or an edit that changes nothing a person could see (an equivalent defect). Only a reader can tell which.
+A count is about the defects planted and says nothing about the ones that were not.
+Edits are single and come from a fixed list, so a defect that needs two is not measured.
+The automatic edits read JavaScript and TypeScript. --edits takes a list of edits for any other language.
+
+every defect
+  killed    lib/commands/mcp.mjs:21  condition: !fs.existsSync(project) || !fs.statSync(project).isDirectory() becomes true. exit 1
+  killed    lib/commands/mcp.mjs:21  condition: !fs.existsSync(project) || !fs.statSync(project).isDirectory() becomes false. exit 1
+  killed    lib/commands/mcp.mjs:21  operand: delete !fs.existsSync(project) ||. exit 1
+  killed    lib/commands/mcp.mjs:21  operand: delete || !fs.statSync(project).isDirectory(). exit 1
+  killed    lib/commands/mcp.mjs:21  logic: || becomes &&. exit 1
+  killed    lib/commands/mcp.mjs:21  throw: delete throw new CliError(`No folder at ${project}. Start 100x mcp from the project, or pass --project.... exit 1
+  killed    lib/commands/mcp.mjs:21  throw: throw new CliError(`No folder at ${project}. Start 100x mcp from the project, or pass --project... becomes return values;. exit 1
+  killed    lib/commands/mcp.mjs:29  condition: fs.existsSync(file) becomes true. exit 1
+  killed    lib/commands/mcp.mjs:29  condition: fs.existsSync(file) becomes false. exit 1
+  killed    lib/commands/mcp.mjs:31  word: 'utf8' becomes 'object'. exit 1
+  killed    lib/commands/mcp.mjs:31  word: 'utf8' becomes 'null'. exit 1
+  killed    lib/commands/mcp.mjs:31  word: 'utf8' becomes '100x'. exit 1
+  killed    lib/commands/mcp.mjs:31  word: 'utf8' becomes 'mcp'. exit 1
+  killed    lib/commands/mcp.mjs:31  word: 'utf8' becomes 'install'. exit 1
+  killed    lib/commands/mcp.mjs:31  word: 'utf8' becomes 'string'. exit 1
+  killed    lib/commands/mcp.mjs:33  throw: delete throw badJson(file, error, 'run `100x mcp install` again');. exit 1
+  killed    lib/commands/mcp.mjs:33  throw: throw badJson(file, error, 'run `100x mcp install` again'); becomes return project;. exit 1
+  killed    lib/commands/mcp.mjs:35  condition: !data || typeof data !== 'object' || Array.isArray(data) becomes true. exit 1
+  killed    lib/commands/mcp.mjs:35  condition: !data || typeof data !== 'object' || Array.isArray(data) becomes false. exit 1
+  killed    lib/commands/mcp.mjs:35  operand: delete !data ||. exit 1
+  killed    lib/commands/mcp.mjs:35  operand: delete || typeof data !== 'object'. exit 1
+  killed    lib/commands/mcp.mjs:35  operand: delete || Array.isArray(data). exit 1
+  killed    lib/commands/mcp.mjs:35  logic: || becomes &&. exit 1
+  killed    lib/commands/mcp.mjs:35  compare: !== becomes ===. exit 1
+  killed    lib/commands/mcp.mjs:35  word: 'object' becomes 'utf8'. exit 1
+  killed    lib/commands/mcp.mjs:35  word: 'object' becomes 'null'. exit 1
+  killed    lib/commands/mcp.mjs:35  word: 'object' becomes '100x'. exit 1
+  killed    lib/commands/mcp.mjs:35  word: 'object' becomes 'mcp'. exit 1
+  killed    lib/commands/mcp.mjs:35  word: 'object' becomes 'install'. exit 1
+  killed    lib/commands/mcp.mjs:35  word: 'object' becomes 'string'. exit 1
+  killed    lib/commands/mcp.mjs:35  logic: || becomes &&. exit 1
+  killed    lib/commands/mcp.mjs:36  compare: === becomes !==. exit 1
+  killed    lib/commands/mcp.mjs:36  word: 'null' becomes 'utf8'. exit 1
+  killed    lib/commands/mcp.mjs:36  word: 'null' becomes 'object'. exit 1
+  killed    lib/commands/mcp.mjs:36  word: 'null' becomes '100x'. exit 1
+  killed    lib/commands/mcp.mjs:36  word: 'null' becomes 'mcp'. exit 1
+  killed    lib/commands/mcp.mjs:36  word: 'null' becomes 'install'. exit 1
+  killed    lib/commands/mcp.mjs:36  word: 'null' becomes 'string'. exit 1
+  killed    lib/commands/mcp.mjs:37  throw: delete throw new CliError(`${file} holds ${shape}, not a JSON object. Fix the file and run \`100x mcp.... exit 1
+  killed    lib/commands/mcp.mjs:37  throw: throw new CliError(`${file} holds ${shape}, not a JSON object. Fix the file and run \`100x mcp... becomes return project;. exit 1
+  killed    lib/commands/mcp.mjs:41  condition: !servers || typeof servers !== 'object' || Array.isArray(servers) becomes true. exit 1
+  killed    lib/commands/mcp.mjs:41  condition: !servers || typeof servers !== 'object' || Array.isArray(servers) becomes false. exit 1
+  survived  lib/commands/mcp.mjs:41  operand: delete !servers ||
+  killed    lib/commands/mcp.mjs:41  operand: delete || typeof servers !== 'object'. exit 1
+  killed    lib/commands/mcp.mjs:41  operand: delete || Array.isArray(servers). exit 1
+  killed    lib/commands/mcp.mjs:41  logic: || becomes &&. exit 1
+  killed    lib/commands/mcp.mjs:41  compare: !== becomes ===. exit 1
+  killed    lib/commands/mcp.mjs:41  word: 'object' becomes 'utf8'. exit 1
+  killed    lib/commands/mcp.mjs:41  word: 'object' becomes 'null'. exit 1
+  killed    lib/commands/mcp.mjs:41  word: 'object' becomes '100x'. exit 1
+  killed    lib/commands/mcp.mjs:41  word: 'object' becomes 'mcp'. exit 1
+  killed    lib/commands/mcp.mjs:41  word: 'object' becomes 'install'. exit 1
+  killed    lib/commands/mcp.mjs:41  word: 'object' becomes 'string'. exit 1
+  killed    lib/commands/mcp.mjs:41  logic: || becomes &&. exit 1
+  killed    lib/commands/mcp.mjs:41  throw: delete throw new CliError(`mcpServers in ${file} is not a JSON object. Fix the file and run \`100x mcp.... exit 1
+  killed    lib/commands/mcp.mjs:41  throw: throw new CliError(`mcpServers in ${file} is not a JSON object. Fix the file and run \`100x mcp... becomes return project;. exit 1
+  killed    lib/commands/mcp.mjs:42  word: '100x' becomes 'utf8'. exit 1
+  killed    lib/commands/mcp.mjs:42  word: '100x' becomes 'object'. exit 1
+  killed    lib/commands/mcp.mjs:42  word: '100x' becomes 'null'. exit 1
+  killed    lib/commands/mcp.mjs:42  word: '100x' becomes 'mcp'. exit 1
+  killed    lib/commands/mcp.mjs:42  word: '100x' becomes 'install'. exit 1
+  killed    lib/commands/mcp.mjs:42  word: '100x' becomes 'string'. exit 1
+  killed    lib/commands/mcp.mjs:42  word: '100x' becomes 'utf8'. exit 1
+  killed    lib/commands/mcp.mjs:42  word: '100x' becomes 'object'. exit 1
+  killed    lib/commands/mcp.mjs:42  word: '100x' becomes 'null'. exit 1
+  killed    lib/commands/mcp.mjs:42  word: '100x' becomes 'mcp'. exit 1
+  killed    lib/commands/mcp.mjs:42  word: '100x' becomes 'install'. exit 1
+  killed    lib/commands/mcp.mjs:42  word: '100x' becomes 'string'. exit 1
+  killed    lib/commands/mcp.mjs:43  condition: JSON.stringify(next) === JSON.stringify(data) becomes true. exit 1
+  killed    lib/commands/mcp.mjs:43  condition: JSON.stringify(next) === JSON.stringify(data) becomes false. exit 1
+  killed    lib/commands/mcp.mjs:43  compare: === becomes !==. exit 1
+  killed    lib/commands/mcp.mjs:52  word: 'mcp' becomes 'utf8'. exit 1
+  killed    lib/commands/mcp.mjs:52  word: 'mcp' becomes 'object'. exit 1
+  killed    lib/commands/mcp.mjs:52  word: 'mcp' becomes 'null'. exit 1
+  killed    lib/commands/mcp.mjs:52  word: 'mcp' becomes '100x'. exit 1
+  killed    lib/commands/mcp.mjs:52  word: 'mcp' becomes 'install'. exit 1
+  killed    lib/commands/mcp.mjs:52  word: 'mcp' becomes 'string'. exit 1
+  killed    lib/commands/mcp.mjs:56  condition: argv[0] === 'install' becomes true. exit 1
+  killed    lib/commands/mcp.mjs:56  condition: argv[0] === 'install' becomes false. exit 1
+  killed    lib/commands/mcp.mjs:56  number: 0 becomes 1. exit 1
+  killed    lib/commands/mcp.mjs:56  compare: === becomes !==. exit 1
+  killed    lib/commands/mcp.mjs:56  word: 'install' becomes 'utf8'. exit 1
+  killed    lib/commands/mcp.mjs:56  word: 'install' becomes 'object'. exit 1
+  killed    lib/commands/mcp.mjs:56  word: 'install' becomes 'null'. exit 1
+  killed    lib/commands/mcp.mjs:56  word: 'install' becomes '100x'. exit 1
+  killed    lib/commands/mcp.mjs:56  word: 'install' becomes 'mcp'. exit 1
+  killed    lib/commands/mcp.mjs:56  word: 'install' becomes 'string'. exit 1
+  killed    lib/commands/mcp.mjs:57  number: 1 becomes 0. exit 1
+  killed    lib/commands/mcp.mjs:57  word: 'string' becomes 'utf8'. exit 1
+  killed    lib/commands/mcp.mjs:57  word: 'string' becomes 'object'. exit 1
+  killed    lib/commands/mcp.mjs:57  word: 'string' becomes 'null'. exit 1
+  killed    lib/commands/mcp.mjs:57  word: 'string' becomes '100x'. exit 1
+  killed    lib/commands/mcp.mjs:57  word: 'string' becomes 'mcp'. exit 1
+  killed    lib/commands/mcp.mjs:57  word: 'string' becomes 'install'. exit 1
+  killed    lib/commands/mcp.mjs:61  word: 'string' becomes 'utf8'. exit 1
+  killed    lib/commands/mcp.mjs:61  word: 'string' becomes 'object'. exit 1
+  killed    lib/commands/mcp.mjs:61  word: 'string' becomes 'null'. exit 1
+  killed    lib/commands/mcp.mjs:61  word: 'string' becomes '100x'. exit 1
+  killed    lib/commands/mcp.mjs:61  word: 'string' becomes 'mcp'. exit 1
+  killed    lib/commands/mcp.mjs:61  word: 'string' becomes 'install'. exit 1
+  killed    lib/commands/mcp.mjs:61  word: 'boolean' becomes 'utf8'. exit 1
+  killed    lib/commands/mcp.mjs:61  word: 'boolean' becomes 'object'. exit 1
+  killed    lib/commands/mcp.mjs:61  word: 'boolean' becomes 'null'. exit 1
+  killed    lib/commands/mcp.mjs:61  word: 'boolean' becomes '100x'. exit 1
+  killed    lib/commands/mcp.mjs:61  word: 'boolean' becomes 'mcp'. exit 1
+  killed    lib/commands/mcp.mjs:61  word: 'boolean' becomes 'install'. exit 1
+  survived  lib/commands/mcp.mjs:63  condition: values.config becomes true
+  killed    lib/commands/mcp.mjs:63  condition: values.config becomes false. exit 1
+  survived  lib/commands/mcp.mjs:64  number: 2 becomes 3
