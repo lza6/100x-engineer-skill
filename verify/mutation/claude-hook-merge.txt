@@ -1,0 +1,307 @@
+$ node verify/claude-hook.check.mjs all
+mutate claude-hook-merge
+files lib/claude-hook.mjs
+planted 242 edits, every one this command can make here.
+killed    196. The check failed on a planted defect.
+survived  46. The check passed with the defect in place.
+invalid   0. The edit left code that does not parse, so it was not run.
+score     196 of 242 caught of the defects that ran, 81%.
+
+survivors. Each is a defect the check did not notice.
+  lib/claude-hook.mjs:8  word: 'SessionStart' becomes 'object'
+  lib/claude-hook.mjs:8  word: 'SessionStart' becomes 'command'
+  lib/claude-hook.mjs:8  word: 'SessionStart' becomes 'invalid'
+  lib/claude-hook.mjs:8  word: 'SessionStart' becomes 'present'
+  lib/claude-hook.mjs:8  word: 'SessionStart' becomes 'added'
+  lib/claude-hook.mjs:8  word: 'SessionStart' becomes 'utf8'
+  lib/claude-hook.mjs:38  logic: && becomes ||
+  lib/claude-hook.mjs:38  logic: && becomes ||
+  lib/claude-hook.mjs:67  condition: !isObject(group) || !Array.isArray(group.hooks) becomes false
+  lib/claude-hook.mjs:67  operand: delete !isObject(group) ||
+  lib/claude-hook.mjs:67  operand: delete || !Array.isArray(group.hooks)
+  lib/claude-hook.mjs:67  logic: || becomes &&
+  lib/claude-hook.mjs:69  condition: kept.length === group.hooks.length becomes false
+  lib/claude-hook.mjs:83  condition: error.code === 'ENOENT' becomes true
+  lib/claude-hook.mjs:107  condition: merged.state === 'invalid' becomes false
+  lib/claude-hook.mjs:107  word: 'invalid' becomes 'SessionStart'
+  lib/claude-hook.mjs:107  word: 'invalid' becomes 'object'
+  lib/claude-hook.mjs:107  word: 'invalid' becomes 'command'
+  lib/claude-hook.mjs:107  word: 'invalid' becomes 'utf8'
+  lib/claude-hook.mjs:107  word: 'kept' becomes 'SessionStart'
+  lib/claude-hook.mjs:107  word: 'kept' becomes 'object'
+  lib/claude-hook.mjs:107  word: 'kept' becomes 'command'
+  lib/claude-hook.mjs:107  word: 'kept' becomes 'invalid'
+  lib/claude-hook.mjs:107  word: 'kept' becomes 'present'
+  lib/claude-hook.mjs:107  word: 'kept' becomes 'added'
+  lib/claude-hook.mjs:109  condition: !dryRun becomes true
+  lib/claude-hook.mjs:117  condition: fs.lstatSync(file).isSymbolicLink() becomes false
+  lib/claude-hook.mjs:117  boolean: false becomes true
+  lib/claude-hook.mjs:119  boolean: false becomes true
+  lib/claude-hook.mjs:122  logic: && becomes ||
+  lib/claude-hook.mjs:137  condition: stat.isSymbolicLink() becomes false
+  lib/claude-hook.mjs:139  condition: read.missing becomes false
+  lib/claude-hook.mjs:139  word: 'gone' becomes 'SessionStart'
+  lib/claude-hook.mjs:139  word: 'gone' becomes 'object'
+  lib/claude-hook.mjs:139  word: 'gone' becomes 'command'
+  lib/claude-hook.mjs:139  word: 'gone' becomes 'invalid'
+  lib/claude-hook.mjs:139  word: 'gone' becomes 'present'
+  lib/claude-hook.mjs:139  word: 'gone' becomes 'added'
+  lib/claude-hook.mjs:142  condition: !removed.removed becomes false
+  lib/claude-hook.mjs:142  word: 'gone' becomes 'SessionStart'
+  lib/claude-hook.mjs:142  word: 'gone' becomes 'object'
+  lib/claude-hook.mjs:142  word: 'gone' becomes 'command'
+  lib/claude-hook.mjs:142  word: 'gone' becomes 'invalid'
+  lib/claude-hook.mjs:142  word: 'gone' becomes 'present'
+  lib/claude-hook.mjs:142  word: 'gone' becomes 'added'
+  lib/claude-hook.mjs:144  condition: !dryRun becomes true
+
+next. Read each survivor: is it a gap in the check, or an edit that changes nothing? For a gap, add a case that fails with that defect in, then run this again. --min <percent> makes a lower score exit 1.
+
+What this cannot show. A survivor is a defect the check did not notice, or an edit that changes nothing a person could see (an equivalent defect). Only a reader can tell which.
+A count is about the defects planted and says nothing about the ones that were not.
+Edits are single and come from a fixed list, so a defect that needs two is not measured.
+The automatic edits read JavaScript and TypeScript. --edits takes a list of edits for any other language.
+
+every defect
+  survived  lib/claude-hook.mjs:8  word: 'SessionStart' becomes 'object'
+  survived  lib/claude-hook.mjs:8  word: 'SessionStart' becomes 'command'
+  survived  lib/claude-hook.mjs:8  word: 'SessionStart' becomes 'invalid'
+  survived  lib/claude-hook.mjs:8  word: 'SessionStart' becomes 'present'
+  survived  lib/claude-hook.mjs:8  word: 'SessionStart' becomes 'added'
+  survived  lib/claude-hook.mjs:8  word: 'SessionStart' becomes 'utf8'
+  killed    lib/claude-hook.mjs:30  compare: !== becomes ===. exit 1
+  killed    lib/claude-hook.mjs:30  logic: && becomes ||. exit 1
+  killed    lib/claude-hook.mjs:30  compare: === becomes !==. exit 1
+  killed    lib/claude-hook.mjs:30  word: 'object' becomes 'SessionStart'. exit 1
+  killed    lib/claude-hook.mjs:30  word: 'object' becomes 'command'. exit 1
+  killed    lib/claude-hook.mjs:30  word: 'object' becomes 'invalid'. exit 1
+  killed    lib/claude-hook.mjs:30  word: 'object' becomes 'present'. exit 1
+  killed    lib/claude-hook.mjs:30  word: 'object' becomes 'added'. exit 1
+  killed    lib/claude-hook.mjs:30  word: 'object' becomes 'utf8'. exit 1
+  killed    lib/claude-hook.mjs:30  logic: && becomes ||. exit 1
+  killed    lib/claude-hook.mjs:32  logic: && becomes ||. exit 1
+  killed    lib/claude-hook.mjs:32  compare: === becomes !==. exit 1
+  killed    lib/claude-hook.mjs:32  word: 'command' becomes 'SessionStart'. exit 1
+  killed    lib/claude-hook.mjs:32  word: 'command' becomes 'object'. exit 1
+  killed    lib/claude-hook.mjs:32  word: 'command' becomes 'invalid'. exit 1
+  killed    lib/claude-hook.mjs:32  word: 'command' becomes 'present'. exit 1
+  killed    lib/claude-hook.mjs:32  word: 'command' becomes 'added'. exit 1
+  killed    lib/claude-hook.mjs:32  word: 'command' becomes 'utf8'. exit 1
+  killed    lib/claude-hook.mjs:32  logic: && becomes ||. exit 1
+  killed    lib/claude-hook.mjs:32  compare: === becomes !==. exit 1
+  killed    lib/claude-hook.mjs:36  logic: && becomes ||. exit 1
+  killed    lib/claude-hook.mjs:37  condition: !Array.isArray(groups) becomes true. exit 1
+  killed    lib/claude-hook.mjs:37  condition: !Array.isArray(groups) becomes false. exit 1
+  killed    lib/claude-hook.mjs:37  boolean: false becomes true. exit 1
+  survived  lib/claude-hook.mjs:38  logic: && becomes ||
+  survived  lib/claude-hook.mjs:38  logic: && becomes ||
+  killed    lib/claude-hook.mjs:47  condition: !isObject(settings) becomes true. exit 1
+  killed    lib/claude-hook.mjs:47  condition: !isObject(settings) becomes false. exit 1
+  killed    lib/claude-hook.mjs:47  word: 'invalid' becomes 'SessionStart'. exit 1
+  killed    lib/claude-hook.mjs:47  word: 'invalid' becomes 'object'. exit 1
+  killed    lib/claude-hook.mjs:47  word: 'invalid' becomes 'command'. exit 1
+  killed    lib/claude-hook.mjs:47  word: 'invalid' becomes 'present'. exit 1
+  killed    lib/claude-hook.mjs:47  word: 'invalid' becomes 'added'. exit 1
+  killed    lib/claude-hook.mjs:47  word: 'invalid' becomes 'utf8'. exit 1
+  killed    lib/claude-hook.mjs:48  condition: hasHook(settings, command) becomes true. exit 1
+  killed    lib/claude-hook.mjs:48  condition: hasHook(settings, command) becomes false. exit 1
+  killed    lib/claude-hook.mjs:48  word: 'present' becomes 'SessionStart'. exit 1
+  killed    lib/claude-hook.mjs:48  word: 'present' becomes 'object'. exit 1
+  killed    lib/claude-hook.mjs:48  word: 'present' becomes 'command'. exit 1
+  killed    lib/claude-hook.mjs:48  word: 'present' becomes 'invalid'. exit 1
+  killed    lib/claude-hook.mjs:48  word: 'present' becomes 'added'. exit 1
+  killed    lib/claude-hook.mjs:48  word: 'present' becomes 'utf8'. exit 1
+  killed    lib/claude-hook.mjs:49  condition: settings.hooks !== undefined && !isObject(settings.hooks) becomes true. exit 1
+  killed    lib/claude-hook.mjs:49  condition: settings.hooks !== undefined && !isObject(settings.hooks) becomes false. exit 1
+  killed    lib/claude-hook.mjs:49  operand: delete settings.hooks !== undefined &&. exit 1
+  killed    lib/claude-hook.mjs:49  operand: delete && !isObject(settings.hooks). exit 1
+  killed    lib/claude-hook.mjs:49  compare: !== becomes ===. exit 1
+  killed    lib/claude-hook.mjs:49  logic: && becomes ||. exit 1
+  killed    lib/claude-hook.mjs:49  word: 'invalid' becomes 'SessionStart'. exit 1
+  killed    lib/claude-hook.mjs:49  word: 'invalid' becomes 'object'. exit 1
+  killed    lib/claude-hook.mjs:49  word: 'invalid' becomes 'command'. exit 1
+  killed    lib/claude-hook.mjs:49  word: 'invalid' becomes 'present'. exit 1
+  killed    lib/claude-hook.mjs:49  word: 'invalid' becomes 'added'. exit 1
+  killed    lib/claude-hook.mjs:49  word: 'invalid' becomes 'utf8'. exit 1
+  killed    lib/claude-hook.mjs:51  condition: groups !== undefined && !Array.isArray(groups) becomes true. exit 1
+  killed    lib/claude-hook.mjs:51  condition: groups !== undefined && !Array.isArray(groups) becomes false. exit 1
+  killed    lib/claude-hook.mjs:51  operand: delete groups !== undefined &&. exit 1
+  killed    lib/claude-hook.mjs:51  operand: delete && !Array.isArray(groups). exit 1
+  killed    lib/claude-hook.mjs:51  compare: !== becomes ===. exit 1
+  killed    lib/claude-hook.mjs:51  logic: && becomes ||. exit 1
+  killed    lib/claude-hook.mjs:51  word: 'invalid' becomes 'SessionStart'. exit 1
+  killed    lib/claude-hook.mjs:51  word: 'invalid' becomes 'object'. exit 1
+  killed    lib/claude-hook.mjs:51  word: 'invalid' becomes 'command'. exit 1
+  killed    lib/claude-hook.mjs:51  word: 'invalid' becomes 'present'. exit 1
+  killed    lib/claude-hook.mjs:51  word: 'invalid' becomes 'added'. exit 1
+  killed    lib/claude-hook.mjs:51  word: 'invalid' becomes 'utf8'. exit 1
+  killed    lib/claude-hook.mjs:55  word: 'command' becomes 'SessionStart'. exit 1
+  killed    lib/claude-hook.mjs:55  word: 'command' becomes 'object'. exit 1
+  killed    lib/claude-hook.mjs:55  word: 'command' becomes 'invalid'. exit 1
+  killed    lib/claude-hook.mjs:55  word: 'command' becomes 'present'. exit 1
+  killed    lib/claude-hook.mjs:55  word: 'command' becomes 'added'. exit 1
+  killed    lib/claude-hook.mjs:55  word: 'command' becomes 'utf8'. exit 1
+  killed    lib/claude-hook.mjs:56  word: 'added' becomes 'SessionStart'. exit 1
+  killed    lib/claude-hook.mjs:56  word: 'added' becomes 'object'. exit 1
+  killed    lib/claude-hook.mjs:56  word: 'added' becomes 'command'. exit 1
+  killed    lib/claude-hook.mjs:56  word: 'added' becomes 'invalid'. exit 1
+  killed    lib/claude-hook.mjs:56  word: 'added' becomes 'present'. exit 1
+  killed    lib/claude-hook.mjs:56  word: 'added' becomes 'utf8'. exit 1
+  killed    lib/claude-hook.mjs:64  condition: !hasHook(settings, command) becomes true. exit 1
+  killed    lib/claude-hook.mjs:64  condition: !hasHook(settings, command) becomes false. exit 1
+  killed    lib/claude-hook.mjs:64  boolean: false becomes true. exit 1
+  killed    lib/claude-hook.mjs:67  condition: !isObject(group) || !Array.isArray(group.hooks) becomes true. exit 1
+  survived  lib/claude-hook.mjs:67  condition: !isObject(group) || !Array.isArray(group.hooks) becomes false
+  survived  lib/claude-hook.mjs:67  operand: delete !isObject(group) ||
+  survived  lib/claude-hook.mjs:67  operand: delete || !Array.isArray(group.hooks)
+  survived  lib/claude-hook.mjs:67  logic: || becomes &&
+  killed    lib/claude-hook.mjs:69  condition: kept.length === group.hooks.length becomes true. exit 1
+  survived  lib/claude-hook.mjs:69  condition: kept.length === group.hooks.length becomes false
+  killed    lib/claude-hook.mjs:69  compare: === becomes !==. exit 1
+  killed    lib/claude-hook.mjs:72  condition: copied.hooks[EVENT].length === 0 && !prior.sessionStart becomes true. exit 1
+  killed    lib/claude-hook.mjs:72  condition: copied.hooks[EVENT].length === 0 && !prior.sessionStart becomes false. exit 1
+  killed    lib/claude-hook.mjs:72  operand: delete copied.hooks[EVENT].length === 0 &&. exit 1
+  killed    lib/claude-hook.mjs:72  operand: delete && !prior.sessionStart. exit 1
+  killed    lib/claude-hook.mjs:72  compare: === becomes !==. exit 1
+  killed    lib/claude-hook.mjs:72  number: 0 becomes 1. exit 1
+  killed    lib/claude-hook.mjs:72  logic: && becomes ||. exit 1
+  killed    lib/claude-hook.mjs:73  condition: Object.keys(copied.hooks).length === 0 && !prior.hooks becomes true. exit 1
+  killed    lib/claude-hook.mjs:73  condition: Object.keys(copied.hooks).length === 0 && !prior.hooks becomes false. exit 1
+  killed    lib/claude-hook.mjs:73  operand: delete Object.keys(copied.hooks).length === 0 &&. exit 1
+  killed    lib/claude-hook.mjs:73  operand: delete && !prior.hooks. exit 1
+  killed    lib/claude-hook.mjs:73  compare: === becomes !==. exit 1
+  killed    lib/claude-hook.mjs:73  number: 0 becomes 1. exit 1
+  killed    lib/claude-hook.mjs:73  logic: && becomes ||. exit 1
+  killed    lib/claude-hook.mjs:74  boolean: true becomes false. exit 1
+  killed    lib/claude-hook.mjs:81  word: 'utf8' becomes 'SessionStart'. exit 1
+  killed    lib/claude-hook.mjs:81  word: 'utf8' becomes 'object'. exit 1
+  killed    lib/claude-hook.mjs:81  word: 'utf8' becomes 'command'. exit 1
+  killed    lib/claude-hook.mjs:81  word: 'utf8' becomes 'invalid'. exit 1
+  killed    lib/claude-hook.mjs:81  word: 'utf8' becomes 'present'. exit 1
+  killed    lib/claude-hook.mjs:81  word: 'utf8' becomes 'added'. exit 1
+  survived  lib/claude-hook.mjs:83  condition: error.code === 'ENOENT' becomes true
+  killed    lib/claude-hook.mjs:83  condition: error.code === 'ENOENT' becomes false. exit 1
+  killed    lib/claude-hook.mjs:83  compare: === becomes !==. exit 1
+  killed    lib/claude-hook.mjs:83  word: 'ENOENT' becomes 'SessionStart'. exit 1
+  killed    lib/claude-hook.mjs:83  word: 'ENOENT' becomes 'object'. exit 1
+  killed    lib/claude-hook.mjs:83  word: 'ENOENT' becomes 'command'. exit 1
+  killed    lib/claude-hook.mjs:83  word: 'ENOENT' becomes 'invalid'. exit 1
+  killed    lib/claude-hook.mjs:83  word: 'ENOENT' becomes 'present'. exit 1
+  killed    lib/claude-hook.mjs:83  word: 'ENOENT' becomes 'added'. exit 1
+  killed    lib/claude-hook.mjs:83  boolean: true becomes false. exit 1
+  killed    lib/claude-hook.mjs:98  boolean: false becomes true. exit 1
+  killed    lib/claude-hook.mjs:103  condition: stat?.isSymbolicLink() becomes true. exit 1
+  killed    lib/claude-hook.mjs:103  condition: stat?.isSymbolicLink() becomes false. exit 1
+  killed    lib/claude-hook.mjs:103  word: 'kept' becomes 'SessionStart'. exit 1
+  killed    lib/claude-hook.mjs:103  word: 'kept' becomes 'object'. exit 1
+  killed    lib/claude-hook.mjs:103  word: 'kept' becomes 'command'. exit 1
+  killed    lib/claude-hook.mjs:103  word: 'kept' becomes 'invalid'. exit 1
+  killed    lib/claude-hook.mjs:103  word: 'kept' becomes 'present'. exit 1
+  killed    lib/claude-hook.mjs:103  word: 'kept' becomes 'added'. exit 1
+  killed    lib/claude-hook.mjs:105  condition: read.invalid becomes true. exit 1
+  killed    lib/claude-hook.mjs:105  condition: read.invalid becomes false. exit 1
+  killed    lib/claude-hook.mjs:105  word: 'kept' becomes 'SessionStart'. exit 1
+  killed    lib/claude-hook.mjs:105  word: 'kept' becomes 'object'. exit 1
+  killed    lib/claude-hook.mjs:105  word: 'kept' becomes 'command'. exit 1
+  killed    lib/claude-hook.mjs:105  word: 'kept' becomes 'invalid'. exit 1
+  killed    lib/claude-hook.mjs:105  word: 'kept' becomes 'present'. exit 1
+  killed    lib/claude-hook.mjs:105  word: 'kept' becomes 'added'. exit 1
+  killed    lib/claude-hook.mjs:107  condition: merged.state === 'invalid' becomes true. exit 1
+  survived  lib/claude-hook.mjs:107  condition: merged.state === 'invalid' becomes false
+  killed    lib/claude-hook.mjs:107  compare: === becomes !==. exit 1
+  survived  lib/claude-hook.mjs:107  word: 'invalid' becomes 'SessionStart'
+  survived  lib/claude-hook.mjs:107  word: 'invalid' becomes 'object'
+  survived  lib/claude-hook.mjs:107  word: 'invalid' becomes 'command'
+  killed    lib/claude-hook.mjs:107  word: 'invalid' becomes 'present'. exit 1
+  killed    lib/claude-hook.mjs:107  word: 'invalid' becomes 'added'. exit 1
+  survived  lib/claude-hook.mjs:107  word: 'invalid' becomes 'utf8'
+  survived  lib/claude-hook.mjs:107  word: 'kept' becomes 'SessionStart'
+  survived  lib/claude-hook.mjs:107  word: 'kept' becomes 'object'
+  survived  lib/claude-hook.mjs:107  word: 'kept' becomes 'command'
+  survived  lib/claude-hook.mjs:107  word: 'kept' becomes 'invalid'
+  survived  lib/claude-hook.mjs:107  word: 'kept' becomes 'present'
+  survived  lib/claude-hook.mjs:107  word: 'kept' becomes 'added'
+  killed    lib/claude-hook.mjs:108  condition: merged.state === 'present' becomes true. exit 1
+  killed    lib/claude-hook.mjs:108  condition: merged.state === 'present' becomes false. exit 1
+  killed    lib/claude-hook.mjs:108  compare: === becomes !==. exit 1
+  killed    lib/claude-hook.mjs:108  word: 'present' becomes 'SessionStart'. exit 1
+  killed    lib/claude-hook.mjs:108  word: 'present' becomes 'object'. exit 1
+  killed    lib/claude-hook.mjs:108  word: 'present' becomes 'command'. exit 1
+  killed    lib/claude-hook.mjs:108  word: 'present' becomes 'invalid'. exit 1
+  killed    lib/claude-hook.mjs:108  word: 'present' becomes 'added'. exit 1
+  killed    lib/claude-hook.mjs:108  word: 'present' becomes 'utf8'. exit 1
+  killed    lib/claude-hook.mjs:108  word: 'present' becomes 'SessionStart'. exit 1
+  killed    lib/claude-hook.mjs:108  word: 'present' becomes 'object'. exit 1
+  killed    lib/claude-hook.mjs:108  word: 'present' becomes 'command'. exit 1
+  killed    lib/claude-hook.mjs:108  word: 'present' becomes 'invalid'. exit 1
+  killed    lib/claude-hook.mjs:108  word: 'present' becomes 'added'. exit 1
+  killed    lib/claude-hook.mjs:108  word: 'present' becomes 'utf8'. exit 1
+  survived  lib/claude-hook.mjs:109  condition: !dryRun becomes true
+  killed    lib/claude-hook.mjs:109  condition: !dryRun becomes false. exit 1
+  killed    lib/claude-hook.mjs:110  word: 'added' becomes 'SessionStart'. exit 1
+  killed    lib/claude-hook.mjs:110  word: 'added' becomes 'object'. exit 1
+  killed    lib/claude-hook.mjs:110  word: 'added' becomes 'command'. exit 1
+  killed    lib/claude-hook.mjs:110  word: 'added' becomes 'invalid'. exit 1
+  killed    lib/claude-hook.mjs:110  word: 'added' becomes 'present'. exit 1
+  killed    lib/claude-hook.mjs:110  word: 'added' becomes 'utf8'. exit 1
+  killed    lib/claude-hook.mjs:117  condition: fs.lstatSync(file).isSymbolicLink() becomes true. exit 1
+  survived  lib/claude-hook.mjs:117  condition: fs.lstatSync(file).isSymbolicLink() becomes false
+  survived  lib/claude-hook.mjs:117  boolean: false becomes true
+  survived  lib/claude-hook.mjs:119  boolean: false becomes true
+  killed    lib/claude-hook.mjs:122  logic: && becomes ||. exit 1
+  survived  lib/claude-hook.mjs:122  logic: && becomes ||
+  killed    lib/claude-hook.mjs:131  boolean: false becomes true. exit 1
+  killed    lib/claude-hook.mjs:131  boolean: false becomes true. exit 1
+  killed    lib/claude-hook.mjs:136  condition: !stat becomes true. exit 1
+  killed    lib/claude-hook.mjs:136  condition: !stat becomes false. exit 1
+  killed    lib/claude-hook.mjs:136  word: 'gone' becomes 'SessionStart'. exit 1
+  killed    lib/claude-hook.mjs:136  word: 'gone' becomes 'object'. exit 1
+  killed    lib/claude-hook.mjs:136  word: 'gone' becomes 'command'. exit 1
+  killed    lib/claude-hook.mjs:136  word: 'gone' becomes 'invalid'. exit 1
+  killed    lib/claude-hook.mjs:136  word: 'gone' becomes 'present'. exit 1
+  killed    lib/claude-hook.mjs:136  word: 'gone' becomes 'added'. exit 1
+  killed    lib/claude-hook.mjs:137  condition: stat.isSymbolicLink() becomes true. exit 1
+  survived  lib/claude-hook.mjs:137  condition: stat.isSymbolicLink() becomes false
+  killed    lib/claude-hook.mjs:137  word: 'kept' becomes 'SessionStart'. exit 1
+  killed    lib/claude-hook.mjs:137  word: 'kept' becomes 'object'. exit 1
+  killed    lib/claude-hook.mjs:137  word: 'kept' becomes 'command'. exit 1
+  killed    lib/claude-hook.mjs:137  word: 'kept' becomes 'invalid'. exit 1
+  killed    lib/claude-hook.mjs:137  word: 'kept' becomes 'present'. exit 1
+  killed    lib/claude-hook.mjs:137  word: 'kept' becomes 'added'. exit 1
+  killed    lib/claude-hook.mjs:139  condition: read.missing becomes true. exit 1
+  survived  lib/claude-hook.mjs:139  condition: read.missing becomes false
+  survived  lib/claude-hook.mjs:139  word: 'gone' becomes 'SessionStart'
+  survived  lib/claude-hook.mjs:139  word: 'gone' becomes 'object'
+  survived  lib/claude-hook.mjs:139  word: 'gone' becomes 'command'
+  survived  lib/claude-hook.mjs:139  word: 'gone' becomes 'invalid'
+  survived  lib/claude-hook.mjs:139  word: 'gone' becomes 'present'
+  survived  lib/claude-hook.mjs:139  word: 'gone' becomes 'added'
+  killed    lib/claude-hook.mjs:140  condition: read.invalid becomes true. exit 1
+  killed    lib/claude-hook.mjs:140  condition: read.invalid becomes false. exit 1
+  killed    lib/claude-hook.mjs:140  word: 'kept' becomes 'SessionStart'. exit 1
+  killed    lib/claude-hook.mjs:140  word: 'kept' becomes 'object'. exit 1
+  killed    lib/claude-hook.mjs:140  word: 'kept' becomes 'command'. exit 1
+  killed    lib/claude-hook.mjs:140  word: 'kept' becomes 'invalid'. exit 1
+  killed    lib/claude-hook.mjs:140  word: 'kept' becomes 'present'. exit 1
+  killed    lib/claude-hook.mjs:140  word: 'kept' becomes 'added'. exit 1
+  killed    lib/claude-hook.mjs:142  condition: !removed.removed becomes true. exit 1
+  survived  lib/claude-hook.mjs:142  condition: !removed.removed becomes false
+  survived  lib/claude-hook.mjs:142  word: 'gone' becomes 'SessionStart'
+  survived  lib/claude-hook.mjs:142  word: 'gone' becomes 'object'
+  survived  lib/claude-hook.mjs:142  word: 'gone' becomes 'command'
+  survived  lib/claude-hook.mjs:142  word: 'gone' becomes 'invalid'
+  survived  lib/claude-hook.mjs:142  word: 'gone' becomes 'present'
+  survived  lib/claude-hook.mjs:142  word: 'gone' becomes 'added'
+  killed    lib/claude-hook.mjs:143  logic: && becomes ||. exit 1
+  killed    lib/claude-hook.mjs:143  compare: === becomes !==. exit 1
+  killed    lib/claude-hook.mjs:143  number: 0 becomes 1. exit 1
+  survived  lib/claude-hook.mjs:144  condition: !dryRun becomes true
+  killed    lib/claude-hook.mjs:144  condition: !dryRun becomes false. exit 1
+  killed    lib/claude-hook.mjs:145  condition: emptied becomes true. exit 1
+  killed    lib/claude-hook.mjs:145  condition: emptied becomes false. exit 1
+  killed    lib/claude-hook.mjs:148  word: 'removed' becomes 'SessionStart'. exit 1
+  killed    lib/claude-hook.mjs:148  word: 'removed' becomes 'object'. exit 1
+  killed    lib/claude-hook.mjs:148  word: 'removed' becomes 'command'. exit 1
+  killed    lib/claude-hook.mjs:148  word: 'removed' becomes 'invalid'. exit 1
+  killed    lib/claude-hook.mjs:148  word: 'removed' becomes 'present'. exit 1
+  killed    lib/claude-hook.mjs:148  word: 'removed' becomes 'added'. exit 1

@@ -19,12 +19,13 @@
 ./scripts/install.sh
 ```
 
-安装器只创建符号链接、几个小文件以及容纳它们的文件夹，别的什么都不做。它绝不会沿着途中遇到的符号链接写入。
+安装器只创建符号链接、几个小文件以及容纳它们的文件夹，别的什么都不做。它绝不会沿着途中遇到的符号链接写入。唯一的例外是 `--also claude`：它还会在 `~/.claude/settings.json` 里加一条 SessionStart 钩子（见下）。
 
-- `~/.100x/`，其中 `bin/` 里是 CLI 链接，还有 `repo`（本检出所处的位置）、`config.json`、`profile.md`，以及一份记录它创建了什么的文件（`install.json`）。
+- `~/.100x/`，其中 `bin/` 里是 CLI 链接，还有 `repo`（本检出所处的位置）、`config.json`、`profile.md`、`session-start.mjs`（`--also claude` 写入的路由脚本），以及一份记录它创建了什么的文件（`install.json`）。
 - `~/.local/bin/100x`，这样只要某个 shell 的 PATH 里有该目录，`100x` 就能用。
 - 在 `~/.agents/skills` 中为每个技能创建一个链接：`100x` 及其模式 `100x-cook`、`100x-mockup`、`100x-wrapup`、`100x-overnight`、`100x-report`、`100x-setup`、`100x-continue`、`100x-judge`、`100x-grind`、`100x-solo`、`100x-status`、`100x-adhd`。有 23 个应用会读取该文件夹。其余 49 个各有自己的文件夹，`--also <id>` 会为其建立链接，比如 `--also claude` 或 `--also devin`。`--also all` 会为本机上拥有文件夹的每个应用建立链接，当你使用不止一个应用时，这是捷径。安装器会列出它找到的应用，并打印能触达它们的命令。每个应用、其文件夹及调用形式见 [harnesses.md](harnesses.md)。其他任何应用则使用它读取的文件夹：`--also-dir <folder>`。对于只打开仓库、从不打开你主目录的智能体，`100x install --project` 会把技能复制到 `<dir>/.agents/skills`，而 `--project --project-apps claude` 还会把它们复制到该应用在那里读取的文件夹。
 - 还有一个链接，给帮手技能 `unslop-text`。它指向 `vendor/` 中固定版本的那份副本，运行时会以 `100x text` 的形式使用它。你自行创建、指向自己副本的链接会保留，除非传入 `--force`。传入 `--unslop-text <dir>` 可链接一个检出，`--no-unslop` 则跳过它。较旧的安装如果链接了 `unslop-design`，在你下次运行安装器时会失去该链接，并恢复你之前自己做过的那个链接。
+- 用 `--also claude`（或 `--also all` 找到了 `~/.claude`）链接 Claude Code 自己的技能文件夹时，安装器还会在 `~/.claude/settings.json` 的 `hooks.SessionStart` 下加一条钩子：每个新会话开始时运行 `node ~/.100x/session-start.mjs`，打印一段说明，让模型在给任务时先调用 `100x` 技能。你已有的设置与钩子原样保留，再跑一次不会重复添加；`100x install --uninstall` 只移除这一条，文件是这个安装创建且已空时连文件一起删。`settings.json` 是符号链接、不是 JSON 或形状不符时，安装器原样保留它，并在输出里打一行 `hook kept` 说明原因。技能文件夹没能链接成功（被文件挡住或链接冲突）时不加钩子。
 
 可以随时再次运行。对已经正确的项，它会报告 `unchanged`。它从不替换真实的文件夹或文件，只有在传入 `--force` 时才会替换指向别处的链接。在本仓库中执行 `git pull` 即可更新安装，因为一切都是链接。
 
@@ -96,7 +97,7 @@ gh attestation verify 100x-engineer-skill-<version>.tgz \
 
 若要更新，从较新的发布包运行 `100x install --copy`。副本会被就地替换，而指向 `~/.100x/pkg` 的链接不会改变。用同一个包再次运行，所有项都会报告 `unchanged`。你在 `~/.100x/pkg` 内编辑过的文件在下一次更新后会消失。把你自己的改动保存在 `~/.100x/config.json` 和 `~/.100x/profile.md` 中，更新会保留它们；或者从克隆安装，那样你可以自行编辑并 `git pull`。
 
-若要移除，运行 `100x install --uninstall`。它会删除副本，如果 `~/.100x` 是该安装创建的，也会删掉该文件夹。不是由该安装创建的 `pkg` 会被保留。
+若要移除，运行 `100x install --uninstall`。它会删除副本，如果 `~/.100x` 是该安装创建的，也会删掉该文件夹。不是由该安装创建的 `pkg` 会被保留。安装器加进 `~/.claude/settings.json` 的 SessionStart 钩子与 `~/.100x/session-start.mjs` 也会在 `--uninstall` 时移除，设置文件里的其它内容原样不动。
 
 由较早的 `npx` 运行所做的安装会链接到 npm 的缓存本身。`100x doctor` 会指出这一点（`npx cache`，一个警告），而 `100x install --copy --force` 会把它迁移到副本。如果不带 `--force`，安装器会保留这些链接，就像对待任何指向别处的链接一样，并会显示 `Not finished`。`100x install --uninstall` 不会把指向缓存的链接还回来。
 
