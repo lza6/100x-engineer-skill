@@ -4,7 +4,7 @@
 
 ## 技能内部
 
-`skills/100x/` 放着路由器与流水线。`SKILL.md` 是路由器，`references/` 存放各阶段指南以及每次运行共享的两个帮手 `must-not-break.md` 与 `watchdog.md`，`assets/` 存放可运行的测试模板。其余每个模式都是紧邻它的文件夹，各自带有 `SKILL.md`：`100x-cook`、`100x-mockup`、`100x-wrapup`、`100x-overnight`、`100x-report`、`100x-setup`、`100x-continue`、`100x-judge`、`100x-grind`、`100x-solo`、`100x-status`、`100x-adhd`。它们通过 `100x ref <name>` 读取共享内容。你从不打开这些，智能体才会。
+`skills/100x/` 放着路由器与流水线。`SKILL.md` 是路由器，`references/` 存放各阶段指南以及每次运行共享的两个帮手 `must-not-break.md` 与 `watchdog.md`，`assets/` 存放可运行的测试模板。其余每个模式都是紧邻它的文件夹，各自带有 `SKILL.md`：`100x-cook`、`100x-mockup`、`100x-wrapup`、`100x-overnight`、`100x-report`、`100x-setup`、`100x-continue`、`100x-judge`、`100x-grind`、`100x-solo`、`100x-status`、`100x-adhd`、`100x-audit`。它们通过 `100x ref <name>` 读取共享内容。你从不打开这些，智能体才会。
 
 每个技能都遵循 [Agent Skills 规范](https://agentskills.io/specification)，即 Claude Code、Codex、Cursor、Pi 和 `skills` 工具加载的 `SKILL.md` 格式：一个包含 `name` 和 `description` 的 `SKILL.md`，之后是 `license`、`compatibility` 和 `metadata`，长指南放在 `references/`，可运行文件放在 `assets/`。license、compatibility 语句和 metadata 来自 `package.json`：`node scripts/stamp-skills.mjs` 把它们写入十三个文件，当有一个不一致时 `100x validate` 会失败。
 

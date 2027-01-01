@@ -40,8 +40,9 @@ Messages to the owner follow `100x ref voice`: the answer first, one idea per li
    - Keep `.100x/STATE.md` true, with the next ask in `Next:`. A cook outlives a context window, and `100x-continue` picks it up from that file.
 6. Polish and the one thing that must not break, stages 4 and 5 of the `100x` skill. Look at the empty, wrong and failed states as hard as at the pretty one.
 7. The stranger test, before the first judge. Copy the project as git has it into an empty folder, follow the README word for word, and do the main job in the real build. Whatever you had to know and the README did not say is a bug.
-8. Judge, fix, judge again. Follow steps 4 to 8 of the `100x-grind` skill: a fresh judge each round, until `100x triage` says Green light, Stalled or Round limit. Add this to Judge focus in `project.md` first: "Could a stranger use this today with nobody to help? What would they get stuck on?" A finding that shows a gap in the product list becomes a new ask.
-9. Finish as the `100x` skill says, and turn the grind off as step 6 of `100x-grind` says. Nothing goes live unless the owner said so in words.
+8. Security audit, before the first judge. Run the `100x-audit` skill over the product, with no scope: plan the units, hunt each one, `100x audit check`, the verifier through `100x review-call --audit`, then `100x audit report`. Fix every confirmed finding at its cause, like a judge finding; an unclear one is the owner's to answer and is named in the audit reply. A confirmed finding that shows a gap in the product list becomes a new ask. The judge rounds then re-check the fixes.
+9. Judge, fix, judge again. Follow steps 4 to 8 of the `100x-grind` skill: a fresh judge each round, until `100x triage` says Green light, Stalled or Round limit. Add this to Judge focus in `project.md` first: "Could a stranger use this today with nobody to help? What would they get stuck on?" A finding that shows a gap in the product list becomes a new ask.
+10. Finish as the `100x` skill says, and turn the grind off as step 6 of `100x-grind` says. Nothing goes live unless the owner said so in words.
 
 ## When something only the owner has is missing
 

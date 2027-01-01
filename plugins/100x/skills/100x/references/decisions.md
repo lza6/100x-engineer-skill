@@ -5,7 +5,7 @@
 | Column | Holds |
 |---|---|
 | ts | added for you |
-| phase | `start`, `frame`, `core`, `pivot`, `build`, `depth`, `polish`, `round`, `must-not-break`, `review`, `ship`, `ops`, `resume`, `cut`, `done` |
+| phase | `start`, `frame`, `core`, `pivot`, `build`, `depth`, `polish`, `round`, `must-not-break`, `review`, `audit`, `ship`, `ops`, `resume`, `cut`, `done` |
 | decision | what you chose, in one sentence |
 | why | the reasoning, in one sentence |
 | evidence | how you know. A command, a count, a screenshot path, or the word `guess`. Start with `measured.`, `inferred.` or `guess.` |

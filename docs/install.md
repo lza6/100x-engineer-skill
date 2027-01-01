@@ -23,7 +23,7 @@
 
 - `~/.100x/`，其中 `bin/` 里是 CLI 链接，还有 `repo`（本检出所处的位置）、`config.json`、`profile.md`，以及一份记录它创建了什么的文件（`install.json`）。
 - `~/.local/bin/100x`，这样只要某个 shell 的 PATH 里有该目录，`100x` 就能用。
-- 在 `~/.agents/skills` 中为每个技能创建一个链接：`100x` 及其模式 `100x-cook`、`100x-mockup`、`100x-wrapup`、`100x-overnight`、`100x-report`、`100x-setup`、`100x-continue`、`100x-judge`、`100x-grind`、`100x-solo`、`100x-status`、`100x-adhd`。有 23 个应用会读取该文件夹。其余 49 个各有自己的文件夹，`--also <id>` 会为其建立链接，比如 `--also claude` 或 `--also devin`。`--also all` 会为本机上拥有文件夹的每个应用建立链接，当你使用不止一个应用时，这是捷径。安装器会列出它找到的应用，并打印能触达它们的命令。每个应用、其文件夹及调用形式见 [harnesses.md](harnesses.md)。其他任何应用则使用它读取的文件夹：`--also-dir <folder>`。对于只打开仓库、从不打开你主目录的智能体，`100x install --project` 会把技能复制到 `<dir>/.agents/skills`，而 `--project --project-apps claude` 还会把它们复制到该应用在那里读取的文件夹。
+- 在 `~/.agents/skills` 中为每个技能创建一个链接：`100x` 及其模式 `100x-cook`、`100x-mockup`、`100x-wrapup`、`100x-overnight`、`100x-report`、`100x-setup`、`100x-continue`、`100x-judge`、`100x-grind`、`100x-solo`、`100x-status`、`100x-adhd`、`100x-audit`。有 23 个应用会读取该文件夹。其余 49 个各有自己的文件夹，`--also <id>` 会为其建立链接，比如 `--also claude` 或 `--also devin`。`--also all` 会为本机上拥有文件夹的每个应用建立链接，当你使用不止一个应用时，这是捷径。安装器会列出它找到的应用，并打印能触达它们的命令。每个应用、其文件夹及调用形式见 [harnesses.md](harnesses.md)。其他任何应用则使用它读取的文件夹：`--also-dir <folder>`。对于只打开仓库、从不打开你主目录的智能体，`100x install --project` 会把技能复制到 `<dir>/.agents/skills`，而 `--project --project-apps claude` 还会把它们复制到该应用在那里读取的文件夹。
 - 还有一个链接，给帮手技能 `unslop-text`。它指向 `vendor/` 中固定版本的那份副本，运行时会以 `100x text` 的形式使用它。你自行创建、指向自己副本的链接会保留，除非传入 `--force`。传入 `--unslop-text <dir>` 可链接一个检出，`--no-unslop` 则跳过它。较旧的安装如果链接了 `unslop-design`，在你下次运行安装器时会失去该链接，并恢复你之前自己做过的那个链接。
 
 可以随时再次运行。对已经正确的项，它会报告 `unchanged`。它从不替换真实的文件夹或文件，只有在传入 `--force` 时才会替换指向别处的链接。在本仓库中执行 `git pull` 即可更新安装，因为一切都是链接。
