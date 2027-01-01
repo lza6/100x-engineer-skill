@@ -10,6 +10,7 @@
 | 首屏 CSS | 10,467 bytes | 同上 |
 | three 加载 | 仅 window load 后 + requestIdleCallback；实测 loadAt ~103–285ms → threeAt ~160–382ms | verify-e2e 断言 `threeAt > loadAt` |
 | 压测（20 并发 × 5s，本地静态） | 3193 QPS / p95 11.31ms（空载）；2869/13.51；720/51.1（机器忙）；gate errors 0 && p95≤100ms | `evidence/verify-load.txt` |
+| 压测（20 并发 × 5s，2027-01-01 合并收尾轮） | 1992 QPS / p95 17.15ms / p99 21.41ms / 0 err（并行会话在跑，机器较忙）；gate ok | 本轮 verify-load 输出 |
 | Lighthouse（4 targets） | a11y 100 / SEO 100 / best-practices 100 / perf 90–100；LCP 0.76–1.33s；CLS 0；TBT 0–202ms | `evidence/lighthouse.json`（v2.1 时点） |
 | npm audit | 0 vulnerabilities（astro 7.5.3 + overrides） | `evidence/npm-audit.txt` |
 
@@ -101,3 +102,20 @@ explorer 子代理 1 轮（WebSearch/WebFetch），7 条。本轮只记录（不
 | 9 | （顺带发现）ci.yml 未跑 validate-spec.mjs / release-check.mjs | 本地 grep | 恢复 Actions 后补进 ci-green | S · 低 | — | backlog（等 Actions） |
 
 - 结论：除第 3 条已实跑取证外无改动；无本轮可顺手执行的低风险项。
+
+## 2027-01-01 · 研究 backlog 第 5 轮（01-01 合并收尾轮，explorer 子代理 8 条）
+
+> 主控评估：收尾轮不扩改动面，全部只读记录。explorer 实跑取证两条：`claude plugin validate --profile directory --strict ./plugins/100x` → "Validation passed" exit 0（本机 Claude Code 2.1.358）；`gh api repos/lza6/100x-engineer-skill/rulesets` → 空、`branches/main/protection` 404、`delete_branch_on_merge=false`。
+
+| # | 实践 | 来源 | 适用性 / 收益 | 成本 · 风险 | 验证方式 | 结果 |
+|---|---|---|---|---|---|---|
+| 1 | `claude plugin validate --profile directory --strict ./plugins/100x` 接入 `npm run trust`（PATH 无 claude 记 SKIPPED） | code.claude.com plugins-reference / cli-reference | 现在只是 contributing 里的手工步骤；trust 只有 skill-lint / audit-status / scorecard 三步 | S · 低（只读；CI 镜像无 claude 自然 skipped） | 实跑 exit 0（已验）；删 manifest 一个路径应 exit 1 | backlog（建议首选） |
+| 2 | 官方 `claude plugin eval`：为 plugins/100x 建 evals 用例（Skill 触发 grader / regex / llm），有无插件对照看 Δ | code.claude.com plugin-evals | evals/agentic 只有无模型隐藏检查自测；"13 个技能是否被自然触发"从未量化 | M–L · 中（真实模型额度；默认阈值 1.0 易抖） | `--case <name> --runs 1 --ablation none` 单例试水 | backlog（天花板最高；需模型额度） |
+| 3 | `.npmrc` 供应链护栏：`ignore-scripts=true`（今天可用）+ `min-release-age=7`（npm 11.21+） | docs.npmjs.com npm config v11 | 仓库无 .npmrc；CI 用 `npm ci --ignore-scripts` 但本机 `npm install` 会跑 devDependency 脚本 | S · 中（刚升级的锁版本会被拦需 exclude；本机 npm 11.6.4 尚无该键） | `npm config get min-release-age`；`npm ci` 通过 | backlog |
+| 4 | `core.hooksPath=.githooks` + pre-push 跑 `skill-lint` + `validate --prose` | git-scm githooks | Actions 禁期 push 不触发任何检查；两个秒级只读脚本兜底 | S · 低-中（push 慢几秒；`--no-verify` 可绕，目标是防忘） | 改坏技能文本 push 被拦 exit 1；恢复通过 | backlog（建议首选） |
+| 5 | `bin/100x.mjs` 入口调 `module.enableCompileCache()`（Node 22.8+ 需 typeof 判断） | nodejs.org node:module | 94 个测试文件约 1150 个测试反复 spawn CLI，每次冷解析 lib/*.mjs | S · 低（1–2 行，不写仓库；coverage 开启时自动失效） | 计时 `node bin/100x.mjs --version` 前后；test:fast 用时对比 | backlog |
+| 6 | main 分支 ruleset（禁删除、禁强推、非 fast-forward 拒绝）+ `delete_branch_on_merge=true` | docs.github.com rulesets | 实测 rulesets 空、main protection 404、delete_branch_on_merge=false；禁删/禁强推不依赖 Actions，"必需状态检查"在禁期无用 | S · 低（owner 仓库设置；不挡正常直推） | `gh api repos/lza6/100x-engineer-skill/rulesets --jq '.[].name'` 非空 | backlog（需 owner 在 GitHub 设置） |
+| 7 | 根 `plugin.json` 按 agent-plugins.org schema 1.0.0 校验（vendor schema 进 fixture 离线校验） | agent-plugins.org | 根清单已声明 `$schema`；`test/manifest-versions.test.mjs` 只比对版本号无字段级校验 | S · 低（标准年轻，字段可能变） | 校验通过；改 `author` 为字符串应失败 | backlog |
+| 8 | `.github/dependabot.yml` 显式 `cooldown:`（default-days / semver-major-days） | docs.github.com dependabot options | 4 个 ecosystem 均未写；默认已有 3 天 cooldown，边际收益低 | S · 低 | 下次 dependabot PR 创建时间 ≥ 设定天数 | backlog（低优先） |
+
+- 结论：全部记 backlog（收尾轮不扩改动面）；explorer 排序：先 #1、#4（S 成本零外部依赖），#5 次之，#2 天花板最高但要模型额度。停止条件：到达轮次上限（1 轮）。

@@ -72,3 +72,19 @@
 | site build + verify-static | `cd site && npm run build && node scripts/verify-static.mjs` | 41 html / 40 routes / ok（node_modules 被清后 npm ci 重装） | 本轮输出 |
 | verify-online | `node site/scripts/verify-online.mjs`（gh-pages c44ba4b 后） | 59/59 | 本轮输出 |
 | release download | `gh release download v0.2.3` → sha256sum | 567309bc… = pin | 本轮输出 |
+
+## 2027-01-01 · 01-01 四波合并收尾（终极主控提示词轮）
+
+| 项 | 命令 | 结果 | 证据 |
+|---|---|---|---|
+| 全量 fast（context-budget-gate 合并后） | `npm run test:fast` | 1133 tests / 1080 pass / 0 fail / 53 skip（365 s） | 本轮输出 |
+| 全量 fast（instructor-gap-batch 合并后） | `npm run test:fast` | 1154 tests / 1101 pass / 0 fail / 53 skip（346 s） | 本轮输出 |
+| 定向 test-select + review | `X100_FAST=1 node --test --test-concurrency=2 test/test-select.test.mjs test/review.test.mjs` | 51/51（13 + 38） | 本轮输出 |
+| test:changed 实跑（R1 真实使用） | `npm run test:changed`（工作区改 `CHANGELOG.md`） | 15/15，选 3 个全仓扫描测试（fuzz-targets / no-personal-paths / 命名守卫），exit 0 | 本轮输出 |
+| verify status | `node bin/100x.mjs verify status > out 2>&1; echo $?` | exit 0；109 holds + 4 waived，0 stale（合并后 resync `release-dispatch`，`03da7d2`） | 本轮输出 |
+| 静态门禁 | release-check ok（0.2.3）；validate --prose ok；npm run lint 0；skill-lint ok；readme-message 0；harnesses-docs ok；evals --selftest ok；no-personal-paths 3/3 | 全过 | 本轮输出 |
+| site build + verify-static | `cd site && npm run build && node scripts/verify-static.mjs` | 49 pages；2590 links / 0 anchor misses / ok | 本轮输出 |
+| verify-e2e | `node site/scripts/verify-e2e.mjs` | 40/40（截图 `git checkout -- evidence/screenshots` 已还原） | 本轮输出 |
+| verify-load（本地压测） | `node site/scripts/verify-load.mjs` | 20 并发 × 5.01 s：9976 req，0 err，1992 QPS，p50 8.92 / p95 17.15 / p99 21.41 ms，gate ok | 本轮输出 |
+| verify-online（gh-pages 后 ×2） | `node site/scripts/verify-online.mjs` | 59/59（`89e72e7` 与 `c212a9f` 后各一次） | 本轮输出 |
+| 独立 reviewer | 只读子代理审最终状态与本轮改动 | 见 `evidence/V23-merge-closeout.json` 的 review 字段 | 文件 |

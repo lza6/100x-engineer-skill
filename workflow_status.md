@@ -345,3 +345,21 @@
 | 审查 | 只读 reviewer 子代理（见报告） | `evidence/V22-multibranch-merge.json` |
 | 报告 + 测验 | `reports/change-report-2026-12-31-multibranch.html`（8 题） | 文件 |
 | 阻塞（不变） | Actions 被禁（无 CI run、无 attestation）；trust 仍 FAIL（lza6 无 skills.sh 审计） | `known-issues.md` |
+
+---
+
+# workflow_status.md — 终极主控提示词轮：01-01 四波合并收尾 + 全量收口（2027-01-01）
+
+| 项 | 状态 | 证据 |
+|---|---|---|
+| 上下文任务清点 | 四分支均已合并并清理：`fb2a6e2`（graphify）、`05cd2c6`（nanomuse）、`f8549f3`（context-budget-gate）、`df57daf`（instructor-gap-batch）；main `b98ec31` 与 origin 同步；仅剩 main 一个 worktree/分支 | 本轮输出 |
+| 遗留补齐 | CHANGELOG `[Unreleased]` 补上下文预算门禁条目（合并文档 §9 建议）；audit-history 补 01-01 四波留痕；状态文件 `设计品味…` / `结构化输出…` 无残留「等合并」文案 | 本轮 commit |
+| 新工具实跑 | `npm run test:changed` 在 CHANGELOG 改动上运行 15/15（选 3 个全仓扫描测试），exit 0 | 本轮输出 |
+| 全量 fast（终态） | 1154 tests / 1101 pass / 0 fail / 53 skip（合并 instructor-gap-batch 后的 `df57daf` 树） | 本轮输出 |
+| 静态门禁 | release-check ok（0.2.3 条目）；validate --prose ok；eslint 0；verify status exit 0（109 holds + 4 waived，0 stale） | 本轮输出 |
+| 站点构建 | build 49 pages；verify-static ok（2590 links / 0 anchor misses） | 本轮输出 |
+| 真实 E2E | verify-e2e 40/40（Playwright：双语、3D 延迟、axe、移动端；截图已还原） | 本轮输出 |
+| 压测 | verify-load：并发 20 × 5.01 s，9976 req，0 err，**1992 QPS，p50 8.92 ms / p95 17.15 ms / p99 21.41 ms**，闸门 ok（只打 127.0.0.1） | 本轮输出 |
+| 审查 | 只读 reviewer 子代理：R1 Request Changes（1 BLOCKER + 1 SUGGESTION + 5 NOTE）→ 逐条修复 → 复验（见 `evidence/V23-merge-closeout.json` review 字段） | 文件 |
+| 清理 | 无遗留 worktree/分支；gh-pages `c212a9f` 与 main 站点内容一致（本轮未动 site 同步内容，无需重建） | `git worktree list` |
+| 阻塞（不变） | Actions 被禁（无 CI run、无 attestation）；未发版（main 仍 0.2.3） | `known-issues.md` |

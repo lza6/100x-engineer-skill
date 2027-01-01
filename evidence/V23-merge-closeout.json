@@ -1,0 +1,94 @@
+{
+  "task_id": "V23-merge-closeout",
+  "status": "passed_with_limits",
+  "timestamp": "2027-01-01T12:20:00+08:00",
+  "round": "终极主控提示词：01-01 四波合并收尾 + 遗留补齐 + 真实 E2E/压测 + 独立审计",
+  "main_at_closeout": "b98ec31",
+  "merges_recorded": [
+    {
+      "branch": "feat/graphify-gap-batch",
+      "merge": "fb2a6e2",
+      "doc_mark": "10fc713",
+      "note": "8 files +280, no conflicts; merged in its own session"
+    },
+    {
+      "branch": "feat/nanomuse-audit",
+      "merge": "05cd2c6",
+      "follow_ups": ["32d6e0d site sync-content NOT_SITE_DOCS exemption", "8b21bc5 doc mark", "5e4d5c8 record"],
+      "note": "14 files +425/-3; joint gh-pages rebuild e82fa10 for both waves (main 5e4d5c8)"
+    },
+    {
+      "branch": "feat/context-budget-gate",
+      "merge": "f8549f3",
+      "doc_mark": "fa80e22",
+      "gh_pages": "89e72e7",
+      "record": "cfdb8f2",
+      "note": "22 files +1044/-18, no conflicts; gate 1133/1080/0/53; verify-online 59/59"
+    },
+    {
+      "branch": "feat/instructor-gap-batch",
+      "merge": "df57daf",
+      "verify_resync": "03da7d2",
+      "doc_mark": "8d8299f",
+      "gh_pages": "c212a9f",
+      "record": "b98ec31",
+      "conflicts": ["CHANGELOG.md: both sides appended to [Unreleased] ### 新增; kept main's 6 entries then the branch's 2"],
+      "note": "11 files +826/-9; gate 1154/1101/0/53; verify-online 59/59"
+    }
+  ],
+  "closeout_edits": [
+    "CHANGELOG.md: +1 bullet at the end of [Unreleased] ### 新增 (context budget gate; the recommendation left in the context-budget-gate merge document §9)",
+    ".agent/memory/audit-history.md: +section 2027-01-01 four merge waves + E2E closeout",
+    "workflow_status.md: +section 终极主控提示词轮 01-01 四波合并收尾",
+    "untracked: 设计品味参考的结果计划指南.md stale 'wait for merge' lines updated (Next Gate, §8 note, 产物说明); 结构化输出参考的结果计划指南.md was already updated during the instructor-gap-batch merge"
+  ],
+  "gates": {
+    "verify_status": "exit 0: 109 holds + 4 waived, 0 stale/broken/unchecked/unproven",
+    "validate_prose": "ok",
+    "release_check": "ok: 0.2.3 has a CHANGELOG entry and the tag is v0.2.3",
+    "eslint": "exit 0",
+    "readme_message": "exit 0",
+    "harnesses_docs": "ok",
+    "test_changed": "npm run test:changed on the CHANGELOG edit: selected 3 git-ls-files scan tests, 15/15 pass, exit 0",
+    "fast_after_last_merge": "1154 tests / 1101 pass / 0 fail / 53 skip (df57daf tree; not re-run this round because only markdown changed since)"
+  },
+  "site": {
+    "build": "49 pages",
+    "verify_static": "ok: 2590 internalLinks, 0 anchor misses, 0 failures",
+    "verify_e2e": "40/40 (Playwright; screenshots restored with git checkout -- evidence/screenshots)",
+    "verify_load": "20 concurrent x 5.01 s, 9976 requests, 0 errors, 1992 QPS, p50 8.92 ms, p95 17.15 ms, p99 21.41 ms, max 48.18 ms, gate ok (127.0.0.1 only)",
+    "gh_pages": "c212a9f unchanged this round: closeout edits are not site-synced content"
+  },
+  "review": {
+    "scope": "read-only reviewer subagent over the closeout working tree and ledgers",
+    "rounds": [
+      {
+        "round": "R1",
+        "verdict": "Request Changes",
+        "findings": [
+          "BLOCKER: audit-history.md:107 and workflow_status.md:363 claimed reviewer APPROVE while the cited evidence/V23-merge-closeout.json still held an unfilled placeholder verdict (not a real one) and was untracked - the real verdict is Request Changes, so the APPROVE wording was false",
+          "SUGGESTION: 设计品味参考的结果计划指南.md §6 batch table (lines 369-373) still PENDING without a Phase A 原文（历史） marker",
+          "NOTE: '本轮 commit' evidence cells named commits that were not yet made at review time",
+          "NOTE: evidence/verify-static.txt, verify-e2e.txt, verify-load.txt still carried 2026-12-28 numbers",
+          "NOTE: working-tree diff grew mid-audit (the closeout's own tested-scope / optimization-log / skill edits); commit must add named files only, never git add -A, because the untracked state files carry the local user path",
+          "NOTE: 结构化输出 state file line 5 stale '等用户指令合并 main' phrase existed when workflow_status was written; fixed before R1 returned",
+          "NOTE: reviewer's own test:fast rerun under load hit 2 SIGTERM flakes (solo.test.mjs:97, templates.test.mjs:152); isolated rerun 61 tests / 60 pass / 0 fail / 1 skip",
+          "NOTE: reviewer's targeted rerun hit test-select.test.mjs:131 (nested --run exited 1); root cause was the closeout's own tested-scope.md edit naming the guarded unslop-design test file; fixed and rerun 51/51"
+        ],
+        "fixes": [
+          "this review record written into the tracked evidence file; the placeholder verdict removed from audit-history/workflow_status/report",
+          "设计品味 §6 table marked as Phase A 原文（历史）",
+          "evidence/verify-static.txt, verify-e2e.txt, verify-load.txt refreshed from 2027-01-01 reruns: 48 routes / 49 html / 2590 links; e2e 40/40; load 1855 QPS / p95 17.7 ms / 0 errors",
+          "tested-scope.md no longer names the guarded test file: naming guard 3/3, targeted 51/51",
+          "commit adds only the named closeout files; the untracked state files stay untracked"
+        ]
+      }
+    ]
+  },
+  "limitations": [
+    "Actions disabled at the fork (push creates no runs, gh workflow run 422): no CI, no release attestation; owner must re-enable in GitHub Settings",
+    "No version bump: main stays 0.2.3; [Unreleased] accumulates the four waves' entries and rides the next owner-taken release",
+    "verify-ui-deep and lighthouse not re-run this round (not part of the merge SOP acceptance; verify-e2e + verify-online cover browser and online paths)",
+    "The four merge waves' gates ran in their own sessions; this round re-verified the final tree with the fast gates + site E2E + load"
+  ]
+}
