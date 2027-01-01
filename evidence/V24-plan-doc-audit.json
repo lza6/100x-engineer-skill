@@ -1,0 +1,87 @@
+{
+  "task_id": "V24-plan-doc-audit",
+  "status": "passed",
+  "timestamp": "2027-01-01T13:20:00+08:00",
+  "round": "终极提示词 §10 计划文档闭环审计与清理（2027-01-01）",
+  "report": "reports/plan-doc-audit-2027-01-01.md",
+  "scanned": {
+    "tracked_md": 164,
+    "root_guides_total_before": 17,
+    "root_guides_breakdown": "1 tracked (Agent工具链参考的结果计划指南.md) + 16 untracked; 2 of the untracked were this session's closed guides (archived and deleted); 15 remain after the deletion (1 tracked + 14 untracked)"
+  },
+  "archived": [
+    {
+      "original": "设计品味参考的结果计划指南.md (root, untracked)",
+      "archive": "docs/archive/plans/20270101/设计品味参考的结果计划指南.md",
+      "lines": 550,
+      "sha256": "5429920e88dde64ca3c6a526590fa35b48f2a7fb09cd1ff0d057b49e55186096",
+      "scrub": "3 occurrences of the local user name replaced with <name>; diff vs original is scrub-only",
+      "tasks": "14/14 DONE (A0-A8, B0, B-P1-1, B-P2-1, B-P2-2, Critic, 合并); merge f8549f3; gh-pages 89e72e7; verify-online 59/59"
+    },
+    {
+      "original": "结构化输出参考的结果计划指南.md (root, untracked)",
+      "archive": "docs/archive/plans/20270101/结构化输出参考的结果计划指南.md",
+      "lines": 552,
+      "sha256": "4f2a08ef261f10c513288382af38b0b52d848d8ddfac990b8a3475ec987095b3",
+      "scrub": "2 occurrences of the local user name replaced with <name>; diff vs original is scrub-only",
+      "tasks": "all DONE (B0, B-P3-1, B-P3-2, B-P3-3, 合并, 全部完成判定; 5 SKIPPED = not-applicable); merge df57daf; gh-pages c212a9f"
+    }
+  ],
+  "kept": [
+    "tasks/riper5_20261228_203811.md and tasks/weekly.md: open items unchanged (P3-101 blocked, P3-103/P3-104 unscheduled, P3-105 pending user, ACC-110 partial) -> not deletable",
+    "15 root guides remaining after the deletion: 1 tracked (Agent工具链参考的结果计划指南.md) + 14 untracked other-session state files (5 belong to running peer sessions); not read/changed/deleted per the 12-31 audit boundary",
+    "docs/archive/plans/20261228 and 20261230: spot-checked, unchanged"
+  ],
+  "gates": {
+    "guards": "no-personal-paths + naming guard 6/6 pass (report reworded so it no longer spells the guarded test filename)",
+    "validate_prose": "ok",
+    "verify_status": "exit 0 (109 holds + 4 waived, 0 stale)",
+    "test_changed": "312 tests / 307 pass / 0 fail / 5 skip, exit 0 (after the R1 fixes)"
+  },
+  "review": {
+    "scope": "read-only reviewer subagent (Explore, no write tools) over the staged round changes",
+    "rounds": [
+      {
+        "round": "R1",
+        "verdict": "Request Changes",
+        "findings": [
+          "BLOCKER: the report spelled the guarded naming-test filename in its own command line; the guard scans staged/untracked text and failed (5/6), so the claimed gate results were wrong",
+          "REQUIRED: tracked-md count 169 was a quotepath artifact (escaped Chinese archive names skipped the exclusion); the true count is 164",
+          "REQUIRED: workflow_status pointed at a review field the evidence JSON did not have",
+          "REQUIRED: Agent工具链参考的结果计划指南.md is tracked, not untracked; before deletion 17 root guides = 1 tracked + 16 untracked; after deletion 15 = 1 tracked + 14 untracked",
+          "SUGGESTION: the archive manifest's sed example re-introduced the machine user name literally"
+        ],
+        "fixes": [
+          "report §4 reworded without the guarded filename; guards rerun 6/6",
+          "counts corrected to 164 everywhere; root-guide arithmetic corrected (1 tracked + 16 untracked before; 15 remain)",
+          "this review record added to the evidence JSON",
+          "the manifest sed line rewritten without the literal user name",
+          "test:changed rerun after the fixes: 312 tests / 307 pass / 0 fail / 5 skip"
+        ]
+      },
+      {
+        "round": "R2",
+        "verdict": "Request Changes",
+        "findings": [
+          "REQUIRED: the report and this JSON still said 305 pass while the rerun and the ledgers say 307 (305 + 5 skips does not add up to 312)",
+          "NOTE: the ledgers pointed at the R2 round before it existed - the R2 round must be appended before the commit",
+          "NOTE: merge hashes, project_specs open items and the archived 20261228/20261230 spot-check were not re-verified in R2 (carried over from R1)"
+        ],
+        "fixes": [
+          "report and evidence corrected to 312 / 307 pass / 0 fail / 5 skip",
+          "this R2 round appended to the review record before the commit"
+        ]
+      },
+      {
+        "round": "R3",
+        "verdict": "Approve",
+        "note": "re-check of the 307-pass fix and the appended R2 round: numbers consistent everywhere, JSON parses (R1:Request Changes | R2:Request Changes), guards 6/6, staged set unchanged (7 paths); no remaining findings"
+      }
+    ]
+  },
+  "limitations": [
+    "Originals were untracked: the root deletion is a filesystem removal invisible to git; the tracked scrubbed archive copies are the durable record",
+    "Archived copies are not byte-identical to the originals: only the local user name became <name> (3+2 occurrences); scrub-only diff verified before deletion",
+    "Other sessions' guides (15 after the deletion: 1 tracked + 14 untracked) were inventoried, not closure-audited (out of boundary)"
+  ]
+}

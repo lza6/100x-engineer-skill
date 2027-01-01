@@ -363,3 +363,15 @@
 | 审查 | 只读 reviewer 子代理：R1 Request Changes（1 BLOCKER + 1 SUGGESTION + 5 NOTE）→ 逐条修复 → **R2 Approve**（见 `evidence/V23-merge-closeout.json` review 字段） | 文件 |
 | 清理 | 无遗留 worktree/分支；gh-pages `c212a9f` 与 main 站点内容一致（本轮未动 site 同步内容，无需重建） | `git worktree list` |
 | 阻塞（不变） | Actions 被禁（无 CI run、无 attestation）；未发版（main 仍 0.2.3） | `known-issues.md` |
+
+---
+
+# workflow_status.md — 计划文档闭环审计与清理（2027-01-01）
+
+| 项 | 状态 | 证据 |
+|---|---|---|
+| 扫描 | 已跟踪 md 164 个（排除 archive/i18n/site/vendor/plugins/graft，须 core.quotepath=false）+ 根目录 17 份指南盘点（1 tracked + 16 untracked） | `reports/plan-doc-audit-2027-01-01.md` |
+| 归档 + 删除 | 设计品味（14/14 DONE）/ 结构化输出（全部 DONE）——本会话两份已闭环指南 → `docs/archive/plans/20270101/`（scrub `<name>` 3+2 处）+ manifest；根目录原件已删 | `docs/archive/plans/20270101/archive-manifest.md` |
+| 保留 | `tasks/*`（未闭环项不变：P3-101/103/104/105、ACC-110）；外会话余 15 份指南（1 tracked + 14 untracked）不动；20261228/20261230 归档抽查无改动 | 报告 §2.2–2.4 |
+| 门禁 | validate --prose ok；守卫 6/6；test:changed 312/307 pass/0 fail/5 skip；verify status exit 0 | 本轮输出 |
+| 审查 | 只读 reviewer 三轮：R1 Request Changes（报告自点名守卫文件、计数 169→164、review 字段缺、Agent工具链 tracked 误记、manifest 用户名）→ R2 Request Changes（305→307 漏改）→ 修复 → **R3 Approve**（见 `evidence/V24-plan-doc-audit.json` review 字段） | 文件 |
