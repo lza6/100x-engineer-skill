@@ -67,6 +67,8 @@ cp scripts/commit-lint.mjs "$(git rev-parse --git-path hooks/commit-msg)" && chm
 
 单独跑一次：`node scripts/commit-lint.mjs <消息文件>`；`--stdin` 读标准输入。
 
+PR 标题按同一套规则检查：CI 的 `pr-title` 作业在 pull request 上对标题跑 `scripts/commit-lint.mjs --stdin`。squash 合并后标题就是 main 上的提交主题，而 commit-msg 钩子看不到在网页上写的标题。
+
 ## 各部分的位置
 
 | 文件夹 | 里面有什么 |

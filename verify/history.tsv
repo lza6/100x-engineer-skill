@@ -3477,3 +3477,7 @@ ts	id	event	commit	hash	note	result
 2027-01-02T14:28:02Z	failed-copy-leaves-old-install	sync	7661d26	7a24512c47ed4b79	Critic 第 2 轮小修改了 lib/install.mjs 与 lib/doctor.mjs（area 记录与行名）；WSL 重跑 lifecycle 通过后 sync	holds
 2027-01-02T14:28:02Z	uninstall-twice-changes-nothing	run	7661d26	7a24512c47ed4b79	exit 0, 0 s	holds
 2027-01-02T14:28:02Z	uninstall-twice-changes-nothing	sync	7661d26	7a24512c47ed4b79	Critic 第 2 轮小修改了 lib/install.mjs 与 lib/doctor.mjs（area 记录与行名）；WSL 重跑 lifecycle 通过后 sync	holds
+2027-01-02T16:59:59Z	release-pin	run	59d006a	33c3b1185182a6f4	exit 0, 0.9 s	holds
+2027-01-02T17:00:01Z	release-dispatch	run	59d006a	beb16b248824c24b	exit 0, 0.7 s	holds
+2027-01-02T17:00:17Z	release-pin	sync	59d006a	33c3b1185182a6f4	flowcharts tests updated: pr-title job + planted strings for ci-green 8-job list (workflows.test.mjs)	holds
+2027-01-02T17:00:17Z	release-dispatch	sync	59d006a	beb16b248824c24b	pr-title job added to ci.yml; release workflow assertions unchanged, re-ran after workflows.test.mjs edit	holds

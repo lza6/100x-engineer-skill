@@ -67,6 +67,8 @@ cp scripts/commit-lint.mjs "$(git rev-parse --git-path hooks/commit-msg)" && chm
 
 Run it once by hand with `node scripts/commit-lint.mjs <message file>`, or `--stdin` to read the message from stdin.
 
+The pull request title is checked by the same rules: the `pr-title` job in CI runs `scripts/commit-lint.mjs --stdin` on the title of a pull request, because a squash merge makes the title the commit's subject on main and the commit-msg hook never saw a title written in the browser.
+
 ## Where things live
 
 | Folder | What is in it |

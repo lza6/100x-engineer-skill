@@ -86,6 +86,29 @@ jobs:
           node-version: 22
       - run: node scripts/skill-lint.mjs
 
+  # The pull request title against the commit message convention (CONTRIBUTING.md, "提交信息"): a squash merge turns the title into the
+  # commit's subject on main, and the commit-msg hook never saw a title written in the browser. A push to main has no title to read, so the
+  # job says so and ends green itself; branch protection counts a skipped job as passed, so the job must not skip.
+  pr-title:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+      - run: |
+          if [ "$EVENT_NAME" != "pull_request" ]; then
+            echo "not a pull request; there is no title to check"
+            exit 0
+          fi
+          printf '%s\n' "$PR_TITLE" | node scripts/commit-lint.mjs --stdin
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          PR_TITLE: ${{ github.event.pull_request.title }}
+
   # The workflow files against actionlint's syntax, expression and shell checks, so a broken workflow is named before GitHub runs it.
   actionlint:
     runs-on: ubuntu-latest
@@ -175,7 +198,7 @@ jobs:
   # The one check to require in branch protection. It fails when any job it waits for failed, was cancelled or was skipped.
   ci-green:
     if: always()
-    needs: [test, lint, skill-lint, actionlint, zizmor, scorecard, coderabbit]
+    needs: [test, lint, skill-lint, pr-title, actionlint, zizmor, scorecard, coderabbit]
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:
@@ -184,6 +207,6 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - run: node scripts/ci-green.mjs --expect test,lint,skill-lint,actionlint,zizmor,scorecard,coderabbit
+      - run: node scripts/ci-green.mjs --expect test,lint,skill-lint,pr-title,actionlint,zizmor,scorecard,coderabbit
         env:
           NEEDS: ${{ toJSON(needs) }}

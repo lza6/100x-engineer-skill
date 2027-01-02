@@ -93,6 +93,12 @@ function problemsOf(name, text) {
     if (names.includes('scorecard') && !/sha256sum -c -/.test(jobBlock(text, 'scorecard'))) out.push('ci.yml: the scorecard job downloads the binary without checking its SHA-256');
     if (names.includes('actionlint') && !/sha256sum -c -/.test(jobBlock(text, 'actionlint'))) out.push('ci.yml: the actionlint job downloads the binary without checking its SHA-256');
     if (names.includes('zizmor') && !/sha256sum -c -/.test(jobBlock(text, 'zizmor'))) out.push('ci.yml: the zizmor job downloads the binary without checking its SHA-256');
+    if (names.includes('pr-title')) {
+      const block = jobBlock(text, 'pr-title');
+      if (!/PR_TITLE: \$\{\{ github\.event\.pull_request\.title \}\}/.test(block)) out.push('ci.yml: the pr-title job does not pass github.event.pull_request.title as PR_TITLE');
+      if (!/node scripts\/commit-lint\.mjs --stdin/.test(block)) out.push('ci.yml: the pr-title job does not lint the title with scripts/commit-lint.mjs --stdin');
+      if (!/EVENT_NAME: \$\{\{ github\.event_name \}\}/.test(block) || !/if \[ "\$EVENT_NAME" != "pull_request" \]; then/.test(block)) out.push('ci.yml: the pr-title job has no guard for a push to main, where there is no title to check');
+    }
   }
   if (name === 'gitleaks.yml') {
     const code = text.replace(/^\s*#.*$/gm, '');
@@ -338,8 +344,8 @@ test('the install page pins a version and a checksum that the check can read, an
 test('planted: ci-green that can be skipped, a job it does not wait for, and a workflow that feeds it each fail the check', () => {
   const ci = read('ci.yml');
   assert.match(problemsOf('ci.yml', ci.replace('    if: always()\n    needs: [test,', '    needs: [test,')).join('\n'), /ci-green does not run with if: always\(\)/);
-  assert.match(problemsOf('ci.yml', ci.replace('needs: [test, lint, skill-lint, actionlint, zizmor, scorecard, coderabbit]', 'needs: [test, lint, skill-lint, actionlint, zizmor, scorecard]')).join('\n'), /ci-green needs \[test, lint, skill-lint, actionlint, zizmor, scorecard\]/);
-  assert.match(problemsOf('ci.yml', ci.replace('--expect test,lint,skill-lint,actionlint,zizmor,scorecard,coderabbit', '--expect test,lint')).join('\n'), /ci-green expects test,lint/);
+  assert.match(problemsOf('ci.yml', ci.replace('needs: [test, lint, skill-lint, pr-title, actionlint, zizmor, scorecard, coderabbit]', 'needs: [test, lint, skill-lint, pr-title, actionlint, zizmor, scorecard]')).join('\n'), /ci-green needs \[test, lint, skill-lint, pr-title, actionlint, zizmor, scorecard\]/);
+  assert.match(problemsOf('ci.yml', ci.replace('--expect test,lint,skill-lint,pr-title,actionlint,zizmor,scorecard,coderabbit', '--expect test,lint')).join('\n'), /ci-green expects test,lint/);
   assert.match(problemsOf('ci.yml', `${ci}\n  extra:\n    runs-on: ubuntu-latest\n    steps:\n      - run: true\n`).join('\n'), /ci-green needs/);
   assert.match(problemsOf('ci.yml', ci.replace('      checks: read\n', '')).join('\n'), /coderabbit job does not hold checks: read/);
   const withoutSha = (job) => problemsOf('ci.yml', ci.replace(jobBlock(ci, job), jobBlock(ci, job).replace('sha256sum -c -', 'cat'))).join('\n');
@@ -376,6 +382,17 @@ test('the ci workflow starts again when a draft is marked ready, cancels an olde
   assert.match(problemsOf('ci.yml', ci.replace('cancel-in-progress: true', 'cancel-in-progress: false')).join('\n'), /no concurrency group/);
   assert.match(problemsOf('ci.yml', ci.replace('group: ci-${{ github.event.pull_request.number || github.sha }}', 'group: ci-${{ github.ref }}')).join('\n'), /no concurrency group/);
   assert.match(problemsOf('ci.yml', ci.replace('          PR_DRAFT: ${{ github.event.pull_request.draft }}\n', '')).join('\n'), /does not pass whether the pull request is a draft/);
+});
+
+test('the pr-title job lints the pull request title with commit-lint, and a push to main ends green instead of a skip', () => {
+  const ci = read('ci.yml');
+  assert.deepEqual(problemsOf('ci.yml', ci), []);
+  assert.match(problemsOf('ci.yml', ci.replace('PR_TITLE: ${{ github.event.pull_request.title }}\n', '')).join('\n'), /pr-title job does not pass github\.event\.pull_request\.title/);
+  assert.match(problemsOf('ci.yml', ci.replace('node scripts/commit-lint.mjs --stdin', 'true')).join('\n'), /pr-title job does not lint the title/);
+  assert.match(problemsOf('ci.yml', ci.replace('if [ "$EVENT_NAME" != "pull_request" ]; then', 'if false; then')).join('\n'), /pr-title job has no guard for a push to main/);
+  assert.match(problemsOf('ci.yml', ci.replace('EVENT_NAME: ${{ github.event_name }}\n', '')).join('\n'), /pr-title job has no guard for a push to main/);
+  const block = jobBlock(ci, 'pr-title').split('\n').filter((line) => !line.trim().startsWith('#')).join('\n');
+  assert.doesNotMatch(block, /^ {4}if:/m, 'the job has a job-level condition, which would skip it; branch protection counts a skipped job as passed');
 });
 
 test('a workflow that runs a script which does not exist is a problem, in any of the workflows', () => {

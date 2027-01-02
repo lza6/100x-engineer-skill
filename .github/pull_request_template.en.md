@@ -8,6 +8,7 @@
 
 ## Before you ask for a review
 
+- [ ] My pull request title follows the commit message convention (an English type prefix and a one-line subject, see CONTRIBUTING: "Commit messages"): once merged it is the commit's subject on main
 - [ ] `npm test` passes
 - [ ] `npm run check` passes (the local mirror of CI: fast tests, validator, linter, skill-lint and the `--check` scripts)
 - [ ] New behaviour has a test
