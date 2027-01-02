@@ -34,13 +34,13 @@
 每个发布包只有一个文件，`100x-engineer-skill-<version>.tgz`。本页列出了当前发布包的 SHA-256，你可以在 npm 运行其中任何东西之前先核对它。无需克隆。
 
 - Version: `0.2.4`
-- SHA-256: `567309bcb02166c62bab5b97bd7f0bfa9609b6a85ff14469e535b9638b90743c`
+- SHA-256: `81d53b28c61c044ffa0e3d5d7e591e4e52e09f340e1fc6f0e142777fd679c312`
 
 在 macOS 和 Linux 上：
 
 ```bash
 curl -fsSLO https://github.com/lza6/100x-engineer-skill/releases/download/v0.2.4/100x-engineer-skill-0.2.4.tgz &&
-echo "567309bcb02166c62bab5b97bd7f0bfa9609b6a85ff14469e535b9638b90743c  100x-engineer-skill-0.2.4.tgz" | shasum -a 256 -c - &&
+echo "81d53b28c61c044ffa0e3d5d7e591e4e52e09f340e1fc6f0e142777fd679c312  100x-engineer-skill-0.2.4.tgz" | shasum -a 256 -c - &&
 npm install -g ./100x-engineer-skill-0.2.4.tgz &&
 100x install
 ```
@@ -51,7 +51,7 @@ npm install -g ./100x-engineer-skill-0.2.4.tgz &&
 
 ```powershell
 curl.exe -fsSLO https://github.com/lza6/100x-engineer-skill/releases/download/v0.2.4/100x-engineer-skill-0.2.4.tgz
-if ((Get-FileHash .\100x-engineer-skill-0.2.4.tgz -Algorithm SHA256).Hash -eq '567309bcb02166c62bab5b97bd7f0bfa9609b6a85ff14469e535b9638b90743c') { npm install -g .\100x-engineer-skill-0.2.4.tgz; if ($LASTEXITCODE -eq 0) { 100x install } } else { Write-Error 'The checksum does not match. Nothing was installed.' }
+if ((Get-FileHash .\100x-engineer-skill-0.2.4.tgz -Algorithm SHA256).Hash -eq '81d53b28c61c044ffa0e3d5d7e591e4e52e09f340e1fc6f0e142777fd679c312') { npm install -g .\100x-engineer-skill-0.2.4.tgz; if ($LASTEXITCODE -eq 0) { 100x install } } else { Write-Error 'The checksum does not match. Nothing was installed.' }
 ```
 
 安装那一行会把工具放到 PATH 上，技能则来自包内。`100x install` 从那里执行上面安装器所做的事。若要更新，用同样的方式安装更新的发布包，并使用本页为其列出的校验和，然后再次运行 `100x install`。`npm update -g` 不会查找发布包，因为该包来自一个文件。

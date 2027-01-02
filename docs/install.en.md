@@ -34,13 +34,13 @@ Run it again any time. It reports `unchanged` for what is already right. It neve
 Each release has one file, `100x-engineer-skill-<version>.tgz`. This page names the SHA-256 of the current one, so you can check it before npm runs anything from it. No clone is needed.
 
 - Version: `0.2.4`
-- SHA-256: `567309bcb02166c62bab5b97bd7f0bfa9609b6a85ff14469e535b9638b90743c`
+- SHA-256: `81d53b28c61c044ffa0e3d5d7e591e4e52e09f340e1fc6f0e142777fd679c312`
 
 On macOS and Linux:
 
 ```bash
 curl -fsSLO https://github.com/lza6/100x-engineer-skill/releases/download/v0.2.4/100x-engineer-skill-0.2.4.tgz &&
-echo "567309bcb02166c62bab5b97bd7f0bfa9609b6a85ff14469e535b9638b90743c  100x-engineer-skill-0.2.4.tgz" | shasum -a 256 -c - &&
+echo "81d53b28c61c044ffa0e3d5d7e591e4e52e09f340e1fc6f0e142777fd679c312  100x-engineer-skill-0.2.4.tgz" | shasum -a 256 -c - &&
 npm install -g ./100x-engineer-skill-0.2.4.tgz &&
 100x install
 ```
@@ -51,7 +51,7 @@ On Windows, in PowerShell:
 
 ```powershell
 curl.exe -fsSLO https://github.com/lza6/100x-engineer-skill/releases/download/v0.2.4/100x-engineer-skill-0.2.4.tgz
-if ((Get-FileHash .\100x-engineer-skill-0.2.4.tgz -Algorithm SHA256).Hash -eq '567309bcb02166c62bab5b97bd7f0bfa9609b6a85ff14469e535b9638b90743c') { npm install -g .\100x-engineer-skill-0.2.4.tgz; if ($LASTEXITCODE -eq 0) { 100x install } } else { Write-Error 'The checksum does not match. Nothing was installed.' }
+if ((Get-FileHash .\100x-engineer-skill-0.2.4.tgz -Algorithm SHA256).Hash -eq '81d53b28c61c044ffa0e3d5d7e591e4e52e09f340e1fc6f0e142777fd679c312') { npm install -g .\100x-engineer-skill-0.2.4.tgz; if ($LASTEXITCODE -eq 0) { 100x install } } else { Write-Error 'The checksum does not match. Nothing was installed.' }
 ```
 
 The install line puts the tool on your PATH, with the skills inside the package. `100x install` does what the installer above does, from there. To update, install the newer release the same way, with the checksum this page names for it, then run `100x install` again. `npm update -g` does not look for releases, because the package came from a file.
