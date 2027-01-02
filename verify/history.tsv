@@ -2395,3 +2395,11 @@ ts	id	event	commit	hash	note	result
 2027-01-01T13:20:32Z	uninstall-twice-changes-nothing	sync	b935e19	61f5b44cd4adfc24	read lib/package-copy.mjs:193 diff from feat/write-denied-hint (plainMessage(error, { wayOut: false }) at the call site only: message text, no path or behaviour change); lifecycle search re-ran green on the merged tree	holds
 2027-01-02T05:16:02Z	msg-locale	run	162665d	13b1f5e4edd77bfd	exit 0, 0.9 s	holds
 2027-01-02T05:16:04Z	msg-locale	sync	162665d	13b1f5e4edd77bfd	read test/voice.test.mjs diff from feat/codex-security-gap-batch: only the hardcoded skill count fixture changed 14→15 for 100x-check-skill; the locale-invariance property for lib/report.mjs is unchanged; ran the row green on the merged tree	holds
+2027-01-02T06:46:39Z	mcp-envelope-per-call	run	bd6ffa2	c7e0896c72c902d8	exit 0, 3.4 s	holds
+2027-01-02T06:46:42Z	mcp-install-merge	run	bd6ffa2	330832fafd1fb495	exit 0, 1.5 s	holds
+2027-01-02T06:46:58Z	mcp-envelope-per-call	sync	bd6ffa2	c7e0896c72c902d8	merge feat/bloodbrowser-gap-batch: lib/mcp.mjs adds annotations on 5 readonly tools + VERSIONS 2025-11-25; test/mcp.test.mjs +4 asserts	holds
+2027-01-02T06:46:58Z	mcp-install-merge	sync	bd6ffa2	330832fafd1fb495	merge feat/bloodbrowser-gap-batch: same lib/mcp.mjs + test/mcp.test.mjs change; mcp install test passes	holds
+2027-01-02T06:47:31Z	release-pin	run	bd6ffa2	6c43d640d479082c	exit 0, 0.7 s	holds
+2027-01-02T06:47:32Z	release-dispatch	run	bd6ffa2	b769cc16e5f4977f	exit 0, 0.4 s	holds
+2027-01-02T06:47:49Z	release-pin	sync	bd6ffa2	6c43d640d479082c	merge feat/bloodbrowser-gap-batch: test/workflows.test.mjs gained pages e2e step-order assertions; scripts/release-pin.mjs unchanged	holds
+2027-01-02T06:47:49Z	release-dispatch	sync	bd6ffa2	b769cc16e5f4977f	merge feat/bloodbrowser-gap-batch: test/workflows.test.mjs gained e2e/release-check plants; release.yml tag build adds release-check step	holds
