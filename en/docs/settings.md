@@ -34,3 +34,5 @@ Layers, lowest to highest: built-in defaults, `~/.100x/config.json`, `<project>/
 | `context.handoffAfter` | none | A whole number of completed stage boundaries since the last handoff, counted from the `100x handoff check` rows after the last `done` or `resume`. Needs no app reading. A threshold does not fire while `100x clock` is running without a night parent (there would be nobody to open a fresh session); an owner request still does. Off by default. |
 
 `~/.100x/profile.md` holds how you work and what you reject. Stage 0 reads it on every run. Edit it freely. The installer never overwrites it.
+
+A correction earns a line after it comes up a second time: say what to do, or what not to. The agent adds one only when you say so. Delete lines that no longer hold. Stage 0 and the review brief read it on every run, and a stale line steers the next run wrong.
