@@ -3451,3 +3451,29 @@ ts	id	event	commit	hash	note	result
 2027-01-02T13:34:11Z	uninstall-twice-changes-nothing	sync	b55e229	35226b6e32bb84ab	Critic 第 1 轮修复改动 lib/install-record.mjs / lib/copy-state.mjs / lib/install.mjs / lib/doctor.mjs / lib/commands/install.mjs 后，lifecycle 13 行在 WSL 重跑通过并 sync	holds
 2027-01-02T13:35:26Z	skill-lint-flags-each-planted-pattern-and-passes-its-control	run	b55e229	53f9e104ae0403fb	exit 0, 0 s	holds
 2027-01-02T13:35:26Z	skill-lint-flags-each-planted-pattern-and-passes-its-control	sync	b55e229	53f9e104ae0403fb	Critic 修复轮改了 scripts/skill-lint.mjs；gates check 在 WSL 重跑通过后 sync	holds
+2027-01-02T14:25:26Z	survives-wipe	run	7661d26	7a24512c47ed4b79	exit 0, 154.3 s	holds
+2027-01-02T14:28:01Z	survives-wipe	sync	7661d26	7a24512c47ed4b79	Critic 第 2 轮小修改了 lib/install.mjs 与 lib/doctor.mjs（area 记录与行名）；WSL 重跑 lifecycle 通过后 sync	holds
+2027-01-02T14:28:01Z	no-cache-links	run	7661d26	7a24512c47ed4b79	exit 0, 0.1 s	holds
+2027-01-02T14:28:01Z	no-cache-links	sync	7661d26	7a24512c47ed4b79	Critic 第 2 轮小修改了 lib/install.mjs 与 lib/doctor.mjs（area 记录与行名）；WSL 重跑 lifecycle 通过后 sync	holds
+2027-01-02T14:28:01Z	links-into-copy	run	7661d26	7a24512c47ed4b79	exit 0, 0.1 s	holds
+2027-01-02T14:28:01Z	links-into-copy	sync	7661d26	7a24512c47ed4b79	Critic 第 2 轮小修改了 lib/install.mjs 与 lib/doctor.mjs（area 记录与行名）；WSL 重跑 lifecycle 通过后 sync	holds
+2027-01-02T14:28:01Z	copy-whole	run	7661d26	7a24512c47ed4b79	exit 0, 0.1 s	holds
+2027-01-02T14:28:01Z	copy-whole	sync	7661d26	7a24512c47ed4b79	Critic 第 2 轮小修改了 lib/install.mjs 与 lib/doctor.mjs（area 记录与行名）；WSL 重跑 lifecycle 通过后 sync	holds
+2027-01-02T14:28:01Z	clone-leaves-pkg	run	7661d26	7a24512c47ed4b79	exit 0, 0.1 s	holds
+2027-01-02T14:28:01Z	clone-leaves-pkg	sync	7661d26	7a24512c47ed4b79	Critic 第 2 轮小修改了 lib/install.mjs 与 lib/doctor.mjs（area 记录与行名）；WSL 重跑 lifecycle 通过后 sync	holds
+2027-01-02T14:28:01Z	dry-run-writes-nothing	run	7661d26	7a24512c47ed4b79	exit 0, 0.1 s	holds
+2027-01-02T14:28:01Z	dry-run-writes-nothing	sync	7661d26	7a24512c47ed4b79	Critic 第 2 轮小修改了 lib/install.mjs 与 lib/doctor.mjs（area 记录与行名）；WSL 重跑 lifecycle 通过后 sync	holds
+2027-01-02T14:28:01Z	rerun-changes-nothing	run	7661d26	7a24512c47ed4b79	exit 0, 0.1 s	holds
+2027-01-02T14:28:02Z	rerun-changes-nothing	sync	7661d26	7a24512c47ed4b79	Critic 第 2 轮小修改了 lib/install.mjs 与 lib/doctor.mjs（area 记录与行名）；WSL 重跑 lifecycle 通过后 sync	holds
+2027-01-02T14:28:02Z	uninstall-restores	run	7661d26	7a24512c47ed4b79	exit 0, 0.1 s	holds
+2027-01-02T14:28:02Z	uninstall-restores	sync	7661d26	7a24512c47ed4b79	Critic 第 2 轮小修改了 lib/install.mjs 与 lib/doctor.mjs（area 记录与行名）；WSL 重跑 lifecycle 通过后 sync	holds
+2027-01-02T14:28:02Z	ends-honestly	run	7661d26	7a24512c47ed4b79	exit 0, 0.1 s	holds
+2027-01-02T14:28:02Z	ends-honestly	sync	7661d26	7a24512c47ed4b79	Critic 第 2 轮小修改了 lib/install.mjs 与 lib/doctor.mjs（area 记录与行名）；WSL 重跑 lifecycle 通过后 sync	holds
+2027-01-02T14:28:02Z	keeps-owners-files	run	7661d26	7a24512c47ed4b79	exit 0, 0.1 s	holds
+2027-01-02T14:28:02Z	keeps-owners-files	sync	7661d26	7a24512c47ed4b79	Critic 第 2 轮小修改了 lib/install.mjs 与 lib/doctor.mjs（area 记录与行名）；WSL 重跑 lifecycle 通过后 sync	holds
+2027-01-02T14:28:02Z	writes-only-its-roots	run	7661d26	7a24512c47ed4b79	exit 0, 0 s	holds
+2027-01-02T14:28:02Z	writes-only-its-roots	sync	7661d26	7a24512c47ed4b79	Critic 第 2 轮小修改了 lib/install.mjs 与 lib/doctor.mjs（area 记录与行名）；WSL 重跑 lifecycle 通过后 sync	holds
+2027-01-02T14:28:02Z	failed-copy-leaves-old-install	run	7661d26	7a24512c47ed4b79	exit 0, 0 s	holds
+2027-01-02T14:28:02Z	failed-copy-leaves-old-install	sync	7661d26	7a24512c47ed4b79	Critic 第 2 轮小修改了 lib/install.mjs 与 lib/doctor.mjs（area 记录与行名）；WSL 重跑 lifecycle 通过后 sync	holds
+2027-01-02T14:28:02Z	uninstall-twice-changes-nothing	run	7661d26	7a24512c47ed4b79	exit 0, 0 s	holds
+2027-01-02T14:28:02Z	uninstall-twice-changes-nothing	sync	7661d26	7a24512c47ed4b79	Critic 第 2 轮小修改了 lib/install.mjs 与 lib/doctor.mjs（area 记录与行名）；WSL 重跑 lifecycle 通过后 sync	holds
