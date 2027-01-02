@@ -321,3 +321,9 @@
 - 结论：**0 归档 0 删除**。tasks/* 仍含未闭环（P3-101/103/104/105、ACC-110）；根目录指南为外会话产物（12-31 定界不读不改不删；本日 17 波合并的收尾只把已并分支的状态标「已合并」）；`设计品味` 复核轮版（01-01 19:26）状态文本过时（其分支 d18146e 已并入），按定界不改；今日无新增计划类文档。
 - 门禁：validate --prose ok；守卫 6/6；verify status exit 0（115 holds + 6 waived）；test:changed 结果见下。
 
+## 2027-01-02 · Git 分支收拢审计 + 远端已合并分支清理（终极提示词 v4 §6/§11）
+
+- 分支审计：本地分支仅 main（worktree 仅 main；无本地 feat/*）；`git fetch --all --prune` 后远端 = 15 条已并入 main 的历史分支 + 4 条未并入（origin/badges 徽章工作流产物、origin/dependabot/docker/…-920e0a… ahead 2、origin/feat/dsh-plugin ahead 7（2026-12-25）、origin/gh-pages 站点分支）。
+- 删除 15 条已合并远端分支（每条 `git merge-base --is-ancestor <b> origin/main` 确认；头 SHA：100x/build-badge-community 3acff01、100x/harness-adaptation 1cc6e7f、100x/lean-default eb48be6、codex/100x-deepblue fc0c94b、codex/100x-translations ffba9a5、dependabot/docker…41161b7e 44e7295、dependabot upload-artifact-7.0.2 ed73fb5、dependabot eslint-10.17.0 00c24c5、feat/context-handoff 9424812、feat/trendshift-badge-devin-desktop 285370b、fix/directory-policy-0.1.9 ab2387f、fix/readme-stamp-script-regex 81516b3、fix/report-cell-backslash 96257a5、readme-mobile e0f693d、root-layout bd404d6）。
+- 保留未合并 4 条（按 §11.1 未确认合并不删）：origin/badges、origin/dependabot/docker…920e0a…、origin/feat/dsh-plugin、origin/gh-pages。
+- 复核：`git fetch --all --prune` → local=1（main）、remote=5（含 HEAD->main）；工作树无 tracked 改动；HEAD = origin/main = 6e02a63（+ 本提交）。回滚：从各分支头 SHA 重建远端 ref 即可（均为 main 祖先，对象仍在仓库）。
