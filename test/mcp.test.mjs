@@ -28,8 +28,10 @@ test('initialize answers the version asked when supported, and the latest one ot
   assert.deepEqual(known.result.capabilities, { tools: {} });
   assert.equal(known.result.serverInfo.name, '100x');
   assert.equal(known.result.serverInfo.version, JSON.parse(fs.readFileSync(path.join(ROOT, 'package.json'), 'utf8')).version);
+  const newest = await server.handle(init({ protocolVersion: '2025-11-25' }));
+  assert.equal(newest.result.protocolVersion, '2025-11-25');
   const unknown = await server.handle(init({ protocolVersion: '1999-01-01' }));
-  assert.equal(unknown.result.protocolVersion, '2025-06-18');
+  assert.equal(unknown.result.protocolVersion, '2025-11-25');
   assert.equal(await server.handle({ jsonrpc: '2.0', method: 'notifications/initialized' }), undefined, 'a notification takes no answer');
 });
 
@@ -42,6 +44,7 @@ test('tools/list names the five read-only answers, each with a schema and a desc
     assert.ok(tool.description.length > 20, tool.name);
     assert.equal(tool.inputSchema.type, 'object');
     assert.deepEqual(tool.inputSchema.properties, {});
+    assert.deepEqual(tool.annotations, { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false }, tool.name);
   }
 });
 
@@ -140,6 +143,7 @@ test('end to end: a real run answers over stdio, a bad line is a parse error, an
   assert.deepEqual(lines.map((line) => line.id), [1, 2, 3, 4, 5, 6, null, 7, 'ping-1'], 'answers come in order, with no answer to the notification, and a string id comes back as it went');
   assert.equal(lines[0].result.protocolVersion, '2025-06-18');
   assert.equal(lines[1].result.tools.length, 5);
+  assert.ok(lines[1].result.tools.every((tool) => tool.annotations.readOnlyHint === true), 'the real tools/list carries the read-only annotations');
   assert.equal(lines[2].result.content[0].type, 'text');
   const status = JSON.parse(lines[2].result.content[0].text);
   assert.equal(status.ok, true, JSON.stringify(status));

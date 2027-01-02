@@ -2218,10 +2218,20 @@ ts	id	event	commit	hash	note	result
 2027-01-01T10:07:27Z	brief-forged-mark	sync	5516b50	721d65403d704fa3	read lib/review.mjs + test/rounds.test.mjs diff from the security-audit merge; quote-a-mark-line logic unchanged; check passes	holds
 2027-01-01T10:07:28Z	triage-id-case	sync	5516b50	76cb1aefa352e5d7	read lib/review.mjs + test/review.test.mjs diff (Ruled out parse, CRLF findings); parseTriage and the lowercase id case unchanged; check passes	holds
 2027-01-01T10:08:24Z	rules-sync-manifest	mutate	63f4745	d1ab0db518f1347f	killed 16, survived 8, invalid 0. 24 planted of 442 possible, seed 1. Report in verify/mutation/rules-sync-manifest.txt	killed 16 of 24
+2027-01-01T10:10:34Z	release-pin	run	63f4745	09534a688f975bbb	exit 0, 2.3 s	holds
+2027-01-01T10:10:37Z	release-dispatch	run	63f4745	6c062f0df8157888	exit 0, 1.2 s	holds
+2027-01-01T10:10:38Z	mcp-envelope-per-call	run	63f4745	54bcf422884230b7	exit 0, 10.8 s	holds
+2027-01-01T10:11:38Z	release-pin	sync	63f4745	09534a688f975bbb	test/workflows.test.mjs only gained the pages/release rules and one planted test; the two release-pin tests are unchanged and pass on this branch	holds
+2027-01-01T10:11:39Z	release-dispatch	sync	63f4745	6c062f0df8157888	release.yml only gained the tag-gated release-check step in the build job; publish/npm jobs unchanged; 'builds in one job with read access' passes; release-check locally ok on v0.2.3 and fails on v9.9.9	holds
+2027-01-01T10:11:39Z	mcp-envelope-per-call	sync	63f4745	54bcf422884230b7	lib/mcp.mjs gained READ_ONLY annotations and the 2025-11-25 version echo/fallback; envelope and ordering semantics unchanged; node --test test/mcp.test.mjs passes	holds
 2027-01-01T10:16:11Z	rules-sync-manifest	mutate	63f4745	3b6f8e48479ef0a9	killed 24, survived 0, invalid 0. 24 planted of 442 possible, seed 1. Report in verify/mutation/rules-sync-manifest.txt	killed 24 of 24
 2027-01-01T10:17:04Z	rules-sync-manifest	run	63f4745	3b6f8e48479ef0a9	exit 0, 6.3 s	holds
 2027-01-01T10:17:11Z	rules-sync-manifest	sync	63f4745	3b6f8e48479ef0a9	survivor triage: added id-list, empty dir, manifest shape, read-only message, dryRun field, first-line diff and file-project cases; then mutate 24 of 24 killed, seed 1	holds
 2027-01-01T10:20:09Z	waived-lib-commands-index-mjs	amend	63f4745		by hand: the waived text now names the rules command; waived rows ignore the covers hash	waived
+2027-01-01T10:37:33Z	release-pin	run	6376251	6c43d640d479082c	exit 0, 1 s	holds
+2027-01-01T10:37:34Z	release-dispatch	run	6376251	b769cc16e5f4977f	exit 0, 0.5 s	holds
+2027-01-01T10:37:35Z	release-pin	sync	6376251	6c43d640d479082c	Critic MINOR fix: workflows.test.mjs gained the pages e2e step-order assertions and their plants; the release-pin tests unchanged and pass	holds
+2027-01-01T10:37:35Z	release-dispatch	sync	6376251	b769cc16e5f4977f	Critic MINOR fix: workflows.test.mjs gained the pages e2e step-order assertions and their plants; release.yml unchanged; release-dispatch test passes	holds
 2027-01-01T10:39:47Z	mcp-envelope-per-call	run	edc60d0	e3287acaf1bd74c7	exit 0, 6.7 s	holds
 2027-01-01T10:40:34Z	mcp-envelope-per-call	sync	edc60d0	e3287acaf1bd74c7	lib/commands/mcp.mjs grew the install form only; the stdio server, the five tools and the envelope are unchanged and test/mcp.test.mjs passes 18/18	holds
 2027-01-01T10:41:00Z	mcp-install-merge	add	edc60d0	6d4d7e480a4f43df	Running 100x mcp install writes the same 100x server that --config prints into the project .mcp.json: other servers and keys stay, the 100x entry is updated in place, a second run changes nothing, and a file that is not one JSON object with an object mcpServers is refused and left exactly as it was	unchecked

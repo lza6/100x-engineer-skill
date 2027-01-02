@@ -146,6 +146,7 @@ function problemsOf(name, text) {
     if (!/gh release upload [^\n]*dist\/SHA256SUMS "\$provenance"\n/.test(text)) out.push('release.yml: the *.intoto.jsonl file is not uploaded with the release');
     if (!/npm pack/.test(text) || !/sha256sum/.test(text)) out.push('release.yml: does not build with npm pack and write a checksum');
     if (!/scripts\/release-pin\.mjs/.test(text)) out.push('release.yml: does not compare the build with the install page');
+    if (!/name: The CHANGELOG names the version being released\n {8}if: github\.event_name == 'push' && github\.ref_type == 'tag'\n {8}run: node scripts\/release-check\.mjs --tag "\$GITHUB_REF_NAME"/.test(text)) out.push('release.yml: the tag build does not run release-check against the pushed tag');
     if (/pull_request_target/.test(text)) out.push('release.yml: runs on pull_request_target');
   }
   if (/secrets\.(?!GITHUB_TOKEN)/.test(text)) out.push(`${name}: reads a secret other than the workflow token`);
@@ -156,6 +157,13 @@ function problemsOf(name, text) {
     if (!/^ {4}if: github\.ref == 'refs\/heads\/main'$/m.test(build)) out.push('pages.yml: the build job runs on a ref other than main');
     if (!/^ {4}if: github\.ref == 'refs\/heads\/main'$/m.test(jobBlock(text, 'deploy'))) out.push('pages.yml: the deploy job runs on a ref other than main');
     if (!/run: npm run verify:static/.test(build)) out.push('pages.yml: the build job uploads without running verify:static');
+    if (!/run: npm run verify:e2e/.test(build)) out.push('pages.yml: the build job deploys without running verify:e2e');
+    if (!/run: npx playwright install --with-deps chromium/.test(build)) out.push('pages.yml: verify:e2e runs without installing Chromium');
+    const atInstall = build.indexOf('run: npx playwright install --with-deps chromium');
+    const atE2e = build.indexOf('run: npm run verify:e2e');
+    const atUpload = build.indexOf('upload-pages-artifact');
+    if (atInstall !== -1 && atE2e !== -1 && atInstall > atE2e) out.push('pages.yml: verify:e2e runs before Chromium is installed');
+    if (atE2e !== -1 && atUpload !== -1 && atE2e > atUpload) out.push('pages.yml: verify:e2e runs after the artifact upload');
     if (!/^concurrency:\n {2}group: pages\n {2}cancel-in-progress: false$/m.test(text)) out.push('pages.yml: no single pages concurrency group');
   }
   return out;
@@ -210,6 +218,28 @@ test('planted: a tag that moves, a missing attestation and write access at the t
   assert.match(problemsOf('release.yml', release.replace('dist/SHA256SUMS\n      - name: Publish', 'dist/other\n      - name: Publish')).join('\n'), /does not cover the file and SHA256SUMS/);
   assert.match(problemsOf('release.yml', release.replace('      id-token: write\n', '')).join('\n'), /publish asks for something other than/);
   assert.match(problemsOf('release.yml', `${release}\n# ${'${{ secrets.NPM_TOKEN }}'}\n`).join('\n'), /reads a secret/);
+});
+
+test('planted: a pages build without the e2e step or its Chromium, and a release build without release-check, each fail the check', () => {
+  const pages = read('pages.yml');
+  const noE2e = pages.replace('      - run: npm run verify:e2e\n', '');
+  assert.notEqual(noE2e, pages, 'the plant changed the file');
+  assert.match(problemsOf('pages.yml', noE2e).join('\n'), /pages\.yml: the build job deploys without running verify:e2e/);
+  const noBrowser = pages.replace('      - run: npx playwright install --with-deps chromium\n', '');
+  assert.notEqual(noBrowser, pages, 'the plant changed the file');
+  assert.match(problemsOf('pages.yml', noBrowser).join('\n'), /pages\.yml: verify:e2e runs without installing Chromium/);
+  const release = read('release.yml');
+  const noCheck = release.replace('      - name: The CHANGELOG names the version being released\n        if: github.event_name == \'push\' && github.ref_type == \'tag\'\n        run: node scripts/release-check.mjs --tag "$GITHUB_REF_NAME"\n', '');
+  assert.notEqual(noCheck, release, 'the plant changed the file');
+  assert.match(problemsOf('release.yml', noCheck).join('\n'), /release\.yml: the tag build does not run release-check against the pushed tag/);
+  const e2eLine = '      - run: npm run verify:e2e\n';
+  const installLine = '      - run: npx playwright install --with-deps chromium\n';
+  const swapped = pages.replace(e2eLine, '').replace(installLine, `${e2eLine}${installLine}`);
+  assert.notEqual(swapped, pages, 'the plant changed the file');
+  assert.match(problemsOf('pages.yml', swapped).join('\n'), /pages\.yml: verify:e2e runs before Chromium is installed/);
+  const late = pages.replace(e2eLine, '').replace('          path: site/dist\n', `          path: site/dist\n${e2eLine}`);
+  assert.notEqual(late, pages, 'the plant changed the file');
+  assert.match(problemsOf('pages.yml', late).join('\n'), /pages\.yml: verify:e2e runs after the artifact upload/);
 });
 
 test('planted: a gitleaks run without its checksum, its full history or its config, and a dependency review that cannot fail, each fail the check', () => {

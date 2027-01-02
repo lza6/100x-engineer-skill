@@ -100,4 +100,4 @@ site/
 
 ## 部署
 
-`.github/workflows/pages.yml`：push 到 `main` 时在 `site/` 里 `npm ci && npm run build`，用 `actions/upload-pages-artifact` + `actions/deploy-pages` 发布到 GitHub Pages（`base` = `/100x-engineer-skill`）。所有 action 固定在 commit SHA，工作流级权限只有 `contents: read`，deploy job 才拿 `pages: write` + `id-token: write`。
+`.github/workflows/pages.yml`：push 到 `main` 时在 `site/` 里 `npm ci && npm run build`，随后跑 `verify:static` 和 `verify:e2e`（先 `npx playwright install --with-deps chromium`；任一失败就不上传不部署），用 `actions/upload-pages-artifact` + `actions/deploy-pages` 发布到 GitHub Pages（`base` = `/100x-engineer-skill`）。所有 action 固定在 commit SHA，工作流级权限只有 `contents: read`，deploy job 才拿 `pages: write` + `id-token: write`。
