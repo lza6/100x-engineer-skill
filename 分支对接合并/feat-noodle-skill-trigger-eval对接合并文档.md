@@ -102,8 +102,8 @@ git branch -d feat/noodle-skill-trigger-eval
 
 ## 7. 冲突预判
 
-- 预演时间点 `main` = `78080c8d`（`merge: 合入 feat/rules-sync` 之后）：`git merge-tree --write-tree --name-only feat/noodle-skill-trigger-eval main` → **exit 0，无冲突**（树 `28ddb70d205b8c621aeca9df54d599ad4f040d33`）。
-- 该预演在 `c4b3f08`（未含本指南 + 本文档两个新文件）上做；两个文件是分支独有的新文件（main 无同名），不改变冲突面。
+- 预演时间点 `main` = `78080c8d`（`merge: 合入 feat/rules-sync` 之后）：`git merge-tree --write-tree --name-only feat/noodle-skill-trigger-eval main` → **exit 0，无冲突**（树 `28ddb70d205b8c621aeca9df54d599ad4f040d33`，当时 HEAD `c4b3f08`）。
+- 最终态复演（HEAD = `66553c4`，含本指南 + 本文档；main = `78080c8d`）→ **exit 0，无冲突**（树 `39ebaae384c28f4e481f84b30ac1764e1e6ce49e`）。加了两个新文件后冲突面未变。
 - main 仍在被并发会话推进（分支分出时 `5a4fc9f` → 预演时 `78080c8d`，期间并入 feat/rules-sync 等）。合并前以当时的 main 重新跑一次：`git merge-tree --write-tree --name-only feat/noodle-skill-trigger-eval main`。
 
 ## 8. 回滚
