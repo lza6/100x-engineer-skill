@@ -743,3 +743,17 @@
 | 清理 | worktree `.worktrees/feat-liquidglassui-gap-batch` 已删（两个 Junction 先拆，主树 node_modules 66/234 完好）；分支 `feat/liquidglassui-gap-batch` 已删（was `db02f9f`） | `git worktree list` |
 | 发布 | 未发版（CHANGELOG 条目在 `[Unreleased]`） | 该 commit |
 | 留痕 | 对接文档标已合并 + §6 合并记录；状态文件 `LiquidGlassUI参考的结果计划指南.md` 补「已合并」（未跟踪）；audit-history 同轮一节 | 本提交 |
+
+---
+
+# workflow_status.md — 合并 feat/glisse-gap-batch（2027-01-03）
+
+| 项 | 状态 | 证据 |
+|---|---|---|
+| 预演 + 合并 | merge-tree 对 main `99811bd` exit 1 唯一冲突 `CHANGELOG.md`（追加型）→ 手工解（`### 新增` 分支 → `### 变更` lgui → `### 修复` cloudy，三节并存）→ merge `94ae79c`（父 `99811bd` + `fda9719`；9 文件 +273，含对接文档） | 该 commit |
+| 合并后 verify | `verify status` 直接 exit 0（115 holds + 6 waived，0 stale） | 本轮输出 |
+| 合并后门禁 | validate + --prose ok；build-claude-plugin --check current；eslint（--ignore-pattern `.worktrees/**`）0；定向 18 测 18/18；守卫 10/10；test:fast **1351 / 1296 pass / 0 fail / 55 skip**（224.8 s） | 本轮输出 |
+| 站点 | 站点输入零变化 → gh-pages 不重建（保持 `6d6e83c`） | 本轮判断 |
+| 清理 | worktree `.worktrees/feat-glisse-gap-batch` 已删（无 junction，主树 node_modules 66/234 完好）；分支 `feat/glisse-gap-batch` 已删（was `fda9719`） | `git worktree list` |
+| 发布 | 未发版（CHANGELOG 条目在 `[Unreleased]`） | 该 commit |
+| 留痕 | 对接文档标已合并 + §6 合并记录；状态文件 `Glisse参考的结果计划指南.md` 补「已合并」（未跟踪）；audit-history 同轮一节 | 本提交 |

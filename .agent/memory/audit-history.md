@@ -365,3 +365,13 @@
 - 站点：站点输入零变化 → gh-pages 不重建（保持 `6d6e83c`）。
 - 清理：worktree `.worktrees/feat-liquidglassui-gap-batch` 已删（两个 Junction 先拆，主树 node_modules 66/234 完好）；分支已删（was `db02f9f`）；未发版（CHANGELOG 条目在 `[Unreleased]`）。
 - 留痕：对接文档标已合并 + §6 合并记录；状态文件 `LiquidGlassUI参考的结果计划指南.md` 已补「已合并」（未跟踪）。
+
+## 2027-01-03 · 合并 feat/glisse-gap-batch（补齐 agents/openai.yaml 到 15/15 + 覆盖率守卫）
+
+- merge `94ae79c`（父 `99811bd` + `fda9719`；9 文件 +273，含 167 行对接文档；预演对 main `99811bd` **exit 1 唯一冲突 `CHANGELOG.md`**（追加型：main 的 `### 变更` vs 分支的 `### 新增`）→ 手工解：`### 新增`（分支）→ `### 变更`（lgui）→ `### 修复`（cloudy）三节并存，Keep a Changelog 节序）
+- 分支 6 提交（`9c03d71` 实施：2 个 `agents/openai.yaml`（skills + plugins 镜像）+ `test/agents-openai.test.mjs` 守卫 + CHANGELOG → `4258875` merge main@72dd1ba → `a030e78` 对接文档 + `evidence/agents-openai-guard.{json,txt}` → `a382bc3` merge main@066a8d4 → `69537ec`/`fda9719` 预演补记）；净改动 skills 15/15 覆盖 + 守卫测试。
+- 合并后 `verify status` 直接 exit 0（115 holds + 6 waived，0 stale）。
+- 合并后门禁：validate + --prose ok；build-claude-plugin --check current；eslint 0；定向 18 测（agents-openai / claude-plugin / lib-mentions）18/18；守卫 10/10；test:fast **1351 / 1296 pass / 0 fail / 55 skip**（224.8 s）。
+- 站点：站点输入零变化 → gh-pages 不重建（保持 `6d6e83c`）。
+- 清理：worktree `.worktrees/feat-glisse-gap-batch` 已删（无 junction，主树 node_modules 66/234 完好）；分支已删（was `fda9719`）；未发版（CHANGELOG 条目在 `[Unreleased]`）。
+- 留痕：对接文档标已合并 + §6 合并记录；状态文件 `Glisse参考的结果计划指南.md` 已补「已合并」（未跟踪）。

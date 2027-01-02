@@ -5,7 +5,7 @@
 > 基线（merge-base）：`main` @ `59d006a`（2027-01-03）
 > 分支提交（按序）：`9c03d71`（feat）→ `4258875`（merge main@72dd1ba，解 CHANGELOG 追加冲突）→ `a030e78`（本文档与植入证据）→ `a382bc3`（merge main@066a8d4）→（§7 预演补记）
 > 写入日期：2027-01-03
-> 状态：**等待合并指令**（不 push、不合 main；等用户明确指令）
+> 状态：**已合并**（2027-01-03，merge commit `94ae79c`，父 `99811bd` + `fda9719`）；origin/main 已推，worktree 与分支已清理；合并记录见 §6 末
 
 ---
 
@@ -42,7 +42,7 @@
   - `a030e78` `docs(handoff): feat/glisse-gap-batch 对接合并文档与植入证据落盘`——本文档 + `evidence/agents-openai-guard.{json,txt}`
   - `a382bc3` `Merge branch 'main' into feat/glisse-gap-batch`——并入 main@`066a8d4`（cloudy 批合并记录：audit-history / workflow_status / 对接文档，3 文件 +36 行）
   - （§7 预演补记提交：只改本文档）
-- 撰写日期：2027-01-03；状态：**等待合并指令**
+- 撰写日期：2027-01-03；状态：**已合并**（2027-01-03，merge commit `94ae79c`；见 §6 合并记录）
 
 ## 2. 背景与验收范围
 
@@ -133,6 +133,17 @@ git push                                   # 由用户决定（不 push 是本�
 - 若 merge 产生 merge commit：提交消息默认 `Merge branch 'feat/glisse-gap-batch' …`（commit-lint 豁免 `Merge ` 前缀）。
 - 合并完成后按先例在 `workflow_status.md` 追加一节（形如 `# workflow_status.md — 合并 feat/glisse-gap-batch（2027-01-03）` 表：merge-tree 预演结果、合并 commit、合并后 verify/门禁数字；先例见该文件尾部 2027-01-02/01-03 各节）。
 - 合并后 worktree 清理（用户决定）：`git worktree remove .worktrees/feat-glisse-gap-batch && git branch -d feat/glisse-gap-batch`。
+
+**合并记录（2027-01-03 执行）**：
+
+- 预演复跑（main @ `99811bd`，较 §7 的 `71b780f` 又前进 3 笔：electron/lgui 合并与台账，其中 lgui 在 `[Unreleased]` 顶部新增 `### 变更` 节）：`git merge-tree --write-tree --name-only feat/glisse-gap-batch main` → **exit 1，唯一冲突 `CHANGELOG.md`**（追加型：main 的 `### 变更` vs 本分支的 `### 新增`）。
+- 冲突解决：`git merge --no-ff feat/glisse-gap-batch` → 手工解 `CHANGELOG.md`：`### 新增`（本分支）在前、`### 变更`（lgui）居中、`### 修复`（cloudy）在后，按 Keep a Changelog 节序三节并存、条目零丢失 → merge commit **`94ae79c`**（父 `99811bd` + `fda9719`；9 文件 +273，含本文档）。
+- 合并后 `verify status` 直接 exit 0（115 holds + 6 waived，0 stale）。
+- 合并后门禁：`validate` + `validate --prose` ok；`build-claude-plugin --check` current；eslint（--ignore-pattern `.worktrees/**`）0；定向 18 测（agents-openai / claude-plugin / lib-mentions）18/18；守卫 10/10；test:fast **1351 / 1296 pass / 0 fail / 55 skip**（224.8 s）。
+- 推送：`git push origin main`（合并 + 台账两笔）。
+- 站点：站点输入零变化 → gh-pages 不重建（保持 `6d6e83c`）。
+- 清理：worktree `.worktrees/feat-glisse-gap-batch` 已删（无 junction，主树 node_modules 66/234 完好）；分支已删（was `fda9719`）。
+- 未发版（CHANGELOG 条目在 `[Unreleased]`）。
 
 ## 7. 冲突预判（merge-tree 实测）
 
