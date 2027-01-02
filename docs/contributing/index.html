@@ -48,7 +48,7 @@
 <p>当本仓库的链接被展开时 GitHub 显示的卡片是 <code>docs/img/brand/social-preview.png</code>，由 <code>node scripts/social-card.mjs</code> 绘制。GitHub 要求 1280 乘 640 且不超过 1 MB，并且没有对应 API，因此在 Settings 中手工上传；<code>test/social-card.test.mjs</code> 把该文件约束在这个尺寸以及其上的文字上，所以发生偏移的重新构建会在 <code>npm test</code> 中失败。</p>
 <p>本文件顶部的报告页图片带有其所绘制自页面的戳记。当页面变化而图片未变时，<code>npm test</code> 会失败。<code>node scripts/readme-picture.mjs &lt;page.html&gt;</code> 会根据上表 <code>morning</code> 行中的命令写出的页面重绘它，并打上戳记。</p>
 <h2 id="信任检查">信任检查</h2>
-<p><code>.github/workflows/ci.yml</code> 中的 <code>ci-green</code> 是分支保护中唯一需要要求的检查，<code>main</code> 上的 <code>shield</code> 规则集要求它，以及一次批准评审。维护者只有一人，他可以绕过该规则集并且确实会绕过，因此批准规则只是记录一次合并绕过了评审，而非第二双眼睛。<code>ci-green</code> 等待 <code>test</code>、<code>lint</code>、<code>skill-lint</code>、<code>actionlint</code>、<code>scorecard</code> 和 <code>coderabbit</code>，当其中一个失败、被取消或被跳过时即失败（<code>scripts/ci-green.mjs</code>）。每个检查证明什么、不证明什么：</p>
+<p><code>.github/workflows/ci.yml</code> 中的 <code>ci-green</code> 是分支保护中唯一需要要求的检查，<code>main</code> 上的 <code>shield</code> 规则集要求它，以及一次批准评审。维护者只有一人，他可以绕过该规则集并且确实会绕过，因此批准规则只是记录一次合并绕过了评审，而非第二双眼睛。<code>ci-green</code> 等待 <code>test</code>、<code>lint</code>、<code>skill-lint</code>、<code>actionlint</code>、<code>zizmor</code>、<code>scorecard</code> 和 <code>coderabbit</code>，当其中一个失败、被取消或被跳过时即失败（<code>scripts/ci-green.mjs</code>）。每个检查证明什么、不证明什么：</p>
 <table>
 <thead>
 <tr>
@@ -74,6 +74,11 @@
 <td>工作流引用的第三方 action 是否安全或必要，或 GitHub 是否会接受这个 workflow。它是 linter，不是运行</td>
 </tr>
 <tr>
+<td><code>zizmor</code></td>
+<td><code>.github/workflows/</code> 下的每个 workflow 通过 zizmor 1.34.0 的安全审计：模板注入、缓存投毒、过度权限与凭据类问题（版本与 SHA-256 钉在 job 里）</td>
+<td>工作流逻辑是否符合项目意图，或一次运行会做什么。它是静态审计，不是运行</td>
+</tr>
+<tr>
 <td><code>scorecard</code></td>
 <td>在提交的干净导出上以本地模式运行的 OpenSSF Scorecard 达到 <code>.github/scorecard-policy.json</code> 中的下限</td>
 <td>需要 GitHub API 的检查（分支保护、代码评审、SAST）。已发布的结果由 <code>audit-status</code> 判定</td>
@@ -85,7 +90,7 @@
 </tr>
 </tbody>
 </table>
-<p><code>fuzz</code> 工作流（<code>.github/workflows/fuzz.yml</code>）故意不属于那六项之一：它的构建镜像来自 <code>gcr.io</code> 且会变动，因此一次红色运行只是请求有人查看，并不阻止合并。它用 <a href="https://google.github.io/clusterfuzzlite/">ClusterFuzzLite</a> 运行 <code>test/fuzz/</code> 中的目标：每个目标喂给一个解析器，该解析器读取本仓库之外的文本（<code>SKILL.md</code>、评审者的发现、skills.sh 的答复、所有者键入的期限），输入是模糊测试器生成的任意字节。目标在抛出异常，或返回破坏工具所依赖内容的答案时失败。触及 <code>lib/</code>、<code>scripts/</code> 或 <code>test/fuzz/</code> 的 pull request 获得两分钟，每周一获得十分钟。构建镜像只包含目标所加载的文件，这些文件在 <code>.clusterfuzzlite/Dockerfile</code> 中逐个列出，<code>npm ci --ignore-scripts</code> 从其锁文件安装 Jazzer.js；<code>test/fuzz-targets.test.mjs</code> 恰好用这些文件运行每个目标，因此某个目标一旦开始读取更多文件，就会先在 <code>npm test</code> 中失败。在该工作流合并之前，一个一次性 pull request 把 front matter 缺陷重新引入，任务随即变红，并带上了输入，大约在运行 14 秒时。它证明那些解析器能在其尝试过的输入下存活。它不证明它们对每个输入都正确，而且目标运行在构建镜像的 Node 上，而非工具所要求的 Node 上。在工作流存在之前手工运行目标发现了三个缺陷，如今都在代码所在处修复并测试：名为 <code>constructor</code> 的 front matter 键被判定为重复，<code>99999999999999999999 days</code> 的期限返回了一个并非日期的日期，以及把 <code>f2</code> 写成小写的分拣行没有计入发现 <code>F2</code>。</p>
+<p><code>fuzz</code> 工作流（<code>.github/workflows/fuzz.yml</code>）故意不属于那七项之一：它的构建镜像来自 <code>gcr.io</code> 且会变动，因此一次红色运行只是请求有人查看，并不阻止合并。它用 <a href="https://google.github.io/clusterfuzzlite/">ClusterFuzzLite</a> 运行 <code>test/fuzz/</code> 中的目标：每个目标喂给一个解析器，该解析器读取本仓库之外的文本（<code>SKILL.md</code>、评审者的发现、skills.sh 的答复、所有者键入的期限），输入是模糊测试器生成的任意字节。目标在抛出异常，或返回破坏工具所依赖内容的答案时失败。触及 <code>lib/</code>、<code>scripts/</code> 或 <code>test/fuzz/</code> 的 pull request 获得两分钟，每周一获得十分钟。构建镜像只包含目标所加载的文件，这些文件在 <code>.clusterfuzzlite/Dockerfile</code> 中逐个列出，<code>npm ci --ignore-scripts</code> 从其锁文件安装 Jazzer.js；<code>test/fuzz-targets.test.mjs</code> 恰好用这些文件运行每个目标，因此某个目标一旦开始读取更多文件，就会先在 <code>npm test</code> 中失败。在该工作流合并之前，一个一次性 pull request 把 front matter 缺陷重新引入，任务随即变红，并带上了输入，大约在运行 14 秒时。它证明那些解析器能在其尝试过的输入下存活。它不证明它们对每个输入都正确，而且目标运行在构建镜像的 Node 上，而非工具所要求的 Node 上。在工作流存在之前手工运行目标发现了三个缺陷，如今都在代码所在处修复并测试：名为 <code>constructor</code> 的 front matter 键被判定为重复，<code>99999999999999999999 days</code> 的期限返回了一个并非日期的日期，以及把 <code>f2</code> 写成小写的分拣行没有计入发现 <code>F2</code>。</p>
 <p>当某个检查变红时，先打开这里：</p>
 <ul>
 <li>
@@ -98,6 +103,9 @@
 <p><code>actionlint</code>：运行 <code>actionlint</code>（1.7.12；本机没有就下载它的 release 并核对 checksum）。不带文件参数时它会找出 <code>.github/workflows</code> 下的全部 workflow，每行是 <code>file:line:column: message</code>。</p>
 </li>
 <li>
+<p><code>zizmor</code>：运行 <code>zizmor --persona=regular .github/workflows</code>（1.34.0；本机没有就下载它的 release 并核对 checksum）。每段是一条发现，带审计名与置信度；没有发现时最后一行以 <code>No findings to report.</code> 开头。</p>
+</li>
+<li>
 <p><code>scorecard</code>：运行 <code>node scripts/trust.mjs --only scorecard</code>。第一行说明错过了哪个下限。</p>
 </li>
 <li>
@@ -107,7 +115,7 @@
 <p><code>test</code>：打开矩阵中失败的那条分支，并在你的检出上运行 <code>npm run test:fast</code>。</p>
 </li>
 <li>
-<p><code>ci-green</code>：它变红是因为上述六项之一未变绿。它的前几行列出每个任务及其结果。</p>
+<p><code>ci-green</code>：它变红是因为上述七项之一未变绿。它的前几行列出每个任务及其结果。</p>
 </li>
 <li>
 <p><code>fuzz</code>（独立的工作流）：崩溃会连同触发它的输入一起报告。要手工运行某个目标，请在副本上操作，因为 Jazzer.js 无法加载以 <code>#!</code> 开头的文件，而构建会在其副本中从 <code>scripts/*.mjs</code> 删除该行：</p>
