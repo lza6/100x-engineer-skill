@@ -269,3 +269,14 @@
 - 站点：无站点内容变化 → gh-pages 不重建（保持 `aa631dc`）。
 - 清理：worktree `.worktrees/feat-cursor-plugins-gap-batch` 已删（node_modules junction 先拆，主树 node_modules 66 项完好）；分支已删（was `bcefd6d`）；未发版（0.2.3）。
 - 留痕：对接文档标已合并 + §6 合并记录；状态文件 `CursorPlugins参考的结果计划指南.md` 已补「已合并」。
+
+
+## 2027-01-02 · 合并 feat/ladybird-gap-batch（commit-lint 提交信息检查 + npm run check 本地门禁镜像 CI + CONTRIBUTING 对齐）
+
+- merge `9ab055c`（父 `795f30b` + `8e2fd31`；13 文件 +761/−12，含 251 行对接文档；预演对 main `795f30b` exit 1，**1 处冲突**已解：`CHANGELOG.md` `### 新增` = main 2 行 + 分支 2 行都留）
+- 合并后修复 `daffdba`：check.test.mjs 步骤对账抓到 `scripts/check.mjs` STEPS 缺 main 新增的两条 eval selftest（evals/routing、evals/check-skill）→ 补 routing-eval / check-skill-eval + `--help` 名单断言 11 步；两条 selftest selftest ok；定向 19/19。
+- 合并后 verify 直接 exit 0（115 holds + 6 waived，0 stale）。
+- 合并后门禁：定向 19 测；validate + --prose ok；plugin --check ok；harnesses --check ok；eslint 0；site build + verify-static ok；test:fast **1326 / 1271 pass / 0 fail / 55 skip**。
+- 站点：gh-pages `aa631dc`→`141244e` → verify-online 59/59。
+- 清理：worktree `.worktrees/feat-ladybird-gap-batch` 已删（node_modules junction 先拆，主树 node_modules 66 项完好）；分支已删（was `8e2fd31`）；未发版（0.2.3）。
+- 留痕：对接文档标已合并 + §6 合并记录；状态文件 `Ladybird参考的结果计划指南.md` 已补「已合并」。

@@ -620,3 +620,19 @@
 | 清理 | worktree `.worktrees/feat-cursor-plugins-gap-batch` 已删（node_modules junction 先拆，主树 node_modules 完好）；分支已删（was `bcefd6d`） | `git worktree list` |
 | 发布 | 未发版 0.2.3 | 对接文档 §9 |
 | 留痕 | 对接文档标已合并 + §6 合并记录；状态文件 `CursorPlugins参考的结果计划指南.md` 补「已合并」（未跟踪）；audit-history 同轮一节 | 本提交 |
+
+
+---
+
+# workflow_status.md — 合并 feat/ladybird-gap-batch（2027-01-02）
+
+| 项 | 状态 | 证据 |
+|---|---|---|
+| 预演 + 合并 | merge-tree 对 main `795f30b` exit 1，1 处冲突：`CHANGELOG.md`（`### 新增`：main 2 行 + 分支 2 行都留）→ merge `9ab055c`（父 `795f30b` + `8e2fd31`；13 文件 +761/−12） | 该 commit |
+| 合并后修复 | `daffdba`：`test/check.test.mjs` 步骤对账抓到 `scripts/check.mjs` 的 STEPS 缺 main 新增的两条 eval selftest（`evals/routing`、`evals/check-skill`）→ 补 `routing-eval` / `check-skill-eval`，`--help` 名单断言同步 11 步；两条 selftest 本机 selftest ok；定向 19/19 | 该 commit |
+| 合并后 verify | `verify status` 直接 exit 0（115 holds + 6 waived，0 stale） | 本轮输出 |
+| 合并后门禁 | 定向 19 测（commit-lint + check）；validate + --prose ok；plugin --check ok；harnesses --check ok；eslint（--ignore-pattern `.worktrees/**`）0；site build + verify-static ok；test:fast **1326 tests / 1271 pass / 0 fail / 55 skip** | 本轮输出 |
+| 站点 | gh-pages `aa631dc`→`141244e`；verify-online 59/59（docs/contributing(.en).md 属站点源） | 本轮输出 |
+| 清理 | worktree `.worktrees/feat-ladybird-gap-batch` 已删（node_modules junction 先拆，主树 node_modules 完好）；分支已删（was `8e2fd31`） | `git worktree list` |
+| 发布 | 未发版 0.2.3 | 对接文档 §9 |
+| 留痕 | 对接文档标已合并 + §6 合并记录；状态文件 `Ladybird参考的结果计划指南.md` 补「已合并」（未跟踪）；audit-history 同轮一节 | 本提交 |
