@@ -127,6 +127,44 @@ npx skills update -g                                                  # bring th
 
 每个技能在各自的文件夹中都是完整的，所以单独安装一个也不会坏。它按名称引用其他技能，并通过 `100x ref <name>` 打印它们共享的指南；而 `100x validate` 会让任何指向自身文件夹之外文件的技能失败。`skills` 工具以匿名方式统计安装量。`DISABLE_TELEMETRY=1` 会关闭该统计。
 
+### 通过插件市场安装
+
+仓库给各平台的插件系统备好了清单：`.claude-plugin/`、`.codex-plugin/`、`.cursor-plugin/`、`.grok-plugin/` 和 `.agents/plugins/marketplace.json`。插件只分发技能，`100x` 工具仍需按上面任一方式安装一次。
+
+**Claude Code**
+
+```text
+/plugin marketplace add lza6/100x-engineer-skill
+/plugin install 100x-engineer --marketplace lza6/100x-engineer-skill
+```
+
+**OpenAI Codex**
+
+```bash
+codex plugin marketplace add https://github.com/lza6/100x-engineer-skill
+codex plugin add 100x-engineer-skill@100x-engineer-skill
+```
+
+**Cursor**
+
+```text
+/add-plugin lza6/100x-engineer-skill
+```
+
+**Antigravity**
+
+```bash
+agy plugin install https://github.com/lza6/100x-engineer-skill
+```
+
+**Context7 skills CLI**
+
+```bash
+npx ctx7 skills install /lza6/100x-engineer-skill   # 交互式挑选；模式技能按名称互相引用，需全部选中
+```
+
+各平台的命令写法以它自己当版的文档为准。
+
 ### 更新
 
 100x 一直在迭代。更新方式取决于当初的安装方式：怎么装的，就怎么更新。开始前先跑一次 `100x doctor` 记下现状，更新完再跑一次，确认 `cli link`、`skill …` 这些和链接有关的行都是 `ok`（`playwright`、`judge` 之类与更新无关的行可能是 `warn`，本来就可能如此）。
