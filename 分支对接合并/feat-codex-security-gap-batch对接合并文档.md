@@ -5,7 +5,7 @@
 > 基线：`main` @ `efed4e2`（`docs(memory): record the feat/hexstrike-mcp merge in the ledgers`）= 分支创建时的 main HEAD、分支 merge-base
 > 分支提交：`9989c78`（docs(rules)）→ `0ccaa7f`（feat(evals) 路由评测）→ `21cdd2b`（docs(plans) check-skills 设计稿）→ `53d3ea9`（对接合并文档初版）→ `83ccec9`（fix(evals)：关闭 Critic 首轮发现）→ `2ff494c`（fix(evals)：result subtype 门 + 技能数口径）→ `a94bcc5`（docs(plans)：audit 已合 main，技能数 14）→ `c50fbc2`（docs：对接文档更新）→ `75e5e93`（docs：对齐 main 5516b50）→ `55b40dd`（docs：补 §0 一两句话 + §0.5 计划 + §11 速查）→ `aaeef93`（Merge main into branch：并入 main@d07ecbb）→ `580e751`（feat(skill)：`100x-check-skill` 独立技能 + 全套登记，B-P2-1 选 A）→ `a5e0b73`（feat(evals)：check-skill QA 靶子 5 个）→ `b5021b2`（fix：关闭 Critic Round 3 的 6 条 MINOR/NOTE）→ 本提交（对接文档重写：B-P2-1 已实施、数字对齐 main `b935e19`、Critic Round 3 记录）
 > 写入日期：2027-01-01
-> 状态：**等待合并指令**（不 push、不合 main）
+> 状态：**已合并**（2027-01-02，merge commit `8f6f3d6`，父 `5a4fc9f` + `f72b2f6`）；origin/main 与 gh-pages 已推，worktree 与分支已清理；合并记录见 §6 末
 
 ---
 
@@ -47,14 +47,14 @@
 
 ## 0.5 下一步怎么做，以及从 P0 到全部完成的完整计划
 
-**当前状态**：分支工作全部完成（B-P1-1 路由评测 + B-P1-2 规则 + B-P2-1 设计稿→用户拍板 A→`100x-check-skill` 已实施 + QA 靶子），本地验收全绿（§5），停在**合并门**。Phase A 结论 = 无 P0/P1/P2 缺口批次。**P0 为空，所以没有「先 P0 再 P1/P2」的排序问题**——从这扇门到「全部完成」是一条直线：合并 → 复跑门禁 → 重建站点（README/docs 页有改动）→ 收尾记录 → 清理。
+**当前状态**：分支工作全部完成（B-P1-1 路由评测 + B-P1-2 规则 + B-P2-1 设计稿→用户拍板 A→`100x-check-skill` 已实施 + QA 靶子），本地验收全绿（§5）。**已于 2027-01-02 合并（`8f6f3d6`）并推送，以下 9 步全部 DONE**（步骤 3 实际有 1 处冲突：`.agent/rules.md` 头部一行；步骤 4 后补了 `162665d` 指南重生成与 `bfd0891` msg-locale resync；见 §6 合并记录）。Phase A 结论 = 无 P0/P1/P2 缺口批次。**P0 为空，所以没有「先 P0 再 P1/P2」的排序问题**——从这扇门到「全部完成」是一条直线：合并 → 复跑门禁 → 重建站点（README/docs 页有改动）→ 收尾记录 → 清理。
 
 | # | 步骤 | 谁 | 命令 / 动作 | 完成标志 |
 |---|---|---|---|---|
 | 1 | （可选）看分支差异 | 用户 / 执行者 | `git -C "C:/Users/<name>/Desktop/100x/100x-engineer-skill" diff d07ecbb..feat/codex-security-gap-batch --stat` | 48 files（§3 实测） |
 | 2 | 用户回「合并」 | 用户 | 一句话 | 指令到达 |
-| 3 | 合并预演 + merge | 执行者 | `git merge-tree --write-tree --name-only feat/codex-security-gap-batch main`（main 现 `b935e19`，无冲突；若再前进按实测结果处理）→ `git merge --no-ff feat/codex-security-gap-batch` → commit | merge commit 生成 |
-| 4 | 合并后门禁（全部 exit 0） | 执行者 | `node bin/100x.mjs validate --prose`；`node evals/routing/run.mjs --selftest`；`node evals/agentic/run.mjs --selftest`；`node evals/check-skill/run.mjs --selftest`；`node scripts/skill-lint.mjs`；`node scripts/stamp-skills.mjs --check`；`node scripts/build-claude-plugin.mjs --check`；`node --test test/workflows.test.mjs test/skill-lists.test.mjs test/validate.test.mjs test/claude-plugin.test.mjs`；`npm run test:fast` | 全绿 |
+| 3 | 合并预演 + merge | 执行者 | `git merge-tree --write-tree --name-only feat/codex-security-gap-batch main`（**实际 main 已是 `5a4fc9f`**：树 `497d41f6` exit 1，仅 `.agent/rules.md` 头部一行冲突，正文自动合并）→ `git merge --no-ff feat/codex-security-gap-batch` → commit | merge commit 生成（`8f6f3d6`） |
+| 4 | 合并后门禁（全部 exit 0） | 执行者 | `node bin/100x.mjs validate --prose`；`node evals/routing/run.mjs --selftest`；`node evals/agentic/run.mjs --selftest`；`node evals/check-skill/run.mjs --selftest`；`node scripts/skill-lint.mjs`；`node scripts/stamp-skills.mjs --check`；`node scripts/build-claude-plugin.mjs --check`；`node --test test/workflows.test.mjs test/skill-lists.test.mjs test/validate.test.mjs test/claude-plugin.test.mjs`；`npm run test:fast` | 全绿（+ 合并后补 `162665d` docs/skills 重生成、`bfd0891` msg-locale resync） |
 | 5 | 站点重建（本批改动了 README 与 docs 已登记页） | 执行者 | `cd site && npm run build && node scripts/verify-static.mjs`；推送后（Actions 被禁）按现状手工发布 gh-pages 并跑 `node scripts/verify-online.mjs` | 站内含新技能行，verify-online 通过 |
 | 6 | （按用户指令）推送 | 执行者 | `git push origin main` | push 成功 |
 | 7 | 清理 | 执行者 | `git worktree remove .worktrees/feat-codex-security-gap-batch`；`git branch -d feat/codex-security-gap-batch` | worktree / 分支移除 |
@@ -185,6 +185,17 @@
 4. 站点：`cd site && npm run build && node scripts/verify-static.mjs`；推送后按现状（Actions 被禁）手工更新 gh-pages + `node scripts/verify-online.mjs`。
 5. 更新状态文件 `Codex安全参考的结果计划指南.md` 标「已合并」+ merge commit；归档按既有惯例（`docs/archive/plans/20270101/`）。
 6. 清理：`git worktree remove .worktrees/feat-codex-security-gap-batch`；`git branch -d feat/codex-security-gap-batch`。
+
+**合并记录（2027-01-02 执行）**：
+
+- 预演复跑（main @ `5a4fc9f`；比 §7 快照 `b935e19` 又前进多笔：compound-eval-isolation、startup-budget、pack-smoke 三次合并 + 品牌换标/README 重写）：`git merge-tree --write-tree --name-only feat/codex-security-gap-batch main` → 树 `497d41f6`、**exit 1：仅 `.agent/rules.md` 一处冲突**（头部「最近更新」注记两边各写一笔；正文自动合并干净——分支 §2 第 4/5 条与 main 的 §1 第 6 条、§4 第 4 条共存）。解决：把两行注记合成一条（同时覆盖 codex-security 批次、compound 轮与 §4 提交中文条）。
+- `git merge --no-ff feat/codex-security-gap-batch` → merge commit **`8f6f3d6`**（父 `5a4fc9f` + `f72b2f6`；48 文件 +1358/−38）。
+- 合并后门禁：`evals/routing`、`evals/agentic`、`evals/check-skill` 三套 `--selftest` 全 ok；`skill-lint` ok；`stamp-skills --check` ok；`build-claude-plugin --check` current；`validate` + `validate --prose` ok；定向 133/133（skill-guides / skill-lists / validate / claude-plugin / workflows / readme-spec / readme-top / readme-links / readme / no-personal-paths / 命名守卫 / startup-modules / pack-smoke / agentic-benchmark / skill-eval / mcp / help，17 文件）；`eslint . --ignore-pattern '.worktrees/**'` exit 0（`npm run lint` 的 2 个错仍只来自别会话 worktree 的临时文件）；全量 `npm run test:fast` **1239 tests / 1186 pass / 0 fail / 53 skipped**（194.9 s，exit 0）。
+- 合并后补两笔（main 新机制所致）：① `guides:check` 报 `stale docs\skills\100x.md`（compound 合并带来 14 技能指南页，新增第 15 个技能后需重生成）→ `node scripts/skill-guides.mjs` → `162665d`（新增 `docs/skills/100x-check-skill.md`，索引 14→15，`skill guides ok (15 skills)`）；② `verify status` 报 1 行 stale `msg-locale`（covers `test/voice.test.mjs`，分支改了其中技能数硬编码 14→15）→ `verify run` pass + `verify sync --note` → `bfd0891` → `verify status` exit 0（111 holds + 6 waived，0 stale）。
+- 站点：`site` build 49 页 + `verify-static` ok（48 路由 / 2639 内链 / 0 锚点缺失）→ gh-pages **`f7a5ead`**（`302e49e` → `f7a5ead`）→ `verify-online` **59/59**。
+- 推送：`git push origin main`（`5a4fc9f` → `8f6f3d6` → `162665d` → `bfd0891` → 本文档标记提交 → 台账提交）。
+- 清理：worktree `.worktrees/feat-codex-security-gap-batch`（junction 先拆）已删；分支 `feat/codex-security-gap-batch` 已删（was `f72b2f6`）。
+- 未发版（main 仍 0.2.3；CHANGELOG 条目留在 `[Unreleased]`）。
 
 ## 7. 冲突预判
 
