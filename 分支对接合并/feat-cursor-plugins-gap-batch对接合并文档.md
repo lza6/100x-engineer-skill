@@ -5,7 +5,7 @@
 > 基线：`main` @ `c16f082`（2027-01-02）
 > 分支提交（`c16f082..HEAD`）：`459b1f6`（fix）→ `27d5c1b`（Critic 第 1 轮修复）→（本文档）
 > 写入日期：2027-01-02
-> 状态：**等待合并指令**（未合 main、未 push）
+> 状态：**已合并**（2027-01-02，merge commit `c4ed58f`，父 `f9425f5` + `bcefd6d`）；origin/main 已推，worktree 与分支已清理；合并记录见 §6 末
 
 ---
 
@@ -37,7 +37,7 @@
   - `459b1f6` `fix(cursor): cursor 插件清单的 author 只保留官方 schema 允许的键`
   - `27d5c1b` `fix(test): Critic 第 1 轮——cursor author 断言补齐对象与 name 形状，注释/文案改准确`
   - `cd66e86` `docs(handoff): add the feat/cursor-plugins-gap-batch merge document`（+ 1 条预演补记提交，只改本文档 §7）
-- 撰写日期：2027-01-02；状态：等待合并指令（未合 main、未 push）
+- 撰写日期：2027-01-02；状态：**已合并**（2027-01-02，merge commit `c4ed58f`；见 §6 合并记录）
 
 ## 2. 背景与验收范围
 
@@ -97,6 +97,17 @@ git branch -d feat/cursor-plugins-gap-batch
 
 - 冲突解决（若发生）：只有 `CHANGELOG.md` 可能与在途分支撞（都在 `[Unreleased] → ### 修复` 顶部追加）——两边条目都保留，我方 1 条放在修复列表顶部；解完重跑上面两条命令。
 - 合并后按仓库惯例：在 `workflow_status.md` / `.agent/memory/audit-history.md` 留一节（merge sha、门禁数字）并提交；本文档状态行改成「已合并」。
+
+**合并记录（2027-01-02 执行）**：
+
+- 预演复跑（main @ `f9425f5`，比 §7 预演点 `6b6789a` 又前进多笔：rules-sync、bloodbrowser-gap-batch、bloodwright-engine、demolab-p2-batches、brainmaxxing-profile-writeback、entry-docs-guard、release-cache-zizmor 各合并与收尾）：`git merge-tree --write-tree --name-only feat/cursor-plugins-gap-batch main` → **exit 0，零冲突** → 直接 `git merge --no-ff`。
+- `git merge --no-ff feat/cursor-plugins-gap-batch` → merge commit **`c4ed58f`**（父 `f9425f5` + `bcefd6d`；4 文件 +153/−2，含本文档）。
+- 合并后 `verify status` 直接 exit 0（115 holds + 6 waived，0 stale）。
+- 合并后门禁：`test/manifest-versions.test.mjs` 4/4；邻接 35 测（claude-plugin / dsh-plugin / startup-modules / help）；`validate` + `validate --prose` ok；`eslint . --ignore-pattern '.worktrees/**'` exit 0；`build-claude-plugin --check` ok；`harnesses-docs --check` ok；全量 `npm run test:fast` **1307 tests / 1252 pass / 0 fail / 55 skipped**（163 s）。
+- 推送：`git push origin main` → `f9425f5..c4ed58f`（合并；两笔文档提交同推）。
+- 站点：无站点内容变化（改的 4 个文件不进站点源）→ gh-pages 不重建（保持 `aa631dc`）。
+- 清理：worktree `.worktrees/feat-cursor-plugins-gap-batch`（node_modules junction 先拆）已删，主树 node_modules 完好；分支 `feat/cursor-plugins-gap-batch` 已删（was `bcefd6d`）。
+- 未发版（main 仍 0.2.3）。
 
 ## 7. 冲突预判
 
