@@ -6,6 +6,10 @@
 
 ## [Unreleased]
 
+### 新增
+
+- `skills/*/agents/openai.yaml` 补齐 15/15：`100x-audit` 与 `100x-check-skill` 补上与其他 13 个技能同款的 3 行 Codex 接口元数据（`interface.display_name` / `short_description`），`plugins/100x` 随之重新生成；新增 `test/agents-openai.test.mjs` 断言每个技能都带这份三行块，漏配即失败（`skills/100x-audit/agents/openai.yaml`、`skills/100x-check-skill/agents/openai.yaml`、`test/agents-openai.test.mjs`）。
+
 ### 变更
 
 - `.agent/memory/optimization-log.md` 追加「研究 backlog 第 7 轮」：`bilalgursen/liquid-glass` 对标 Phase A 的 S×7 仅参考设计（基线预算、噪声地板判定式、冻结时钟与外部注入、自证式对比器、静默失败构建门、分发约束做进构建器、动词化选型表）逐条带触发回看条件入册；零批次，产品代码零改动。

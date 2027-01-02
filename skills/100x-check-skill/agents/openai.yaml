@@ -1,0 +1,3 @@
+interface:
+  display_name: "100x Check Skill"
+  short_description: "装之前审一个技能包：给出一个判定，每个发现带文件与行号"
