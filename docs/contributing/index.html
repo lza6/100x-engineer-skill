@@ -15,7 +15,7 @@
 <li>开工前先把 <code>AGENTS.md</code>、<code>.agent/rules.md</code> 和 <code>.agent/memory/</code> 交给智能体读，再让它读要改的文件、调用方和测试（<code>.agent/rules.md</code> §2）。</li>
 <li>生成物不手改：技能头部的 license / compatibility / metadata 来自 <code>package.json</code>（<code>npm run stamp</code>），<code>plugins/100x/</code> 是技能副本（<code>npm run plugin</code>），<code>docs/harnesses.md</code> 由 <code>lib/apps.mjs</code> 生成（<code>npm run harnesses</code>），站点内容由 <code>site/scripts/sync-content.mjs</code> 在构建期生成。改源文件，再重跑生成器。</li>
 <li>修 bug 先证明旧失败：在 <code>verify</code> 台账加一条会在旧代码上变红的 red，或写一条先红的回归测试，再动修复（<code>docs/verification.md</code>）。</li>
-<li>交 PR 前由智能体把检查跑完并照 PR 模板填：<code>npm run test:fast</code>、<code>npm run lint</code>、<code>node bin/100x.mjs validate --prose</code>；描述里写实际跑过的命令与结果，并如实说明智能体参与了哪些部分。</li>
+<li>交 PR 前由智能体把检查跑完并照 PR 模板填：<code>npm run check</code>（CI 的本地镜像：test:fast、验证器、lint、skill-lint 与 <code>--check</code> 脚本，一步一行；<code>node scripts/check.mjs --only &lt;步&gt;</code> 单跑）；描述里写实际跑过的命令与结果，并如实说明智能体参与了哪些部分。</li>
 <li>提交信息用中文：主题一句话说清改了什么（<code>feat:</code>、<code>fix:</code>、<code>docs:</code> 等类型前缀保留英文）；显著变更同步记进 <code>CHANGELOG.md</code>。</li>
 <li>一个 PR 只做一件事，不顺手重构。</li>
 </ul>
