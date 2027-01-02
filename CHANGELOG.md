@@ -64,6 +64,7 @@
 
 ### 修复
 
+- 文档里的仓库路径提及守卫扩到全仓：`test/lib-mentions.test.mjs` 的 MENTION 从只认 `lib/*.mjs` 扩到十个前缀（docs、scripts、verify、skills、test、plugins、vendor、dsh、bin、lib 的 md/mjs/json/sh/tsv/txt/js/yml/yaml/astro/css/html 文件），扫描面加 `skills/**/*.md`、`CONTRIBUTING.md`、`AGENTS.md`、`CONTEXT.md`；例示与按其他目录相对的 5 个路径进 `NOT_REPO_PATHS`（`verify/check.mjs`、`verify/mutation/_all.txt`、`docs/releases/vX.Y.Z.md`、`scripts/verify-static.mjs`、`scripts/double-tap.mjs`）。据此删掉 `docs/design.md:29` 与 `docs/design.en.md:29` 的悬挂指针（指向从未存在的 `docs/decisions.tsv`），保留历史注脚句。
 - `.cursor-plugin/plugin.json` 的 `author` 去掉 Cursor 官方 plugin schema 不接受的 `url` 键：该 schema 的 author 只允许 `name` 与 `email`，多余键校验失败，Cursor 渠道的插件清单此前不合规；`test/manifest-versions.test.mjs` 新增断言，把该清单的 author 形状（对象、非空 `name`、键只在允许集内）钉住（`.cursor-plugin/plugin.json`）。
 - 写不进去的报错会指路：目标在 100x 自己的目录（`~/.100x` / `X100_HOME`）时提示把该目录设为可写或设 `X100_HOME`；在 Codex 沙箱里（`CODEX_SANDBOX` 置位）或 Claude Code 的沙箱里（`CLAUDECODE` / `CLAUDE_CODE_SANDBOXED` 置位）提示在自己的终端重跑一次。覆盖 `100x finish` 的 run 记录与 `100x install` 写 home 配置目录两类失败，其他路径与其余文案不变（`lib/errors.mjs`）。
 - `100x morning --serve` 并发启动时，`server.json` 的认领改为在 `server.json.lock` 锁内一步完成：两个 `--serve` 都通过预检时，后认领的那个关掉自己的服务器并报 already running，不再互相覆盖记录。
