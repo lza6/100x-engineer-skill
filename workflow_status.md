@@ -574,3 +574,19 @@
 | 清理 | worktree `.worktrees/feat-brainmaxxing-profile-writeback` 已删（junction 先拆，主树 node_modules 完好）；分支已删（was `88a8cd9`） | `git worktree list` |
 | 发布 | 未发版 0.2.3 | 对接文档 §9 |
 | 留痕 | 对接文档标已合并 + §6 合并记录；状态文件 `Brainmaxxing参考的结果计划指南.md` 补「已合并」（未跟踪）；audit-history 同轮一节 | 本提交 |
+
+
+---
+
+# workflow_status.md — 合并 feat/entry-docs-guard（2027-01-02）
+
+| 项 | 状态 | 证据 |
+|---|---|---|
+| 预演 + 合并 | merge-tree 对 main `aaa7d34` **exit 0 零冲突** → merge `9ac48ae`（父 `aaa7d34` + `fec400a`；7 文件 +212/−2） | 该 commit |
+| 合并后 verify | `verify status` 直接 exit 0（115 holds + 6 waived，0 stale；无 covers `lib/validate.mjs` 的行） | 本轮输出 |
+| 守卫修正 | 对接文档第 31 行真实用户目录 → `C:\Users\<name>` 占位（`no-personal-paths` 首轮 2 fail 同因 + `test-select --run` 连带；修后守卫 16/16） | 对接文档提交 |
+| 合并后门禁 | 定向 48 测（validate / context-budget / startup-modules / help）；validate + --prose ok；plugin --check ok；harnesses --check ok；eslint（--ignore-pattern `.worktrees/**`）0；site build + verify-static ok；test:fast **1306 tests / 1251 pass / 0 fail / 55 skip**（空闲机复跑干净绿，闭环分支 flaky 遗留） | 本轮输出 |
+| 站点 | gh-pages `23c9a8f`→`b0f2d23`；verify-online 59/59 | 本轮输出 |
+| 清理 | worktree `.worktrees/feat-entry-docs-guard` 已删（node_modules junction 先拆，主树 node_modules 完好）；分支已删（was `fec400a`） | `git worktree list` |
+| 发布 | 未发版 0.2.3 | 对接文档 §9 |
+| 留痕 | 对接文档标已合并 + §6 合并记录；状态文件 `NocoBase参考的结果计划指南.md` 补「已合并」（未跟踪）；audit-history 同轮一节 | 本提交 |

@@ -238,3 +238,14 @@
 - 站点：gh-pages `620a71c`→`23c9a8f` → verify-online 59/59。
 - 清理：worktree `.worktrees/feat-brainmaxxing-profile-writeback` 已删；分支已删（was `88a8cd9`）；未发版（0.2.3）。
 - 留痕：对接文档标已合并 + §6 合并记录；状态文件 `Brainmaxxing参考的结果计划指南.md` 已补「已合并」。
+
+
+## 2027-01-02 · 合并 feat/entry-docs-guard（100x validate 入口文档守卫：AGENTS.md / .agent/rules.md / CONTEXT.md 体量预算 + 死链检查）
+
+- merge `9ac48ae`（父 `aaa7d34` + `fec400a`；7 文件 +212/−2，含 134 行对接文档；预演对 main `aaa7d34` **exit 0 零冲突**，直接 `--no-ff`）
+- 合并后 `verify status` 直接 exit 0（115 holds + 6 waived，0 stale；无 covers `lib/validate.mjs` 的行）。
+- 守卫修正：对接文档第 31 行真实用户目录 → `C:\Users\<name>` 占位（`no-personal-paths` 首轮 2 fail + `test-select --run` 连带 → 修后 16/16）。
+- 合并后门禁：定向 48 测（validate / context-budget / startup-modules / help）；validate + --prose ok；plugin --check ok；harnesses --check ok；eslint 0；site build + verify-static ok；test:fast **1306 / 1251 pass / 0 fail / 55 skip**（208 s 空闲机干净绿，闭环分支 flaky 遗留）。
+- 站点：gh-pages `23c9a8f`→`b0f2d23` → verify-online 59/59。
+- 清理：worktree `.worktrees/feat-entry-docs-guard` 已删（node_modules junction 先拆，主树 node_modules 66 项完好）；分支已删（was `fec400a`）；未发版（0.2.3）。
+- 留痕：对接文档标已合并 + §6 合并记录；状态文件 `NocoBase参考的结果计划指南.md` 已补「已合并」。
