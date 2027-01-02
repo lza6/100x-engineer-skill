@@ -9,7 +9,7 @@
 # 100x ENGINEER SKILL
 
 <p align="center">
-<a href="https://github.com/lza6/100x-engineer-skill/releases" title="release: 0.2.3 · beta"><img src="../img/badges/release.svg" alt="release: 0.2.3 · beta"></a>
+<a href="https://github.com/lza6/100x-engineer-skill/releases" title="release: 0.2.4 · beta"><img src="../img/badges/release.svg" alt="release: 0.2.4 · beta"></a>
 <a href="https://nodejs.org/" title="node: ≥ 22"><img src="../img/badges/node.svg" alt="node: ≥ 22"></a>
 <a href="../../LICENSE" title="license: MIT"><img src="../img/badges/license.svg" alt="license: MIT"></a>
 </p>
