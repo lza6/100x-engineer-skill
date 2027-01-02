@@ -11,7 +11,7 @@
 
 ## 0. 三十秒看懂
 
-**做什么：** 给仓库补上两个本地门禁脚本并接进文档。`scripts/commit-lint.mjs` 按本仓提交规范检查 commit message，拷到 `.git/hooks/commit-msg` 即随每次提交运行；`scripts/check.mjs`（`npm run check`）把 CI 的 test、lint、skill-lint 三个作业的 9 个步骤在本地按同一顺序跑一遍，一步一行。同时修正 CONTRIBUTING 中英里过时的 CI 矩阵描述，让 PR 模板与 docs/contributing 指向新命令。
+**做什么：** 给仓库补上两个本地门禁脚本并接进文档。`scripts/commit-lint.mjs` 按本仓提交规范检查 commit message，拷成 commit-msg 钩子即随每次提交运行；`scripts/check.mjs`（`npm run check`）把 CI 的 test、lint、skill-lint 三个作业的 9 个步骤在本地按同一顺序跑一遍，一步一行。同时修正 CONTRIBUTING 中英里过时的 CI 矩阵描述，让 PR 模板与 docs/contributing 指向新命令。
 
 **解决什么问题：**
 
@@ -23,7 +23,7 @@
 
 | 面 | 合并前 | 合并后 |
 |---|---|---|
-| 提交信息检查 | 只有文字规范（`AGENTS.md` / `.agent/rules.md` §4.4），零自动闸 | `node scripts/commit-lint.mjs <消息文件>` 或 `--stdin`；拷到 `.git/hooks/commit-msg` 即随提交运行（`--no-verify` 可跳）；`npm run commit-lint` |
+| 提交信息检查 | 只有文字规范（`AGENTS.md` / `.agent/rules.md` §4.4），零自动闸 | `node scripts/commit-lint.mjs <消息文件>` 或 `--stdin`；拷成 commit-msg 钩子（`git rev-parse --git-path hooks/commit-msg`，worktree 也有效）即随提交运行（`--no-verify` 可跳）；`npm run commit-lint` |
 | 提交规则集 | 无机器表 | 类型白名单 `feat/fix/docs/refactor/test/chore/perf/ci/merge/verify` + 可选 scope（小写字母、数字、减号、逗号）；标题不以 `.` 或 `。` 结尾；有正文空行分隔；`Merge …`/`Revert "…"`/`fixup!`/`squash!`/`amend!` 豁免；注释行与剪刀线忽略；不判语言 |
 | CI 门禁本地入口 | 散装 npm scripts；`npm run trust` 仅 3 项 trust 检查 | `npm run check`：9 步 = ci.yml test(7 步) + lint + skill-lint；`--only <步>` 单跑并打印全部输出；一步一行摘要（test-fast 汇总 tests/pass/fail/skipped）；失败给末行原因；exit 0/1/3 |
 | 步骤表漂移防护 | 无 | `test/check.test.mjs` 把步骤表与 ci.yml 的 `run:` 行双向对账：CI 加门而脚本没跟上（或反之）测试红 |
@@ -45,7 +45,8 @@
 | 3 | 开分支 | DONE | `git worktree add .worktrees/feat-ladybird-gap-batch -b feat/ladybird-gap-batch aac4738`；worktree `node_modules` Junction 链主工作区 | `git worktree list` |
 | 4 | B-P2-1 实施 | DONE | `scripts/commit-lint.mjs` + `test/commit-lint.test.mjs` + `package.json` 的 `commit-lint` + CONTRIBUTING 中英「提交信息」节 + CHANGELOG；commit `7d17cad`（6 文件 +212） | 定向测试 8/8 绿 |
 | 5 | B-P2-2 实施 | DONE | `scripts/check.mjs` + `test/check.test.mjs` + `package.json` 的 `check` + CONTRIBUTING/docs/PR 模板中英对齐（含 `CONTRIBUTING.md:49` 漂移修正）+ CHANGELOG；commit `8540de8`（10 文件 +243 −12） | 定向测试 8/8 绿 |
-| 6 | 本地验收 | DONE | 定向 16 测、`validate --prose`、eslint、check `--only` 9 步逐个真跑、全量 fast、`verify status`、历史 300 条零误报实验、钩子端到端、独立 Critic（见 §5） | 命令输出（§5） |
+| 5b | 独立 Critic + 修复 | DONE | 只读子代理 1 轮：**Approve**（0 BLOCKER/MAJOR，6 MINOR + 8 NOTE）→ 修 6 MINOR（test-fast 失败兜底 / 对账测试读 `- name:` 形态 / lint 缺 node_modules 提示 / 钩子安装行 worktree 兼容 / CHANGELOG 数字 46→44 与措辞 / 空白行误报）+ 2 NOTE（git diff 非 1 报错、`--help` 严格单参数）；commit `83504b5`（7 文件 +88 −33）；修后复验通过 | 定向 19 测绿 + 全量复跑 |
+| 6 | 本地验收 | DONE | 定向 19 测、`validate --prose`、eslint、check `--only` 9 步逐个真跑、全量 fast（修前 + 修后两轮）、`verify status`、历史零误报实验、钩子端到端、独立 Critic（见 §5） | 命令输出（§5） |
 | 7 | 对接合并文档 | DONE | 本文档（`分支对接合并/feat-ladybird-gap-batch对接合并文档.md`） | 本文档随分支提交 |
 | 8 | **用户指令合并** | **PENDING** | 用户回「合并」→ 按 §6：对当时 main 复跑 `git merge-tree` 预演 → `git merge --no-ff` → 按 §7 解冲突（若 §7 的对方分支已先合入）→ 复跑门禁 → `git push origin main` | merge commit + push |
 | 9 | 合并后收尾 | PENDING | 状态文件批次表 PENDING→DONE（附 merge commit）、Validation Matrix 追加合并后实测、ICM 沉淀、清理 worktree 与分支 | 记录更新 |
@@ -66,7 +67,7 @@
 - 用户拍板（2027-01-02，B0 AskUserQuestion）：「两批都批（推荐）」+ 提交规则口径「默认口径（推荐）」（只判结构：类型前缀白名单 + 可选 scope、冒号后非空、标题不以句号结尾、有正文须空行分隔；不判中文；`Merge ` 开头自动消息豁免）。
 - 批次边界：只做 B-P2-1（提交信息机器校验）与 B-P2-2（本地门禁单入口 + 文档对齐）。**不做**：任何 workflow 改动、任何 lib/ 改动、新增依赖、版本 bump、站点改动；不碰其他会话的未提交改动。
 - 验收标准：
-  1. `scripts/commit-lint.mjs` 存在并可用：`<file>` / `--stdin` / `--help`，exit 0/1/3；规则符合默认口径；拷到 `.git/hooks/commit-msg` 后真能拦坏提交、放好提交（端到端实测）。
+  1. `scripts/commit-lint.mjs` 存在并可用：`<file>` / `--stdin` / `--help`，exit 0/1/3；规则符合默认口径；拷成 commit-msg 钩子后真能拦坏提交、放好提交（端到端实测：普通 clone 与 worktree 双验）。
   2. `test/commit-lint.test.mjs`：每条规则至少一红一绿，CLI 用法错覆盖。
   3. 历史实验：规则写入点 `01c9aed` 之后的真实提交 0 误报；最近 300 条给出对照统计。
   4. `scripts/check.mjs` 存在并可用：`npm run check` 全量、`--only <步>` 单跑、失败给原因、exit 0/1/3；步骤表与 ci.yml 的 test / lint / skill-lint 三个作业 `run:` 行逐条一致。
@@ -76,32 +77,34 @@
 
 ## 3. 改动总览
 
-- `git diff --shortstat aac4738..8540de8`：**12 files changed, 455 insertions(+), 12 deletions(-)**（2 个 feat commit，本文档另计）。
-- commit 1 `7d17cad`（6 文件 +212）：新增 `scripts/commit-lint.mjs`（88 行）、`test/commit-lint.test.mjs`（86 行）；修改 `package.json`（+`commit-lint` script）、`CONTRIBUTING.md` / `CONTRIBUTING.en.md`（各 +18：新「提交信息」节）、`CHANGELOG.md`（+1 条）。
-- commit 2 `8540de8`（10 文件 +243 −12）：新增 `scripts/check.mjs`（117 行）、`test/check.test.mjs`（110 行）；修改 `package.json`（+`check` script）、`CONTRIBUTING.md` / `CONTRIBUTING.en.md`（pre-PR 块改 `npm run check` + CI 矩阵句修正，各 9 行变）、`docs/contributing.md` / `docs/contributing.en.md`（:24 各 1 行）、`.github/pull_request_template.md` / `.en.md`（各 1 行）、`CHANGELOG.md`（+1 条）。
-- 按领域：新增 4 个文件（2 脚本 + 2 测试，全在 `scripts/` 与 `test/`）；文档 7 文件（CONTRIBUTING ×2、docs/contributing ×2、PR 模板 ×2、CHANGELOG）；配置 1 文件（package.json 加 2 个 npm script）。无删除文件；无 lib/、bin/、workflow、skills/、site/ 改动。
+- `git diff --shortstat aac4738..83504b5`：**13 files changed, 753 insertions(+), 12 deletions(-)**（4 个 commit：2 feat + 本文档 `f279feb` + Critic 修复 `83504b5`；本文档的本次修订 commit 另计）。
+- commit 1 `7d17cad`（6 文件 +212）：新增 `scripts/commit-lint.mjs`（88 行）、`test/commit-lint.test.mjs`（88 行）；修改 `package.json`（+`commit-lint` script）、`CONTRIBUTING.md` / `CONTRIBUTING.en.md`（各 +18：新「提交信息」节）、`CHANGELOG.md`（+1 条）。
+- commit 2 `8540de8`（10 文件 +243 −12）：新增 `scripts/check.mjs`、`test/check.test.mjs`；修改 `package.json`（+`check` script）、`CONTRIBUTING.md` / `CONTRIBUTING.en.md`（pre-PR 块改 `npm run check` + CI 矩阵句修正，各 9 行变）、`docs/contributing.md` / `docs/contributing.en.md`（:24 各 1 行）、`.github/pull_request_template.md` / `.en.md`（各 1 行）、`CHANGELOG.md`（+1 条）。
+- commit 3 `f279feb`（本文档，1 文件 +243）：`分支对接合并/feat-ladybird-gap-batch对接合并文档.md`。
+- commit 4 `83504b5`（Critic 修复，7 文件 +88 −33）：`scripts/check.mjs`（终 124 行）、`scripts/commit-lint.mjs`（终 88 行）、`test/check.test.mjs`（终 156 行）、`test/commit-lint.test.mjs`（终 88 行）、`CONTRIBUTING(.en).md`、`CHANGELOG.md`；逐条内容见 §5 Critic 段。
+- 按领域：新增 5 个文件（2 脚本 + 2 测试 + 1 对接文档）；文档 7 文件（CONTRIBUTING ×2、docs/contributing ×2、PR 模板 ×2、CHANGELOG）；配置 1 文件（package.json 加 2 个 npm script）。无删除文件；无 lib/、bin/、workflow、skills/、site/ 改动。
 
 ## 4. 行为变更面
 
-- **新脚本（维护者工具）`node scripts/commit-lint.mjs`**：`<file>` 读消息文件（commit-msg 钩子收到的路径）或 `--stdin`；`--help`（`-h` 任意位置）打印用法；exit 0 通过 / 1 违规（每条问题一行 stderr，前缀 `commit-lint:`）/ 3 用法错或读不到文件。文件自包含（无相对 import，`cp` 到 `.git/hooks/commit-msg` 即可用——端到端实测见 §5）。规则：① 主题须 `<type>: <subject>` 或 `<type>(<scope>): <subject>`，`type` ∈ `feat/fix/docs/refactor/test/chore/perf/ci/merge/verify`，scope 为 `[a-z0-9,-]+`（逗号覆盖历史 `fix(verify,docs)`）；② 未知类型单独点名并列出全部类型；③ 标题不以 `.` 或 `。` 结尾；④ 有第二行时第二行必须为空（正文空行分隔）；⑤ `Merge …`、`Revert "…"`、`fixup! `、`squash! `、`amend! ` 豁免全部规则；⑥ 注释行（`#` 开头）跳过，剪刀线 `# ---- >8 ----` 之后截断（git 行为）；⑦ CRLF 归一为 LF，首尾空行裁剪；⑧ 空消息报 `the message is empty`；⑨ 不判语言（中文/英文描述都过）。
-- **新脚本（维护者工具）`node scripts/check.mjs` / `npm run check`**：无参 = 按 ci.yml 顺序跑 9 步（`test-fast` → `eval-selftest` → `validate` → `vendor-companions` → `stamp-skills` → `claude-plugin` → `readme-diagrams` → `lint` → `skill-lint`），打印 headline（`PASS: 9 of 9 gates passed.` / `FAIL: N of 9 gates failed.`）+ 每步一行 `- <name> [pass|fail] <摘要>`（test-fast 摘要 = `N tests, N pass, N fail, N skipped`，其余 = 输出最后一行，空输出 `exit 0`；列宽沿用 trust 的 rowOf/shorten）；`--only <步>` 只跑一步并打印完整输出；失败行 = stderr 最后一行（无则 stdout 最后一行，无则 `exit <status>`）；spawn 起不来 = `could not start: …`；`readme-diagrams` 步在脚本成功后追加 `git diff --exit-code -- docs/img/diagrams`，有未提交改动即以 `docs/img/diagrams changed: …` 失败；exit 0 全过 / 1 有失败 / 3 用法错。`lint` 步直接跑 `node_modules/eslint/bin/eslint.js .`（等同 `npm run lint` 的 `eslint .`）；没有 `node_modules` 时该步以 `could not start: … ENOENT` 失败（提示照 CONTRIBUTING 先 `npm install`）。
+- **新脚本（维护者工具）`node scripts/commit-lint.mjs`**：`<file>` 读消息文件（commit-msg 钩子收到的路径）或 `--stdin`；`--help` 或 `-h`（须为唯一参数，多参数按用法错 exit 3）打印用法；exit 0 通过 / 1 违规（每条问题一行 stderr，前缀 `commit-lint:`）/ 3 用法错或读不到文件。文件只用 node: 内置模块（零相对 import，拷到钩子路径即可用——`git rev-parse --git-path hooks/commit-msg` 在普通 clone 与 worktree 里都有效，端到端实测见 §5）。规则：① 主题须 `<type>: <subject>` 或 `<type>(<scope>): <subject>`，`type` ∈ `feat/fix/docs/refactor/test/chore/perf/ci/merge/verify`，scope 为 `[a-z0-9,-]+`（逗号覆盖历史 `fix(verify,docs)`）；② 未知类型单独点名并列出全部类型；③ 标题不以 `.` 或 `。` 结尾；④ 有第二行时第二行必须为空（仅空白的行也算空行；正文空行分隔）；⑤ `Merge …`、`Revert "…"`、`fixup! `、`squash! `、`amend! ` 豁免全部规则；⑥ 注释行（`#` 开头）跳过，剪刀线 `# ---- >8 ----` 之后截断（git 行为）；⑦ CRLF 归一为 LF，首尾空行裁剪；⑧ 空消息报 `the message is empty`；⑨ 不判语言（中文/英文描述都过）。
+- **新脚本（维护者工具）`node scripts/check.mjs` / `npm run check`**：无参 = 按 ci.yml 顺序跑 9 步（`test-fast` → `eval-selftest` → `validate` → `vendor-companions` → `stamp-skills` → `claude-plugin` → `readme-diagrams` → `lint` → `skill-lint`），打印 headline（`PASS: 9 of 9 gates passed.` / `FAIL: N of 9 gates failed.`）+ 每步一行 `- <name> [pass|fail] <摘要>`（test-fast 摘要 = `N tests, N pass, N fail, N skipped`，其余 = 输出最后一行，空输出 `exit 0`；列宽沿用 trust 的 rowOf/shorten）；`--only <步>` 只跑一步并打印完整输出；失败行 = stderr 最后一行（无则 stdout 最后一行，无则 `exit <status>`）；spawn 起不来 = `could not start: …`；`readme-diagrams` 步在脚本成功后追加 `git diff --exit-code -- docs/img/diagrams`：status 1（有改动）报 `docs/img/diagrams changed: …`，其它非 0（如 128 非 git 仓库）报 `git diff failed: …`；exit 0 全过 / 1 有失败 / 3 用法错。`lint` 步直接跑 `node_modules/eslint/bin/eslint.js .`（等同 `npm run lint` 的 `eslint .`）；文件不存在时该步不 spawn，直接以 `could not start: eslint is not installed: run npm install first` 失败。test-fast 失败但没打印计数（崩溃在汇总行之前）时回退到 stderr/stdout 最后一行（不会再显示 `exit 0`）。
 - **新 npm scripts**：`commit-lint`（`node scripts/commit-lint.mjs`）、`check`（`node scripts/check.mjs`）。
-- **文档**：CONTRIBUTING（中英）新增「提交信息」节（类型表、scope 规则、句号/空行规则、豁免、`--no-verify` 可跳、`cp scripts/commit-lint.mjs .git/hooks/commit-msg && chmod +x .git/hooks/commit-msg` 安装一行、`--stdin`）；「在你开 pull request 之前」块改为 `npm test` + `npm run check` 并解释本地镜像；CI 矩阵句由「Ubuntu 和 macOS 上用 Node 22 和 24…Ubuntu 上用 Node 22 运行 linter」改为「Ubuntu（Node 22 和 24）和 Windows（Node 22）…Ubuntu（Node 22）上运行 linter」（EN 同改）；docs/contributing（中英）:24 改指 `npm run check`；PR 模板（中英）第二条勾选从 `npm run lint` + `validate --prose` 换成 `npm run check`（保留 `npm test` 勾选）。
+- **文档**：CONTRIBUTING（中英）新增「提交信息」节（类型表、scope 规则、句号/空行规则、豁免、`--no-verify` 可跳、`cp scripts/commit-lint.mjs "$(git rev-parse --git-path hooks/commit-msg)" && chmod +x "$(git rev-parse --git-path hooks/commit-msg)"` 安装一行、`--stdin`）；「在你开 pull request 之前」块改为 `npm test` + `npm run check` 并解释本地镜像；CI 矩阵句由「Ubuntu 和 macOS 上用 Node 22 和 24…Ubuntu 上用 Node 22 运行 linter」改为「Ubuntu（Node 22 和 24）和 Windows（Node 22）…Ubuntu（Node 22）上运行 linter」（EN 同改）；docs/contributing（中英）:24 改指 `npm run check`；PR 模板（中英）第二条勾选从 `npm run lint` + `validate --prose` 换成 `npm run check`（保留 `npm test` 勾选）。
 - **兼容性与迁移**：无破坏性变更。CLI 命令数 31 不变、技能数不变（分支基线 14；合并时 main 已有 15 = 新增 100x-check-skill，与本分支无关）、配置键不变、输出文案不变、数据格式不变。已装的本地钩子（若有人自行装过）不受影响；未装钩子的人完全无感。`npm test` 全量会多跑 16 个新测试（2 个新文件）。
 
 ## 5. 验收证据
 
-（2027-01-02，Windows 10，Node v24.22.3，worktree `.worktrees/feat-ladybird-gap-batch`；全部为实际运行输出摘要）
+（2027-01-02，Windows 10，Node v24.22.3，worktree `.worktrees/feat-ladybird-gap-batch`；全部为实际运行输出摘要；修后树 HEAD = `83504b5`）
 
-**定向测试**
-- `node --test test/commit-lint.test.mjs` → **8 tests / 8 pass / 0 fail**：8 类型 × 有/无 scope 全过 + `fix(verify,docs):` 复合 scope 过；`Merge branch/pull request`、`Revert "…"`、`fixup!/squash!/amend!` 豁免；无前缀/全角冒号/未知类型（点名并列出 10 类型）/大写类型/坏 scope/空 subject 分别被点名；句号 `.`/`。` 两例；正文无空行；注释行与剪刀线（`# ---- >8 ----` 之后截断）；空消息与仅注释；CRLF 与 LF 等价；CLI 8 分支（文件通过/文件失败 exit 1 前缀 `commit-lint:`/`--stdin` 通过/`--stdin` 失败/`--help` exit 0/无参 exit 3/未知 flag exit 3/缺文件 exit 3 `cannot read`）。
-- `node --test test/check.test.mjs` → **8 tests / 8 pass / 0 fail**：步骤表 9 步与 ci.yml test/lint/skill-lint 三个作业的 `run:` 行按签名双向 `deepEqual`（`npm run test:fast`→`scripts/test-fast.mjs`、`npm run lint`→`node_modules/eslint/bin/eslint.js .`、`node X && git diff --exit-code D`→X+diff=D；跳过 `git config`/`npm ci` setup 行）；summarize（tap counts / 末行 / 空输出 `exit 0`）；假 spawn 全过 headline `PASS: 9 of 9 gates passed.`；validate 失败取 stderr 末行 + headline `FAIL: 1 of 9`；test-fast 失败按 counts 汇总（不取 duration 行）；spawn error → `could not start: spawnSync ENOENT`；git diff 脏 → `docs/img/diagrams changed: …` 且 full 含改动文件名；CLI `--help` 0 / `--nope` 3 / `--only nope` 3 / `--only validate` 真跑 exit 0 且输出含 `validate ok. prose lint ok`。
-- 两文件合跑：**16 tests / 16 pass**（`node --test test/check.test.mjs test/commit-lint.test.mjs`）。
+**定向测试（修后树，19 测）**
+- `node --test test/commit-lint.test.mjs` → **8 tests / 8 pass / 0 fail**：8 类型 × 有/无 scope 全过 + `fix(verify,docs):` 复合 scope 过；`Merge branch/pull request`、`Revert "…"`、`fixup!/squash!/amend!` 豁免；无前缀/全角冒号/未知类型（点名并列出 10 类型）/大写类型/坏 scope/空 subject 分别被点名；句号 `.`/`。` 两例；正文无空行；空白第二行算空行（`'docs: x\n \nbody'` 过）；注释行与剪刀线（`# ---- >8 ----` 之后截断）；空消息与仅注释；CRLF 与 LF 等价；CLI（文件通过/文件失败 exit 1 前缀 `commit-lint:`/`--stdin` 通过/`--stdin` 失败/`--help` exit 0/`--help junk` exit 3/无参 exit 3/未知 flag exit 3/缺文件 exit 3 `cannot read`）。
+- `node --test test/check.test.mjs` → **11 tests / 11 pass / 0 fail**：步骤表 9 步与 ci.yml test/lint/skill-lint 三个作业的 `run:` 行按签名双向 `deepEqual`（映射 `npm run test:fast`→`scripts/test-fast.mjs`、`npm run lint`→`node_modules/eslint/bin/eslint.js .`、`node X && git diff --exit-code D`→X+diff=D；跳过 `git config`/`npm ci` setup 行）；解析器读 `- name:` + 下一行 `run:` 形态（synthetic yaml）、多行 `run: |` 大声失败（`multi-line run step`）；summarize（tap counts / test-fast 空输出 `null` / 末行 / 空输出 `exit 0`）；假 spawn 全过 headline `PASS: 9 of 9 gates passed.`；validate 失败取 stderr 末行 + `FAIL: 1 of 9`；test-fast 失败按 counts（不取 duration 行），无计数崩溃回退末行（`node: bad option`）；spawn error → `could not start: spawnSync ENOENT`；git diff 脏（status 1）→ `docs/img/diagrams changed: …` 且 full 含文件名；git diff status 128 → `git diff failed: fatal: not a git repository`；空 cwd 缺 eslint → `could not start: eslint is not installed: run npm install first` 且 spawn 未被调用；CLI `--help` 0 / `--nope` 3 / `--only` 缺参 3 / `--only nope` 3 / `--only validate` 真跑 exit 0 且输出含 `validate ok. prose lint ok`。
+- 两文件合跑：**19 tests / 19 pass**（`node --test test/commit-lint.test.mjs test/check.test.mjs`）。
 
 **历史零误报实验（批准前约定的最小实验）**
-- 规则写入点 `01c9aed`（`docs: 提交信息改用中文（写入规则与贡献指南）`）之后到分支 HEAD 的全部提交：**24 条 / 违规 0**（`git log 01c9aed..HEAD --format='%h%x00%B%x01'` 逐条过 `lintMessage`；含本分支 `7d17cad`/`8540de8` 两条，且两条各自 `git log -1 --format=%B | node scripts/commit-lint.mjs --stdin` 实测通过）。
-- 最近 300 条对照：**300 条 / 命中 46**——全部在规则写入之前（无前缀 `Pin 0.2.3 …`、旧类型 `site:`/`readme:`/`finish:`、旧复合 scope `fix(verify,docs)` 等旧风格），证明规则不是空转；全历史 666 条 / 命中 284（同为旧风格）。scope 逗号规则就是由这轮实验发现（历史有 `fix(verify,docs):`）后放宽的。
-- 钩子端到端（临时 git 仓库，按 CONTRIBUTING 原样安装）：`cp scripts/commit-lint.mjs .git/hooks/commit-msg && chmod +x …` → `git commit -m "更新 README"` 被拦（stderr 首行 `commit-lint: the subject must be …; got "更新 README"`，**commit 退出码 1**、无 commit 产生）；`git commit -m "docs: 添加说明"` 成功（`f4fa07d docs: 添加说明`）。首轮实测暴露 `cp` 后相对 import（`./plain.mjs`）找不到 → 已把 `--help` 判断内联、去掉唯一相对 import，文件自包含（`head scripts/commit-lint.mjs` 只剩 `node:` 内置 import）。
+- 规则写入点 `01c9aed`（`docs: 提交信息改用中文（写入规则与贡献指南）`）之后到分支文档提交的全部提交：**25 条 / 违规 0**（`git log 01c9aed..HEAD --format='%h%x00%B%x01'` 逐条过 `lintMessage`；含本分支 `7d17cad`/`8540de8`/`f279feb`，且每条 `git log -1 --format=%B | node scripts/commit-lint.mjs --stdin` 实测通过）。
+- 最近 300 条对照（`git log -300 aac4738`）：**300 条 / 命中 44**——全部在规则写入之前（无前缀 `Pin 0.2.3 …`、旧类型 `site:`/`readme:`/`finish:` 等旧风格），证明规则不是空转；全历史 666 条 / 命中 284（同为旧风格）。scope 逗号规则由首轮实验发现（历史有 `fix(verify,docs):`）后放宽（46→44 即此两例）。
+- 钩子端到端（安装命令按 CONTRIBUTING 原样）：普通临时仓库 `cp … "$(git rev-parse --git-path hooks/commit-msg)" && chmod +x …` → `git commit -m "更新 README"` 被拦（stderr 首行 `commit-lint: the subject must be …; got "更新 README"`，**commit 退出码 1**、无 commit 产生）；`git commit -m "docs: 添加说明"` 成功。**worktree 场景**（`.git` 是文件）：同一命令安装成功，坏提交 rc=1 / 好提交 rc=0 实跑通过。首轮实测暴露 `cp` 后相对 import（`./plain.mjs`）找不到 → 已内联 `--help` 判断、去掉唯一相对 import（只剩 `node:fs/path/url` 三个内置 import）。
 
 **门禁**
 - `node bin/100x.mjs validate --prose` → `validate ok. prose lint ok`。
@@ -110,7 +113,10 @@
 - `node bin/100x.mjs verify status` → **exit 0**（117 行 holds/waived，0 stale；本分支没改 verify 台账）。
 - 全量 fast（`X100_FAST=1 node --test --test-concurrency=2 test/*.test.mjs`，worktree HEAD `8540de8` 树）→ **tests 1255 / pass 1202 / fail 0 / cancelled 0 / skipped 53 / duration 534.1 s，exit 0**；其中 `✔ the step list mirrors the gates the test, lint and skill-lint jobs of ci.yml run`、`✔ every type passes with or without a scope…` 等 16 个新用例在内。
 
-**Critic**：待独立只读子代理回执后回填（见下）。
+**独立 Critic（只读子代理；第 1 轮审 `aac4738..8540de8`，第 2 轮聚焦复验 `83504b5`）**
+- 第 1 轮：**Approve**，0 BLOCKER / 0 MAJOR / 6 MINOR / 8 NOTE。它自己跑：16/16 定向测试、`--only validate/lint/skill-lint`、eslint、历史实验（24 条 0 误报；近 300 条命中全在规则写入前）。
+- 6 条 MINOR 全部修于 `83504b5`：① test-fast 失败无 stdout 时不再显示 `exit 0`（`summarize` 无计数返回 null，失败回退 stderr/stdout 末行）；② 对账测试兼读 `- name:` + `run:` 形态、多行 `run: |` 大声失败；③ 缺 node_modules 的 lint 步报 `eslint is not installed: run npm install first`（不 spawn）；④ 钩子安装行改 `git rev-parse --git-path`（普通 clone 与 worktree 双实测）；⑤ CHANGELOG 46→44、措辞「零相对 import」；⑥ 空白第二行按空行处理。另顺修 2 条 NOTE：git diff 状态非 0/1 报 `git diff failed: …`；`--help` 要求恰一个参数。
+- 第 2 轮（聚焦复验 `83504b5`）：**六条逐条 FIXED，最终 Approve**（0 BLOCKER/MAJOR）。它自己跑：19/19 测试、`validate --prose`、`--only validate`、eslint 改动文件、`01c9aed..HEAD` 26 条 0 误报、`aac4738` 近 300 条复算=44 与 CHANGELOG 一致；其附注：CHANGELOG 的「至文档提交 25 条」是历史口径（HEAD 已 26），表述可接受非错误。
 
 **未跑/不跑的**：Linux/macOS 实跑（本机仅 Windows；CI 若恢复会自动覆盖 Ubuntu 22/24 + Windows 22）；`npm run check` 不带参数的整轮全跑（其 9 步已分别以 `--only` 真跑 + 全量 fast 覆盖，整轮再跑一遍只是串起来，届时由合并后门禁复验或 CI 覆盖）；真实 PR 上的 commit-lint（无 PR 流、Actions 被禁）。
 
@@ -178,8 +184,8 @@ git worktree remove .worktrees/feat-ladybird-gap-batch; git branch -d feat/ladyb
 - **规则集冻结**：类型白名单与 scope 字符集按当前历史冻结（含 `merge`/`verify`、scope 可含逗号）；新类型/新形态要同时改 `scripts/commit-lint.mjs` 的 `TYPES` 与 `test/commit-lint.test.mjs`（CONTRIBUTING 已写明）。
 - **`Merge …` 豁免**：`git merge` 的英文自动消息（`Merge branch …`、`Merge feat/x: …`）一律不检查——历史里合并提交就是这种形态（规则写入前的 11 条 `Merge …` 是历史遗留，合并合入主线的 merge commit 由合并者写 `merge: 合入 …`）。
 - **`npm run check` 全量较慢**：含 test:fast（本机 12–24 分钟量级）；Windows 本机默认并发会 OOM（known-issues 在案），全量请用 `X100_FAST=1 node --test --test-concurrency=2 test/*.test.mjs` 或 `--only <步>`；check.mjs 调的仍是 CI 同款 `scripts/test-fast.mjs`（未加并发参数，与 CI 完全一致）。
-- **lint 步依赖 node_modules**：没有时该步 fail（`could not start: … ENOENT`），其余步骤不受影响。
-- **步骤表解析范围**：对账测试只解析单行 `- run:` 的 run 行（ci.yml 的 test/lint/skill-lint 三个作业当前全是单行；将来若在这三个作业里引入多行 `run: |` 门，测试会红并在消息里点名，需要把解析扩展一下）。
+- **lint 步依赖 node_modules**：没有时该步 fail（`could not start: eslint is not installed: run npm install first`，不 spawn），其余步骤不受影响。
+- **步骤表解析范围**：对账测试读两种单行形态（`- run: <cmd>` 与 `- name:` + 下一行 `run: <cmd>`）；ci.yml 的 test/lint/skill-lint 三个作业若引入多行 `run: |`/`>` 门，断言会红（`multi-line run step`）并点名该 job，需要把解析扩展一下。
 - **未在 Linux/macOS 实跑**：本机是 Windows + Git Bash；全量 fast 与各步都在 Windows 上跑过（§5）。CI（若恢复）会在 Ubuntu 22/24 与 Windows 22 上复验；新测试只用 node: 内置模块，跨平台。
 - **`--only validate` 在测试里真跑**：`test/check.test.mjs` 最后一个用例 spawn 一次真 CLI（~3 s），全量套件时间略增。
 - 合并预演对 main 无冲突的结论只对 `bfd0891` 成立；main 每前进一次，按 §7 末条重演。
@@ -238,6 +244,6 @@ import fs from 'node:fs'; import { lintMessage } from './scripts/commit-lint.mjs
 const recs = fs.readFileSync(0,'utf8').split('\x01').map(s=>s.replace(/^\n/,'')).filter(s=>s.trim());
 let bad=0; for (const r of recs){ const i=r.indexOf('\x00'); if(lintMessage(r.slice(i+1)).length) bad++; }
 console.log('since-rule total:', recs.length, 'bad:', bad);"
-# 装钩子（可选，本地一次）：
-cp scripts/commit-lint.mjs .git/hooks/commit-msg && chmod +x .git/hooks/commit-msg
+# 装钩子（可选，本地一次；普通 clone 与 worktree 都有效）：
+cp scripts/commit-lint.mjs "$(git rev-parse --git-path hooks/commit-msg)" && chmod +x "$(git rev-parse --git-path hooks/commit-msg)"
 ```
