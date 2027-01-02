@@ -590,3 +590,18 @@
 | 清理 | worktree `.worktrees/feat-entry-docs-guard` 已删（node_modules junction 先拆，主树 node_modules 完好）；分支已删（was `fec400a`） | `git worktree list` |
 | 发布 | 未发版 0.2.3 | 对接文档 §9 |
 | 留痕 | 对接文档标已合并 + §6 合并记录；状态文件 `NocoBase参考的结果计划指南.md` 补「已合并」（未跟踪）；audit-history 同轮一节 | 本提交 |
+
+
+---
+
+# workflow_status.md — 合并 feat/release-cache-zizmor（2027-01-02）
+
+| 项 | 状态 | 证据 |
+|---|---|---|
+| 预演 + 合并 | merge-tree 对 main `994624d` exit 1，4 处冲突：`CHANGELOG.md`（`### 新增`：main 1 行 + 分支 1 行）、`test/workflows.test.mjs`（release.yml 规则处两侧各追加 → 两边都留，其余自动并合）、`verify/ledger.tsv`（两块取 main 121 行）、`verify/history.tsv`（时间戳归并 256+8=264 行）→ merge `f8acd55`（父 `994624d` + `6464b9d`） | 该 commit |
+| 合并后 verify | 2 行 stale：`release-pin`、`release-dispatch`（covers 含 `test/workflows.test.mjs` 并集）→ run pass + sync → `fb7fe5b`；verify status exit 0（115 holds + 6 waived，0 stale） | 该 commit + 本轮输出 |
+| 合并后门禁 | 定向 27 测（workflows.test.mjs + trust-ci-scripts.test.mjs，含 ci-green 断言）；validate + --prose ok；plugin --check ok；harnesses --check ok；eslint（--ignore-pattern `.worktrees/**`）0；site build + verify-static ok；test:fast **1306 tests / 1251 pass / 0 fail / 55 skip** | 本轮输出 |
+| 站点 | gh-pages `b0f2d23`→`aa631dc`；verify-online 59/59 | 本轮输出 |
+| 清理 | worktree `.worktrees/feat-release-cache-zizmor` 已删（两个 junction 先拆，主树 node_modules 完好）；分支已删（was `6464b9d`） | `git worktree list` |
+| 发布 | 未发版 0.2.3；Actions 恢复后首个 ci run 观察 `zizmor` job | 对接文档 §9 |
+| 留痕 | 对接文档标已合并 + §6 合并记录；状态文件 `DSPy参考的结果计划指南.md` 补「已合并」（未跟踪）；audit-history 同轮一节 | 本提交 |
