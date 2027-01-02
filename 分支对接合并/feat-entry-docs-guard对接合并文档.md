@@ -3,9 +3,9 @@
 > 分支：`feat/entry-docs-guard`
 > Worktree：`.worktrees/feat-entry-docs-guard`
 > 基线（merge-base）：`main` @ `aac4738`（2027-01-02 开分支时 main 已被并发会话推进：`75d4390 → defaab2 → aac4738`）
-> 分支提交：`bb67a52`（feat）→ `e0f4589`（Critic 修复）→ 本文档
+> 分支提交：`bb67a52`（feat）→ `e0f4589`（Critic 修复）→ `5c632ba`（本文档）→（§7 冲突预演更新）
 > 写入日期：2027-01-02
-> 状态：**等待合并指令**（合并不由分支作者执行）
+> 状态：**等待合并指令**（合并不由分支作者执行）；合并时 main 已前进过一版（`aac4738` → `162665d`，见 §7）
 
 ---
 
@@ -96,14 +96,21 @@
 
 ## 7. 冲突预判
 
-实测（2027-01-02，`main` @ `aac4738`，分支 `bb67a52`）：
+实测（2027-01-02 初版，`main` @ `aac4738`，分支 `bb67a52`）：
 
 ```
 git merge-tree --write-tree --name-only feat/entry-docs-guard main
 → exit 0，输出仅 tree oid ef078ff（无冲突文件列表）
 ```
 
-**当前无冲突**。注意并发热点：`docs/contributing.md`、`docs/contributing.en.md`、`CHANGELOG.md`、`test/validate.test.mjs`、`lib/validate.mjs` 都可能被其他在途分支改动；若合并时 `main` 已前进，重跑 `merge-tree` 复核并按上表逐文件整合（CHANGELOG [Unreleased] 追加型冲突，两边各留一条即可）。
+**main 已在实施期间前进**：`aac4738 → 162665d`（合入 `feat/codex-security-gap-batch`：新增 `100x-check-skill` 技能 + QA 靶子 + docs/skills 指南重生成；波及 `docs/contributing.md`、`docs/contributing.en.md`、README、design、install、dsh 等）。复跑预演（`main` @ `162665d`，分支 `5c632ba`）：
+
+```
+git merge-tree --write-tree --name-only feat/entry-docs-guard main
+→ exit 0，输出仅 tree oid 8088971（仍无冲突路径）
+```
+
+并发热点：`docs/contributing(.en).md` 两边都改过（main 是 100x-check-skill 的规则增补，本分支是第 4 条句尾追加），merge-tree 判定无冲突；若合并时 main 再次前进，重跑上面命令并按结果整合（CHANGELOG [Unreleased] 属追加型，两边各留一条即可）。
 
 ## 8. 回滚
 
