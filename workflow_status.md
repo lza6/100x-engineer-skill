@@ -558,3 +558,19 @@
 | 清理 | worktree `.worktrees/feat-demolab-p2-batches` 已删（两个 junction 随 worktree 移除，主 checkout node_modules 完好）；分支已删（was `7277171`） | `git worktree list` |
 | 发布 | 未发版 0.2.3；本分支未改 CHANGELOG | 对接文档 §9 |
 | 留痕 | 对接文档标已合并 + §6 合并记录；状态文件 `DemoLab参考的结果计划指南.md` 补「已合并」（未跟踪）；audit-history 同轮一节 | 本提交 |
+
+
+---
+
+# workflow_status.md — 合并 feat/brainmaxxing-profile-writeback（2027-01-02）
+
+| 项 | 状态 | 证据 |
+|---|---|---|
+| 预演 + 合并 | merge-tree 对 main `7894bb1` exit 1，1 处冲突：`CHANGELOG.md`（`### 变更`：main 3 行 + 分支 1 行）→ merge `bdfb94b`（父 `7894bb1` + `88a8cd9`；6 文件 +189） | 该 commit |
+| 合并后 verify | `verify status` 直接 exit 0（115 holds + 6 waived，0 stale；改动 5 个文本文件不在任何 covers） | 本轮输出 |
+| 合并后门禁 | 定向 24 测（context-budget / no-personal-paths / 命名守卫 / startup-modules / help）；validate + --prose ok；harnesses --check ok；plugin --check ok；eslint（--ignore-pattern `.worktrees/**`）0；site build + verify-static ok；test:fast **1305 tests / 1250 pass / 0 fail / 55 skip** | 本轮输出 |
+| 环境修复 | 主树 node_modules 被上一轮 demolab worktree 移除穿过 junction 清空 → `npm ci`（root）+ `site npm ci --ignore-scripts` 重装；本轮 junction 用 `fs.rmdirSync` 先拆链接再删 worktree | 本轮输出 |
+| 站点 | gh-pages `620a71c`→`23c9a8f`；verify-online 59/59 | 本轮输出 |
+| 清理 | worktree `.worktrees/feat-brainmaxxing-profile-writeback` 已删（junction 先拆，主树 node_modules 完好）；分支已删（was `88a8cd9`） | `git worktree list` |
+| 发布 | 未发版 0.2.3 | 对接文档 §9 |
+| 留痕 | 对接文档标已合并 + §6 合并记录；状态文件 `Brainmaxxing参考的结果计划指南.md` 补「已合并」（未跟踪）；audit-history 同轮一节 | 本提交 |

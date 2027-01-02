@@ -227,3 +227,14 @@
 - 站点：gh-pages `4bf063f`→`620a71c` → verify-online 59/59。
 - 清理：worktree `.worktrees/feat-demolab-p2-batches` 已删（junction 随 worktree 移除，主 checkout node_modules 完好）；分支已删（was `7277171`）；未发版（0.2.3）。
 - 留痕：对接文档标已合并 + §6 合并记录；状态文件 `DemoLab参考的结果计划指南.md` 已补「已合并」。
+
+
+## 2027-01-02 · 合并 feat/brainmaxxing-profile-writeback（重复纠正写回 profile 口径 + settings 准入与修剪）
+
+- merge `bdfb94b`（父 `7894bb1` + `88a8cd9`；6 文件 +189，含 180 行对接文档；预演对 main `7894bb1` exit 1，**1 处冲突**已解：`CHANGELOG.md` = main 3 行 + 分支 1 行）
+- 合并后 `verify status` 直接 exit 0（115 holds + 6 waived，0 stale；改的 5 个文本文件不在 covers）。
+- 合并后门禁：定向 24 测（context-budget / no-personal-paths / 命名守卫 / startup-modules / help）；validate + --prose ok；harnesses --check ok；plugin --check ok；eslint（--ignore-pattern `.worktrees/**`）0；site build + verify-static ok；test:fast **1305 / 1250 pass / 0 fail / 55 skip**。
+- 环境修复：主树 node_modules 被 demolab worktree 移除穿过 junction 清空 → `npm ci` + `site npm ci --ignore-scripts` 重装；本轮 junction 用 `fs.rmdirSync` 先拆再删 worktree（主树 node_modules 66 项 / site 234 项完好）。
+- 站点：gh-pages `620a71c`→`23c9a8f` → verify-online 59/59。
+- 清理：worktree `.worktrees/feat-brainmaxxing-profile-writeback` 已删；分支已删（was `88a8cd9`）；未发版（0.2.3）。
+- 留痕：对接文档标已合并 + §6 合并记录；状态文件 `Brainmaxxing参考的结果计划指南.md` 已补「已合并」。
