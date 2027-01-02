@@ -36,7 +36,7 @@
 - 分支 commit（`c16f082..HEAD`）：
   - `459b1f6` `fix(cursor): cursor 插件清单的 author 只保留官方 schema 允许的键`
   - `27d5c1b` `fix(test): Critic 第 1 轮——cursor author 断言补齐对象与 name 形状，注释/文案改准确`
-  - 本文档随分支提交（`docs(handoff): add the feat/cursor-plugins-gap-batch merge document`）
+  - `cd66e86` `docs(handoff): add the feat/cursor-plugins-gap-batch merge document`（+ 1 条预演补记提交，只改本文档 §7）
 - 撰写日期：2027-01-02；状态：等待合并指令（未合 main、未 push）
 
 ## 2. 背景与验收范围
@@ -102,7 +102,9 @@ git branch -d feat/cursor-plugins-gap-batch
 
 （预演时间 `main` = `c16f082`；`git merge-tree --write-tree --name-only <分支> main`）
 
-- 对 main：**exit 0，无冲突**（树 `13ea988ca643ce5fac7c434aefad08220a9616cc`，在 `27d5c1b` 之后、本文档提交之前；本文档只新增 `分支对接合并/` 一个文件，与 main 无交集）。
+- 对 main：**exit 0，无冲突**。
+  - 预演 1（`27d5c1b` 之后、本文档提交之前，main = `c16f082`）：树 `13ea988c…`，exit 0。
+  - 预演 2（本文档提交 `cd66e86` 之后，main 已前进到 `6b6789a`：+2 个 hatchet 合并台账 docs 提交，未触本分支 3 个文件）：树 `cf0c4892…`，exit 0。合并前如 main 再前进，重跑 `merge-tree`。
 - 对在途 `feat/*` 分支（同为 `git merge-tree --write-tree --name-only feat/cursor-plugins-gap-batch <对方>`）：
 
 | 对方分支 | exit | 冲突文件 | 说明 / 整合指引 |
