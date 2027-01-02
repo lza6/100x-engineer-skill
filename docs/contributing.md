@@ -89,7 +89,7 @@ npm run validate:spec         # the same fifteen skills through `skills-ref`, th
 - `scorecard`：运行 `node scripts/trust.mjs --only scorecard`。第一行说明错过了哪个下限。
 - `coderabbit`：打开该 pull request 上的 CodeRabbit 评审。检查在存在未关闭的 "changes requested" 评审、评审出错，或 25 分钟内没有评审时以红色结束。当应用宕机或被限流时，没有已完成的评审，门禁会如实说明并失败：那不算通过。在该 pull request 上评论 `@coderabbitai review` 再次请求，评审完成后重新运行该任务。不要为了绕过宕机而把该任务从 `ci-green` 中移除。说机器人没有席位的失败见下一段。
 - `test`：打开矩阵中失败的那条分支，并在你的检出上运行 `npm run test:fast`。
-- `pr-title`：在本地运行 `printf '%s\n' "<标题>" | node scripts/commit-lint.mjs --stdin`。每行是 `commit-lint: <问题>`，规则与提交信息相同；改 PR 标题后重新运行该任务即可。
+- `pr-title`：在本地运行 `printf '%s\n' "<标题>" | node scripts/commit-lint.mjs --stdin`。每行是 `commit-lint: <问题>`，规则与提交信息相同。改标题本身不触发新的 run（`edited` 不在 `pull_request` 的事件类型里），重跑的也是旧事件载荷：推一个 commit，或关掉再重新打开 PR，标题才会被重新检查。
 - `ci-green`：它变红是因为上述八项之一未变绿。它的前几行列出每个任务及其结果。
 - `fuzz`（独立的工作流）：崩溃会连同触发它的输入一起报告。要手工运行某个目标，请在副本上操作，因为 Jazzer.js 无法加载以 `#!` 开头的文件，而构建会在其副本中从 `scripts/*.mjs` 删除该行：
 

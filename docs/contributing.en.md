@@ -89,7 +89,7 @@ When a check is red, open this first:
 - `scorecard`: run `node scripts/trust.mjs --only scorecard`. The first line says which floor was missed.
 - `coderabbit`: open the CodeRabbit review on the pull request. The check ends red for an open "changes requested" review, a review that errored, or no review within 25 minutes. When the app is down or rate limited, there is no finished review, and the gate says so and fails: that is not a pass. Comment `@coderabbitai review` on the pull request to ask again, and re-run the job when the review is done. Do not take the job out of `ci-green` to get past an outage. A failure that says the bot has no seat is the next paragraph.
 - `test`: open the failing leg of the matrix, and run `npm run test:fast` on your checkout.
-- `pr-title`: run `printf '%s\n' "<title>" | node scripts/commit-lint.mjs --stdin` locally. Each line is `commit-lint: <problem>`, with the same rules as a commit message; re-run the job after fixing the title.
+- `pr-title`: run `printf '%s\n' "<title>" | node scripts/commit-lint.mjs --stdin` locally. Each line is `commit-lint: <problem>`, with the same rules as a commit message. Editing the title starts no new run (`edited` is not one of the pull_request event types), and a re-run replays the old event payload: push a commit, or close and reopen the pull request, to have the title checked again.
 - `ci-green`: it is red because one of the eight above is not green. Its first lines list each job and its result.
 - `fuzz` (a separate workflow): a crash is reported with the input that caused it. To run a target by hand, work on a copy, because Jazzer.js cannot load a file that starts with `#!` and the build removes that line from `scripts/*.mjs` in its copy:
 

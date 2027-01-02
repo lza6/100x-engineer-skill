@@ -8,7 +8,8 @@
 
 ### 新增
 
-- `ci.yml` 新增 `pr-title` job 并接入 `ci-green`（第 8 项）：pull request 标题按提交信息同一套规则检查——job 把 `github.event.pull_request.title` 作为 `PR_TITLE` 传给 `node scripts/commit-lint.mjs --stdin`，squash 合并后标题就是 main 上的提交主题，而本地 commit-msg 钩子看不到在网页上写的标题；非 pull request 事件（push main）没有标题可读，job 自己打印说明并退出 0，不进入 skipped（分支保护把 skipped 计为通过）。`test/workflows.test.mjs` 钉住三件事——job 读 `github.event.pull_request.title`、跑 `commit-lint --stdin`、带非 PR 守卫（无 job 级 `if:`）；`test/trust-ci-scripts.test.mjs` 的 ci-green 名单同步；`docs/contributing`（中英）检查表、「七项」计数与本地复跑说明加 `pr-title`；CONTRIBUTING（中英）提交信息节与 PR 模板（中英）checklist 各加一句。
+- `ci.yml` 新增 `pr-title` job 并接入 `ci-green`（第 8 项）：pull request 标题按提交信息同一套规则检查——job 把 `github.event.pull_request.title` 作为 `PR_TITLE` 传给 `node scripts/commit-lint.mjs --stdin`，squash 合并后标题就是 main 上的提交主题，而本地 commit-msg 钩子看不到在网页上写的标题；非 pull request 事件（push main）没有标题可读，job 自己打印说明并退出 0，不进入 skipped（分支保护把 skipped 计为通过）。`test/workflows.test.mjs` 钉住三件事——job 读 `github.event.pull_request.title`、跑 `commit-lint --stdin`、带非 PR 守卫（说明 + `exit 0` 在 lint 之前，无 job 级 `if:`）；`test/trust-ci-scripts.test.mjs` 的 ci-green 名单同步；`docs/contributing`（中英）检查表、「七项」计数与本地复跑说明加 `pr-title`（改标题不触发新 run，重跑复用旧载荷——推 commit 或 reopen 才重新检查）；CONTRIBUTING（中英）提交信息节与 PR 模板（中英）checklist 各加一句。
+- `.github/dependabot.yml` 根 npm 的 `commit-message.prefix` 由 `lint` 改为 `chore`：`lint` 不是 commit-lint 的类型，`pr-title` 门会把依赖升级 PR 的标题每周判红；`test/workflows.test.mjs` 的 dependabot 测试现在要求每个 prefix 都是 commit-lint 的 `TYPES` 之一。
 
 ## [0.2.4] - 2027-01-03
 

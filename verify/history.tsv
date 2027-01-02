@@ -3481,3 +3481,7 @@ ts	id	event	commit	hash	note	result
 2027-01-02T17:00:01Z	release-dispatch	run	59d006a	beb16b248824c24b	exit 0, 0.7 s	holds
 2027-01-02T17:00:17Z	release-pin	sync	59d006a	33c3b1185182a6f4	flowcharts tests updated: pr-title job + planted strings for ci-green 8-job list (workflows.test.mjs)	holds
 2027-01-02T17:00:17Z	release-dispatch	sync	59d006a	beb16b248824c24b	pr-title job added to ci.yml; release workflow assertions unchanged, re-ran after workflows.test.mjs edit	holds
+2027-01-02T17:42:45Z	release-pin	run	3edc4a8	9ebbc2391183f1a4	exit 0, 0.9 s	holds
+2027-01-02T17:42:46Z	release-dispatch	run	3edc4a8	b159b403e8a1606e	exit 0, 0.5 s	holds
+2027-01-02T17:42:47Z	release-pin	sync	3edc4a8	9ebbc2391183f1a4	Critic fix round: pr-title guard regex requires echo+exit 0; dependabot prefix in TYPES assertion; planted exit-0 case	holds
+2027-01-02T17:42:47Z	release-dispatch	sync	3edc4a8	b159b403e8a1606e	Critic fix round re-run after workflows.test.mjs edit (exit-0 guard + dependabot TYPES assertion)	holds

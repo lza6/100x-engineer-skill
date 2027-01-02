@@ -6,6 +6,7 @@ import os from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
 import { checkPin, pinOnPage } from '../scripts/release-pin.mjs';
+import { TYPES } from '../scripts/commit-lint.mjs';
 import { ROOT } from './helpers.mjs';
 
 const DIR = path.join(ROOT, '.github', 'workflows');
@@ -97,7 +98,7 @@ function problemsOf(name, text) {
       const block = jobBlock(text, 'pr-title');
       if (!/PR_TITLE: \$\{\{ github\.event\.pull_request\.title \}\}/.test(block)) out.push('ci.yml: the pr-title job does not pass github.event.pull_request.title as PR_TITLE');
       if (!/node scripts\/commit-lint\.mjs --stdin/.test(block)) out.push('ci.yml: the pr-title job does not lint the title with scripts/commit-lint.mjs --stdin');
-      if (!/EVENT_NAME: \$\{\{ github\.event_name \}\}/.test(block) || !/if \[ "\$EVENT_NAME" != "pull_request" \]; then/.test(block)) out.push('ci.yml: the pr-title job has no guard for a push to main, where there is no title to check');
+      if (!/EVENT_NAME: \$\{\{ github\.event_name \}\}/.test(block) || !/if \[ "\$EVENT_NAME" != "pull_request" \]; then\n\s+echo [^\n]+\n\s+exit 0\n\s+fi/.test(block)) out.push('ci.yml: the pr-title job has no guard for a push to main that prints why and exits 0 before the lint, where there is no title to check');
     }
   }
   if (name === 'gitleaks.yml') {
@@ -275,6 +276,9 @@ test('dependabot keeps the pinned actions, the fuzz build image and Jazzer.js cu
   assert.deepEqual(ecosystems, ['github-actions /', 'docker /.clusterfuzzlite', 'npm /', 'npm /.clusterfuzzlite']);
   assert.equal(text.match(/interval: weekly/g).length, 4);
   assert.equal(text.match(/open-pull-requests-limit: 1/g).length, 4);
+  const prefixes = [...text.matchAll(/prefix: "(.*)"/g)].map((hit) => hit[1]);
+  assert.equal(prefixes.length, 4);
+  for (const prefix of prefixes) assert.ok(TYPES.includes(prefix), `dependabot prefix "${prefix}" is not a commit-lint type, so the pr-title job would fail that pull request's title`);
 });
 
 // ---- the pin check the workflow runs before it publishes ----
@@ -391,6 +395,7 @@ test('the pr-title job lints the pull request title with commit-lint, and a push
   assert.match(problemsOf('ci.yml', ci.replace('node scripts/commit-lint.mjs --stdin', 'true')).join('\n'), /pr-title job does not lint the title/);
   assert.match(problemsOf('ci.yml', ci.replace('if [ "$EVENT_NAME" != "pull_request" ]; then', 'if false; then')).join('\n'), /pr-title job has no guard for a push to main/);
   assert.match(problemsOf('ci.yml', ci.replace('EVENT_NAME: ${{ github.event_name }}\n', '')).join('\n'), /pr-title job has no guard for a push to main/);
+  assert.match(problemsOf('ci.yml', ci.replace('            exit 0\n', '')).join('\n'), /pr-title job has no guard for a push to main/, 'a guard without exit 0 falls through to the lint and fails a push to main on an empty title');
   const block = jobBlock(ci, 'pr-title').split('\n').filter((line) => !line.trim().startsWith('#')).join('\n');
   assert.doesNotMatch(block, /^ {4}if:/m, 'the job has a job-level condition, which would skip it; branch protection counts a skipped job as passed');
 });
