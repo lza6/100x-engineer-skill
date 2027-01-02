@@ -36,7 +36,7 @@
 - 分支 commit（`59d006a..HEAD`）：
   - `3beef6a` `docs(handoff): feat/electron-liquid-glass-closeout 对接合并文档（ElectronLiquidGlass 零批次收尾）`（1 file, +220）
   - `7fa5307` `docs(handoff): §7 冲突预演实测补记（merge-tree 对 main@72dd1ba，零冲突）`（改 §7 与 sha 回填）
-  - 末条小提交（§3 行数口径修正到 229，描述见 `git log --oneline -1`）
+  - 末条小提交（§3 行数口径修正到 230，描述见 `git log --oneline -1`）
 - 撰写日期：2027-01-03；状态：**等待合并指令**（合并不由分支作者执行，等用户明确指令）
 - 对标对象：参考仓库 `https://github.com/Meridius-Labs/electron-liquid-glass`，`main` @ `a50d96f981d5adea40c368639fccbb0a9b06ef17`（浅克隆 depth 1，33 文件 / 454 KB / npm v1.1.1 / MIT），克隆于 `%TEMP%\ref-repo-audit-electron-liquid-glass-20270102233718`
 - Phase A 状态文件：`ElectronLiquidGlass参考的结果计划指南.md`（492 行，主工作区根目录，**untracked**，沿革 47 份先例不入库；本分支未触碰）
@@ -101,7 +101,7 @@
 
 ## 3. 改动总览
 
-- `git diff --shortstat 59d006a..HEAD`：**1 file changed, +229 insertions(+)**（纯新增，唯一文件 = 本文档；首个提交 `3beef6a` 时 220 行，`7fa5307` 预演补记后 229 行）
+- `git diff --shortstat 59d006a..HEAD`：**1 file changed, +230 insertions(+)**（纯新增，唯一文件 = 本文档；首个提交 `3beef6a` 时 220 行，补记与回填后 230 行）
 - 新增：`分支对接合并/feat-electron-liquid-glass-closeout对接合并文档.md`（本文档；§0 + 10 章 + 附录 A）
 - 修改：无。删除：无。
 - 无依赖、无 workflow、无技能、无 lib、无测试、无 CHANGELOG、无 site、无 config 改动。
