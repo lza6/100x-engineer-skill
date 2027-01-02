@@ -700,3 +700,17 @@
 | 静态门禁 | 定向 71/71；eslint 0；validate + --prose ok；verify status exit 0（115 holds + 6 waived，0 stale） | 本轮输出 |
 | 全量 fast | **1348 tests / 1293 pass / 0 fail / 55 skip**（218.7 s） | 本轮输出 |
 | 阻塞（不变） | Actions 被禁（无 CI run、无 attestation） | `known-issues.md` |
+
+---
+
+# workflow_status.md — 合并 feat/cloudy-gap-batch（2027-01-03）
+
+| 项 | 状态 | 证据 |
+|---|---|---|
+| 预演 + 合并 | merge-tree 对 main `59d006a` exit 0，无冲突（树 `947a1ce3…`）→ merge `72dd1ba`（父 `59d006a` + `abe2a33`；5 文件 +347/−16） | 该 commit |
+| 合并后 verify | `verify status` 直接 exit 0（115 holds + 6 waived，0 stale）；`grep -c lib-mentions verify/*.tsv` = 0 | 本轮输出 |
+| 合并后门禁 | 定向 9 测（lib-mentions 4 / readme-links 4 / skill-lists 1）9/9；validate + --prose ok；eslint（--ignore-pattern `.worktrees/**`）0；site build + verify-static ok（49 pages / 48 routes / 2639 links）；test:fast **1350 / 1295 pass / 0 fail / 55 skip**（222.9 s） | 本轮输出 |
+| 站点 | gh-pages `dc6eb8b`→`6d6e83c`（8 文件：design 中英 md+html、4 个 index）；verify-online 59/59 | 本轮输出 |
+| 清理 | worktree `.worktrees/feat-cloudy-gap-batch` 已删（两个 Junction 先拆，主树 node_modules 完好）；分支 `feat/cloudy-gap-batch` 已删（was `abe2a33`） | `git worktree list` |
+| 发布 | 未发版（CHANGELOG 条目在 `[Unreleased]`） | 该 commit |
+| 留痕 | 对接文档标已合并 + §6 合并记录；状态文件 `Cloudy参考的结果计划指南.md` 补「已合并」（未跟踪）；audit-history 同轮一节 | 本提交 |
