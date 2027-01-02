@@ -48,6 +48,24 @@ node bin/100x.mjs validate --prose # skill structure, links, command names, pros
 
 然后开一个 pull request。保持只改一件事，并说明你如何检查的。CI 在 Ubuntu 和 macOS 上用 Node 22 和 24 运行快速测试和验证器，并在 Ubuntu 上用 Node 22 运行 linter。影响使用者行为的改动写进 `CHANGELOG.md` 的 `[Unreleased]` 一节。
 
+## 提交信息
+
+提交信息用中文，主题一句话说清改了什么。主题以英文类型前缀开头，可以带一个可选的 scope（小写字母、数字、减号或逗号）：
+
+    feat: 新增提交信息校验脚本
+    fix(cli): 修 `100x status` 的退出码
+    docs(handoff): 补 feat/pack-smoke 的合并文档
+
+类型有：`feat`、`fix`、`docs`、`refactor`、`test`、`chore`、`perf`、`ci`、`merge`、`verify`。`merge` 用于合入分支，`verify` 用于性质台账与 red 行。主题不以句号结尾；有正文时，主题后空一行。git 自己写的提交（`Merge …`、`Revert "…"`）与 `fixup!`、`squash!`、`amend!` 前缀不检查。新类型要同时改 `scripts/commit-lint.mjs` 的 `TYPES` 和 `test/commit-lint.test.mjs`。
+
+提交时就能检查：把脚本拷成你的 commit-msg 钩子（`--no-verify` 可以跳过它）。
+
+```bash
+cp scripts/commit-lint.mjs .git/hooks/commit-msg && chmod +x .git/hooks/commit-msg
+```
+
+单独跑一次：`node scripts/commit-lint.mjs <消息文件>`；`--stdin` 读标准输入。
+
 ## 各部分的位置
 
 | 文件夹 | 里面有什么 |

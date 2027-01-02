@@ -22,6 +22,7 @@
     "test:fast": "node scripts/test-fast.mjs",
     "test:changed": "node scripts/test-select.mjs --run",
     "lint": "eslint .",
+    "commit-lint": "node scripts/commit-lint.mjs",
     "trust": "node scripts/trust.mjs",
     "validate": "node bin/100x.mjs validate",
     "validate:spec": "node scripts/validate-spec.mjs",
