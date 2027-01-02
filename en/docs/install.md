@@ -33,25 +33,25 @@ Run it again any time. It reports `unchanged` for what is already right. It neve
 
 Each release has one file, `100x-engineer-skill-<version>.tgz`. This page names the SHA-256 of the current one, so you can check it before npm runs anything from it. No clone is needed.
 
-- Version: `0.2.3`
-- SHA-256: `567309bcb02166c62bab5b97bd7f0bfa9609b6a85ff14469e535b9638b90743c`
+- Version: `0.2.4`
+- SHA-256: `81d53b28c61c044ffa0e3d5d7e591e4e52e09f340e1fc6f0e142777fd679c312`
 
 On macOS and Linux:
 
 ```bash
-curl -fsSLO https://github.com/lza6/100x-engineer-skill/releases/download/v0.2.3/100x-engineer-skill-0.2.3.tgz &&
-echo "567309bcb02166c62bab5b97bd7f0bfa9609b6a85ff14469e535b9638b90743c  100x-engineer-skill-0.2.3.tgz" | shasum -a 256 -c - &&
-npm install -g ./100x-engineer-skill-0.2.3.tgz &&
+curl -fsSLO https://github.com/lza6/100x-engineer-skill/releases/download/v0.2.4/100x-engineer-skill-0.2.4.tgz &&
+echo "81d53b28c61c044ffa0e3d5d7e591e4e52e09f340e1fc6f0e142777fd679c312  100x-engineer-skill-0.2.4.tgz" | shasum -a 256 -c - &&
+npm install -g ./100x-engineer-skill-0.2.4.tgz &&
 100x install
 ```
 
-The check prints `100x-engineer-skill-0.2.3.tgz: OK`. Each line runs only if the one before it worked, so a wrong checksum stops the chain and nothing is installed. If the check fails, on either system, delete the file and download it again. If it fails a second time, do not run it, and open an issue.
+The check prints `100x-engineer-skill-0.2.4.tgz: OK`. Each line runs only if the one before it worked, so a wrong checksum stops the chain and nothing is installed. If the check fails, on either system, delete the file and download it again. If it fails a second time, do not run it, and open an issue.
 
 On Windows, in PowerShell:
 
 ```powershell
-curl.exe -fsSLO https://github.com/lza6/100x-engineer-skill/releases/download/v0.2.3/100x-engineer-skill-0.2.3.tgz
-if ((Get-FileHash .\100x-engineer-skill-0.2.3.tgz -Algorithm SHA256).Hash -eq '567309bcb02166c62bab5b97bd7f0bfa9609b6a85ff14469e535b9638b90743c') { npm install -g .\100x-engineer-skill-0.2.3.tgz; if ($LASTEXITCODE -eq 0) { 100x install } } else { Write-Error 'The checksum does not match. Nothing was installed.' }
+curl.exe -fsSLO https://github.com/lza6/100x-engineer-skill/releases/download/v0.2.4/100x-engineer-skill-0.2.4.tgz
+if ((Get-FileHash .\100x-engineer-skill-0.2.4.tgz -Algorithm SHA256).Hash -eq '81d53b28c61c044ffa0e3d5d7e591e4e52e09f340e1fc6f0e142777fd679c312') { npm install -g .\100x-engineer-skill-0.2.4.tgz; if ($LASTEXITCODE -eq 0) { 100x install } } else { Write-Error 'The checksum does not match. Nothing was installed.' }
 ```
 
 The install line puts the tool on your PATH, with the skills inside the package. `100x install` does what the installer above does, from there. To update, install the newer release the same way, with the checksum this page names for it, then run `100x install` again. `npm update -g` does not look for releases, because the package came from a file.
@@ -83,7 +83,7 @@ gh attestation verify 100x-engineer-skill-<version>.tgz \
 
 The file for 0.1.4 was added to that release after it was published. It is the attestation the workflow made when it built that release, taken with `gh attestation download`.
 
-What it proves: this file was built by that workflow from that commit. What it does not prove: that the code at that commit is safe or reviewed. It is the same provenance claim any other release makes, and the code is public so you can read it. Releases built by hand have none: that is every release up to and including 0.1.3, and the pinned 0.2.3 too (Actions is disabled for this repository, so the release workflow could not run). For those the command fails, usually with an HTTP 404 error. Use the checksum above.
+What it proves: this file was built by that workflow from that commit. What it does not prove: that the code at that commit is safe or reviewed. It is the same provenance claim any other release makes, and the code is public so you can read it. Releases built by hand have none: that is every release up to and including 0.1.3, and the pinned 0.2.4 too (Actions is disabled for this repository, so the release workflow could not run). For those the command fails, usually with an HTTP 404 error. Use the checksum above.
 
 The workflow builds with `npm pack` and refuses to publish a file whose SHA-256 differs from the one on this page. [SECURITY.md](https://github.com/lza6/100x-engineer-skill/blob/main/SECURITY.md) says what is checked and what is not.
 
