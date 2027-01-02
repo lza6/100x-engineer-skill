@@ -5,7 +5,7 @@
 > 基线：`main` @ `d4ff32d86b397e8ff315ed7c4ba98038e44f5198`（2027-01-01，`docs(memory): record the feat/security-audit-mode merge in the ledgers`）= merge-base
 > 分支提交：`5959d80`（mcp install）→ `edc60d0`（site llms）→ `0dc5a0c`（mcp survivor 补测）→ `27bc2e6`（llms 入口测试）→ `a7445bc`（台账）→ `f7e0d5c`（Critic 修复）→ `5133eb9`（台账重跑 + red 重生成）→ `8b074ee`（本对接合并文档）→ 本提交（数字 pin）
 > 撰写日期：2027-01-01
-> 状态：**等待合并指令**（本地验收完成，未合并、未推送）
+> 状态：**已合并**（2027-01-02，merge commit `6667a50`，父 `597e6c3` + `7b43550`；合并后补 `c16f082`）；origin/main 与 gh-pages 已推，worktree 与分支已清理；合并记录见 §6 末
 
 ---
 
@@ -47,15 +47,15 @@
 
 ## 0.5 下一步怎么做，以及从 P0 到全部完成的完整计划
 
-**当前状态**（2027-01-01 收尾）：分支 7 个 commit 完成，本地验收全绿（§5），停在合并门。Phase A 结论 = **无 P0/P1 项**；两个 P2 候选项获用户批准（AskUserQuestion，2027-01-01：「B+C 全做（推荐）」+「Claude Code（.mcp.json）（推荐）」）。**P0 为空集**，所以没有「先 P0 再 P1/P2」的排序问题——从这扇门到「全部完成」是一条直线：合并 → 复跑门禁 → 推送 → 清理 → 收尾记录。
+**当前状态**（2027-01-02）：**已合并并推送（全部完成）**——merge `6667a50`（父 `597e6c3` + `7b43550`；预演对 main `597e6c3` 冲突 3 处追加型已解）+ 补 `c16f082`（defs 的 mcp summary 同步）；以下 9 步全部 DONE（见 §6 合并记录）。Phase A 结论 = **无 P0/P1 项**；两个 P2 候选项获用户批准（AskUserQuestion，2027-01-01：「B+C 全做（推荐）」+「Claude Code（.mcp.json）（推荐）」）。**P0 为空集**，所以没有「先 P0 再 P1/P2」的排序问题。
 
 | # | 步骤 | 谁 | 命令 / 动作 | 完成标志 |
 |---|---|---|---|---|
 | 1 | （可选）看分支差异 | 用户 / 执行者 | `git -C ".worktrees/feat-hatchet-gap-batch" diff d4ff32d..HEAD --stat` | 16 files / +1193 −9（§3 实测） |
 | 2 | 用户回「合并」 | 用户 | 一句话 | 指令到达 |
-| 3 | 合并预演 | 执行者 | `git merge-tree --write-tree --name-only feat/hatchet-gap-batch main`（§7） | 干净：当前 main `b935e19` 实测无冲突文件（树 `04ab6f88`） |
-| 4 | merge | 执行者 | 主 checkout 切 main → `git merge --no-ff feat/hatchet-gap-batch` → commit | merge commit 生成（预演树 `a7975ce` 同形，§5.4） |
-| 5 | 合并后门禁 | 执行者 | `node bin/100x.mjs validate --prose`；`node --test test/mcp.test.mjs test/llms.test.mjs`；`node scripts/build-claude-plugin.mjs --check`；`npm run lint`；`node bin/100x.mjs verify status`；`cd site && npm run build && node scripts/verify-static.mjs`；`X100_FAST=1 node --test --test-concurrency=2 test/*.test.mjs` | 全绿；注意 §7.3：main 现有 13 条 stale 需要对方会话 resync 或合并者 `100x verify run/sync` 处理后 `verify status` 才会 exit 0 |
+| 3 | 合并预演 | 执行者 | `git merge-tree --write-tree --name-only feat/hatchet-gap-batch main`（§7） | **实际 main `597e6c3`**：exit 1，树 `14130042`，3 处追加型冲突（CHANGELOG / ledger / history）已解（§6 合并记录） |
+| 4 | merge | 执行者 | 主 checkout 切 main → `git merge --no-ff feat/hatchet-gap-batch` → commit | merge commit **`6667a50`**（+ 补 `c16f082` defs summary 同步） |
+| 5 | 合并后门禁 | 执行者 | `node bin/100x.mjs validate --prose`；`node --test test/mcp.test.mjs test/llms.test.mjs`；`node scripts/build-claude-plugin.mjs --check`；`npm run lint`；`node bin/100x.mjs verify status`；`cd site && npm run build && node scripts/verify-static.mjs`；`X100_FAST=1 node --test --test-concurrency=2 test/*.test.mjs` | 全绿（verify status exit 0 = 113 holds + 6 waived；§7.3 的 13 条 stale 已在 `b29f93f` 由 write-denied-hint 轮 resync 解决，合并时已不在） |
 | 6 | 推送（用户指令后） | 执行者 | `git push origin main` | push 成功（Actions 现状见 §9） |
 | 7 | 清理 | 执行者 | `git worktree remove .worktrees/feat-hatchet-gap-batch`；`git branch -d feat/hatchet-gap-batch` | worktree / 分支移除 |
 | 8 | 收尾记录 | 执行者 | 状态文件 `工作流引擎参考的结果计划指南.md` 标「已合并」+ merge commit；ICM 沉淀 | 状态文件更新 |
@@ -242,6 +242,18 @@ git branch -d feat/hatchet-gap-batch
 
 - 合并不由分支作者在未获指令时做；上面的步骤在用户说「合并」后执行。
 - 若 `git status` 显示并发会话的 tracked 改动，不要 checkout/merge 覆盖它——等它提交或改用临时 worktree 做 merge 再推。
+
+**合并记录（2027-01-02 执行）**：
+
+- 预演复跑（main @ `597e6c3`；比 §7.1 快照 `b935e19` 又前进 7 笔：write-denied-hint 合并、verify resync、品牌换标 + README 重写、compound-eval-isolation、startup-budget、pack-smoke、codex-security-gap-batch 合并与收尾）：`git merge-tree --write-tree --name-only feat/hatchet-gap-batch main` → 树 `14130042`、**exit 1：3 处追加型冲突**——`CHANGELOG.md`（两边 `[Unreleased] → 新增` 顶部追加）、`verify/ledger.tsv`（中段 main 侧各行的 checked_at/commit 被重跑更新过，分支改 `mcp-envelope-per-call` 的 covers 哈希并加 2 行）、`verify/history.tsv`（两边都追加——分支 28 行，10:39Z–12:14Z）。其余 13 个文件自动合并。
+- 冲突解决：CHANGELOG = main 6 行在前 + 分支 2 行（`100x mcp install`、llms 副本）接后；ledger = 取 main 版块（保留其更新过的行），仅把 `mcp-envelope-per-call` 换成分支 resync 版（covers 哈希随 `lib/commands/mcp.mjs` + `test/mcp.test.mjs` 改动变），并追分支 2 个新行 `mcp-install-merge`、`llms-covers-docs`；history = main 128 行 + 分支 28 行按时间戳归并（156 行，两侧原有行序均为保序）。
+- `git merge --no-ff feat/hatchet-gap-batch` → merge commit **`6667a50`**（父 `597e6c3` + `7b43550`；16 文件 +1196/−9）。
+- 合并后补丁 **`c16f082`**（全量首跑抓到的真集成红）：`test/startup-modules.test.mjs` 的 defs↔模块一致性守卫报 `mcp` summary drift——分支把 `lib/commands/mcp.mjs` 的 summary 改成带 install 的文案，而 startup-budget 合入的 `lib/commands/defs.mjs:36` 还是旧文案 → 改 defs 第 36 行为新 summary（startup-modules + help + mcp 30/30）。
+- 合并后门禁全绿：`test/mcp.test.mjs + test/llms.test.mjs` **27/27**；`validate` + `validate --prose` ok；`build-claude-plugin --check` current；`eslint . --ignore-pattern '.worktrees/**'` exit 0（`npm run lint` 的 2 个错仍只来自别会话 worktree 临时文件）；`verify status` exit 0（**113 holds + 6 waived，0 stale**——ledger 解冲突后的 covers 哈希与合并树一致）；`site` build 49 页 + `generate-llms: llms.txt + 44 markdown pages` + `verify-static` ok（48 路由 / 49 html / 2639 内链 / 0 锚点缺失）；全量 `npm run test:fast` **1252 tests / 1199 pass / 0 fail / 53 skipped**（251.0 s，exit 0；首跑 1 fail = 上面的 defs drift，修后重跑全绿）。
+- 推送：`git push origin main`（`597e6c3` → `6667a50` → `c16f082` → 本文档标记提交 → 台账提交）。
+- 站点：gh-pages 重建 `f7a5ead` → `d03de97` → `verify-online` **59/59**。
+- 清理：worktree `.worktrees/feat-hatchet-gap-batch`（junction 先拆）已删；分支 `feat/hatchet-gap-batch` 已删（was `7b43550`）。
+- 未发版（main 仍 0.2.3；CHANGELOG 条目留在 `[Unreleased]`）。
 
 ## 7. 冲突预判（merge-tree 实测）
 
