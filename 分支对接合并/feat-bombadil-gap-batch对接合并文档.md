@@ -1,11 +1,11 @@
 # feat/bombadil-gap-batch 对接合并文档
 
 > 分支：`feat/bombadil-gap-batch`
-> Worktree：`C:\Users\Administrator.DESKTOP-EGNE9ND\Desktop\100x\100x-engineer-skill\.worktrees\feat-bombadil-gap-batch`（根与 `site/` 的 `node_modules` 为指向主工作区的 Junction）
+> Worktree：`C:\Users\<name>\Desktop\100x\100x-engineer-skill\.worktrees\feat-bombadil-gap-batch`（根与 `site/` 的 `node_modules` 为指向主工作区的 Junction）
 > 基线：`main` @ `6667a50`（`merge: 合入 feat/hatchet-gap-batch（100x mcp install + 文档站 llms.txt 与逐页 markdown）`）= 分支创建时的 main HEAD；main 随后前进 1 笔 `c16f082`（`fix(cli): 静态表 defs.mjs 的 mcp summary 跟上 mcp install 新文案`，只改 `lib/commands/defs.mjs` 第 36 行），已在 `553141a` 并入分支（merge-base 现为 `c16f082`）。main 其后又前进 2 笔文档 commit（`f05a9b4` 标 hatch 对接文档已合并、`6b6789a` 记台账），现为 `6b6789a`——merge-tree 复演仍无冲突（§7）
 > 分支提交：`65eaa77`（test(cli)：claims 测试 + CHANGELOG 条）→ `553141a`（Merge main into branch：并入 main@`c16f082`）→ `80a9ea4`（fix(docs)：关 Critic NOTE 3 的 CHANGELOG 措辞）→ `18ef528`（docs：本对接合并文档）→ `1090a9f`（docs：冲突预演更新至 main `6b6789a`）→ 本提交（docs：提交清单补全）
 > 写入日期：2027-01-02
-> 状态：**等待合并指令**（用户明确指令后再合并、推送）
+> 状态：**已合并**（2027-01-02，merge commit `273d62d`，父 `ce36467` + `8ae3c35`）；origin/main 已推，worktree 与分支已清理；合并记录见 §6 末
 
 ---
 
@@ -43,18 +43,18 @@
 
 ## 0.5 下一步怎么做，以及从 P0 到全部完成的完整计划
 
-**当前状态**：分支工作全部完成（B-P2-1 = claims 测试 + CHANGELOG 条 + Critic NOTE 修复 + 本对接文档），本地验收全绿（§5：定向 1/1、植入红→绿、邻域 36 项、eslint 0、validate --prose ok、test:fast **1253 tests / 1200 pass / 0 fail / 53 skip，exit 0**、Critic **Approve**）。**尚未合并、未推送——等用户指令**。Phase A 结论 = 零 P0/P1，只有这 1 个 P2 微批；**P0 为空，没有「先 P0 再 P1/P2」的排序问题**——从这道门到「全部完成」是一条直线：用户「合并」→ merge → 复跑门禁 → 清理 → 收尾记录。
+**当前状态**：分支工作全部完成（B-P2-1 = claims 测试 + CHANGELOG 条 + Critic NOTE 修复 + 本对接文档），本地验收全绿（§5：定向 1/1、植入红→绿、邻域 36 项、eslint 0、validate --prose ok、test:fast **1253 tests / 1200 pass / 0 fail / 53 skip，exit 0**、Critic **Approve**）。**已合并**（2027-01-02，merge `273d62d`，父 `ce36467` + `8ae3c35`；verify 0 stale；test:fast 1329/1274/0；gh-pages 不重建；worktree 与分支已清理）。Phase A 结论 = 零 P0/P1，只有这 1 个 P2 微批；**P0 为空，没有「先 P0 再 P1/P2」的排序问题**——从这道门到「全部完成」是一条直线：用户「合并」→ merge → 复跑门禁 → 清理 → 收尾记录。
 
 | # | 步骤 | 谁 | 命令 / 动作 | 完成标志 |
 |---|---|---|---|---|
 | 1 | （可选）看分支差异 | 用户 / 执行者 | `git -C <主仓> diff c16f082..feat/bombadil-gap-batch --stat` | 3 files +249（§3 实测，截至 c058f6c） |
-| 2 | 用户回「合并」 | 用户 | 一句话 | 指令到达 |
-| 3 | 合并预演 + merge | 执行者 | `git merge-tree --write-tree --name-only feat/bombadil-gap-batch main`（实测见 §7）→ `git merge --no-ff feat/bombadil-gap-batch` → commit | merge commit 生成 |
-| 4 | 合并后门禁（全部 exit 0） | 执行者 | `node bin/100x.mjs validate --prose`；`node --test test/cli-docs-claims.test.mjs test/help.test.mjs test/mcp.test.mjs`；`npm run test:fast`；`npx eslint .` | 全绿 |
-| 5 | （按用户指令）推送 | 执行者 | `git push origin main` | push 成功 |
-| 6 | 清理 | 执行者 | 先拆两个 Junction（`node_modules`、`site\node_modules`）→ `git worktree remove .worktrees/feat-bombadil-gap-batch` → `git branch -d feat/bombadil-gap-batch` | worktree / 分支移除 |
-| 7 | 收尾记录 | 执行者 | 状态文件 `Bombadil参考的结果计划指南.md` 标「已合并」+ merge commit；ICM 沉淀 | 状态文件更新 |
-| 8 | **全部完成** | - | - | 步骤 3–7 完成；无未关闭 BLOCKER/MAJOR |
+| 2 | 用户回「合并」 | 用户 | 一句话 | 指令到达（2027-01-02） |
+| 3 | 合并预演 + merge | 执行者 | `git merge-tree --write-tree --name-only feat/bombadil-gap-batch main`（实测见 §7）→ `git merge --no-ff feat/bombadil-gap-batch` → commit | merge `273d62d`（1 冲突 CHANGELOG 已解） |
+| 4 | 合并后门禁（全部 exit 0） | 执行者 | `node bin/100x.mjs validate --prose`；`node --test test/cli-docs-claims.test.mjs test/help.test.mjs test/mcp.test.mjs`；`npm run test:fast`；`npx eslint .` | DONE（37 测；validate + --prose ok；eslint 0；test:fast 1329/1274/0） |
+| 5 | （按用户指令）推送 | 执行者 | `git push origin main` | push 成功（`ce36467..273d62d`） |
+| 6 | 清理 | 执行者 | 先拆两个 Junction（`node_modules`、`site\node_modules`）→ `git worktree remove .worktrees/feat-bombadil-gap-batch` → `git branch -d feat/bombadil-gap-batch` | DONE（junction 先拆；was `8ae3c35`） |
+| 7 | 收尾记录 | 执行者 | 状态文件 `Bombadil参考的结果计划指南.md` 标「已合并」+ merge commit；ICM 沉淀 | DONE |
+| 8 | **全部完成** | - | - | 步骤 3–7 完成；无未关闭 BLOCKER/MAJOR（2027-01-02 已达成） |
 
 规则：P0 无项 → 无跳过问题；未获批准的事不做（版本 bump、发版）；若 main 再前进，合并前重跑 §7 的 merge-tree 预演并按结果处理（唯一潜在交叉面 = `CHANGELOG.md` 顶部 `### 新增` 第一条，整合指引见 §7）。
 
@@ -62,7 +62,7 @@
 
 ## 1. 元信息
 
-- 仓库：`C:\Users\Administrator.DESKTOP-EGNE9ND\Desktop\100x\100x-engineer-skill`（worktree 为其 `.worktrees\feat-bombadil-gap-batch` 副本；根与 `site/` 的 `node_modules` 为指向主工作区的 Junction，非提交物）
+- 仓库：`C:\Users\<name>\Desktop\100x\100x-engineer-skill`（worktree 为其 `.worktrees\feat-bombadil-gap-batch` 副本；根与 `site/` 的 `node_modules` 为指向主工作区的 Junction，非提交物）
 - 基线 / merge-base：`6667a50`（分支创建时 main HEAD）；main 随后前进 `c16f082`（`fix(cli): 静态表 defs.mjs 的 mcp summary 跟上 mcp install 新文案`，`lib/commands/defs.mjs` 1 行）→ 已在 `553141a` 并入分支，merge-base 现为 `c16f082` = 当前 main HEAD
 - 参考对标：`antithesishq/bombadil` @ `7e3056c3`（Phase A 状态文件 `Bombadil参考的结果计划指南.md`；MIT，仅参考设计，零代码复用）
 - 批次：B-P2-1（唯一）——Phase A 的 S×5 仅参考设计、N×15 不建议迁移
@@ -134,12 +134,25 @@ Phase A（2027-01-02，`Bombadil参考的结果计划指南.md`）结论：零 P
 ## 6. 合并步骤
 
 1. 确认 main 当前 HEAD 仍为撰写时的 `6b6789a`（若再前进，重跑 §7 的 merge-tree 预演并按结果处理；唯一潜在交叉面是 CHANGELOG 顶部）。
-2. `git -C "C:/Users/Administrator.DESKTOP-EGNE9ND/Desktop/100x/100x-engineer-skill" merge --no-ff feat/bombadil-gap-batch`
+2. `git -C "C:/Users/<name>/Desktop/100x/100x-engineer-skill" merge --no-ff feat/bombadil-gap-batch`
 3. 无冲突（§7）。合并后复跑门禁（全部 exit 0）：`node bin/100x.mjs validate --prose`；`node --test test/cli-docs-claims.test.mjs test/help.test.mjs test/mcp.test.mjs`；`npm run test:fast`；`npx eslint .`（必要时 `--ignore-pattern '.worktrees/**'`）。
 4. （按用户指令）`git push origin main`。
 5. 更新状态文件 `Bombadil参考的结果计划指南.md`：标「已合并」+ merge commit。
 6. 清理：先拆 Junction（PowerShell `Remove-Item <worktree>\node_modules` 只删链接，或 `cmd /c rmdir`），再 `git worktree remove .worktrees/feat-bombadil-gap-batch`；`git branch -d feat/bombadil-gap-batch`。
 7. 站点：不需要重建（未改 README / docs 已登记页 / site 内容）；Actions 被禁期间的 gh-pages 状态不变。
+
+**合并记录（2027-01-02 执行）**：
+
+- 预演复跑（main @ `ce36467`，比 §7 预演点 `6b6789a` 又前进多笔：rules-sync、bloodbrowser-gap-batch、bloodwright-engine、demolab-p2-batches、brainmaxxing-profile-writeback、entry-docs-guard、release-cache-zizmor、cursor-plugins-gap-batch、ladybird-gap-batch、noodle-skill-trigger-eval 各合并与收尾）：`git merge-tree --write-tree --name-only feat/bombadil-gap-batch main` → 1 个冲突文件（`CHANGELOG.md`）。
+- 冲突解决：`CHANGELOG.md`（`### 新增` 节，1 块）：main 4 行（入口文档守卫、zizmor、check.mjs、commit-lint.mjs）在前 + 分支 1 行（命令表 claims 测试）接后。
+- `git merge --no-ff feat/bombadil-gap-batch` → merge commit **`273d62d`**（父 `ce36467` + `8ae3c35`；3 文件 +250，含本文档）。
+- 合并后 `verify status` 直接 exit 0（115 holds + 6 waived，0 stale）。
+- 守卫修正：本文档 3 处真实用户目录（lines 4/65/137）→ 改 `C:\Users\<name>` 占位；修后守卫 16/16。
+- 合并后门禁：定向 37 测（cli-docs-claims / help / readme-spec / mcp / startup-modules）；`validate` + `validate --prose` ok；`eslint . --ignore-pattern '.worktrees/**'` exit 0；`build-claude-plugin --check` ok；`harnesses-docs --check` ok；全量 `npm run test:fast` 首轮 3 fail（2 = 上述文档路径同因的 no-personal-paths + test-select --run；1 = `test/mutate.test.mjs`「a defect that never ends…」负载 flake，隔离重跑 32 tests / 31 pass / 0 fail）→ 修文档后复跑 **1329 tests / 1274 pass / 0 fail / 55 skipped**（201 s）。
+- 推送：`git push origin main` → `ce36467..273d62d`（合并；两笔文档提交同推）。
+- 站点：改动文件不进站点源 → gh-pages 不重建（保持 `141244e`）。
+- 清理：worktree `.worktrees/feat-bombadil-gap-batch`（node_modules / site/node_modules 两个 junction 先拆）已删，主树 node_modules 完好；分支 `feat/bombadil-gap-batch` 已删（was `8ae3c35`）。
+- 未发版（main 仍 0.2.3）。
 
 ## 7. 冲突预判
 
