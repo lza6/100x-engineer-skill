@@ -297,7 +297,7 @@ Claude Code、Cursor、Grok、Gemini CLI 和 GitHub Copilot 用 `/` 来启动技
 ./scripts/install.sh
 ```
 
-100x 由两部分组成：供智能体读取的技能，以及 `100x` 命令行工具。这款工具负责模型自己难以稳定完成的工作：计时、截图、运行评审、核对证据并撰写报告。截图使用 Playwright。如果还没装，`100x browsers` 会帮你装上。
+100x 由两部分组成：供智能体读取的技能，以及 `100x` 命令行工具。这款工具负责模型自己难以稳定完成的工作：计时、截图、运行评审、核对证据并撰写报告。截图用 bloodwright-core（页面 API 是 Playwright）。如果还没装，`100x browsers` 会帮你装上。
 
 安装程序只会创建快捷方式（符号链接）、几个小文件和它们所在的文件夹。它从不覆盖真实文件。`100x doctor` 会检查安装结果，`./scripts/install.sh --uninstall` 会把它移除。它涉及的每个文件都列在 [docs/cli.md](docs/cli.md)。
 

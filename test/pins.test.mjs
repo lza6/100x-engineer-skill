@@ -114,7 +114,10 @@ test('a lockfile that cannot be read is deleted when a package is rejected, and 
   fs.rmSync(dir, { recursive: true });
 });
 
-test('the install lists and the pin table agree: nothing is pinned that no install can reach, and every asked-for package is pinned', () => {
-  assert.deepEqual([...INSTALLS.playwright].sort(), Object.keys(PINS).sort());
-  for (const name of INSTALLS.playwright) assert.ok(PINS[name], `${name} is pinned`);
+test('the install lists and the pin table agree: every asked-for package is pinned, and nothing else is', () => {
+  const roots = [...INSTALLS.playwright, ...INSTALLS.bloodwright];
+  for (const name of roots) assert.ok(PINS[name], `${name} is pinned`);
+  // verifyPinned walks every package the install reaches, so bloodwright-core's runtime dependencies are pinned beside it.
+  const reachable = [...roots, 'tldts', 'tldts-core', 'yaml'];
+  assert.deepEqual(Object.keys(PINS).sort(), reachable.sort());
 });

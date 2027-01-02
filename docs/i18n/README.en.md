@@ -297,7 +297,7 @@ Claude Code, Cursor, Grok, Gemini CLI and GitHub Copilot start a skill with `/`.
 ./scripts/install.sh
 ```
 
-100x is two parts: skills your agent reads, and the `100x` command line tool. The tool does what a model can't do reliably on its own. It keeps the clock, takes screenshots, runs the judge, checks the proof and writes the report. Screenshots use Playwright. If it's missing, `100x browsers` installs it.
+100x is two parts: skills your agent reads, and the `100x` command line tool. The tool does what a model can't do reliably on its own. It keeps the clock, takes screenshots, runs the judge, checks the proof and writes the report. Screenshots use bloodwright-core, with Playwright as the page API. If it's missing, `100x browsers` installs it.
 
 The installer only makes shortcuts (symbolic links), a few small files and their folders. It never overwrites a real file. `100x doctor` checks the result, and `./scripts/install.sh --uninstall` removes it. Every file it touches: [docs/cli.md](../cli.md).
 

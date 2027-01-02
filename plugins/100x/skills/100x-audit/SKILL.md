@@ -2,7 +2,7 @@
 name: 100x-audit
 description: "Use for /100x-audit, or when the owner wants the security of a codebase or one change checked: 'audit this codebase', 'security review', 'find a vulnerability', 'is this safe to ship', 'pen test this code'. Read-only: the source is read and nothing runs. Each finding names who can do it, the input, the boundary crossed and what they get; a fresh second model confirms or refutes each one; the report lists what was ruled out."
 license: MIT
-compatibility: "Needs the 100x command line tool on PATH (Node 22 or newer, and git) and the other 100x skills that this one names. Loads in any app that reads a SKILL.md folder; the installer knows 74 of them (72 installable) and docs/harnesses.md lists each app's folder. The owner installs the tool from the pinned release named in docs/install.md of the repository, whose commands check its SHA-256 first, and the agent installs nothing. Browser checks use Playwright, which `100x browsers` installs."
+compatibility: "Needs the 100x command line tool on PATH (Node 22 or newer, and git) and the other 100x skills that this one names. Loads in any app that reads a SKILL.md folder; the installer knows 74 of them (72 installable) and docs/harnesses.md lists each app's folder. The owner installs the tool from the pinned release named in docs/install.md of the repository, whose commands check its SHA-256 first, and the agent installs nothing. Browser checks use bloodwright-core; `100x browsers` installs it."
 metadata:
   author: "lza6"
   version: "0.2.3"
