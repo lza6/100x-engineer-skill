@@ -2733,3 +2733,7 @@ ts	id	event	commit	hash	note	result
 2027-01-02T08:02:35Z	finding-detail-own	sync	42e8881	c421322b635fd663	merge feat/demolab-p2-batches: lib/review.mjs rubric gains the Template tells bullet (12 禁则); review-wave tests pass	holds
 2027-01-02T08:02:35Z	brief-forged-mark	sync	42e8881	50cd345ea4b1f06f	merge feat/demolab-p2-batches: lib/review.mjs rubric gains the Template tells bullet (12 禁则); review-wave tests pass	holds
 2027-01-02T08:02:35Z	triage-id-case	sync	42e8881	e3cc8a58ae3acee7	merge feat/demolab-p2-batches: lib/review.mjs rubric gains the Template tells bullet (12 禁则); review-wave tests pass	holds
+2027-01-02T09:22:31Z	release-pin	run	f8acd55	ab7511f0a19b41fc	exit 0, 1 s	holds
+2027-01-02T09:22:32Z	release-dispatch	run	f8acd55	e6bfd173e33a01da	exit 0, 0.6 s	holds
+2027-01-02T09:24:55Z	release-pin	sync	f8acd55	ab7511f0a19b41fc	merge feat/release-cache-zizmor: test/workflows.test.mjs is the union (main's pages e2e + release-check rules and the branch's setup-node package-manager-cache + zizmor SHA rules); release.yml adds package-manager-cache: false on both setup-node steps	holds
+2027-01-02T09:24:55Z	release-dispatch	sync	f8acd55	e6bfd173e33a01da	merge feat/release-cache-zizmor: test/workflows.test.mjs is the union (main's pages e2e + release-check rules and the branch's setup-node package-manager-cache + zizmor SHA rules); release.yml adds package-manager-cache: false on both setup-node steps	holds
