@@ -302,3 +302,15 @@
 - 站点：改动文件不进站点源 → gh-pages 不重建（保持 `141244e`）。
 - 清理：worktree `.worktrees/feat-bombadil-gap-batch` 已删（两个 junction 先拆，主树 node_modules 66 项完好）；分支已删（was `8ae3c35`）；未发版（0.2.3）。
 - 留痕：对接文档标已合并 + §6 合并记录；状态文件 `Bombadil参考的结果计划指南.md` 已补「已合并」。
+
+
+## 2027-01-02 · 合并 feat/agent-skills-aggregator-gap-batch（description-overlap 门 + skill-lint 两条规则 + 副本五态与 install --update）
+
+- merge `5fd41bb`（父 `85879ab` + `6611d4c`；28 文件 +1569/−164，含 281 行对接文档；预演对 main `85879ab` **exit 0 零冲突**，直接 `--no-ff`；CHANGELOG 自动合并）
+- 分支 10 提交（294d2e2 描述重叠门 → 005ec95 skill-lint 两规则 → 7f33a10 副本五态 + --update → 7d91cd5 docs → 65de446 verify → b55e229 Critic R1 修复 → 02d7131 verify → 7661d26 Critic R2 小修（area 字段）→ 3f5de2f verify → 6611d4c 文档）；作者会话 22:37 收工后由合并执行者接手合并。
+- 合并后 `verify status` 直接 exit 0（115 holds + 6 waived，0 stale）。
+- 合并后门禁：定向 171 测 166 pass / 0 fail；validate + --prose ok；plugin --check ok；harnesses --check ok；eslint 0；site build + verify-static ok；test:fast **1348 / 1293 pass / 0 fail / 55 skip**。
+- 独立复审：合并执行者只读 Critic（Explore）审 `c4ed58f..02d7131` → Approve（无阻塞）。
+- 站点：gh-pages `141244e`→`d3efcca` → verify-online 59/59。
+- 清理：worktree `.worktrees/feat-agent-skills-aggregator-gap-batch` 已删（junction 先拆，主树 node_modules 66 项完好）；分支已删（was `6611d4c`）；孤儿 worktree `.worktrees/base-5516b50`、`%TEMP%/rehearse-hatchet-gap` 已删；未发版（0.2.3）。
+- 留痕：对接文档标已合并 + §6 合并记录；状态文件 `Agent技能聚合参考的结果计划指南.md` 已补「已合并」。

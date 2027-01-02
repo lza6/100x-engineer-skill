@@ -668,3 +668,19 @@
 | 清理 | worktree `.worktrees/feat-bombadil-gap-batch` 已删（两个 junction 先拆，主树 node_modules 完好）；分支已删（was `8ae3c35`） | `git worktree list` |
 | 发布 | 未发版 0.2.3 | 对接文档 §9 |
 | 留痕 | 对接文档标已合并 + §6 合并记录；状态文件 `Bombadil参考的结果计划指南.md` 补「已合并」（未跟踪）；audit-history 同轮一节 | 本提交 |
+
+
+---
+
+# workflow_status.md — 合并 feat/agent-skills-aggregator-gap-batch（2027-01-02）
+
+| 项 | 状态 | 证据 |
+|---|---|---|
+| 预演 + 合并 | merge-tree 对 main `85879ab` **exit 0 零冲突** → merge `5fd41bb`（父 `85879ab` + `6611d4c`；28 文件 +1569/−164；CHANGELOG 自动合并双方条目都在） | 该 commit |
+| 合并后 verify | `verify status` 直接 exit 0（115 holds + 6 waived，0 stale） | 本轮输出 |
+| 合并后门禁 | 定向 171 测（copy-update / description-overlap / trust-skill-lint / validate / doctor / harness-adaptation / install / install-npx / cli-docs-claims / check / commit-lint / help / startup-modules）171/166 pass / 0 fail；validate + --prose ok；plugin --check ok；harnesses --check ok；eslint（--ignore-pattern `.worktrees/**`）0；site build + verify-static ok；test:fast **1348 tests / 1293 pass / 0 fail / 55 skip**（205 s） | 本轮输出 |
+| 独立复审 | 合并执行者起只读 Critic（Explore）审 `c4ed58f..02d7131` → Approve（无阻塞）；作者会话第 2 轮小修 `7661d26` + 重同步 `3f5de2f` + 文档 `6611d4c` | 本轮输出 + 分支提交 |
+| 站点 | gh-pages `141244e`→`d3efcca`；verify-online 59/59 | 本轮输出 |
+| 清理 | worktree `.worktrees/feat-agent-skills-aggregator-gap-batch` 已删（node_modules junction 先拆，主树 node_modules 完好）；分支已删（was `6611d4c`）；孤儿 rehearsal worktree `.worktrees/base-5516b50` 与 `%TEMP%/rehearse-hatchet-gap` 已删 | `git worktree list` |
+| 发布 | 未发版 0.2.3 | 对接文档 §9 |
+| 留痕 | 对接文档标已合并 + §6 合并记录；状态文件 `Agent技能聚合参考的结果计划指南.md` 补「已合并」（未跟踪）；audit-history 同轮一节 | 本提交 |
