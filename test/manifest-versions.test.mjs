@@ -38,3 +38,12 @@ test('every marketplace entry points at a plugin folder that claude.ai can insta
     }
   }
 });
+
+// Cursor validates plugin manifests against the schema published at cursor.com/schemas/cursor-plugin/plugin.json, and
+// its author object allows only name and email. A stray url key fails that validation, and no other check reads this manifest.
+test('the cursor manifest author uses only the keys the Cursor plugin schema allows', () => {
+  const author = read('.cursor-plugin/plugin.json').author ?? {};
+  for (const key of Object.keys(author)) {
+    assert.ok(['name', 'email'].includes(key), `.cursor-plugin/plugin.json author.${key} is not allowed by the Cursor plugin schema`);
+  }
+});
