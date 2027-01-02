@@ -147,7 +147,10 @@ function problemsOf(name, text) {
     if (!/gh release upload [^\n]*dist\/SHA256SUMS "\$provenance"\n/.test(text)) out.push('release.yml: the *.intoto.jsonl file is not uploaded with the release');
     if (!/npm pack/.test(text) || !/sha256sum/.test(text)) out.push('release.yml: does not build with npm pack and write a checksum');
     if (!/scripts\/release-pin\.mjs/.test(text)) out.push('release.yml: does not compare the build with the install page');
-    for (const step of text.matchAll(/uses: actions\/setup-node@[0-9a-f]{40}[^\n]*\n((?: {8,}[^\n]*\n)+)/g)) if (!/package-manager-cache: false/.test(step[1])) out.push('release.yml: a setup-node step keeps the package-manager cache on, which zizmor reports as cache-poisoning on a publishing workflow');
+    for (const step of text.replace(/^\s*#.*$/gm, '').split(/\n(?= +- )/)) {
+      if (!/uses: actions\/setup-node@[0-9a-f]{40}/.test(step)) continue;
+      if (!/^\s+package-manager-cache:\s*['"]?false['"]?\s*$/m.test(step)) out.push('release.yml: a setup-node step keeps the package-manager cache on, which zizmor reports as cache-poisoning on a publishing workflow');
+    }
     if (/pull_request_target/.test(text)) out.push('release.yml: runs on pull_request_target');
   }
   if (/secrets\.(?!GITHUB_TOKEN)/.test(text)) out.push(`${name}: reads a secret other than the workflow token`);
@@ -214,6 +217,8 @@ test('planted: a tag that moves, a missing attestation and write access at the t
   const cached = release.replaceAll('package-manager-cache: false', '');
   assert.notEqual(cached, release, 'the plant changed the file');
   assert.match(problemsOf('release.yml', cached).join('\n'), /keeps the package-manager cache on/);
+  assert.match(problemsOf('release.yml', release.replaceAll('package-manager-cache: false', '# package-manager-cache: false')).join('\n'), /keeps the package-manager cache on/, 'a comment hiding the setting is not the setting');
+  assert.deepEqual(problemsOf('release.yml', release.replaceAll('package-manager-cache: false', "package-manager-cache: 'false'")), [], 'the quoted false counts as the setting');
   assert.match(problemsOf('release.yml', `${release}\n# ${'${{ secrets.NPM_TOKEN }}'}\n`).join('\n'), /reads a secret/);
 });
 

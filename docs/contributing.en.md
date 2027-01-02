@@ -84,7 +84,7 @@ When a check is red, open this first:
 - `lint`: run `npm run lint` on your checkout (once `npm install` has put ESLint in `node_modules`). Each line is `file:line  message  rule`.
 - `skill-lint`: run `node scripts/skill-lint.mjs`. Each line is `file:line rule: message`, and `why` says which scanner finding the rule guards.
 - `actionlint`: run `actionlint` (1.7.12; else download its release and check the checksum). With no file arguments it finds every workflow under `.github/workflows`, one `file:line:column: message` per finding.
-- `zizmor`: run `zizmor --persona=regular .github/workflows` (1.34.0; else download its release and check the checksum). One block per finding with its audit name and confidence; with nothing found the last line reads `No findings to report.`.
+- `zizmor`: run `zizmor --persona=regular .github/workflows` (1.34.0; else download its release and check the checksum). One block per finding with its audit name and confidence; with nothing found the last line starts `No findings to report.`.
 - `scorecard`: run `node scripts/trust.mjs --only scorecard`. The first line says which floor was missed.
 - `coderabbit`: open the CodeRabbit review on the pull request. The check ends red for an open "changes requested" review, a review that errored, or no review within 25 minutes. When the app is down or rate limited, there is no finished review, and the gate says so and fails: that is not a pass. Comment `@coderabbitai review` on the pull request to ask again, and re-run the job when the review is done. Do not take the job out of `ci-green` to get past an outage. A failure that says the bot has no seat is the next paragraph.
 - `test`: open the failing leg of the matrix, and run `npm run test:fast` on your checkout.

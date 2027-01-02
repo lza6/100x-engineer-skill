@@ -84,7 +84,7 @@ npm run validate:spec         # the same fifteen skills through `skills-ref`, th
 - `lint`：在你的检出上运行 `npm run lint`（在 `npm install` 把 ESLint 放入 `node_modules` 之后）。每行是 `file:line  message  rule`。
 - `skill-lint`：运行 `node scripts/skill-lint.mjs`。每行是 `file:line rule: message`，`why` 说明该规则守卫哪条扫描器发现。
 - `actionlint`：运行 `actionlint`（1.7.12；本机没有就下载它的 release 并核对 checksum）。不带文件参数时它会找出 `.github/workflows` 下的全部 workflow，每行是 `file:line:column: message`。
-- `zizmor`：运行 `zizmor --persona=regular .github/workflows`（1.34.0；本机没有就下载它的 release 并核对 checksum）。每段是一条发现，带审计名与置信度；没有发现时最后一行是 `No findings to report.`。
+- `zizmor`：运行 `zizmor --persona=regular .github/workflows`（1.34.0；本机没有就下载它的 release 并核对 checksum）。每段是一条发现，带审计名与置信度；没有发现时最后一行以 `No findings to report.` 开头。
 - `scorecard`：运行 `node scripts/trust.mjs --only scorecard`。第一行说明错过了哪个下限。
 - `coderabbit`：打开该 pull request 上的 CodeRabbit 评审。检查在存在未关闭的 "changes requested" 评审、评审出错，或 25 分钟内没有评审时以红色结束。当应用宕机或被限流时，没有已完成的评审，门禁会如实说明并失败：那不算通过。在该 pull request 上评论 `@coderabbitai review` 再次请求，评审完成后重新运行该任务。不要为了绕过宕机而把该任务从 `ci-green` 中移除。说机器人没有席位的失败见下一段。
 - `test`：打开矩阵中失败的那条分支，并在你的检出上运行 `npm run test:fast`。
