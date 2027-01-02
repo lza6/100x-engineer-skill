@@ -543,3 +543,18 @@
 | 清理 | worktree `.worktrees/feat-bloodwright-engine` 已删；分支已删（was `a320d72`） | `git worktree list` |
 | 发布 | 未发版 0.2.3；CHANGELOG 条目留 `[Unreleased]` | 对接文档 §9 |
 | 留痕 | 对接文档标已合并 + §6 合并记录；状态文件 `Bloodwright参考的结果计划指南.md` 补「已合并」（未跟踪）；audit-history 同轮一节 | 本提交 |
+
+
+---
+
+# workflow_status.md — 合并 feat/demolab-p2-batches（2027-01-02）
+
+| 项 | 状态 | 证据 |
+|---|---|---|
+| 预演 + 合并 | merge-tree 对 main `7cf901b` exit 1，3 处冲突：`lib/matrix.mjs` import 块（main 的 bloodwright resolveEngine 改动 vs 分支 contrast imports → 合并成四条 import，无 resolvePlaywright 残留）、`verify/ledger.tsv`（取 main 120 行 + 分支新行 `contrast-on-pixels`）、`verify/history.tsv`（时间戳归并 248+20=268 行）→ merge `42e8881`（父 `7cf901b` + `7277171`） | 该 commit |
+| 合并后 verify | 5 行 stale：`brief-boundary`、`brief-markers`、`finding-detail-own`、`brief-forged-mark`、`triage-id-case`（covers 含 `lib/review.mjs`：rubric 第 9 条 Template tells 12 项）→ 5 行 run pass + sync → `a060506`；verify status exit 0（115 holds + 6 waived，0 stale，含新行 `contrast-on-pixels`） | 该 commit + 本轮输出 |
+| 合并后门禁 | 定向 150 测（pixel-contrast / manifest-versions / matrix 31 真浏览器 / review / trust / rounds / startup-modules / help / context-budget）；validate + --prose ok；plugin --check ok；eslint（--ignore-pattern `.worktrees/**`）0；site build + verify-static ok；test:fast **1305 tests / 1250 pass / 0 fail / 55 skip** | 本轮输出 |
+| 站点 | gh-pages `4bf063f`→`620a71c`；verify-online 59/59 | 本轮输出 |
+| 清理 | worktree `.worktrees/feat-demolab-p2-batches` 已删（两个 junction 随 worktree 移除，主 checkout node_modules 完好）；分支已删（was `7277171`） | `git worktree list` |
+| 发布 | 未发版 0.2.3；本分支未改 CHANGELOG | 对接文档 §9 |
+| 留痕 | 对接文档标已合并 + §6 合并记录；状态文件 `DemoLab参考的结果计划指南.md` 补「已合并」（未跟踪）；audit-history 同轮一节 | 本提交 |
