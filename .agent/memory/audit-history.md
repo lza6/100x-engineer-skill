@@ -179,3 +179,12 @@
 - 站点：build 49 页 + verify-static ok（48 路由 / 2639 内链）→ gh-pages `302e49e`→`f7a5ead` → verify-online 59/59。
 - 清理：worktree `.worktrees/feat-codex-security-gap-batch` 已删（junction 先拆）；分支已删（was `f72b2f6`）；未发版（0.2.3）。
 - 留痕：对接文档标已合并 + §6 合并记录；状态文件 `Codex安全参考的结果计划指南.md` 已补「已合并」。
+
+## 2027-01-02 · 合并 feat/hatchet-gap-batch（100x mcp install + 文档站 llms.txt 与逐页 markdown）
+
+- merge `6667a50`（父 `597e6c3` + `7b43550`；16 文件 +1196/−9；预演对 main `597e6c3` 树 `14130042` exit 1，3 处追加型冲突：`CHANGELOG.md` = main 6 行 + 分支 2 行（`100x mcp install`、llms 副本）；`verify/ledger.tsv` = main 块 + 分支 resync 的 `mcp-envelope-per-call` + 2 新行 `mcp-install-merge`/`llms-covers-docs`；`verify/history.tsv` = main 128 + 分支 28 按时间戳归并 156）。分支 9 提交 `5959d80`→`7b43550`：`100x mcp install [--project]`（写/合并项目 `.mcp.json`，幂等、坏文件不动）、`site/scripts/generate-llms.mjs`（build 产出 `llms.txt` 8 组 44 链接 + 44 篇逐页 md）、`test/mcp.test.mjs` 19 例 + `test/llms.test.mjs` 8 例、台账 2 新行与 red/mutation 文件、docs/cli(.en).md、site/README、CHANGELOG；Critic 两轮（Request Changes → Approve）。
+- 合并后补丁 `c16f082`：`lib/commands/defs.mjs:36` 的 mcp summary 跟上 `mcp install` 新文案（startup-budget 合入的静态表 vs 分支改过的模块 summary → startup-modules 守卫 drift；修后 startup-modules + help + mcp 30/30）。
+- 合并后门禁：mcp+llms 27/27；validate + --prose ok；plugin --check current；eslint（--ignore-pattern `.worktrees/**`）0（`npm run lint` 2 错仍只来自别会话 worktree 临时文件）；verify status exit 0（113 holds + 6 waived，0 stale）；site build 49 页 + `generate-llms: llms.txt + 44 markdown pages` + verify-static ok（48 路由 / 2639 内链）；全量 test:fast **1252 / 1199 pass / 0 fail / 53 skip**（251.0 s，exit 0；首跑 1 fail = defs drift，修后重跑全绿）。
+- 站点：gh-pages `f7a5ead`→`d03de97` → verify-online 59/59。
+- 清理：worktree `.worktrees/feat-hatchet-gap-batch` 已删（junction 先拆）；分支已删（was `7b43550`）；未发版（0.2.3）。
+- 留痕：对接文档标已合并 + §6 合并记录；状态文件 `工作流引擎参考的结果计划指南.md` 已补「已合并」。

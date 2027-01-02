@@ -484,3 +484,17 @@
 | 清理 | worktree `.worktrees/feat-codex-security-gap-batch` 已删（junction 先拆）；分支已删（was `f72b2f6`） | `git worktree list` |
 | 发布 | 未发版 0.2.3；CHANGELOG 条目留 `[Unreleased]` | 对接文档 §9 |
 | 留痕 | 对接文档标已合并 + §6 合并记录；状态文件 `Codex安全参考的结果计划指南.md` 补「已合并」（未跟踪）；audit-history 同轮一节 | 本提交 |
+
+---
+
+# workflow_status.md — 合并 feat/hatchet-gap-batch（2027-01-02）
+
+| 项 | 状态 | 证据 |
+|---|---|---|
+| 预演 + 合并 | merge-tree 对 main `597e6c3` 树 `14130042` exit 1，3 处追加型冲突：`CHANGELOG.md`（两侧条目都留）、`verify/ledger.tsv`（取 main 块，`mcp-envelope-per-call` 换分支 resync 版 + 追 2 新行）、`verify/history.tsv`（main 128 + 分支 28 按时间序归并 156）→ merge --no-ff **`6667a50`**（父 `597e6c3`+`7b43550`；16 文件 +1196/−9） | `git log` |
+| 合并后补丁 | `c16f082`：`lib/commands/defs.mjs:36` 的 mcp summary 跟上 `mcp install` 新文案（startup-modules 守卫 drift；startup-modules+help+mcp 30/30） | 该 commit |
+| 合并后门禁 | mcp+llms 27/27；validate + --prose ok；plugin --check current；eslint（--ignore-pattern `.worktrees/**`）0；verify status exit 0（113 holds + 6 waived，0 stale）；site build 49 页 + generate-llms 44 篇 + verify-static ok（48 路由/2639 内链）；test:fast **1252 / 1199 pass / 0 fail / 53 skip**（251.0 s，exit 0；首跑 1 fail = defs drift，修后全绿） | 本轮输出 |
+| 站点 | gh-pages `f7a5ead`→`d03de97`；verify-online 59/59 | 本轮输出 |
+| 清理 | worktree `.worktrees/feat-hatchet-gap-batch` 已删（junction 先拆）；分支已删（was `7b43550`） | `git worktree list` |
+| 发布 | 未发版 0.2.3；CHANGELOG 条目留 `[Unreleased]` | 对接文档 §9 |
+| 留痕 | 对接文档标已合并 + §6 合并记录；状态文件 `工作流引擎参考的结果计划指南.md` 补「已合并」（未跟踪）；audit-history 同轮一节 | 本提交 |
