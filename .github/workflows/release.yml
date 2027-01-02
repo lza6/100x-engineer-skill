@@ -31,6 +31,8 @@ jobs:
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 22
+          # No package-manager cache on the release path; zizmor reports it as cache-poisoning on a publishing workflow.
+          package-manager-cache: false
       - name: The tag and package.json name the same version
         if: github.event_name == 'push' && github.ref_type == 'tag'
         run: |
@@ -128,6 +130,8 @@ jobs:
         with:
           node-version: 24
           registry-url: 'https://registry.npmjs.org'
+          # No package-manager cache on the release path; zizmor reports it as cache-poisoning on a publishing workflow.
+          package-manager-cache: false
       # npm refuses a prerelease without a tag, and latest must stay a stable release: v1.2.0-beta.1 goes to next.
       - name: Publish the checked file to npm
         env:

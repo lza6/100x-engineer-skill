@@ -51,8 +51,8 @@ test('the ci-green command: 0 on a pass, 1 on a failed job or bad JSON, 3 on bad
 test('ci-green waits for exactly the jobs that ci.yml has, so the two lists cannot drift', () => {
   const ci = fs.readFileSync(path.join(ROOT, '.github', 'workflows', 'ci.yml'), 'utf8');
   const jobs = [...ci.slice(ci.indexOf('\njobs:')).matchAll(/^ {2}([\w-]+):\s*$/gm)].map((hit) => hit[1]).filter((job) => job !== 'ci-green');
-  assert.deepEqual(jobs.sort(), ['actionlint', 'coderabbit', 'lint', 'scorecard', 'skill-lint', 'test']);
-  assert.match(ci, new RegExp(`--expect ${['test', 'lint', 'skill-lint', 'actionlint', 'scorecard', 'coderabbit'].join(',')}`));
+  assert.deepEqual(jobs.sort(), ['actionlint', 'coderabbit', 'lint', 'scorecard', 'skill-lint', 'test', 'zizmor']);
+  assert.match(ci, new RegExp(`--expect ${['test', 'lint', 'skill-lint', 'actionlint', 'zizmor', 'scorecard', 'coderabbit'].join(',')}`));
 });
 
 // ---- publish-badges ----

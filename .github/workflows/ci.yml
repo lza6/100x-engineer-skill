@@ -106,6 +106,26 @@ jobs:
       # No file is named: actionlint finds every workflow under .github/workflows.
       - run: '"$ACTIONLINT_BIN" -no-color'
 
+  # The workflow files against zizmor's security audits (template injection, cache poisoning, over-broad permissions), so a risky
+  # workflow is named before GitHub runs it. The step that installs it pins the version and its SHA-256.
+  zizmor:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      # Pinned by version and SHA-256, the asset digest GitHub reports for the zizmor-x86_64-unknown-linux-gnu.tar.gz asset of the v1.34.0 release. The chain stops on a mismatch.
+      - name: Install zizmor 1.34.0
+        run: |
+          mkdir -p "$RUNNER_TEMP/zizmor"
+          cd "$RUNNER_TEMP/zizmor"
+          curl --proto '=https' --tlsv1.2 -fsSLO https://github.com/zizmorcore/zizmor/releases/download/v1.34.0/zizmor-x86_64-unknown-linux-gnu.tar.gz
+          echo "00033f081cb32597a3b65c1eb127d463fa2ea3a568ff3f0c0a0b7eeb4c0fed50  zizmor-x86_64-unknown-linux-gnu.tar.gz" | sha256sum -c -
+          tar -xzf zizmor-x86_64-unknown-linux-gnu.tar.gz zizmor
+          echo "ZIZMOR_BIN=$RUNNER_TEMP/zizmor/zizmor" >> "$GITHUB_ENV"
+      - run: '"$ZIZMOR_BIN" --persona=regular .github/workflows'
+
   # OpenSSF Scorecard in local mode on a clean export of the commit. Scorecard's own action refuses to publish from a pull request, so
   # the published result is judged by the audit-status workflow instead. The floors are in .github/scorecard-policy.json.
   scorecard:
@@ -155,7 +175,7 @@ jobs:
   # The one check to require in branch protection. It fails when any job it waits for failed, was cancelled or was skipped.
   ci-green:
     if: always()
-    needs: [test, lint, skill-lint, actionlint, scorecard, coderabbit]
+    needs: [test, lint, skill-lint, actionlint, zizmor, scorecard, coderabbit]
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:
@@ -164,6 +184,6 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - run: node scripts/ci-green.mjs --expect test,lint,skill-lint,actionlint,scorecard,coderabbit
+      - run: node scripts/ci-green.mjs --expect test,lint,skill-lint,actionlint,zizmor,scorecard,coderabbit
         env:
           NEEDS: ${{ toJSON(needs) }}
