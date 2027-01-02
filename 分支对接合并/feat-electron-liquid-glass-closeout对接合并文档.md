@@ -3,7 +3,7 @@
 > 分支：`feat/electron-liquid-glass-closeout`
 > Worktree：`C:\Users\<name>\Desktop\100x\100x-engineer-skill\.worktrees\feat-electron-liquid-glass-closeout`
 > 基线：`main` @ `59d006a`（2027-01-03，v0.2.4 发布记录提交之后）
-> 分支提交（`59d006a..HEAD`）：`3beef6a`（docs(handoff): 对接文档，1 file +220）→ 本补记提交（docs(handoff): §7 预演实测 + sha 回填，见 `git log --oneline -2`）
+> 分支提交（`59d006a..HEAD`）：`3beef6a`（docs(handoff): 对接文档）→ `7fa5307`（docs(handoff): §7 预演实测补记）→ 末条小提交（§3 行数口径修正，见 `git log --oneline -1`）
 > 写入日期：2027-01-03
 > 状态：**等待合并指令**（文档已提交、本地验收已过；等用户说「合并」后执行 §6）
 
@@ -35,7 +35,8 @@
 - 分支：`feat/electron-liquid-glass-closeout`；基线（merge-base）：`main` @ `59d006a`（`docs(audit): v0.2.4 发布记录（evidence + memory 台账 + workflow_status）`，2027-01-03）
 - 分支 commit（`59d006a..HEAD`）：
   - `3beef6a` `docs(handoff): feat/electron-liquid-glass-closeout 对接合并文档（ElectronLiquidGlass 零批次收尾）`（1 file, +220）
-  - 本补记提交 `docs(handoff): §7 冲突预演实测补记（merge-tree 对 main@72dd1ba，零冲突）`（只改本文档 §7 与 sha 回填）
+  - `7fa5307` `docs(handoff): §7 冲突预演实测补记（merge-tree 对 main@72dd1ba，零冲突）`（改 §7 与 sha 回填）
+  - 末条小提交（§3 行数口径修正到 229，描述见 `git log --oneline -1`）
 - 撰写日期：2027-01-03；状态：**等待合并指令**（合并不由分支作者执行，等用户明确指令）
 - 对标对象：参考仓库 `https://github.com/Meridius-Labs/electron-liquid-glass`，`main` @ `a50d96f981d5adea40c368639fccbb0a9b06ef17`（浅克隆 depth 1，33 文件 / 454 KB / npm v1.1.1 / MIT），克隆于 `%TEMP%\ref-repo-audit-electron-liquid-glass-20270102233718`
 - Phase A 状态文件：`ElectronLiquidGlass参考的结果计划指南.md`（492 行，主工作区根目录，**untracked**，沿革 47 份先例不入库；本分支未触碰）
@@ -100,7 +101,7 @@
 
 ## 3. 改动总览
 
-- `git diff --shortstat 59d006a..HEAD`：**1 file changed, +220 insertions(+)**（纯新增，唯一文件 = 本文档）
+- `git diff --shortstat 59d006a..HEAD`：**1 file changed, +229 insertions(+)**（纯新增，唯一文件 = 本文档；首个提交 `3beef6a` 时 220 行，`7fa5307` 预演补记后 229 行）
 - 新增：`分支对接合并/feat-electron-liquid-glass-closeout对接合并文档.md`（本文档；§0 + 10 章 + 附录 A）
 - 修改：无。删除：无。
 - 无依赖、无 workflow、无技能、无 lib、无测试、无 CHANGELOG、无 site、无 config 改动。
