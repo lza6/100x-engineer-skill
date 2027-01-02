@@ -355,3 +355,13 @@
 - 站点：站点输入零变化 → gh-pages 不重建（保持 `6d6e83c`）。
 - 清理：worktree `.worktrees/feat-electron-liquid-glass-closeout` 已删（无 junction）；分支已删（was `36c8177`）。
 - 留痕：对接文档标已合并 + §6 合并记录（附录 A 步骤 7–11 DONE）；状态文件 `ElectronLiquidGlass参考的结果计划指南.md` 已补「已合并」（未跟踪）。
+
+## 2027-01-03 · 合并 feat/liquidglassui-gap-batch（LiquidGlassUI 对标 S×7 backlog 入册）
+
+- merge `da88134`（父 `3273c48` + `db02f9f`；3 文件 +247，含 227 行对接文档；预演对 main `3273c48` **exit 0 零冲突**，树 `e22db2e8…`，直接 `--no-ff`；CHANGELOG `[Unreleased]` 两节并存：`### 变更` 在前、`### 修复` 在后）
+- 分支 5 提交（`b8106c3` backlog 第 7 轮 + CHANGELOG → `2bd6c3c` 并入 main@72dd1ba（CHANGELOG 追加型冲突手工合并）→ `6abdfc4` Critic 行号校正 → `3471f3b` 对接文档 → `db02f9f` §7 预演更新）；净改动 `.agent/memory/optimization-log.md` +16（137→153 行）、`CHANGELOG.md` +4、对接文档 227 行；零产品/代码改动。
+- 合并后 `verify status` 直接 exit 0（115 holds + 6 waived，0 stale）。
+- 合并后门禁：validate + --prose ok；release-check --tag v0.2.4 ok；eslint 0；守卫 9/9；test:fast **1350 / 1295 pass / 0 fail / 55 skip**（177.8 s）。
+- 站点：站点输入零变化 → gh-pages 不重建（保持 `6d6e83c`）。
+- 清理：worktree `.worktrees/feat-liquidglassui-gap-batch` 已删（两个 Junction 先拆，主树 node_modules 66/234 完好）；分支已删（was `db02f9f`）；未发版（CHANGELOG 条目在 `[Unreleased]`）。
+- 留痕：对接文档标已合并 + §6 合并记录；状态文件 `LiquidGlassUI参考的结果计划指南.md` 已补「已合并」（未跟踪）。

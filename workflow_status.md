@@ -729,3 +729,17 @@
 | 清理 | worktree `.worktrees/feat-electron-liquid-glass-closeout` 已删（无 junction）；分支已删（was `36c8177`） | `git worktree list` |
 | 发布 | 未发版（零产品改动，CHANGELOG 无条目） | 该 commit |
 | 留痕 | 对接文档标已合并 + §6 合并记录（附录 A DONE）；状态文件 `ElectronLiquidGlass参考的结果计划指南.md` 补「已合并」（未跟踪）；audit-history 同轮一节 | 本提交 |
+
+---
+
+# workflow_status.md — 合并 feat/liquidglassui-gap-batch（2027-01-03）
+
+| 项 | 状态 | 证据 |
+|---|---|---|
+| 预演 + 合并 | merge-tree 对 main `3273c48` exit 0，无冲突（树 `e22db2e8…`）→ merge `da88134`（父 `3273c48` + `db02f9f`；3 文件 +247，含对接文档） | 该 commit |
+| 合并后 verify | `verify status` 直接 exit 0（115 holds + 6 waived，0 stale） | 本轮输出 |
+| 合并后门禁 | validate + --prose ok；release-check --tag v0.2.4 ok；eslint（--ignore-pattern `.worktrees/**`）0；守卫 9/9；test:fast **1350 / 1295 pass / 0 fail / 55 skip**（177.8 s） | 本轮输出 |
+| 站点 | 站点输入零变化 → gh-pages 不重建（保持 `6d6e83c`） | 本轮判断 |
+| 清理 | worktree `.worktrees/feat-liquidglassui-gap-batch` 已删（两个 Junction 先拆，主树 node_modules 66/234 完好）；分支 `feat/liquidglassui-gap-batch` 已删（was `db02f9f`） | `git worktree list` |
+| 发布 | 未发版（CHANGELOG 条目在 `[Unreleased]`） | 该 commit |
+| 留痕 | 对接文档标已合并 + §6 合并记录；状态文件 `LiquidGlassUI参考的结果计划指南.md` 补「已合并」（未跟踪）；audit-history 同轮一节 | 本提交 |

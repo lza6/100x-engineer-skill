@@ -5,7 +5,7 @@
 > 基线：`main` @ `59d006a`（分支创建时 main HEAD）；main 随后前进到 `72dd1ba`（`merge: 合入 feat/cloudy-gap-batch`），已在 `2bd6c3c` 并入分支——merge-base 现为 `72dd1ba` = 当时 main HEAD
 > 分支提交：`b8106c3`（docs(memory)：研究 backlog 第 7 轮 + CHANGELOG 条）→ `2bd6c3c`（Merge main into branch：并入 main@`72dd1ba`，CHANGELOG 追加型冲突手工合并）→ `6abdfc4`（fix(docs)：Critic 第 1 轮来源行号校正）→ `3471f3b`（docs：本对接合并文档）→ 本提交（docs(handoff)：§7 预演更新至 main@`71b780f`）
 > 写入日期：2027-01-03
-> 状态：**等待合并指令**（本地验收全绿，见 §5；不合不推）
+> 状态：**已合并**（2027-01-03，merge commit `da88134`，父 `3273c48` + `db02f9f`）；origin/main 已推，worktree 与分支已清理；合并记录见 §6 末
 
 ---
 
@@ -167,6 +167,17 @@ git branch -d feat/liquidglassui-gap-batch
 ```
 
 冲突时：只在 `CHANGELOG.md`（`[Unreleased]` 顶部追加）与 `.agent/memory/optimization-log.md`（文件尾追加）可能出现追加型冲突，整合规则见 §7。
+
+**合并记录（2027-01-03 执行）**：
+
+- 预演复跑（main @ `3273c48`，较 §7 的 `71b780f` 又前进 1 笔——electron 合并台账，不碰 CHANGELOG / optimization-log）：`git merge-tree --write-tree --name-only feat/liquidglassui-gap-batch main` → **exit 0，零冲突**（树 `e22db2e8737344cea0ed8b1b4c44350ffc2bc1eb`）。
+- `git merge --no-ff feat/liquidglassui-gap-batch` → merge commit **`da88134`**（父 `3273c48` + `db02f9f`；3 文件 +247，含本文档）；合并后 `[Unreleased]` 为 `### 变更`（本分支）在前、`### 修复`（cloudy 批）在后。
+- 合并后 `verify status` 直接 exit 0（115 holds + 6 waived，0 stale）。
+- 合并后门禁：`validate` + `validate --prose` ok；`release-check --tag v0.2.4` ok；eslint（--ignore-pattern `.worktrees/**`）0；守卫 9/9；test:fast **1350 / 1295 pass / 0 fail / 55 skip**（177.8 s）。
+- 推送：`git push origin main`（合并 + 台账两笔）。
+- 站点：站点输入零变化 → gh-pages 不重建（保持 `6d6e83c`）。
+- 清理：worktree `.worktrees/feat-liquidglassui-gap-batch` 已删（两个 Junction 先拆，主树 node_modules 66/234 完好）；分支已删（was `db02f9f`）。
+- 未发版（CHANGELOG 条目在 `[Unreleased]`）。
 
 ## 7. 冲突预判
 
