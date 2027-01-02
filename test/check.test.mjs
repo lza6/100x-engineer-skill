@@ -145,7 +145,7 @@ test('the CLI answers --help with 0, usage errors with 3, and a real --only vali
   const help = runCli('--help');
   assert.equal(help.status, 0);
   assert.match(help.stdout, /Usage: node scripts\/check\.mjs/);
-  assert.match(help.stdout, /Steps: test-fast, eval-selftest, validate, vendor-companions, stamp-skills, claude-plugin, readme-diagrams, lint, skill-lint/);
+  assert.match(help.stdout, /Steps: test-fast, eval-selftest, routing-eval, check-skill-eval, validate, vendor-companions, stamp-skills, claude-plugin, readme-diagrams, lint, skill-lint/);
   assert.equal(runCli('--nope').status, 3);
   assert.equal(runCli('--only').status, 3);
   assert.equal(runCli('--only', 'nope').status, 3);

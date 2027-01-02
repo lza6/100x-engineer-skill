@@ -23,6 +23,8 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 export const STEPS = [
   { name: 'test-fast', file: 'scripts/test-fast.mjs', args: [] },
   { name: 'eval-selftest', file: 'evals/agentic/run.mjs', args: ['--selftest'] },
+  { name: 'routing-eval', file: 'evals/routing/run.mjs', args: ['--selftest'] },
+  { name: 'check-skill-eval', file: 'evals/check-skill/run.mjs', args: ['--selftest'] },
   { name: 'validate', file: 'bin/100x.mjs', args: ['validate', '--prose'] },
   { name: 'vendor-companions', file: 'scripts/vendor-companions.mjs', args: ['--check'] },
   { name: 'stamp-skills', file: 'scripts/stamp-skills.mjs', args: ['--check'] },
