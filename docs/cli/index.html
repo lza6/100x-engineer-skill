@@ -133,6 +133,10 @@
 <td><code>mcp</code></td>
 <td>运行一个 stdio MCP 服务器，把 status、doctor、validate、verify_status、verify_gaps 五个只读答案交给 MCP 客户端；<code>--config</code> 打印可直接粘贴的客户端配置；<code>mcp install</code> 把同一个服务器写进项目的 <code>.mcp.json</code>（Claude Code 的项目级配置），文件里其他服务器与键原样保留。</td>
 </tr>
+<tr>
+<td><code>rules</code></td>
+<td>把 <code>.agents/rules/</code> 里的 Markdown 按文件名序编译成 12 个 coding agent 的规则文件（CLAUDE.md、AGENTS.md、.cursor/rules/100x.mdc 等）。<code>sync</code> 写盘，把目标哈希记入 <code>.agents/.rules-manifest.json</code>，覆盖手写或被改动的目标前先备份到 <code>.agents/.backup/&lt;时间&gt;/</code>；<code>--dry-run</code> 只打印 diff。<code>diff</code> 只读，有目标与 sync 结果不一致时退出 1。</td>
+</tr>
 </tbody>
 </table>
 <h2 id="退出码">退出码</h2>
@@ -154,7 +158,7 @@
 <tr>
 <td>1</td>
 <td>检查失败，或用法、参数错误</td>
-<td><code>validate</code>、<code>doctor</code>、<code>finish</code>、<code>proof</code>、<code>triage</code>、<code>solo</code>、<code>prompt</code>、<code>verify status</code>、<code>verify run</code>、<code>verify gaps</code>、<code>verify mutate --min</code>、<code>shots --fail-on-broken</code>，以及未知命令与参数错误</td>
+<td><code>validate</code>、<code>doctor</code>、<code>finish</code>、<code>proof</code>、<code>triage</code>、<code>solo</code>、<code>prompt</code>、<code>verify status</code>、<code>verify run</code>、<code>verify gaps</code>、<code>verify mutate --min</code>、<code>shots --fail-on-broken</code>、<code>rules diff</code> 有漂移，以及未知命令与参数错误</td>
 </tr>
 <tr>
 <td>2</td>

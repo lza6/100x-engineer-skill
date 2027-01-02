@@ -133,6 +133,10 @@
 <td><code>mcp</code></td>
 <td>Run a stdio MCP server that hands an MCP client five read-only answers: status, doctor, validate, verify_status and verify_gaps. <code>--config</code> prints a paste-ready client config; <code>mcp install</code> writes the same server into the project’s <code>.mcp.json</code> (the Claude Code project config) and keeps the other servers and keys in the file.</td>
 </tr>
+<tr>
+<td><code>rules</code></td>
+<td>Compile the Markdown files in <code>.agents/rules/</code> (file name order) into the rule files of 12 coding agents: CLAUDE.md, AGENTS.md, .cursor/rules/100x.mdc and nine more. <code>sync</code> writes them, records each target hash in <code>.agents/.rules-manifest.json</code>, and backs up a hand-written or edited target to <code>.agents/.backup/&lt;time&gt;/</code> before the first overwrite; <code>--dry-run</code> prints the diff and writes nothing. <code>diff</code> is read-only and exits 1 on drift.</td>
+</tr>
 </tbody>
 </table>
 <h2 id="exit-codes">Exit codes</h2>
@@ -154,7 +158,7 @@
 <tr>
 <td>1</td>
 <td>A check failed, or a usage error</td>
-<td><code>validate</code>, <code>doctor</code>, <code>finish</code>, <code>proof</code>, <code>triage</code>, <code>solo</code>, <code>prompt</code>, <code>verify status</code>, <code>verify run</code>, <code>verify gaps</code>, <code>verify mutate --min</code>, <code>shots --fail-on-broken</code>, an unknown command, a bad flag</td>
+<td><code>validate</code>, <code>doctor</code>, <code>finish</code>, <code>proof</code>, <code>triage</code>, <code>solo</code>, <code>prompt</code>, <code>verify status</code>, <code>verify run</code>, <code>verify gaps</code>, <code>verify mutate --min</code>, <code>shots --fail-on-broken</code>, <code>rules diff</code> when a target drifted, an unknown command, a bad flag</td>
 </tr>
 <tr>
 <td>2</td>

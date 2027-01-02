@@ -39,6 +39,7 @@ Back to the [README](/100x-engineer-skill/en/).
 | `doctor` | Check the install. |
 | `validate` | Check the skill files. `--prose` also runs the `unslop-text` lint. |
 | `mcp` | Run a stdio MCP server that hands an MCP client five read-only answers: status, doctor, validate, verify_status and verify_gaps. `--config` prints a paste-ready client config; `mcp install` writes the same server into the project's `.mcp.json` (the Claude Code project config) and keeps the other servers and keys in the file. |
+| `rules` | Compile the Markdown files in `.agents/rules/` (file name order) into the rule files of 12 coding agents: CLAUDE.md, AGENTS.md, .cursor/rules/100x.mdc and nine more. `sync` writes them, records each target hash in `.agents/.rules-manifest.json`, and backs up a hand-written or edited target to `.agents/.backup/<time>/` before the first overwrite; `--dry-run` prints the diff and writes nothing. `diff` is read-only and exits 1 on drift. |
 
 ## Exit codes
 
@@ -47,7 +48,7 @@ A command exits 0 when it succeeds. The rest:
 | Code | Meaning | Where |
 |---|---|---|
 | 0 | Success, or a verdict was given | every command |
-| 1 | A check failed, or a usage error | `validate`, `doctor`, `finish`, `proof`, `triage`, `solo`, `prompt`, `verify status`, `verify run`, `verify gaps`, `verify mutate --min`, `shots --fail-on-broken`, an unknown command, a bad flag |
+| 1 | A check failed, or a usage error | `validate`, `doctor`, `finish`, `proof`, `triage`, `solo`, `prompt`, `verify status`, `verify run`, `verify gaps`, `verify mutate --min`, `shots --fail-on-broken`, `rules diff` when a target drifted, an unknown command, a bad flag |
 | 2 | No verdict was given | `verify cover` found a file with no rule |
 | 130 | Interrupted with Ctrl+C | `verify` and `verify mutate` (SIGINT is passed to the child, then they exit) |
 
