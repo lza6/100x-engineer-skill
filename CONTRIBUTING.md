@@ -41,12 +41,13 @@ linter 仅用于开发：100x 在任何时候运行都不需要它，安装页�
 在你开 pull request 之前：
 
 ```bash
-npm test                           # every test, including the browser ones
-npm run lint                       # the JavaScript against eslint.config.mjs
-node bin/100x.mjs validate --prose # skill structure, links, command names, prose
+npm test       # every test, including the browser ones
+npm run check  # the gates CI runs: fast tests, validator, linter, skill-lint and the --check scripts, one line each
 ```
 
-然后开一个 pull request。保持只改一件事，并说明你如何检查的。CI 在 Ubuntu 和 macOS 上用 Node 22 和 24 运行快速测试和验证器，并在 Ubuntu 上用 Node 22 运行 linter。影响使用者行为的改动写进 `CHANGELOG.md` 的 `[Unreleased]` 一节。
+`npm run check`（`scripts/check.mjs`）是 CI 的本地镜像：`.github/workflows/ci.yml` 的 test、lint、skill-lint 三个作业跑哪些命令，它就按同样的顺序跑哪些，一步一行；`node scripts/check.mjs --only <步>` 单跑一步并打印全部输出。
+
+然后开一个 pull request。保持只改一件事，并说明你如何检查的。CI 在 Ubuntu（Node 22 和 24）和 Windows（Node 22）上运行快速测试和验证器，并在 Ubuntu（Node 22）上运行 linter。影响使用者行为的改动写进 `CHANGELOG.md` 的 `[Unreleased]` 一节。
 
 ## 提交信息
 

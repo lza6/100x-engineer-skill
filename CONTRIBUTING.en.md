@@ -41,12 +41,13 @@ The linter is development only: nothing 100x runs at any time needs it, and the 
 Before you open a pull request:
 
 ```bash
-npm test                           # every test, including the browser ones
-npm run lint                       # the JavaScript against eslint.config.mjs
-node bin/100x.mjs validate --prose # skill structure, links, command names, prose
+npm test       # every test, including the browser ones
+npm run check  # the gates CI runs: fast tests, validator, linter, skill-lint and the --check scripts, one line each
 ```
 
-Then open a pull request. Keep it to one change and say how you checked it. CI runs the fast tests and the validator on Ubuntu and macOS with Node 22 and 24, and the linter on Ubuntu with Node 22.
+`npm run check` (`scripts/check.mjs`) is the local mirror of CI: it runs the same commands as the test, lint and skill-lint jobs of `.github/workflows/ci.yml`, in the same order, one line per gate; `node scripts/check.mjs --only <step>` runs one gate and prints all of its output.
+
+Then open a pull request. Keep it to one change and say how you checked it. CI runs the fast tests and the validator on Ubuntu (Node 22 and 24) and Windows (Node 22), and the linter on Ubuntu (Node 22).
 
 ## Commit messages
 

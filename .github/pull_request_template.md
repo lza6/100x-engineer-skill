@@ -9,7 +9,7 @@
 ## 在请求评审之前
 
 - [ ] `npm test` 通过
-- [ ] `npm run lint` 和 `node bin/100x.mjs validate --prose` 通过
+- [ ] `npm run check` 通过（CI 的本地镜像：快速测试、验证器、linter、skill-lint 与 `--check` 脚本）
 - [ ] 新行为有测试
 - [ ] 如果我改动了技能，我已经运行 `npm run plugin`
 - [ ] 改到 verify 覆盖的代码或测试时，已跑 `100x verify run <id>` 和 `100x verify sync <id> --note "..."`；改到生成物（`plugins/100x`、`docs/harnesses.md`）时，对应的 `--check` 通过
