@@ -52,3 +52,16 @@ test('every marketplace entry points at a plugin folder that claude.ai can insta
     }
   }
 });
+
+// The cursor/plugins repository validates plugin manifests against schemas/plugin.schema.json ($id
+// cursor.com/schemas/cursor-plugin/plugin.json): author, when present, is an object with a non-empty name and only
+// name and email keys. The first test above reads this manifest's version and nothing else.
+test('the cursor manifest author keeps the shape the Cursor plugin schema allows', () => {
+  const { author } = read('.cursor-plugin/plugin.json');
+  if (author === undefined) return;
+  assert.ok(author !== null && typeof author === 'object' && !Array.isArray(author), '.cursor-plugin/plugin.json author is an object');
+  assert.ok(typeof author.name === 'string' && author.name.length > 0, '.cursor-plugin/plugin.json author.name is a non-empty string');
+  for (const key of Object.keys(author)) {
+    assert.ok(['name', 'email'].includes(key), `.cursor-plugin/plugin.json author.${key} is not allowed by the Cursor plugin schema`);
+  }
+});
