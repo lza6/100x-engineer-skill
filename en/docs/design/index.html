@@ -7,7 +7,7 @@
 <p>The MVP is done when all eight hold, each checked against the real artifact.</p>
 <ol>
 <li>P1 Install. <code>scripts/install.sh</code> in an empty temp HOME links every skill, bootstraps <code>~/.100x</code>, is idempotent, and <code>--uninstall</code> removes only what it made.</li>
-<li>P2 Structure. <code>100x validate</code> passes. Names match folders, descriptions carry trigger words and fit 1024 characters, links resolve, no orphan references, every <code>100x &lt;command&gt;</code> and every flag named in a skill exists, no long dashes in prose.</li>
+<li>P2 Structure. <code>100x validate</code> passes. Names match folders, descriptions carry trigger words and fit 1024 characters, two descriptions whose word sets overlap (five shared words or more at Jaccard 0.45 or more) fail, links resolve, no orphan references, every <code>100x &lt;command&gt;</code> and every flag named in a skill exists, no long dashes in prose.</li>
 <li>P3 Scripts. <code>npm test</code> passes, including a resolution matrix test that catches seeded overflow, clipped text, tiny tap targets, a blurry canvas and console errors, and stays silent on a clean page.</li>
 <li>P4 Flow. An end to end test runs the agent’s command sequence (init, shots, log, brief, finish, morning) on a fixture project, and the morning gallery is written.</li>
 <li>P5 Prose. <code>100x validate --prose</code> passes. It runs <code>100x text lint --profile docs</code> on every agent-facing file and fails above a slop score of 8.</li>

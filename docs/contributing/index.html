@@ -5,7 +5,7 @@
 <h3 id="写一个技能的口径">写一个技能的口径</h3>
 <ol>
 <li><strong>一个技能只做一件事。</strong> 能用一句话说清「什么时候用它」就够了；要用两句话才说得清，就该拆成两个。</li>
-<li><strong><code>description</code> 写「什么时候调用它」，不是「它是做什么的」。</strong> 一行纯文本、最多 1024 个字符，要有 <code>Use when</code> 或 <code>Use for</code> 触发词；把触发它的词放在前 200 个字符里（<code>docs/harnesses.md</code> 的口径）。<code>100x validate</code> 会检查这一行。</li>
+<li><strong><code>description</code> 写「什么时候调用它」，不是「它是做什么的」。</strong> 一行纯文本、最多 1024 个字符，要有 <code>Use when</code> 或 <code>Use for</code> 触发词；把触发它的词放在前 200 个字符里（<code>docs/harnesses.md</code> 的口径）。<code>100x validate</code> 会检查这一行，也会拒掉用词撞车的一对描述：把描述拆成小写词集（去掉常见词），共享 5 个词以上且 Jaccard ≥ 0.45 即报 <code>description-overlap</code>（<code>lib/description-overlap.mjs</code>，阈值取参考 skill 聚合器的 <code>--check-overlaps</code>）。</li>
 <li><strong>正文是写给第一天上岗的聪明同事的 prompt。</strong> 写过程与判断，不只写规则；写到规则时，把理由一起写上。</li>
 <li><strong>长指南放 <code>references/</code>，可运行模板放 <code>assets/</code>，并在 <code>SKILL.md</code> 里点名。</strong> 正文有行数预算（<code>lib/validate.mjs</code>：普通技能 130 行，路由器 170 行；Agent Skills 规范要求正文在 500 行以内）；<code>skills/</code> 下每个 <code>.md</code> 有字节上限，七个主流程各有一条加载合计上限，数字在 <code>lib/context-budget.json</code>，超上限或新文件没登记 <code>100x validate</code> 都会失败；<code>100x validate</code> 会拒掉没人点名的参考文件。仓库入口文档（<code>AGENTS.md</code>、<code>.agent/rules.md</code>、<code>CONTEXT.md</code>）各有字节预算（<code>lib/validate.mjs</code> 的 <code>ENTRY_BUDGET</code>），其相对链接必须可达；代码块与行内 code 里的示例链接不计。</li>
 <li><strong>从你重复做的事里长出来。</strong> 先手工用上一阵，等知道缺什么了，再把它写成技能。</li>
@@ -65,7 +65,7 @@
 </tr>
 <tr>
 <td><code>skill-lint</code></td>
-<td>技能不包含此前扫描器点名的一份简短发现清单中的任何一条：丢弃所有者设置的开关、关闭审批的开关、把下载内容通过管道送入 shell、隐藏字符、注入短语、凭据</td>
+<td>技能不包含此前扫描器点名的一份简短发现清单中的任何一条：丢弃所有者设置的开关、关闭审批的开关、把下载内容通过管道送入 shell、隐藏字符、注入短语、凭据、shell 预处理（应用会在模型读技能前运行的一行 !<code>命令</code>）、藏在 HTML 注释里的指令</td>
 <td>Snyk、Socket 或 Gen Agent Trust Hub 通过。它是守卫，不是扫描器</td>
 </tr>
 <tr>
