@@ -334,3 +334,13 @@
 - 首个走 CHANGELOG/release-check 流程的版本：`node scripts/release-check.mjs --tag v0.2.4` ok；release-pin（zh+en）ok；install-pin 9/9。
 - gh-pages d3efcca→dc6eb8b（site/dist 重建，9 文件：install(.en) md+html / 4 index / release.svg；49 pages / 48 routes / 2639 links）；verify-online 59/59；线上 install 页 0.2.4 + 新 sha 3 处。
 - 门禁：定向 71/71；eslint 0；validate + --prose ok；verify status exit 0（115 holds + 6 waived，0 stale）；test:fast **1348 / 1293 pass / 0 fail / 55 skip**（218.7 s）。
+
+## 2027-01-03 · 合并 feat/cloudy-gap-batch（文档路径提及守卫扩到十个仓库前缀 + 删 design 的悬挂指针）
+
+- merge `72dd1ba`（父 `59d006a` + `abe2a33`；5 文件 +347/−16，含 277 行对接文档；预演对 main `59d006a` **exit 0 零冲突**，树 `947a1ce3…`，直接 `--no-ff`；CHANGELOG 条目落 `[Unreleased]` 的 `### 修复`）
+- 分支 8 提交（`6892477` 扩守卫 + 删指针 → `7d86b33` Critic 轮修复 → `158f08b` 并入 0.2.4 → `c62aa26` CHANGELOG 挪回 Unreleased → `40697df`/`417d335`/`07b7b54`/`abe2a33` 对接文档与预演复演）；净改动 `test/lib-mentions.test.mjs`（36→86 行）、`docs/design.md:29`、`docs/design.en.md:29`、`CHANGELOG.md` +1。
+- 合并后 `verify status` 直接 exit 0（115 holds + 6 waived，0 stale）；`grep -c lib-mentions verify/*.tsv` = 0。
+- 合并后门禁：定向 9 测（lib-mentions 4 / readme-links 4 / skill-lists 1）9/9；validate + --prose ok；eslint 0；site build + verify-static ok（49 pages / 48 routes / 2639 links）；test:fast **1350 / 1295 pass / 0 fail / 55 skip**（222.9 s）。
+- 站点：gh-pages `dc6eb8b`→`6d6e83c`（8 文件：design 中英 md+html、4 个 index）→ verify-online 59/59。
+- 清理：worktree `.worktrees/feat-cloudy-gap-batch` 已删（两个 Junction 先拆，主树 node_modules 完好）；分支已删（was `abe2a33`）；未发版（CHANGELOG 条目在 `[Unreleased]`）。
+- 留痕：对接文档标已合并 + §6 合并记录；状态文件 `Cloudy参考的结果计划指南.md` 已补「已合并」（未跟踪）。

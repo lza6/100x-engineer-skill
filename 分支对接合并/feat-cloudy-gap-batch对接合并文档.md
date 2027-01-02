@@ -5,7 +5,7 @@
 > 基线：`main` @ `38cbb31`（`docs(memory): 远端已合并分支清理（15 条）+ 分支审计记录`）= 分支创建时的 main HEAD；main 随后前进 1 笔 `dc4d03d`（`chore(release): 0.2.4 版本号、技能戳与插件副本`，47 文件 +65/−63），已在 `158f08b` 并入分支——merge-base 现为 `dc4d03d`
 > 分支提交：`6892477`（fix(docs)：mention 守卫扩十个前缀 + 删 design 的悬挂指针）→ `7d86b33`（fix(test)：Critic 第 1 轮三条 MINOR）→ `158f08b`（merge：并入 main@`dc4d03d` 0.2.4 发版）→ `c62aa26`（fix(changelog)：并入后把条目挪回 `[Unreleased]`）→ `docs` 提交（本对接合并文档）
 > 写入日期：2027-01-02（2027-01-03 并入 0.2.4 后复演更新）
-> 状态：**等待合并指令**（分支工作与本地验收已全部完成；等用户说「合并」）
+> 状态：**已合并**（2027-01-03，merge commit `72dd1ba`，父 `59d006a` + `abe2a33`）；origin/main 与 gh-pages 已推，worktree 与分支已清理；合并记录见 §6 末
 
 ---
 
@@ -170,6 +170,17 @@ Phase A（2027-01-02，`Cloudy参考的结果计划指南.md`）结论：零 P0/
 7. 更新状态文件 `Cloudy参考的结果计划指南.md`：批次表 B-P2-1 → DONE（附 branch@commit）、标「已合并」+ merge commit；ICM 沉淀。
 8. 清理：先拆两个 Junction（PowerShell `Remove-Item <worktree>\node_modules`、`Remove-Item <worktree>\site\node_modules` 只删链接），再 `git worktree remove .worktrees/feat-cloudy-gap-batch`；`git branch -d feat/cloudy-gap-batch`。
 9. 站点：`docs/design*.md` 是站点同步源（`sync-content.mjs`）→ push 后 `pages.yml` 会重建 gh-pages（若 Actions 仍被禁则等恢复后自动重建，或本地 `cd site && npm run build` 出 dist 预览）；其余站点文件未动。
+
+**合并记录（2027-01-03 执行）**：
+
+- 预演复跑（main @ `59d006a`，与 §7「当前状态」一致）：`git merge-tree --write-tree --name-only feat/cloudy-gap-batch main` → **exit 0，零冲突**（树 `947a1ce3f444a84550b5cf83f24bedc4d6230c2a`）。
+- `git merge --no-ff feat/cloudy-gap-batch` → merge commit **`72dd1ba`**（父 `59d006a` + `abe2a33`；5 文件 +347/−16，含本文档）；合并后核对 CHANGELOG 条目在 `[Unreleased]` 的 `### 修复` 下，未进 `[0.2.4]`。
+- 合并后 `verify status` 直接 exit 0（115 holds + 6 waived，0 stale）；`grep -c lib-mentions verify/*.tsv` = 0。
+- 合并后门禁：定向 9 测（lib-mentions 4 + readme-links 4 + skill-lists 1）9/9；`validate` + `validate --prose` ok；eslint（--ignore-pattern `.worktrees/**`）0；site build + verify-static ok（49 pages / 48 routes / 2639 links）；test:fast **1350 / 1295 pass / 0 fail / 55 skip**（222.9 s）。
+- 推送：`git push origin main`。
+- 站点：gh-pages `dc6eb8b`→**`6d6e83c`**（8 文件：design 中英 md+html、4 个 index）；`verify-online` **59/59**。
+- 清理：worktree `.worktrees/feat-cloudy-gap-batch`（两个 Junction 先拆，主树 node_modules 完好）已删；分支 `feat/cloudy-gap-batch` 已删（was `abe2a33`）。
+- 未发版（CHANGELOG 条目在 `[Unreleased]`）。
 
 ## 7. 冲突预判
 
