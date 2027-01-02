@@ -7,7 +7,8 @@
   "scripts": {
     "sync": "node scripts/sync-content.mjs",
     "dev": "node scripts/sync-content.mjs && astro dev",
-    "build": "node scripts/sync-content.mjs && astro build",
+    "build": "node scripts/sync-content.mjs && astro build && node scripts/generate-llms.mjs",
+    "generate-llms": "node scripts/generate-llms.mjs",
     "preview": "astro preview",
     "verify:static": "node scripts/verify-static.mjs",
     "verify:e2e": "node scripts/verify-e2e.mjs",

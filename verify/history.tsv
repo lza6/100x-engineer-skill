@@ -2215,8 +2215,36 @@ ts	id	event	commit	hash	note	result
 2027-01-01T10:07:26Z	finding-detail-own	sync	5516b50	086ba3c87d395456	read lib/review.mjs diff (Format adds Ruled out; DETAIL_LINE reads the same detail lines); recipe check findings passes	holds
 2027-01-01T10:07:27Z	brief-forged-mark	sync	5516b50	721d65403d704fa3	read lib/review.mjs + test/rounds.test.mjs diff from the security-audit merge; quote-a-mark-line logic unchanged; check passes	holds
 2027-01-01T10:07:28Z	triage-id-case	sync	5516b50	76cb1aefa352e5d7	read lib/review.mjs + test/review.test.mjs diff (Ruled out parse, CRLF findings); parseTriage and the lowercase id case unchanged; check passes	holds
+2027-01-01T10:39:47Z	mcp-envelope-per-call	run	edc60d0	e3287acaf1bd74c7	exit 0, 6.7 s	holds
+2027-01-01T10:40:34Z	mcp-envelope-per-call	sync	edc60d0	e3287acaf1bd74c7	lib/commands/mcp.mjs grew the install form only; the stdio server, the five tools and the envelope are unchanged and test/mcp.test.mjs passes 18/18	holds
+2027-01-01T10:41:00Z	mcp-install-merge	add	edc60d0	6d4d7e480a4f43df	Running 100x mcp install writes the same 100x server that --config prints into the project .mcp.json: other servers and keys stay, the 100x entry is updated in place, a second run changes nothing, and a file that is not one JSON object with an object mcpServers is refused and left exactly as it was	unchecked
+2027-01-01T10:41:01Z	mcp-install-merge	run	edc60d0	6d4d7e480a4f43df	exit 0, 3 s	holds
+2027-01-01T10:45:58Z	mcp-install-merge	mutate	edc60d0	6d4d7e480a4f43df	killed 95, survived 14, invalid 0. 109 planted. Report in verify/mutation/mcp-install-merge.txt	killed 95 of 109
+2027-01-01T10:53:27Z	mcp-install-merge	mutate	edc60d0	3d09fc4f188e0b45	killed 106, survived 3, invalid 0. 109 planted. Report in verify/mutation/mcp-install-merge.txt	killed 106 of 109
+2027-01-01T10:55:13Z	mcp-install-merge	run	edc60d0	3d09fc4f188e0b45	exit 0, 3.4 s	holds
+2027-01-01T10:55:17Z	mcp-install-merge	sync	edc60d0	3d09fc4f188e0b45	read the survivor triage: added the file-as-project, scalar JSON, string mcpServers and null message cases; 106 of 109 planted defects caught, the 3 survivors are one equivalent edit and two edits only the full mcp.test.mjs run sees	holds
+2027-01-01T10:55:18Z	mcp-envelope-per-call	run	edc60d0	6a90a08d4f5eb933	exit 0, 8.5 s	holds
+2027-01-01T10:55:27Z	mcp-envelope-per-call	sync	edc60d0	6a90a08d4f5eb933	test/mcp.test.mjs gained the mcp install cases; the stdio server, tools and envelope are unchanged and the full file passes 18/18	holds
+2027-01-01T10:55:55Z	llms-covers-docs	add	edc60d0	7edf13e1d4ba4052	After the docs sync, node scripts/generate-llms.mjs writes dist/llms.txt and one markdown page per doc per language: every index link names a written file, each page is led by the doc title with no frontmatter, a missing synced doc fails without writing an index, and a second run writes the same bytes	unchecked
+2027-01-01T10:55:55Z	llms-covers-docs	run	edc60d0	7edf13e1d4ba4052	exit 0, 0.6 s	holds
+2027-01-01T10:57:22Z	llms-covers-docs	mutate	edc60d0	7edf13e1d4ba4052	killed 23, survived 52, invalid 0. 75 planted. Report in verify/mutation/llms-covers-docs.txt	killed 23 of 75
 2027-01-01T10:59:11Z	waived-lib-commands-defs-mjs	waive	d07ecbb		The static command table the CLI fast paths read: name, one-line summary and loader per command. test/startup-modules.test.mjs pins it to the modules (names, order, summaries) and pins each call's module budget; test/help.test.mjs pins the help groups	waived
+2027-01-01T11:00:09Z	llms-covers-docs	mutate	edc60d0	385e1027c78af533	killed 71, survived 10, invalid 0. 81 planted. Report in verify/mutation/llms-covers-docs.txt	killed 71 of 81
+2027-01-01T11:03:43Z	llms-covers-docs	mutate	edc60d0	385e1027c78af533	killed 79, survived 2, invalid 0. 81 planted. Report in verify/mutation/llms-covers-docs.txt	killed 79 of 81
+2027-01-01T11:04:50Z	llms-covers-docs	run	edc60d0	385e1027c78af533	exit 0, 0.7 s	holds
+2027-01-01T11:04:51Z	llms-covers-docs	sync	edc60d0	385e1027c78af533	split generate({ siteDir }) out of main so the tests drive the manifest and package reads, added the direct-run spawn test; 79 of 81 planted defects caught, the 2 survivors are equivalent edits on the argv guard	holds
+2027-01-01T11:45:22Z	mcp-install-merge	mutate	a7445bc	3d09fc4f188e0b45	killed 106, survived 3, invalid 0. 109 planted. Report in verify/mutation/mcp-install-merge.txt	killed 106 of 109
 2027-01-01T11:45:34Z	survives-wipe	run	b935e19	61f5b44cd4adfc24	timed out after 600 s, 601.8 s	broken
+2027-01-01T11:56:25Z	mcp-install-merge	run	a7445bc	c2672f7e8a59bc2a	exit 0, 3.7 s	holds
+2027-01-01T12:05:27Z	mcp-install-merge	mutate	a7445bc	c2672f7e8a59bc2a	killed 112, survived 2, invalid 0. 114 planted. Report in verify/mutation/mcp-install-merge.txt	killed 112 of 114
+2027-01-01T12:08:15Z	mcp-install-merge	sync	a7445bc	c2672f7e8a59bc2a	fixed the Critic findings (mcpServers null is refused now, .mcp.json as a folder is named as a folder) and re-ran mutate with TEMP outside the user profile so the red file names no personal path; 112 of 114 planted defects caught; the 2 survivors are values.config becomes true (the full mcp.test.mjs run sees it) and the indent 2 becomes 3 edit (whitespace only)	holds
+2027-01-01T12:08:16Z	mcp-envelope-per-call	run	a7445bc	187359cae5647391	exit 0, 14.5 s	holds
+2027-01-01T12:08:31Z	mcp-envelope-per-call	sync	a7445bc	187359cae5647391	test/mcp.test.mjs gained the null mcpServers and the folder .mcp.json cases; the stdio server, the tools and the envelope are unchanged and the full file passes 19/19	holds
+2027-01-01T12:08:31Z	llms-covers-docs	run	a7445bc	75587abf07e795a6	exit 0, 0.8 s	holds
+2027-01-01T12:11:05Z	llms-covers-docs	mutate	a7445bc	75587abf07e795a6	killed 115, survived 6, invalid 0. 121 planted. Report in verify/mutation/llms-covers-docs.txt	killed 115 of 121
+2027-01-01T12:13:27Z	llms-covers-docs	mutate	a7445bc	75587abf07e795a6	killed 119, survived 2, invalid 0. 121 planted. Report in verify/mutation/llms-covers-docs.txt	killed 119 of 121
+2027-01-01T12:14:03Z	llms-covers-docs	run	a7445bc	75587abf07e795a6	exit 0, 0.7 s	holds
+2027-01-01T12:14:04Z	llms-covers-docs	sync	a7445bc	75587abf07e795a6	added the typeof and empty-string manifest cases so the checkManifest guards are exercised; 119 of 121 planted defects caught, the 2 survivors are equivalent edits on the argv guard	holds
 2027-01-01T12:59:45Z	msg-precondition	run	b935e19	b7fb3ffc93d8152d	exit 0, 83.4 s	holds
 2027-01-01T13:01:08Z	msg-state	run	b935e19	9a68fe4e112b9801	exit 0, 9.1 s	holds
 2027-01-01T13:01:17Z	msg-transition	run	b935e19	9a68fe4e112b9801	exit 0, 9.7 s	holds
