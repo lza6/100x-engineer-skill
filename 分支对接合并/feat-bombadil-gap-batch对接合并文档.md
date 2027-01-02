@@ -47,7 +47,7 @@
 
 | # | 步骤 | 谁 | 命令 / 动作 | 完成标志 |
 |---|---|---|---|---|
-| 1 | （可选）看分支差异 | 用户 / 执行者 | `git -C <主仓> diff c16f082..feat/bombadil-gap-batch --stat` | 3 files +247（§3 实测） |
+| 1 | （可选）看分支差异 | 用户 / 执行者 | `git -C <主仓> diff c16f082..feat/bombadil-gap-batch --stat` | 3 files +249（§3 实测，截至 c058f6c） |
 | 2 | 用户回「合并」 | 用户 | 一句话 | 指令到达 |
 | 3 | 合并预演 + merge | 执行者 | `git merge-tree --write-tree --name-only feat/bombadil-gap-batch main`（实测见 §7）→ `git merge --no-ff feat/bombadil-gap-batch` → commit | merge commit 生成 |
 | 4 | 合并后门禁（全部 exit 0） | 执行者 | `node bin/100x.mjs validate --prose`；`node --test test/cli-docs-claims.test.mjs test/help.test.mjs test/mcp.test.mjs`；`npm run test:fast`；`npx eslint .` | 全绿 |
@@ -90,7 +90,7 @@ Phase A（2027-01-02，`Bombadil参考的结果计划指南.md`）结论：零 P
 
 ## 3. 改动总览
 
-`git diff --shortstat c16f082..80a9ea4`（对 main 的净改动，不含本对接文档）：**2 files changed, 21 insertions(+)**；含本对接文档的净改动 `git diff --shortstat c16f082..18ef528`：**3 files changed, 247 insertions(+)**。
+`git diff --shortstat c16f082..80a9ea4`（对 main 的净改动，不含本对接文档）：**2 files changed, 21 insertions(+)**；含本对接文档的净改动：`git diff --shortstat c16f082..c058f6c` = **3 files changed, 249 insertions(+)**（test +20、CHANGELOG +1、本对接文档 +228）。
 
 | 文件 | 类别 | 说明 |
 |---|---|---|
@@ -145,7 +145,7 @@ Phase A（2027-01-02，`Bombadil参考的结果计划指南.md`）结论：零 P
 
 `git merge-tree --write-tree --name-only feat/bombadil-gap-batch main`（分支 `80a9ea4` × main `c16f082`）实测输出：单行 tree OID `43699be1e96528fe603188831bd5112cd029188d`，**exit 0，没有冲突文件**。
 
-- 复演（本对接文档提交 `18ef528` 之后）：main 前进到 `6b6789a`（`f05a9b4` + `6b6789a`，只动 `分支对接合并/feat-hatchet-gap-batch对接合并文档.md`、`.agent/memory/audit-history.md`、`workflow_status.md`）→ 同一条 `git merge-tree --write-tree --name-only feat/bombadil-gap-batch main` → 单行树 OID `34d9fe8bfb0605256d94f73109cf4c67b4f6baea`，**exit 0，无冲突文件**。main 移动后 `git diff main..HEAD` 会把 main 的 3 个文档文件显示成反向差分（6 files / +252 −40）；本分支净改动以 `c16f082..HEAD` 为准：**3 files changed, 247 insertions(+)**（test +20、CHANGELOG +1、本对接文档 +226）。
+- 复演（本对接文档提交 `18ef528` 之后）：main 前进到 `6b6789a`（`f05a9b4` + `6b6789a`，只动 `分支对接合并/feat-hatchet-gap-batch对接合并文档.md`、`.agent/memory/audit-history.md`、`workflow_status.md`）→ 同一条 `git merge-tree --write-tree --name-only feat/bombadil-gap-batch main` → 单行树 OID `34d9fe8bfb0605256d94f73109cf4c67b4f6baea`，**exit 0，无冲突文件**。main 移动后 `git diff main..HEAD` 会把 main 的 3 个文档文件显示成反向差分（6 files / +252 −40）；本分支净改动以 `c16f082..HEAD` 为准：截至 `c058f6c` 为 **3 files changed, 249 insertions(+)**（test +20、CHANGELOG +1、本对接文档 +228；其后只有本文件的措辞同步）。
 
 - 本分支已把 main@`c16f082` 并入（`553141a`），merge-base = `c16f082` = 当前 main HEAD；净改动只有 2 个文件（新测试 + CHANGELOG 一行）。
 - 本对接文档提交只新增 `分支对接合并/feat-bombadil-gap-batch对接合并文档.md`，不改变冲突结论。
