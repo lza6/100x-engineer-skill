@@ -135,3 +135,19 @@ explorer 子代理 1 轮（WebSearch/WebFetch），7 条。本轮只记录（不
 | 7 | trusted publisher 配置后须 2 天内首次发布否则过期 | 同上 | 写进发布 runbook 防临场返工 | 极低（文档一行） | 文档 review | backlog |
 
 - 结论：无本轮可执行项（收尾轮不扩改动面）；explorer 排序：先 #1+#2（frontmatter 门禁与字段拆分一起做）、#3 次之；#6/#7 等 Actions 恢复与发布窗口。
+
+## 2027-01-03 · 对标收菜 LiquidGlassUI（bilalgursen/liquid-glass Phase A，S×7 仅参考设计）
+
+> 主控评估：Phase A 零批次（零 P0/P1/P2），7 条 S 级全部「仅参考设计」，无当前可执行项；按「全部记录」入册，触发回看条件写进每行的结果列。来源为参考仓库文本（`perf/README.md`、`scripts/ai-files.ts`、`skills/liquid-glass/SKILL.md`），行为未实跑（参考仓库内不跑脚本）；完整论证与参照见工作区状态文件 `LiquidGlassUI参考的结果计划指南.md` §5.2。
+
+| # | 实践 | 来源 | 适用性 / 收益 | 成本 · 风险 | 验证方式 | 结果 |
+|---|---|---|---|---|---|---|
+| 1 | 已知良好基线预算：`--write` 从一次已知良好构建落基线，之后只报「比上次贵」不判「太贵」；确定性计数与实时指标分开口径（`--counts` 排除 lateFrames） | bilalgursen/liquid-glass `perf/kit/budget.mjs` + `perf/README.md:116-122` | 100x 无渲染成本对象（CLI 启动已有模块预算测试；站点 verify:load/lighthouse 无基线阈值） | 回看项 · 低 | 触发时先最小实验 | backlog（触发：站点加性能回归门或 CLI 加耗时分位预算时） |
+| 2 | 噪声地板判定式：median + MAD 不用均值；差异须 >3 MAD 且 >中位 5% 且五对里四对同向；A/B 交替（a,b,b,a）；12 对以上才下结论 | 同仓 `perf/README.md:54-56,70-73`（`perf/kit/stats.mjs`） | evals/agentic 已有 bootstrap CI + 符号检验（更强）；judge 为定性评审无两次测量对象 | 回看项 · 低 | 触发时对照现判定器 | backlog（触发：100x 引入「两次测量对比」类判定时） |
+| 3 | 冻结时钟 + 外部注入零感知：帧间时钟停走使像素对比与负载解耦；探针全经 `Page.addScriptToEvaluateOnNewDocument` 注入，`src/` 零感知 | 同仓 `perf/README.md:10-12,37-38,104-112`（`perf/kit/frozen.mjs`） | 100x shots/e2e 不用帧时钟；无对象 | 回看项 · 低 | 触发时最小实验 | backlog（触发：给站点做视觉/像素回归时） |
+| 4 | 自证式对比器：`--patch file::from::to` 故意破一个常量证明对比器看得见改动；`twin.mjs` 全量重画证明裁切无损；`--off <switch>` 就地关嫌疑人 | 同仓 `perf/README.md:107-108,294,318-323` | 写任何断言器/比较器时的自问纪律（破一个常量它会不会红） | 回看项 · 极低 | 触发时按「验证方式」列做 | backlog（触发：100x 写新断言器/比较器时） |
+| 5 | 专打一种静默失败的构建门：SSR 抛错被框架兜底后预渲染 HTML 只留 `<!--$!-->` 标记，脚本扫全部 `.html` 找该标记并点名页面 | 同仓 `scripts/verify-static-build.mjs:1-9` | 100x Astro 的 `site/scripts/verify-static.mjs`（229 行）已覆盖更宽面（路由数/title/hreflang/断链） | 回看项 · 低 | 触发时按同一形态加断言 | backlog（触发：换站点框架或发现新静默失败模式时） |
+| 6 | 分发约束做进构建器：`closure()` 对 registry 条目做相对导入传递闭包，遇 `#/` 或 `@/` 别名导入直接 throw；裸包名自动收依赖并钉版本 | 同仓 `scripts/ai-files.ts:28-50` | 100x 无「复制即用」分发物 | 回看项 · 低 | 触发时最小实验 | backlog（触发：100x 发布可拷贝文件闭包时） |
+| 7 | 动词化选型表 + 「安装不重写」技能纪律 + 示例占位符卫生（demo 的文本/链接是占位符，绝不带进用户应用） | 同仓 `skills/liquid-glass/SKILL.md:16-57` | 100x 一键路由已有（100x-report/status/setup）；prompt 卫生由 trust.md + trust.mjs 覆盖 | 回看项 · 低 | 触发时对照现覆盖 | backlog（触发：技能新增选型表形态或引入第三方技能时） |
+
+- 结论：无当前可执行项（Phase A 零批次）；7 条全部记 backlog，触发条件在「结果」列；参考自身 5 处 DIRECT 漂移（生成物滞后等）只作反例素材，不入册。

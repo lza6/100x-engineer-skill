@@ -6,6 +6,10 @@
 
 ## [Unreleased]
 
+### 变更
+
+- `.agent/memory/optimization-log.md` 追加「研究 backlog 第 7 轮」：`bilalgursen/liquid-glass` 对标 Phase A 的 S×7 仅参考设计（基线预算、噪声地板判定式、冻结时钟与外部注入、自证式对比器、静默失败构建门、分发约束做进构建器、动词化选型表）逐条带触发回看条件入册；零批次，产品代码零改动。
+
 ### 修复
 
 - 文档里的仓库路径提及守卫扩到十个仓库前缀与技能/根文档页：`test/lib-mentions.test.mjs` 的 MENTION 从只认 `lib/*.mjs` 扩到 docs、scripts、verify、skills、test、plugins、vendor、dsh、bin、lib 的 md/mjs/json/sh/tsv/txt/js/yml/yaml/astro/css/html 文件（含 `./` 与 `../` 相对写法，`./` 按仓库根、`../` 按页目录解析），扫描面加 `skills/**/*.md`、`CONTRIBUTING.md`、`AGENTS.md`、`CONTEXT.md`；例示与按其他目录相对的 5 个路径进 `NOT_REPO_PATHS`（`verify/check.mjs`、`verify/mutation/_all.txt`、`docs/releases/vX.Y.Z.md`、`scripts/verify-static.mjs`、`scripts/double-tap.mjs`）。据此删掉 `docs/design.md:29` 与 `docs/design.en.md:29` 的悬挂指针（指向从未存在的 `docs/decisions.tsv`），保留历史注脚句。
