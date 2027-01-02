@@ -5,7 +5,7 @@
 > 基线：`main` @ `aac4738`（2027-01-02）
 > 分支提交（`aac4738..HEAD`）：`7d17cad`（feat: commit-lint）→ `8540de8`（feat: check + 文档对齐）→ `f279feb`（本文档）→ `83504b5`（Critic 修复）→ `7794d87`（文档回填）→（最终统计补记 commit）
 > 写入日期：2027-01-02
-> 状态：**等待合并指令**（本地验收通过；未 push、未合 main）
+> 状态：**已合并**（2027-01-02，merge commit `9ab055c`，父 `795f30b` + `8e2fd31`；合并后修复 `daffdba`；origin/main 与 gh-pages 已推，worktree 与分支已清理；合并记录见 §6 末
 
 ---
 
@@ -48,9 +48,9 @@
 | 5b | 独立 Critic + 修复 | DONE | 只读子代理 1 轮：**Approve**（0 BLOCKER/MAJOR，6 MINOR + 8 NOTE）→ 修 6 MINOR（test-fast 失败兜底 / 对账测试读 `- name:` 形态 / lint 缺 node_modules 提示 / 钩子安装行 worktree 兼容 / CHANGELOG 数字 46→44 与措辞 / 空白行误报）+ 2 NOTE（git diff 非 1 报错、`--help` 严格单参数）；commit `83504b5`（7 文件 +88 −33）；修后复验通过 | 定向 19 测绿 + 全量复跑 |
 | 6 | 本地验收 | DONE | 定向 19 测、`validate --prose`、eslint、check `--only` 9 步逐个真跑、全量 fast（修前 + 修后两轮）、`verify status`、历史零误报实验、钩子端到端、独立 Critic（见 §5） | 命令输出（§5） |
 | 7 | 对接合并文档 | DONE | 本文档（`分支对接合并/feat-ladybird-gap-batch对接合并文档.md`） | 本文档随分支提交 |
-| 8 | **用户指令合并** | **PENDING** | 用户回「合并」→ 按 §6：对当时 main 复跑 `git merge-tree` 预演 → `git merge --no-ff` → 按 §7 解冲突（若 §7 的对方分支已先合入）→ 复跑门禁 → `git push origin main` | merge commit + push |
-| 9 | 合并后收尾 | PENDING | 状态文件批次表 PENDING→DONE（附 merge commit）、Validation Matrix 追加合并后实测、ICM 沉淀、清理 worktree 与分支 | 记录更新 |
-| 10 | 上线注意 | - | **不 bump 版本、不打 tag**；站点未动（gh-pages 不重建）；Actions 仍被禁，本次无 workflow 改动、无 CI 依赖；npm 未上架不涉及 | - |
+| 8 | **用户指令合并** | DONE | 已执行（2027-01-02）：对 main `795f30b` 预演 1 冲突（CHANGELOG `### 新增` 双方行都留）→ merge `9ab055c` → 合并后修复 `daffdba`（check 步骤表补两条 eval selftest）→ 门禁全绿 → push `795f30b..daffdba` | merge `9ab055c` + fix `daffdba` + push |
+| 9 | 合并后收尾 | DONE | 状态文件已标；workflow_status / audit-history 各一节；ICM 已存；worktree 与分支已删；gh-pages `141244e` verify-online 59/59 | 记录更新 |
+| 10 | 上线注意 | - | **不 bump 版本、不打 tag**；docs/contributing(.en).md 属站点源 → 已重建站点并推 gh-pages `141244e`（verify-online 59/59）；Actions 仍被禁，本次无 workflow 改动；npm 未上架不涉及 | - |
 
 若只想要一部分：两个 commit 互相独立（`7d17cad` 只碰 commit-lint 相关 6 文件；`8540de8` 碰 check + 文档 10 文件，其中 CONTRIBUTING/CHANGELOG/package.json 与上一个 commit 相邻但不重叠行），可分别 revert；本文档 commit 也独立。
 
@@ -59,7 +59,7 @@
 - 仓库：`100x-engineer-skill`（主工作区 `C:\Users\<name>\Desktop\100x\100x-engineer-skill`；worktree `.worktrees/feat-ladybird-gap-batch`）
 - 分支：`feat/ladybird-gap-batch`；基线（merge-base）：`main` @ `aac4738`（2027-01-02，`merge: 合入 feat/pack-smoke（npm pack 发版包冒烟脚本）`）
 - 分支 commit：`7d17cad feat: 提交信息本地检查脚本 commit-lint 与 CONTRIBUTING 提交规范`；`8540de8 feat: 本地门禁一条命令 npm run check 与 CI 描述修正`；`f279feb docs: feat/ladybird-gap-batch 对接合并文档`；`83504b5 fix: 按 Critic 六条 MINOR 修 check 与 commit-lint 的边界`；`7794d87 docs: 对接合并文档回填 Critic 修复与复验证据`；最终统计补记 commit 随分支提交
-- 撰写日期：2027-01-02；状态：**等待合并指令**
+- 撰写日期：2027-01-02；状态：**已合并**（2027-01-02，merge commit `9ab055c` + fix `daffdba`；见 §6 合并记录）
 - 来源（Phase A 状态文件）：`Ladybird参考的结果计划指南.md` §5.1（B-P2-1、B-P2-2）与 §6.3 端到端计划；参考仓库 `LadybirdBrowser/ladybird` @ `e8606f2b`（`Meta/lint-commit.sh`、`lint-commits.yml`、`Meta/lint-ci.sh` 的设计，零代码复制）
 
 ## 2. 背景与验收范围
@@ -140,6 +140,19 @@ git worktree remove .worktrees/feat-ladybird-gap-batch; git branch -d feat/ladyb
 ```
 
 **合并记录（合并时执行者补记）**：merge commit `______`（父 `______` + `______`）；合并后门禁实测 `______`；push `origin/main` `______` → `______`；worktree/分支清理 `______`。若合并时 main 已前进：重跑 `git merge-tree` 并按 §7 的「main 前进后」流程更新本节与 §7。
+
+**合并记录（2027-01-02 执行）**：
+
+- 预演复跑（main @ `795f30b`，比 §7 预演点 `bfd0891` / `6b6789a` 又前进多笔：rules-sync、bloodbrowser-gap-batch、bloodwright-engine、demolab-p2-batches、brainmaxxing-profile-writeback、entry-docs-guard、release-cache-zizmor、cursor-plugins-gap-batch 各合并与收尾）：`git merge-tree --write-tree --name-only feat/ladybird-gap-batch main` → 1 个冲突文件（`CHANGELOG.md`）。
+- 冲突解决：`CHANGELOG.md`（`### 新增` 节，1 块）：main 2 行（入口文档守卫、zizmor job）在前 + 分支 2 行（check.mjs、commit-lint.mjs）接后。
+- `git merge --no-ff feat/ladybird-gap-batch` → merge commit **`9ab055c`**（父 `795f30b` + `8e2fd31`；13 文件 +761/−12，含本文档）。
+- 合并后修复 **`daffdba`**：`test/check.test.mjs` 的步骤对账抓到 `scripts/check.mjs` 的 STEPS 镜像少了 main 新增的两条 eval selftest（`evals/routing`、`evals/check-skill`——分支 base 之后别的合并加进 ci.yml test 作业）→ STEPS 在 eval-selftest 之后按 ci.yml 顺序补 `routing-eval` / `check-skill-eval`，`--help` 名单断言同步为 11 步；两条 selftest 本机 `selftest ok`；定向 19/19。
+- 合并后 `verify status` 直接 exit 0（115 holds + 6 waived，0 stale）。
+- 合并后门禁：定向 19 测（commit-lint + check）；`validate` + `validate --prose` ok；`eslint . --ignore-pattern '.worktrees/**'` exit 0；`build-claude-plugin --check` ok；`harnesses-docs --check` ok；site build + `verify-static` ok；全量 `npm run test:fast` **1326 tests / 1271 pass / 0 fail / 55 skipped**（150 s）。
+- 推送：`git push origin main` → `795f30b..daffdba`（合并 + 修复；两笔文档提交同推）。
+- 站点：docs/contributing(.en).md 属站点源 → gh-pages `aa631dc`→**`141244e`**；`verify-online` **59/59**。
+- 清理：worktree `.worktrees/feat-ladybird-gap-batch`（node_modules junction 先拆）已删，主树 node_modules 完好；分支 `feat/ladybird-gap-batch` 已删（was `8e2fd31`）。
+- 未发版（main 仍 0.2.3）。
 
 ## 7. 冲突预判
 
