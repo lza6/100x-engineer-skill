@@ -259,3 +259,13 @@
 - 站点：gh-pages `b0f2d23`→`aa631dc` → verify-online 59/59。
 - 清理：worktree `.worktrees/feat-release-cache-zizmor` 已删（两个 junction 先拆，主树 node_modules 66 项完好）；分支已删（was `6464b9d`）；未发版（0.2.3）。
 - 留痕：对接文档标已合并 + §6 合并记录；状态文件 `DSPy参考的结果计划指南.md` 已补「已合并」。
+
+
+## 2027-01-02 · 合并 feat/cursor-plugins-gap-batch（.cursor-plugin 清单 author 只留官方 schema 允许的键 + manifest 断言 + CHANGELOG）
+
+- merge `c4ed58f`（父 `f9425f5` + `bcefd6d`；4 文件 +153/−2，含 138 行对接文档；预演对 main `f9425f5` **exit 0 零冲突**，直接 `--no-ff`）
+- 合并后 `verify status` 直接 exit 0（115 holds + 6 waived，0 stale）。
+- 合并后门禁：manifest-versions 4/4；邻接 35 测；validate + --prose ok；plugin --check ok；harnesses --check ok；eslint 0；test:fast **1307 / 1252 pass / 0 fail / 55 skip**。
+- 站点：无站点内容变化 → gh-pages 不重建（保持 `aa631dc`）。
+- 清理：worktree `.worktrees/feat-cursor-plugins-gap-batch` 已删（node_modules junction 先拆，主树 node_modules 66 项完好）；分支已删（was `bcefd6d`）；未发版（0.2.3）。
+- 留痕：对接文档标已合并 + §6 合并记录；状态文件 `CursorPlugins参考的结果计划指南.md` 已补「已合并」。

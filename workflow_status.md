@@ -605,3 +605,18 @@
 | 清理 | worktree `.worktrees/feat-release-cache-zizmor` 已删（两个 junction 先拆，主树 node_modules 完好）；分支已删（was `6464b9d`） | `git worktree list` |
 | 发布 | 未发版 0.2.3；Actions 恢复后首个 ci run 观察 `zizmor` job | 对接文档 §9 |
 | 留痕 | 对接文档标已合并 + §6 合并记录；状态文件 `DSPy参考的结果计划指南.md` 补「已合并」（未跟踪）；audit-history 同轮一节 | 本提交 |
+
+
+---
+
+# workflow_status.md — 合并 feat/cursor-plugins-gap-batch（2027-01-02）
+
+| 项 | 状态 | 证据 |
+|---|---|---|
+| 预演 + 合并 | merge-tree 对 main `f9425f5` **exit 0 零冲突** → merge `c4ed58f`（父 `f9425f5` + `bcefd6d`；4 文件 +153/−2） | 该 commit |
+| 合并后 verify | `verify status` 直接 exit 0（115 holds + 6 waived，0 stale） | 本轮输出 |
+| 合并后门禁 | manifest-versions 4/4；邻接 35 测（claude-plugin / dsh-plugin / startup-modules / help）；validate + --prose ok；plugin --check ok；harnesses --check ok；eslint（--ignore-pattern `.worktrees/**`）0；test:fast **1307 tests / 1252 pass / 0 fail / 55 skip** | 本轮输出 |
+| 站点 | 无站点内容变化 → gh-pages 不重建（保持 `aa631dc`） | 本轮判断（4 文件均不进站点源） |
+| 清理 | worktree `.worktrees/feat-cursor-plugins-gap-batch` 已删（node_modules junction 先拆，主树 node_modules 完好）；分支已删（was `bcefd6d`） | `git worktree list` |
+| 发布 | 未发版 0.2.3 | 对接文档 §9 |
+| 留痕 | 对接文档标已合并 + §6 合并记录；状态文件 `CursorPlugins参考的结果计划指南.md` 补「已合并」（未跟踪）；audit-history 同轮一节 | 本提交 |
