@@ -5,7 +5,7 @@
 > 基线（merge-base）：`main` @ `63f47458c6476734c6105aa3216257786d8f696c`（2027-01-01T17:25:08+08:00，`docs(memory): record the feat/pstack-gap-batch merge in the ledgers`）
 > 分支提交：`c26f6e4`（feat(rules): compile .agents/rules into 12 agent rule files）→ `c047a25`（fix(rules): close the Critic findings on the rules sync batch）→ 本提交（对接合并文档）
 > 写入日期：2027-01-01
-> 状态：**等待合并指令**（分支本地提交，未 push）
+> 状态：**已合并**（2027-01-02，merge commit `78080c8`，父 `6b6789a` + `d7bdeb5`）；origin/main 与 gh-pages 已推，worktree 与分支已清理；合并记录见 §6 末
 > 冲突预演时的 main HEAD：`b935e19`（2027-01-01T19:06:31+08:00，`feat(errors): the denied-write hint names the Claude Code sandbox too`）
 
 ## 0. 一两句话
@@ -95,6 +95,18 @@ git push origin main                                 # 仅在用户另外明确�
 ```
 
 清理（合并 + 推送后，用户指令下）：`git worktree remove .worktrees/feat-rules-sync`；`git branch -d feat/rules-sync`。
+
+**合并记录（2027-01-02 执行）**：
+
+- 预演复跑（main @ `6b6789a`；比 §7 预演点 `b935e19` 又前进多笔：品牌/README 重写、compound-eval-isolation、startup-budget（`lib/commands/defs.mjs` 静态命令表 + `index.mjs` 改 re-export）、pack-smoke、codex-security-gap-batch、hatchet-gap-batch）：`git merge-tree --write-tree --name-only feat/rules-sync main` → 树 `80297fd9`、**exit 1：8 处冲突**——`CHANGELOG.md`、`docs/cli.md`、`docs/cli.en.md`、`docs/design.md`、`docs/design.en.md`、`lib/commands/index.mjs`、`verify/history.tsv`、`verify/ledger.tsv`。
+- 冲突解决：CHANGELOG = main 8 行在前 + 分支 1 行（`100x rules` 条目）接后；`docs/cli(.en).md` = main 的 `mcp` 行（含 install 新文案）+ 分支的 `rules` 行；`docs/design(.en).md` 命令串 = `…|validate|audit|mcp|rules`；`lib/commands/index.mjs` = main 的新形状（`export { commandNames, helpGroups }` from defs）＋ `rules` 加进 `commands` 末尾（`import rules` 行自动合并已就位）；`verify/history.tsv` = main 168 行 + 分支 14 行按时间戳归并（182 行保序）；`verify/ledger.tsv` = main 49 行，仅把 `waived-lib-commands-index-mjs` 换成中文案 amend 版（「mcp and rules」），末尾追 `rules-sync-manifest` 行（50 行）。
+- **适应 main 新静态表**（startup-budget 合并带来的机制，不在 §7 预演里）：`lib/commands/defs.mjs` 加 `['rules', 'Compile .agents/rules/ into the rule files of 12 coding agents.', () => import('./rules.mjs')]`（COMMANDS 末尾）+ `'Setup and health'` 组加 `rules`（`commandNames` 32 个；command-list 门禁与启动模块预算守卫均按动态 `commandNames` 校验，自动通过）。
+- `git merge --no-ff feat/rules-sync` → merge commit **`78080c8`**（父 `6b6789a` + `d7bdeb5`；15 文件 +1015/−7）。
+- 合并后门禁全绿：`test/rules + help + validate + isolation-law + startup-modules` **64/64**；`validate` + `validate --prose` ok；`eslint . --ignore-pattern '.worktrees/**'` exit 0（`npm run lint` 的 2 个错仍只来自别会话 worktree 临时文件）；`build-claude-plugin --check` current；`verify status` exit 0（**114 holds + 6 waived，0 stale**——`rules-sync-manifest` 行生效，其他行哈希与合并树一致）；`site` build 49 页 + `generate-llms: llms.txt + 44 markdown pages` + `verify-static` ok（48 路由 / 49 html / 2639 内链 / 0 锚点缺失）；全量 `npm run test:fast` **1274 tests / 1221 pass / 0 fail / 53 skipped**（157.0 s，exit 0）。
+- 推送：`git push origin main`（`6b6789a` → `78080c8` → 本文档标记提交 → 台账提交）。
+- 站点：gh-pages 重建 `d03de97` → `6c89c10` → `verify-online` **59/59**。
+- 清理：worktree `.worktrees/feat-rules-sync`（junction 先拆）已删；分支 `feat/rules-sync` 已删（was `d7bdeb5`）。
+- 未发版（main 仍 0.2.3；CHANGELOG 条目留在 `[Unreleased]`）。
 
 ## 7. 冲突预判（merge-tree 实测，main @ `b935e19`）
 
