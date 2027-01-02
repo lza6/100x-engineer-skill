@@ -3,7 +3,7 @@
 > 分支：`feat/liquidglassui-gap-batch`
 > Worktree：`C:\Users\<name>\Desktop\100x\100x-engineer-skill\.worktrees\feat-liquidglassui-gap-batch`（根与 `site/` 的 `node_modules` 为指向主工作区的 Junction，非提交物）
 > 基线：`main` @ `59d006a`（分支创建时 main HEAD）；main 随后前进到 `72dd1ba`（`merge: 合入 feat/cloudy-gap-batch`），已在 `2bd6c3c` 并入分支——merge-base 现为 `72dd1ba` = 当时 main HEAD
-> 分支提交：`b8106c3`（docs(memory)：研究 backlog 第 7 轮 + CHANGELOG 条）→ `2bd6c3c`（Merge main into branch：并入 main@`72dd1ba`，CHANGELOG 追加型冲突手工合并）→ 本对接合并文档提交（分支 HEAD）
+> 分支提交：`b8106c3`（docs(memory)：研究 backlog 第 7 轮 + CHANGELOG 条）→ `2bd6c3c`（Merge main into branch：并入 main@`72dd1ba`，CHANGELOG 追加型冲突手工合并）→ `6abdfc4`（fix(docs)：Critic 第 1 轮来源行号校正）→ `3471f3b`（docs：本对接合并文档）→ 本提交（docs(handoff)：§7 预演更新至 main@`71b780f`）
 > 写入日期：2027-01-03
 > 状态：**等待合并指令**（本地验收全绿，见 §5；不合不推）
 
@@ -65,7 +65,7 @@
 - 基线 / merge-base：`59d006a`（分支创建时 main HEAD，= 0.2.4 发布记录）→ main 随后前进 `72dd1ba`（`merge: 合入 feat/cloudy-gap-batch（文档路径提及守卫扩到十个仓库前缀 + 删 design 悬挂指针）`）→ 已在 `2bd6c3c` 并入分支；merge-base 现为 `72dd1ba`
 - 参考对标：`bilalgursen/liquid-glass` @ `64e81488d06060c6e5d3a4625a25d8fcf31afc0b`（`main`，2026-12-27；MIT；Phase A 状态文件 `LiquidGlassUI参考的结果计划指南.md`，515 行，工作区 untracked；零代码复用）
 - 批次：B0 拍板的唯一项 = S×7 入 backlog + 对接文档（Phase A 的 P0/P1/P2 全零；S×7 仅参考设计；N×15 不建议迁移）
-- 关联提交：`b8106c3`（backlog + CHANGELOG）→ `2bd6c3c`（Merge main into branch）→ 本对接合并文档提交（分支 HEAD）
+- 关联提交：`b8106c3`（backlog + CHANGELOG）→ `2bd6c3c`（Merge main into branch）→ `6abdfc4`（Critic 行号校正）→ `3471f3b`（本对接合并文档）→ 本提交（§7 预演更新）
 
 ## 2. 背景与验收范围
 
@@ -170,15 +170,15 @@ git branch -d feat/liquidglassui-gap-batch
 
 ## 7. 冲突预判
 
-**预演实测（2027-01-03，`main` @ `066a8d4`）**：
+**预演实测（2027-01-03 最后一次，`main` @ `71b780f`；记录在本文档最后一次编辑提交之前——本提交只改本文档，树哈希会变、rc 仍 0，合并前重跑为准）**：
 
 ```
 $ git merge-tree --write-tree --name-only feat/liquidglassui-gap-batch main
-2c054f8f34d9b5fed0c0efeb5f89a9d9855fac63
+3cfeac0ea12cb3a7e7806fcd65f8ce18caca8a0d
 $ echo $? → 0
 ```
 
-rc 0、无冲突、树 `2c054f8f`。`066a8d4`（`docs: 标记 feat/cloudy-gap-batch 合并文档为已合并，合并进台账`）只改 `audit-history.md` / `workflow_status.md` / cloudy 合并文档，不碰 CHANGELOG 与 optimization-log，交叉面不变。对并入时的 `72dd1ba` 也预演过：树 `a7e3ab0a`、rc 0（一致）；合并前 `main` 再前进则按同一命令重跑为准。分支已把 `main@72dd1ba` 并入（`2bd6c3c`）。
+rc 0、无冲突、树 `3cfeac0e`。main 在写作期间连动：`72dd1ba`（cloudy 批合入）→ `066a8d4`（标 cloudy 文档已合并：audit-history / workflow_status / cloudy 文档）→ `71b780f`（合入 `feat/electron-liquid-glass-closeout`，只加其对接合并文档 1 文件 +230 行）——三者都不碰 CHANGELOG 与 optimization-log，交叉面不变。对 `72dd1ba` 预演：树 `a7e3ab0a`；对 `066a8d4`：树 `2c054f8f`——都 rc 0。分支已把 `main@72dd1ba` 并入（`2bd6c3c`）。
 
 **历史记录**：分支创建后 main 前进 3 笔（`59d006a` → `72dd1ba`：cloudy 批合入）。并入时 `CHANGELOG.md` 在 `[Unreleased]` 顶部出现**追加型冲突**（两边都在 `## [Unreleased]` 空行后加节），已在 `2bd6c3c` 手工合并：`### 变更`（本分支条目）在前、`### 修复`（main 的 cloudy 条目）在后，两节并存，无内容损失。
 
