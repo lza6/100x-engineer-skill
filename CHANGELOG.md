@@ -6,6 +6,8 @@
 
 ## [Unreleased]
 
+## [0.2.4] - 2027-01-03
+
 ### 新增
 
 - `100x validate` 新增 `description-overlap` 门：把每份技能描述拆成小写词集（去掉停用词），两份共享 5 个词以上且 Jaccard ≥ 0.45 时失败并列出共享词（`lib/description-overlap.mjs`，阈值与参考 skill 聚合器的 `--check-overlaps` 相同；`test/description-overlap.test.mjs`、`test/validate.test.mjs`）。
