@@ -652,3 +652,19 @@
 | 清理 | worktree `.worktrees/feat-noodle-skill-trigger-eval` 已删（junction 先拆）；分支已删（was `35586bf`） | `git worktree list` |
 | 发布 | 未发版 0.2.3 | 对接文档 §9 |
 | 留痕 | 对接文档标已合并 + §6 合并记录；状态文件 `Noodle参考的结果计划指南.md`（本轮起 tracked）标「已合并」；audit-history 同轮一节 | 本提交 |
+
+
+---
+
+# workflow_status.md — 合并 feat/bombadil-gap-batch（2027-01-02）
+
+| 项 | 状态 | 证据 |
+|---|---|---|
+| 预演 + 合并 | merge-tree 对 main `ce36467` exit 1，1 处冲突：`CHANGELOG.md`（`### 新增`：main 4 行 + 分支 1 行都留）→ merge `273d62d`（父 `ce36467` + `8ae3c35`；3 文件 +250） | 该 commit |
+| 守卫修正 | 对接文档 3 处真实用户目录（lines 4/65/137）→ `C:\Users\<name>` 占位；修后守卫 16/16 | 对接文档提交 |
+| 合并后 verify | `verify status` 直接 exit 0（115 holds + 6 waived，0 stale） | 本轮输出 |
+| 合并后门禁 | 定向 37 测（cli-docs-claims / help / readme-spec / mcp / startup-modules）；validate + --prose ok；plugin --check ok；harnesses --check ok；eslint（--ignore-pattern `.worktrees/**`）0；test:fast 首轮 3 fail（2 = 文档路径同因；1 = `test/mutate.test.mjs` 负载 flake，隔离重跑 32/31/0）→ 修后复跑 **1329 tests / 1274 pass / 0 fail / 55 skip** | 本轮输出 |
+| 站点 | 改动文件不进站点源 → gh-pages 不重建（保持 `141244e`） | 本轮判断 |
+| 清理 | worktree `.worktrees/feat-bombadil-gap-batch` 已删（两个 junction 先拆，主树 node_modules 完好）；分支已删（was `8ae3c35`） | `git worktree list` |
+| 发布 | 未发版 0.2.3 | 对接文档 §9 |
+| 留痕 | 对接文档标已合并 + §6 合并记录；状态文件 `Bombadil参考的结果计划指南.md` 补「已合并」（未跟踪）；audit-history 同轮一节 | 本提交 |

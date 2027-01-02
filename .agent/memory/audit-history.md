@@ -291,3 +291,14 @@
 - 站点：改动文件不进站点源 → gh-pages 不重建（保持 `141244e`）。
 - 清理：worktree `.worktrees/feat-noodle-skill-trigger-eval` 已删（junction 先拆）；分支已删（was `35586bf`）；未发版（0.2.3）。
 - 留痕：对接文档标已合并 + §6 合并记录；状态文件 `Noodle参考的结果计划指南.md` 已补「已合并」。
+
+
+## 2027-01-02 · 合并 feat/bombadil-gap-batch（docs/cli 命令表 claims 测试：钉 COMMANDS 与中英表格）
+
+- merge `273d62d`（父 `ce36467` + `8ae3c35`；3 文件 +250，含 229 行对接文档；预演对 main `ce36467` exit 1，**1 处冲突**已解：`CHANGELOG.md` `### 新增` = main 4 行 + 分支 1 行都留）
+- 守卫修正：对接文档 3 处真实用户目录 → `C:\Users\<name>` 占位（`no-personal-paths` 首轮 2 fail 同因 + `test-select --run` 连带 → 修后 16/16）。
+- 合并后 `verify status` 直接 exit 0（115 holds + 6 waived，0 stale）。
+- 合并后门禁：定向 37 测；validate + --prose ok；plugin --check ok；harnesses --check ok；eslint 0；test:fast 首轮 3 fail（2 = 文档路径同因；1 = `test/mutate.test.mjs` 负载 flake，隔离重跑 32/31/0）→ 修后 **1329 / 1274 pass / 0 fail / 55 skip**。
+- 站点：改动文件不进站点源 → gh-pages 不重建（保持 `141244e`）。
+- 清理：worktree `.worktrees/feat-bombadil-gap-batch` 已删（两个 junction 先拆，主树 node_modules 66 项完好）；分支已删（was `8ae3c35`）；未发版（0.2.3）。
+- 留痕：对接文档标已合并 + §6 合并记录；状态文件 `Bombadil参考的结果计划指南.md` 已补「已合并」。
