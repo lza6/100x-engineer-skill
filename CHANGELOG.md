@@ -6,6 +6,10 @@
 
 ## [Unreleased]
 
+### 变更
+
+- `.agent/memory/optimization-log.md` 追加「研究 backlog 第 7 轮」：`bilalgursen/liquid-glass` 对标 Phase A 的 S×7 仅参考设计（基线预算、噪声地板判定式、冻结时钟与外部注入、自证式对比器、静默失败构建门、分发约束做进构建器、动词化选型表）逐条带触发回看条件入册；零批次，产品代码零改动。
+
 ## [0.2.4] - 2027-01-03
 
 ### 新增
