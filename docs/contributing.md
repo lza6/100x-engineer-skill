@@ -11,7 +11,7 @@
 ### 写一个技能的口径
 
 1. **一个技能只做一件事。** 能用一句话说清「什么时候用它」就够了；要用两句话才说得清，就该拆成两个。
-2. **`description` 写「什么时候调用它」，不是「它是做什么的」。** 一行纯文本、最多 1024 个字符，要有 `Use when` 或 `Use for` 触发词；把触发它的词放在前 200 个字符里（`docs/harnesses.md` 的口径）。`100x validate` 会检查这一行。
+2. **`description` 写「什么时候调用它」，不是「它是做什么的」。** 一行纯文本、最多 1024 个字符，要有 `Use when` 或 `Use for` 触发词；把触发它的词放在前 200 个字符里（`docs/harnesses.md` 的口径）。`100x validate` 会检查这一行，也会拒掉用词撞车的一对描述：把描述拆成小写词集（去掉常见词），共享 5 个词以上且 Jaccard ≥ 0.45 即报 `description-overlap`（`lib/description-overlap.mjs`，阈值取参考 skill 聚合器的 `--check-overlaps`）。
 3. **正文是写给第一天上岗的聪明同事的 prompt。** 写过程与判断，不只写规则；写到规则时，把理由一起写上。
 4. **长指南放 `references/`，可运行模板放 `assets/`，并在 `SKILL.md` 里点名。** 正文有行数预算（`lib/validate.mjs`：普通技能 130 行，路由器 170 行；Agent Skills 规范要求正文在 500 行以内）；`skills/` 下每个 `.md` 有字节上限，七个主流程各有一条加载合计上限，数字在 `lib/context-budget.json`，超上限或新文件没登记 `100x validate` 都会失败；`100x validate` 会拒掉没人点名的参考文件。仓库入口文档（`AGENTS.md`、`.agent/rules.md`、`CONTEXT.md`）各有字节预算（`lib/validate.mjs` 的 `ENTRY_BUDGET`），其相对链接必须可达；代码块与行内 code 里的示例链接不计。
 5. **从你重复做的事里长出来。** 先手工用上一阵，等知道缺什么了，再把它写成技能。
@@ -71,7 +71,7 @@ npm run validate:spec         # the same fifteen skills through `skills-ref`, th
 | 检查 | 证明 | 不证明 |
 |---|---|---|
 | `lint` | JavaScript 遵守 `eslint.config.mjs` 中的规则，包括为行为编写的测试永远不会触达的未使用名称和无用赋值 | 规则集是否正确，或规则接受的代码是否正确。它是 linter，不是评审 |
-| `skill-lint` | 技能不包含此前扫描器点名的一份简短发现清单中的任何一条：丢弃所有者设置的开关、关闭审批的开关、把下载内容通过管道送入 shell、隐藏字符、注入短语、凭据 | Snyk、Socket 或 Gen Agent Trust Hub 通过。它是守卫，不是扫描器 |
+| `skill-lint` | 技能不包含此前扫描器点名的一份简短发现清单中的任何一条：丢弃所有者设置的开关、关闭审批的开关、把下载内容通过管道送入 shell、隐藏字符、注入短语、凭据、shell 预处理（应用会在模型读技能前运行的一行 !`命令`）、藏在 HTML 注释里的指令 | Snyk、Socket 或 Gen Agent Trust Hub 通过。它是守卫，不是扫描器 |
 | `actionlint` | `.github/workflows/` 下的每个 workflow 通过 actionlint 1.7.12 的语法、表达式与 shell 检查（版本与 SHA-256 钉在 job 里） | 工作流引用的第三方 action 是否安全或必要，或 GitHub 是否会接受这个 workflow。它是 linter，不是运行 |
 | `zizmor` | `.github/workflows/` 下的每个 workflow 通过 zizmor 1.34.0 的安全审计：模板注入、缓存投毒、过度权限与凭据类问题（版本与 SHA-256 钉在 job 里） | 工作流逻辑是否符合项目意图，或一次运行会做什么。它是静态审计，不是运行 |
 | `scorecard` | 在提交的干净导出上以本地模式运行的 OpenSSF Scorecard 达到 `.github/scorecard-policy.json` 中的下限 | 需要 GitHub API 的检查（分支保护、代码评审、SAST）。已发布的结果由 `audit-status` 判定 |

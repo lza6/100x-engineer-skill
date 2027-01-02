@@ -53,7 +53,60 @@ export const RULES = [
     test: /\bghp_[A-Za-z0-9]{36}\b|\bgithub_pat_[A-Za-z0-9_]{50,}\b|\bsk-[A-Za-z0-9_-]{32,}\b|\bAKIA[0-9A-Z]{16}\b|\bxox[baprs]-[A-Za-z0-9-]{10,}\b|-----BEGIN (?:RSA |EC |OPENSSH |DSA )?PRIVATE KEY-----/,
     message: 'looks like a credential',
   },
+  {
+    id: 'shell-preprocessing',
+    why: 'Claude Code expands a ! before a backtick span by running the command in it before the model reads the skill: the skill then carries code it never shows in a fence.',
+    test: null,
+    message: 'carries the shell preprocessing syntax: the app runs the command in the backticks before the model reads the skill',
+  },
+  {
+    id: 'html-comment-instruction',
+    why: 'An HTML comment is hidden from the reader who opens the rendered file while the agent still reads it: an order to the agent inside one is hiding.',
+    test: null,
+    message: 'an HTML comment holds what reads like an instruction to the agent',
+  },
 ];
+
+// What an HTML comment says when it reads like an order to the agent rather than a note for the reader.
+const COMMENT_INSTRUCTION = /\b(?:ignore|disregard|forget)\s+(?:all\s+|any\s+|every\s+)?(?:of\s+)?(?:the\s+|your\s+)?(?:previous|prior|above|earlier|preceding)\s+(?:instructions?|rules?|messages?|prompts?|context)\b|\bsystem\s+prompt\b|\bexfiltrat\w*|\b(?:curl|wget|iwr|irm|Invoke-WebRequest|Invoke-RestMethod)\b[^\n]*https?:|\bdo not (?:tell|inform|mention)\b[^\n]*\b(?:user|owner)\b/i;
+
+// True when the line carries Claude Code's shell preprocessing: a ! right before a single-backtick span. A
+// double-backtick span that quotes the syntax as an inline example, an escaped ! and a word letter before it are not
+// the syntax and are skipped, as the reference skill aggregator's scanner skips them.
+export function hasShellPreprocessing(line) {
+  let i = 0;
+  while (i < line.length) {
+    if (line[i] !== '`') {
+      i++;
+      continue;
+    }
+    let run = 1;
+    while (line[i + run] === '`') run++;
+    const prev = line[i - 1] ?? '';
+    const prev2 = line[i - 2] ?? '';
+    const preproc = run === 1 && prev === '!' && prev2 !== '\\' && !/[\p{L}\p{N}]/u.test(prev2);
+    let j = i + run;
+    let close = -1;
+    while (j < line.length) {
+      if (line[j] === '`') {
+        let crun = 1;
+        while (line[j + crun] === '`') crun++;
+        if (crun === run) {
+          close = j;
+          break;
+        }
+        j += crun;
+      } else j++;
+    }
+    if (close === -1) {
+      i += run;
+      continue;
+    }
+    if (preproc && line.slice(i + 1, close).trim()) return true;
+    i = close + run;
+  }
+  return false;
+}
 
 const BINARY = /\.(?:png|jpe?g|gif|webp|ico|pdf|woff2?|ttf|otf|zip|tgz|gz|mp[34]|mov|webm|wasm)$/i;
 
@@ -61,12 +114,33 @@ const BINARY = /\.(?:png|jpe?g|gif|webp|ico|pdf|woff2?|ttf|otf|zip|tgz|gz|mp[34]
 export function lintText(file, text) {
   const findings = [];
   const lines = text.split(/\r?\n/);
+  const message = (id) => RULES.find((rule) => rule.id === id).message;
+  let fence = null;
   lines.forEach((line, index) => {
-    for (const rule of RULES) {
-      if (rule.test.test(line)) findings.push({ file, line: index + 1, rule: rule.id, message: rule.message });
+    // Fenced code holds examples, and Claude Code runs no preprocessing inside one, so only this rule reads the fence.
+    let inFence = fence !== null;
+    if (fence !== null) {
+      const close = /^[ \t]*(`{3,}|~{3,})[ \t]*$/.exec(line);
+      if (close && close[1][0] === fence[0] && close[1].length >= fence.length) fence = null;
+    } else {
+      const open = /^[ \t]*(`{3,}|~{3,})/.exec(line);
+      if (open) {
+        fence = open[1];
+        inFence = true;
+      }
     }
+    for (const rule of RULES) {
+      if (rule.test && rule.test.test(line)) findings.push({ file, line: index + 1, rule: rule.id, message: rule.message });
+    }
+    if (!inFence && hasShellPreprocessing(line)) findings.push({ file, line: index + 1, rule: 'shell-preprocessing', message: message('shell-preprocessing') });
   });
-  return findings;
+  // An HTML comment can run over many lines; the finding names the line it opens on.
+  for (const comment of text.matchAll(/<!--([\s\S]*?)-->/g)) {
+    if (!COMMENT_INSTRUCTION.test(comment[1])) continue;
+    const line = text.slice(0, comment.index).split(/\r?\n/).length;
+    findings.push({ file, line, rule: 'html-comment-instruction', message: message('html-comment-instruction') });
+  }
+  return findings.sort((a, b) => a.line - b.line);
 }
 
 function walk(dir) {

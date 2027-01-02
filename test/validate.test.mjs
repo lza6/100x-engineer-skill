@@ -358,3 +358,20 @@ test('entry docs: relative links resolve (code examples excluded) and byte budge
 
   assert.equal(validateRepo(ROOT, { commands: commandNames, usages: commandUsages }).filter((f) => f.rule.startsWith('entry-')).length, 0);
 });
+
+test('two descriptions that share most of their words fail as description-overlap, and the real skills do not', () => {
+  const box = sandbox();
+  const first = GOOD.replace(
+    'Demo stage. Use when testing the validator with a sample skill.',
+    'Security review of a codebase. Audit findings and a report, then review the security of a change. Use when the owner wants a codebase security review.',
+  );
+  const other = '---\nname: 100x-other\ndescription: Security review of a repository. Audit findings and a report, then review the security of a module. Use when the owner wants a repository security review.\n---\n# Other\n';
+  const root = repo(box, { skill: first, extra: { 'skills/100x-other/SKILL.md': other } });
+  const found = validateRepo(root, { commands: commandNames, usages: commandUsages }).filter((f) => f.rule === 'description-overlap');
+  assert.equal(found.length, 1);
+  assert.equal(found[0].level, 'error');
+  assert.equal(found[0].file, 'skills/100x-demo/SKILL.md');
+  assert.match(found[0].message, /shares 8 words with 100x-other \(Jaccard 0\.67\): audit, findings, owner, report, review, security, then, wants\. Each description must say what only that skill does/);
+  assert.equal(validateRepo(ROOT, { commands: commandNames, usages: commandUsages }).filter((f) => f.rule === 'description-overlap').length, 0, 'the real skills do not overlap');
+  box.cleanup();
+});

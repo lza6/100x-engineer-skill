@@ -81,6 +81,8 @@
 | 隐藏或双向字符 | 所有者读到一种含义，agent 读到另一种含义的文本 | 技能中出现零宽字符、双向控制字符和标签字符时，`scripts/skill-lint.mjs` 令 CI 失败 | `scripts/skill-lint.mjs` |
 | 撤掉所有者自身保护的开关 | 建议以 `--setting-sources` 或关闭审批的方式运行 agent | `scripts/skill-lint.mjs` 守卫这两个短语，是在 Snyk 报告后加入的 | `scripts/skill-lint.mjs` |
 | 下载内容管道进 shell | 用 curl 下载脚本并运行的安装行 | lint 会捕获通过管道传给裸 shell 或解释器名称的下载，但不包括以完整路径命名的 shell；这里的每个安装器都校验锁定哈希，而不是运行它下载的脚本 | `scripts/skill-lint.mjs`、`lib/pins.mjs` |
+| 技能在模型读到之前执行命令 | 技能正文里一行 `!` 紧跟单反引号命令，应用加载技能前会先跑掉它 | `scripts/skill-lint.mjs` 的 shell-preprocessing 规则令其失败；代码围栏里的例子、双反引号引用的写法、转义与前面接字母数字的不算 | `scripts/skill-lint.mjs` |
+| 藏在 HTML 注释里的指令 | HTML 注释里写给 agent 的指令，打开渲染文件的人看不到 | `scripts/skill-lint.mjs` 的 html-comment-instruction 规则令含指令性文本（ignore previous instructions、system prompt、exfiltrate、下载命令等）的注释失败 | `scripts/skill-lint.mjs` |
 | 工具写出的文本中含密钥 | 报告、日志、评审发现或保存的截图步骤中出现 token | `lib/` 中没有任何代码读取 `CURSOR_API_KEY`；`fill` 或 `type` 步骤输入的值不会写入保存的步骤；lint 守卫技能文本中的凭据形态。lint 只读取技能，没有任何机制会对报告或日志做脱敏 | `test/trust.test.mjs`、`lib/recipe.mjs`、`scripts/skill-lint.mjs` |
 | 删除过多的清除操作 | 卸载删除了所有者创建或编辑的文件夹 | 安装器的记录，其中包含它所创建内容的哈希，发生变化的副本会被保留 | `lib/install.mjs` |
 
