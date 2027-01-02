@@ -2,7 +2,7 @@
 
 The short version is in the [README](/100x-engineer-skill/en/). To install one file with a checksum you can read first, go to [Install a pinned release](#install-a-pinned-release). This page has every option and every file the installer touches. To update an existing install, see [Updating](#updating).
 
-100x is two parts. The skills are folders an agent reads. They call one command line tool, `100x`, for what a prompt cannot do: the clock, the screenshots, the judge, the checks and the report. Both parts are in this repo. You need Node 22 or newer. Playwright is found in the project or in `~/.100x`. If neither has it, `100x browsers` installs it into `~/.100x`.
+100x is two parts. The skills are folders an agent reads. They call one command line tool, `100x`, for what a prompt cannot do: the clock, the screenshots, the judge, the checks and the report. Both parts are in this repo. You need Node 22 or newer. The screenshot engine (bloodwright-core and Playwright) is found in the project or in `~/.100x`. If neither has it, `100x browsers` installs it into `~/.100x`.
 
 There are three ways in. The first gives you everything and is the one this repo is tested on.
 
@@ -58,7 +58,7 @@ The install line puts the tool on your PATH, with the skills inside the package.
 
 The release workflow can also publish the same file to npm, with provenance, once the owner turns that on. Until the package is on npm, the commands above are the way to install it. When it is, `npm view 100x-engineer-skill dist.integrity` shows the hash npm holds, and the package page on npmjs.com links the provenance to the workflow run and commit that built it. To check the signatures yourself, install it into an empty folder (`npm install 100x-engineer-skill`) and run `npm audit signatures` there; that command does not check global installs.
 
-What 100x downloads later is pinned too. `100x browsers` installs Playwright 1.65.1. The tool holds an exact version and the npm integrity hash (SHA-512) for Playwright and playwright-core, and asks npm for each of them by exact name. It installs with package scripts off (`--ignore-scripts`), so nothing from a package runs during the install, and checks every hash right after. Only then does it run a browser download. On a mismatch it deletes the package from `node_modules`, from the prefix's `package.json` and from both lockfiles, so a later install cannot bring it back, and stops. The browser build is the one that Playwright version names.
+What 100x downloads later is pinned too. `100x browsers` installs Playwright 1.65.1 and bloodwright-core 0.7.1, the screenshot engine. The tool holds an exact version and the npm integrity hash (SHA-512) for Playwright, playwright-core, bloodwright-core and its dependencies tldts, tldts-core and yaml, and asks npm for each of them by exact name. It installs with package scripts off (`--ignore-scripts`), so nothing from a package runs during the install, and checks every hash right after. Only then does it run a browser download. On a mismatch it deletes the package from `node_modules`, from the prefix's `package.json` and from both lockfiles, so a later install cannot bring it back, and stops. The browser build is the one that Playwright version names. bloodwright-core declares Playwright ^1.66.1 as an optional peer; the install passes `--legacy-peer-deps` so npm leaves the pinned 1.65.1 alone, and `--omit=optional` so Blood Browser, a browser of its own, is not installed.
 
 ### Check where a release was built
 

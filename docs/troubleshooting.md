@@ -7,7 +7,7 @@
 | 终端说找不到 `100x` | 确认装过，且 `~/.local/bin` 在 PATH 里；再跑一次安装器 | `100x install`；[完整安装](/100x-engineer-skill/docs/install/) |
 | 智能体里看不到 100x 的技能 | 重新跑安装器；应用有自己的技能文件夹时加 `--also <id>`（不知道 id 看应用页，`--also all` 会找本机每个应用）；装完新开会话或重启应用 | `100x install --also <id>`；[支持的应用](/100x-engineer-skill/docs/harnesses/) |
 | `100x doctor` 报红 | 按它每行列出的修法做；`--json` 看全部检查，`--quiet` 只看失败与警告，`--deep` 会真的启动一次 Chromium | `100x doctor --deep` |
-| 截图或评测说没有浏览器 | 让它把 Playwright 和 Chromium 装到 `~/.100x`，在前台跑完；只查装没装加 `--check` | `100x browsers` |
+| 截图或评测说没有浏览器 | 让它把 Playwright、bloodwright-core 和 Chromium 装到 `~/.100x`，在前台跑完；只查装没装加 `--check` | `100x browsers` |
 | 运行到一半停了（用量上限、上下文满、会话断开） | 在同一文件夹里开一个新会话，调用 `/100x-continue`；进度记在 `.100x/STATE.md` | `100x status`；`100x handoff status` |
 | 报告写着 `UNREVIEWED`，或没有第二模型可用 | 改用 `/100x-solo`：同一对话里由本模型书面挑战自己，报告会写明没有别的模型看过 | [使用 100x](/100x-engineer-skill/docs/using/) |
 | `100x finish` 拒绝通过 | 它逐条列出还缺什么；先只看校验（有阻塞时以 1 退出） | `100x finish --check` |

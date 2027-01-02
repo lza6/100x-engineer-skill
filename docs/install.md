@@ -2,7 +2,7 @@
 
 简明版见 [README](/100x-engineer-skill/)。如果要安装一个可以先核对校验和的文件，请前往[安装固定版本的发布包](#安装固定版本的发布包)。本页列出了所有选项以及安装器会触碰的每一个文件。更新已有的安装，见[更新](#更新)。
 
-100x 由两部分组成。技能是智能体读取的文件夹。它们调用一个命令行工具 `100x`，来完成提示词做不到的事：时钟、截图、评审、检查以及报告。两部分都在本仓库中。你需要 Node 22 或更高版本。Playwright 会在项目里或 `~/.100x` 中查找。如果两处都没有，`100x browsers` 会把它安装到 `~/.100x`。
+100x 由两部分组成。技能是智能体读取的文件夹。它们调用一个命令行工具 `100x`，来完成提示词做不到的事：时钟、截图、评审、检查以及报告。两部分都在本仓库中。你需要 Node 22 或更高版本。截图引擎（bloodwright-core 与 Playwright）会在项目里或 `~/.100x` 中查找。如果两处都没有，`100x browsers` 会把它们安装到 `~/.100x`。
 
 有三种安装方式。第一种会给你全部内容，也是本仓库测试所依据的方式。
 
@@ -58,7 +58,7 @@ if ((Get-FileHash .\100x-engineer-skill-0.2.3.tgz -Algorithm SHA256).Hash -eq '5
 
 发布工作流也可以在所有者开启后，将同一个文件连带溯源信息发布到 npm。在包上 npm 之前，上面的命令就是安装方式。上架之后，`npm view 100x-engineer-skill dist.integrity` 会显示 npm 持有的哈希，npmjs.com 上的包页面会把溯源信息链接到构建它所用的工作流运行和提交。若要自行检查签名，可以把它安装到一个空文件夹（`npm install 100x-engineer-skill`），并在那里运行 `npm audit signatures`；该命令不检查全局安装。
 
-100x 之后下载的内容同样被固定版本。`100x browsers` 安装 Playwright 1.65.1。该工具为 Playwright 和 playwright-core 持有一个精确版本和 npm 完整性哈希（SHA-512），并按精确名称向 npm 请求。安装时关闭包脚本（`--ignore-scripts`），所以安装期间不会运行包中的任何东西，并在之后立即校验每个哈希。只有到那时，它才会运行浏览器下载。若出现不匹配，它会从 `node_modules`、前缀的 `package.json` 以及两个锁文件中删除该包，使后续安装无法把它带回来，然后停止。浏览器构建正是该 Playwright 版本所指名的那个。
+100x 之后下载的内容同样被固定版本。`100x browsers` 安装 Playwright 1.65.1 和 bloodwright-core 0.7.1（截图引擎）。该工具为 Playwright、playwright-core、bloodwright-core 及其依赖 tldts、tldts-core、yaml 各持有一个精确版本和 npm 完整性哈希（SHA-512），并按精确名称向 npm 请求。安装时关闭包脚本（`--ignore-scripts`），所以安装期间不会运行包中的任何东西，并在之后立即校验每个哈希。只有到那时，它才会运行浏览器下载。若出现不匹配，它会从 `node_modules`、前缀的 `package.json` 以及两个锁文件中删除该包，使后续安装无法把它带回来，然后停止。浏览器构建正是该 Playwright 版本所指名的那个。bloodwright-core 的 peer 声明要 Playwright ^1.66.1，安装用 `--legacy-peer-deps` 让钉住的 1.65.1 保持不变；`--omit=optional` 跳过它自带的 Blood Browser（100x 不用它截图）。
 
 ### 检查发布包的构建来源
 
