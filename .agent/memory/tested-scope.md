@@ -88,3 +88,18 @@
 | verify-load（本地压测） | `node site/scripts/verify-load.mjs` | 20 并发 × 5.01 s：9976 req，0 err，1992 QPS，p50 8.92 / p95 17.15 / p99 21.41 ms，gate ok | 本轮输出 |
 | verify-online（gh-pages 后 ×2） | `node site/scripts/verify-online.mjs` | 59/59（`89e72e7` 与 `c212a9f` 后各一次） | 本轮输出 |
 | 独立 reviewer | 只读子代理审最终状态与本轮改动 | 见 `evidence/V23-merge-closeout.json` 的 review 字段 | 文件 |
+
+## 2027-01-03 · v0.2.4 发版
+
+| 项 | 命令 | 结果 | 证据 |
+|---|---|---|---|
+| release-check | `node scripts/release-check.mjs --tag v0.2.4` | ok（0.2.4 条目 + tag） | 本轮输出 |
+| 定向（版本/发布） | `node --test test/readme*.test.mjs test/install-pin.test.mjs test/manifest-versions.test.mjs test/claude-plugin.test.mjs test/package.test.mjs test/skill-spec.test.mjs test/release-check.test.mjs test/release-provenance.test.mjs` | 71/71（70.0 s） | 本轮输出 |
+| eslint | `npx eslint .` | 0 | 本轮输出 |
+| pack-smoke + 构建 | WSL：`node scripts/pack-smoke.mjs`；`npm pack --ignore-scripts` ×2 | ok；两次构建字节一致（sha 81d53b28…，635705 B） | 本轮输出 |
+| release-pin | `node scripts/release-pin.mjs <tgz>`（zh + en） | ok（matches docs/install.md / install.en.md） | 本轮输出 |
+| install-pin | `node --test test/install-pin.test.mjs` | 9/9 | 本轮输出 |
+| 全量 fast | `npm run test:fast` | **1348 tests / 1293 pass / 0 fail / 55 skip**（218.7 s，exit 0） | 本轮输出 |
+| site build + verify-static | `cd site && npm run build && node scripts/verify-static.mjs` | 49 pages / 48 routes / 49 html / 2639 links / ok | 本轮输出 |
+| verify-online | `node site/scripts/verify-online.mjs`（gh-pages dc6eb8b 后） | 59/59 | 本轮输出 |
+| release download | `gh release download v0.2.4` → `sha256sum -c SHA256SUMS` | OK（81d53b28… = pin） | 本轮输出 |

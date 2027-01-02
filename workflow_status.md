@@ -684,3 +684,19 @@
 | 清理 | worktree `.worktrees/feat-agent-skills-aggregator-gap-batch` 已删（node_modules junction 先拆，主树 node_modules 完好）；分支已删（was `6611d4c`）；孤儿 rehearsal worktree `.worktrees/base-5516b50` 与 `%TEMP%/rehearse-hatchet-gap` 已删 | `git worktree list` |
 | 发布 | 未发版 0.2.3 | 对接文档 §9 |
 | 留痕 | 对接文档标已合并 + §6 合并记录；状态文件 `Agent技能聚合参考的结果计划指南.md` 补「已合并」（未跟踪）；audit-history 同轮一节 | 本提交 |
+
+---
+
+# workflow_status.md — v0.2.4 发版（2027-01-03）
+
+| 项 | 状态 | 证据 |
+|---|---|---|
+| 版本号 bump | 0.2.3→0.2.4：47 文件（package/lock/9 manifest/release.svg/README+en badge/install(.en)/CHANGELOG + stamp 15 skills + plugin 15）；`chore(release): 0.2.4 版本号、技能戳与插件副本` = dc4d03d | 该 commit |
+| 发布包 | WSL Ubuntu（Node 22.23.2 / npm 10.9.8）`git archive HEAD` + `npm pack --ignore-scripts` ×2 字节一致；tgz 635705 B sha256 `81d53b28…`；pack-smoke ok；SHA256SUMS 96 B | 本轮输出 |
+| release-check | `node scripts/release-check.mjs --tag v0.2.4` ok（首个带 CHANGELOG 的版本）；`docs/releases/v0.2.4.md` 入 b1658a5 | 本轮输出 |
+| pin | install(.en) 3 处换 sha → release-pin（zh+en）ok；install-pin 9/9；`chore(release): 钉住 0.2.4 安装页` = b1658a5 | 本轮输出 |
+| tag + release | tag v0.2.4 @b1658a5；gh release create（tgz + SHA256SUMS + notes）；assets digest 81d53b28…；下载复验 `sha256sum -c` OK | `evidence/V24-release-0.2.4.json` |
+| 站点 | build 49 pages / 48 routes / 2639 links；gh-pages d3efcca→dc6eb8b（9 文件）；verify-online 59/59 | 本轮输出 |
+| 静态门禁 | 定向 71/71；eslint 0；validate + --prose ok；verify status exit 0（115 holds + 6 waived，0 stale） | 本轮输出 |
+| 全量 fast | **1348 tests / 1293 pass / 0 fail / 55 skip**（218.7 s） | 本轮输出 |
+| 阻塞（不变） | Actions 被禁（无 CI run、无 attestation） | `known-issues.md` |

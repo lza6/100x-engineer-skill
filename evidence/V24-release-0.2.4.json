@@ -1,0 +1,40 @@
+{
+  "task_id": "V24-release-0.2.4",
+  "status": "passed_with_limits",
+  "timestamp": "2027-01-03T00:35:00+08:00",
+  "round": "v0.2.4 发版（CHANGELOG 首个版本：校验门扩容 + 启动懒加载 + mcp/rules/install --update）",
+  "release": {
+    "tag": "v0.2.4",
+    "tag_target": "b1658a5",
+    "url": "https://github.com/lza6/100x-engineer-skill/releases/tag/v0.2.4",
+    "assets": [
+      "100x-engineer-skill-0.2.4.tgz (635705 B)",
+      "SHA256SUMS (96 B)"
+    ],
+    "sha256": "81d53b28c61c044ffa0e3d5d7e591e4e52e09f340e1fc6f0e142777fd679c312",
+    "built": "WSL Ubuntu, Node v22.23.2, npm 10.9.8, git archive HEAD (dc4d03d) -> npm pack --ignore-scripts; built twice, byte-identical; pack-smoke ok",
+    "attestation": "none: GitHub Actions is disabled for this repository, so the release workflow could not run",
+    "download_check": "gh release download v0.2.4 -> sha256sum -c SHA256SUMS: OK; asset digest sha256:81d53b28c61c044ffa0e3d5d7e591e4e52e09f340e1fc6f0e142777fd679c312 (matches the pin)"
+  },
+  "commits": ["dc4d03d", "b1658a5"],
+  "gh_pages": { "from": "d3efcca", "to": "dc6eb8b", "note": "site rebuilt from the 0.2.4 tree (9 files: install(.en) md+html, 4 index pages, release.svg); verify-online 59/59" },
+  "review": { "verdict": "n/a", "note": "version bump and pin only; gates: release-check, release-pin, install-pin, readme tests, validate --prose, eslint, full test:fast" },
+  "commands_executed": [
+    { "cmd": "bump 0.2.3 -> 0.2.4: package.json, package-lock.json (2), 9 manifests, docs/img/badges/release.svg, README + README.en badge, install(.en) version+URL; CHANGELOG [Unreleased] -> [0.2.4] - 2027-01-03 + fresh [Unreleased]; npm run stamp; npm run plugin", "exit_code": 0, "raw_output_tail": "stamped 15 skills; plugins/100x: wrote 15; 47 files changed (dc4d03d)" },
+    { "cmd": "node scripts/release-check.mjs --tag v0.2.4; node bin/100x.mjs validate --prose", "exit_code": 0, "raw_output_tail": "release-check ok: 0.2.4 has a CHANGELOG entry and the tag is v0.2.4.; validate ok. prose lint ok" },
+    { "cmd": "node --test test/readme*.test.mjs test/install-pin.test.mjs test/manifest-versions.test.mjs test/claude-plugin.test.mjs test/package.test.mjs test/skill-spec.test.mjs test/release-check.test.mjs test/release-provenance.test.mjs", "exit_code": 0, "raw_output_tail": "tests 71, pass 71, fail 0 (70.0 s)" },
+    { "cmd": "npx eslint .", "exit_code": 0, "raw_output_tail": "eslint exit 0" },
+    { "cmd": "WSL: git archive HEAD (dc4d03d) | tar -x -C /tmp/rel024; node scripts/pack-smoke.mjs; npm pack --ignore-scripts (twice); sha256sum", "exit_code": 0, "raw_output_tail": "pack-smoke ok: 100x-engineer-skill-0.2.4.tgz installs and its bin answers --version (0.2.4), help and validate; two builds identical; 81d53b28c61c044ffa0e3d5d7e591e4e52e09f340e1fc6f0e142777fd679c312  100x-engineer-skill-0.2.4.tgz (635705 B)" },
+    { "cmd": "docs/install.md + install.en.md: old sha -> 81d53b28... in 3 places each; node scripts/release-pin.mjs <tgz> (zh + en); node --test test/install-pin.test.mjs", "exit_code": 0, "raw_output_tail": "matches the SHA-256 on docs/install.md / docs/install.en.md; install-pin tests 9 pass" },
+    { "cmd": "commit b1658a5 (pin + docs/releases/v0.2.4.md); git push origin main (38cbb31..b1658a5); git tag v0.2.4 b1658a5; git push origin v0.2.4", "exit_code": 0, "raw_output_tail": "38cbb31..b1658a5 main -> main; [new tag] v0.2.4 -> v0.2.4" },
+    { "cmd": "gh release create v0.2.4 --title v0.2.4 --notes-file docs/releases/v0.2.4.md <tgz> <SHA256SUMS>", "exit_code": 0, "raw_output_tail": "https://github.com/lza6/100x-engineer-skill/releases/tag/v0.2.4" },
+    { "cmd": "gh release view v0.2.4; gh release download v0.2.4 --pattern tgz --pattern SHA256SUMS; sha256sum -c SHA256SUMS", "exit_code": 0, "raw_output_tail": "assets digest sha256:81d53b28...; 100x-engineer-skill-0.2.4.tgz: OK" },
+    { "cmd": "cd site && npm run build && node scripts/verify-static.mjs", "exit_code": 0, "raw_output_tail": "49 page(s) built; llms.txt + 44 markdown pages; routes 48 / htmlFiles 49 / internalLinks 2639 / anchorMissCount 0 / ok true" },
+    { "cmd": "gh-pages worktree: replace with site/dist + .nojekyll -> commit dc6eb8b -> push; worktree removed", "exit_code": 0, "raw_output_tail": "d3efcca..dc6eb8b HEAD -> gh-pages; 9 files changed" },
+    { "cmd": "node site/scripts/verify-online.mjs", "exit_code": 0, "raw_output_tail": "59/59" },
+    { "cmd": "node bin/100x.mjs verify status", "exit_code": 0, "raw_output_tail": "115 holds + 6 waived, 0 stale" },
+    { "cmd": "npm run test:fast", "exit_code": 0, "raw_output_tail": "tests 1348, pass 1293, fail 0, skipped 55 (218.7 s)" }
+  ],
+  "seams_touched": ["install page pin <-> release tarball (release-pin)", "README badge <-> package version", "skills stamp <-> package version", "plugins/100x <-> skills", "CHANGELOG <-> release-check <-> tag", "site dist <-> gh-pages <-> docs"],
+  "limitations": ["Actions disabled: no CI run, no attestation, release built by hand in WSL", "GitHub release published 2027-01-02T16:18:52Z (UTC) / local 2027-01-03 00:18"]
+}

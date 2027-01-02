@@ -327,3 +327,10 @@
 - 删除 15 条已合并远端分支（每条 `git merge-base --is-ancestor <b> origin/main` 确认；头 SHA：100x/build-badge-community 3acff01、100x/harness-adaptation 1cc6e7f、100x/lean-default eb48be6、codex/100x-deepblue fc0c94b、codex/100x-translations ffba9a5、dependabot/docker…41161b7e 44e7295、dependabot upload-artifact-7.0.2 ed73fb5、dependabot eslint-10.17.0 00c24c5、feat/context-handoff 9424812、feat/trendshift-badge-devin-desktop 285370b、fix/directory-policy-0.1.9 ab2387f、fix/readme-stamp-script-regex 81516b3、fix/report-cell-backslash 96257a5、readme-mobile e0f693d、root-layout bd404d6）。
 - 保留未合并 4 条（按 §11.1 未确认合并不删）：origin/badges、origin/dependabot/docker…920e0a…、origin/feat/dsh-plugin、origin/gh-pages。
 - 复核：`git fetch --all --prune` → local=1（main）、remote=5（含 HEAD->main）；工作树无 tracked 改动；HEAD = origin/main = 6e02a63（+ 本提交）。回滚：从各分支头 SHA 重建远端 ref 即可（均为 main 祖先，对象仍在仓库）。
+
+## 2027-01-03 · v0.2.4 发版（dc4d03d、b1658a5，tag v0.2.4）
+
+- v0.2.4 发版：bump 0.2.3→0.2.4（47 文件：package/lock/9 manifest/release.svg/README+en badge/install(.en) 版本与 URL/CHANGELOG `[Unreleased]`→`[0.2.4] - 2027-01-03` + 新空 `[Unreleased]`；stamp 15 skills；plugin 重写 15）= dc4d03d；WSL Ubuntu Node 22.23.2 npm 10.9.8 `git archive HEAD (dc4d03d) | tar -x` + `node scripts/pack-smoke.mjs` ok + `npm pack --ignore-scripts` ×2 字节一致 → tgz 635705 B sha256 81d53b28c61c044ffa0e3d5d7e591e4e52e09f340e1fc6f0e142777fd679c312；install(.en) 3 处换 sha + `docs/releases/v0.2.4.md` = b1658a5；tag v0.2.4 @b1658a5；gh release create（tgz + SHA256SUMS 96 B + notes，无 attestation：Actions 禁）；下载复验 `sha256sum -c` OK = pin。
+- 首个走 CHANGELOG/release-check 流程的版本：`node scripts/release-check.mjs --tag v0.2.4` ok；release-pin（zh+en）ok；install-pin 9/9。
+- gh-pages d3efcca→dc6eb8b（site/dist 重建，9 文件：install(.en) md+html / 4 index / release.svg；49 pages / 48 routes / 2639 links）；verify-online 59/59；线上 install 页 0.2.4 + 新 sha 3 处。
+- 门禁：定向 71/71；eslint 0；validate + --prose ok；verify status exit 0（115 holds + 6 waived，0 stale）；test:fast **1348 / 1293 pass / 0 fail / 55 skip**（218.7 s）。

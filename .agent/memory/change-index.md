@@ -90,3 +90,9 @@
 - 536556c：0.2.2→0.2.3 bump（package.json / package-lock / 7 manifest / docs/img/badges/release.svg / README+en badge / docs/install(.en) 版本与 URL / 14 skills stamp / plugins 重建）
 - 640285e：docs/install(.en) SHA-256 三处替换（567309bc…）
 - tag v0.2.3；gh-pages c6f68ca→c44ba4b；reports/plan-doc-audit-2026-12-31.md；reports/change-report-2026-12-31-release.html；evidence/V21-release-0.2.3.json；.agent/memory/*
+
+## 2027-01-03 · v0.2.4 发版
+
+- dc4d03d：0.2.3→0.2.4 bump（package.json / package-lock / 9 manifest / docs/img/badges/release.svg / README+en badge / docs/install(.en) 版本与 URL / CHANGELOG `[0.2.4] - 2027-01-03` + 新 `[Unreleased]` / 15 skills stamp / plugins 重建）
+- b1658a5：docs/install(.en) SHA-256 三处替换（81d53b28…）+ docs/releases/v0.2.4.md
+- tag v0.2.4；gh-pages d3efcca→dc6eb8b；evidence/V24-release-0.2.4.json；.agent/memory/*

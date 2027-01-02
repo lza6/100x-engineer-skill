@@ -89,3 +89,11 @@
 | release 资产 | gh release view + download + sha256sum | tgz 685631 B + SHA256SUMS；sha 567309bc… 一致 | 本轮输出 |
 | 线上 | verify-online | 59/59；线上 install 页 0.2.3（新 sha 3 处） | 本轮输出 |
 | reviewer | 只读子代理审 186e946..640285e | Approve（无 Critical/Required） | 审查输出 |
+
+## 2027-01-03 · v0.2.4 发版
+
+| 项 | 命令 | 结果 | 证据 |
+|---|---|---|---|
+| release 资产 | gh release view + download + sha256sum -c | tgz 635705 B + SHA256SUMS 96 B；asset digest sha256:81d53b28…；OK | 本轮输出 |
+| 线上 | verify-online + 抓取线上 install 页 | 59/59；线上 install 页 0.2.4（新 sha 3 处） | 本轮输出 |
+| verify status | `node bin/100x.mjs verify status` | exit 0（115 holds + 6 waived，0 stale） | 本轮输出 |
