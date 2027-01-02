@@ -5,7 +5,7 @@
 > 基线（merge-base）：`main` @ `aac4738`（2027-01-02 开分支时 main 已被并发会话推进：`75d4390 → defaab2 → aac4738`）
 > 分支提交：`bb67a52`（feat）→ `e0f4589`（Critic 修复）→ `5c632ba`（本文档）→（§7 冲突预演更新）
 > 写入日期：2027-01-02
-> 状态：**等待合并指令**（合并不由分支作者执行）；合并时 main 已前进过一版（`aac4738` → `162665d`，见 §7）
+> 状态：**已合并**（2027-01-02，merge commit `9ac48ae`，父 `aaa7d34` + `fec400a`）；origin/main 与 gh-pages 已推，worktree 与分支已清理；合并记录见 §6 末
 
 ---
 
@@ -28,10 +28,10 @@
 
 ## 1. 元信息
 
-- 仓库：`100x-engineer-skill`（主工作区 `C:\Users\Administrator.DESKTOP-EGNE9ND\Desktop\100x\100x-engineer-skill`；worktree `.worktrees/feat-entry-docs-guard`）
+- 仓库：`100x-engineer-skill`（主工作区 `C:\Users\<name>\Desktop\100x\100x-engineer-skill`；worktree `.worktrees/feat-entry-docs-guard`）
 - 分支：`feat/entry-docs-guard`；基线（merge-base）：`main` @ `aac4738`
 - 分支 commit：`bb67a52 feat: validate 增加入口文档守卫（AGENTS.md/.agent/rules.md/CONTEXT.md 体量与链接）`；`e0f4589 fix: 入口守卫 stripCode 改行扫描并补齐 Critic 断言（F1-F4/F7）`；本文档随分支提交
-- 撰写日期：2027-01-02；状态：等待合并指令
+- 撰写日期：2027-01-02；状态：**已合并**（2027-01-02，merge commit `9ac48ae`；见 §6 合并记录）
 
 ## 2. 背景与验收范围
 
@@ -93,6 +93,18 @@
 3. 合并后复跑门禁：`node bin/100x.mjs validate`、`node bin/100x.mjs validate --prose`、`node --test test/validate.test.mjs`；稳妥再加 `npm run test:fast`。
 4. （可选，随仓库惯例）合并后把 merge 记录写进 `workflow_status.md` / `.agent/memory/audit-history.md`。
 5. 不 push、不发布，除非用户明示。
+
+**合并记录（2027-01-02 执行）**：
+
+- 预演复跑（main @ `aaa7d34`，比 §7 预演点 `162665d` 又前进多笔：codex-security-gap-batch、hatchet-gap-batch、rules-sync、bloodbrowser-gap-batch、bloodwright-engine、demolab-p2-batches、brainmaxxing-profile-writeback 各合并与收尾）：`git merge-tree --write-tree --name-only feat/entry-docs-guard main` → **exit 0，零冲突** → 直接 `git merge --no-ff`。
+- `git merge --no-ff feat/entry-docs-guard` → merge commit **`9ac48ae`**（父 `aaa7d34` + `fec400a`；7 文件 +212/−2，含本文档）。
+- 合并后 `verify status` 直接 exit 0（115 holds + 6 waived，0 stale；无 covers `lib/validate.mjs` 的行）。
+- 守卫修正：本文档第 31 行带真实用户目录 → 改 `C:\Users\<name>` 占位（`no-personal-paths` 首轮 2 fail 同因，连带 `test-select --run`）；修后守卫 16/16。
+- 合并后门禁：定向 48 测（validate / context-budget / startup-modules / help）；`validate` + `validate --prose` ok；`eslint . --ignore-pattern '.worktrees/**'` exit 0；`build-claude-plugin --check` ok；`harnesses-docs --check` ok；site build + `verify-static` ok；全量 `npm run test:fast` **1306 tests / 1251 pass / 0 fail / 55 skipped**（208 s，空闲机复跑干净绿，闭环 §5 的 flaky 遗留）。
+- 推送：`git push origin main` → `aaa7d34..9ac48ae`（合并提交；两笔文档提交同推）。
+- 站点：gh-pages `23c9a8f`→**`b0f2d23`**；`verify-online` **59/59**。
+- 清理：worktree `.worktrees/feat-entry-docs-guard`（node_modules junction 先拆）已删，主树 node_modules 完好；分支 `feat/entry-docs-guard` 已删（was `fec400a`）。
+- 未发版（main 仍 0.2.3）。
 
 ## 7. 冲突预判
 
