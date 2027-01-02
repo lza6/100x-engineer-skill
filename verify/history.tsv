@@ -2341,6 +2341,8 @@ ts	id	event	commit	hash	note	result
 2027-01-01T13:20:29Z	writes-only-its-roots	sync	b935e19	61f5b44cd4adfc24	read lib/package-copy.mjs:193 diff from feat/write-denied-hint (plainMessage(error, { wayOut: false }) at the call site only: message text, no path or behaviour change); lifecycle search re-ran green on the merged tree	holds
 2027-01-01T13:20:31Z	failed-copy-leaves-old-install	sync	b935e19	61f5b44cd4adfc24	read lib/package-copy.mjs:193 diff from feat/write-denied-hint (plainMessage(error, { wayOut: false }) at the call site only: message text, no path or behaviour change); lifecycle search re-ran green on the merged tree	holds
 2027-01-01T13:20:32Z	uninstall-twice-changes-nothing	sync	b935e19	61f5b44cd4adfc24	read lib/package-copy.mjs:193 diff from feat/write-denied-hint (plainMessage(error, { wayOut: false }) at the call site only: message text, no path or behaviour change); lifecycle search re-ran green on the merged tree	holds
+2027-01-02T05:16:02Z	msg-locale	run	162665d	13b1f5e4edd77bfd	exit 0, 0.9 s	holds
+2027-01-02T05:16:04Z	msg-locale	sync	162665d	13b1f5e4edd77bfd	read test/voice.test.mjs diff from feat/codex-security-gap-batch: only the hardcoded skill count fixture changed 14→15 for 100x-check-skill; the locale-invariance property for lib/report.mjs is unchanged; ran the row green on the merged tree	holds
 2027-01-02T05:23:50Z	release-pin	run	8f6f3d6	1f376ddbfa257ed2	exit 0, 0.8 s	holds
 2027-01-02T05:23:51Z	release-dispatch	run	8f6f3d6	136f4f2e21107fd7	exit 0, 0.6 s	holds
 2027-01-02T05:24:04Z	release-pin	sync	8f6f3d6	1f376ddbfa257ed2	zizmor batch: test/workflows.test.mjs gained the zizmor SHA-256 rule and the release.yml setup-node cache rule; the pin check itself is unchanged and passes	holds

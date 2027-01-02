@@ -9,6 +9,7 @@
 | [100x](100x.md) | `/100x` | skills/100x/SKILL.md |
 | [100x-adhd](100x-adhd.md) | `/100x-adhd` | skills/100x-adhd/SKILL.md |
 | [100x-audit](100x-audit.md) | `/100x-audit` | skills/100x-audit/SKILL.md |
+| [100x-check-skill](100x-check-skill.md) | `/100x-check-skill` | skills/100x-check-skill/SKILL.md |
 | [100x-continue](100x-continue.md) | `/100x-continue` | skills/100x-continue/SKILL.md |
 | [100x-cook](100x-cook.md) | `/100x-cook` | skills/100x-cook/SKILL.md |
 | [100x-grind](100x-grind.md) | `/100x-grind` | skills/100x-grind/SKILL.md |
