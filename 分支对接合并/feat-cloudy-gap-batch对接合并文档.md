@@ -173,7 +173,7 @@ Phase A（2027-01-02，`Cloudy参考的结果计划指南.md`）结论：零 P0/
 
 ## 7. 冲突预判
 
-**当前状态**：分支已在 `158f08b` 并入 main@`dc4d03d`（0.2.4 发版），merge-base = `dc4d03d`；main 随后又前进 1 笔 `b1658a5`（`chore(release): 钉住 0.2.4 安装页`）；`git merge-tree --write-tree --name-only feat/cloudy-gap-batch main`（`c62aa26` × main@`b1658a5`，2027-01-03 撰写时点）实测：单行 tree OID `006c52b3b5a47f38186ff8295b0a71351062ee13`，**exit 0，无冲突文件**。
+**当前状态**：分支已在 `158f08b` 并入 main@`dc4d03d`（0.2.4 发版），merge-base = `dc4d03d`；main 随后又前进 1 笔 `b1658a5`（`chore(release): 钉住 0.2.4 安装页`）。`git merge-tree --write-tree --name-only feat/cloudy-gap-batch main` 实测（2027-01-03）：`c62aa26` × main@`b1658a5` → 树 `006c52b3b5a47f38186ff8295b0a71351062ee13`；本对接文档提交后 `40697df` × main@`b1658a5` → 树 `428da6c647e27e7048988d332c8ac7525b021761`——**均 exit 0，无冲突文件**（本段的更新提交只改本文件一行，不改变冲突结论）。
 
 历史预演记录（时间序）：
 - 分支 `6892477` × main `38cbb31`（2027-01-02）：树 `aa84c2b575646f26428bceff1499d75c179feec4`，exit 0，无冲突（分支直接建在 main HEAD 上）。
