@@ -5,7 +5,7 @@
 > 基线：`main` @ `aac4738`（2027-01-02）
 > 分支提交：`8749715`（五文件）→（本文档）
 > 写入日期：2027-01-02
-> 状态：**等待合并指令**（未 push、未合 main）
+> 状态：**已合并**（2027-01-02，merge commit `bdfb94b`，父 `7894bb1` + `88a8cd9`）；origin/main 与 gh-pages 已推，worktree 与分支已清理；合并记录见 §6 末
 
 ---
 
@@ -38,7 +38,7 @@
 - 分支：`feat/brainmaxxing-profile-writeback`；基线（merge-base）：`main` @ `aac4738`（`merge: 合入 feat/pack-smoke（npm pack 发版包冒烟脚本）`）
 - 分支 commit：`8749715 docs(profile): 补重复纠正写回 profile 的规则一句 + settings 准入与修剪口径`；本文档随后随分支提交
 - 来源：`Brainmaxxing参考的结果计划指南.md`（Phase A 2027-01-01；B0 2027-01-02 用户批准 B-P2-1；同日用户指示开分支做并出本文档，分支名经 AskUserQuestion 拍板）
-- 撰写日期：2027-01-02；状态：等待合并指令（未 push、未合 main）
+- 撰写日期：2027-01-02；状态：**已合并**（2027-01-02，merge commit `bdfb94b`；见 §6 合并记录）
 
 ## 2. 背景与验收范围
 
@@ -135,6 +135,18 @@ npm run test:fast                   # 或至少 test:changed / 受影响批
 git worktree remove .worktrees/feat-brainmaxxing-profile-writeback
 git branch -d feat/brainmaxxing-profile-writeback
 ```
+
+**合并记录（2027-01-02 执行）**：
+
+- 预演复跑（main @ `7894bb1`，比 §7 预演点 `5a4fc9f` 又前进多笔：codex-security-gap-batch、hatchet-gap-batch、rules-sync、bloodbrowser-gap-batch、bloodwright-engine、demolab-p2-batches 各合并与收尾）：`git merge-tree --write-tree --name-only feat/brainmaxxing-profile-writeback main` → 1 个冲突文件（`CHANGELOG.md`）。
+- 冲突解决：`CHANGELOG.md`（`### 变更` 节，1 块）：main 3 行（mcp annotations、Pages e2e 门禁、release-check）在前 + 分支 1 行（重复纠正的写回口径）接后。
+- `git merge --no-ff feat/brainmaxxing-profile-writeback` → merge commit **`bdfb94b`**（父 `7894bb1` + `88a8cd9`；6 文件 +189，含本文档）。
+- 合并后 `verify status` 直接 exit 0（115 holds + 6 waived，0 stale——本分支改的 5 个文本文件不在任何 covers 里）。
+- 合并后门禁：定向 24 测（context-budget / no-personal-paths / 命名守卫 / startup-modules / help）；`validate` + `validate --prose` ok；`eslint . --ignore-pattern '.worktrees/**'` exit 0；`build-claude-plugin --check` ok；`harnesses-docs --check` ok；site build + `verify-static` ok；全量 `npm run test:fast` **1305 tests / 1250 pass / 0 fail / 55 skipped**（186 s）。
+- 推送：`git push origin main` → `7894bb1..bdfb94b`。
+- 站点：gh-pages `620a71c`→**`23c9a8f`**；`verify-online` **59/59**。
+- 清理：worktree `.worktrees/feat-brainmaxxing-profile-writeback`（node_modules / site/node_modules 两个 junction 先用 `fs.rmdirSync` 拆链接）已删，主树 node_modules 完好；分支 `feat/brainmaxxing-profile-writeback` 已删（was `88a8cd9`）。
+- 未发版（main 仍 0.2.3）。
 
 ## 7. 冲突预判
 
