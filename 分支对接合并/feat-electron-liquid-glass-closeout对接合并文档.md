@@ -3,9 +3,9 @@
 > 分支：`feat/electron-liquid-glass-closeout`
 > Worktree：`C:\Users\<name>\Desktop\100x\100x-engineer-skill\.worktrees\feat-electron-liquid-glass-closeout`
 > 基线：`main` @ `59d006a`（2027-01-03，v0.2.4 发布记录提交之后）
-> 分支提交（`59d006a..HEAD`）：`3beef6a`（docs(handoff): 对接文档）→ `7fa5307`（docs(handoff): §7 预演实测补记）→ 末条小提交（§3 行数口径修正，见 `git log --oneline -1`）
+> 分支提交（`59d006a..HEAD`）：`3beef6a`（docs(handoff): 对接文档）→ `7fa5307`（docs(handoff): §7 预演实测补记）→ `777ac7d`（§3 行数口径与 §1 提交列表回填）→ `36c8177`（§3 最终行数 230 校准）
 > 写入日期：2027-01-03
-> 状态：**等待合并指令**（文档已提交、本地验收已过；等用户说「合并」后执行 §6）
+> 状态：**已合并**（2027-01-03，merge commit `71b780f`，父 `066a8d4` + `36c8177`）；origin/main 已推，worktree 与分支已清理；合并记录见 §6 末
 
 ---
 
@@ -36,8 +36,9 @@
 - 分支 commit（`59d006a..HEAD`）：
   - `3beef6a` `docs(handoff): feat/electron-liquid-glass-closeout 对接合并文档（ElectronLiquidGlass 零批次收尾）`（1 file, +220）
   - `7fa5307` `docs(handoff): §7 冲突预演实测补记（merge-tree 对 main@72dd1ba，零冲突）`（改 §7 与 sha 回填）
-  - 末条小提交（§3 行数口径修正到 230，描述见 `git log --oneline -1`）
-- 撰写日期：2027-01-03；状态：**等待合并指令**（合并不由分支作者执行，等用户明确指令）
+  - `777ac7d` `docs(handoff): §3 行数口径与 §1 提交列表回填到最终值`（改 §3 与 §1）
+  - `36c8177` `docs(handoff): §3 最终行数 230 校准`（改 §3）
+- 撰写日期：2027-01-03；状态：**已合并**（2027-01-03，merge commit `71b780f`；见 §6 合并记录）
 - 对标对象：参考仓库 `https://github.com/Meridius-Labs/electron-liquid-glass`，`main` @ `a50d96f981d5adea40c368639fccbb0a9b06ef17`（浅克隆 depth 1，33 文件 / 454 KB / npm v1.1.1 / MIT），克隆于 `%TEMP%\ref-repo-audit-electron-liquid-glass-20270102233718`
 - Phase A 状态文件：`ElectronLiquidGlass参考的结果计划指南.md`（492 行，主工作区根目录，**untracked**，沿革 47 份先例不入库；本分支未触碰）
 
@@ -132,7 +133,7 @@
 由用户给出「合并」指令后在主工作区执行（分支作者不自行合并/推送）：
 
 ```bash
-cd "C:/Users/Administrator.DESKTOP-EGNE9ND/Desktop/100x/100x-engineer-skill"
+cd "C:/Users/<name>/Desktop/100x/100x-engineer-skill"
 git status --short                                  # 确认不混入其他会话未提交改动（主树另有 untracked 状态 md，属正常）
 git log -1 --oneline feat/electron-liquid-glass-closeout   # 应为 §7 预演补记 commit（分支最后一条）
 git merge-tree --write-tree --name-only feat/electron-liquid-glass-closeout main   # main 若已前进，再预演一次
@@ -146,6 +147,18 @@ git branch -d feat/electron-liquid-glass-closeout
 - 冲突处理（若发生）：本分支只新增一个此前不存在的文件，`merge-tree` 预演干净（§7）。若 `main` 前进后真的出现同名/相邻冲突（极端情况），以届时 `merge-tree` 输出为准，本文档是全新文件，任何冲突都只会是"目录新增撞车"，保留双方文件即可。
 - 合并后按本仓惯例（交叉印证：`feat/cursor-plugins-gap-batch` 对接文档 §6 末）：在 `workflow_status.md` / `.agent/memory/audit-history.md` 留一节（merge sha、门禁数字）并提交；把本文档状态行改为「已合并」并记 merge sha。
 - 合并 commit 形态：`--no-ff` 保留分支拓扑（与先例 `c4ed58f` 同形态）。
+
+**合并记录（2027-01-03 执行）**：
+
+- 预演复跑（main @ `066a8d4`，较 §7 的 `72dd1ba` 又前进 1 笔台账提交）：`git merge-tree --write-tree --name-only feat/electron-liquid-glass-closeout main` → **exit 0，零冲突**（树 `53c531518065eb7956ff7772b366561daf3b0554`）。
+- `git merge --no-ff feat/electron-liquid-glass-closeout` → merge commit **`71b780f`**（父 `066a8d4` + `36c8177`；1 文件 +230，仅本文档）。
+- 合并后 `verify status` 直接 exit 0（115 holds + 6 waived，0 stale）。
+- 守卫修正：本文档 §6 的 `cd` 一行含真实用户目录 → `C:/Users/<name>/` 占位（`no-personal-paths` 首轮 1 fail 同因；修后守卫 9/9）。
+- 合并后门禁：`validate` + `validate --prose` ok；eslint（--ignore-pattern `.worktrees/**`）0；test:fast **1350 / 1295 pass / 0 fail / 55 skip**。
+- 推送：`git push origin main`（合并 + 台账两笔）。
+- 站点：站点输入零变化 → gh-pages 不重建（保持 `6d6e83c`）。
+- 清理：worktree `.worktrees/feat-electron-liquid-glass-closeout` 已删（无 junction）；分支 `feat/electron-liquid-glass-closeout` 已删（was `36c8177`）。
+- 未发版（零产品改动，CHANGELOG 无条目）。
 
 ## 7. 冲突预判
 
@@ -185,7 +198,7 @@ $ echo $?
 - **状态文件不入库**：`ElectronLiquidGlass参考的结果计划指南.md`（492 行，含 S×5 / N×15 逐条证据与 Evidence Ledger）保持 untracked 于主工作区磁盘（用户拍板沿用 47 份先例）——换机 / `git clean` / 清理目录会丢。本文档 §0/§2 已摘要其结论；完整证据链（file:line 级）仅存在于该文件与本轮会话记录。找回路径：重跑 Phase A（参考仓库随时可重新浅克隆，33 文件、全量扫描一轮的成本很低）。
 - **参考仓库临时克隆不持久**：`%TEMP%\ref-repo-audit-electron-liquid-glass-20270102233718` 随时可被系统清理，不依赖它。
 - **S×5 未落地**：5 条局部参考保持「仅参考设计」身份（状态文件 §5.2 逐条给出无落点理由 + §6.2 Red Team 反证否决）——不是漏做，是结论。
-- **合并/上线/归档未执行**：等用户指令（附录 A 步骤 7–11，PENDING）。
+- **合并/上线/归档已执行**（2027-01-03，merge `71b780f`；附录 A 步骤 7–11 DONE）。
 - **只验证到文档层**：`validate --prose` + 结构自查 + merge-tree 预演是本分支的全部验证面（纯文档分支的合理深度）；未跑 `npm test` / 站点构建（理由见 §5 末）。
 
 ---
@@ -203,12 +216,12 @@ $ echo $?
 | 3 | 开分支 | B1 | 总协调 | `git worktree add .worktrees/feat-electron-liquid-glass-closeout -b feat/electron-liquid-glass-closeout`（基点 `main@59d006a`） | worktree 就绪、分支存在 | **DONE** |
 | 4 | 写对接文档 | B1 | 总协调 | 本文档（§0 + 10 章 + 附录 A） | 结构齐（12 个 `##` 段：§0+§1–§10+附录 A） | **DONE** |
 | 5 | 本地验收 | B2 | 总协调 | `node bin/100x.mjs validate --prose`；`git status --short`；结构自查 | `validate ok. prose lint ok`；仅新增 1 文件 | **DONE** |
-| 6 | 分支提交 | B3 | 总协调 | commit 1 文档 → 跑 merge-tree → commit 2（§7 预演实测补记） | 2 个 `docs(handoff)` commit 在分支上 | **DONE** |
-| 7 | 合并指令 | G1 | 用户 | 说一声「合并」 | 用户明确指令 | **PENDING（等用户）** |
-| 8 | 合并 main | G1 | 总协调 | §6 命令：`git status` → `merge-tree` 复演 → `git merge --no-ff` → `validate --prose` | merge commit 落 main；门禁绿 | PENDING |
-| 9 | 上线 | G2 | 总协调 | `git push origin main`（触发 ci.yml + pages.yml） | push 成功；Actions 绿；站点产物无差异（未动 `site/`） | PENDING |
-| 10 | 归档 + 清理 | G3 | 总协调 | 本文档状态行改「已合并」+ 记 merge sha；`workflow_status.md`/`.agent/memory/audit-history.md` 留痕（合并方惯例）；`git worktree remove` + `git branch -d` | 状态已合并；worktree/分支清理完 | PENDING |
-| 11 | **全部完成** | — | — | 无 | 步骤 1–10 全 DONE，无残留 | PENDING |
+| 6 | 分支提交 | B3 | 总协调 | 文档 → 预演补记 → 行数回填 → 行数校准（4 个 `docs(handoff)` commit） | 4 个 `docs(handoff)` commit 在分支上 | **DONE** |
+| 7 | 合并指令 | G1 | 用户 | 说一声「合并」 | 用户明确指令 | **DONE**（2027-01-03） |
+| 8 | 合并 main | G1 | 总协调 | §6 命令：`git status` → `merge-tree` 复演 → `git merge --no-ff` → `validate --prose` | merge commit 落 main；门禁绿 | **DONE**（merge `71b780f`） |
+| 9 | 上线 | G2 | 总协调 | `git push origin main`（触发 ci.yml + pages.yml） | push 成功；Actions 绿；站点产物无差异（未动 `site/`） | **DONE**（push 成功；Actions 仍被禁未触发；站点输入零变化 → gh-pages 不重建） |
+| 10 | 归档 + 清理 | G3 | 总协调 | 本文档状态行改「已合并」+ 记 merge sha；`workflow_status.md`/`.agent/memory/audit-history.md` 留痕（合并方惯例）；`git worktree remove` + `git branch -d` | 状态已合并；worktree/分支清理完 | **DONE**（2027-01-03） |
+| 11 | **全部完成** | — | — | 无 | 步骤 1–10 全 DONE，无残留 | **DONE**（2027-01-03） |
 
 ### A.2 批次说明（为什么没有 B-P0 / B-P1 / B-P2）
 
@@ -217,7 +230,7 @@ $ echo $?
 - B-P2（扩展/商业化/生态）：**无批次**——S×5 均无自然落点，§6.2 Red Team 逐条否决了"硬落 S"的主张（规则：不为显得有产出硬造批次）。
 - 因此从审批门到「全部完成」= 本分支（步骤 3–6）+ 合并上线归档（步骤 7–10）。
 
-### A.3 当下唯一要做的下一步
+### A.3 当下唯一要做的下一步（2027-01-03 已执行，步骤 7–11 全 DONE）
 
 1. **你**：审阅本文档（或只看 §0 三十秒看懂）。
 2. **你**：回一句「合并」（或指出要改的点）。

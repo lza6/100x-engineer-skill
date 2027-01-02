@@ -714,3 +714,18 @@
 | 清理 | worktree `.worktrees/feat-cloudy-gap-batch` 已删（两个 Junction 先拆，主树 node_modules 完好）；分支 `feat/cloudy-gap-batch` 已删（was `abe2a33`） | `git worktree list` |
 | 发布 | 未发版（CHANGELOG 条目在 `[Unreleased]`） | 该 commit |
 | 留痕 | 对接文档标已合并 + §6 合并记录；状态文件 `Cloudy参考的结果计划指南.md` 补「已合并」（未跟踪）；audit-history 同轮一节 | 本提交 |
+
+---
+
+# workflow_status.md — 合并 feat/electron-liquid-glass-closeout（2027-01-03）
+
+| 项 | 状态 | 证据 |
+|---|---|---|
+| 预演 + 合并 | merge-tree 对 main `066a8d4` exit 0，无冲突（树 `53c53151…`）→ merge `71b780f`（父 `066a8d4` + `36c8177`；1 文件 +230，纯文档） | 该 commit |
+| 守卫修正 | 对接文档 §6 `cd` 行真实用户目录 → `C:/Users/<name>/`；`no-personal-paths` 首轮 1 fail → 修后 9/9 | 本提交 |
+| 合并后 verify | `verify status` 直接 exit 0（115 holds + 6 waived，0 stale） | 本轮输出 |
+| 合并后门禁 | validate + --prose ok；eslint（--ignore-pattern `.worktrees/**`）0；test:fast **1350 / 1295 pass / 0 fail / 55 skip**（220.1 s） | 本轮输出 |
+| 站点 | 站点输入零变化 → gh-pages 不重建（保持 `6d6e83c`） | 本轮判断 |
+| 清理 | worktree `.worktrees/feat-electron-liquid-glass-closeout` 已删（无 junction）；分支已删（was `36c8177`） | `git worktree list` |
+| 发布 | 未发版（零产品改动，CHANGELOG 无条目） | 该 commit |
+| 留痕 | 对接文档标已合并 + §6 合并记录（附录 A DONE）；状态文件 `ElectronLiquidGlass参考的结果计划指南.md` 补「已合并」（未跟踪）；audit-history 同轮一节 | 本提交 |
