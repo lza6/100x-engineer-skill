@@ -98,6 +98,7 @@ function problemsOf(name, text) {
       const block = jobBlock(text, 'pr-title');
       if (!/PR_TITLE: \$\{\{ github\.event\.pull_request\.title \}\}/.test(block)) out.push('ci.yml: the pr-title job does not pass github.event.pull_request.title as PR_TITLE');
       if (!/node scripts\/commit-lint\.mjs --stdin/.test(block)) out.push('ci.yml: the pr-title job does not lint the title with scripts/commit-lint.mjs --stdin');
+      if (block.indexOf('exit 0') > block.indexOf('commit-lint.mjs')) out.push('ci.yml: the pr-title job runs its guard after the lint, so a push to main still reads an empty title');
       if (!/EVENT_NAME: \$\{\{ github\.event_name \}\}/.test(block) || !/if \[ "\$EVENT_NAME" != "pull_request" \]; then\n\s+echo [^\n]+\n\s+exit 0\n\s+fi/.test(block)) out.push('ci.yml: the pr-title job has no guard for a push to main that prints why and exits 0 before the lint, where there is no title to check');
     }
   }

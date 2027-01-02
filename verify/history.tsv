@@ -3485,3 +3485,7 @@ ts	id	event	commit	hash	note	result
 2027-01-02T17:42:46Z	release-dispatch	run	3edc4a8	b159b403e8a1606e	exit 0, 0.5 s	holds
 2027-01-02T17:42:47Z	release-pin	sync	3edc4a8	9ebbc2391183f1a4	Critic fix round: pr-title guard regex requires echo+exit 0; dependabot prefix in TYPES assertion; planted exit-0 case	holds
 2027-01-02T17:42:47Z	release-dispatch	sync	3edc4a8	b159b403e8a1606e	Critic fix round re-run after workflows.test.mjs edit (exit-0 guard + dependabot TYPES assertion)	holds
+2027-01-02T17:56:02Z	release-pin	run	2488412	e6bf51b084eb411e	exit 0, 1.7 s	holds
+2027-01-02T17:56:04Z	release-dispatch	run	2488412	bffb537715f81ff3	exit 0, 0.6 s	holds
+2027-01-02T17:56:05Z	release-pin	sync	2488412	e6bf51b084eb411e	Critic NOTE fix: pr-title order rule (guard exit 0 before the lint)	holds
+2027-01-02T17:56:05Z	release-dispatch	sync	2488412	bffb537715f81ff3	Critic NOTE fix re-run: workflows.test.mjs order assertion added	holds
