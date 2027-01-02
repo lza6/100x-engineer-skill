@@ -50,7 +50,7 @@
 
 | # | 步骤 | 谁 | 命令 / 动作 | 完成标志 |
 |---|---|---|---|---|
-| 1 | （可选）看分支差异 | 用户 / 执行者 | `git -C <主仓> diff main..feat/cloudy-gap-batch --stat` | 5 files（含本对接文档），§3 实测 |
+| 1 | （可选）看分支差异 | 用户 / 执行者 | `git -C <主仓> diff dc4d03d..feat/cloudy-gap-batch --stat`（merge-base = `dc4d03d`；直接 `main..` 会把 main 后来多出的文件显示成反向差分） | 5 files（含本对接文档），§3 实测 |
 | 2 | 用户回「合并」 | 用户 | 一句话 | 指令到达 |
 | 3 | 合并预演 + merge | 执行者 | `git merge-tree --write-tree --name-only feat/cloudy-gap-batch main`（实测见 §7）→ `git merge --no-ff feat/cloudy-gap-batch` | merge commit；无冲突或有解的 CHANGELOG 冲突（§7） |
 | 4 | 合并后门禁（全部 exit 0） | 执行者 | `node bin/100x.mjs validate --prose`；`node --test test/lib-mentions.test.mjs test/readme-links.test.mjs test/skill-lists.test.mjs`；`npm run test:fast`；`npx eslint . --ignore-pattern '.worktrees/**'` | 门禁数字与 §5 一致（test:fast 1350/1295/0 或 main 前进后的等价数） |
