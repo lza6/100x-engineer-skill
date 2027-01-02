@@ -42,7 +42,7 @@
   6. `5ccd18c` feat(shots): a weak contrast finding read from the screenshot's pixels（B-P2-3：用户拍板 L2 代码批）
   7. 本次更新本文件的 commit（见 `git log`；只改本文件）
 - 撰写日期：2027-01-01（B-P2-3 批与最终版更新：2027-01-02）
-- 状态：**等待合并指令**（不 push、不 merge；用户明确「等我指令我会叫你合并进主分支」）
+- 状态：**已合并**（2027-01-02，merge commit `42e8881`，父 `7cf901b` + `7277171`）；verify 重跑 `a060506`；origin/main 与 gh-pages 已推，worktree 与分支已清理；合并记录见 §6 末
 
 ## 2. 背景与验收范围
 
@@ -72,10 +72,10 @@
 | 8 | Critic 独立审查 | 只读子代理第 1 轮 Request Changes（1 MAJOR + 3 MINOR + 5 NOTE）→ 修复 → 复验 **Approve** | **DONE** | §5 Critic 节 |
 | 9 | 收尾回归 | 定向测试 + test:fast 全量 ×2 + validate --prose + verify status + eslint | **DONE**（1217 / 1164 pass / 0 fail / 53 skip 两次） | §5 |
 | 10 | 对接合并文档 | 10 章 + §0 摘要（本文件，含完整计划） | **DONE** | 本文件 |
-| 11 | **合并进 main** | `git merge --no-ff feat/demolab-p2-batches`（用户下指令后执行） | **PENDING（等用户指令）** | §6 步骤 |
-| 12 | 合并后门禁复跑 | validate --prose / 定向测试 / verify status / plugin --check / harnesses --check | **PENDING（合并时）** | §6 步骤 3 |
-| 13 | 合并后留痕 | workflow_status.md 合并记录 + 状态文件标已合并 + 删 worktree/分支 | **PENDING（合并时）** | §6 步骤 4–5 |
-| 14 | 站点重建（如需要） | docs/install 是站点内容源 → `cd site && npm ci && npm run build && node scripts/verify-static.mjs` + gh-pages | **PENDING（合并后按需）** | §9 |
+| 11 | **合并进 main** | `git merge --no-ff feat/demolab-p2-batches`（用户下指令后执行） | **DONE**（2027-01-02，`42e8881`；3 冲突：matrix imports + 两台账） | §6 步骤 + 合并记录 |
+| 12 | 合并后门禁复跑 | validate --prose / 定向测试 / verify status / plugin --check / harnesses --check | **DONE**（定向 150 测、validate --prose、eslint、plugin --check、verify status 0 stale、test:fast 1305/1250/0） | §6 步骤 3 + 合并记录 |
+| 13 | 合并后留痕 | workflow_status.md 合并记录 + 状态文件标已合并 + 删 worktree/分支 | **DONE**（workflow_status + audit-history + 状态文件已标；worktree 与分支已删） | §6 步骤 4–5 + 合并记录 |
+| 14 | 站点重建（如需要） | docs/install 是站点内容源 → `cd site && npm ci && npm run build && node scripts/verify-static.mjs` + gh-pages | **DONE**（site build + verify-static ok；gh-pages `620a71c`，verify-online 59/59） | §9 + 合并记录 |
 | 15 | 发版前复核 | 用各平台 CLI `--help` 复核 4 条渠道命令 + AGY schema（下次发版时，不在本分支） | **PENDING（发版时）** | §10 |
 | 16 | B-P2-3 L2 代码批 | shots 像素对比度 weak 检查：lib/pixel-contrast.mjs（PNG 解码 + WCAG 采样）+ page-checks.collectContrastBoxes + matrix 接线 + 文案 + 测试 + verify 行 | **DONE**（`5ccd18c`；Critic 第 2 轮见 §5） | §5 B-P2-3 节 |
 
@@ -250,6 +250,21 @@ git worktree remove .worktrees/feat-demolab-p2-batches
 git branch -d feat/demolab-p2-batches
 git worktree list   # 确认已删
 ```
+
+**合并记录（2027-01-02 执行）**：
+
+- 预演复跑（main @ `7cf901b`，比 §7 预演点 `defaab22` 又前进多笔：codex-security-gap-batch、hatchet-gap-batch、rules-sync、bloodbrowser-gap-batch、bloodwright-engine 各合并与收尾）：`git merge-tree --write-tree --name-only feat/demolab-p2-batches main` → 3 个冲突文件（`lib/matrix.mjs`、`verify/history.tsv`、`verify/ledger.tsv`）。
+- 冲突解决：
+  - `lib/matrix.mjs` import 块（唯一代码冲突）：main 的 bloodwright 合并把 `import { INSTALL_HINT, resolvePlaywright } from './playwright.mjs'` 改成 `import { INSTALL_HINT } from './playwright.mjs'` + `import { resolveEngine } from './engine.mjs'`（runMatrix 走 resolveEngine）；分支把 page-checks import 加上 `collectContrastBoxes` 并新增 `./pixel-contrast.mjs` 的 `contrastFindings, decodePng` → 合并为四条 import（`collectChecks, collectContrastBoxes, collectStrings` / `contrastFindings, decodePng` / `INSTALL_HINT` / `resolveEngine`，无 `resolvePlaywright` 残留）。其余 hunk 自动合并（分支 shootViewport 的 contrast 接线 + main runMatrix 的 resolveEngine 并存）。
+  - `verify/ledger.tsv`（1 块）：取 main 全量 120 行 + 追加分支新行 `contrast-on-pixels` → 121 行。
+  - `verify/history.tsv`（1 块）：按时间戳归并（main 248 行 + 分支 20 行 = 268 行，零同刻冲突，各侧内部顺序保持）。
+- `git merge --no-ff feat/demolab-p2-batches` → merge commit **`42e8881`**（父 `7cf901b` + `7277171`；20 文件 +1589/−11）。
+- verify 重跑（合并树 5 行 stale）：`brief-boundary`、`brief-markers`、`finding-detail-own`、`brief-forged-mark`、`triage-id-case`（covers 含 `lib/review.mjs`：rubric 新增第 9 条 Template tells 12 项）→ 5 行 `verify run` pass + `verify sync` → commit **`a060506`** → `verify status` exit 0（115 holds + 6 waived，0 stale，含新行 `contrast-on-pixels`）。
+- 合并后门禁：定向 150 测（pixel-contrast / manifest-versions / matrix 31 真浏览器 / review / trust / rounds / startup-modules / help / context-budget）全绿；`validate` + `validate --prose` ok；`eslint . --ignore-pattern '.worktrees/**'` exit 0；`build-claude-plugin --check` ok；site `npm run build` + `verify-static` ok；全量 `npm run test:fast` **1305 tests / 1250 pass / 0 fail / 55 skipped**（167 s）。
+- 推送：`git push origin main` → `7cf901b..a060506`。
+- 站点：gh-pages `4bf063f`→**`620a71c`**；`verify-online` **59/59**。
+- 清理：worktree `.worktrees/feat-demolab-p2-batches` 已删（两个 junction 随 worktree 移除，主 checkout 的 node_modules / site/node_modules 完好）；分支 `feat/demolab-p2-batches` 已删（was `7277171`）。
+- 未发版（main 仍 0.2.3；本分支未改 CHANGELOG）。
 
 ## 7. 冲突预判
 
