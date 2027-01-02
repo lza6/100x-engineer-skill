@@ -3,7 +3,7 @@
 > 分支：`feat/ladybird-gap-batch`
 > Worktree：`C:\Users\<name>\Desktop\100x\100x-engineer-skill\.worktrees\feat-ladybird-gap-batch`
 > 基线：`main` @ `aac4738`（2027-01-02）
-> 分支提交（`aac4738..HEAD`）：`7d17cad`（feat: commit-lint）→ `8540de8`（feat: check + 文档对齐）→（本文档）
+> 分支提交（`aac4738..HEAD`）：`7d17cad`（feat: commit-lint）→ `8540de8`（feat: check + 文档对齐）→ `f279feb`（本文档）→ `83504b5`（Critic 修复）→ `7794d87`（文档回填）→（最终统计补记 commit）
 > 写入日期：2027-01-02
 > 状态：**等待合并指令**（本地验收通过；未 push、未合 main）
 
@@ -58,7 +58,7 @@
 
 - 仓库：`100x-engineer-skill`（主工作区 `C:\Users\<name>\Desktop\100x\100x-engineer-skill`；worktree `.worktrees/feat-ladybird-gap-batch`）
 - 分支：`feat/ladybird-gap-batch`；基线（merge-base）：`main` @ `aac4738`（2027-01-02，`merge: 合入 feat/pack-smoke（npm pack 发版包冒烟脚本）`）
-- 分支 commit：`7d17cad feat: 提交信息本地检查脚本 commit-lint 与 CONTRIBUTING 提交规范`；`8540de8 feat: 本地门禁一条命令 npm run check 与 CI 描述修正`；本文档 commit 随分支提交（`docs: feat/ladybird-gap-batch 对接合并文档`）
+- 分支 commit：`7d17cad feat: 提交信息本地检查脚本 commit-lint 与 CONTRIBUTING 提交规范`；`8540de8 feat: 本地门禁一条命令 npm run check 与 CI 描述修正`；`f279feb docs: feat/ladybird-gap-batch 对接合并文档`；`83504b5 fix: 按 Critic 六条 MINOR 修 check 与 commit-lint 的边界`；`7794d87 docs: 对接合并文档回填 Critic 修复与复验证据`；最终统计补记 commit 随分支提交
 - 撰写日期：2027-01-02；状态：**等待合并指令**
 - 来源（Phase A 状态文件）：`Ladybird参考的结果计划指南.md` §5.1（B-P2-1、B-P2-2）与 §6.3 端到端计划；参考仓库 `LadybirdBrowser/ladybird` @ `e8606f2b`（`Meta/lint-commit.sh`、`lint-commits.yml`、`Meta/lint-ci.sh` 的设计，零代码复制）
 
@@ -77,11 +77,12 @@
 
 ## 3. 改动总览
 
-- `git diff --shortstat aac4738..83504b5`：**13 files changed, 753 insertions(+), 12 deletions(-)**（4 个 commit：2 feat + 本文档 `f279feb` + Critic 修复 `83504b5`；本文档的本次修订 commit 另计）。
+- `git diff --shortstat aac4738..HEAD`（HEAD=`7794d87`，5 个 commit；最终统计补记 commit 略增本文档）：**13 files changed, 759 insertions(+), 12 deletions(-)**（2 feat + 本文档 2 次 + Critic 修复 1 次）。
 - commit 1 `7d17cad`（6 文件 +212）：新增 `scripts/commit-lint.mjs`（88 行）、`test/commit-lint.test.mjs`（88 行）；修改 `package.json`（+`commit-lint` script）、`CONTRIBUTING.md` / `CONTRIBUTING.en.md`（各 +18：新「提交信息」节）、`CHANGELOG.md`（+1 条）。
 - commit 2 `8540de8`（10 文件 +243 −12）：新增 `scripts/check.mjs`、`test/check.test.mjs`；修改 `package.json`（+`check` script）、`CONTRIBUTING.md` / `CONTRIBUTING.en.md`（pre-PR 块改 `npm run check` + CI 矩阵句修正，各 9 行变）、`docs/contributing.md` / `docs/contributing.en.md`（:24 各 1 行）、`.github/pull_request_template.md` / `.en.md`（各 1 行）、`CHANGELOG.md`（+1 条）。
 - commit 3 `f279feb`（本文档，1 文件 +243）：`分支对接合并/feat-ladybird-gap-batch对接合并文档.md`。
 - commit 4 `83504b5`（Critic 修复，7 文件 +88 −33）：`scripts/check.mjs`（终 124 行）、`scripts/commit-lint.mjs`（终 88 行）、`test/check.test.mjs`（终 156 行）、`test/commit-lint.test.mjs`（终 88 行）、`CONTRIBUTING(.en).md`、`CHANGELOG.md`；逐条内容见 §5 Critic 段。
+- commit 5 `7794d87`（本文档修订，1 文件 +30 −24）：§3/§4/§5/§10/附录按 Critic 修复轮更新（19 测、修后全量、Critic 两轮、新钩子命令、解析范围）。
 - 按领域：新增 5 个文件（2 脚本 + 2 测试 + 1 对接文档）；文档 7 文件（CONTRIBUTING ×2、docs/contributing ×2、PR 模板 ×2、CHANGELOG）；配置 1 文件（package.json 加 2 个 npm script）。无删除文件；无 lib/、bin/、workflow、skills/、site/ 改动。
 
 ## 4. 行为变更面
