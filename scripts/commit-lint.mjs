@@ -13,7 +13,7 @@
 // reads the message file.
 //
 // Exit 0: the message passes. Exit 1: it breaks the convention; one line per problem on stderr. Exit 3: bad usage.
-// The file is self-contained: copied to .git/hooks/commit-msg it runs with no import of its own.
+// The file imports only node: builtins, so copied to .git/hooks/commit-msg it runs on its own.
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -49,7 +49,7 @@ export function lintMessage(text) {
   if (!match) problems.push(`the subject must be "<type>: <subject>" or "<type>(<scope>): <subject>", types: ${TYPES.join(', ')}; got "${subject}"`);
   else if (!TYPES.includes(match[1])) problems.push(`"${match[1]}" is not a type; the types are ${TYPES.join(', ')}`);
   if (/[.。]$/.test(subject)) problems.push('the subject ends with a period; drop it');
-  if (lines.length > 1 && lines[1] !== '') problems.push('line 2 must be empty: one blank line separates the subject from the body');
+  if (lines.length > 1 && lines[1].trim() !== '') problems.push('line 2 must be empty: one blank line separates the subject from the body');
   return problems;
 }
 
@@ -57,12 +57,12 @@ export const USAGE = [
   'Usage: node scripts/commit-lint.mjs <commit message file>',
   '       node scripts/commit-lint.mjs --stdin',
   '  Lint a commit message against the convention in CONTRIBUTING.md (提交信息).',
-  '  A commit-msg hook: cp scripts/commit-lint.mjs .git/hooks/commit-msg && chmod +x .git/hooks/commit-msg',
+  '  A commit-msg hook: cp scripts/commit-lint.mjs "$(git rev-parse --git-path hooks/commit-msg)" && chmod +x "$(git rev-parse --git-path hooks/commit-msg)"',
   'Exit 0: the message passes. Exit 1: it breaks the convention. Exit 3: bad usage.',
 ].join('\n');
 
 function main(args) {
-  if (args.includes('--help') || args.includes('-h')) {
+  if (args.length === 1 && (args[0] === '--help' || args[0] === '-h')) {
     console.log(USAGE);
     return 0;
   }

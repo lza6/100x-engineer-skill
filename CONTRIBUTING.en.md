@@ -59,10 +59,10 @@ The subject is one sentence that says what changed, prefixed with an English typ
 
 The types are `feat`, `fix`, `docs`, `refactor`, `test`, `chore`, `perf`, `ci`, `merge` and `verify`. `merge` is for branch merges, `verify` for ledger and red rows. The subject does not end with a period, and a body is separated from the subject by one blank line. Messages git writes itself (`Merge …`, `Revert "…"`) and the `fixup!`, `squash!` and `amend!` prefixes are not checked. A new type changes `TYPES` in `scripts/commit-lint.mjs` and `test/commit-lint.test.mjs` together.
 
-The check runs at commit time: copy the script to your commit-msg hook (`--no-verify` skips it).
+The check runs at commit time: copy the script to your commit-msg hook (`--no-verify` skips it; `git rev-parse --git-path` makes the command work inside a worktree too).
 
 ```bash
-cp scripts/commit-lint.mjs .git/hooks/commit-msg && chmod +x .git/hooks/commit-msg
+cp scripts/commit-lint.mjs "$(git rev-parse --git-path hooks/commit-msg)" && chmod +x "$(git rev-parse --git-path hooks/commit-msg)"
 ```
 
 Run it once by hand with `node scripts/commit-lint.mjs <message file>`, or `--stdin` to read the message from stdin.

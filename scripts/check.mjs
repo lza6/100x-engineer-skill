@@ -8,10 +8,12 @@
 //
 // Each gate is the same command the workflow runs, and this file judges nothing itself. actionlint, Scorecard and
 // CodeRabbit are not gates here: they download tools or run on GitHub only. The step list mirrors ci.yml;
-// test/check.test.mjs fails when the workflow grows a gate and this list does not.
+// test/check.test.mjs fails when the workflow grows a gate and this list does not. The linter runs from
+// node_modules and says to run npm install when it is not there.
 //
 // Exit 0: every gate passed. Exit 1: one failed. Exit 3: bad usage.
 import { spawnSync } from 'node:child_process';
+import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { rowOf } from './trust.mjs';
@@ -26,13 +28,14 @@ export const STEPS = [
   { name: 'stamp-skills', file: 'scripts/stamp-skills.mjs', args: ['--check'] },
   { name: 'claude-plugin', file: 'scripts/build-claude-plugin.mjs', args: ['--check'] },
   { name: 'readme-diagrams', file: 'scripts/readme-diagrams.mjs', args: [], diff: 'docs/img/diagrams' },
-  { name: 'lint', file: 'node_modules/eslint/bin/eslint.js', args: ['.'] },
+  { name: 'lint', file: 'node_modules/eslint/bin/eslint.js', args: ['.'], hint: 'eslint is not installed: run npm install first' },
   { name: 'skill-lint', file: 'scripts/skill-lint.mjs', args: [] },
 ];
 
 const lastLineOf = (text) => String(text ?? '').split('\n').map((line) => line.trim()).filter(Boolean).at(-1) ?? '';
 
-// Pure. The one line that sums up a gate that ran: for test-fast the counts node printed, otherwise the last line.
+// Pure. The one line that sums up a gate that ran: for test-fast the counts node printed (null when it printed no
+// counts, a crash before the summary), otherwise the last line.
 export function summarize(name, stdout) {
   const lines = String(stdout ?? '').split('\n').map((line) => line.trim()).filter(Boolean);
   if (name === 'test-fast') {
@@ -44,6 +47,7 @@ export function summarize(name, stdout) {
     const pass = count('pass');
     const fail = count('fail');
     if (tests !== null && pass !== null && fail !== null) return `${tests} tests, ${pass} pass, ${fail} fail, ${count('skipped') ?? 0} skipped`;
+    return null;
   }
   return lines.at(-1) ?? 'exit 0';
 }
@@ -56,19 +60,22 @@ export function headlineOf(rows) {
 
 export function runSteps(steps, { spawn = spawnSync, node = process.execPath, cwd = ROOT, env = process.env } = {}) {
   return steps.map((step) => {
-    const run = spawn(node, [path.join(cwd, step.file), ...step.args], { cwd, env, encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 });
+    const script = path.join(cwd, step.file);
+    if (step.hint && !fs.existsSync(script)) return { name: step.name, state: 'fail', line: `could not start: ${step.hint}`, full: '' };
+    const run = spawn(node, [script, ...step.args], { cwd, env, encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 });
     const full = `${String(run.stdout ?? '')}${String(run.stderr ?? '')}`.trimEnd();
     if (run.error) return { name: step.name, state: 'fail', line: `could not start: ${run.error.message}`, full };
     if (run.status !== 0) {
-      const line = step.name === 'test-fast' ? summarize(step.name, run.stdout) : lastLineOf(run.stderr) || lastLineOf(run.stdout) || `exit ${run.status}`;
+      const line = (step.name === 'test-fast' ? summarize(step.name, run.stdout) : null) || lastLineOf(run.stderr) || lastLineOf(run.stdout) || `exit ${run.status}`;
       return { name: step.name, state: 'fail', line, full };
     }
     if (step.diff) {
       const diff = spawn('git', ['diff', '--exit-code', '--', step.diff], { cwd, env, encoding: 'utf8' });
       if (diff.error) return { name: step.name, state: 'fail', line: `git diff could not start: ${diff.error.message}`, full };
-      if (diff.status !== 0) return { name: step.name, state: 'fail', line: `${step.diff} changed: the files the step wrote need a commit`, full: `${full}\n${String(diff.stdout ?? '')}`.trimEnd() };
+      if (diff.status === 1) return { name: step.name, state: 'fail', line: `${step.diff} changed: the files the step wrote need a commit`, full: `${full}\n${String(diff.stdout ?? '')}`.trimEnd() };
+      if (diff.status !== 0) return { name: step.name, state: 'fail', line: `git diff failed: ${lastLineOf(diff.stderr) || `exit ${diff.status}`}`, full };
     }
-    return { name: step.name, state: 'pass', line: summarize(step.name, run.stdout), full };
+    return { name: step.name, state: 'pass', line: summarize(step.name, run.stdout) ?? (lastLineOf(run.stdout) || 'exit 0'), full };
   });
 }
 

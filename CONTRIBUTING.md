@@ -59,10 +59,10 @@ npm run check  # the gates CI runs: fast tests, validator, linter, skill-lint an
 
 类型有：`feat`、`fix`、`docs`、`refactor`、`test`、`chore`、`perf`、`ci`、`merge`、`verify`。`merge` 用于合入分支，`verify` 用于性质台账与 red 行。主题不以句号结尾；有正文时，主题后空一行。git 自己写的提交（`Merge …`、`Revert "…"`）与 `fixup!`、`squash!`、`amend!` 前缀不检查。新类型要同时改 `scripts/commit-lint.mjs` 的 `TYPES` 和 `test/commit-lint.test.mjs`。
 
-提交时就能检查：把脚本拷成你的 commit-msg 钩子（`--no-verify` 可以跳过它）。
+提交时就能检查：把脚本拷成你的 commit-msg 钩子（`--no-verify` 可以跳过它；`git rev-parse --git-path` 让这条命令在 worktree 里也有效）。
 
 ```bash
-cp scripts/commit-lint.mjs .git/hooks/commit-msg && chmod +x .git/hooks/commit-msg
+cp scripts/commit-lint.mjs "$(git rev-parse --git-path hooks/commit-msg)" && chmod +x "$(git rev-parse --git-path hooks/commit-msg)"
 ```
 
 单独跑一次：`node scripts/commit-lint.mjs <消息文件>`；`--stdin` 读标准输入。

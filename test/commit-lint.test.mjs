@@ -46,6 +46,7 @@ test('a subject that ends with a period or 。 fails', () => {
 
 test('a body must be separated from the subject by one empty line', () => {
   assert.deepEqual(lintMessage('docs: x\n\n正文第一行\n第二行'), []);
+  assert.deepEqual(lintMessage('docs: x\n \nbody'), []);
   assert.match(lintMessage('docs: x\n正文直接跟上')[0], /line 2 must be empty/);
 });
 
@@ -78,6 +79,7 @@ test('the CLI lints a message file or stdin, and answers usage errors with 3', (
   const help = runCli(['--help']);
   assert.equal(help.status, 0);
   assert.match(help.stdout, /Usage: node scripts\/commit-lint\.mjs/);
+  assert.equal(runCli(['--help', 'junk']).status, 3);
   assert.equal(runCli([]).status, 3);
   assert.equal(runCli(['--nope']).status, 3);
   const missing = runCli([path.join(dir, 'missing.txt')]);
