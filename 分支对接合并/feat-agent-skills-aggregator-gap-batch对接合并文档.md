@@ -5,7 +5,7 @@
 > 基线：`main` @ `c4ed58f`（2027-01-02；`merge: 合入 feat/cursor-plugins-gap-batch`）
 > 分支提交（`c4ed58f..HEAD`）：`294d2e2`（validate 描述重叠门）→ `005ec95`（skill-lint 两条规则）→ `7f33a10`（install 副本五态 + `--update`）→ `7d91cd5`（docs/CHANGELOG）→ `65de446`（verify 台账重跑+sync）→ `b55e229`（Critic 第 1 轮修复）→ `02d7131`（verify 重同步）→ `7661d26`（Critic 第 2 轮小修：副本记录 area、docs/install）→ `3f5de2f`（verify 重同步）→ 本文档（本提交）
 > 写入日期：2027-01-02
-> 状态：**等待合并指令**（未合 main、未 push）
+> 状态：**已合并**（2027-01-02，merge commit `5fd41bb`，父 `85879ab` + `6611d4c`）；origin/main 与 gh-pages 已推，worktree 与分支已清理；合并记录见 §6 末
 
 ---
 
@@ -47,7 +47,7 @@
   - `7661d26` `fix: Critic 第 2 轮小修——副本记录 area 供 doctor 定位，docs/install 补 --update`
   - `3f5de2f` `verify: Critic 第 2 轮小修后 lifecycle 13 行在 WSL 重跑并 sync`
   - 本提交 `docs(handoff): add the feat/agent-skills-aggregator-gap-batch merge document`
-- 撰写日期：2027-01-02；状态：等待合并指令（未合 main、未 push）
+- 撰写日期：2027-01-02；状态：**已合并**（2027-01-02，merge commit `5fd41bb`；见 §6 合并记录）
 
 ## 2. 背景与验收范围
 
@@ -206,6 +206,18 @@ git branch -d feat/agent-skills-aggregator-gap-batch
 
 - 合并后按仓库惯例：在 `workflow_status.md` / `.agent/memory/audit-history.md` 留一节（merge sha、门禁数字）并提交；本文档状态行改「已合并」。
 - 冲突解决：见 §7。若 main 在合并前又前进，重跑一次 `merge-tree`。
+
+**合并记录（2027-01-02 执行）**：
+
+- 预演复跑（main @ `85879ab`，与 §7 预演点一致）：`git merge-tree --write-tree --name-only feat/agent-skills-aggregator-gap-batch main` → **exit 0，零冲突**。
+- `git merge --no-ff feat/agent-skills-aggregator-gap-batch` → merge commit **`5fd41bb`**（父 `85879ab` + `6611d4c`；28 文件 +1569/−164，含本文档；CHANGELOG 自动合并，双方条目都在）。
+- 合并后 `verify status` 直接 exit 0（115 holds + 6 waived，0 stale）。
+- 合并后门禁：定向 171 测（copy-update / description-overlap / trust-skill-lint / validate / doctor / harness-adaptation / install / install-npx / cli-docs-claims / check / commit-lint / help / startup-modules）171/166 pass / 0 fail；`validate` + `validate --prose` ok；`eslint . --ignore-pattern '.worktrees/**'` exit 0；`build-claude-plugin --check` ok；`harnesses-docs --check` ok；site build + `verify-static` ok；全量 `npm run test:fast` **1348 tests / 1293 pass / 0 fail / 55 skipped**（205 s）。
+- 合并执行者复审：独立只读 Critic 子代理（Explore）审 `c4ed58f..02d7131` → **Approve**（无阻塞；其两条文档/注释口径小项已由作者第 2 轮 `7661d26` 与最终文档闭环）。
+- 推送：`git push origin main` → `85879ab..5fd41bb`（合并；两笔文档提交同推）。
+- 站点：gh-pages `141244e`→**`d3efcca`**；`verify-online` **59/59**。
+- 清理：worktree `.worktrees/feat-agent-skills-aggregator-gap-batch`（node_modules junction 先拆）已删，主树 node_modules 完好；分支已删（was `6611d4c`）；两个孤儿 rehearsal worktree（`.worktrees/base-5516b50`、`%TEMP%/rehearse-hatchet-gap`，均干净）已删。
+- 未发版（main 仍 0.2.3）。
 
 ## 7. 冲突预判
 
