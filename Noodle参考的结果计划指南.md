@@ -1,10 +1,10 @@
 # Noodle 参考的结果计划指南
 
 > 《单仓库参考对标、差距审计与渐进改造工作流（最终优化版 v2）》Phase A 唯一状态源 + Phase B 实施记录。
-> 主项目：`100x-engineer-skill` v0.2.3（MIT，Node ≥22；Phase A 时 `main` @ `aac4738`，分支基线 `main` @ `5a4fc9f`）— `C:\Users\Administrator.DESKTOP-EGNE9ND\Desktop\100x\100x-engineer-skill`
+> 主项目：`100x-engineer-skill` v0.2.3（MIT，Node ≥22；Phase A 时 `main` @ `aac4738`，分支基线 `main` @ `5a4fc9f`）— `C:\Users\<name>\Desktop\100x\100x-engineer-skill`
 > 参考仓库：`https://github.com/poteto/noodle` @ `main` `82d2921c52370f23f29086de81ccfb600939c037`（2026-03-19 00:41:03 -0700，「feat(skills): Add make-interfaces-feel-better skill」，`v0.1.5`，MIT，© 2026 Lauren Tan）
-> 临时克隆目录：`C:\Users\Administrator.DESKTOP-EGNE9ND\AppData\Local\Temp\ref-repo-audit-noodle-20270102-014758`（**完整克隆**，`git rev-parse --is-shallow-repository` = `false`；克隆时间 2027-01-02 01:47:58 +0800；1412 个提交全史在盘）
-> 阶段：Phase A DONE → B0 已裁决（2027-01-02）→ **Phase B DONE：分支 `feat/noodle-skill-trigger-eval`（worktree `.worktrees/feat-noodle-skill-trigger-eval`）→ 等用户合并指令** · 本文件不含密码、令牌、密钥、Cookie 或个人信息 · main 工作树源码零改动，Phase B 改动全部在分支上
+> 临时克隆目录：`C:\Users\<name>\AppData\Local\Temp\ref-repo-audit-noodle-20270102-014758`（**完整克隆**，`git rev-parse --is-shallow-repository` = `false`；克隆时间 2027-01-02 01:47:58 +0800；1412 个提交全史在盘）
+> 阶段：Phase A DONE → B0 已裁决（2027-01-02）→ **Phase B DONE：分支 `feat/noodle-skill-trigger-eval`（worktree `.worktrees/feat-noodle-skill-trigger-eval`）→ 已合并（2027-01-02，merge `58a89bc`，父 `262f0a4` + `35586bf`；gh-pages 不重建；worktree 与分支已清理）** · 本文件不含密码、令牌、密钥、Cookie 或个人信息 · main 工作树源码零改动，Phase B 改动全部在分支上
 
 ---
 
@@ -13,17 +13,17 @@
 ## Task Contract
 
 - 原始目标：以参考仓库 `https://github.com/poteto/noodle` 对标主项目 `100x-engineer-skill`，完成 Phase A（主项目自动识别、参考仓库全量扫描与模块评分、亮点提炼、差距审计、Red Team、P0→P2 路线图与端到端计划）；只分析不编码，得到用户明确批准前不进入 Phase B。
-- 主项目路径：`C:\Users\Administrator.DESKTOP-EGNE9ND\Desktop\100x\100x-engineer-skill`
+- 主项目路径：`C:\Users\<name>\Desktop\100x\100x-engineer-skill`
   - 判断依据：当前工作目录 = `git rev-parse --show-toplevel` = 该路径；`package.json` `name=100x-engineer-skill` `version=0.2.3` `bin.100x=bin/100x.mjs` `engines.node>=22` `license=MIT`；分支 `main` @ `aac4738`（`merge: 合入 feat/pack-smoke`）。
 - 参考仓库 URL：`https://github.com/poteto/noodle`
 - 参考仓库分支/Commit：`main` @ `82d2921c52370f23f29086de81ccfb600939c037`
-- 临时克隆目录：`C:\Users\Administrator.DESKTOP-EGNE9ND\AppData\Local\Temp\ref-repo-audit-noodle-20270102-014758`
+- 临时克隆目录：`C:\Users\<name>\AppData\Local\Temp\ref-repo-audit-noodle-20270102-014758`
 - 克隆方式：完整克隆（无 `--depth`；SHALLOW=false），HEAD 快照 + 1412 提交全史；无浅克隆限制。
-- 当前阶段：`A8 DONE` → `B0 已裁决（2027-01-02）` → **Phase B DONE**（分支 `feat/noodle-skill-trigger-eval`）→ 等用户合并指令。
+- 当前阶段：`A8 DONE` → `B0 已裁决（2027-01-02）` → **Phase B DONE**（分支 `feat/noodle-skill-trigger-eval`）→ **已合并**（2027-01-02，merge `58a89bc`）。
 - B0 裁决（2027-01-02，AskUserQuestion 三问）：① B-P1-1（S-1 技能触发评测场景族）**批准全量**；② S-2（记忆整理指南）+ S-3（fixture 对照备忘）**都做**；③ 触发评测**允许真跑完整迭代闭环**（eval→改→再测，花模型额度）。
 - 当前授权：Phase B —— 在分支 `feat/noodle-skill-trigger-eval`（worktree `.worktrees/feat-noodle-skill-trigger-eval`，基线 `main` @ `5a4fc9f`）上实施已批准的 B-P1-1 / B-P2-1 / B-P2-2、本地验收、提交到该分支并写对接合并文档；不 push、不合并回 main（等用户明确指令）；不触碰其他会话的未提交文件。
 - 成功标准：S-1/S-2/S-3 落地并有实际运行证据（selftest + test + 真跑迭代）；分支提交干净（只含本分支改动）；`分支对接合并/feat-noodle-skill-trigger-eval对接合并文档.md` 10 章齐全（含 merge-tree 预演）。
-- 停止条件：分支提交与对接合并文档完成即停，等用户合并指令；无阻塞项。
+- 停止条件：已合并闭环（merge `58a89bc`，父 `262f0a4` + `35586bf`；verify 0 stale；test:fast 1328/1273/0；gh-pages 不重建；worktree 与分支已清理）；无阻塞项。
 
 ## State File Naming
 
@@ -52,7 +52,7 @@
 | B-P2-1 | 协调者 | S-2：`.agent/skills/memory-audit.md`（meditate 式记忆整理指南） | B0 | `.agent/skills/memory-audit.md` | `validate --prose` | DONE |
 | B-P2-2 | 协调者 | S-3：fixture 金样目录协议对照备忘（结论：不实施） | B0 | 本文件 §Phase B S-3 | 书面结论 | DONE |
 | B-HANDOFF | 协调者 | 对接合并文档（10 章 + merge-tree 预演） | B-P1-1/B-P2-* | `分支对接合并/feat-noodle-skill-trigger-eval对接合并文档.md` | 按 §5 验收 | DONE |
-| MERGE | 用户 | 合并指令 → merge 回 main | Phase B | - | - | PENDING（等用户） |
+| MERGE | 用户 | 合并指令 → merge 回 main | Phase B | - | - | DONE（2027-01-02，merge `58a89bc`） |
 
 ## End-to-End Plan
 
@@ -192,7 +192,7 @@
 
 ## Next Gate
 
-- 下一步动作：停在 B0 实施审批门。请求用户批准 **B-P1-1（S-1 技能触发评测场景族，L2，纯新增）**；可从 S-2/S-3 中一并指认，或指定新的参考方向。
+- 下一步动作：**已合并闭环**（2027-01-02，merge `58a89bc`，父 `262f0a4` + `35586bf`；verify 0 stale；test:fast 1328/1273/0；gh-pages 不重建；worktree 与分支已清理）。
 - 需要批准的准确范围：`evals/skill/` 目录内新增场景与指标 + README 更新（可能 +1 个离线 `test/` 文件）；不触碰 `skills/`、`lib/`、`bin/`、`site/`、`docs/settings*` 等在改文件。
 - 若阻塞：缺少「B0 批准」。未批准前可继续做的只读/零成本动作：用 14 个技能 description 写静态重叠词分析（不落盘）；继续其他参考仓库对标。
 
@@ -204,14 +204,14 @@
 
 ### 1.1 主项目识别结论与依据
 
-- 主项目 = `100x-engineer-skill` v0.2.3（当前工作目录 = git 根 = `C:\Users\Administrator.DESKTOP-EGNE9ND\Desktop\100x\100x-engineer-skill`; `package.json`: `name=100x-engineer-skill` `version=0.2.3` `bin.100x=bin/100x.mjs` `engines.node>=22` `license=MIT`）。分支 `main` @ `aac4738`（`merge: 合入 feat/pack-smoke`）。置信度：DIRECT。
+- 主项目 = `100x-engineer-skill` v0.2.3（当前工作目录 = git 根 = `C:\Users\<name>\Desktop\100x\100x-engineer-skill`; `package.json`: `name=100x-engineer-skill` `version=0.2.3` `bin.100x=bin/100x.mjs` `engines.node>=22` `license=MIT`）。分支 `main` @ `aac4738`（`merge: 合入 feat/pack-smoke`）。置信度：DIRECT。
 - 形态：给编程智能体用的「流程型」技能包 —— 14 个技能目录（`100x` 路由器 + 13 模式），Node ≥22 CLI（`lib/` 75 mjs + `lib/commands/` 33 命令），101 个 node:test 测试，两套评测（`evals/agentic` 结果基准 + `evals/skill` 行为骨架），`verify/ledger.tsv` 118 行属性台账，Astro 静态站（site/ 36 文件），Claude 插件（plugins/100x/ 74 文件）、DSH 插件、stdio MCP。
 
 ### 1.2 参考仓库基本信息
 
 - URL：`https://github.com/poteto/noodle`
 - 分支/Commit：`main` @ `82d2921c52370f23f29086de81ccfb600939c037`；commit 时间 2026-03-19 00:41:03 -0700；主题「feat(skills): Add make-interfaces-feel-better skill」。
-- 临时克隆目录：`C:\Users\Administrator.DESKTOP-EGNE9ND\AppData\Local\Temp\ref-repo-audit-noodle-20270102-014758`
+- 临时克隆目录：`C:\Users\<name>\AppData\Local\Temp\ref-repo-audit-noodle-20270102-014758`
 - 克隆：**完整克隆**（非浅克隆，SHALLOW=false），克隆时间 2027-01-02 01:47:58 +0800；1412 提交全史在盘，无浅克隆限制。
 - 许可证：MIT（© 2026 Lauren Tan）。第三方依赖：Go 模块（cobra、charmbracelet/log、fsnotify、gorilla/websocket、superfly/sprites-go、yaml.v3、BurntSushi/toml）+ pnpm workspace（ui/docs/e2e，含 VitePress、React、TanStack、Vite、Vitest、Playwright 等）。复用限制：MIT 兼容，但本报告仍只取设计思想不搬代码。
 
@@ -485,7 +485,7 @@
 | 3 | B-P2-1 (S-2) | DONE | `.agent/skills/memory-audit.md` | B0 | L1 | `node bin/100x.mjs validate --prose` 绿 | 删文件 / revert |
 | 4 | B-P2-2 (S-3) | DONE | fixture 对照备忘（不实施） | B0 | L1 | 本节书面结论 | - |
 | 5 | B-HANDOFF | DONE | 对接合并文档（10 章 + merge-tree 预演） | 2/3/4 | L1 | `分支对接合并/feat-noodle-skill-trigger-eval对接合并文档.md` | - |
-| 6 | MERGE | **PENDING（等用户）** | 用户发令后 merge 回 main + 删 worktree/分支 | 5 | - | 合并步骤见对接文档 §6；merge-tree 预演见 §7 | `git revert -m 1 <merge-sha>` |
+| 6 | MERGE | **DONE**（2027-01-02，merge `58a89bc`） | 已 merge 回 main + 删 worktree/分支 | 5 | - | 对接文档 §6 合并记录 | `git revert -m 1 58a89bc` |
 | 7 | 复测/观察（可选） | 不阻塞 | 以后要复跑：`node evals/skill/run.mjs --triggers --runner claude --out <dir>`（约 $4-6/34 场景，需额度批准） | 6 | - | - | - |
 
 ### 下一步怎么做（逐步）

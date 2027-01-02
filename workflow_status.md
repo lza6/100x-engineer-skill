@@ -636,3 +636,19 @@
 | 清理 | worktree `.worktrees/feat-ladybird-gap-batch` 已删（node_modules junction 先拆，主树 node_modules 完好）；分支已删（was `8e2fd31`） | `git worktree list` |
 | 发布 | 未发版 0.2.3 | 对接文档 §9 |
 | 留痕 | 对接文档标已合并 + §6 合并记录；状态文件 `Ladybird参考的结果计划指南.md` 补「已合并」（未跟踪）；audit-history 同轮一节 | 本提交 |
+
+
+---
+
+# workflow_status.md — 合并 feat/noodle-skill-trigger-eval（2027-01-02）
+
+| 项 | 状态 | 证据 |
+|---|---|---|
+| 预演 + 合并 | merge-tree 对 main `262f0a4` **exit 0 零冲突**；首轮 `git merge` 被 ort 拒（分支把 `Noodle参考的结果计划指南.md` 从「未跟踪」带成 tracked，主 checkout 有同名旧版未跟踪 405 行）→ 备份并删旧文件后重跑成功 → merge `58a89bc`（父 `262f0a4` + `35586bf`；9 文件 +1103/−1） | 该 commit |
+| 守卫修正 | 状态文件入库后 `no-personal-paths` 命中 6 处真实用户目录 → 改 `C:\Users\<name>` 占位；修后 16/16 | 状态文件提交 |
+| 合并后 verify | `verify status` 直接 exit 0（115 holds + 6 waived，0 stale） | 本轮输出 |
+| 合并后门禁 | `evals/skill/run.mjs --selftest` → selftest ok；`test/skill-eval.test.mjs` 4/4；validate + --prose ok；plugin --check ok；harnesses --check ok；eslint（--ignore-pattern `.worktrees/**`）0；test:fast **1328 tests / 1273 pass / 0 fail / 55 skip** | 本轮输出 |
+| 站点 | 改动文件不进站点源 → gh-pages 不重建（保持 `141244e`） | 本轮判断 |
+| 清理 | worktree `.worktrees/feat-noodle-skill-trigger-eval` 已删（junction 先拆）；分支已删（was `35586bf`） | `git worktree list` |
+| 发布 | 未发版 0.2.3 | 对接文档 §9 |
+| 留痕 | 对接文档标已合并 + §6 合并记录；状态文件 `Noodle参考的结果计划指南.md`（本轮起 tracked）标「已合并」；audit-history 同轮一节 | 本提交 |

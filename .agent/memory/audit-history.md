@@ -280,3 +280,14 @@
 - 站点：gh-pages `aa631dc`→`141244e` → verify-online 59/59。
 - 清理：worktree `.worktrees/feat-ladybird-gap-batch` 已删（node_modules junction 先拆，主树 node_modules 66 项完好）；分支已删（was `8e2fd31`）；未发版（0.2.3）。
 - 留痕：对接文档标已合并 + §6 合并记录；状态文件 `Ladybird参考的结果计划指南.md` 已补「已合并」。
+
+
+## 2027-01-02 · 合并 feat/noodle-skill-trigger-eval（evals/skill 触发评测 34 场景 + memory-audit 记忆整理指南）
+
+- merge `58a89bc`（父 `262f0a4` + `35586bf`；9 文件 +1103/−1，含 129 行对接文档；预演对 main `262f0a4` **exit 0 零冲突**；首轮 merge 被 ort 拒：分支把 `Noodle参考的结果计划指南.md` 从不跟踪带成 tracked，主 checkout 有同名 405 行旧版未跟踪 → 备份到临时目录并删除后重跑成功，状态文件自此入库）
+- 守卫修正：入库的状态文件含 6 处真实用户目录（`no-personal-paths` 首轮 2 fail 同因 + `test-select --run` 连带）→ 改 `C:\Users\<name>` 占位；修后 16/16。
+- 合并后 `verify status` 直接 exit 0（115 holds + 6 waived，0 stale）。
+- 合并后门禁：`evals/skill/run.mjs --selftest` selftest ok；`test/skill-eval.test.mjs` 4/4；validate + --prose ok；plugin --check ok；harnesses --check ok；eslint 0；test:fast **1328 / 1273 pass / 0 fail / 55 skip**。
+- 站点：改动文件不进站点源 → gh-pages 不重建（保持 `141244e`）。
+- 清理：worktree `.worktrees/feat-noodle-skill-trigger-eval` 已删（junction 先拆）；分支已删（was `35586bf`）；未发版（0.2.3）。
+- 留痕：对接文档标已合并 + §6 合并记录；状态文件 `Noodle参考的结果计划指南.md` 已补「已合并」。
