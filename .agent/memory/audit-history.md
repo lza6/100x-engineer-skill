@@ -314,3 +314,10 @@
 - 站点：gh-pages `141244e`→`d3efcca` → verify-online 59/59。
 - 清理：worktree `.worktrees/feat-agent-skills-aggregator-gap-batch` 已删（junction 先拆，主树 node_modules 66 项完好）；分支已删（was `6611d4c`）；孤儿 worktree `.worktrees/base-5516b50`、`%TEMP%/rehearse-hatchet-gap` 已删；未发版（0.2.3）。
 - 留痕：对接文档标已合并 + §6 合并记录；状态文件 `Agent技能聚合参考的结果计划指南.md` 已补「已合并」。
+
+## 2027-01-02 · 计划文档闭环审计（终极提示词 §10）
+
+- 报告 `reports/plan-doc-audit-2027-01-02.md`；扫描 233 个已跟踪 md（排除 archive/i18n/site/vendor/plugins/graft）+ 根目录 47 份指南（3 tracked：Agent工具链 / Compound / Noodle + 44 untracked）+ tasks/ 2 份；归档 3 目录抽查在位。
+- 结论：**0 归档 0 删除**。tasks/* 仍含未闭环（P3-101/103/104/105、ACC-110）；根目录指南为外会话产物（12-31 定界不读不改不删；本日 17 波合并的收尾只把已并分支的状态标「已合并」）；`设计品味` 复核轮版（01-01 19:26）状态文本过时（其分支 d18146e 已并入），按定界不改；今日无新增计划类文档。
+- 门禁：validate --prose ok；守卫 6/6；verify status exit 0（115 holds + 6 waived）；test:changed 结果见下。
+
