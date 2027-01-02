@@ -41,12 +41,31 @@ The linter is development only: nothing 100x runs at any time needs it, and the 
 Before you open a pull request:
 
 ```bash
-npm test                           # every test, including the browser ones
-npm run lint                       # the JavaScript against eslint.config.mjs
-node bin/100x.mjs validate --prose # skill structure, links, command names, prose
+npm test       # every test, including the browser ones
+npm run check  # the gates CI runs: fast tests, validator, linter, skill-lint and the --check scripts, one line each
 ```
 
-Then open a pull request. Keep it to one change and say how you checked it. CI runs the fast tests and the validator on Ubuntu and macOS with Node 22 and 24, and the linter on Ubuntu with Node 22.
+`npm run check` (`scripts/check.mjs`) is the local mirror of CI: it runs the same commands as the test, lint and skill-lint jobs of `.github/workflows/ci.yml`, in the same order, one line per gate; `node scripts/check.mjs --only <step>` runs one gate and prints all of its output.
+
+Then open a pull request. Keep it to one change and say how you checked it. CI runs the fast tests and the validator on Ubuntu (Node 22 and 24) and Windows (Node 22), and the linter on Ubuntu (Node 22).
+
+## Commit messages
+
+The subject is one sentence that says what changed, prefixed with an English type and an optional lowercase scope (letters, digits, dashes or commas):
+
+    feat: 新增提交信息校验脚本
+    fix(cli): 修 `100x status` 的退出码
+    docs(handoff): 补 feat/pack-smoke 的合并文档
+
+The types are `feat`, `fix`, `docs`, `refactor`, `test`, `chore`, `perf`, `ci`, `merge` and `verify`. `merge` is for branch merges, `verify` for ledger and red rows. The subject does not end with a period, and a body is separated from the subject by one blank line. Messages git writes itself (`Merge …`, `Revert "…"`) and the `fixup!`, `squash!` and `amend!` prefixes are not checked. A new type changes `TYPES` in `scripts/commit-lint.mjs` and `test/commit-lint.test.mjs` together.
+
+The check runs at commit time: copy the script to your commit-msg hook (`--no-verify` skips it; `git rev-parse --git-path` makes the command work inside a worktree too).
+
+```bash
+cp scripts/commit-lint.mjs "$(git rev-parse --git-path hooks/commit-msg)" && chmod +x "$(git rev-parse --git-path hooks/commit-msg)"
+```
+
+Run it once by hand with `node scripts/commit-lint.mjs <message file>`, or `--stdin` to read the message from stdin.
 
 ## Where things live
 
