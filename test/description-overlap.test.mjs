@@ -37,6 +37,17 @@ test('four shared words are few even at a high score, and six of sixteen words a
   assert.deepEqual(spreadOut, [], 'six shared words among sixteen is a Jaccard of 0.375, under 0.45');
 });
 
+test('the worst pair comes first and every pair is sorted by score', () => {
+  const pairs = findDescriptionOverlaps({
+    x: 'alpha bravo charlie delta echo foxtrot golf hotel india juliet',
+    y: 'alpha bravo charlie delta echo foxtrot golf hotel india juliet kilo',
+    z: 'alpha bravo charlie delta echo foxtrot golf hotel november oscar',
+  });
+  assert.ok(pairs.length >= 2);
+  for (let i = 1; i < pairs.length; i++) assert.ok(pairs[i - 1].score >= pairs[i].score, 'sorted by score');
+  assert.deepEqual([pairs[0].a, pairs[0].b], ['x', 'y'], 'the closest pair is first');
+});
+
 test('the real skills hold no overlapping pair', () => {
   const descriptions = {};
   for (const name of fs.readdirSync(path.join(ROOT, 'skills'))) {

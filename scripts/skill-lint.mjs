@@ -84,7 +84,7 @@ export function hasShellPreprocessing(line) {
     while (line[i + run] === '`') run++;
     const prev = line[i - 1] ?? '';
     const prev2 = line[i - 2] ?? '';
-    const preproc = run === 1 && prev === '!' && prev2 !== '\\' && !/[A-Za-z0-9]/.test(prev2);
+    const preproc = run === 1 && prev === '!' && prev2 !== '\\' && !/[\p{L}\p{N}]/u.test(prev2);
     let j = i + run;
     let close = -1;
     while (j < line.length) {
@@ -102,7 +102,7 @@ export function hasShellPreprocessing(line) {
       i += run;
       continue;
     }
-    if (preproc) return true;
+    if (preproc && line.slice(i + 1, close).trim()) return true;
     i = close + run;
   }
   return false;

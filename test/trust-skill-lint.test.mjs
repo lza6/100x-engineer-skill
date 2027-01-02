@@ -64,8 +64,14 @@ test('ordinary text about the same subjects is not a finding', () => {
     'sk-short and ghp_tooshort',
     '```\n!`echo hi`\n```',
     'An exclamation mark, then a backtick: ! then `code`.',
-    'Quoted as an inline example: `` !`cmd` `` runs nothing in the doc.',
+    'quoted as an inline example: `` !`cmd` `` runs nothing in the doc.',
     'An escaped \\!`cmd` stays text.',
+    'x!`cmd` after a letter is not preprocessing.',
+    'café!`cmd` is not preprocessing either.',
+    '~~~\n!`echo hi`\n~~~',
+    '```\n!`echo hi` never closes',
+    'An unterminated backtick after ! `cmd` is not a span: !`open only',
+    '!`   ` is an empty span, not a command.',
     '<!-- a note for the reader: this skill needs Node 22 -->',
   ];
   for (const line of fine) assert.deepEqual(rulesOf(line), [], line);

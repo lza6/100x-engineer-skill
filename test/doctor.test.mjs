@@ -153,7 +153,7 @@ test('a damaged install record is a warning with the fix, not a crash, in doctor
   const box = sandbox();
   assert.equal(cli(['install', '--no-bin'], { env: box.env }).code, 0);
   const manifestFile = path.join(box.home, '.100x', 'install.json');
-  for (const damaged of ['{"links":"oops"}', '{"links":["a string"]}', '{"links":[{"path":"a","target":"b","replaced":123}]}', '{"files":[{"path":"a","sha256":7}]}', '{not json']) {
+  for (const damaged of ['{"links":"oops"}', '{"links":["a string"]}', '{"links":[{"path":"a","target":"b","replaced":123}]}', '{"files":[{"path":"a","sha256":7}]}', '{"copies":"oops"}', '{"copies":[{"path":"a"}]}', '{not json']) {
     fs.writeFileSync(manifestFile, damaged);
     const result = cli(['doctor', '--json'], { cwd: box.project, env: box.env });
     const found = JSON.parse(result.out).find((c) => c.name === 'install record');
