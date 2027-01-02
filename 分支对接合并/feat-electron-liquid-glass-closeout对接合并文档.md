@@ -3,7 +3,7 @@
 > 分支：`feat/electron-liquid-glass-closeout`
 > Worktree：`C:\Users\<name>\Desktop\100x\100x-engineer-skill\.worktrees\feat-electron-liquid-glass-closeout`
 > 基线：`main` @ `59d006a`（2027-01-03，v0.2.4 发布记录提交之后）
-> 分支提交（`59d006a..HEAD`）：`<sha-1>`（docs(handoff): 对接文档）→ `<sha-2>`（docs(handoff): §7 冲突预演实测补记）
+> 分支提交（`59d006a..HEAD`）：`3beef6a`（docs(handoff): 对接文档，1 file +220）→ 本补记提交（docs(handoff): §7 预演实测 + sha 回填，见 `git log --oneline -2`）
 > 写入日期：2027-01-03
 > 状态：**等待合并指令**（文档已提交、本地验收已过；等用户说「合并」后执行 §6）
 
@@ -34,8 +34,8 @@
 - 仓库：`100x-engineer-skill`（主工作区 `C:\Users\<name>\Desktop\100x\100x-engineer-skill`；worktree `.worktrees/feat-electron-liquid-glass-closeout`）
 - 分支：`feat/electron-liquid-glass-closeout`；基线（merge-base）：`main` @ `59d006a`（`docs(audit): v0.2.4 发布记录（evidence + memory 台账 + workflow_status）`，2027-01-03）
 - 分支 commit（`59d006a..HEAD`）：
-  - `<sha-1>` `docs(handoff): feat/electron-liquid-glass-closeout 对接合并文档（ElectronLiquidGlass 零批次收尾）`
-  - `<sha-2>` `docs(handoff): §7 冲突预演实测补记（merge-tree 对 main@59d006a）`
+  - `3beef6a` `docs(handoff): feat/electron-liquid-glass-closeout 对接合并文档（ElectronLiquidGlass 零批次收尾）`（1 file, +220）
+  - 本补记提交 `docs(handoff): §7 冲突预演实测补记（merge-tree 对 main@72dd1ba，零冲突）`（只改本文档 §7 与 sha 回填）
 - 撰写日期：2027-01-03；状态：**等待合并指令**（合并不由分支作者执行，等用户明确指令）
 - 对标对象：参考仓库 `https://github.com/Meridius-Labs/electron-liquid-glass`，`main` @ `a50d96f981d5adea40c368639fccbb0a9b06ef17`（浅克隆 depth 1，33 文件 / 454 KB / npm v1.1.1 / MIT），克隆于 `%TEMP%\ref-repo-audit-electron-liquid-glass-20270102233718`
 - Phase A 状态文件：`ElectronLiquidGlass参考的结果计划指南.md`（492 行，主工作区根目录，**untracked**，沿革 47 份先例不入库；本分支未触碰）
@@ -122,7 +122,7 @@
 - 文档写毕复验：`node bin/100x.mjs validate --prose` → `validate ok. prose lint ok`（改动后再次实跑）。
 - 结构自查：`grep -c '^## ' 本文档` = 12（§0 三十秒看懂 + §1–§10 固定 10 章 + 附录 A 独立标题，见下）；`grep -n '^# ' 本文档` 命中 1（文件标题）+ 附录 A 一节。
 - 分支 diff 自查：`git status --short` 仅一行 `?? 分支对接合并/feat-electron-liquid-glass-closeout对接合并文档.md`；提交后 `git show --stat HEAD` 仅该文件。
-- 提交后复验：`git log --oneline -2` 两个 docs(handoff) commit；`node scripts/commit-lint.mjs --stdin` 对两条主题 → exit 0（若本机可跑）。
+- 提交后复验：`git log --oneline -2` 两个 docs(handoff) commit；两条提交主题过 `node scripts/commit-lint.mjs --stdin` → 均 exit 0（实跑）。
 - merge-tree 预演：实测输出见 §7（对 `main` @ `59d006a`）。
 - 未跑（写明理由）：`npm test` / `npm run test:fast`——零代码改动，无被影响的测试面；`cd site && npm run build`——未动 `site/`，且 `site/`、`lib/`、`scripts/` 对 `分支对接合并/` 零引用（grep 实测），站点产物无变化；eslint——无 js/ts 改动。
 
@@ -133,7 +133,7 @@
 ```bash
 cd "C:/Users/Administrator.DESKTOP-EGNE9ND/Desktop/100x/100x-engineer-skill"
 git status --short                                  # 确认不混入其他会话未提交改动（主树另有 untracked 状态 md，属正常）
-git log -1 --oneline feat/electron-liquid-glass-closeout   # 应为 <sha-2>（§7 预演补记）
+git log -1 --oneline feat/electron-liquid-glass-closeout   # 应为 §7 预演补记 commit（分支最后一条）
 git merge-tree --write-tree --name-only feat/electron-liquid-glass-closeout main   # main 若已前进，再预演一次
 git merge --no-ff feat/electron-liquid-glass-closeout -m "merge: 合入 feat/electron-liquid-glass-closeout（ElectronLiquidGlass 对标收尾文档）"
 node bin/100x.mjs validate --prose                  # validate ok. prose lint ok
@@ -148,7 +148,16 @@ git branch -d feat/electron-liquid-glass-closeout
 
 ## 7. 冲突预判
 
-**占位首版**：本节在首个分支提交后用 `git merge-tree --write-tree --name-only feat/electron-liquid-glass-closeout main`（当时 `main` @ `59d006a`）实测回填，见下一条只改本节的补记提交（`<sha-2>`）。
+**实测（2027-01-03，`main` @ `72dd1ba`——并发会话刚合入 `feat/cloudy-gap-batch` 之后，即当前 main 最新）**：
+
+```
+$ git merge-tree --write-tree --name-only feat/electron-liquid-glass-closeout main
+027f23bd6a27a71982b2bb0dea185299dedc0145
+$ echo $?
+0
+```
+
+输出仅一行 tree OID、**无任何冲突文件名** → 对当前 main 零冲突。（main 已从本分支基线 `59d006a` 前进到 `72dd1ba`，预演按合并时点的实际 main 做——仍干净。）
 
 - 预判（提交前先验知识）：本分支相对基线 `59d006a` 只新增一个此前不存在的文件 `分支对接合并/feat-electron-liquid-glass-closeout对接合并文档.md`，其余 tracked 文件与 main 完全一致 —— 对 main 的 merge-tree 必然 exit 0、零冲突、仅列出本文件。
 - 同目录撞车面排查：`分支对接合并/` 目录下其他并发分支各写自己的 `<分支名>对接合并文档.md`，文件名互不相同；已知在途分支 `feat/cloudy-gap-batch`（主树外活跃 worktree `.worktrees/feat-cloudy-gap-batch`）若也新增文档，落的是它自己的文件名，不撞本文档。目录级并集合并，无共享文件。
