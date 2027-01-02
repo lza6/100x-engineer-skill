@@ -6,6 +6,10 @@
 
 ## [Unreleased]
 
+### 新增
+
+- `skills/*/agents/openai.yaml` 补齐 15/15：`100x-audit` 与 `100x-check-skill` 补上与其他 13 个技能同款的 3 行 Codex 接口元数据（`interface.display_name` / `short_description`），`plugins/100x` 随之重新生成；新增 `test/agents-openai.test.mjs` 断言每个技能都带这份三行块，漏配即失败（`skills/100x-audit/agents/openai.yaml`、`skills/100x-check-skill/agents/openai.yaml`、`test/agents-openai.test.mjs`）。
+
 ## [0.2.4] - 2027-01-03
 
 ### 新增

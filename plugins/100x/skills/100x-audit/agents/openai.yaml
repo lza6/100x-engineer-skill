@@ -1,0 +1,3 @@
+interface:
+  display_name: "100x Audit"
+  short_description: "只读的安全审计：发现写明谁能做、跨过哪道边界、拿到什么"
