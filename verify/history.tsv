@@ -2447,6 +2447,26 @@ ts	id	event	commit	hash	note	result
 2027-01-01T13:20:29Z	writes-only-its-roots	sync	b935e19	61f5b44cd4adfc24	read lib/package-copy.mjs:193 diff from feat/write-denied-hint (plainMessage(error, { wayOut: false }) at the call site only: message text, no path or behaviour change); lifecycle search re-ran green on the merged tree	holds
 2027-01-01T13:20:31Z	failed-copy-leaves-old-install	sync	b935e19	61f5b44cd4adfc24	read lib/package-copy.mjs:193 diff from feat/write-denied-hint (plainMessage(error, { wayOut: false }) at the call site only: message text, no path or behaviour change); lifecycle search re-ran green on the merged tree	holds
 2027-01-01T13:20:32Z	uninstall-twice-changes-nothing	sync	b935e19	61f5b44cd4adfc24	read lib/package-copy.mjs:193 diff from feat/write-denied-hint (plainMessage(error, { wayOut: false }) at the call site only: message text, no path or behaviour change); lifecycle search re-ran green on the merged tree	holds
+2027-01-01T14:18:48Z	brief-boundary	run	d741c85	16bf9a08b6976cf0	exit 0, 3 s	holds
+2027-01-01T14:19:21Z	brief-boundary	sync	d741c85	16bf9a08b6976cf0	review.mjs UI rubric gains the Template tells item (demolab P2-2); brief text unchanged in kind, check green	holds
+2027-01-01T14:19:22Z	brief-markers	run	d741c85	f7082c88eb3931d4	exit 0, 2.1 s	holds
+2027-01-01T14:19:24Z	finding-detail-own	run	d741c85	c421322b635fd663	exit 0, 0.7 s	holds
+2027-01-01T14:19:25Z	brief-forged-mark	run	d741c85	50cd345ea4b1f06f	exit 0, 2 s	holds
+2027-01-01T14:19:27Z	triage-id-case	run	d741c85	e3cc8a58ae3acee7	exit 0, 0.5 s	holds
+2027-01-01T14:20:15Z	brief-markers	sync	d741c85	f7082c88eb3931d4	review.mjs UI rubric gains the Template tells item (demolab P2-2); check green	holds
+2027-01-01T14:20:15Z	finding-detail-own	sync	d741c85	c421322b635fd663	review.mjs UI rubric gains the Template tells item (demolab P2-2); check green	holds
+2027-01-01T14:20:15Z	brief-forged-mark	sync	d741c85	50cd345ea4b1f06f	review.mjs UI rubric gains the Template tells item (demolab P2-2); check green	holds
+2027-01-01T14:20:16Z	triage-id-case	sync	d741c85	e3cc8a58ae3acee7	review.mjs UI rubric gains the Template tells item (demolab P2-2); check green	holds
+2027-01-01T15:44:05Z	contrast-on-pixels	add	8232c0a	df875eb56ed3d80b	The contrast check reads the saved screenshot's pixels: black ink on white passes at about 21:1, gray on gray is a weak contrast finding, large text needs 3:1 and body text 4.5:1, and malformed PNG input is refused	unchecked
+2027-01-01T15:44:05Z	contrast-on-pixels	run	8232c0a	df875eb56ed3d80b	exit 0, 0.2 s	holds
+2027-01-01T15:46:14Z	contrast-on-pixels	mutate	8232c0a	df875eb56ed3d80b	killed 133, survived 140, invalid 0. 273 planted. Report in verify/mutation/contrast-on-pixels.txt	killed 133 of 273
+2027-01-01T15:52:50Z	contrast-on-pixels	run	8232c0a	df875eb56ed3d80b	exit 0, 0.3 s	holds
+2027-01-01T15:52:51Z	contrast-on-pixels	sync	8232c0a	df875eb56ed3d80b	tests expanded: scanline filters, glyph rejection, worst-decile branch	holds
+2027-01-01T15:54:16Z	contrast-on-pixels	mutate	8232c0a	df875eb56ed3d80b	killed 172, survived 101, invalid 0. 273 planted. Report in verify/mutation/contrast-on-pixels.txt	killed 172 of 273
+2027-01-01T15:54:17Z	contrast-on-pixels	run	8232c0a	df875eb56ed3d80b	exit 0, 0.2 s	holds
+2027-01-01T16:46:41Z	contrast-on-pixels	run	3878ab8	b8de14c76951bc3d	exit 0, 0.3 s	holds
+2027-01-01T16:48:13Z	contrast-on-pixels	mutate	3878ab8	b8de14c76951bc3d	killed 207, survived 78, invalid 0. 285 planted. Report in verify/mutation/contrast-on-pixels.txt	killed 207 of 285
+2027-01-01T16:48:14Z	contrast-on-pixels	sync	3878ab8	b8de14c76951bc3d	critic round 2: scale from shot width, alpha ink, colour channels, gamma, 0.85, median, fallback, grey PNG refused; 18 tests	holds
 2027-01-02T05:16:02Z	msg-locale	run	162665d	13b1f5e4edd77bfd	exit 0, 0.9 s	holds
 2027-01-02T05:16:04Z	msg-locale	sync	162665d	13b1f5e4edd77bfd	read test/voice.test.mjs diff from feat/codex-security-gap-batch: only the hardcoded skill count fixture changed 14→15 for 100x-check-skill; the locale-invariance property for lib/report.mjs is unchanged; ran the row green on the merged tree	holds
 2027-01-02T06:46:39Z	mcp-envelope-per-call	run	bd6ffa2	c7e0896c72c902d8	exit 0, 3.4 s	holds

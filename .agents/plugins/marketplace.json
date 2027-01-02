@@ -1,0 +1,22 @@
+{
+  "name": "100x-engineer-skill",
+  "interface": {
+    "displayName": "100x Engineer Skill"
+  },
+  "plugins": [
+    {
+      "name": "100x-engineer",
+      "version": "0.2.3",
+      "description": "先规划后动手、用测试和形式化验证确认做完才收工的技能，适用于 Claude Code、Cursor、Codex 以及一切能加载 SKILL.md 技能的应用。",
+      "source": {
+        "source": "local",
+        "path": "./plugins/100x"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Developer Tools"
+    }
+  ]
+}

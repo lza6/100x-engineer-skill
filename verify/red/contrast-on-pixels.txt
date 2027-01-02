@@ -1,0 +1,200 @@
+# made by 100x verify mutate
+# command: node --test test/pixel-contrast.test.mjs
+# defect: lib/pixel-contrast.mjs:8 number: 2 becomes 3
+# exit: 1
+# digest: 634f123a0b4add82
+FAIL  contrast-on-pixels. a planted defect made the check fail at lib/pixel-contrast.mjs:8: number: 2 becomes 3 (exit 1)
+✖ decodePng reads the pixels of a screenshot back out (2.544ms)
+✖ PNG rows under every scanline filter decode back to the same pixels (0.6251ms)
+✔ junk is refused instead of guessed at (1.2387ms)
+✖ Black on white passes and gray on gray is a contrast finding (3.0564ms)
+✖ large text gets the 3:1 line, not the 4.5:1 line (1.2952ms)
+✖ a box smaller than the sampling floor, or off the picture, is skipped quietly (0.6436ms)
+✔ the WCAG ratio helpers agree with the standard numbers (0.4355ms)
+✖ glyph pixels in the text color are rejected before the ground is read (1.3511ms)
+✖ a dark patch under one line fails the weakest decile even when the median passes (0.4462ms)
+✔ the gamma curve is pinned at a mid grey, not only at the two endpoints (0.2298ms)
+✖ colour channels are read as channels, not as grey (0.6333ms)
+✖ scale maps layout pixels to screenshot pixels (a dpr 3 shot is not read as 1x) (1.1314ms)
+✖ a box that is all glyph paint falls back to reading every pixel as ground (0.3701ms)
+✖ the weakest-15% tolerance passes a mostly fine ground that dips under the line only in the tail (0.2675ms)
+✖ bold text counts as large only when it is also 18.66 px or more (0.2644ms)
+✖ the median is the middle of the box, not its best pixel (0.3548ms)
+✖ translucent ink is read as the tint it makes over the ground (0.7093ms)
+✔ a grey PNG is refused instead of being read through the RGB path (0.3783ms)
+ℹ tests 18
+ℹ suites 0
+ℹ pass 4
+ℹ fail 14
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 149.586
+
+✖ failing tests:
+
+test at test\pixel-contrast.test.mjs:53:1
+✖ decodePng reads the pixels of a screenshot back out (2.544ms)
+  Error: unsupported PNG: depth 8, color type 2, interlace 0
+      at decodePng (file://<project>/lib/pixel-contrast.mjs:35:58)
+      at TestContext.<anonymous> (file://<project>/test/pixel-contrast.test.mjs:55:17)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.start (node:internal/test_runner/test:1262:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17)
+
+test at test\pixel-contrast.test.mjs:113:1
+✖ PNG rows under every scanline filter decode back to the same pixels (0.6251ms)
+  Error: unsupported PNG: depth 8, color type 2, interlace 0
+      at decodePng (file://<project>/lib/pixel-contrast.mjs:35:58)
+      at TestContext.<anonymous> (file://<project>/test/pixel-contrast.test.mjs:115:17)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3)
+
+test at test\pixel-contrast.test.mjs:132:1
+✖ Black on white passes and gray on gray is a contrast finding (3.0564ms)
+  Error: unsupported PNG: depth 8, color type 2, interlace 0
+      at decodePng (file://<project>/lib/pixel-contrast.mjs:35:58)
+      at TestContext.<anonymous> (file://<project>/test/pixel-contrast.test.mjs:133:17)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+
+test at test\pixel-contrast.test.mjs:145:1
+✖ large text gets the 3:1 line, not the 4.5:1 line (1.2952ms)
+  Error: unsupported PNG: depth 8, color type 2, interlace 0
+      at decodePng (file://<project>/lib/pixel-contrast.mjs:35:58)
+      at TestContext.<anonymous> (file://<project>/test/pixel-contrast.test.mjs:147:17)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+
+test at test\pixel-contrast.test.mjs:156:1
+✖ a box smaller than the sampling floor, or off the picture, is skipped quietly (0.6436ms)
+  Error: unsupported PNG: depth 8, color type 2, interlace 0
+      at decodePng (file://<project>/lib/pixel-contrast.mjs:35:58)
+      at TestContext.<anonymous> (file://<project>/test/pixel-contrast.test.mjs:157:17)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+
+test at test\pixel-contrast.test.mjs:167:1
+✖ glyph pixels in the text color are rejected before the ground is read (1.3511ms)
+  Error: unsupported PNG: depth 8, color type 2, interlace 0
+      at decodePng (file://<project>/lib/pixel-contrast.mjs:35:58)
+      at TestContext.<anonymous> (file://<project>/test/pixel-contrast.test.mjs:170:17)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+
+test at test\pixel-contrast.test.mjs:174:1
+✖ a dark patch under one line fails the weakest decile even when the median passes (0.4462ms)
+  Error: unsupported PNG: depth 8, color type 2, interlace 0
+      at decodePng (file://<project>/lib/pixel-contrast.mjs:35:58)
+      at TestContext.<anonymous> (file://<project>/test/pixel-contrast.test.mjs:177:17)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+
+test at test\pixel-contrast.test.mjs:187:1
+✖ colour channels are read as channels, not as grey (0.6333ms)
+  Error: unsupported PNG: depth 8, color type 2, interlace 0
+      at decodePng (file://<project>/lib/pixel-contrast.mjs:35:58)
+      at TestContext.<anonymous> (file://<project>/test/pixel-contrast.test.mjs:189:16)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+
+test at test\pixel-contrast.test.mjs:195:1
+✖ scale maps layout pixels to screenshot pixels (a dpr 3 shot is not read as 1x) (1.1314ms)
+  Error: unsupported PNG: depth 8, color type 2, interlace 0
+      at decodePng (file://<project>/lib/pixel-contrast.mjs:35:58)
+      at TestContext.<anonymous> (file://<project>/test/pixel-contrast.test.mjs:197:17)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+
+test at test\pixel-contrast.test.mjs:203:1
+✖ a box that is all glyph paint falls back to reading every pixel as ground (0.3701ms)
+  Error: unsupported PNG: depth 8, color type 2, interlace 0
+      at decodePng (file://<project>/lib/pixel-contrast.mjs:35:58)
+      at TestContext.<anonymous> (file://<project>/test/pixel-contrast.test.mjs:205:17)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+
+test at test\pixel-contrast.test.mjs:211:1
+✖ the weakest-15% tolerance passes a mostly fine ground that dips under the line only in the tail (0.2675ms)
+  Error: unsupported PNG: depth 8, color type 2, interlace 0
+      at decodePng (file://<project>/lib/pixel-contrast.mjs:35:58)
+      at TestContext.<anonymous> (file://<project>/test/pixel-contrast.test.mjs:213:17)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+
+test at test\pixel-contrast.test.mjs:217:1
+✖ bold text counts as large only when it is also 18.66 px or more (0.2644ms)
+  Error: unsupported PNG: depth 8, color type 2, interlace 0
+      at decodePng (file://<project>/lib/pixel-contrast.mjs:35:58)
+      at TestContext.<anonymous> (file://<project>/test/pixel-contrast.test.mjs:219:17)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+
+test at test\pixel-contrast.test.mjs:224:1
+✖ the median is the middle of the box, not its best pixel (0.3548ms)
+  Error: unsupported PNG: depth 8, color type 2, interlace 0
+      at decodePng (file://<project>/lib/pixel-contrast.mjs:35:58)
+      at TestContext.<anonymous> (file://<project>/test/pixel-contrast.test.mjs:226:17)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+
+test at test\pixel-contrast.test.mjs:230:1
+✖ translucent ink is read as the tint it makes over the ground (0.7093ms)
+  Error: unsupported PNG: depth 8, color type 2, interlace 0
+      at decodePng (file://<project>/lib/pixel-contrast.mjs:35:58)
+      at TestContext.<anonymous> (file://<project>/test/pixel-contrast.test.mjs:232:17)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
