@@ -5,7 +5,7 @@
 > 基线：`main` @ `5516b50`（分支切出点）→ 已并入 main `d4ff32d`（merge `10b3bbb`）与 `b935e19`（merge `bc526b0`）→ 末次 merge-tree 实测见 §7
 > 分支提交：`1771c38`（feat，实现）→ `10b3bbb`（merge main）→ `5d3bd9a`（headless shell）→ `934f639`（ledger）→ `bc526b0`（merge main）→ `2d17e57`（对接文档 + 重同步）→ 收尾提交（见附录）
 > 写入日期：2027-01-01
-> 状态：**可合并**（等用户「合并」指令；本地验收全绿，见 §5）
+> 状态：**已合并**（2027-01-02，merge commit `7e60fa6`，父 `5d4a003` + `a320d72`）；合并后修复 `b5e1853`（stamp）+ `4b9dc63`（defs summary）+ verify 重跑 `8b1d0db`；origin/main 与 gh-pages 已推，worktree 与分支已清理；合并记录见 §6 末
 
 ---
 
@@ -66,6 +66,8 @@
 | 7 | 收尾记录 | 执行者 | 指南 `Bloodwright参考的结果计划指南.md` 标「已合并」+ merge commit；ICM 沉淀 | 状态文件更新 |
 | 8 | **全部完成** | - | - | 步骤 4–7 完成；无未关闭 BLOCKER/MAJOR |
 
+> **2027-01-02 执行**：步骤 1–7 全部完成——merge `7e60fa6`、合并后修复 `b5e1853`/`4b9dc63`/`8b1d0db`、gh-pages `4bf063f` 后 verify-online 59/59、worktree 与分支已清理。落点见 §6 合并记录。
+
 规则：P0/P1 无未闭环项 → 无「先 P0 再 P1」的排序问题；本分支不含无关重构；版本 bump、发版、部署未获批准不做；若 main 再前进，合并前重跑 §7 的 merge-tree 预演并按结果处理。
 
 ---
@@ -76,7 +78,7 @@
 - 基线（merge-base）：`main` @ `b935e19`（分支从 `5516b50` 切出；先后 merge 入 main `d4ff32d`（`10b3bbb`）与 `b935e19`（`bc526b0`，含 feat/write-denied-hint））
 - 分支提交：`1771c38`（feat：引擎 + 安装 + doctor + 文档 + 测试）→ `10b3bbb` → `5d3bd9a` → `934f639` → `bc526b0` → `2d17e57` → 收尾提交（见附录：提交记录）
 - 撰写日期：2027-01-01
-- 状态：**可合并**（等用户「合并」指令）
+- 状态：**已合并**（2027-01-02，merge commit `7e60fa6`；见 §6 合并记录）
 - 关联：Phase A 指南 `Bloodwright参考的结果计划指南.md`（§6.4 / 文末「Phase B 记录」）；参考仓库 `raihankhan-rk/bloodwright` @ `1d662560`（v0.7.1，Apache-2.0）
 
 ## 2. 背景与验收范围
@@ -252,6 +254,25 @@ node bin/100x.mjs verify status   # 期望 exit 0（§7 有 stale 说明）
 # 4. 推送（用户指令后）
 git push origin main
 ```
+
+**合并记录（2027-01-02 执行）**：
+
+- 预演复跑（main @ `5d4a003`，比 §7 预演点 `b935e19` 又前进多笔：brand/README 重写、compound-eval-isolation、startup-budget、pack-smoke、codex-security-gap-batch、hatchet-gap-batch、rules-sync、bloodbrowser-gap-batch）：`git merge-tree --write-tree --name-only feat/bloodwright-engine main` → 4 个冲突文件（`CHANGELOG.md`、`verify/history.tsv`、`verify/ledger.tsv`、`分支对接合并/feat-write-denied-hint对接合并文档.md`）。
+- 冲突解决：
+  - `CHANGELOG.md`（`### 新增` 节，1 块）：main 9 行在前 + 分支 1 行（`100x shots` 与 `verify-e2e` 换用 bloodwright 引擎）接后。
+  - `分支对接合并/feat-write-denied-hint对接合并文档.md`（前后对比表两行）：main 已把占位 `x` 改为 `you`，分支 `b3a1cc7` 改为 `<name>` → 取 main 版（两侧都过守卫，main 是已发布的形态）。
+  - `verify/ledger.tsv`（1 块）：取 main 全量 120 行（分支侧 76 行是公共前缀 + 其 resync 噪音）。
+  - `verify/history.tsv`（1 块）：按时间戳归并（main 186 行 + 分支 54 行 = 240 行，零同刻冲突，各侧内部顺序保持）。
+- `git merge --no-ff feat/bloodwright-engine` → merge commit **`7e60fa6`**（父 `5d4a003` + `a320d72`）。
+- 合并后修复：
+  - **`b5e1853`** `fix(skills)`：重跑 `stamp-skills` + `build-claude-plugin`——main 在 codex-security 合并新增的第 15 个技能 `100x-check-skill` 没经过分支的 restamp（compatibility 句 `Playwright, which \`100x browsers\` installs` → `bloodwright-core; \`100x browsers\` installs it`）；`test/mcp.test.mjs` 端到端（skill-stamp 规则）首跑抓到。
+  - **`4b9dc63`** `fix(commands)`：`lib/commands/defs.mjs` 的 browsers summary 跟上模块新文案（`Install Playwright and Chromium…` → `Install Playwright, bloodwright-core and Chromium…`；defs 静态表在分支 base 之后才合入 main，自动合并没覆盖这行；`test/startup-modules.test.mjs` 抓到）。
+  - **`8b1d0db`** `verify`：合并后 `verify status` 14 行 stale（`mcp-envelope-per-call`：`lib/mcp.mjs` 的 doctor 工具描述加入 bloodwright-core；13 条 install-lifecycle：covers 含 `lib/doctor.mjs`，doctor 加 bloodwright 探测 + resolveEngine 启动）→ mcp 行跑 `test/mcp.test.mjs` 19/19；WSL 满量重跑 **114/114 hold 行 pass，0 fail** → 14 行 `verify sync` → `verify status` exit 0（114 holds + 6 waived，0 stale）。
+- 合并后门禁：定向 68 测（engine/browsers/pins/mcp/startup-modules/readme-spec/install-pin/help）；`validate` + `validate --prose` ok；`eslint . --ignore-pattern '.worktrees/**'` exit 0；`build-claude-plugin --check` ok；site `npm ci --ignore-scripts` 重装后 `npm run build` + `verify-static` ok；全量 `npm run test:fast` **1284 tests / 1231 pass / 0 fail / 53 skipped**（199 s）。
+- 推送：`git push origin main` → `5d4a003..4b9dc63`。
+- 站点：gh-pages `21b0121`→**`4bf063f`**；`verify-online` **59/59**。
+- 清理：worktree `.worktrees/feat-bloodwright-engine` 已删；分支 `feat/bloodwright-engine` 已删（was `a320d72`）。
+- 未发版（main 仍 0.2.3；CHANGELOG 条目留 `[Unreleased]`）。
 
 ## 7. 冲突预判（merge-tree 实测）
 
