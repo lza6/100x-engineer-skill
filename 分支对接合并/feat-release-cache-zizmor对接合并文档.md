@@ -3,7 +3,7 @@
 > 分支：`feat/release-cache-zizmor`
 > Worktree：`C:\Users\<name>\Desktop\100x\100x-engineer-skill\.worktrees\feat-release-cache-zizmor`
 > 基线（merge-base）：`main` @ `8f6f3d6`（2027-01-02 切分支时）；分支期间 main 前进到 `bfd0891`（`162665d` docs/skills 重生成 + `bfd0891` msg-locale resync），已把 main merge 进分支（`244b662`）
-> 分支提交：`fb5d65c`（feat）→ `244b662`（Merge branch 'main' into feat/release-cache-zizmor）→ `5034a43`（fix，Critic 轮）→（本文档）
+> 分支提交：`fb5d65c`（feat）→ `244b662`（merge main @bfd0891）→ `5034a43`（fix，Critic 轮）→ `8af3bd2`（docs，本文档初版）→ `b05df41`（chore，二次 resync）→ `13f0e84`（docs，补记）→ `8d93c9f`（merge main @c16f082）→（本文档末次更新）
 > 写入日期：2027-01-02
 > 状态：**可合并**（等待用户合并指令；不 push、不由分支作者合并）
 
@@ -41,7 +41,11 @@
   - `fb5d65c` `feat: 加 zizmor workflow 安全门并关闭 release.yml 的实测 setup-node 缓存面`（9 文件 +53/−14）
   - `244b662` `Merge branch 'main' into feat/release-cache-zizmor`（解 `verify/history.tsv` 追加型冲突：保留 main 的 msg-locale resync 2 行 + 本批 4 行，时间升序）
   - `5034a43` `fix: Critic 轮——setup-node 缓存规则改按步骤段匹配，文档措辞对齐 zizmor 实际输出`（4 文件 +9/−4）
-  - 本文档随分支提交
+  - `8af3bd2` `docs: 写 feat/release-cache-zizmor 对接合并文档…`
+  - `b05df41` `chore: Critic 轮后二次 resync release-pin / release-dispatch 台账行`
+  - `13f0e84` `docs: 对接文档补记二次 resync…`
+  - `8d93c9f` `Merge branch 'main' into feat/release-cache-zizmor`（收尾复核时 main 前进到 `c16f082`——`6667a50` 合入 feat/hatchet-gap-batch：100x mcp install + llms.txt，20 文件 +1235/−14；merge-tree 预演 exit 0 无冲突后自动 merge）
+  - 本文档末次更新随分支提交
 - 撰写日期：2027-01-02；状态：可合并（等待用户合并指令）
 
 ## 2. 背景与验收范围
@@ -101,6 +105,7 @@
 | 11 | `git merge-tree --write-tree --name-only feat/release-cache-zizmor main`（合并 main 之前） | 冲突仅 `verify/history.tsv`（追加型）；已 merge main 解决（244b662） |
 | 12 | 同上（合并 main 之后） | exit 0，无冲突（分支已含 main bfd0891） |
 | 13 | Critic 只读复审（Explore 子代理，57 次工具调用） | **Approve**（1 MINOR + 3 NOTE）；Critic 独立复跑了全部证据（测试/校验/zizmor 前后对照/yaml 解析/退出码语义）；MINOR 与两条 NOTE 均修于 `5034a43`；修复后 `node --test test/workflows.test.mjs` 15/15、eslint exit 0、`validate --prose` ok。详见 §5.1 |
+| 14 | 收尾复核（main 前进到 `c16f082` 后无冲突再 merge，`8d93c9f`） | `node --test test/workflows.test.mjs test/trust-ci-scripts.test.mjs` 26/26 pass；`verify status` exit 0；`uvx zizmor --persona=regular .github/workflows/` → `No findings to report.`；`git merge-tree … main` exit 0 |
 
 未跑与原因：
 
@@ -121,7 +126,7 @@
 ## 6. 合并步骤
 
 1. 确认主工作区状态：`git -C <主区> status`。主区可能有并发会话的未提交改动（曾见 `CHANGELOG.md`、`docs/settings.md`、`docs/settings.en.md`、`skills/100x/references/rules.md`、`plugins/100x/skills/100x/references/rules.md` 等 modified + 35 份 untracked `*参考的结果计划指南.md`）；`git merge` 只会拒绝被覆盖文件有本地修改的情况——如有，先由主会话提交或暂存这些在途改动。
-2. 在主区执行 `git merge feat/release-cache-zizmor`——**预期 fast-forward**（本分支已含 main 当前 HEAD `bfd0891`；ff 后 main HEAD = 本文档 commit）。
+2. 在主区执行 `git merge feat/release-cache-zizmor`——**预期 fast-forward**（本分支已含 main 当前 HEAD `c16f082`：收尾复核时再 merge 过一次，`8d93c9f`；ff 后 main HEAD = 分支 HEAD）。
    - 若期间 main 又前进：先 `git merge-tree --write-tree --name-only feat/release-cache-zizmor main` 预演；预期冲突仅为追加型（`CHANGELOG.md`、`verify/history.tsv`、`verify/ledger.tsv`），按 §7 的逐文件指引整合后重跑门禁。
 3. 合并后复跑门禁（主区）：
    - `node --test test/workflows.test.mjs test/trust-ci-scripts.test.mjs`（期望 26 pass / 0 fail）
@@ -132,10 +137,11 @@
 
 ## 7. 冲突预判
 
-`git merge-tree --write-tree --name-only` 实测（2027-01-02，本分支 @ `244b662` + 本文档 commit 之前；`main` @ `bfd0891`）：
+`git merge-tree --write-tree --name-only` 实测：
 
-- **vs main：exit 0，无冲突**（本分支已 merge main；main 不再前进则合并为 fast-forward）。
-- 对全部 10 个在途 `feat/*` 分支逐一预演（合入先后序不同时的影响）：
+- **收尾复核（2027-01-02 稍后，main 前进到 `c16f082`——`6667a50` 合入 feat/hatchet-gap-batch 20 文件 +1235/−14）**：`git merge-tree --write-tree --name-only feat/release-cache-zizmor main` → **exit 0，无冲突**；已把 main 再 merge 进分支（`8d93c9f`，自动成功），分支现含 `c16f082`，合并仍为 fast-forward。merge 后复跑：26/26 pass、verify exit 0、zizmor 0 findings。
+- **首次预演（本分支 @ `244b662`，main @ `bfd0891`）**：exit 0，无冲突（本分支已 merge main）。
+- 对全部 10 个在途 `feat/*` 分支逐一预演（合入先后序不同时的影响；注：`codex-security-gap-batch` 与 `hatchet-gap-batch` 此后已合入 main）：
 
 | 分支 | exit | 冲突文件（merge-tree 实测） |
 |---|---|---|
