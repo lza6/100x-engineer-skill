@@ -5,7 +5,7 @@
 > 基线：`main` @ `5a4fc9f`（2027-01-02）
 > 分支提交：`c96158e`（S-1 触发评测）→ `c4b3f08`（S-2 记忆整理指南）→ 本文档 + Noodle 状态文件（本 commit）
 > 撰写日期：2027-01-02
-> 状态：**等待合并指令**（冲突预演时间点 main = `78080c8d`）
+> 状态：**已合并**（2027-01-02，merge commit `58a89bc`，父 `262f0a4` + `35586bf`）；origin/main 已推，worktree 与分支已清理；合并记录见 §6
 
 ---
 
@@ -46,7 +46,7 @@
 - 仓库：`100x-engineer-skill`（主工作区 `C:\Users\<name>\Desktop\100x\100x-engineer-skill`；worktree `.worktrees/feat-noodle-skill-trigger-eval`）
 - 分支：`feat/noodle-skill-trigger-eval`；基线（merge-base）：`main` @ `5a4fc9f`（2027-01-02）
 - 分支 commit（`5a4fc9f..HEAD`）：`c96158e`（S-1 触发评测）→ `c4b3f08`（S-2 memory-audit）→ 本 commit（Noodle 状态文件 + 本文档）
-- 撰写日期：2027-01-02；状态：**等待合并指令**
+- 撰写日期：2027-01-02；状态：**已合并**（2027-01-02，merge commit `58a89bc`；见 §6 合并记录）
 
 ## 2. 背景与验收范围
 
@@ -98,7 +98,19 @@ git worktree remove .worktrees/feat-noodle-skill-trigger-eval
 git branch -d feat/noodle-skill-trigger-eval
 ```
 
-**合并记录**：等待用户合并指令（本分支作者不执行合并/推送）。合并前请先重跑 §7 的复演（main 一直在前进）。
+**合并记录（2027-01-02 执行）**：
+
+- 预演复跑（main @ `262f0a4`，比 §7 预演点 `78080c8d` 又前进多笔：bloodbrowser-gap-batch、bloodwright-engine、demolab-p2-batches、brainmaxxing-profile-writeback、entry-docs-guard、release-cache-zizmor、cursor-plugins-gap-batch、ladybird-gap-batch 各合并与收尾）：`git merge-tree --write-tree --name-only feat/noodle-skill-trigger-eval main` → **exit 0，零冲突**。
+- 首轮 `git merge --no-ff` 被 ort 拒绝：分支把状态文件 `Noodle参考的结果计划指南.md` 从「未跟踪」带成 tracked（519 行，含 Phase B 记录），而主 checkout 有同名未跟踪旧版（405 行 Phase A）→ 旧文件备份到临时目录并删除 → 重跑 `git merge --no-ff` 成功。
+- `git merge --no-ff feat/noodle-skill-trigger-eval` → merge commit **`58a89bc`**（父 `262f0a4` + `35586bf`；9 文件 +1103/−1，含本文档；状态文件自此入库，内容与分支一致）。
+- 合并后 `verify status` 直接 exit 0（115 holds + 6 waived，0 stale）。
+- 守卫修正：状态文件入库后 `no-personal-paths` 扫到 6 处真实用户目录（此前未跟踪所以没被扫）→ 改 `C:\Users\<name>` 占位；修后守卫 16/16。
+- 合并后门禁：`node evals/skill/run.mjs --selftest` → selftest ok；`test/skill-eval.test.mjs` 4/4；`validate` + `validate --prose` ok；`eslint . --ignore-pattern '.worktrees/**'` exit 0；`build-claude-plugin --check` ok；`harnesses-docs --check` ok；全量 `npm run test:fast` **1328 tests / 1273 pass / 0 fail / 55 skipped**（177 s）。
+- 推送：`git push origin main` → `262f0a4..58a89bc`（合并；两笔文档提交同推）。
+- 站点：改动文件不进站点源 → gh-pages 不重建（保持 `141244e`）。
+- 清理：worktree `.worktrees/feat-noodle-skill-trigger-eval`（junction 先拆）已删；分支已删（was `35586bf`）。
+- 未发版（main 仍 0.2.3）。
+
 
 ## 7. 冲突预判
 
