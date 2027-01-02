@@ -145,6 +145,7 @@ git worktree remove .worktrees/feat-ladybird-gap-batch; git branch -d feat/ladyb
 
 - 预演时间点：2027-01-02，`main` = **`bfd0891`**（`verify: 合并后 resync msg-locale 行…`；相对本分支基线 `aac4738` 已前进 20 个 commit，含 `feat/codex-security-gap-batch` 合入——新增 `100x-check-skill` 技能，技能数 14→15）。
 - `git merge-tree --write-tree --name-only feat/ladybird-gap-batch main` → **exit 0，无冲突**（tree `8f82a637e18b0fbb267e959ef352af443829ab45`）。**直接合并即可**。
+- 复演（同日稍晚，main 前进到 **`6b6789a`**，合入 `feat/hatchet-gap-batch`（100x mcp install + llms.txt））：`git merge-tree --write-tree --name-only feat/ladybird-gap-batch main` → **exit 0，无冲突**（tree `ae649d1602c4971dc84dd768c7a1a25f9643f126`）。合并时按 §6 再演一次。
 - 同次预演对其他本地在途分支（口径：`git merge-tree --write-tree --name-only feat/ladybird-gap-batch <对方>`；双方都是本分支基线 aac4738 之后的分叉）：
 
 | 对方分支 | exit | 冲突文件（实测） | 整合指引 |
