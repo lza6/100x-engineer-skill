@@ -136,7 +136,8 @@ git push                                   # 由用户决定（不 push 是本�
 
 ## 7. 冲突预判（merge-tree 实测）
 
-- **当前实测**（2027-01-03，分支 HEAD=`a382bc3` × main@`066a8d4`）：`git merge-tree --write-tree --name-only HEAD main` → 树 `61eb96741b58fe297b248b86479f843dc495f9e1`，**exit 0，零冲突**。分支已先后并入 main@`72dd1ba`（`4258875`）与 main@`066a8d4`（`a382bc3`；main 自 72dd1ba 只多 cloudy 批合并记录 docs 3 文件 +36）。合并时 main 若不再前进：`git merge feat/glisse-gap-batch` 零冲突通过。
+- **当前实测**（2027-01-03，分支 HEAD=`69537ec` × main@`71b780f`）：`git merge-tree --write-tree --name-only HEAD main` → 树 `2c92b6ea3676ce185b4a41efcd2da62fc8e4f017`，**exit 0，零冲突**（main 自 066a8d4 只多 ElectronLiquidGlass 收尾 docs 1 文件 230 行，与本分支零交集）。合并时以届时 main HEAD 复演为准。
+- **前次实测**（2027-01-03，分支 HEAD=`a382bc3` × main@`066a8d4`）：树 `61eb96741b58fe297b248b86479f843dc495f9e1`，exit 0 零冲突。分支已先后并入 main@`72dd1ba`（`4258875`）与 main@`066a8d4`（`a382bc3`；main 自 72dd1ba 只多 cloudy 批合并记录 docs 3 文件 +36）。合并时 main 若不再前进：`git merge feat/glisse-gap-batch` 零冲突通过。
 - **历史冲突（已解决）**：并入 main@72dd1ba 之前（分支 `9c03d71` × main@`72dd1ba`）merge-tree 报唯一冲突 = `CHANGELOG.md` 追加型——两边都在 `## [Unreleased]` 顶部插入不同小节（我方 `### 新增`、main 的 cloudy 批 `### 修复`）。已在 `4258875` 手工解决：**两节并存，新增在前、修复在后，不删任何一边的条目**。
 - **若合并时 main 已再前进**：先 `git merge-tree --write-tree --name-only feat/glisse-gap-batch main` 复演（以实测为准）。预期（INFERENCE）：main 若又有新提交在 `[Unreleased]` 顶部插节，会再撞 `CHANGELOG.md`——同一整合指引：保留全部条目、按既有节序（新增→变更→修复）合并，不删任何一边。其余 5 个文件（2 个 skills yaml、2 个 plugins 生成物、`test/agents-openai.test.mjs`）是纯新增路径，无冲突面。main 若合入改到 `test/` 或 `plugins/100x` 的新批，合并后复跑 `node scripts/build-claude-plugin.mjs --check` 与 §6 的测试命令即可。
 
