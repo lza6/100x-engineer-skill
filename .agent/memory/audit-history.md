@@ -188,3 +188,12 @@
 - 站点：gh-pages `f7a5ead`→`d03de97` → verify-online 59/59。
 - 清理：worktree `.worktrees/feat-hatchet-gap-batch` 已删（junction 先拆）；分支已删（was `7b43550`）；未发版（0.2.3）。
 - 留痕：对接文档标已合并 + §6 合并记录；状态文件 `工作流引擎参考的结果计划指南.md` 已补「已合并」。
+
+## 2027-01-02 · 合并 feat/rules-sync（100x rules：.agents/rules 编译到 12 个 agent 规则文件）
+
+- merge `78080c8`（父 `6b6789a` + `d7bdeb5`；15 文件 +1015/−7；预演对 main `6b6789a` 树 `80297fd9` exit 1，**8 处冲突**已解：CHANGELOG = main 8 行 + 分支 1 行；docs/cli(.en) = main 的 mcp 行 + 分支 rules 行；docs/design(.en) 命令串 = `…|validate|audit|mcp|rules`；lib/commands/index.mjs = main 新形状 + rules 进 commands；verify/history.tsv = main 168 + 分支 14 按时间戳归并 182；verify/ledger.tsv = main 49 行换 waived-lib-commands-index-mjs amend 版 + 追 rules-sync-manifest 行）。分支 3 提交 `c26f6e4`→`d7bdeb5`：`lib/rules.mjs` + `lib/commands/rules.mjs`（`.agents/rules/*.md` → 12 目标：CLAUDE.md、AGENTS.md、.cursor/rules/100x.mdc 等；manifest `.agents/.rules-manifest.json`；覆盖前备份 `.agents/.backup/<UTC>/`；`rules diff` 漂移 exit 1；拒 symlink/只读/非常规文件；写失败回滚；零依赖）+ `test/rules.test.mjs` 22 例 + 台账行 `rules-sync-manifest`（含 red/mutation）+ docs/cli、docs/design、CHANGELOG；Critic 两轮 Approve。
+- 适应 main 新静态表（startup-budget 合并的 defs.mjs）：`lib/commands/defs.mjs` COMMANDS 末尾加 `['rules', 'Compile .agents/rules/ into the rule files of 12 coding agents.', () => import('./rules.mjs')]` + 'Setup and health' 组加 rules（commandNames 31→32）。
+- 合并后门禁：rules+help+validate+isolation-law+startup-modules 64/64；validate + --prose ok；plugin --check current；eslint（--ignore-pattern `.worktrees/**`）0（`npm run lint` 2 错仍只来自别会话 worktree 临时文件）；verify status exit 0（114 holds + 6 waived，0 stale）；site build 49 页 + generate-llms 44 篇 + verify-static ok（48 路由 / 2639 内链）；全量 test:fast **1274 / 1221 pass / 0 fail / 53 skip**（157.0 s，exit 0）。
+- 站点：gh-pages `d03de97`→`6c89c10` → verify-online 59/59。
+- 清理：worktree `.worktrees/feat-rules-sync` 已删（junction 先拆）；分支已删（was `d7bdeb5`）；未发版（0.2.3）。
+- 留痕：对接文档标已合并 + §6 合并记录；状态文件 `dot-agents参考的结果计划指南.md` 已补「已合并」。

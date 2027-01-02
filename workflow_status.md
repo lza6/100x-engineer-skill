@@ -498,3 +498,16 @@
 | 清理 | worktree `.worktrees/feat-hatchet-gap-batch` 已删（junction 先拆）；分支已删（was `7b43550`） | `git worktree list` |
 | 发布 | 未发版 0.2.3；CHANGELOG 条目留 `[Unreleased]` | 对接文档 §9 |
 | 留痕 | 对接文档标已合并 + §6 合并记录；状态文件 `工作流引擎参考的结果计划指南.md` 补「已合并」（未跟踪）；audit-history 同轮一节 | 本提交 |
+
+---
+
+# workflow_status.md — 合并 feat/rules-sync（2027-01-02）
+
+| 项 | 状态 | 证据 |
+|---|---|---|
+| 预演 + 合并 | merge-tree 对 main `6b6789a` 树 `80297fd9` exit 1，**8 处冲突**（CHANGELOG、docs/cli(.en)、docs/design(.en)、lib/commands/index.mjs、verify/history.tsv、verify/ledger.tsv）→ 解决（design 串 `…\|validate\|audit\|mcp\|rules`；index 取 main 新形状 + rules 进 commands；history 168+14 归并 182；ledger 取 main 49 行换 waived amend 版 + 追 rules-sync-manifest）→ **并为 main 新静态表补登记**：`lib/commands/defs.mjs` 加 rules 条目 + Setup and health 组（commandNames 32）→ merge --no-ff **`78080c8`**（父 `6b6789a`+`d7bdeb5`；15 文件 +1015/−7） | `git log` |
+| 合并后门禁 | rules+help+validate+isolation-law+startup-modules 64/64；validate + --prose ok；plugin --check current；eslint（--ignore-pattern `.worktrees/**`）0；verify status exit 0（114 holds + 6 waived，0 stale）；site build 49 页 + generate-llms 44 篇 + verify-static ok（48 路由/2639 内链）；test:fast **1274 / 1221 pass / 0 fail / 53 skip**（157.0 s，exit 0） | 本轮输出 |
+| 站点 | gh-pages `d03de97`→`6c89c10`；verify-online 59/59 | 本轮输出 |
+| 清理 | worktree `.worktrees/feat-rules-sync` 已删（junction 先拆）；分支已删（was `d7bdeb5`） | `git worktree list` |
+| 发布 | 未发版 0.2.3；CHANGELOG 条目留 `[Unreleased]` | 对接文档 §9 |
+| 留痕 | 对接文档标已合并 + §6 合并记录；状态文件 `dot-agents参考的结果计划指南.md` 补「已合并」（未跟踪）；audit-history 同轮一节 | 本提交 |
