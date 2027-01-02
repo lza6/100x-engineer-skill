@@ -470,3 +470,17 @@
 | 清理 | worktree `.worktrees/feat-startup-budget`、`.worktrees/feat-pack-smoke` 已删；分支已删（was `628c11a`、`b21fddb`） | `git worktree list` |
 | 发布 | 未发版 0.2.3；CHANGELOG 条目留 `[Unreleased]` | 对接文档 §9 |
 | 留痕 | 两份对接文档标已合并 + §6 合并记录；状态文件 `OpenSpec参考的结果计划指南.md` 补「已合并」；audit-history 同轮一节 | 本提交 |
+
+---
+
+# workflow_status.md — 合并 feat/codex-security-gap-batch（2027-01-02）
+
+| 项 | 状态 | 证据 |
+|---|---|---|
+| 预演 + 合并 | merge-tree 对 main `5a4fc9f` 树 `497d41f6` exit 1，仅 `.agent/rules.md` 头部「最近更新」一行冲突（正文自动合并）→ 合成一条注记 → merge --no-ff **`8f6f3d6`**（父 `5a4fc9f`+`f72b2f6`；48 文件 +1358/−38） | `git log` |
+| 合并后补笔 | `162665d` docs/skills 指南页按第 15 个技能重生成（`guides:check` 15 skills ok）；`bfd0891` msg-locale 台账行 resync（test/voice.test.mjs 技能数硬编码 14→15） | 各 commit |
+| 合并后门禁 | 三套 eval selftest ok；skill-lint / stamp --check / plugin --check ok；validate + --prose ok；定向 133/133（17 文件）；eslint（--ignore-pattern `.worktrees/**`）0；test:fast **1239 / 1186 pass / 0 fail / 53 skip**（194.9 s，exit 0）；verify status exit 0（111 holds + 6 waived，0 stale） | 本轮输出 |
+| 站点 | build 49 页 + verify-static ok（48 路由 / 2639 内链）；gh-pages `302e49e`→`f7a5ead`；verify-online 59/59 | 本轮输出 |
+| 清理 | worktree `.worktrees/feat-codex-security-gap-batch` 已删（junction 先拆）；分支已删（was `f72b2f6`） | `git worktree list` |
+| 发布 | 未发版 0.2.3；CHANGELOG 条目留 `[Unreleased]` | 对接文档 §9 |
+| 留痕 | 对接文档标已合并 + §6 合并记录；状态文件 `Codex安全参考的结果计划指南.md` 补「已合并」（未跟踪）；audit-history 同轮一节 | 本提交 |

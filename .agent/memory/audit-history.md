@@ -170,3 +170,12 @@
 - 并发插曲：合并期间 main checkout 有并发会话未提交改动（「重复纠正的写回口径」5 文件含 CHANGELOG）→ 临时 stash CHANGELOG 后合并、完成后 stash pop 恢复；随后该会话把改动挪到 `feat/brainmaxxing-profile-writeback` 并还原工作树；未提交他人改动。
 - 清理：worktree `.worktrees/feat-startup-budget`、`.worktrees/feat-pack-smoke` 已删；分支已删（was `628c11a`、`b21fddb`）；gh-pages 不重建（未动 site/）；未发版（0.2.3）。
 - 留痕：两份对接文档标已合并 + §6 合并记录；状态文件 `OpenSpec参考的结果计划指南.md` 已补「已合并」。
+
+## 2027-01-02 · 合并 feat/codex-security-gap-batch（100x-check-skill 第三方技能包审查 + check-skill QA 靶子）
+
+- merge `8f6f3d6`（父 `5a4fc9f` + `f72b2f6`；48 文件 +1358/−38；预演对 main `5a4fc9f` 树 `497d41f6` exit 1，仅 `.agent/rules.md` 头部「最近更新」一行冲突 → 合成一条注记（codex-security 批次 + compound 轮 + §4 提交中文条）；正文自动合并——分支 §2 第 4/5 条与 main §1 第 6 条、§4 第 4 条共存）。分支内容：`100x-check-skill` 新技能（第 15 个；四判定 PASS/REVIEW/BLOCK/INCOMPLETE、五要素 finding、只读不执行）+ 全套登记（路由器表、context-budget、skills-audit-policy、README/spec/en、名单 14→15、4 测试硬编码、plugins 副本）+ `evals/check-skill/` 5 合成靶子 + selftest 11 项 + `evals/routing` 路由评测 + `.agent/rules.md` §2 两条（公共 CLI 面=公共 API、不做投机性防御）。
+- 合并后补笔：`162665d` 重生成 docs/skills 指南页（新增 100x-check-skill.md，索引 14→15，compound 合并的指南机制所致）；`bfd0891` verify resync msg-locale（test/voice.test.mjs 技能数硬编码 14→15，verify run pass + sync）。
+- 合并后门禁：三套 eval selftest ok；skill-lint / stamp --check / plugin --check ok；validate + --prose ok；定向 133/133（17 文件）；eslint（--ignore-pattern `.worktrees/**`）0；test:fast **1239 / 1186 pass / 0 fail / 53 skip**（194.9 s，exit 0）；verify status exit 0（111 holds + 6 waived，0 stale）。
+- 站点：build 49 页 + verify-static ok（48 路由 / 2639 内链）→ gh-pages `302e49e`→`f7a5ead` → verify-online 59/59。
+- 清理：worktree `.worktrees/feat-codex-security-gap-batch` 已删（junction 先拆）；分支已删（was `f72b2f6`）；未发版（0.2.3）。
+- 留痕：对接文档标已合并 + §6 合并记录；状态文件 `Codex安全参考的结果计划指南.md` 已补「已合并」。
