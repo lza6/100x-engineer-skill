@@ -1,0 +1,71 @@
+# 100x-engineer-skill
+
+> 一句话进去，成品出来。100x 让你的编程智能体把活干完，并拿出它能用的证据
+
+## 入门
+
+- [完整安装](https://lza6.github.io/100x-engineer-skill/docs/install.md): 100x 的全部安装方式，以及安装器会触碰的每一个文件。
+- [支持的应用](https://lza6.github.io/100x-engineer-skill/docs/harnesses.md): 每个能加载 SKILL.md 的应用、它的技能文件夹，以及它如何调用技能。
+- [使用 100x](https://lza6.github.io/100x-engineer-skill/docs/using.md): 普通运行、通宵运行与报告页的完整说明。
+- [常见任务怎么开口](https://lza6.github.io/100x-engineer-skill/docs/cookbook.md): 每种情况该调用哪个技能，一句话示例，以及你会拿到什么。
+
+## 核心
+
+- [流水线](https://lza6.github.io/100x-engineer-skill/docs/pipeline.md): 一次运行的八个步骤，以及 100x finish 检查什么。
+- [形式化验证](https://lza6.github.io/100x-engineer-skill/docs/verification.md): 六类性质、性质台账，以及“已验证”到底是什么意思。
+- [设置与套餐](https://lza6.github.io/100x-engineer-skill/docs/plans-and-setup.md): 推荐的 Claude Code 设置、lite 预设，以及各套餐的配置方式。
+- [设置](https://lza6.github.io/100x-engineer-skill/docs/settings.md): 所有配置键与默认值。
+- [反例对照：三个失败模式](https://lza6.github.io/100x-engineer-skill/docs/anti-patterns.md): 三个失败模式的 ❌/✅ 对照：智能体常怎么做，100x 怎么做。
+
+## 参考
+
+- [CLI 与文件位置](https://lza6.github.io/100x-engineer-skill/docs/cli.md): 每个 100x 命令，以及文件存放的位置。
+- [排障：现象与下一步](https://lza6.github.io/100x-engineer-skill/docs/troubleshooting.md): 装不上、技能不出现、doctor 报红、评审不可用，或命令以 2 退出时，按现象找下一步。
+- [作为命令的评审（作者笔记）](https://lza6.github.io/100x-engineer-skill/docs/judge-commands.md): 把评审作为命令使用时的作者笔记。
+- [agy 评审命令](https://lza6.github.io/100x-engineer-skill/docs/judge-agy.md): agy 评审命令的用法。
+- [DeepSeek Harness](https://lza6.github.io/100x-engineer-skill/docs/dsh.md): 在 DeepSeek Harness 里安装与使用 100x。
+- [100x 的设计](https://lza6.github.io/100x-engineer-skill/docs/design.md): 100x 为什么这样设计。
+- [用 100x 构建](https://lza6.github.io/100x-engineer-skill/docs/built-with.md): 用 100x 构建出来的项目。
+- [技能内部与仓库验证](https://lza6.github.io/100x-engineer-skill/docs/contributing.md): 仓库的结构、每项 CI 检查能证明什么，以及如何测试你的改动。
+- [术语表](https://lza6.github.io/100x-engineer-skill/docs/glossary.md): 文档和技能里反复出现的词，一句话解释。
+
+## 示例
+
+- [一次修复的真实回执](https://lza6.github.io/100x-engineer-skill/docs/examples/fix-receipt.md): 一次修复的完整回执示例：它证明了什么、没证明什么。
+- [100x 从一句请求写出什么](https://lza6.github.io/100x-engineer-skill/docs/examples/stock-comparison-prompt.md): 100x 从一句请求写出的完整提示词示例。
+- [100x 面对一条很糟的提示词会怎么做](https://lza6.github.io/100x-engineer-skill/docs/examples/budget-app-prompt.md): 面对一条很糟的提示词，100x 会怎么写出一份可执行的提示词。
+- [一次真实的评审：这份 README](https://lza6.github.io/100x-engineer-skill/docs/examples/readme-review.md): 评审在这份 README 里发现了什么。
+
+## Getting started
+
+- [Install, in full](https://lza6.github.io/100x-engineer-skill/en/docs/install.md): Every install option, and every file the installer touches.
+- [Harnesses](https://lza6.github.io/100x-engineer-skill/en/docs/harnesses.md): Every app that loads SKILL.md, its skills folder, and how it calls the skills.
+- [Using 100x](https://lza6.github.io/100x-engineer-skill/en/docs/using.md): More on a normal run, a night away and the report page.
+- [Cookbook: which skill to call](https://lza6.github.io/100x-engineer-skill/en/docs/cookbook.md): Which skill to call for each job, a one-line example, and what you get back.
+
+## Core
+
+- [The pipeline](https://lza6.github.io/100x-engineer-skill/en/docs/pipeline.md): The eight steps of a run, and what 100x finish checks.
+- [Formal verification](https://lza6.github.io/100x-engineer-skill/en/docs/verification.md): The six properties, the ledger, and what “verified” means.
+- [Setup and plans](https://lza6.github.io/100x-engineer-skill/en/docs/plans-and-setup.md): Recommended Claude Code settings, the lite preset, and how to configure each plan.
+- [Settings](https://lza6.github.io/100x-engineer-skill/en/docs/settings.md): Every configuration key and its default.
+- [Anti-patterns: three failure modes](https://lza6.github.io/100x-engineer-skill/en/docs/anti-patterns.md): Three failure modes as ❌/✅ pairs: what agents usually do, and what 100x does instead.
+
+## Reference
+
+- [The CLI and where things live](https://lza6.github.io/100x-engineer-skill/en/docs/cli.md): Every 100x command, and where files live.
+- [Troubleshooting: symptom and next step](https://lza6.github.io/100x-engineer-skill/en/docs/troubleshooting.md): What to do next when an install fails, a skill does not show up, doctor is red, the judge is unavailable, or a command exits 2.
+- [The judge as a command (author notes)](https://lza6.github.io/100x-engineer-skill/en/docs/judge-commands.md): Author notes on the judge as a command.
+- [The agy judge command](https://lza6.github.io/100x-engineer-skill/en/docs/judge-agy.md): How to use the agy judge command.
+- [DeepSeek Harness](https://lza6.github.io/100x-engineer-skill/en/docs/dsh.md): Install and use 100x inside DeepSeek Harness.
+- [The design of 100x](https://lza6.github.io/100x-engineer-skill/en/docs/design.md): Why 100x is built this way.
+- [Built with 100x](https://lza6.github.io/100x-engineer-skill/en/docs/built-with.md): Projects built with 100x.
+- [Inside the skills, and verifying the repo](https://lza6.github.io/100x-engineer-skill/en/docs/contributing.md): Repo layout, what each CI check proves, and how to test your change.
+- [Glossary](https://lza6.github.io/100x-engineer-skill/en/docs/glossary.md): The words that come up across the docs and the skills, and what they mean here.
+
+## Examples
+
+- [A real receipt from a fix](https://lza6.github.io/100x-engineer-skill/en/docs/examples/fix-receipt.md): A real receipt from a fix: what it proves and what it does not.
+- [What 100x writes from a one-line request](https://lza6.github.io/100x-engineer-skill/en/docs/examples/stock-comparison-prompt.md): The full prompt 100x writes from a one-line request.
+- [What 100x does with a very bad prompt](https://lza6.github.io/100x-engineer-skill/en/docs/examples/budget-app-prompt.md): What 100x does with a very bad prompt.
+- [A real review: this README](https://lza6.github.io/100x-engineer-skill/en/docs/examples/readme-review.md): What a review found in this README.
