@@ -2347,3 +2347,7 @@ ts	id	event	commit	hash	note	result
 2027-01-02T05:23:51Z	release-dispatch	run	8f6f3d6	136f4f2e21107fd7	exit 0, 0.6 s	holds
 2027-01-02T05:24:04Z	release-pin	sync	8f6f3d6	1f376ddbfa257ed2	zizmor batch: test/workflows.test.mjs gained the zizmor SHA-256 rule and the release.yml setup-node cache rule; the pin check itself is unchanged and passes	holds
 2027-01-02T05:24:05Z	release-dispatch	sync	8f6f3d6	136f4f2e21107fd7	zizmor batch: release.yml setup-node steps now pin package-manager-cache: false; the release-dispatch check passes unchanged	holds
+2027-01-02T05:46:29Z	release-pin	run	8af3bd2	1ad866b4a9c43953	exit 0, 0.9 s	holds
+2027-01-02T05:46:30Z	release-dispatch	run	8af3bd2	733eaacfafc4a9af	exit 0, 0.5 s	holds
+2027-01-02T05:46:31Z	release-pin	sync	8af3bd2	1ad866b4a9c43953	Critic round: test/workflows.test.mjs setup-node rule now splits step blocks after stripping comments; pin check unchanged and passes	holds
+2027-01-02T05:46:31Z	release-dispatch	sync	8af3bd2	733eaacfafc4a9af	Critic round: test/workflows.test.mjs changed only the cache rule and its planted cases; release-dispatch passes unchanged	holds
