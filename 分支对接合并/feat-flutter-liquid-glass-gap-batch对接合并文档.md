@@ -2,7 +2,7 @@
 
 > 分支：`feat/flutter-liquid-glass-gap-batch`
 > Worktree：`C:\Users\Administrator.DESKTOP-EGNE9ND\Desktop\100x\100x-engineer-skill\.worktrees\feat-flutter-liquid-glass-gap-batch`（根与 `site/` 的 `node_modules` 为指向主工作区的 Junction，非提交物）
-> 基线：`main` @ `59d006a`（分支创建时的 main HEAD）；main 随后前进到 `99811bd`（并发会话合入 LiquidGlassUI / ElectronLiquidGlass 收尾等），merge-tree 预演对 `99811bd` 仍唯一冲突 `CHANGELOG.md`（§7）
+> 基线：`main` @ `59d006a`（分支创建时的 main HEAD）；main 随后前进到 `94ae79c`（并发会话合入 glisse/LiquidGlassUI/ElectronLiquidGlass 等），merge-tree 预演对 `94ae79c` 仍唯一冲突 `CHANGELOG.md`（§7 有三次复演记录）
 > 分支提交：`3edc4a8`（feat(ci)：PR 标题门——pr-title job + ci-green 第 8 项 + 测试/文档/CHANGELOG/台账）→ `2488412`（fix(ci)：Critic 发现——dependabot prefix 改 chore、守卫钉 exit 0、edited 不触发 run 的文档修正）→ `ad79b0d`（fix(test)：守卫顺序断言，Critic 残差 NOTE）→ 本提交（docs：本对接文档）
 > 写入日期：2027-01-03
 > 状态：**等待合并指令**（分支工作全部完成；未 push，未合 main）
@@ -159,28 +159,34 @@ npx eslint .                                           # 期望 0
 
 ## 7. 冲突预判（merge-tree 实测）
 
-预演时间点：main @ **`99811bd`**（`docs: 标记 feat/liquidglassui-gap-batch 合并文档为已合并，合并进台账`；当日 00:5x 后并发会话推进，分支基线 `59d006a` 之后 main 共前进 7 笔，均在 `分支对接合并/`、`.agent/memory/`、CHANGELOG 台账域）。命令与结果：
+**复演记录（main 每前进一次重跑一次 merge-tree）**：
+- main @ `71b780f` → 唯一冲突 CHANGELOG.md（树 `f0673bf4…`）
+- main @ `99811bd` → 唯一冲突 CHANGELOG.md（树 `27098817…`）
+- main @ `94ae79c`（`merge: 合入 feat/glisse-gap-batch（补齐 agents/openai.yaml 到 15/15 + 覆盖率守卫）`，**末次预演时点**）→ 唯一冲突 CHANGELOG.md（树 `086d21f1…`）
 
 ```text
-$ git merge-tree --write-tree --name-only feat/flutter-liquid-glass-gap-batch main
-270988174d7135460a3cedd60be09430ba8530ce
+$ git merge-tree --write-tree --name-only feat/flutter-liquid-glass-gap-batch main   # main @ 94ae79c
+086d21f1ec11dbc39c221ced07407d946ed2966b
 CHANGELOG.md
 CONFLICT (content): Merge conflict in CHANGELOG.md
 exit=1
 ```
 
 **唯一冲突文件 = `CHANGELOG.md`**（追加型冲突，两边都在 `## [Unreleased]` 下加条目）：
-- main 侧 `[Unreleased]` 现有 `### 变更`（optimization-log 第 7 轮）与 `### 修复`（lib-mentions 守卫扩前缀）两节；
+- main 侧 `[Unreleased]` 现有三节：`### 新增`（1 条：glisse-gap-batch 的 `skills/*/agents/openai.yaml` 补齐 15/15）、`### 变更`（optimization-log 第 7 轮）、`### 修复`（lib-mentions 守卫扩前缀）；
 - 分支侧 `[Unreleased]` 只有 `### 新增` 两条（pr-title job + dependabot prefix）。
 
-**整合指引（以 main 为底、重放分支）**：取 main 的 `CHANGELOG.md`，在其 `## [Unreleased]` 行之后、`### 变更` 之前，插入分支的：
+**整合指引（以 main 为底、重放分支）**：取 main 的 `CHANGELOG.md`，把分支 `### 新增` 的两条 bullet **追加到 main 已有的 `### 新增` 节尾部**（`skills/*/agents/openai.yaml` 那条之后、`### 变更` 之前）——main 现在已有 `### 新增` 节，不要再开第二个。结果形如：
 
 ```markdown
 ### 新增
 
+- `skills/*/agents/openai.yaml` 补齐 15/15：…（main 原文）
 - `ci.yml` 新增 `pr-title` job 并接入 `ci-green`（第 8 项）：…（分支原文）
 - `.github/dependabot.yml` 根 npm 的 `commit-message.prefix` 由 `lint` 改为 `chore`：…（分支原文）
 ```
+
+（若合并时 main 的 `### 新增` 又有新条目，同样追加到节尾，行序无约定。）
 
 其余 12 文件与 main 无交叉（各自文件域：ci.yml/dependabot/PR 模板/CONTRIBUTING/docs/contributing/两个测试文件/verify 台账——main 侧 59d006a 之后没有改过这些文件；merge-tree 也证无冲突）。`verify/ledger.tsv` 与 `verify/history.tsv` 在 main 上可能有并发追加行——merge-tree 显示无冲突（不是追加到同一行）。**若 main 在预演后继续前进：合并前重跑上述 merge-tree，若新增冲突文件按同名处理（预期仍只在 CHANGELOG）。**
 
