@@ -511,3 +511,19 @@
 | 清理 | worktree `.worktrees/feat-rules-sync` 已删（junction 先拆）；分支已删（was `d7bdeb5`） | `git worktree list` |
 | 发布 | 未发版 0.2.3；CHANGELOG 条目留 `[Unreleased]` | 对接文档 §9 |
 | 留痕 | 对接文档标已合并 + §6 合并记录；状态文件 `dot-agents参考的结果计划指南.md` 补「已合并」（未跟踪）；audit-history 同轮一节 | 本提交 |
+
+
+---
+
+# workflow_status.md — 合并 feat/bloodbrowser-gap-batch（2027-01-02）
+
+| 项 | 状态 | 证据 |
+|---|---|---|
+| 预演 + 合并 | merge-tree 对 main `b7b63ee` exit 1，5 处冲突：`CHANGELOG.md`（`### 变更`：main 1 行 + 分支 3 行）、`docs/contributing(.en).md`（步骤 1 取分支版 + 步骤 2 取 main 版）、`verify/ledger.tsv` 2 块（取 main 120 行）、`verify/history.tsv`（时间戳归并 182+10=192 行）→ merge `bd6ffa2`（父 `b7b63ee` + `198c5d2`；11 文件 +430/−8） | 该 commit |
+| 合并后 verify | 4 行 stale：`mcp-envelope-per-call`、`mcp-install-merge`（`test/mcp.test.mjs`）、`release-pin`、`release-dispatch`（`test/workflows.test.mjs`）→ run + sync → `b94ae4b`；verify status exit 0（114 holds + 6 waived，0 stale） | 该 commit + 本轮输出 |
+| 合并后门禁 | mcp+workflows+release-check+startup-modules 46/46；validate + --prose ok；plugin --check ok；eslint（--ignore-pattern `.worktrees/**`）0；site build + verify-static ok；test:fast **1275 tests / 1222 pass / 0 fail / 53 skip** | 本轮输出 |
+| 守卫修正 | 对接文档 7 处真实用户目录 → `C:\Users\<name>` 占位（`no-personal-paths` 首轮 2 fail 同因；修后守卫 16/16 + 全量复跑全绿） | 对接文档提交 |
+| 站点 | gh-pages `6c89c10`→`21b0121`；verify-online 59/59 | 本轮输出 |
+| 清理 | worktree `Desktop\100x\.worktrees\bloodbrowser-gap-batch` 已删（junction 先拆）；分支已删（was `198c5d2`） | `git worktree list` |
+| 发布 | 未发版 0.2.3；CHANGELOG 三条留 `[Unreleased]` | 对接文档 §9 |
+| 留痕 | 对接文档标已合并 + §6 合并记录；状态文件 `BloodBrowser参考的结果计划指南.md` 补「已合并」（未跟踪）；audit-history 同轮一节 | 本提交 |
