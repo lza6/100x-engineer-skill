@@ -5,7 +5,7 @@
 > 基线（merge-base）：`main` @ `8f6f3d6`（2027-01-02 切分支时）；分支期间 main 前进到 `bfd0891`（`162665d` docs/skills 重生成 + `bfd0891` msg-locale resync），已把 main merge 进分支（`244b662`）
 > 分支提交：`fb5d65c`（feat）→ `244b662`（merge main @bfd0891）→ `5034a43`（fix，Critic 轮）→ `8af3bd2`（docs，本文档初版）→ `b05df41`（chore，二次 resync）→ `13f0e84`（docs，补记）→ `8d93c9f`（merge main @c16f082）→（本文档末次更新）
 > 写入日期：2027-01-02
-> 状态：**可合并**（等待用户合并指令；不 push、不由分支作者合并）
+> 状态：**已合并**（2027-01-02，merge commit `f8acd55`，父 `994624d` + `6464b9d`）；verify 重跑 `fb7fe5b`；origin/main 与 gh-pages 已推，worktree 与分支已清理；合并记录见 §6 末
 
 ---
 
@@ -46,7 +46,7 @@
   - `13f0e84` `docs: 对接文档补记二次 resync…`
   - `8d93c9f` `Merge branch 'main' into feat/release-cache-zizmor`（收尾复核时 main 前进到 `c16f082`——`6667a50` 合入 feat/hatchet-gap-batch：100x mcp install + llms.txt，20 文件 +1235/−14；merge-tree 预演 exit 0 无冲突后自动 merge）
   - 本文档末次更新随分支提交
-- 撰写日期：2027-01-02；状态：可合并（等待用户合并指令）
+- 撰写日期：2027-01-02；状态：**已合并**（2027-01-02，merge commit `f8acd55`；见 §6 合并记录）
 
 ## 2. 背景与验收范围
 
@@ -134,6 +134,22 @@
    - `node bin/100x.mjs verify status`（期望 0 stale、exit 0）
 4. 可选清理：`git worktree remove .worktrees/feat-release-cache-zizmor`；`git branch -d feat/release-cache-zizmor`。
 5. push 等用户明确指令；推送后 Actions 仍被禁（见 §9）。
+
+**合并记录（2027-01-02 执行）**：
+
+- 预演复跑（main @ `994624d`，比 §7 预演点 `c16f082` 又前进多笔：rules-sync、bloodbrowser-gap-batch、bloodwright-engine、demolab-p2-batches、brainmaxxing-profile-writeback、entry-docs-guard 各合并与收尾）：`git merge-tree --write-tree --name-only feat/release-cache-zizmor main` → 4 个冲突文件（`CHANGELOG.md`、`test/workflows.test.mjs`、`verify/history.tsv`、`verify/ledger.tsv`）。
+- 冲突解决：
+  - `CHANGELOG.md`（`### 新增` 节，1 块）：main 1 行（入口文档守卫）在前 + 分支 1 行（zizmor job）接后。
+  - `test/workflows.test.mjs`（1 块）：两侧各在 release.yml 规则处追加（main：release-check 行；分支：setup-node 缓存循环）→ 两边都留；main 的 pages e2e 规则/植入用例与分支的 zizmor SHA 规则/缓存植入断言在其它位置自动并合。
+  - `verify/ledger.tsv`（2 块）：两块取 main（121 行）；分支实质只改 `release-pin` / `release-dispatch` 两行，合并树里 workflows.test.mjs 成两侧并集 → 两行重跑。
+  - `verify/history.tsv`（1 块）：按时间戳归并（main 256 行 + 分支 8 行 = 264 行，零同刻冲突）。
+- `git merge --no-ff feat/release-cache-zizmor` → merge commit **`f8acd55`**（父 `994624d` + `6464b9d`）。
+- verify 重跑（合并树 2 行 stale）：`release-pin`、`release-dispatch`（covers 含 `test/workflows.test.mjs`）→ run pass + sync → commit **`fb7fe5b`** → `verify status` exit 0（115 holds + 6 waived，0 stale）。
+- 合并后门禁：定向 27 测（`test/workflows.test.mjs` + `test/trust-ci-scripts.test.mjs`）；`validate` + `validate --prose` ok；`eslint . --ignore-pattern '.worktrees/**'` exit 0；`build-claude-plugin --check` ok；`harnesses-docs --check` ok；site build + `verify-static` ok；全量 `npm run test:fast` **1306 tests / 1251 pass / 0 fail / 55 skipped**（226 s）。
+- 推送：`git push origin main` → `994624d..fb7fe5b`（合并 + verify 重跑；两笔文档提交同推）。
+- 站点：gh-pages `b0f2d23`→**`aa631dc`**；`verify-online` **59/59**。
+- 清理：worktree `.worktrees/feat-release-cache-zizmor`（node_modules / site/node_modules 两个 junction 先拆）已删，主树 node_modules 完好；分支 `feat/release-cache-zizmor` 已删（was `6464b9d`）。
+- 未发版（main 仍 0.2.3）。Actions 恢复后：首个 ci run 看 `zizmor` job 通过（保留为观察项）。
 
 ## 7. 冲突预判
 
