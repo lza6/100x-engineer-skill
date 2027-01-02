@@ -1,11 +1,11 @@
 # feat/bloodbrowser-gap-batch 对接合并文档
 
 > 分支：`feat/bloodbrowser-gap-batch`
-> Worktree：`C:\Users\Administrator.DESKTOP-EGNE9ND\Desktop\100x\.worktrees\bloodbrowser-gap-batch`
+> Worktree：`C:\Users\<name>\Desktop\100x\.worktrees\bloodbrowser-gap-batch`
 > 基线：`main` @ `63f47458c6476734c6105aa3216257786d8f696c`（2027-01-01 17:25:08 +0800，`docs(memory): record the feat/pstack-gap-batch merge in the ledgers`）= merge-base
 > 分支提交：`a7a9443`（MCP 协议面）→ `ba31889`（CI 门禁 + 文档）→ `6376251`（台账 sync）→ `24371d3`（Critic MINOR：pages e2e 顺序规则）→ `90536d1`（台账再 sync）→ 本提交（对接合并文档）
 > 写入日期：2027-01-01
-> 状态：**可合并，等用户指令**（分支作者不自行合并、不 push）
+> 状态：**已合并**（2027-01-02，merge commit `bd6ffa2`，父 `b7b63ee` + `198c5d2`）；verify 重跑 `b94ae4b`；origin/main 与 gh-pages 已推，worktree 与分支已清理；合并记录见 §6 末
 
 ---
 
@@ -51,14 +51,16 @@
 
 | # | 步骤 | 谁 | 命令 / 动作 | 完成标志 |
 |---|---|---|---|---|
-| 1 | （可选）看分支差异 | 用户 / 执行者 | `git -C "C:/Users/Administrator.DESKTOP-EGNE9ND/Desktop/100x/.worktrees/bloodbrowser-gap-batch" diff 63f47458..HEAD --stat` | 12 files changed（含本文档） |
+| 1 | （可选）看分支差异 | 用户 / 执行者 | `git -C "C:/Users/<name>/Desktop/100x/.worktrees/bloodbrowser-gap-batch" diff 63f47458..HEAD --stat` | 12 files changed（含本文档） |
 | 2 | 用户回「合并」 | 用户 | 一句话 | 指令到达 |
 | 3 | 合并预演 + merge | 执行者 | 先对当时 main 重跑 §7 的 `git merge-tree --write-tree --name-only feat/bloodbrowser-gap-batch main` → `git merge --no-ff feat/bloodbrowser-gap-batch` → 按 §7 解两个台账文件的冲突 | merge commit 生成 |
 | 4 | 合并后门禁（全部 exit 0） | 执行者 | `node bin/100x.mjs validate`；`node bin/100x.mjs validate --prose`；`node --test test/mcp.test.mjs test/workflows.test.mjs test/release-check.test.mjs`；`npm run lint`；`X100_FAST=1 node --test --test-concurrency=2 test/*.test.mjs`；`node bin/100x.mjs verify status` | 全绿（见 §5 的命令表） |
 | 5 | 推送 | 执行者（用户指令后） | `git push origin main` | push 成功（Actions 被禁 → gh-pages 按 known-issues 现状手工，见 §9） |
-| 6 | 清理 | 执行者 | `git worktree remove "C:/Users/Administrator.DESKTOP-EGNE9ND/Desktop/100x/.worktrees/bloodbrowser-gap-batch"`；`git branch -d feat/bloodbrowser-gap-batch` | worktree / 分支移除 |
+| 6 | 清理 | 执行者 | `git worktree remove "C:/Users/<name>/Desktop/100x/.worktrees/bloodbrowser-gap-batch"`；`git branch -d feat/bloodbrowser-gap-batch` | worktree / 分支移除 |
 | 7 | 收尾记录 | 执行者 | 状态文件 `BloodBrowser参考的结果计划指南.md` 标「已合并」+ merge commit；ICM 沉淀 | 记录更新 |
 | 8 | **全部完成** | - | - | 步骤 4–7 完成；无未关闭 BLOCKER/MAJOR |
+
+> **2027-01-02 执行**：步骤 1–7 全部完成——merge `bd6ffa2`、verify 重跑 `b94ae4b`、gh-pages `21b0121` 后 verify-online 59/59、worktree 与分支已清理。落点见 §6 合并记录。
 
 规则：P0/P1 无项被跳过的问题（三批已全做）；任何批次不混入无关重构；未获批准的事不做（版本 bump、发版、部署、npm 上架）；若 main 再前进，合并前重跑 §7 的 merge-tree 预演并按结果处理。
 
@@ -66,7 +68,7 @@
 
 ## 1. 元信息
 
-- 仓库：`C:\Users\Administrator.DESKTOP-EGNE9ND\Desktop\100x\100x-engineer-skill`（分支 worktree 在 `Desktop\100x\.worktrees\bloodbrowser-gap-batch`）
+- 仓库：`C:\Users\<name>\Desktop\100x\100x-engineer-skill`（分支 worktree 在 `Desktop\100x\.worktrees\bloodbrowser-gap-batch`）
 - 分支：`feat/bloodbrowser-gap-batch`
 - 基线 / merge-base：`63f47458c6476734c6105aa3216257786d8f696c`（2027-01-01 17:25:08 +0800）
 - 分支 commit（按顺序）：
@@ -77,7 +79,7 @@
   5. `90536d1` `verify: resync release-pin and release-dispatch after the order-rule test edit`（`verify/ledger.tsv`、`verify/history.tsv`）
   6. 本提交 `docs(handoff): the merge document for feat/bloodbrowser-gap-batch`
 - 撰写日期：2027-01-01
-- 状态：**可合并，等用户指令**
+- 状态：**已合并**（2027-01-02，merge commit `bd6ffa2`；见 §6 合并记录）
 
 ## 2. 背景与验收范围
 
@@ -247,7 +249,7 @@ $ X100_FAST=1 node --test --test-concurrency=2 test/*.test.mjs
 ## 6. 合并步骤（等用户指令后由执行者操作；分支作者不自行合并）
 
 ```bash
-cd "C:/Users/Administrator.DESKTOP-EGNE9ND/Desktop/100x/100x-engineer-skill"
+cd "C:/Users/<name>/Desktop/100x/100x-engineer-skill"
 
 # 1. 确认主 checkout 状态（其它会话的未提交 / 未跟踪文件不参与合并）
 git status --short
@@ -273,9 +275,26 @@ node bin/100x.mjs verify status
 git push origin main
 
 # 6. 清理 worktree 与分支
-git worktree remove "C:/Users/Administrator.DESKTOP-EGNE9ND/Desktop/100x/.worktrees/bloodbrowser-gap-batch"
+git worktree remove "C:/Users/<name>/Desktop/100x/.worktrees/bloodbrowser-gap-batch"
 git branch -d feat/bloodbrowser-gap-batch
 ```
+
+**合并记录（2027-01-02 执行）**：
+
+- 预演复跑（main @ `b7b63ee`，比 §7 预演点 `d4ff32d8` 又前进多笔：brand/README 重写、compound-eval-isolation、startup-budget、pack-smoke、codex-security-gap-batch、hatchet-gap-batch、rules-sync）：`git merge-tree --write-tree --name-only feat/bloodbrowser-gap-batch main` → 5 个冲突文件（`CHANGELOG.md`、`docs/contributing.md`、`docs/contributing.en.md`、`verify/history.tsv`、`verify/ledger.tsv`），比 §7 的两台账预判多出三处文档冲突。
+- 冲突解决：
+  - `CHANGELOG.md`（`### 变更` 节，1 块）：main 1 行（CLI 启动懒加载）在前 + 分支 3 行（mcp annotations、Pages e2e 门禁、release-check）接后。
+  - `docs/contributing.md` / `docs/contributing.en.md`（发布步骤 1–2，各 1 块）：步骤 1 取分支版（多出 CHANGELOG 改名 + 顶部补空 `## [Unreleased]` 句），步骤 2 取 main 版（多出 `node scripts/pack-smoke.mjs` 句）；步骤 4 的 release-check 句自动合入。
+  - `verify/ledger.tsv`（2 块）：两块全取 main（120 行），分支改的 3 行（`release-pin`、`release-dispatch`、`mcp-envelope-per-call`）在合并树重跑后 sync。
+  - `verify/history.tsv`（1 块）：按时间戳归并（main 182 行 + 分支 10 行 = 192 行，零同刻冲突，各侧内部顺序保持）。
+- `git merge --no-ff feat/bloodbrowser-gap-batch` → merge commit **`bd6ffa2`**（父 `b7b63ee` + `198c5d2`；11 文件 +430/−8，含本文档）。
+- verify 重跑（合并树 4 行 stale）：`mcp-envelope-per-call`、`mcp-install-merge`（`test/mcp.test.mjs`）与 `release-pin`、`release-dispatch`（`test/workflows.test.mjs` 对应 `--test-name-pattern`）全部 pass → 4 行 `verify sync` → commit **`b94ae4b`** → `verify status` exit 0（114 holds + 6 waived，0 stale）。
+- 合并后门禁：`node --test test/mcp.test.mjs test/workflows.test.mjs test/release-check.test.mjs test/startup-modules.test.mjs` **46/46**；`validate` + `validate --prose` ok；`eslint . --ignore-pattern '.worktrees/**'` exit 0；`node scripts/build-claude-plugin.mjs --check` ok；site `npm run build` + `node scripts/verify-static.mjs` ok；全量 `npm run test:fast` **1275 tests / 1222 pass / 0 fail / 53 skipped**（153 s）。
+- 守卫修正：首轮全量 2 fail 来自本文档 7 处真实用户目录被 `no-personal-paths` 抓到（连带 `test-select --run`）→ 7 处改为 `C:\Users\<name>` 占位；复跑 `test/no-personal-paths.test.mjs test/test-select.test.mjs` 16/16，全量复跑全绿。
+- 推送：`git push origin main` → `b7b63ee..b94ae4b`。
+- 站点：gh-pages `6c89c10`→**`21b0121`**；`verify-online` **59/59**。
+- 清理：worktree `Desktop\100x\.worktrees\bloodbrowser-gap-batch`（junction 先拆）已删；分支 `feat/bloodbrowser-gap-batch` 已删（was `198c5d2`）。
+- 未发版（main 仍 0.2.3；CHANGELOG 三条留在 `[Unreleased]`）。
 
 ---
 
@@ -315,7 +334,7 @@ CONFLICT (content): Merge conflict in verify/ledger.tsv
 
 ## 8. 回滚
 
-- **合并前**：主分支零影响；弃用分支即可（`git worktree remove "C:/Users/Administrator.DESKTOP-EGNE9ND/Desktop/100x/.worktrees/bloodbrowser-gap-batch"`；`git branch -D feat/bloodbrowser-gap-batch`）。
+- **合并前**：主分支零影响；弃用分支即可（`git worktree remove "C:/Users/<name>/Desktop/100x/.worktrees/bloodbrowser-gap-batch"`；`git branch -D feat/bloodbrowser-gap-batch`）。
 - **合并后整体回滚**：`git revert -m 1 <merge commit> && git push origin main`。
 - **单批回滚**（合并后在 main 上反向拣选）：
   - 回滚 B-P1-1：`git revert a7a9443`，然后 `verify run mcp-envelope-per-call` + `verify sync ...` 让台账回绿。
