@@ -10,6 +10,10 @@
 
 - `skills/*/agents/openai.yaml` 补齐 15/15：`100x-audit` 与 `100x-check-skill` 补上与其他 13 个技能同款的 3 行 Codex 接口元数据（`interface.display_name` / `short_description`），`plugins/100x` 随之重新生成；新增 `test/agents-openai.test.mjs` 断言每个技能都带这份三行块，漏配即失败（`skills/100x-audit/agents/openai.yaml`、`skills/100x-check-skill/agents/openai.yaml`、`test/agents-openai.test.mjs`）。
 
+### 修复
+
+- 文档里的仓库路径提及守卫扩到十个仓库前缀与技能/根文档页：`test/lib-mentions.test.mjs` 的 MENTION 从只认 `lib/*.mjs` 扩到 docs、scripts、verify、skills、test、plugins、vendor、dsh、bin、lib 的 md/mjs/json/sh/tsv/txt/js/yml/yaml/astro/css/html 文件（含 `./` 与 `../` 相对写法，`./` 按仓库根、`../` 按页目录解析），扫描面加 `skills/**/*.md`、`CONTRIBUTING.md`、`AGENTS.md`、`CONTEXT.md`；例示与按其他目录相对的 5 个路径进 `NOT_REPO_PATHS`（`verify/check.mjs`、`verify/mutation/_all.txt`、`docs/releases/vX.Y.Z.md`、`scripts/verify-static.mjs`、`scripts/double-tap.mjs`）。据此删掉 `docs/design.md:29` 与 `docs/design.en.md:29` 的悬挂指针（指向从未存在的 `docs/decisions.tsv`），保留历史注脚句。
+
 ## [0.2.4] - 2027-01-03
 
 ### 新增
