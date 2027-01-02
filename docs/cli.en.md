@@ -13,7 +13,7 @@ Back to the [README](../README.md).
 | `proof` | Show that one fix or feature works, and write the receipt. It runs each command itself, compares before and after, and refuses while something failed, a file changed since the last try, or a feature had no second look. |
 | `verify` | Keep the verified properties of the code in a ledger in the project (`verify/ledger.tsv`, tracked by git), run their checks, and say which rule covers a piece of code. |
 | `ref` | Print one of the suite's shared references by name, such as `100x ref apps`. A skill installed on its own reads them this way. Words from a heading print only that part, and `contents` lists the headings. |
-| `install` | Link the skills and bootstrap `~/.100x`, or undo it. `--also <id>` for an app's own folder, `--also all` for every app here, `--project` for a checkout. |
+| `install` | Link the skills and bootstrap `~/.100x`, or undo it. `--also <id>` for an app's own folder, `--also all` for every app here, `--project` for a checkout; `--update` refreshes the copies `--project` left from this checkout (a copy behind it is replaced, one you edited stays). |
 | `config` | Show or change settings. `config preset lite`, `medium` or `full` sets how much polish and judging a run gets, `config preset standard` takes it back, and `--keep-mine` leaves the numbers you set. |
 | `log` | Append a decision row, or show recent ones. |
 | `status` | Where the run stands, and whether it is finished. Only `100x finish` marks a run finished. |

@@ -15,7 +15,7 @@ It keeps the discipline of a decision log and drops the subagent machinery, the 
 The MVP is done when all eight hold, each checked against the real artifact.
 
 1. P1 Install. `scripts/install.sh` in an empty temp HOME links every skill, bootstraps `~/.100x`, is idempotent, and `--uninstall` removes only what it made.
-2. P2 Structure. `100x validate` passes. Names match folders, descriptions carry trigger words and fit 1024 characters, links resolve, no orphan references, every `100x <command>` and every flag named in a skill exists, no long dashes in prose.
+2. P2 Structure. `100x validate` passes. Names match folders, descriptions carry trigger words and fit 1024 characters, two descriptions whose word sets overlap (five shared words or more at Jaccard 0.45 or more) fail, links resolve, no orphan references, every `100x <command>` and every flag named in a skill exists, no long dashes in prose.
 3. P3 Scripts. `npm test` passes, including a resolution matrix test that catches seeded overflow, clipped text, tiny tap targets, a blurry canvas and console errors, and stays silent on a clean page.
 4. P4 Flow. An end to end test runs the agent's command sequence (init, shots, log, brief, finish, morning) on a fixture project, and the morning gallery is written.
 5. P5 Prose. `100x validate --prose` passes. It runs `100x text lint --profile docs` on every agent-facing file and fails above a slop score of 8.
