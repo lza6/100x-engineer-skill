@@ -12,7 +12,7 @@
 cd site
 npm install
 npm run dev        # 先同步内容，再起 dev 服务器
-npm run build      # 同步内容 + 静态构建到 dist/
+npm run build      # 同步内容 + 静态构建 + llms.txt/逐页 .md 到 dist/
 npm run preview    # 预览 dist
 ```
 
@@ -40,6 +40,8 @@ node scripts/lighthouse.mjs      # Lighthouse：home/doc × desktop/mobile（a11
 
 新增一篇文档：在 `docs/` 放 `xxx.md` 与 `xxx.en.md`，在 `scripts/sync-content.mjs` 的 `GROUPS` 与 `DESCRIPTIONS` 登记，重建即可。
 
+`scripts/generate-llms.mjs` 在 `astro build` 之后运行，把同一批内容写成机器可读副本：`dist/llms.txt`（按分组列出中英全部文档的链接与描述）与逐页 Markdown（`dist/docs/<slug>.md`、`dist/en/docs/<slug>.md`，页首是文档标题，正文取自内容集合、去掉 frontmatter）。链接指向的地址就是这些文件在站点上的 URL。
+
 ## 结构
 
 ```
@@ -47,6 +49,7 @@ site/
   astro.config.mjs          # site/base/i18n/sitemap/shiki
   scripts/
     sync-content.mjs        # docs -> src/content + manifest + public/img
+    generate-llms.mjs       # dist/llms.txt + 逐页 .md（构建最后一步）
     verify-static.mjs       # 构建产物静态断言
     verify-e2e.mjs          # Playwright E2E
     verify-load.mjs         # 本地压测

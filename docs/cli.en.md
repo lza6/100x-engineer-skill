@@ -38,7 +38,7 @@ Back to the [README](../README.md).
 | `text` | Lint and check copy with `unslop-text`, the pinned copy in `vendor/`. |
 | `doctor` | Check the install. |
 | `validate` | Check the skill files. `--prose` also runs the `unslop-text` lint. |
-| `mcp` | Run a stdio MCP server that hands an MCP client five read-only answers: status, doctor, validate, verify_status and verify_gaps. `--config` prints a paste-ready client config. |
+| `mcp` | Run a stdio MCP server that hands an MCP client five read-only answers: status, doctor, validate, verify_status and verify_gaps. `--config` prints a paste-ready client config; `mcp install` writes the same server into the project's `.mcp.json` (the Claude Code project config) and keeps the other servers and keys in the file. |
 
 ## Exit codes
 
