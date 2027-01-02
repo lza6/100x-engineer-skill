@@ -17,13 +17,14 @@ updates:
     commit-message:
       prefix: "ci"
   # The linter the lint job installs from the root lock file. Development only, which is why it is a separate set of pull requests.
+  # The prefix is a commit-lint type: "lint" is not one, and the pr-title job would fail this pull request's title every week.
   - package-ecosystem: npm
     directory: /
     schedule:
       interval: weekly
     open-pull-requests-limit: 1
     commit-message:
-      prefix: "lint"
+      prefix: "chore"
   - package-ecosystem: npm
     directory: /.clusterfuzzlite
     schedule:

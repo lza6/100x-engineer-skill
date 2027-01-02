@@ -8,6 +8,7 @@
 
 ## 在请求评审之前
 
+- [ ] 我的 PR 标题遵循提交信息规范（英文类型前缀 + 一句话主题，见 CONTRIBUTING.md「提交信息」）：合并后它就是 main 上的提交主题
 - [ ] `npm test` 通过
 - [ ] `npm run check` 通过（CI 的本地镜像：快速测试、验证器、linter、skill-lint 与 `--check` 脚本）
 - [ ] 新行为有测试
