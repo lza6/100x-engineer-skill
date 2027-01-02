@@ -39,6 +39,7 @@
 | `doctor` | 检查安装情况。 |
 | `validate` | 检查技能文件。`--prose` 还会运行 `unslop-text` lint。 |
 | `mcp` | 运行一个 stdio MCP 服务器，把 status、doctor、validate、verify_status、verify_gaps 五个只读答案交给 MCP 客户端；`--config` 打印可直接粘贴的客户端配置；`mcp install` 把同一个服务器写进项目的 `.mcp.json`（Claude Code 的项目级配置），文件里其他服务器与键原样保留。 |
+| `rules` | 把 `.agents/rules/` 里的 Markdown 按文件名序编译成 12 个 coding agent 的规则文件（CLAUDE.md、AGENTS.md、.cursor/rules/100x.mdc 等）。`sync` 写盘，把目标哈希记入 `.agents/.rules-manifest.json`，覆盖手写或被改动的目标前先备份到 `.agents/.backup/<时间>/`；`--dry-run` 只打印 diff。`diff` 只读，有目标与 sync 结果不一致时退出 1。 |
 
 ## 退出码
 
@@ -47,7 +48,7 @@
 | 码 | 含义 | 出现在 |
 |---|---|---|
 | 0 | 成功，或判定已给出 | 所有命令 |
-| 1 | 检查失败，或用法、参数错误 | `validate`、`doctor`、`finish`、`proof`、`triage`、`solo`、`prompt`、`verify status`、`verify run`、`verify gaps`、`verify mutate --min`、`shots --fail-on-broken`，以及未知命令与参数错误 |
+| 1 | 检查失败，或用法、参数错误 | `validate`、`doctor`、`finish`、`proof`、`triage`、`solo`、`prompt`、`verify status`、`verify run`、`verify gaps`、`verify mutate --min`、`shots --fail-on-broken`、`rules diff` 有漂移，以及未知命令与参数错误 |
 | 2 | 没有给出判定 | `verify cover` 有文件没有规则 |
 | 130 | 被 Ctrl+C 打断 | `verify` 与 `verify mutate`（把 SIGINT 交给子进程后退出） |
 

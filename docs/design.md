@@ -71,7 +71,7 @@
 
 ## CLI
 
-`100x init|install|config|clock|log|status|handoff|run|shots|port|prompt|proof|ref|verify|brief|review-call|review-run|solo|triage|report|finish|registry|morning|night|watchdog|browsers|text|doctor|validate|audit|mcp`。运行 `100x help` 查看旗标。
+`100x init|install|config|clock|log|status|handoff|run|shots|port|prompt|proof|ref|verify|brief|review-call|review-run|solo|triage|report|finish|registry|morning|night|watchdog|browsers|text|doctor|validate|audit|mcp|rules`。运行 `100x help` 查看旗标。
 
 ## 护栏
 

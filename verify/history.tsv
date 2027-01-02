@@ -2203,6 +2203,8 @@ ts	id	event	commit	hash	note	result
 2027-01-01T07:36:56Z	uninstall-twice-changes-nothing	sync	e20e471	8f222f9e96ab5dcd	lifecycle row re-run after the review fix to lib/install.mjs (the --project hook gate): the lifecycle steps pass no --also claude, every property still holds (WSL Ubuntu, node 22)	holds
 2027-01-01T07:36:56Z	ends-honestly	run	e20e471	8f222f9e96ab5dcd	exit 0, 0 s	holds
 2027-01-01T07:36:56Z	ends-honestly	sync	e20e471	8f222f9e96ab5dcd	lifecycle row re-run after the review fix to lib/install.mjs (the --project hook gate): the lifecycle steps pass no --also claude, every property still holds (WSL Ubuntu, node 22)	holds
+2027-01-01T10:04:53Z	rules-sync-manifest	add	63f4745	d1ab0db518f1347f	One sync of .agents/rules writes every target from the same composed body: a hand-written or edited target is copied to .agents/.backup before it is replaced, a target that still matches its manifest hash is rewritten without a backup, diff exits 1 exactly when a target differs from the composed body, and a linked, read-only or non-file target is refused before anything is written	unchecked
+2027-01-01T10:04:55Z	rules-sync-manifest	run	63f4745	d1ab0db518f1347f	exit 0, 21.6 s	holds
 2027-01-01T10:05:57Z	msg-locale	run	5516b50	f2774ca358452892	exit 0, 2.4 s	holds
 2027-01-01T10:06:01Z	brief-boundary	run	5516b50	e5ba5e2518e081c1	exit 0, 11.1 s	holds
 2027-01-01T10:06:13Z	brief-markers	run	5516b50	5fd01db75d5c13e5	exit 0, 7.1 s	holds
@@ -2215,6 +2217,11 @@ ts	id	event	commit	hash	note	result
 2027-01-01T10:07:26Z	finding-detail-own	sync	5516b50	086ba3c87d395456	read lib/review.mjs diff (Format adds Ruled out; DETAIL_LINE reads the same detail lines); recipe check findings passes	holds
 2027-01-01T10:07:27Z	brief-forged-mark	sync	5516b50	721d65403d704fa3	read lib/review.mjs + test/rounds.test.mjs diff from the security-audit merge; quote-a-mark-line logic unchanged; check passes	holds
 2027-01-01T10:07:28Z	triage-id-case	sync	5516b50	76cb1aefa352e5d7	read lib/review.mjs + test/review.test.mjs diff (Ruled out parse, CRLF findings); parseTriage and the lowercase id case unchanged; check passes	holds
+2027-01-01T10:08:24Z	rules-sync-manifest	mutate	63f4745	d1ab0db518f1347f	killed 16, survived 8, invalid 0. 24 planted of 442 possible, seed 1. Report in verify/mutation/rules-sync-manifest.txt	killed 16 of 24
+2027-01-01T10:16:11Z	rules-sync-manifest	mutate	63f4745	3b6f8e48479ef0a9	killed 24, survived 0, invalid 0. 24 planted of 442 possible, seed 1. Report in verify/mutation/rules-sync-manifest.txt	killed 24 of 24
+2027-01-01T10:17:04Z	rules-sync-manifest	run	63f4745	3b6f8e48479ef0a9	exit 0, 6.3 s	holds
+2027-01-01T10:17:11Z	rules-sync-manifest	sync	63f4745	3b6f8e48479ef0a9	survivor triage: added id-list, empty dir, manifest shape, read-only message, dryRun field, first-line diff and file-project cases; then mutate 24 of 24 killed, seed 1	holds
+2027-01-01T10:20:09Z	waived-lib-commands-index-mjs	amend	63f4745		by hand: the waived text now names the rules command; waived rows ignore the covers hash	waived
 2027-01-01T10:39:47Z	mcp-envelope-per-call	run	edc60d0	e3287acaf1bd74c7	exit 0, 6.7 s	holds
 2027-01-01T10:40:34Z	mcp-envelope-per-call	sync	edc60d0	e3287acaf1bd74c7	lib/commands/mcp.mjs grew the install form only; the stdio server, the five tools and the envelope are unchanged and test/mcp.test.mjs passes 18/18	holds
 2027-01-01T10:41:00Z	mcp-install-merge	add	edc60d0	6d4d7e480a4f43df	Running 100x mcp install writes the same 100x server that --config prints into the project .mcp.json: other servers and keys stay, the 100x entry is updated in place, a second run changes nothing, and a file that is not one JSON object with an object mcpServers is refused and left exactly as it was	unchecked
@@ -2228,11 +2235,18 @@ ts	id	event	commit	hash	note	result
 2027-01-01T10:55:55Z	llms-covers-docs	add	edc60d0	7edf13e1d4ba4052	After the docs sync, node scripts/generate-llms.mjs writes dist/llms.txt and one markdown page per doc per language: every index link names a written file, each page is led by the doc title with no frontmatter, a missing synced doc fails without writing an index, and a second run writes the same bytes	unchecked
 2027-01-01T10:55:55Z	llms-covers-docs	run	edc60d0	7edf13e1d4ba4052	exit 0, 0.6 s	holds
 2027-01-01T10:57:22Z	llms-covers-docs	mutate	edc60d0	7edf13e1d4ba4052	killed 23, survived 52, invalid 0. 75 planted. Report in verify/mutation/llms-covers-docs.txt	killed 23 of 75
+2027-01-01T10:58:06Z	rules-sync-manifest	run	c26f6e4	7f2e435d61cc6bea	exit 0, 9.2 s	holds
+2027-01-01T10:58:15Z	rules-sync-manifest	sync	c26f6e4	7f2e435d61cc6bea	Critic round 1 Approve with 5 MINOR: newline-only diff note, read-only pre-check before backups, temp cleanup on failed rename, file-where-folder refusal, linked rule files read; 4 new cases, 20 tests pass	holds
 2027-01-01T10:59:11Z	waived-lib-commands-defs-mjs	waive	d07ecbb		The static command table the CLI fast paths read: name, one-line summary and loader per command. test/startup-modules.test.mjs pins it to the modules (names, order, summaries) and pins each call's module budget; test/help.test.mjs pins the help groups	waived
 2027-01-01T11:00:09Z	llms-covers-docs	mutate	edc60d0	385e1027c78af533	killed 71, survived 10, invalid 0. 81 planted. Report in verify/mutation/llms-covers-docs.txt	killed 71 of 81
+2027-01-01T11:01:10Z	rules-sync-manifest	mutate	c26f6e4	7f2e435d61cc6bea	killed 20 (1 by a timeout), survived 4, invalid 0. 24 planted of 496 possible, seed 1. Report in verify/mutation/rules-sync-manifest.txt	killed 20 of 24
 2027-01-01T11:03:43Z	llms-covers-docs	mutate	edc60d0	385e1027c78af533	killed 79, survived 2, invalid 0. 81 planted. Report in verify/mutation/llms-covers-docs.txt	killed 79 of 81
 2027-01-01T11:04:50Z	llms-covers-docs	run	edc60d0	385e1027c78af533	exit 0, 0.7 s	holds
 2027-01-01T11:04:51Z	llms-covers-docs	sync	edc60d0	385e1027c78af533	split generate({ siteDir }) out of main so the tests drive the manifest and package reads, added the direct-run spawn test; 79 of 81 planted defects caught, the 2 survivors are equivalent edits on the argv guard	holds
+2027-01-01T11:08:16Z	rules-sync-manifest	mutate	c26f6e4	6d1b431424d4ccd0	killed 23 (2 by a timeout), survived 1, invalid 0. 24 planted of 496 possible, seed 1. Report in verify/mutation/rules-sync-manifest.txt	killed 23 of 24
+2027-01-01T11:13:29Z	rules-sync-manifest	mutate	c26f6e4	74b5c3b7929bfc9b	killed 24, survived 0, invalid 0. 24 planted of 496 possible, seed 1. Report in verify/mutation/rules-sync-manifest.txt	killed 24 of 24
+2027-01-01T11:14:06Z	rules-sync-manifest	run	c26f6e4	74b5c3b7929bfc9b	exit 0, 15.5 s	holds
+2027-01-01T11:14:22Z	rules-sync-manifest	sync	c26f6e4	74b5c3b7929bfc9b	round 2 survivors: files:null manifest shape, exact diff block tie order, backup stamp format, first-line minus-before-plus order; mutate 24 of 24 killed, seed 1	holds
 2027-01-01T11:45:22Z	mcp-install-merge	mutate	a7445bc	3d09fc4f188e0b45	killed 106, survived 3, invalid 0. 109 planted. Report in verify/mutation/mcp-install-merge.txt	killed 106 of 109
 2027-01-01T11:45:34Z	survives-wipe	run	b935e19	61f5b44cd4adfc24	timed out after 600 s, 601.8 s	broken
 2027-01-01T11:56:25Z	mcp-install-merge	run	a7445bc	c2672f7e8a59bc2a	exit 0, 3.7 s	holds

@@ -1,0 +1,39 @@
+$ X100_FAST=1 node --test test/rules.test.mjs
+mutate rules-sync-manifest
+files lib/commands/rules.mjs, lib/rules.mjs
+planted 24 of 496 possible edits (sampled, seed 1, at most 24).
+killed    24. The check failed on a planted defect.
+survived  0. The check passed with the defect in place.
+invalid   0. The edit left code that does not parse, so it was not run.
+score     24 of 24 caught of the defects that ran, 100%.
+
+What this cannot show. A survivor is a defect the check did not notice, or an edit that changes nothing a person could see (an equivalent defect). Only a reader can tell which.
+A count is about the defects planted and says nothing about the ones that were not.
+Edits are single and come from a fixed list, so a defect that needs two is not measured.
+The automatic edits read JavaScript and TypeScript. --edits takes a list of edits for any other language.
+
+every defect
+  killed    lib/commands/rules.mjs:26  logic: || becomes &&. exit 1
+  killed    lib/commands/rules.mjs:28  condition: !changed.length becomes false. exit 1
+  killed    lib/commands/rules.mjs:43  compare: === becomes !==. exit 1
+  killed    lib/rules.mjs:6  word: 'rules' becomes 'cursor'. exit 1
+  killed    lib/rules.mjs:13  word: 'claude' becomes 'codex'. exit 1
+  killed    lib/rules.mjs:21  word: 'roo' becomes 'claude'. exit 1
+  killed    lib/rules.mjs:22  word: 'continue' becomes 'codex'. exit 1
+  killed    lib/rules.mjs:72  number: 1 becomes 0. exit 1
+  killed    lib/rules.mjs:72  logic: || becomes &&. exit 1
+  killed    lib/rules.mjs:91  throw: delete throw new CliError(`Refusing ${relativePath}: ${parts.slice(0, index + 1).join('/')} is a file,.... exit 1
+  killed    lib/rules.mjs:106  word: 'utf8' becomes 'rules'. exit 1
+  killed    lib/rules.mjs:109  condition: current === null becomes false. exit 1
+  killed    lib/rules.mjs:110  word: 'unchanged' becomes 'rules'. exit 1
+  killed    lib/rules.mjs:117  boolean: false becomes true. exit 1
+  killed    lib/rules.mjs:121  word: '-' becomes 'cline'. exit 1
+  killed    lib/rules.mjs:160  word: 'utf8' becomes 'rules'. exit 1
+  killed    lib/rules.mjs:186  number: 1 becomes 0. exit 1
+  killed    lib/rules.mjs:188  compare: >= becomes >. exit 1
+  killed    lib/rules.mjs:188  compare: === becomes !==. exit 1
+  killed    lib/rules.mjs:188  arithmetic: + becomes -. exit 1
+  killed    lib/rules.mjs:193  operand: delete i < n &&. exit 1
+  killed    lib/rules.mjs:193  operand: delete && j < m. exit 1
+  killed    lib/rules.mjs:199  compare: < becomes <=. exit 1
+  killed    lib/rules.mjs:216  word: 'unchanged' becomes 'cline'. exit 1
