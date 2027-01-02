@@ -207,3 +207,13 @@
 - 站点：gh-pages `6c89c10`→`21b0121` → verify-online 59/59。
 - 清理：worktree `Desktop\100x\.worktrees\bloodbrowser-gap-batch` 已删（junction 先拆）；分支已删（was `198c5d2`）；未发版（0.2.3）。
 - 留痕：对接文档标已合并 + §6 合并记录；状态文件 `BloodBrowser参考的结果计划指南.md` 已补「已合并」。
+
+
+## 2027-01-02 · 合并 feat/bloodwright-engine（浏览器引擎层 bloodwright-core 优先 + Playwright 保底；100x browsers 装 bloodwright-core 0.7.1）
+
+- merge `7e60fa6`（父 `5d4a003` + `a320d72`；预演对 main `5d4a003` exit 1，**4 处冲突**已解：`CHANGELOG.md` = main 9 行 + 分支 1 行；`分支对接合并/feat-write-denied-hint对接合并文档.md` = 取 main 的 `you` 占位（分支 b3a1cc7 改成 `<name>`）；`verify/ledger.tsv` 取 main 120 行；`verify/history.tsv` 时间戳归并 186+54=240 行）
+- 合并后修复：`b5e1853` 重跑 stamp + build-claude-plugin（codex-security 合入的第 15 个技能 `100x-check-skill` 的 compatibility 句跟上 `bloodwright-core; 100x browsers installs it`）；`4b9dc63` `lib/commands/defs.mjs` 的 browsers summary 跟上模块文案（startup-modules 守卫）；`8b1d0db` verify 重跑 14 行（`mcp-envelope-per-call` + 13 lifecycle；WSL 满量 114/114 hold pass，0 fail）→ 0 stale（114 holds + 6 waived）
+- 合并后门禁：定向 68 测；validate + --prose ok；plugin --check ok；eslint（--ignore-pattern `.worktrees/**`）0；site `npm ci --ignore-scripts` 重装后 build + verify-static ok；test:fast **1284 / 1231 pass / 0 fail / 53 skip**
+- 站点：gh-pages `21b0121`→`4bf063f` → verify-online 59/59。
+- 清理：worktree `.worktrees/feat-bloodwright-engine` 已删；分支已删（was `a320d72`）；未发版（0.2.3）。
+- 留痕：对接文档标已合并 + §6 合并记录；状态文件 `Bloodwright参考的结果计划指南.md` 已补「已合并」。

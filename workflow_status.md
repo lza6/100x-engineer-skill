@@ -527,3 +527,19 @@
 | 清理 | worktree `Desktop\100x\.worktrees\bloodbrowser-gap-batch` 已删（junction 先拆）；分支已删（was `198c5d2`） | `git worktree list` |
 | 发布 | 未发版 0.2.3；CHANGELOG 三条留 `[Unreleased]` | 对接文档 §9 |
 | 留痕 | 对接文档标已合并 + §6 合并记录；状态文件 `BloodBrowser参考的结果计划指南.md` 补「已合并」（未跟踪）；audit-history 同轮一节 | 本提交 |
+
+
+---
+
+# workflow_status.md — 合并 feat/bloodwright-engine（2027-01-02）
+
+| 项 | 状态 | 证据 |
+|---|---|---|
+| 预演 + 合并 | merge-tree 对 main `5d4a003` exit 1，4 处冲突：`CHANGELOG.md`（`### 新增`：main 9 行 + 分支 1 行）、`分支对接合并/feat-write-denied-hint对接合并文档.md`（占位名两侧不同 → 取 main 的 `you`）、`verify/ledger.tsv`（取 main 120 行）、`verify/history.tsv`（时间戳归并 186+54=240 行）→ merge `7e60fa6`（父 `5d4a003` + `a320d72`） | 该 commit |
+| 合并后修复 | `b5e1853` stamp+plugin（`100x-check-skill` compatibility 句跟上 bloodwright-core 口径）；`4b9dc63` `defs.mjs` browsers summary 跟上模块文案 | 两个 commit |
+| 合并后 verify | 14 行 stale（`mcp-envelope-per-call` + 13 lifecycle，covers 含 `lib/mcp.mjs` / `lib/doctor.mjs`）→ mcp 19/19；WSL 满量 114/114 hold pass → 14 行 sync → `8b1d0db`；verify status exit 0（114 holds + 6 waived，0 stale） | 该 commit + 本轮输出 |
+| 合并后门禁 | 定向 68 测（engine/browsers/pins/mcp/startup-modules/readme-spec/install-pin/help）；validate + --prose ok；plugin --check ok；eslint（--ignore-pattern `.worktrees/**`）0；site build（`npm ci --ignore-scripts` 重装后）+ verify-static ok；test:fast **1284 tests / 1231 pass / 0 fail / 53 skip** | 本轮输出 |
+| 站点 | gh-pages `21b0121`→`4bf063f`；verify-online 59/59 | 本轮输出 |
+| 清理 | worktree `.worktrees/feat-bloodwright-engine` 已删；分支已删（was `a320d72`） | `git worktree list` |
+| 发布 | 未发版 0.2.3；CHANGELOG 条目留 `[Unreleased]` | 对接文档 §9 |
+| 留痕 | 对接文档标已合并 + §6 合并记录；状态文件 `Bloodwright参考的结果计划指南.md` 补「已合并」（未跟踪）；audit-history 同轮一节 | 本提交 |
