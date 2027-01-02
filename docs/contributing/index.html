@@ -134,10 +134,10 @@
 <h2 id="发布版本">发布版本</h2>
 <p>一次发布是一个文件 <code>100x-engineer-skill-&lt;version&gt;.tgz</code>，在推送标签 <code>v&lt;version&gt;</code> 时由 <code>.github/workflows/release.yml</code> 构建。</p>
 <ol>
-<li>改动 <code>package.json</code> 和 README 徽章中的 <code>version</code>，然后运行 <code>npm run stamp</code> 和 <code>npm run plugin</code>。根 README 位于发布文件内部，因此它必须在第 2 步之前定稿。</li>
+<li>改动 <code>package.json</code> 和 README 徽章中的 <code>version</code>，把 <code>CHANGELOG.md</code> 的 <code>## [Unreleased]</code> 改名为 <code>## [&lt;version&gt;] - &lt;日期&gt;</code> 并在顶部补一个新的空 <code>## [Unreleased]</code>，然后运行 <code>npm run stamp</code> 和 <code>npm run plugin</code>。根 README 位于发布文件内部，因此它必须在第 2 步之前定稿。</li>
 <li>取得工作流将构建的文件的校验和。从 Actions 标签页在发布分支上手工运行工作流（<code>gh workflow run release.yml --ref &lt;branch&gt;</code>）：手工启动的运行会构建文件、打印校验和，但不发布任何内容。从那次运行中取得校验和。你自己机器上的 <code>npm pack --ignore-scripts</code> 打包相同的文件，但可能压缩成不同的字节，因为压缩库随 Node 提供。对于 0.1.4，Node 26 下的本地打包与 Node 22 下的工作流给出相同的文件，却得到两个不同的 SHA-256 值。对于 0.1.3，在标签的干净导出上打包得到的 SHA-256 与发布文件相同。在钉校验和之前，先在 WSL 里跑一遍 <code>node scripts/pack-smoke.mjs</code>。它把 <code>npm pack --ignore-scripts</code> 的产物装进临时目录，跑 <code>--version</code>、<code>help</code> 和 <code>validate</code>；发布包缺文件或装上跑不起来会当场失败。</li>
 <li>在 <code>docs/install.md</code> 中写明版本和校验和。二者都不在发布文件内部。<code>test/install-pin.test.mjs</code> 列出了每一处。插件 README 指向该页面，自身不包含下载命令、npm install 或校验和：插件文件夹会被该目录读取，而其政策不允许任何获取代码的步骤。</li>
-<li>合并到 <code>main</code>，然后推送标签。工作流构建文件，将其 SHA-256 与安装页面上的值比对，不同则停止，为文件和 <code>SHA256SUMS</code> 做证明，并把二者连同证明一起发布到 release，证明文件名为 <code>100x-engineer-skill-&lt;version&gt;.intoto.jsonl</code>。</li>
+<li>合并到 <code>main</code>，然后推送标签。标签触发的构建先跑 <code>node scripts/release-check.mjs --tag "$GITHUB_REF_NAME"</code> 核对版本、标签与更新日志一致（<code>CHANGELOG.md</code> 要有 <code>## [&lt;version&gt;] - &lt;日期&gt;</code> 条目并保留 <code>## [Unreleased]</code> 段），再构建文件，将其 SHA-256 与安装页面上的值比对，不同则停止，为文件和 <code>SHA256SUMS</code> 做证明，并把二者连同证明一起发布到 release，证明文件名为 <code>100x-engineer-skill-&lt;version&gt;.intoto.jsonl</code>。</li>
 <li>按 <a href="/100x-engineer-skill/docs/install/#%E6%A3%80%E6%9F%A5%E5%8F%91%E5%B8%83%E5%8C%85%E7%9A%84%E6%9E%84%E5%BB%BA%E6%9D%A5%E6%BA%90">docs/install.md</a> 所述，用 <code>gh attestation verify</code> 检查结果。</li>
 </ol>
 <h3 id="同时发布到-npm">同时发布到 npm</h3>

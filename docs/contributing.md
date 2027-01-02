@@ -121,10 +121,10 @@ GitHub 在仓库 60 天无活动后停止定时工作流，而向 `main` 的推�
 
 一次发布是一个文件 `100x-engineer-skill-<version>.tgz`，在推送标签 `v<version>` 时由 `.github/workflows/release.yml` 构建。
 
-1. 改动 `package.json` 和 README 徽章中的 `version`，然后运行 `npm run stamp` 和 `npm run plugin`。根 README 位于发布文件内部，因此它必须在第 2 步之前定稿。
+1. 改动 `package.json` 和 README 徽章中的 `version`，把 `CHANGELOG.md` 的 `## [Unreleased]` 改名为 `## [<version>] - <日期>` 并在顶部补一个新的空 `## [Unreleased]`，然后运行 `npm run stamp` 和 `npm run plugin`。根 README 位于发布文件内部，因此它必须在第 2 步之前定稿。
 2. 取得工作流将构建的文件的校验和。从 Actions 标签页在发布分支上手工运行工作流（`gh workflow run release.yml --ref <branch>`）：手工启动的运行会构建文件、打印校验和，但不发布任何内容。从那次运行中取得校验和。你自己机器上的 `npm pack --ignore-scripts` 打包相同的文件，但可能压缩成不同的字节，因为压缩库随 Node 提供。对于 0.1.4，Node 26 下的本地打包与 Node 22 下的工作流给出相同的文件，却得到两个不同的 SHA-256 值。对于 0.1.3，在标签的干净导出上打包得到的 SHA-256 与发布文件相同。在钉校验和之前，先在 WSL 里跑一遍 `node scripts/pack-smoke.mjs`。它把 `npm pack --ignore-scripts` 的产物装进临时目录，跑 `--version`、`help` 和 `validate`；发布包缺文件或装上跑不起来会当场失败。
 3. 在 `docs/install.md` 中写明版本和校验和。二者都不在发布文件内部。`test/install-pin.test.mjs` 列出了每一处。插件 README 指向该页面，自身不包含下载命令、npm install 或校验和：插件文件夹会被该目录读取，而其政策不允许任何获取代码的步骤。
-4. 合并到 `main`，然后推送标签。工作流构建文件，将其 SHA-256 与安装页面上的值比对，不同则停止，为文件和 `SHA256SUMS` 做证明，并把二者连同证明一起发布到 release，证明文件名为 `100x-engineer-skill-<version>.intoto.jsonl`。
+4. 合并到 `main`，然后推送标签。标签触发的构建先跑 `node scripts/release-check.mjs --tag "$GITHUB_REF_NAME"` 核对版本、标签与更新日志一致（`CHANGELOG.md` 要有 `## [<version>] - <日期>` 条目并保留 `## [Unreleased]` 段），再构建文件，将其 SHA-256 与安装页面上的值比对，不同则停止，为文件和 `SHA256SUMS` 做证明，并把二者连同证明一起发布到 release，证明文件名为 `100x-engineer-skill-<version>.intoto.jsonl`。
 5. 按 [docs/install.md](/100x-engineer-skill/docs/install/#检查发布包的构建来源) 所述，用 `gh attestation verify` 检查结果。
 
 ### 同时发布到 npm
