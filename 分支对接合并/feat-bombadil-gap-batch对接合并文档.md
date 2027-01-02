@@ -2,7 +2,7 @@
 
 > 分支：`feat/bombadil-gap-batch`
 > Worktree：`C:\Users\Administrator.DESKTOP-EGNE9ND\Desktop\100x\100x-engineer-skill\.worktrees\feat-bombadil-gap-batch`（根与 `site/` 的 `node_modules` 为指向主工作区的 Junction）
-> 基线：`main` @ `6667a50`（`merge: 合入 feat/hatchet-gap-batch（100x mcp install + 文档站 llms.txt 与逐页 markdown）`）= 分支创建时的 main HEAD；main 随后前进 1 笔 `c16f082`（`fix(cli): 静态表 defs.mjs 的 mcp summary 跟上 mcp install 新文案`，只改 `lib/commands/defs.mjs` 第 36 行），已在 `553141a` 并入分支（merge-base 现为 `c16f082` = 当前 main HEAD）
+> 基线：`main` @ `6667a50`（`merge: 合入 feat/hatchet-gap-batch（100x mcp install + 文档站 llms.txt 与逐页 markdown）`）= 分支创建时的 main HEAD；main 随后前进 1 笔 `c16f082`（`fix(cli): 静态表 defs.mjs 的 mcp summary 跟上 mcp install 新文案`，只改 `lib/commands/defs.mjs` 第 36 行），已在 `553141a` 并入分支（merge-base 现为 `c16f082`）。main 其后又前进 2 笔文档 commit（`f05a9b4` 标 hatch 对接文档已合并、`6b6789a` 记台账），现为 `6b6789a`——merge-tree 复演仍无冲突（§7）
 > 分支提交：`65eaa77`（test(cli)：claims 测试 + CHANGELOG 条）→ `553141a`（Merge main into branch：并入 main@`c16f082`）→ `80a9ea4`（fix(docs)：关 Critic NOTE 3 的 CHANGELOG 措辞）→ `docs:` 本对接合并文档
 > 写入日期：2027-01-02
 > 状态：**等待合并指令**（用户明确指令后再合并、推送）
@@ -47,7 +47,7 @@
 
 | # | 步骤 | 谁 | 命令 / 动作 | 完成标志 |
 |---|---|---|---|---|
-| 1 | （可选）看分支差异 | 用户 / 执行者 | `git -C <主仓> diff c16f082..feat/bombadil-gap-batch --stat` | 2 files +21（不含本对接文档，§3 实测） |
+| 1 | （可选）看分支差异 | 用户 / 执行者 | `git -C <主仓> diff c16f082..feat/bombadil-gap-batch --stat` | 3 files +247（§3 实测） |
 | 2 | 用户回「合并」 | 用户 | 一句话 | 指令到达 |
 | 3 | 合并预演 + merge | 执行者 | `git merge-tree --write-tree --name-only feat/bombadil-gap-batch main`（实测见 §7）→ `git merge --no-ff feat/bombadil-gap-batch` → commit | merge commit 生成 |
 | 4 | 合并后门禁（全部 exit 0） | 执行者 | `node bin/100x.mjs validate --prose`；`node --test test/cli-docs-claims.test.mjs test/help.test.mjs test/mcp.test.mjs`；`npm run test:fast`；`npx eslint .` | 全绿 |
@@ -90,7 +90,7 @@ Phase A（2027-01-02，`Bombadil参考的结果计划指南.md`）结论：零 P
 
 ## 3. 改动总览
 
-`git diff --shortstat c16f082..80a9ea4`（对 main 的净改动，不含本对接文档）：**2 files changed, 21 insertions(+)**。
+`git diff --shortstat c16f082..80a9ea4`（对 main 的净改动，不含本对接文档）：**2 files changed, 21 insertions(+)**；含本对接文档的净改动 `git diff --shortstat c16f082..18ef528`：**3 files changed, 247 insertions(+)**。
 
 | 文件 | 类别 | 说明 |
 |---|---|---|
@@ -133,7 +133,7 @@ Phase A（2027-01-02，`Bombadil参考的结果计划指南.md`）结论：零 P
 
 ## 6. 合并步骤
 
-1. 确认 main 当前 HEAD 仍为 `c16f082`（若再前进，重跑 §7 的 merge-tree 预演并按结果处理；唯一潜在交叉面是 CHANGELOG 顶部）。
+1. 确认 main 当前 HEAD 仍为撰写时的 `6b6789a`（若再前进，重跑 §7 的 merge-tree 预演并按结果处理；唯一潜在交叉面是 CHANGELOG 顶部）。
 2. `git -C "C:/Users/Administrator.DESKTOP-EGNE9ND/Desktop/100x/100x-engineer-skill" merge --no-ff feat/bombadil-gap-batch`
 3. 无冲突（§7）。合并后复跑门禁（全部 exit 0）：`node bin/100x.mjs validate --prose`；`node --test test/cli-docs-claims.test.mjs test/help.test.mjs test/mcp.test.mjs`；`npm run test:fast`；`npx eslint .`（必要时 `--ignore-pattern '.worktrees/**'`）。
 4. （按用户指令）`git push origin main`。
@@ -144,6 +144,8 @@ Phase A（2027-01-02，`Bombadil参考的结果计划指南.md`）结论：零 P
 ## 7. 冲突预判
 
 `git merge-tree --write-tree --name-only feat/bombadil-gap-batch main`（分支 `80a9ea4` × main `c16f082`）实测输出：单行 tree OID `43699be1e96528fe603188831bd5112cd029188d`，**exit 0，没有冲突文件**。
+
+- 复演（本对接文档提交 `18ef528` 之后）：main 前进到 `6b6789a`（`f05a9b4` + `6b6789a`，只动 `分支对接合并/feat-hatchet-gap-batch对接合并文档.md`、`.agent/memory/audit-history.md`、`workflow_status.md`）→ 同一条 `git merge-tree --write-tree --name-only feat/bombadil-gap-batch main` → 单行树 OID `34d9fe8bfb0605256d94f73109cf4c67b4f6baea`，**exit 0，无冲突文件**。main 移动后 `git diff main..HEAD` 会把 main 的 3 个文档文件显示成反向差分（6 files / +252 −40）；本分支净改动以 `c16f082..HEAD` 为准：**3 files changed, 247 insertions(+)**（test +20、CHANGELOG +1、本对接文档 +226）。
 
 - 本分支已把 main@`c16f082` 并入（`553141a`），merge-base = `c16f082` = 当前 main HEAD；净改动只有 2 个文件（新测试 + CHANGELOG 一行）。
 - 本对接文档提交只新增 `分支对接合并/feat-bombadil-gap-batch对接合并文档.md`，不改变冲突结论。
