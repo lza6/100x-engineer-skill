@@ -3423,3 +3423,31 @@ ts	id	event	commit	hash	note	result
 2027-01-02T12:56:54Z	printed-text-from-outside-has-no-line-break	sync	7d91cd5	97b03af473b21a06	verify/gates.check.mjs 只给 skill-lint samples 补了两条新规则（shell-preprocessing / html-comment-instruction）的植入样本，其余检查未变；重跑通过	holds
 2027-01-02T12:56:55Z	badge-files-must-be-shields-endpoint-json	sync	7d91cd5	538397e9df89b9e9	verify/gates.check.mjs 只给 skill-lint samples 补了两条新规则（shell-preprocessing / html-comment-instruction）的植入样本，其余检查未变；重跑通过	holds
 2027-01-02T12:56:55Z	audit-evaluate-covers-every-pair-and-changes-nothing	sync	7d91cd5	97016b88d5d1a4ab	verify/gates.check.mjs 只给 skill-lint samples 补了两条新规则（shell-preprocessing / html-comment-instruction）的植入样本，其余检查未变；重跑通过	holds
+2027-01-02T13:31:16Z	survives-wipe	run	b55e229	35226b6e32bb84ab	exit 0, 122.4 s	holds
+2027-01-02T13:33:19Z	no-cache-links	run	b55e229	35226b6e32bb84ab	exit 0, 0.1 s	holds
+2027-01-02T13:33:19Z	links-into-copy	run	b55e229	35226b6e32bb84ab	exit 0, 0 s	holds
+2027-01-02T13:33:19Z	copy-whole	run	b55e229	35226b6e32bb84ab	exit 0, 0 s	holds
+2027-01-02T13:33:19Z	clone-leaves-pkg	run	b55e229	35226b6e32bb84ab	exit 0, 0 s	holds
+2027-01-02T13:33:19Z	dry-run-writes-nothing	run	b55e229	35226b6e32bb84ab	exit 0, 0 s	holds
+2027-01-02T13:33:19Z	rerun-changes-nothing	run	b55e229	35226b6e32bb84ab	exit 0, 0.1 s	holds
+2027-01-02T13:33:19Z	uninstall-restores	run	b55e229	35226b6e32bb84ab	exit 0, 0.1 s	holds
+2027-01-02T13:33:20Z	ends-honestly	run	b55e229	35226b6e32bb84ab	exit 0, 0.1 s	holds
+2027-01-02T13:33:20Z	keeps-owners-files	run	b55e229	35226b6e32bb84ab	exit 0, 0.1 s	holds
+2027-01-02T13:33:20Z	writes-only-its-roots	run	b55e229	35226b6e32bb84ab	exit 0, 0 s	holds
+2027-01-02T13:33:20Z	failed-copy-leaves-old-install	run	b55e229	35226b6e32bb84ab	exit 0, 0 s	holds
+2027-01-02T13:33:20Z	uninstall-twice-changes-nothing	run	b55e229	35226b6e32bb84ab	exit 0, 0 s	holds
+2027-01-02T13:34:11Z	survives-wipe	sync	b55e229	35226b6e32bb84ab	Critic 第 1 轮修复改动 lib/install-record.mjs / lib/copy-state.mjs / lib/install.mjs / lib/doctor.mjs / lib/commands/install.mjs 后，lifecycle 13 行在 WSL 重跑通过并 sync	holds
+2027-01-02T13:34:11Z	no-cache-links	sync	b55e229	35226b6e32bb84ab	Critic 第 1 轮修复改动 lib/install-record.mjs / lib/copy-state.mjs / lib/install.mjs / lib/doctor.mjs / lib/commands/install.mjs 后，lifecycle 13 行在 WSL 重跑通过并 sync	holds
+2027-01-02T13:34:11Z	links-into-copy	sync	b55e229	35226b6e32bb84ab	Critic 第 1 轮修复改动 lib/install-record.mjs / lib/copy-state.mjs / lib/install.mjs / lib/doctor.mjs / lib/commands/install.mjs 后，lifecycle 13 行在 WSL 重跑通过并 sync	holds
+2027-01-02T13:34:11Z	copy-whole	sync	b55e229	35226b6e32bb84ab	Critic 第 1 轮修复改动 lib/install-record.mjs / lib/copy-state.mjs / lib/install.mjs / lib/doctor.mjs / lib/commands/install.mjs 后，lifecycle 13 行在 WSL 重跑通过并 sync	holds
+2027-01-02T13:34:11Z	clone-leaves-pkg	sync	b55e229	35226b6e32bb84ab	Critic 第 1 轮修复改动 lib/install-record.mjs / lib/copy-state.mjs / lib/install.mjs / lib/doctor.mjs / lib/commands/install.mjs 后，lifecycle 13 行在 WSL 重跑通过并 sync	holds
+2027-01-02T13:34:11Z	dry-run-writes-nothing	sync	b55e229	35226b6e32bb84ab	Critic 第 1 轮修复改动 lib/install-record.mjs / lib/copy-state.mjs / lib/install.mjs / lib/doctor.mjs / lib/commands/install.mjs 后，lifecycle 13 行在 WSL 重跑通过并 sync	holds
+2027-01-02T13:34:11Z	rerun-changes-nothing	sync	b55e229	35226b6e32bb84ab	Critic 第 1 轮修复改动 lib/install-record.mjs / lib/copy-state.mjs / lib/install.mjs / lib/doctor.mjs / lib/commands/install.mjs 后，lifecycle 13 行在 WSL 重跑通过并 sync	holds
+2027-01-02T13:34:11Z	uninstall-restores	sync	b55e229	35226b6e32bb84ab	Critic 第 1 轮修复改动 lib/install-record.mjs / lib/copy-state.mjs / lib/install.mjs / lib/doctor.mjs / lib/commands/install.mjs 后，lifecycle 13 行在 WSL 重跑通过并 sync	holds
+2027-01-02T13:34:11Z	ends-honestly	sync	b55e229	35226b6e32bb84ab	Critic 第 1 轮修复改动 lib/install-record.mjs / lib/copy-state.mjs / lib/install.mjs / lib/doctor.mjs / lib/commands/install.mjs 后，lifecycle 13 行在 WSL 重跑通过并 sync	holds
+2027-01-02T13:34:11Z	keeps-owners-files	sync	b55e229	35226b6e32bb84ab	Critic 第 1 轮修复改动 lib/install-record.mjs / lib/copy-state.mjs / lib/install.mjs / lib/doctor.mjs / lib/commands/install.mjs 后，lifecycle 13 行在 WSL 重跑通过并 sync	holds
+2027-01-02T13:34:11Z	writes-only-its-roots	sync	b55e229	35226b6e32bb84ab	Critic 第 1 轮修复改动 lib/install-record.mjs / lib/copy-state.mjs / lib/install.mjs / lib/doctor.mjs / lib/commands/install.mjs 后，lifecycle 13 行在 WSL 重跑通过并 sync	holds
+2027-01-02T13:34:11Z	failed-copy-leaves-old-install	sync	b55e229	35226b6e32bb84ab	Critic 第 1 轮修复改动 lib/install-record.mjs / lib/copy-state.mjs / lib/install.mjs / lib/doctor.mjs / lib/commands/install.mjs 后，lifecycle 13 行在 WSL 重跑通过并 sync	holds
+2027-01-02T13:34:11Z	uninstall-twice-changes-nothing	sync	b55e229	35226b6e32bb84ab	Critic 第 1 轮修复改动 lib/install-record.mjs / lib/copy-state.mjs / lib/install.mjs / lib/doctor.mjs / lib/commands/install.mjs 后，lifecycle 13 行在 WSL 重跑通过并 sync	holds
+2027-01-02T13:35:26Z	skill-lint-flags-each-planted-pattern-and-passes-its-control	run	b55e229	53f9e104ae0403fb	exit 0, 0 s	holds
+2027-01-02T13:35:26Z	skill-lint-flags-each-planted-pattern-and-passes-its-control	sync	b55e229	53f9e104ae0403fb	Critic 修复轮改了 scripts/skill-lint.mjs；gates check 在 WSL 重跑通过后 sync	holds
