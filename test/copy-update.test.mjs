@@ -172,16 +172,33 @@ test('--project-apps copies get their own doctor rows, told apart by their folde
   const box = sandbox();
   const project = path.join(box.dir, 'repo');
   fs.mkdirSync(project);
-  assert.equal(install(options(box, { project, projectApps: ['claude'], repo: fakeRepo(box) })).ok, true);
+  assert.equal(install(options(box, { project, projectApps: ['claude', 'tabnine', 'openclaw'], repo: fakeRepo(box) })).ok, true);
   const rows = JSON.parse(cli(['doctor', '--json'], { cwd: box.project, env: box.env }).out).filter((c) => c.name.startsWith('copy repo/'));
-  assert.deepEqual(rows.map((c) => c.name).sort(), ['copy repo/.agents/100x', 'copy repo/.agents/100x-adhd', 'copy repo/.claude/100x', 'copy repo/.claude/100x-adhd']);
+  assert.deepEqual(rows.map((c) => c.name).sort(), [
+    'copy repo/.agents/100x', 'copy repo/.agents/100x-adhd',
+    'copy repo/.claude/100x', 'copy repo/.claude/100x-adhd',
+    'copy repo/.tabnine/agent/100x', 'copy repo/.tabnine/agent/100x-adhd',
+    'copy repo/100x', 'copy repo/100x-adhd',
+  ]);
+  box.cleanup();
+});
+
+test('a copy record written before areas were recorded still reads as a doctor row', () => {
+  const box = sandbox();
+  const project = path.join(box.dir, 'repo');
+  fs.mkdirSync(project);
+  assert.equal(install(options(box, { project, repo: fakeRepo(box) })).ok, true);
+  const manifest = JSON.parse(fs.readFileSync(manifestPath(box), 'utf8'));
+  for (const record of manifest.copies) delete record.area;
+  fs.writeFileSync(manifestPath(box), JSON.stringify(manifest));
+  assert.equal(doctorRow(box, label('100x-adhd')).status, 'ok');
   box.cleanup();
 });
 
 test('a damaged copies record reads as a damaged record in the doctor and in install --update', () => {
   const box = sandbox();
   assert.equal(cli(['install', '--no-bin'], { env: box.env }).code, 0);
-  for (const damaged of ['{"links":[],"files":[],"dirs":[],"copies":"oops"}', '{"links":[],"files":[],"dirs":[],"copies":[{"target":"b"}]}']) {
+  for (const damaged of ['{"links":[],"files":[],"dirs":[],"copies":"oops"}', '{"links":[],"files":[],"dirs":[],"copies":[{"target":"b"}]}', '{"links":[],"files":[],"dirs":[],"copies":[{"path":"a","target":"b","area":5}]}']) {
     fs.writeFileSync(manifestPath(box), damaged);
     const result = cli(['doctor', '--json'], { cwd: box.project, env: box.env });
     const found = JSON.parse(result.out).find((c) => c.name === 'install record');
