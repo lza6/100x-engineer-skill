@@ -97,7 +97,7 @@
 | 7 | `node --test test/skill-lists.test.mjs test/validate.test.mjs`（读取 contributing 的测试） | `pass 30 / fail 0` |
 | 8 | `npx eslint test/workflows.test.mjs` | exit 0（无输出） |
 | 9 | `node bin/100x.mjs validate --prose` | `validate ok. prose lint ok`（exit 0） |
-| 10 | `node bin/100x.mjs verify run release-pin` / `verify run release-dispatch` → `verify sync <id> --note …` | 两行 `pass … exit 0`；sync 成功；`verify status` 0 stale、exit 0 |
+| 10 | `node bin/100x.mjs verify run release-pin` / `verify run release-dispatch` → `verify sync <id> --note …` | 两行 `pass … exit 0`；sync 成功；`verify status` 0 stale、exit 0。Critic 轮（`5034a43`）再改 `test/workflows.test.mjs` 后两行二次 stale，已二次 run+sync（`b05df41`）；最终 `verify status` 0 stale、exit 0 |
 | 11 | `git merge-tree --write-tree --name-only feat/release-cache-zizmor main`（合并 main 之前） | 冲突仅 `verify/history.tsv`（追加型）；已 merge main 解决（244b662） |
 | 12 | 同上（合并 main 之后） | exit 0，无冲突（分支已含 main bfd0891） |
 | 13 | Critic 只读复审（Explore 子代理，57 次工具调用） | **Approve**（1 MINOR + 3 NOTE）；Critic 独立复跑了全部证据（测试/校验/zizmor 前后对照/yaml 解析/退出码语义）；MINOR 与两条 NOTE 均修于 `5034a43`；修复后 `node --test test/workflows.test.mjs` 15/15、eslint exit 0、`validate --prose` ok。详见 §5.1 |
