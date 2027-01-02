@@ -3,7 +3,7 @@
 > 分支：`feat/bombadil-gap-batch`
 > Worktree：`C:\Users\Administrator.DESKTOP-EGNE9ND\Desktop\100x\100x-engineer-skill\.worktrees\feat-bombadil-gap-batch`（根与 `site/` 的 `node_modules` 为指向主工作区的 Junction）
 > 基线：`main` @ `6667a50`（`merge: 合入 feat/hatchet-gap-batch（100x mcp install + 文档站 llms.txt 与逐页 markdown）`）= 分支创建时的 main HEAD；main 随后前进 1 笔 `c16f082`（`fix(cli): 静态表 defs.mjs 的 mcp summary 跟上 mcp install 新文案`，只改 `lib/commands/defs.mjs` 第 36 行），已在 `553141a` 并入分支（merge-base 现为 `c16f082`）。main 其后又前进 2 笔文档 commit（`f05a9b4` 标 hatch 对接文档已合并、`6b6789a` 记台账），现为 `6b6789a`——merge-tree 复演仍无冲突（§7）
-> 分支提交：`65eaa77`（test(cli)：claims 测试 + CHANGELOG 条）→ `553141a`（Merge main into branch：并入 main@`c16f082`）→ `80a9ea4`（fix(docs)：关 Critic NOTE 3 的 CHANGELOG 措辞）→ `docs:` 本对接合并文档
+> 分支提交：`65eaa77`（test(cli)：claims 测试 + CHANGELOG 条）→ `553141a`（Merge main into branch：并入 main@`c16f082`）→ `80a9ea4`（fix(docs)：关 Critic NOTE 3 的 CHANGELOG 措辞）→ `18ef528`（docs：本对接合并文档）→ `1090a9f`（docs：冲突预演更新至 main `6b6789a`）→ 本提交（docs：提交清单补全）
 > 写入日期：2027-01-02
 > 状态：**等待合并指令**（用户明确指令后再合并、推送）
 
@@ -66,7 +66,7 @@
 - 基线 / merge-base：`6667a50`（分支创建时 main HEAD）；main 随后前进 `c16f082`（`fix(cli): 静态表 defs.mjs 的 mcp summary 跟上 mcp install 新文案`，`lib/commands/defs.mjs` 1 行）→ 已在 `553141a` 并入分支，merge-base 现为 `c16f082` = 当前 main HEAD
 - 参考对标：`antithesishq/bombadil` @ `7e3056c3`（Phase A 状态文件 `Bombadil参考的结果计划指南.md`；MIT，仅参考设计，零代码复用）
 - 批次：B-P2-1（唯一）——Phase A 的 S×5 仅参考设计、N×15 不建议迁移
-- 关联提交：`65eaa77`、`553141a`、`80a9ea4`、本对接合并文档提交
+- 关联提交：`65eaa77`、`553141a`、`80a9ea4`、`18ef528`、`1090a9f`、本提交
 
 ## 2. 背景与验收范围
 
@@ -98,7 +98,7 @@ Phase A（2027-01-02，`Bombadil参考的结果计划指南.md`）结论：零 P
 | `CHANGELOG.md` | 改（+1） | `[Unreleased]` → `### 新增` 顶部一条（`65eaa77` 初稿，`80a9ea4` 按 Critic NOTE 3 修措辞） |
 | `分支对接合并/feat-bombadil-gap-batch对接合并文档.md` | 新 | 本文件（随分支提交） |
 
-分支提交顺序：`65eaa77`（test(cli)）→ `553141a`（Merge main into branch，并入 main@`c16f082`）→ `80a9ea4`（fix(docs)，Critic NOTE 3）→ 本文件提交（docs）。
+分支提交顺序：`65eaa77`（test(cli)）→ `553141a`（Merge main into branch，并入 main@`c16f082`）→ `80a9ea4`（fix(docs)，Critic NOTE 3）→ `18ef528`（docs，本文件）→ `1090a9f`（docs，冲突预演更新）→ 本提交（docs，提交清单补全）。
 
 ### 3.1 为什么并入了 main（`553141a`）
 
