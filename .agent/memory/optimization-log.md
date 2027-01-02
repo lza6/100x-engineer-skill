@@ -119,3 +119,19 @@ explorer 子代理 1 轮（WebSearch/WebFetch），7 条。本轮只记录（不
 | 8 | `.github/dependabot.yml` 显式 `cooldown:`（default-days / semver-major-days） | docs.github.com dependabot options | 4 个 ecosystem 均未写；默认已有 3 天 cooldown，边际收益低 | S · 低 | 下次 dependabot PR 创建时间 ≥ 设定天数 | backlog（低优先） |
 
 - 结论：全部记 backlog（收尾轮不扩改动面）；explorer 排序：先 #1、#4（S 成本零外部依赖），#5 次之，#2 天花板最高但要模型额度。停止条件：到达轮次上限（1 轮）。
+
+## 2027-01-02 · 研究 backlog 第 6 轮（01-02 合并收尾轮，explorer 子代理 7 条；WebSearch 空、来源为官方文档直抓）
+
+> 主控评估：收尾轮不扩改动面，全部记 backlog。#1 评估：本仓 15 个技能最长 description 约 710 字符，离 1536 截断线还远，门禁型改动留下一轮；#7 是文档级一行，随 #6 一起排。
+
+| # | 实践 | 来源 | 适用性 / 收益 | 成本 · 风险 | 验证方式 | 结果 |
+|---|---|---|---|---|---|---|
+| 1 | Skill frontmatter 裁剪与字段校验（description+when_to_use 在 skill list 被截断于 1536 字符；SKILL.md 建议 <500 行；未知字段静默忽略、字段名须精确） | https://code.claude.com/docs/en/skills | 15 个 skill 无长度/字段名校验；超长部分触发时不可见（当前最长 ~710 字符，未近线） | 极低（纯静态 lint + 反例测试） | description 1600 字符反例断言失败、现有 15 skill 全过 | backlog |
+| 2 | 用 when_to_use 承载触发短语，description 只写「做什么」 | 同上 | 与 description-overlap gate 同源；拆字段可双降 overlap 与长度 | 低（改 15 个 SKILL.md + 更新 gate） | overlap gate + skill trigger eval 对比 | backlog（与 #1 一起排期） |
+| 3 | Node 内置覆盖率阈值（run coverage* / --experimental-test-coverage） | https://nodejs.org/api/test.html | ~1348 个 test:fast 无覆盖率门槛；coverageIncludeAll 防 CLI 子命令漏测 | 中（先跑基线定阈值） | 本地取实际值，阈值设基线 -2pt | backlog |
+| 4 | --test-forbid-only（Node 26.14） | 同上 | 防 .only 误提交缩水测试；仓库声明 >=22，该 flag 在 22 不存在 | 低 + 版本守卫 | Node 26 上跑、22 上跳过 | backlog（低优先） |
+| 5 | 测试随机顺序 --test-randomize + seed（Node 26.1） | 同上 | 探测隐性顺序依赖/flake | 中（可能立刻暴露既有依赖需修） | 固定 3 个 seed 各跑一次 test:fast | backlog（一次性探测） |
+| 6 | npm Trusted Publishing（OIDC）+ 建议只允许 stage publish | https://docs.npmjs.com/trusted-publishers | 恢复发布后的零密钥 + 自动 provenance 路径；与已有 staged publishing 结论互补 | 低改 / 中外部风险（以 workflow 文件名为键、无 dry-run） | 恢复 Actions 后首个 beta 走 npm stage publish | backlog（等 Actions） |
+| 7 | trusted publisher 配置后须 2 天内首次发布否则过期 | 同上 | 写进发布 runbook 防临场返工 | 极低（文档一行） | 文档 review | backlog |
+
+- 结论：无本轮可执行项（收尾轮不扩改动面）；explorer 排序：先 #1+#2（frontmatter 门禁与字段拆分一起做）、#3 次之；#6/#7 等 Actions 恢复与发布窗口。
