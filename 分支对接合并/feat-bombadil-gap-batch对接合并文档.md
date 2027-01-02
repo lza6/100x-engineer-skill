@@ -149,6 +149,7 @@ Phase A（2027-01-02，`Bombadil参考的结果计划指南.md`）结论：零 P
 
 - 本分支已把 main@`c16f082` 并入（`553141a`），merge-base = `c16f082` = 当前 main HEAD；净改动只有 2 个文件（新测试 + CHANGELOG 一行）。
 - 本对接文档提交只新增 `分支对接合并/feat-bombadil-gap-batch对接合并文档.md`，不改变冲突结论。
+- 在途邻居（2027-01-02 收尾时观察）：主工作树那时正在合入 `feat/rules-sync`（多个 `UU`），它新增 `rules` 命令——`lib/commands/index.mjs` 的 commands/helpGroups 各 +1、`docs/cli.md`/`docs/cli.en.md` 各 +1 行、新 `lib/commands/rules.mjs` + `lib/rules.mjs` + `test/rules.test.mjs`。本分支不碰这些文件，无文本冲突。若它先合入 main：命令数 31→32，本测试按 COMMANDS 动态取值不受影响（rules-sync 的 `rules` 同步进 defs 后 docs（32）== COMMANDS（32）照常通过；若 docs 与 defs 不一致，本案测试合并后恰好会把它抓红——那是它该抓的）。合并前仍以重跑 merge-tree 的结果为准。
 - 已知唯一潜在交叉面：`CHANGELOG.md` 的 `[Unreleased] → ### 新增` 顶部。若 main 在合并前又被别的在途分支在同一位置追加条目，merge-tree 会报 CHANGELOG 冲突——整合：以 main 版为底，把本分支那一行（「命令表有 claims 测试：…」）原样插到 `### 新增` 列表顶部，其余行不动；`test/cli-docs-claims.test.mjs` 是新文件，不会冲突。
 - 若 main 在合并前又前进：重跑本条命令并以结果为准。
 
