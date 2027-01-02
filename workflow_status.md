@@ -757,3 +757,18 @@
 | 清理 | worktree `.worktrees/feat-glisse-gap-batch` 已删（无 junction，主树 node_modules 66/234 完好）；分支 `feat/glisse-gap-batch` 已删（was `fda9719`） | `git worktree list` |
 | 发布 | 未发版（CHANGELOG 条目在 `[Unreleased]`） | 该 commit |
 | 留痕 | 对接文档标已合并 + §6 合并记录；状态文件 `Glisse参考的结果计划指南.md` 补「已合并」（未跟踪）；audit-history 同轮一节 | 本提交 |
+
+---
+
+# workflow_status.md — 合并 feat/flutter-liquid-glass-gap-batch（2027-01-03）
+
+| 项 | 状态 | 证据 |
+|---|---|---|
+| 预演 + 合并 | merge-tree 对 main `ffb031b` exit 1 唯一冲突 `CHANGELOG.md`（追加型）→ 手工解（分支两条 `### 新增` 追加到 main `### 新增` 节尾）→ merge `dbdd283`（父 `ffb031b` + `7eeb77d`；14 文件 +342/−15） | 该 commit |
+| 守卫修正 | 对接文档 4 处真实用户目录 → `<name>` 占位；修后守卫 9/9 | 本提交 |
+| 合并后 verify | `verify status` 直接 exit 0（115 holds + 6 waived，0 stale） | 本轮输出 |
+| 合并后门禁 | validate + --prose ok；定向 36 测 36/36；eslint（--ignore-pattern `.worktrees/**`）0；守卫 9/9；test:fast **1352 / 1297 pass / 0 fail / 55 skip**（184.5 s） | 本轮输出 |
+| 站点 | `docs/contributing(.en).md` 属站点源 → gh-pages `6d6e83c`→`29a7340`（8 文件）；verify-online 59/59 | 本轮输出 |
+| 清理 | worktree `.worktrees/feat-flutter-liquid-glass-gap-batch` 已删（两个 Junction 先拆，主树 node_modules 66/234 完好）；分支已删（was `7eeb77d`） | `git worktree list` |
+| 发布 | 未发版（CHANGELOG 条目在 `[Unreleased]`） | 该 commit |
+| 留痕 | 对接文档标已合并 + §6 合并记录；状态文件 `FlutterLiquidGlass参考的结果计划指南.md` 补「已合并」（未跟踪）；audit-history 同轮一节 | 本提交 |

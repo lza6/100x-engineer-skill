@@ -375,3 +375,14 @@
 - 站点：站点输入零变化 → gh-pages 不重建（保持 `6d6e83c`）。
 - 清理：worktree `.worktrees/feat-glisse-gap-batch` 已删（无 junction，主树 node_modules 66/234 完好）；分支已删（was `fda9719`）；未发版（CHANGELOG 条目在 `[Unreleased]`）。
 - 留痕：对接文档标已合并 + §6 合并记录；状态文件 `Glisse参考的结果计划指南.md` 已补「已合并」（未跟踪）。
+
+## 2027-01-03 · 合并 feat/flutter-liquid-glass-gap-batch（PR 标题门：pr-title job 接入 ci-green）
+
+- merge `dbdd283`（父 `ffb031b` + `7eeb77d`；14 文件 +342/−15，含 256 行对接文档；预演对 main `ffb031b` **exit 1 唯一冲突 `CHANGELOG.md`**（追加型）→ 手工解：分支两条 bullet（`ci.yml` pr-title job、dependabot prefix `chore`）追加到 main 已有 `### 新增` 节尾（glisse 条目之后、`### 变更` 之前），`[Unreleased]` 节序 新增（3 条）→ 变更 → 修复）
+- 分支 5 提交（`3edc4a8` PR 标题门 → `2488412` Critic 修复（dependabot prefix `lint`→`chore`、守卫 exit 0、edited 文档）→ `ad79b0d` NOTE 守卫顺序断言 → `8f784bd` 对接文档 → `7eeb77d` §7 复演）；改动面：`ci.yml`（`pr-title` job 第 8 项）、dependabot、PR 模板（中英）、CONTRIBUTING / docs/contributing（中英）、`test/workflows.test.mjs`、`test/trust-ci-scripts.test.mjs`、verify 台账 2 行 run+sync、CHANGELOG。
+- 守卫修正：对接文档 4 处真实用户目录 → `C:\Users\<name>` / `C:/Users/<name>/` 占位；修后守卫 9/9。
+- 合并后 `verify status` 直接 exit 0（115 holds + 6 waived，0 stale）。
+- 合并后门禁：validate + --prose ok；定向 36 测（workflows / trust-ci-scripts / commit-lint）36/36；eslint 0；守卫 9/9；test:fast **1352 / 1297 pass / 0 fail / 55 skip**（184.5 s）。
+- 站点：`docs/contributing(.en).md` 属站点源 → gh-pages `6d6e83c`→`29a7340`（8 文件）→ verify-online 59/59。
+- 清理：worktree `.worktrees/feat-flutter-liquid-glass-gap-batch` 已删（两个 Junction 先拆，主树 node_modules 66/234 完好）；分支已删（was `7eeb77d`）；未发版（CHANGELOG 条目在 `[Unreleased]`）。
+- 留痕：对接文档标已合并 + §6 合并记录；状态文件 `FlutterLiquidGlass参考的结果计划指南.md` 已补「已合并」（未跟踪）。

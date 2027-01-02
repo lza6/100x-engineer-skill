@@ -5,7 +5,7 @@
 > 基线：`main` @ `59d006a`（分支创建时的 main HEAD）；main 随后前进到 `94ae79c`（并发会话合入 glisse/LiquidGlassUI/ElectronLiquidGlass 等），merge-tree 预演对 `94ae79c` 仍唯一冲突 `CHANGELOG.md`（§7 有三次复演记录）
 > 分支提交：`3edc4a8`（feat(ci)：PR 标题门——pr-title job + ci-green 第 8 项 + 测试/文档/CHANGELOG/台账）→ `2488412`（fix(ci)：Critic 发现——dependabot prefix 改 chore、守卫钉 exit 0、edited 不触发 run 的文档修正）→ `ad79b0d`（fix(test)：守卫顺序断言，Critic 残差 NOTE）→ 本提交（docs：本对接文档）
 > 写入日期：2027-01-03
-> 状态：**等待合并指令**（分支工作全部完成；未 push，未合 main）
+> 状态：**已合并**（2027-01-03，merge commit `dbdd283`，父 `ffb031b` + `7eeb77d`）；origin/main 已推，gh-pages 已重建，worktree 与分支已清理；合并记录见 §6 末
 
 ---
 
@@ -157,6 +157,18 @@ npx eslint .                                           # 期望 0
 
 清理（合并 + push 之后）：先拆 worktree 的两个 Junction（`node_modules`、`site\node_modules`）→ `git worktree remove .worktrees/feat-flutter-liquid-glass-gap-batch` → `git branch -d feat/flutter-liquid-glass-gap-batch`。
 
+**合并记录（2027-01-03 执行）**：
+
+- 预演复跑（main @ `ffb031b`，较 §7 的 `94ae79c` 又前进 1 笔——glisse 合并台账）：`git merge-tree --write-tree --name-only feat/flutter-liquid-glass-gap-batch main` → **exit 1，唯一冲突 `CHANGELOG.md`**（与 §7 预判一致）。
+- 冲突解决：`git merge --no-ff feat/flutter-liquid-glass-gap-batch` → 以 main 为底，按 §7 指引把分支两条 bullet（`ci.yml` pr-title job、dependabot prefix `chore`）追加到 main 已有 `### 新增` 节尾（`skills/*/agents/openai.yaml` 那条之后、`### 变更` 之前）→ merge commit **`dbdd283`**（父 `ffb031b` + `7eeb77d`；14 文件 +342/−15，含本文档）；`[Unreleased]` 节序 新增（3 条）→ 变更 → 修复。
+- 守卫修正：本文档 4 处真实用户目录 → `C:\Users\<name>` / `C:/Users/<name>/` 占位（`no-personal-paths` 9/9 通过）。
+- 合并后 `verify status` 直接 exit 0（115 holds + 6 waived，0 stale）。
+- 合并后门禁：`validate` + `validate --prose` ok；定向 36 测（workflows / trust-ci-scripts / commit-lint）36/36；eslint（--ignore-pattern `.worktrees/**`）0；守卫 9/9；test:fast **1352 / 1297 pass / 0 fail / 55 skip**（184.5 s）。
+- 推送：`git push origin main`（合并 + 台账两笔）。
+- 站点：`docs/contributing(.en).md` 属站点源 → gh-pages `6d6e83c`→`<new>`；`verify-online` 59/59。
+- 清理：worktree `.worktrees/feat-flutter-liquid-glass-gap-batch` 已删（两个 Junction 先拆，主树 node_modules 66/234 完好）；分支已删（was `7eeb77d`）。
+- 未发版（CHANGELOG 条目在 `[Unreleased]`）。
+
 ## 7. 冲突预判（merge-tree 实测）
 
 **复演记录（main 每前进一次重跑一次 merge-tree）**：
@@ -201,7 +213,7 @@ exit=1
 - **版本号**：不 bump（0.2.4 已发；本批只入 CHANGELOG [Unreleased]，等下次发版顺带带上）。
 - **文档站**：`docs/contributing{,.en}.md` 变了，`site/` 构建时 `sync-content` 会带上；合并后如需线上同步，按常规 gh-pages / pages.yml 流程（不属本分支范围）。
 - **Actions 现状**：被禁（known-issues）。合入后 `ci.yml` 的新 job 不会立即有 run；**恢复后首个 pull request 验证 pr-title 红/绿各一次**，并记 `.agent/memory/known-issues.md`。
-- **发布/推送**：不 push；等用户「合并」指令后按 §6 走。发布仍需显式批准（本分支不碰 release.yml 与版本）。
+- **发布/推送**：已合并并推送（2027-01-03，merge `dbdd283`）。发布仍需显式批准（本分支不碰 release.yml 与版本）。
 - **dependabot**：下一个根 npm PR 的标题/commit 前缀为 `chore:`（此前历史 `lint:` 仍合规地留在旧历史——commit-lint 不追既往）。
 
 ## 10. 已知限制
