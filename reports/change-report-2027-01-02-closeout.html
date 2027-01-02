@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>变更报告 — 100x-engineer-skill 01-02 十七波合并收编 + 终局审计（2027-01-02）</title>
+<style>
+  :root{
+    --bg:#f7f6f2; --fg:#1c2330; --muted:#5b6473; --card:#ffffff; --line:#d9dce3;
+    --accent:#1f5eff; --ok:#0f7a3d; --warn:#9a6200; --bad:#b3261e; --code:#f0f1f5;
+    --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{ --bg:#0d1117; --fg:#e6edf3; --muted:#8b949e; --card:#161b22; --line:#30363d;
+      --accent:#6ea8fe; --ok:#3fb950; --warn:#d29922; --bad:#f85149; --code:#1f2630; }
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.65 system-ui,-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+  main{max-width:900px;margin:0 auto;padding:32px 20px 80px}
+  header{border-bottom:2px solid var(--line);padding-bottom:20px;margin-bottom:8px}
+  h1{font-size:28px;line-height:1.25;margin:0 0 8px}
+  h2{font-size:21px;margin:44px 0 12px;padding-top:8px;border-top:1px solid var(--line)}
+  h3{font-size:17px;margin:24px 0 8px}
+  p,li{color:var(--fg)}
+  .meta{color:var(--muted);font-size:14px}
+  .meta a{color:var(--accent)}
+  code{font-family:var(--mono);font-size:.9em;background:var(--code);padding:1px 5px;border-radius:4px}
+  pre{font-family:var(--mono);font-size:13px;line-height:1.5;background:var(--code);border:1px solid var(--line);border-radius:8px;padding:14px 16px;overflow-x:auto}
+  table{border-collapse:collapse;width:100%;margin:12px 0;font-size:14.5px;background:var(--card)}
+  th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+  th{background:var(--code);font-weight:600}
+  .ok{color:var(--ok);font-weight:600}
+  .warn{color:var(--warn);font-weight:600}
+  .bad{color:var(--bad);font-weight:600}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin:14px 0}
+  ol.q{padding-left:22px}
+  ol.q>li{margin:14px 0}
+  .opts{list-style:none;padding-left:0;margin:6px 0 0}
+  .opts li{padding:2px 0}
+  details{margin-top:6px}
+  summary{cursor:pointer;color:var(--accent);font-size:14px}
+  .ans{margin-top:6px;padding:8px 12px;border-left:3px solid var(--ok);background:var(--card);font-size:14.5px}
+  footer{margin-top:48px;color:var(--muted);font-size:13px;border-top:1px solid var(--line);padding-top:14px}
+  @media (max-width:640px){ main{padding:20px 14px 60px} h1{font-size:22px} table{font-size:13px} }
+</style>
+</head>
+<body>
+<main>
+<header>
+  <h1>变更报告：01-02 十七波合并收编 + 终局审计（2027-01-02）</h1>
+  <p class="meta">仓库 <code>100x-engineer-skill</code> · 范围 <code>01c9aed → 8cfe5da</code>（228 文件 +15123/−410；92 个非合并提交；17 次功能合并）· 终态 main <code>8cfe5da</code> = origin/main · gh-pages <code>d3efcca</code> · verify 0 stale。执行者：合并执行者（主控代理）。</p>
+</header>
+
+<h2>1. 上下文：为什么做这次变更</h2>
+<p>2027-01-02 一天里，<b>17 个已验收的参考对标分支</b>（每支都是 Phase A 报告 → B0 拍板 → 分支实施 + 本地验收 + Critic + 对接合并文档）陆续交出，共同诉求只有一个：<b>按对接文档 §6 安全合入 main、复跑门禁、留痕、上线（gh-pages）、清理</b>。合并执行者的活：逐支 merge-tree 预演 → <code>--no-ff</code> 合并 → 解冲突 → 合并后整合修复 → 门禁 → verify 台账 → push → gh-pages → 收尾文档 → 清理 worktree/分支。</p>
+
+<h2>2. 直觉：关键决策和取舍</h2>
+<ul>
+  <li><b>一支一 merge commit</b>（<code>--no-ff</code>，中文提交信息 <code>merge: 合入 &lt;branch&gt;（…）</code>）：保留分支记录，可 <code>git revert -m 1 &lt;sha&gt;</code> 单支回滚。</li>
+  <li><b>冲突解决三原则</b>：append-only 台账（<code>verify/ledger.tsv</code>）取 main（ours）并在合并后按 <code>verify status</code> 重跑 stale 行；<code>CHANGELOG.md</code> 两侧条目都留（main 在前、分支接后）；<code>verify/history.tsv</code> 按时间戳归并两条有序列表（零同刻冲突）。代码/测试冲突人工并两边意图。</li>
+  <li><b>合并后整合修复按「守卫说了算」</b>：stamp/plugin 重跑（<code>b5e1853</code>）、defs 静态表 summary（<code>4b9dc63</code>）、check 步骤表补 eval selftest（<code>daffdba</code>）、文档占位符（<code>C:\Users\&lt;name&gt;</code>）。</li>
+  <li><b>每轮门禁</b>：定向 test + <code>validate</code> + <code>validate --prose</code> + eslint（<code>--ignore-pattern '.worktrees/**'</code>）+ <code>build-claude-plugin --check</code> + <code>harnesses-docs --check</code> + [站点 source 有变才 build + verify-static] + 全量 <code>npm run test:fast</code> 独占跑。</li>
+  <li><b>站点</b>：docs/ 等站点源有变才重建 gh-pages（detach worktree → 清空 → cp dist → 恢复 <code>.nojekyll</code> → commit → push → sleep 45 → <code>verify-online</code> 59/59）；无站点源变化的支不重建。</li>
+  <li><b>worktree 清理</b>：先 <code>fs.rmdirSync</code> 拆 <code>node_modules</code>/<code>site/node_modules</code> junction，再 <code>git worktree remove</code> —— 两次踩坑：git 穿过 junction 把主树 node_modules / site/node_modules 清空，<code>npm ci</code> / <code>cd site &amp;&amp; npm ci --ignore-scripts</code> 重装并全量复验。</li>
+  <li><b>不 bump 版本</b>（main 仍 0.2.3）：发版是维护者流程；Actions 被禁时 release 的构建/attestation/校验和链路不完整，<code>[Unreleased]</code> 条目留待下一版。</li>
+</ul>
+
+<h2>3. 做了什么</h2>
+<table>
+  <tr><th>#</th><th>分支</th><th>merge</th><th>冲突 / 合并后修复</th></tr>
+  <tr><td>1</td><td><code>feat/compound-eval-isolation</code></td><td><code>75d4390</code></td><td>零冲突</td></tr>
+  <tr><td>2</td><td><code>feat/startup-budget</code></td><td><code>defaab2</code></td><td>ledger + history；新增 <code>lib/commands/defs.mjs</code> 静态表 + waived 行</td></tr>
+  <tr><td>3</td><td><code>feat/pack-smoke</code></td><td><code>aac4738</code></td><td>CHANGELOG</td></tr>
+  <tr><td>4</td><td><code>feat/codex-security-gap-batch</code></td><td><code>8f6f3d6</code></td><td><code>.agent/rules.md</code> 头部注记；<code>bfd0891</code> verify resync（msg-locale 技能数 14→15）</td></tr>
+  <tr><td>5</td><td><code>feat/hatchet-gap-batch</code></td><td><code>6667a50</code></td><td>CHANGELOG/ledger/history；<code>c16f082</code> defs mcp summary 守卫修复</td></tr>
+  <tr><td>6</td><td><code>feat/rules-sync</code>（<code>100x rules</code>）</td><td><code>78080c8</code></td><td>8 处冲突（CHANGELOG、docs/cli、design、index.mjs、两台账、waived 文案）；defs 登记 rules（32 命令）</td></tr>
+  <tr><td>7</td><td><code>feat/bloodbrowser-gap-batch</code></td><td><code>bd6ffa2</code></td><td>5 处（CHANGELOG、contributing 双语、两台账）；<code>b94ae4b</code> verify resync（4 行）</td></tr>
+  <tr><td>8</td><td><code>feat/bloodwright-engine</code></td><td><code>7e60fa6</code></td><td>4 处（CHANGELOG、contributing、两台账、write-denied-hint 文档）；<code>b5e1853</code> stamp/plugin、<code>4b9dc63</code> defs summary、<code>8b1d0db</code> verify resync（14 行，WSL 满量 114/114）</td></tr>
+  <tr><td>9</td><td><code>feat/demolab-p2-batches</code></td><td><code>42e8881</code></td><td>3 处（<code>lib/matrix.mjs</code> import 块、两台账）；<code>a060506</code> verify resync（5 行）</td></tr>
+  <tr><td>10</td><td><code>feat/brainmaxxing-profile-writeback</code></td><td><code>bdfb94b</code></td><td>CHANGELOG；文档占位符守卫修正</td></tr>
+  <tr><td>11</td><td><code>feat/entry-docs-guard</code></td><td><code>9ac48ae</code></td><td>零冲突；文档占位符守卫修正</td></tr>
+  <tr><td>12</td><td><code>feat/release-cache-zizmor</code></td><td><code>f8acd55</code></td><td>4 处（CHANGELOG、<code>test/workflows.test.mjs</code> 双边都留、两台账）；<code>fb7fe5b</code> verify resync（2 行）</td></tr>
+  <tr><td>13</td><td><code>feat/cursor-plugins-gap-batch</code></td><td><code>c4ed58f</code></td><td>零冲突</td></tr>
+  <tr><td>14</td><td><code>feat/ladybird-gap-batch</code></td><td><code>9ab055c</code></td><td>CHANGELOG；<code>daffdba</code> check 步骤表补 routing/check-skill 两条 eval selftest</td></tr>
+  <tr><td>15</td><td><code>feat/noodle-skill-trigger-eval</code></td><td><code>58a89bc</code></td><td>零冲突；ort 拒合一次（分支把状态文件带成 tracked、主树有同名 405 行未跟踪旧版 → 备份删旧后重跑成功）；守卫修正 6 处</td></tr>
+  <tr><td>16</td><td><code>feat/bombadil-gap-batch</code></td><td><code>273d62d</code></td><td>CHANGELOG；文档占位符守卫修正 3 处；mutate.test 负载 flake 隔离复验（32/31/0）</td></tr>
+  <tr><td>17</td><td><code>feat/agent-skills-aggregator-gap-batch</code></td><td><code>5fd41bb</code></td><td>零冲突；作者会话收工后由合并执行者接手（只读 Critic Approve → 合并）</td></tr>
+</table>
+<p>统计：<b>12 支有冲突</b>（台账/CHANGELOG/文档为主，全部按上述三原则解掉），<b>5 支零冲突</b>直接 <code>--no-ff</code> 合入。每支合并后收尾固定三件：对接文档标「已合并」+ §6 合并记录；<code>workflow_status.md</code> + <code>.agent/memory/audit-history.md</code> 各一节；状态文件（多数未跟踪）标「已合并」。</p>
+
+<h2>4. 架构 / 链路图</h2>
+<pre>分支（已验收 + 对接合并文档）
+   │ git merge-tree --write-tree --name-only &lt;branch&gt; main      ← 预演冲突
+   ▼ exit 0 → git merge --no-ff -m "merge: 合入 &lt;branch&gt;（…）"
+   │ 冲突：ledger 取 main / CHANGELOG 双边都留 / history 时间戳归并 / 代码手工并两边
+   ▼ 合并后整合修复（stamp、defs summary、check 步骤表、文档占位符）
+   ▼ 门禁：定向 test → validate(+prose) → eslint → plugin --check → harnesses --check
+   │        → [site build + verify-static] → 全量 npm run test:fast（独占）
+   ▼ verify status：stale → verify run &lt;id&gt; → verify sync &lt;id&gt; --note … → 必须 exit 0
+   ▼ git push origin main
+   ▼ gh-pages（仅站点源变化）：detach worktree → 清空 → cp site/dist → .nojekyll → push → verify-online 59/59
+   ▼ 清理：fs.rmdirSync 拆 junction → git worktree remove → git branch -d
+   ▼ 收尾：merge doc 标已合并 + §6 合并记录 / workflow_status.md / audit-history.md / 状态文件 → commit → push</pre>
+
+<h2>5. 验证证据（终态 <code>8cfe5da</code>，全部实跑）</h2>
+<ul>
+  <li><code>node bin/100x.mjs validate</code> → <span class="ok">validate ok</span>；<code>validate --prose</code> → ok。</li>
+  <li><code>node bin/100x.mjs verify status</code> → <span class="ok">exit 0</span>：115 holds + 6 waived，0 stale。</li>
+  <li>全量 <code>npm run test:fast</code>（合并后最终树）：<b>1348 tests / 1293 pass / 0 fail / 55 skipped</b>（204.7 s，exit 0）。</li>
+  <li>定向测试（最终轮 13 文件）：<b>171 tests / 166 pass / 0 fail</b>（5 个环境 skip：copy-update 的 symlink 用例等）。</li>
+  <li><code>eslint . --ignore-pattern '.worktrees/**'</code> → exit 0；<code>build-claude-plugin --check</code> → <code>plugins/100x is current</code>；<code>harnesses-docs --check</code> → ok。</li>
+  <li>站点：<code>npm run build</code> + <code>verify-static</code> → <code>ok:true</code>；gh-pages <code>141244e → d3efcca</code>；<code>verify-online</code> <b>59/59</b>。</li>
+  <li>卫生：受跟踪树 0 个冲突标记；<code>git worktree list</code> 只剩 main；本地 <code>feat/*</code> 分支 0 条；工作树无 tracked 改动；主树 <code>node_modules</code>（66 项）/ <code>site/node_modules</code>（234 项）完好。</li>
+</ul>
+
+<h2>6. 风险与回滚</h2>
+<ul>
+  <li><b>单支回滚</b>：<code>git revert -m 1 &lt;merge-sha&gt;</code>（每支一个 merge commit，可独立回滚）；随后 <code>verify status</code> 按提示 run + sync。</li>
+  <li><b>数据面</b>：无数据库、无迁移、无破坏性写——全部是文本/代码/台账改动。</li>
+  <li><b>站点回滚</b>：把 gh-pages 推回上一版（<code>141244e</code> 等）或从旧 commit 重建。</li>
+  <li><b>已发生的两次环境事故</b>：<code>git worktree remove</code> 穿过 junction 清掉主树 <code>node_modules</code> / <code>site/node_modules</code> → <code>npm ci</code> 与 <code>cd site &amp;&amp; npm ci --ignore-scripts</code> 重装并全量复验通过；此后固化为「先拆 junction 再 remove」。</li>
+</ul>
+
+<h2>7. 已知限制</h2>
+<ul>
+  <li><b>Actions 仍被禁</b>：CI 未实跑（新加/改的 <code>zizmor</code> job、pages e2e 门禁、release-check 标签门均只有本地等价验证）。恢复后首个 ci run 要看 <code>zizmor</code> job 通过（已入对接文档 §9 与 known-issues）。</li>
+  <li><b>未发版</b>：main 仍 0.2.3；<code>[Unreleased]</code> 堆积今日 17 波条目，发版按 <code>.agent/skills/release-checklist.md</code> 走（bump + CHANGELOG 改名 + stamp + plugin + release-check + 校验和）。</li>
+  <li><b>mutate.test 负载 flaky</b>：满载时「a defect that never ends…」偶尔超时；隔离重跑 32/31/0 通过（noodle/bombadil 两轮各见一次）。</li>
+  <li><b>各支披露边界</b>（详见各对接文档 §10）：demolab 4 条渠道命令未实机复核；entry-docs-guard 两个稀有 Markdown 边界未修；release-cache-zizmor 的 <code>packageManager</code> 事实口径；cursor 插件 schema 未实测；noodle <code>--triggers</code> 真跑烧钱不进 CI；aggregator <code>description-overlap</code> 对 CJK 描述失效（tokenizer 只取 ASCII）等。</li>
+  <li><b>文档守卫</b>：对接文档写真实用户目录会被 <code>no-personal-paths</code> 抓（本轮 4 支中招：bloodwright、entry-docs-guard、noodle、bombadil）→ 一律改 <code>C:\Users\&lt;name&gt;</code> 占位。</li>
+</ul>
+
+<h2>8. 独立审查</h2>
+<ul>
+  <li>合并执行者对最后一支在途的 <code>feat/agent-skills-aggregator-gap-batch</code> 另起只读 Critic（Explore 子代理）审 <code>c4ed58f..02d7131</code> → <b>Approve</b>（无阻塞；2 条文档/注释口径小项由作者第 2 轮 <code>7661d26</code> 与最终文档闭环）。</li>
+  <li>各支自带 Critic 轮：demolab 两轮（R1 Request Changes → 修复 → 复验 Approve）、aggregator 两轮（R1 → <code>b55e229</code> → R2 Approve → <code>7661d26</code> 小修）、bombadil / bloodbrowser / release-cache-zizmor 等均记录 Approve；本轮合并执行者无未关闭 P0/P1。</li>
+</ul>
+
+<h2>9. 测验</h2>
+<p class="meta">通过标准：≥ 80%（8 题对 7 题以上）。作者自测：8/8。</p>
+<ol class="q">
+  <li><b>选择题：</b><code>verify/ledger.tsv</code> 冲突块的默认解法？
+    <ul class="opts"><li>A. 取分支侧全量</li><li>B. 取 main 侧（ours），合并后按 <code>verify status</code> 重跑 stale 行再 <code>verify sync</code></li><li>C. 手工合并每一行</li></ul>
+    <details><summary>答案</summary><div class="ans">B。台账行以「哈希与合并后代码一致」为准——取 main 后 stale 的行走 <code>verify run</code> + <code>verify sync --note</code> 让工具自己重算。</div></details>
+  </li>
+  <li><b>判断题：</b><code>verify/history.tsv</code> 冲突按时间戳把两侧归并（零同刻时即两条有序列表的归并），不是把一侧追加在末尾。
+    <details><summary>答案</summary><div class="ans">对。本轮每次 history 冲突都是 merge-by-timestamp，断言两侧各自有序 + 归并后有序 + 两侧均为子序列。</div></details>
+  </li>
+  <li><b>选择题：</b>feat/release-cache-zizmor 合并时 <code>test/workflows.test.mjs</code> 两侧都改了同一区域，解法是？
+    <ul class="opts"><li>A. 取分支版</li><li>B. 取 main 版</li><li>C. 两边都留：release.yml 规则处 main 的 release-check 行 + 分支的 setup-node 缓存循环，其余自动并合</li></ul>
+    <details><summary>答案</summary><div class="ans">C。合并后 27 测全绿，<code>release-pin</code> / <code>release-dispatch</code> 两行按 stale 重跑 + sync。</div></details>
+  </li>
+  <li><b>简答题：</b>合并后 <code>verify status</code> 报 stale 的标准处置序列？
+    <details><summary>答案</summary><div class="ans">读 covers 文件改了什么 → <code>node bin/100x.mjs verify run &lt;id&gt;</code>（pass）→ <code>node bin/100x.mjs verify sync &lt;id&gt; --note "…"</code> → 复跑 <code>verify status</code> 必须 exit 0（0 stale）→ 单独 <code>verify:</code> 提交并 push。</div></details>
+  </li>
+  <li><b>判断题：</b>清理 worktree 时直接 <code>git worktree remove</code> 就够了。
+    <details><summary>答案</summary><div class="ans">错。先 <code>fs.rmdirSync</code> 拆 <code>node_modules</code> / <code>site/node_modules</code> junction——<code>git worktree remove</code> 会穿过 junction 把主树目标清空（本轮发生两次，<code>npm ci</code> 重装修复）。</div></details>
+  </li>
+  <li><b>选择题：</b>合并轮 <code>no-personal-paths</code> 守卫失败（真实用户目录命中）时的修法？
+    <ul class="opts"><li>A. 放宽守卫白名单</li><li>B. 把文档里的真实用户目录改成 <code>C:\Users\&lt;name&gt;</code> 占位</li><li>C. 跳过该测试</li></ul>
+    <details><summary>答案</summary><div class="ans">B。守卫是仓库硬规则；本轮 4 支的对接文档/状态文件命中后都是改占位。</div></details>
+  </li>
+  <li><b>判断题：</b>gh-pages 只在站点源（docs/、skills/、README 等）有变化时才重建；无站点源变化的不重建（最终站 gh-pages <code>d3efcca</code>，verify-online 59/59）。
+    <details><summary>答案</summary><div class="ans">对。如 cursor-plugins、bombadil、noodle 等支不重建；bloodbrowser、bloodwright、demolab、entry-docs-guard、release-cache-zizmor、ladybird、aggregator 等支重建。</div></details>
+  </li>
+  <li><b>选择题：</b>本轮为什么不 bump 版本号 / 不发版？
+    <ul class="opts"><li>A. 漏做了</li><li>B. 发版是维护者流程；Actions 被禁时 release 的构建/attestation/校验和链路不完整，<code>[Unreleased]</code> 条目留待下一版</li><li>C. 分支禁止</li></ul>
+    <details><summary>答案</summary><div class="ans">B。发版清单见 <code>.agent/skills/release-checklist.md</code>：bump + CHANGELOG 改名 + stamp + plugin + release-check + 校验和。</div></details>
+  </li>
+</ol>
+
+<footer>
+  生成于 2027-01-02 · 证据：<code>workflow_status.md</code> 2027-01-02 各节 · 记忆：<code>.agent/memory/audit-history.md</code> 2027-01-02 各节 · 技能：<code>.agent/skills/git-branch-consolidation.md</code>
+</footer>
+
+</main>
+</body>
+</html>
